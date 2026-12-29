@@ -47,7 +47,7 @@ picture: one loaf, photographed
   <div class="pl"><div class="cs" aria-hidden="true"></div><div class="hr" aria-hidden="true"></div><div class="lf" aria-hidden="true"><b class="tag">70</b><img src="pictures/loaf.webp" width="900" height="498" alt=""></div><input type="range" min="0" max="7" aria-label="Loaves sold, hour by hour"></div>
   <div class="key"><span>sold last Saturday</span><b>8:00 to 9:00, 70 sold, 10 more</b></div>
 </div><div class="tb" hidden></div></section>
-<script type="module">
+<script type="module" async>
 const sheet = (s, get) => { const all = [...document.querySelectorAll('.c-dat-bread-day')], my = all.indexOf(s); if (my) for (const r of s.querySelectorAll('[type=radio]')) r.name += my; for (const c of all) if (!c.querySelector(':checked')) for (const r of c.querySelectorAll('[type=radio]')) if (r.defaultChecked) r.checked = true; const b = s.querySelector('.as'), t = s.querySelector('.tb'), i = s.querySelector('.in'), shut = () => { t.hidden = true; i.inert = false; b.focus(); }; t.onkeydown = (e) => e.key === 'Escape' && shut();
   b.onclick = () => { const [cap, head, rows] = get(); t.innerHTML = `<header>${cap}<button class="as" type="button">Back</button></header><div tabindex="0" role="region" aria-label="${cap}"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, n) => n ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`; t.hidden = false; i.inert = true; t.querySelector('button').onclick = shut; t.querySelector('button').focus(); }; };
 // Sample till roll of a small bakery: loaves sold in the hour that begins at 7, 8, 9 …

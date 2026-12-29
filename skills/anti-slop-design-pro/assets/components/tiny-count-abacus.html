@@ -32,7 +32,7 @@ scene: a cherry wood soroban with boxwood beads
   <div class="in"><div><h2 id="tiny-count-abacus-h">Jars left in the cellar</h2><output aria-live="polite">128</output><div class="go"><button class="k" type="button" data-d="-1">Take one</button><button class="k" type="button" data-d="1">Add one</button></div></div>
     <div class="frame" role="group" aria-label="Abacus"><div class="well"><div class="rod" tabindex="0" role="slider" aria-label="Hundreds" aria-valuemin="0" aria-valuemax="9"></div><div class="rod" tabindex="0" role="slider" aria-label="Tens" aria-valuemin="0" aria-valuemax="9"></div><div class="rod" tabindex="0" role="slider" aria-label="Ones" aria-valuemin="0" aria-valuemax="9"></div><i class="bar"></i></div></div></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-tiny-count-abacus')) {
   const out = s.querySelector('output'), calm = matchMedia('(prefers-reduced-motion:reduce)'), cl = (x, a, b) => Math.max(a, Math.min(b, x)), h = 43, T = 100, B = 114, FLOOR = 352; let held = null;
   // Above the bar one bead worth five, below it four worth one. What touches the bar counts.

@@ -52,7 +52,7 @@ picture: your own, one for each project
   <div class="text"><h2></h2><p role="status"></p></div>
   <nav aria-label="Where you are"><ol><li class="mark"><svg style="width:32px;height:32px" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16v11H4zM8 6.500v11M16 6.500v11M4 12h4M16 12h4"/></svg></li></ol></nav>
 </div>
-<script type="module">
+<script type="module" async>
 /* workspace > project > version. A version is a length, a time, a note and the way the pictures were graded. */
 const cut = (name, long, when, note, grade) => ({ name, long, when, note, grade, sub: `${long}, ${when}` }), film = (name, src, alt, list) => ({ name, src, alt, list, sub: `${list.length} ${list.length === 1 ? 'cut' : 'cuts'}` }), house = (name, list) => ({ name, list, sub: `${list.length} ${list.length === 1 ? 'film' : 'films'}` });
 const WORK = [

@@ -58,7 +58,7 @@ picture: anything that can be lit; the glass ones only make sense lying on it
     <label><span>Warn me above 26°<small>A message, day or night</small></span><span class="sw"><input type="checkbox" role="switch" checked data-on="You will hear from us above 26 degrees." data-off="No warnings. Look in on her yourself."><i></i></span></label>
     <label><span>Show her to visitors<small>On the screen by the door</small></span><span class="sw"><input type="checkbox" role="switch" data-on="She is on the screen by the door." data-off="The screen by the door is dark."><i></i></span></label></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-ctl-switch')) {
   const now = s.querySelector('.now');
   s.addEventListener('change', (e) => { const i = e.target; now.textContent = i.checked ? i.dataset.on : i.dataset.off; });

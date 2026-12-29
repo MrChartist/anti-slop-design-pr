@@ -48,7 +48,7 @@ picture: a place with a quiet dark lower half, where a white sheet of paper is t
     <form id="btn-becomes-f" inert><textarea maxlength="160" aria-label="Your note for the next guest" placeholder="The kettle needs two goes…"></textarea><div class="row"><button class="not" type="button">Not now</button><button class="leave" type="submit">Leave it here</button></div></form>
   </div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-becomes')) {
   const $ = (q) => s.querySelector(q), sheet = $('.sheet'), open = $('.open'), form = $('form'), text = $('textarea'), word = $('.t'), say = $('[role=status]'); let kept = '', up = false;
   // The sheet takes the size of whichever side is up.

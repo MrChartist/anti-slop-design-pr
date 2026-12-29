@@ -50,7 +50,7 @@ picture: your own, one for each thing on the shelf
     <li data-is="vine"><img src="pictures/plate-9.webp" alt="Engraving of a white passion flower"><b>Passion flower</b><small>€18, in a pot</small></li>
   </ul>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-nav-two')) {
   const up = s.querySelector('.up'), bar = s.querySelector('.bar'), nav = s.querySelector('nav'), tiny = s.querySelector('.tiny'), bag = s.querySelector('.bag'), items = [...s.querySelectorAll('li')], lang = document.documentElement.lang || undefined; let n = 0;
   const d = new Date(), day = s.querySelector('.day'); day.append(d.toLocaleDateString(lang, { weekday: 'long' }), document.createElement('br'), d.toLocaleDateString(lang, { day: 'numeric', month: 'long' }));

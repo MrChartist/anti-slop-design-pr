@@ -34,7 +34,7 @@ picture: gallop.webp
     <button type="button" class="film" aria-label="Next frame"></button>
     <label><output></output><input type="range" min="0" max="20" value="11" aria-label="Pictures a second"></label><a href="#/sunday">See it on a screen</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 for (const box of document.querySelectorAll('.c-gallop')) {
   const speed = box.querySelector('input'), out = box.querySelector('output'), film = box.querySelector('.film'); let n = 0, gone = 0, last = 0, near = false, tick = 0; if (calm.matches) speed.value = 0;

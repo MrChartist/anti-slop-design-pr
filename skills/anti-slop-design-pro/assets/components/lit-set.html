@@ -35,7 +35,7 @@ keys: Enter or Space starts and stops
   <button class="go" type="button" data-is="ready"><svg class="edge" aria-hidden="true"><defs><filter id="lit-set-soft" x="-20%" y="-100%" width="140%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="7"/></filter></defs><rect class="soft" pathLength="1"/><rect pathLength="1"/></svg><span class="dot"></span><span class="t">Start listening</span></button>
   <p class="say" role="status">Up to twelve seconds. Nothing is sent until you say so.</p>
 </section>
-<script type="module">
+<script type="module" async>
 try { CSS.registerProperty({ name: '--lit-near', syntax: '<number>', inherits: true, initialValue: '.5' }); } catch { /* there already, or an older browser: the light simply appears */ }
 for (const s of document.querySelectorAll('.c-lit')) {
   const b = s.querySelector('.go'), t = s.querySelector('.t'), say = s.querySelector('.say'), LONG = 12000; let began = 0, timer;

@@ -20,7 +20,7 @@ picture: at least two thousand pixels wide. Every name here is something that ca
 .c-media-panorama .o.l{flex-direction:row-reverse;margin-left:0;transform:translateX(calc(-100% + 22px))}
 .c-media-panorama .o.on::before{background:#fff;scale:1.15}.c-media-panorama .o:focus-visible{opacity:1!important}.c-media-panorama .o:focus-visible::before{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px rgb(0 0 0/.65)}
 .c-media-panorama .w{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px;padding:7rem clamp(22px,4cqi,44px) clamp(20px,3.4cqi,36px);pointer-events:none;background:linear-gradient(#0000,rgb(0 0 0/.72) 56%)}
-.c-media-panorama h2{margin:0;font:var(--display-weight) clamp(2.75rem,8cqi,5.5rem)/.94 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);text-wrap:balance}
+.c-media-panorama h2{margin:0;min-height:.94em;font:var(--display-weight) clamp(2.75rem,8cqi,5.5rem)/.94 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);text-wrap:balance}
 .c-media-panorama .w p{margin:14px 0 0;max-width:34ch;min-height:2.8em;font-weight:500;font-size:clamp(1rem,1.7cqi,1.1875rem);line-height:1.4;text-wrap:pretty}
 .c-media-panorama .m{position:relative;width:236px;height:122px;pointer-events:auto;cursor:pointer;touch-action:none;overflow:hidden;border-radius:26px;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 .c-media-panorama .m img{position:absolute;inset:0;width:100%;height:100%;opacity:.95;mix-blend-mode:screen}
@@ -35,7 +35,7 @@ picture: at least two thousand pixels wide. Every name here is something that ca
   <div class="w"><div role="status"><h2></h2><p></p></div><div class="m" aria-hidden="true"><img src="pictures/saturn.webp" alt="" draggable="false"><i></i></div></div>
   <button class="n" type="button">Next place</button>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* Where it is, as shares of the picture; its name; what it is. The photograph is by NASA, JPL-Caltech and the Space Science Institute. */
 const AT = [[.0423, .49, 'Encke Gap', 'A lane 325 km wide in the outer ring. A small moon, Pan, keeps it swept.'], [.0888, .455, 'Cassini Division', 'About 4,800 km of near emptiness. From Earth it is a hair of black.'], [.128, .53, 'The B ring', 'The brightest and heaviest ring. Mostly pieces of water ice.'], [.236, .727, 'The shadow', 'Saturn stands in the sun, and this is its own shadow across the rings.'], [.415, .5, 'Night', 'The side turned away from the sun. The rings go on behind it.'], [.585, .3, 'Evening', 'Where day thins out into night, all the way across the planet.'], [.805, .5, 'The C ring', 'So thin that you look through it. It begins where the bright ring ends.', 1], [.925, .43, 'The A ring', 'The outer one of the bright rings. After this it is mostly dark.', 1]], RATIO = 2200 / 1138;
 for (const s of document.querySelectorAll('.c-media-panorama')) {

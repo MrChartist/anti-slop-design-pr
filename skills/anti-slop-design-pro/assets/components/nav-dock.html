@@ -30,7 +30,7 @@ picture: your own; one large picture for each place, the small ones are the same
   <div class="view"></div><h2></h2><p class="say" role="status"></p>
   <nav aria-label="Places"><ul></ul></nav>
 </div>
-<script type="module">
+<script type="module" async>
 const PLACES = [['Red canoe', 'A jetty in the mist, before breakfast', 'pictures/place-1.webp'], ['Heart lake', 'You only see the shape from above', 'pictures/place-3.webp'], ['Low cloud', 'By ten it will be a valley again', 'pictures/place-23.webp'], ['Boathouse', 'The door is on the water side', 'pictures/place-5.webp'], ['Violet hour', 'Eleven minutes, most evenings', 'pictures/place-19.webp'], ['Sand sea', 'The last light, on one side only', 'pictures/place-9.webp']];
 for (const s of document.querySelectorAll('.c-nav-dock')) {
   const view = s.querySelector('.view'), nav = s.querySelector('nav'), ul = s.querySelector('ul'), calm = matchMedia('(prefers-reduced-motion:reduce)');

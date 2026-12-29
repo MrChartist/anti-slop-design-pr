@@ -24,7 +24,7 @@ keys: both posts are sliders, arrows for one euro, Page keys for ten, Home and E
 @media (prefers-reduced-motion:reduce){.c-filter-range-hills *,.c-filter-range-hills ::before{transition:none!important}}
 </style>
 <div class="c-filter-range-hills"><div class="k"><div class="top"><h2 role="status"></h2><div class="kinds" role="group" aria-label="Kinds of bed"></div></div><div class="land"><svg preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="ground"></div><div class="post" role="slider" tabindex="0" aria-label="From"><span></span></div><div class="post" role="slider" tabindex="0" aria-label="Up to"><span></span></div></div></div>
-<script type="module">
+<script type="module" async>
 // Sample prices for one night, in euros. Every hill is made of its own numbers: each bed adds one small bell.
 const KIND = [['Rooms', [48, 52, 55, 58, 61, 64, 66, 68, 69, 71, 72, 74, 75, 78, 81, 84, 88, 94, 99, 105, 112, 118, 121, 124, 127, 133], '.5 .1 252', 'back'], ['Huts', [26, 29, 31, 33, 34, 35, 36, 36, 38, 39, 41, 42, 44, 47, 51, 56, 63, 88, 92, 95], '.63 .11 205', 'mid'], ['Tents', [8, 9, 11, 12, 12, 13, 14, 15, 15, 16, 17, 18, 21, 24, 29, 52, 58], '.72 .13 158', 'front']], LO = 0, HI = 140, BELL = 5.2; let uid = 0;
 for (const s of document.querySelectorAll('.c-filter-range-hills')) {

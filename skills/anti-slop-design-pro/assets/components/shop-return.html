@@ -48,7 +48,7 @@ picture: three things from the order, each in a small square
     <div class="st"><fieldset><legend><b>1</b>What goes back</legend></fieldset><fieldset class="rd"><legend><b>2</b>How it travels</legend></fieldset>
     <div class="pr"><h3><b>3</b>Stick this on</h3><div class="bars"><svg preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="bk"><span>Back to you</span><b></b></div><button class="go" type="button"></button><p class="sr" role="status"></p></div></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 let ids = 0;
 for (const s of document.querySelectorAll('.c-shop-return')) {
   const g = `shop-return-${++ids}`, $ = (q) => s.querySelector(q), box = $('.in'), [one, two] = s.querySelectorAll('fieldset'), go = $('.go'), say = $('[role=status]'), eur = (c) => `€${(c / 100).toFixed(2)}`;

@@ -52,7 +52,7 @@ picture: a brass nib (pen-nib.webp) that has just set the full stop on the first
   <header><b>Slow Post</b><nav aria-label="Main"><a href="#/paper">Paper</a><a href="#/prices">Prices</a><a href="#/help">Help</a></nav></header>
   <div class="count"><button type="button" aria-label="Page before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><span class="num" aria-hidden="true"><span class="roll"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span>of 5</span><button type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="far" role="status"></span></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-hero-stack-scroll')) {
   const sc = s.querySelector('.sc'), pages = [...s.querySelectorAll('article')], [up, down] = s.querySelectorAll('.count button'), said = s.querySelector('.far'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let due = 0, now = 0, goal = null;
   pages.forEach((p, i) => p.style.setProperty('--n', i));

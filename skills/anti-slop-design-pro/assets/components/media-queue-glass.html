@@ -47,7 +47,7 @@ picture: one to a pane; the light in the room is the same picture, enlarged and 
     <div class="do"><button class="a" type="button" aria-label="Earlier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12l6.5 6.5"/></svg></button><button class="z" type="button" aria-label="Later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></button><button class="n" type="button">Play it next</button></div></div>
   <span class="sr" role="status"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 // A sample evening. Name, seconds, picture. The first one is on; its seconds are what is left of it.
 const ALL = [['Cove', 134, 'pictures/place-24.webp', 'A cove with green water between cliffs'], ['Red valley', 247, 'pictures/place-14.webp', 'Red desert under dark rock'], ['Coneflower', 188, 'pictures/green-4.webp', 'One pink flower against soft green'], ['Low cloud', 305, 'pictures/place-23.webp', 'Cloud in an autumn forest'], ['Lights on', 226, 'pictures/city-2.webp', 'A city at dusk under purple cloud'], ['First snow', 271, 'pictures/place-18.webp', 'A snowed-in road between firs']];
 const mm = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;

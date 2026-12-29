@@ -45,7 +45,7 @@ picture: made-5.webp, with the outline of the chair kept beside it
     <h2>Moss</h2><p class="fact"><b>23%</b> of the light comes back off it. It holds a sunny room and calms it.</p>
     <div class="low"><fieldset class="cans"><legend>Wall colour</legend></fieldset><fieldset class="sun"><legend>Light</legend><label><input type="radio" name="feature-colour-room-l" value="0" checked>Morning</label><label><input type="radio" name="feature-colour-room-l" value="1">Noon</label><label><input type="radio" name="feature-colour-room-l" value="2">Lamp</label></fieldset></div><span class="sr" role="status"></span></div>
 </section>
-<script type="module">
+<script type="module" async>
 /* Name, colour (light, strength, hue) and whether the words on it are dark. */
 const PAINTS = [['Moss', '.6 .1 140'], ['Clay', '.62 .135 42'], ['Butter', '.9 .1 95', 1], ['Rose', '.8 .085 10', 1], ['Pool', '.72 .1 215', 1], ['Ink', '.33 .085 262'], ['Plum', '.4 .11 345'], ['Chalk', '.95 .012 90', 1]], WHEN = ['in the morning', 'at noon', 'by one lamp'];
 for (const s of document.querySelectorAll('.c-feature-colour-room')) {

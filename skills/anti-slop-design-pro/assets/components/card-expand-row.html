@@ -35,7 +35,7 @@ picture: one for each, with its subject near the middle
 @media (prefers-reduced-motion:reduce){.c-card-expand-row :is(article,img,.w,.d,.k){transition:none!important}}
 </style>
 <section class="c-card-expand-row" aria-label="Five Saturdays at the workshop, a sample programme"><div class="r"></div><span class="sr" role="status"></span></section>
-<script type="module">
+<script type="module" async>
 const ALL = [['Turn a bowl', 'Ash on the lathe, from square to round. You take it home wet and it finishes drying on your shelf.', 'pictures/work-1.webp', 'Two hands hold calipers to a turned piece of wood', 74, 3], ['Bake four loaves', 'One dough in the morning, four shapes by three o’clock, and lunch out of the first.', 'pictures/food-2.webp', 'Loaves and rolls on a dark floured table, one in a paper bag', 58, 5], ['Print a leaf', 'Ink it, lay it down, press it with your hands. Bring leaves, or take ours.', 'pictures/green-2.webp', 'Long pleated green leaves close together', 46, 6], ['One roll of film', 'Thirty-six pictures and no screen to check them on. We develop yours before you leave.', 'pictures/made-2.webp', 'A small old camera on dark planks', 82, 2], ['Soup for twenty', 'The pot, the order, and what to do when it needs something. Then nineteen others come.', 'pictures/food-6.webp', 'A white bowl of tomato soup with bread beside it', 39, 8]];
 for (const s of document.querySelectorAll('.c-card-expand-row')) {
   const r = s.querySelector('.r'), sr = s.querySelector('.sr'), sat = new Date(); sat.setHours(12, 0, 0, 0); sat.setDate(sat.getDate() + ((6 - sat.getDay() + 7) % 7 || 7)); let at = 0, wait, held = false;

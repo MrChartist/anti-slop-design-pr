@@ -29,7 +29,7 @@ picture: a film, sixteen seconds; everything in the menu truly works on it
 </style>
 <div class="c-drop-nested-slide"><div class="k"><video src="pictures/earth.mp4" poster="pictures/earth.webp" muted loop playsinline preload="metadata" aria-label="Clouds and sea passing below, filmed from orbit"></video><p class="cap" aria-live="off"></p>
   <div class="bar"><button type="button" class="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="st" d="M8 5.5v13l10.5-6.5z"/><path class="go" d="M8.5 6v12M15.5 6v12" stroke-width="4"/></svg></button><div class="tl"><i></i></div><button type="button" class="set" aria-label="Settings" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button></div><div class="pane shut"></div></div></div>
-<script type="module">
+<script type="module" async>
 const CAP = { None: null, English: ['The Earth, seen from orbit', 'Sixteen seconds at twice the speed'], Svenska: ['Jorden, sedd från omloppsbana', 'Sexton sekunder i dubbel fart'], Français: ['La Terre, vue depuis son orbite', 'Seize secondes à double vitesse'] };
 const SVG = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, IN = SVG('m9 5 7 7-7 7'), OUT = SVG('m15 5-7 7 7 7'), OK = SVG('m5 12.5 5 5L19.5 7');
 // Every room: its name, the one it lies behind, its lines. A line leads on to a room, sets a value, or does a thing.

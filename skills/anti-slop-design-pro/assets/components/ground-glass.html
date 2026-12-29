@@ -24,7 +24,7 @@ picture: poppy-close.webp, or any with two clear colours and a soft ground. With
   <div><h2>Drawn out of the fire</h2><p>Glass rods, pulled by hand, laid side by side. No two bend the light the same way.</p></div>
   <div class="row"><button type="button" class="go">Ask for a sample</button><button type="button" class="stop" aria-label="Stop the movement"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M8.500 6v12M15.500 6v12"/><path class="p" d="M8.500 5.500 18 12l-9.500 6.500z"/></svg></button></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-gglass')) {
   const cv = s.querySelector('canvas'), g = cv.getContext('2d'), img = s.querySelector('img'), pic = document.createElement('canvas'); if (!g) { cv.remove(); continue; }
   let W = 1, H = 1, K = 1, R = 19, hx = -1, hy = 0, pull = 0, ready = false, shade, PAD = 1;

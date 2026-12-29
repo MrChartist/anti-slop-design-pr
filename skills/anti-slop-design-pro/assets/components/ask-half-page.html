@@ -45,7 +45,7 @@ picture: painting.webp, Distant View of Niagara Falls by Thomas Cole, 1830; the 
   <button class="brush" type="button" role="slider" aria-label="Your gift" aria-valuemin="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12 18.500 3.500a1.400 1.400 0 0 1 2 2L12 15M9 12l3 3M9 12c-2.500 0-4 1.500-4.200 4.200-.1 1.500-.8 2.600-1.800 3.300 3.800 1.300 8.500.3 9-4.500"/></svg><b></b></button>
   <div class="slip"><p role="status"></p><fieldset><legend>Your gift</legend></fieldset><button class="go"></button></div>
 </form></section>
-<script type="module">
+<script type="module" async>
 let ids = 0;
 for (const s of document.querySelectorAll('.c-ask-half-page')) {
   const $ = (q) => s.querySelector(q), k = ++ids, goal = +s.dataset.goal, had = +s.dataset.given, max = Math.min(240, goal - had), box = $('.in'), br = $('.brush'), tag = $('.brush b'), say = $('[role=status]'), set = $('fieldset'), go = $('.go'), lang = document.documentElement.lang || undefined, money = (v) => v.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }), pc = (v) => v.toLocaleString(lang, { style: 'percent', maximumFractionDigits: 1 }), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;

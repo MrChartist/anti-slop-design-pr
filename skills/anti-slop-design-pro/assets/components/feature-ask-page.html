@@ -35,7 +35,7 @@ picture: room-2.webp, a pale one with little going on at the left
   <div class="ft"><p>Press an underlined word</p><ul aria-label="Your notes"></ul><button class="take" type="button" hidden>Copy my notes</button></div>
   <div class="note" role="status" hidden><b></b><p></p><button type="button" aria-label="Put the note away"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 const NOTES = [['At fifteen below', 'There is still warmth in air that cold, just less. The pump works harder then, and gives nearer two for one.'], ['Four for one', 'One unit of electricity moves about four units of heat. The other three were outside already, free.'], ['R290', 'It is propane, as in a camping stove. If it ever leaks it hardly warms the climate. It can burn, so it stays outdoors.'], ['35 dB', 'About a whisper, three metres from the box. An old fridge is louder.'], ['Only 35 degrees', 'A whole floor at 35 warms a room as well as a small radiator at 60, and the pump likes it better.']];
 for (const s of document.querySelectorAll('.c-feature-ask-page')) {
   const st = s.querySelector('.st'), marks = [...s.querySelectorAll('mark')], note = s.querySelector('.note'), list = s.querySelector('ul'), head = s.querySelector('.ft>p'), take = s.querySelector('.take'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, kept = []; let at = -1;

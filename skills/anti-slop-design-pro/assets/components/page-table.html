@@ -66,7 +66,7 @@ picture: food-4.webp (a round board seen from above; give its centre and size in
   <section class="crate" aria-labelledby="page-table-crate"><img src="pictures/work-4.webp" alt="A market crate full of leeks, greens and carrots in the sun" loading="lazy"><a href="#page-table-d5" style="--x:32%;--y:17%">Carrots</a><a href="#page-table-d1" style="--x:70%;--y:46%">Leeks</a><a href="#page-table-d4" style="--x:52%;--y:27%">Greens</a><h2 id="page-table-crate">At seven this morning it was still in a crate</h2></section>
   <section class="door" aria-labelledby="page-table-door"><img src="pictures/city-5.webp" alt="A narrow cobbled lane between brick houses, with a gas lamp" loading="lazy"><div><h2 id="page-table-door">Mind your head</h2><p>11 Lamp Lane. The green door past the second lamp, one metre sixty high. The room behind it is not.</p><p>Tuesday to Sunday, from half past five. The last table sits down at half past nine.</p><small>A made-up restaurant, to show the page. <a href="#/post">hello@example.com</a></small></div></section>
 </div>
-<script type="module">
+<script type="module" async>
 // Your room: [seats, where it stands]. Then the times people can sit down, and which of those tables are taken already.
 const ROOM = [[2, 'by the window'], [2, 'beside the stove'], [2, 'under the stairs'], [4, 'by the wall'], [4, 'in the middle'], [6, 'at the long table']], HOURS = [['17:30', []], ['18:00', [0]], ['18:30', [0, 3]], ['19:00', [0, 1, 2, 3, 4, 5]], ['19:30', [0, 1, 3]], ['20:00', [0, 1, 2, 4, 5]], ['20:30', [1, 2, 5]], ['21:00', [2, 3, 5]], ['21:30', [0, 5]]];
 // The menu: [course, name, euros, what is in it]. After a colon: what kind of thing it is. A ~ in front means it can be left off.

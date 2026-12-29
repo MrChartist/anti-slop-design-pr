@@ -58,7 +58,7 @@ picture: city-5.webp; it needs a lamp, and somewhere for its light to fall
     <div><h2 id="page-contact-way">The gate with the lamp</h2><fieldset aria-label="How are you coming?"></fieldset><p></p></div></section>
   <dl aria-label="Hours"></dl>
 </div>
-<script type="module">
+<script type="module" async>
 // Opening hours by day (0 is Sunday), and the numbers. Everything on the page follows from these.
 const OPEN = [null, [8, 18], [8, 18], [8, 18], [8, 18], [8, 18], [9, 13]], DESK = '0113 496 0140', NIGHT = '0113 496 0199', BILLS = '0113 496 0160', DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const hm = (d) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), isOpen = (d) => { const o = OPEN[d.getDay()], h = d.getHours() + d.getMinutes() / 60; return !!o && h >= o[0] && h < o[1]; };

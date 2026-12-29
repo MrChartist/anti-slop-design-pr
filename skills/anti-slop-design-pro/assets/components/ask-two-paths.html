@@ -35,7 +35,7 @@ picture: two of your own that can meet in a line; here a cove, and the kelp that
   <div class="way b"><h2>Under</h2><div class="do"><p>A mask, a guide and forty minutes in the kelp, €48.</p><button type="button" aria-pressed="false">Take a mask</button></div></div>
   <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
 </section>
-<script type="module">
+<script type="module" async>
 const PATHS = [['Take a kayak', 'Yours is the red one. Be at the slip at ten, in shoes that can get wet.', 'Kayak kept: two hours, €35.'], ['Take a mask', 'The water is twelve degrees. The suits are warm, and tea waits on the rocks.', 'Mask kept: forty minutes with a guide, €48.']];
 for (const s of document.querySelectorAll('.c-ask-two-paths')) {
   const $ = (q) => s.querySelector(q), under = $('.under'), over = $('.over'), pics = [...s.querySelectorAll('img')], ways = [...s.querySelectorAll('.way')], buttons = [...s.querySelectorAll('button')], notes = [...s.querySelectorAll('p')], first = notes.map((p) => p.textContent), lines = [...s.querySelectorAll('.line path')], calm = matchMedia('(prefers-reduced-motion:reduce)');

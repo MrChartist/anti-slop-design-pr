@@ -51,7 +51,7 @@ picture: work-2.webp, the whole ground, with the form on frosted glass over it
     <button class="go">Book the slot</button>
   </div>
 </form>
-<script type="module">
+<script type="module" async>
 for (const f of document.querySelectorAll('.c-form')) {
   const check = (i) => { const v = i.validity, msg = v.valid ? '' : v.valueMissing ? i.dataset.need : i.dataset.wrong || i.validationMessage, box = i.closest('.f'); box.querySelector('.err').textContent = msg; box.classList.toggle('bad', !!msg); i.setAttribute('aria-invalid', String(!!msg)); return !msg; };
   // Judge a field when it is left with something in it; forgive it on the very next keystroke that fixes it.

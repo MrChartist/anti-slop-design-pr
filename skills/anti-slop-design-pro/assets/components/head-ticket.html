@@ -46,7 +46,7 @@ picture: a thing cut out of its background, to lie across the ticket
   </header>
   <div class="more"><p><b>Three partitas, no break.</b> The lamp goes out with the last note, so wait for your eyes.</p><p><b>Come by the river path.</b> The door is at the water's side and it sticks.</p></div>
 </section>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-head-ticket')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), main = $('.main>div'), stub = $('.stub'), slip = $('.stub>div'), left = $('.left'), btn = $('button'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let seats = 11, off = false, hold = null, x = 0, y = 0, going;

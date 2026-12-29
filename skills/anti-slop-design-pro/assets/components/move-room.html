@@ -32,7 +32,7 @@ picture: green-3.webp behind, a small one for each stop
     <li data-m="60"><button type="button" class="grip"></button><img src="pictures/thing-4.webp" alt=""><div><b>Village museum</b><span>1 h</span></div><button type="button" class="swap"></button></li>
   </ol></div><p class="live" role="status"></p>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-mroom')) {
   const ol = s.querySelector('ol'), live = s.querySelector('.live'), cut = s.querySelector('.cut'), calm = matchMedia('(prefers-reduced-motion:reduce)'), rows = [...ol.children], S = new Map(rows.map((e) => [e, { y: 0, v: 0 }])); let raf = 0, last = 0, drag = null;
   const name = (e) => e.querySelector('b').textContent, order = () => [...ol.children], put = (e, o) => { e.style.transform = o.y ? `translateY(${o.y.toFixed(2)}px)` : ''; };

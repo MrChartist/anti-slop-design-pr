@@ -40,7 +40,7 @@ picture: the rooms themselves, so that nobody has to read their names
       <div class="set"><p>Warmth<small></small></p><button type="button" aria-label="Half a degree cooler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output></output><button type="button" aria-label="Half a degree warmer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div>
       <div class="doors"></div><button class="all" type="button"></button></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // Sample house: light in percent, watts of the lamps in the room at full light, warmth wanted and warmth measured.
 const ROOMS = [['Study', 70, 60, 20, 20.5, 'pictures/room-6.webp', 'A desk by corner windows over the city'], ['Kitchen', 85, 90, 19.5, 20, 'pictures/room-4.webp', 'A white kitchen with a sink under the window'], ['Bedroom', 40, 40, 17.5, 18, 'pictures/room-3.webp', 'A timber bedroom with the lamps on'], ['Garden room', 0, 50, 16, 16.5, 'pictures/room-5.webp', 'A bench by the window, looking out to sea']], DOORS = [['Front door', true], ['Back door', false]], NIGHT = 17, deg = (n) => `${n.toFixed(1)}°`;
 document.querySelectorAll('.c-dash-home').forEach((s, nth) => {

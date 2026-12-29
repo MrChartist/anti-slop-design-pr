@@ -48,7 +48,7 @@ picture: your own, wide, dark along the bottom
     </div>
   </div>
 </article>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-head-article')) {
   const run = s.querySelector('.run'), top = s.querySelector('.top'), text = s.querySelector('.words'), left = s.querySelector('.left'), save = s.querySelector('[aria-pressed]');
   const words = text.textContent.trim().split(/\s+/).length, SPEED = 230, all = Math.ceil(words / SPEED);

@@ -47,7 +47,7 @@ picture: laptop-1.webp, the open underside; the worn part and the new one are cu
   <button class="ba od" type="button" tabindex="-1" aria-label="The old memory"><i></i><b>Old, 8 GB</b></button><div class="di"></div><button class="ba nw" type="button" tabindex="-1" aria-label="The new memory"><i></i><b>New, 32 GB</b></button>
   <button class="lid metal" type="button" tabindex="-1" aria-label="The lid"><span>Any screwdriver<br>will do</span></button></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-feature-repair')) {
   const TURN = 2.5, $ = (q) => s.querySelector(q), box = $('.in'), ta = $('.ta'), lid = $('.lid'), od = $('.od'), nw = $('.nw'), di = $('.di'), go = $('.go'), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, AT = [[1.75, 4.3], [40.45, 4.3], [1.75, 21.2], [40.45, 21.2]], CO = ['top left', 'top right', 'bottom left', 'bottom right'];
   let step = 0, t0 = 0; // 0 screws out, 1 lid off, 2 old out, 3 new in, 4 lid on, 5 screws in, 6 mended

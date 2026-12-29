@@ -45,7 +45,7 @@ picture: your own film and one still from it, very wide
   <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 19.5 12 7 19.5z"/></svg>Play the film</button>
   <div class="deck" role="group" aria-label="Film"><button class="hold" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg></button><span class="line"><input type="range" min="0" max="16" step=".1" value="0" aria-label="Where in the film"></span><output>0:00</output><button class="shut" type="button" aria-label="Close the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div>
 </div></header>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-head-film')) {
   const $ = (q) => s.querySelector(q), root = $('.in'), film = $('video'), play = $('.play'), hold = $('.hold'), seek = $('input'), h = $('h2'), out = $('output'); let open = false;
   h.innerHTML = [...h.ariaLabel].map((c, i) => `<span aria-hidden="true" style="--i:${i}">${c}</span>`).join('');

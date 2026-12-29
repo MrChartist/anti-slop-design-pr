@@ -47,7 +47,7 @@ keys: arrows on the slider walk, Enter on the button walks it all, then the link
     <div class="foot"><a href="#/repairs">Repairs</a><a href="#/prices">Prices</a><a href="#/parking">Parking</a><a href="#/late">I will be late</a><a href="#/privacy">Privacy</a><p></p></div>
   </div>
 </footer>
-<script type="module">
+<script type="module" async>
 /* The town, in metres divided by five. Every street here is real to the walk: change the way and the directions with it. */
 const WAY = [[35, 53], [35, 48], [55, 48], [55, 23], [80, 23], [80, 21.5]], SAY = ['Out of the station and turn right', 'Along the park, then left at the last tree', 'Up as far as the pump, then right', 'We are the coloured one. Ring, it is open', 'You are here. Come in'];
 const XS = [-30, -14, 0, 14, 28.5, 42, 55, 72, 87, 102, 118, 134], YS = [-26, -13, 0, 11, 23, 36.5, 48, 60], GAP = 2.5, T = -.35, cx = Math.cos(T), sx = Math.sin(T), P = (x, y, z = 0) => [x * cx - y * sx, (x * sx + y * cx) * .62 - z], pts = (l) => l.map((p) => P(...p).map((v) => v.toFixed(2)).join()).join(' ');

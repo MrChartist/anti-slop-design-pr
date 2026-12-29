@@ -36,7 +36,7 @@ picture: work-3.webp, a desk from above
     <div class="face back" inert><button type="button" aria-label="Turn the card back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.5-5.8L20 8.5M20 4v4.500h-4.5M20 12a8 8 0 0 1-13.5 5.8L4 15.5M4 20v-4.5h4.500"/></svg></button><p class="what" style="margin:0">Where to look</p><span></span><nav class="places" aria-label="Places"><a href="#/what-it-costs">What it costs</a><a href="#/how-long">How long it takes</a><a href="#/sworn">Sworn papers</a><a href="#/send">Send me a text</a><a href="#/before">Work so far</a><a href="#/privacy">Who reads it</a></nav></div>
   </div></div></div><div class="low"><p role="status"></p></div></div>
 </footer>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-foot-card')) {
   const $ = (q) => s.querySelector(q), card = $('.card'), front = $('.front'), back = $('.back'), say = $('.low p'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const now = new Date(), h = now.getHours() + now.getMinutes() / 60, d = now.getDay(), work = d > 0 && d < 6; $('.is').textContent = work && h >= 9 && h < 16 ? 'I pick up until 16:00' : `I pick up again ${work && h < 9 ? 'today' : d > 4 || !d ? (d === 0 ? 'tomorrow' : 'on Monday') : 'tomorrow'} at 9:00`;

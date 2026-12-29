@@ -28,7 +28,7 @@ picture: sky-2.webp; anything soft and full of colour will bend well in the glas
 </style>
 <section class="c-clock-lens" aria-label="Clock"><div class="view main"><img src="pictures/sky-2.webp" alt=""><div class="t" role="timer"><span></span><span class="dot">:</span><span></span></div><div class="fine" aria-hidden="true"><i></i><b></b></div></div>
   <div class="lens" role="slider" tabindex="0" aria-label="The lens" aria-valuemin="0" aria-valuemax="60"><div class="glass"></div><div class="glass"></div></div></section>
-<script type="module">
+<script type="module" async>
 const two = (n) => String(n).padStart(2, '0'), ONE = 864e5, BIG = 1.62, RIM = .8;
 for (const s of document.querySelectorAll('.c-clock-lens')) {
   const main = s.querySelector('.main'), lens = s.querySelector('.lens'), glass = [...s.querySelectorAll('.glass')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let W = 0, H = 0, x = null, v = 0, y = 0, held = null, left = 0, seen = false, raf = 0, last = 0, told = '';

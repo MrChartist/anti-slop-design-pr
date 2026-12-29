@@ -35,7 +35,7 @@ picture: one for each card
   <div class="right"><div class="pile" tabindex="0" role="group" aria-label="Six places. Right arrow keeps, left arrow passes"></div>
     <div class="do"><button type="button" class="no">Leave it</button><button type="button" class="undo" disabled>Back</button><button type="button" class="spread" aria-pressed="false">Fan</button><button type="button" class="yes">Keep it</button></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 const ALL = [['The stone arch', 'Flat, two kilometres', 'pictures/place-12.webp'], ['The long sand', 'Hot, twenty-three', 'pictures/place-14.webp'], ['The green cove', 'Bring something to swim in', 'pictures/place-24.webp'], ['The winding road', 'Down is quicker than up', 'pictures/place-17.webp'], ['The village roofs', 'Coffee half way', 'pictures/place-21.webp'], ['Two lakes in one', 'Best at dusk', 'pictures/place-7.webp']];
 for (const s of document.querySelectorAll('.c-card-stack')) {
   const $ = (q) => s.querySelector(q), pile = $('.pile'), say = $('.say p'), calm = matchMedia('(prefers-reduced-motion:reduce)'), said = []; let deck = ALL.map((_, i) => i), held = null;

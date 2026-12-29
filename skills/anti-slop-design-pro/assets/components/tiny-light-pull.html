@@ -34,7 +34,7 @@ scene: a pleated lamp over a page
   <svg class="chain" aria-hidden="true"><path class="ln" fill="none" stroke-width="1.4" style="stroke:oklch(from var(--accent) .6 .08 80)"/><g class="bd"></g><g class="tip"><path d="M-7 5C-7 -3 -3 -6 0 -6S7 -3 7 5L9 21C9 27 5 30 0 30S-9 27 -9 21Z" fill="url(#tiny-light-pull-b)"/><path d="M-4 3L-5 21" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></g></svg>
   <button class="grip" type="button" role="switch" aria-checked="false" aria-label="Reading light"></button>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-tiny-light-pull')) {
   const $ = (q) => s.querySelector(q), grip = $('.grip'), day = $('.day'), lamp = $('.lamp'), ln = $('.ln'), tip = $('.tip'), calm = matchMedia('(prefers-reduced-motion:reduce)'), cl = (x, a, b) => Math.max(a, Math.min(b, x)), N = 18;
   { let p = 'M62 72Q110 79 158 72L200 176Q110 194 20 176Z', f = ''; s.querySelectorAll('.sh').forEach((e) => e.setAttribute('d', p)); for (let i = 1; i < 22; i++) { const t = i / 22, x = 62 + 96 * t, X = 20 + 180 * t, q = 4 * t * (1 - t); f += `M${x.toFixed(1)} ${(72 + q * 3.5).toFixed(1)}L${X.toFixed(1)} ${(176 + q * 9).toFixed(1)}`; } $('.fold').setAttribute('d', f); }

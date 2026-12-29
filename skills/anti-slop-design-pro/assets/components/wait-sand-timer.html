@@ -25,7 +25,7 @@ scene: a glass in a brass fork, drawn. The first try ends in silence, the second
   <div class="say"><div class="top"><h2></h2><p></p></div><div class="row"><button type="button" class="go"></button></div></div>
   <button type="button" class="glass" aria-label="The sand glass: turn it over"><canvas aria-hidden="true"></canvas></button><span class="vh" role="status"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const X = 47, Y = 111, MX = 23, MY = 55, RATE = 30, FULL = 450, D8 = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
 // Half the width of the glass at every height: two round bulbs, a funnel no flatter than sand can run down, one grain wide in the middle

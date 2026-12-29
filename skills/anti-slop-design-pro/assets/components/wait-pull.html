@@ -44,7 +44,7 @@ picture: your own, wide; the list floats to one side of it
       <ul tabindex="0" aria-label="Sightings"><li>Great crested grebe<time>16:40</time><span>Two, diving by the reeds</span></li><li>Grey heron<time>15:05</time><span>Standing on the old post</span></li><li>Kingfisher<time>13:50</time><span>One pass, heading upstream</span></li><li>Tufted duck<time>11:20</time><span>Seven, asleep in a row</span></li><li>Osprey<time>09:15</time><span>Took a fish, flew east</span></li><li>Coot<time>08:02</time><span>Building, noisily</span></li></ul></div>
   </div>
 </div></section>
-<script type="module">
+<script type="module" async>
 const MORE = [['Cormorant', 'Drying its wings on the jetty'], ['Red kite', 'High over the far shore'], ['Little egret', 'In the shallows, very white'], ['Swallows', 'Low over the water, dozens'], ['Otter', 'Not a bird. Written down anyway.']];
 for (const r of document.querySelectorAll('.c-wait-pull')) {
   const $ = (q) => r.querySelector(q), well = $('.well'), ul = $('ul'), line = $('.why span'), when = $('.when'), LINE = 64, lang = document.documentElement.lang || undefined; let from = null, y = 0, busy = false, n = 0;

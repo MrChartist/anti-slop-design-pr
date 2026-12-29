@@ -24,7 +24,7 @@ picture: room-3.webp
 @media (prefers-reduced-motion:reduce){.c-seg7 :is(polygon,circle){transition:none}}
 </style>
 <div class="c-seg7"><div class="room"><img src="pictures/room-3.webp" alt="A timber bedroom at night with both lamps lit"><div class="case"><div class="glass"><svg viewBox="0 0 330 100" role="img"></svg><p aria-hidden="true"></p></div></div></div></div>
-<script type="module">
+<script type="module" async>
 // A digit is seven bars; this is which ones are lit for each.
 const LIT = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'], T = 10;
 const flat = (y) => `${6 + T / 2},${y} ${6 + T},${y - T / 2} ${54 - T},${y - T / 2} ${54 - T / 2},${y} ${54 - T},${y + T / 2} ${6 + T},${y + T / 2}`, tall = (x, y) => `${x},${y + 2} ${x + T / 2},${y + T / 2 + 2} ${x + T / 2},${y + 40 - T / 2} ${x},${y + 40} ${x - T / 2},${y + 40 - T / 2} ${x - T / 2},${y + T / 2 + 2}`;

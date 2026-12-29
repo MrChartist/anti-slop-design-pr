@@ -44,7 +44,7 @@ scene: the front of a radio, drawn; the static is made while you turn
   <div class="win"><div class="scale" aria-hidden="true"></div><div class="talk"><h3></h3><p role="status"></p></div><canvas width="230" height="76" aria-hidden="true"></canvas><i class="needle"></i><input type="range" min="0" max="100" step=".1" aria-label="Find your station"><textarea aria-label="Your message" maxlength="600" hidden></textarea><i class="rim"></i></div>
   <div class="low"><h2 id="ask-radio-dial-h">Turn until it is about you</h2><button class="alt" type="button" hidden>Back to the dial</button><button class="go"></button><div class="knob" aria-hidden="true"><i></i></div></div>
 </form></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-ask-radio-dial')) {
   // where on the dial, what it is about, who reads it, what the button says
   const ON = [[12, 'Something came broken', 'The packing table reads this one, and answers the same day.', 'Tell them'], [38, 'You need it by a date', 'Say the day. We say yes or no by noon tomorrow.', 'Say the day'], [64, 'You make things too', 'Two of us read this on Fridays, with coffee, and write back at length.', 'Write to us'], [90, 'You only want to say hello', 'Goes to everybody. It gets pinned up over the sink.', 'Say hello']];

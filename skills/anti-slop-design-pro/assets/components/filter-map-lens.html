@@ -36,7 +36,7 @@ scene: a drawn town with a river, a park and two ages of street
 </style>
 <section class="c-filter-map-lens" aria-labelledby="filter-map-lens-h"><div class="in"><div class="town"><svg aria-hidden="true"></svg><div class="glass" tabindex="0" role="group" aria-label="Looking glass over the town. Arrow keys move it, plus and minus change its size"><div class="cast"></div><div class="see"><svg aria-hidden="true"></svg></div><div class="rim"></div><div class="grip" tabindex="0" role="slider" aria-label="How far around"></div></div></div>
   <div class="side"><h2 id="filter-map-lens-h"></h2><p role="status"></p><ul></ul></div></div></section>
-<script type="module">
+<script type="module" async>
 // name, what it is, across, down. The drawing is 1100 by 640 and one unit is one metre.
 const PLACES = [['Quay Lane Bakery', 'Bread from six', 306, 262], ['The Boathouse', 'Soup and beer', 238, 372], ['Orchard Books', 'Tea at the back', 420, 214], ['Mill Coffee', 'Standing only', 352, 330], ['Station Buffet', 'Open late', 640, 108], ['Fennel', 'Eight tables', 486, 300], ['The Pickle Jar', 'Sandwiches', 190, 214], ['Glasshouse Cafe', 'In the park', 540, 432], ['Rosa and Son', 'Ice cream', 402, 436], ['Harbour Grill', 'Fish on Fridays', 118, 470], ['North Wall', 'Pancakes', 300, 118], ['The Long Table', 'Lunch for all', 610, 246], ['Night Bakery', 'From midnight', 268, 548], ['Copper Pot', 'Curry', 706, 322], ['Bridge Kiosk', 'Coffee, papers', 362, 372], ['Upper Deck', 'Toast', 160, 90]], ZOOM = 1.4, MW = 1100, MH = 640;
 const c = (l, ch, h) => `oklch(from var(--accent) ${l} ${ch} ${h})`, rnd = (i) => { const n = Math.sin(i * 57.3 + 11) * 43758.5; return n - Math.floor(n); };

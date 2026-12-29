@@ -37,7 +37,7 @@ picture: the thing itself that was thrown away
 <div class="w"><h2></h2><p></p><button class="stop" type="button" aria-pressed="false">Stop time</button></div>
 <div class="cap"><p><b>The red tower</b>April, on the way north. 4.1 MB</p><button class="bin" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2h9.2L17.5 7"/></svg>Throw away</button></div>
 <span class="sr" role="status"></span></div></section>
-<script type="module">
+<script type="module" async>
 const TIME = 10000;
 for (const s of document.querySelectorAll('.c-say-undo-ring')) {
   const $ = (q) => s.querySelector(q), arc = $('.t'), h = $('h2'), p = $('.w p'), stop = $('.stop'), undo = $('.undo'), sr = $('.sr'); let left = TIME, still = false, held = false, run = false, last = 0;

@@ -92,7 +92,7 @@ picture: any calm one behind the menu; it only gives the frost something to hold
   </div>
   <div class="tip" popover="manual" aria-hidden="true"></div>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-side')) {
   const nav = s.querySelector('nav'), edge = s.querySelector('.edge'), main = s.querySelector('.main'), tip = s.querySelector('.tip'), size = s.querySelector('.size button'), MIN = 200, MAX = 360, ICONS = 64;
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), css = getComputedStyle(s), small = () => s.clientWidth <= 40 * parseFloat(getComputedStyle(document.documentElement).fontSize);

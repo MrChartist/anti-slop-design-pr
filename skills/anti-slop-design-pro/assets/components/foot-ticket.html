@@ -48,7 +48,7 @@ picture: food-5.webp, the counter with the lights low
     <div class="talk"><div class="top"><h2>Keep this, you will need it</h2><p class="say" role="status">All of it on one slip. The address can come by email.</p></div><div class="low"><p>9 Mill Row © <span class="y"></span></p><a href="tel:01632960152">01632 960 152</a></div></div>
   </div>
 </footer>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-foot-ticket')) {
   const $ = (q) => s.querySelector(q), say = $('.say'), form = $('form'), input = $('input'), now = new Date(), two = (n) => String(n).padStart(2, '0'), min = (t) => { const [h, m] = t.split(':'); return h * 60 + +m; };
   $('time').textContent = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(now); $('time').dateTime = now.toISOString(); $('.when span').textContent = `${two(now.getHours())}:${two(now.getMinutes())}`; $('.y').textContent = now.getFullYear();

@@ -29,7 +29,7 @@ keys: Tab to the field, left and right for the colour, up and down for light and
   <div class="field"><canvas width="72" height="60" aria-hidden="true"></canvas><span class="drop"></span><input type="range" class="hue" min="0" max="360" step="1" aria-label="Colour"><input type="range" class="lit" min="26" max="96" step="1" aria-label="Light or dark"></div>
   <span class="ear" role="status"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 // OKLCH to screen colours; what a screen cannot show is brought in by taking colour away, never light.
 const rgb = (L, C, H) => { const h = H * Math.PI / 180; for (let c = C; ; c -= .006) { const a = c * Math.cos(h), b = c * Math.sin(h), l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3, q = [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s]; if (c <= .006 || q.every((x) => x > -.0006 && x < 1.0006)) return q.map((x) => { x = Math.max(0, Math.min(1, x)); return Math.round(255 * (x <= .0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - .055)); }); } };
 const lum = (c) => { const [r, g, b] = c.map((x) => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };

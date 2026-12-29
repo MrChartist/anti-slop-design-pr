@@ -32,7 +32,7 @@ picture: your own, one for each screen
   </div>
   <nav aria-label="Parts"></nav>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-way-dots')) {
   const page = s.querySelector('.page'), nav = s.querySelector('nav'), parts = [...s.querySelectorAll('section')], calm = matchMedia('(prefers-reduced-motion:reduce)');
   nav.innerHTML = parts.map((p) => `<a href="#${p.id}" aria-label="${p.dataset.name}"><i></i><span aria-hidden="true">${p.dataset.name}</span></a>`).join(''); const dots = [...nav.children];

@@ -48,7 +48,7 @@ picture: a table seen from above, with room for the slip
       <form class="mail" novalidate hidden><label for="shop-slip-m">Where should it go?</label><input id="shop-slip-m" type="email" autocomplete="email" inputmode="email" value="you@example.com"><button class="b main" type="submit">Send</button><button class="b no2" type="button">Never mind</button></form>
       <div class="acts giving" hidden><button class="b main do" type="button"></button><button class="b no2" type="button">Keep everything</button></div></div></div>
 </section>
-<script type="module">
+<script type="module" async>
 // A sample receipt: name, what it is, how many, cents for one. The prices hold TAX per cent; sending costs SEND.
 const GOT = [['Large white mug', 'Holds half a litre', 1, 1450], ['Ruled notebook', '160 pages', 2, 1200], ['Brushed pen', 'Takes any refill', 1, 1900], ['Pencils, a dozen', 'Soft, unpainted', 1, 780]], TAX = 20, SEND = 490, NO = '20481', DAYS = 30;
 // Code 39: nine bars and gaps a figure, three of them wide. It scans.

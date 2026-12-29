@@ -31,7 +31,7 @@ picture: your own, one a chapter, with a calm lower half
   <button class="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="way-section-melt-f" x="-5%" y="-10%" width="110%" height="120%"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 26 -10"/></filter></svg>
 </div>
-<script type="module">
+<script type="module" async>
 const YEAR = [['Winter', 'The road is there. You find it by driving where the trees are not.', 'pictures/place-18.webp', 'A snowed road under white firs'], ['Spring', 'Everything is wet and nobody minds. The tree is always the last to believe it.', 'pictures/green-3.webp', 'A lone tree in mist beside a green field'], ['Summer', 'The hour when the whole field is lit from behind and dinner has to wait.', 'pictures/place-25.webp', 'Ears of wheat against a low sun'], ['Autumn', 'The cloud comes down to look at the colours and stays until noon.', 'pictures/place-23.webp', 'Cloud over an orange and green hillside']];
 for (const s of document.querySelectorAll('.c-way-section-melt')) {
   const $ = (q) => s.querySelector(q), page = $('.page'), next = $('.next'), [a, b] = s.querySelectorAll('.melt span'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let now = -1;

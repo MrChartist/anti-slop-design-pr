@@ -39,7 +39,7 @@ picture: room-4.webp, used twice: as it is, and turned down to evening with lamp
 <section class="c-sec-before-hold" aria-labelledby="sec-before-hold-h"><div class="v day"><img src="pictures/room-4.webp" alt="A white kitchen with a deep sink under a bay window, in full daylight"><h2 id="sec-before-hold-h">Noon</h2><p>The sun does the work. You would never know the lamps are there.</p></div>
   <div class="v eve" aria-hidden="true"><img src="pictures/room-4.webp" alt=""><div class="lamp"><img src="pictures/room-4.webp" alt=""></div><h2>Nine</h2><p>Two strips under the cupboards, one behind the sink. Eleven watts, all told.</p></div>
   <button class="go" type="button" aria-pressed="false">Hold for the evening</button><p class="sr" role="status"></p></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-sec-before-hold')) {
   const eve = s.querySelector('.eve'), day = s.querySelector('.day'), go = s.querySelector('.go'), st = s.querySelector('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let r = 0, x = 0, y = 0, full = 1, to = 0, stay = false, down = 0, raf = 0, last = 0, moved = null;
   const draw = () => eve.style.setProperty('--r', `${(r * full).toFixed(1)}px`);

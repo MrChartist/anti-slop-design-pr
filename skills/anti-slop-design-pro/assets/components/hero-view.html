@@ -43,7 +43,7 @@ picture: place-5.webp, place-7.webp, place-1.webp
     <div class="row">Who comes<span><button type="button" data-by="-1" aria-label="One fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output>2 people</output><button type="button" data-by="1" aria-label="One more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></span></div>
     <button class="go">Keep it, €540</button></form></div>
 </section>
-<script type="module">
+<script type="module" async>
 const HOUSE = [['The boathouse is free', 'One room over the water, a stove, and a ladder down from the bed.', 180, 2], ['The far shore, at dusk', 'Reached by boat only. The boat is yours for the three nights.', 210, 4], ['Wake up by the canoes', 'Two red canoes at the door, and the lake to yourselves until ten.', 150, 6]];
 for (const s of document.querySelectorAll('.c-view')) {
   const im = [...s.querySelectorAll('.sky img')], out = s.querySelector('output'), go = s.querySelector('.go'), val = (n) => s.querySelector(`[name=${n}]:checked`); let n = 2, kept = false;

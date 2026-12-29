@@ -29,7 +29,7 @@ picture: earth.mp4 (0.8 MB, no sound) and earth.webp, which stands there before,
   <div class="deck"><p class="state"><button type="button" class="hold" aria-label="Play the film"><svg class="ring" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.500" pathLength="100"/><circle cx="17" cy="17" r="15.500" pathLength="100"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M8.500 6v12M15.500 6v12"/><path class="p" d="M8.500 5.500 18 12l-9.500 6.500z"/></svg></button><span role="status"></span></p>
     <fieldset><legend>Try it as if</legend><label><input type="radio" name="ground-loop" value="ok" checked>It may play</label><label><input type="radio" name="ground-loop" value="save">Saving data</label><label><input type="radio" name="ground-loop" value="calm">Less motion</label></fieldset></div>
 </section>
-<script type="module">
+<script type="module" async>
 const WHY = { ok: 'Playing. No sound.', off: 'Stopped, by you.', save: 'Held back to save your data. Press if you want it: 0.8 MB.', calm: 'Your device asks for less movement, so this is a still.', no: 'This browser would not start it alone. Press to play.', gone: 'The film did not come. The picture stays.' };
 for (const s of document.querySelectorAll('.c-gloop')) {
   const v = s.querySelector('video'), b = s.querySelector('.hold'), say = s.querySelector('.state span'); let why = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'calm' : navigator.connection?.saveData ? 'save' : 'ok', seen = false, raf = 0; v.muted = true;

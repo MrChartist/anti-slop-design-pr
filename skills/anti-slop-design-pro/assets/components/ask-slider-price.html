@@ -47,7 +47,7 @@ scene: a beam on its edge, drawn; it lies level at the true cost
   <div class="bal"><i class="cast"></i><i class="wedge"></i><div class="beam"><div class="bar"></div><div class="nums" aria-hidden="true"></div><div class="w"><svg viewBox="0 0 116 144" aria-hidden="true"></svg></div></div><input type="range" step="1" aria-label="What you pay"></div>
   <div class="foot"><p role="status"></p><button class="go"></button></div>
 </form></section>
-<script type="module">
+<script type="module" async>
 let ids = 0;
 for (const s of document.querySelectorAll('.c-ask-slider-price')) {
   const $ = (q) => s.querySelector(q), r = $('input'), box = $('.in'), beam = $('.beam'), say = $('[role=status]'), cost = +s.dataset.cost, lo = +s.dataset.from, hi = +s.dataset.to, lang = document.documentElement.lang || undefined, money = (v) => v.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, g = `ask-slider-price-${++ids}`;

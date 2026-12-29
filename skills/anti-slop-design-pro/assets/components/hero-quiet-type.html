@@ -33,7 +33,7 @@ scene: white paper, one light
   <h2 aria-label="Feel this."><span>Feel</span><span>this.</span></h2>
   <div class="foot"><p>Cotton, 600 grams, pressed by hand. A screen can only show you where the light goes.</p><a href="#/sheet">Post me one sheet</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-hero-quiet-type')) {
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let x = calm ? .16 : -.15, y = calm ? .06 : .3, tx = .3, ty = .04, raf = 0, last = 0, own = false, spots = [];
   for (const l of s.querySelectorAll('h2>span')) l.innerHTML = [...l.textContent].map((c) => `<b aria-hidden="true">${c}</b>`).join(''); const bits = [...s.querySelectorAll('h2 b')], a = s.querySelector('.foot a');

@@ -45,7 +45,7 @@ scene: a painted brick wall at night, lit only by the tube
   <div class="wrap"><button class="sign" type="button" aria-pressed="false" aria-label="The open sign"><svg class="shade" viewBox="0 0 640 300" aria-hidden="true"><use href="#btn-neon-t"/></svg><svg class="tube" viewBox="0 0 640 300" aria-hidden="true"><use href="#btn-neon-t"/></svg><svg class="haze" viewBox="0 0 640 300" aria-hidden="true"><use href="#btn-neon-t"/></svg><svg class="gas" viewBox="0 0 640 300" aria-hidden="true"><use href="#btn-neon-t"/></svg><svg class="hot" viewBox="0 0 640 300" aria-hidden="true"><use href="#btn-neon-t"/></svg><svg class="wet" viewBox="0 0 640 300" aria-hidden="true"><use href="#btn-neon-t"/></svg><svg class="clip" viewBox="0 0 640 300" aria-hidden="true"><path d="M98 98H114M98 202H114M198 226H214M250 98H266M404 100H420M510 180H526M602 180H618"/></svg></button></div>
   <div class="say"><h2 id="btn-neon-h">Soup until two</h2><p role="status">Dark. Press the sign to open.</p></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-neon')) {
   s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
   const b = s.querySelector('.sign'), say = s.querySelector('p');

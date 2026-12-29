@@ -55,7 +55,7 @@ picture: made-8.webp; it needs a plain wall above the thing for the words
   <section class="bad"><h2>What going wrong costs</h2><dl><div><dt>A flat tyre, a loose chain</dt><dd>€0</dd></div><div><dt>Stopping the month card, any day</dt><dd>€0</dd></div><div><dt>Stolen while it was locked</dt><dd>€0</dd></div><div><dt>Not back by midnight</dt><dd>€12</dd></div><div><dt>Stolen while it was not locked</dt><dd>€180</dd></div></dl></section>
   <footer><span>Prices with tax, in euros</span><a href="#/help">hello@example.com</a></footer>
 </div>
-<script type="module">
+<script type="module" async>
 // Your prices. A month is 52/12 weeks. cost(rides a week, minutes each) gives euros a month, or Infinity when that way does not allow it.
 const W = 52 / 12, OWN = (600 + 60) / 48 + 120 / 12, paid = (r, m) => Math.max(0, r - (m <= 20 ? 2 : 0));
 const WAYS = [

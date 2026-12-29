@@ -45,7 +45,7 @@ set: data-zone is the time zone of the place; data-now="2027-01-05T14:20" shows 
     </svg></div>
     <div class="by"><fieldset><legend class="sr">From the station</legend></fieldset><p role="status"></p><div class="ad"><span>9 Dock Street,<br>blue door</span><button type="button">Copy address</button></div></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* Sunday first, in minutes from midnight; null is a day off. Metres are from the station to the door; the bus goes at these minutes, rides, and leaves a little to walk. */
 const HOURS = [[540, 780], null, [480, 1080], [480, 1080], [480, 1080], [480, 1260], [540, 960]], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], WAYS = [['On foot', 1100, 80, 'Through the park, 1.1 km.'], ['By bicycle', 1500, 250, 'Along the canal, 1.5 km, flat.'], ['By bus', { at: [5, 20, 35, 50], ride: 4, walk: 1 }]], ADDRESS = '9 Dock Street';
 const say = (m) => `${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, '0')}`, word = (m) => (m % 60 ? say(m) : ['midnight', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'noon'][m / 60 > 12 ? m / 60 - 12 : m / 60]);

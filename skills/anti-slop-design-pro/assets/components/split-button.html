@@ -82,7 +82,7 @@ keys: Down on either half opens it; arrows, Home, End and letters move; Enter ch
     <button type="button" role="menuitemradio" tabindex="-1" aria-disabled="true"><b>Email it</b><small>There is no email address for Rustom</small></button>
   </div>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-split')) {
   const act = s.querySelector('.do'), more = s.querySelector('.more'), menu = s.querySelector('[popover]'), items = [...menu.querySelectorAll('[role=menuitemradio]')], told = s.querySelector('.told'), say = act.querySelector('.say'), key = `split:${s.dataset.key}`;
   const calm = matchMedia('(prefers-reduced-motion:reduce)'), name = (i) => i.querySelector('b').textContent, usable = (i) => i && i.ariaDisabled !== 'true';

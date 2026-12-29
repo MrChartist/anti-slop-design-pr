@@ -26,7 +26,7 @@ picture: poppies.webp and poppies-front.webp, the flowers in front of the word
   <footer><img class="back" src="pictures/poppies.webp" alt="A field of red poppies"><p class="word" aria-hidden="true">In June</p><img class="front" src="pictures/poppies-front.webp" alt="">
     <div class="go"><a class="big" href="#/tell-me">Write to me that morning</a><nav aria-label="Foot of the page"><a href="#/way">The way here</a><a href="#/seeds">Seeds</a><a href="#/last-year">Last year</a><a href="#/privacy">Privacy</a></nav></div></footer>
 </div>
-<script type="module">
+<script type="module" async>
 /* Focus must never sit under the sheet: a link that gets it brings the end of the page. */
 for (const s of document.querySelectorAll('.c-foot-under')) s.querySelector('footer').addEventListener('focusin', () => { const f = s.getBoundingClientRect(); if (f.bottom > innerHeight + 1) scrollBy({ top: f.bottom - innerHeight, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' }); });
 </script>

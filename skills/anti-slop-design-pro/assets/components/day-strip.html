@@ -29,7 +29,7 @@ picture: food-1.webp, the thing people come for
   <div class="see"><img src="pictures/food-1.webp" alt="A coffee in a glass, a wooden spoon beside it"></div>
   <div class="on"><p>Open every day but Monday</p><ul></ul></div>
 </section>
-<script type="module">
+<script type="module" async>
 /* Hours are 0 to 24 by weekday, Sunday first; a day left out is shut. The clock is the shop's, not the visitor's. */
 const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const clock = (h) => { const m = Math.round((h % 1) * 60), n = Math.floor(h); return `${n % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${n % 24 < 12 ? 'am' : 'pm'}`; };

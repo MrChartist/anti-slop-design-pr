@@ -38,7 +38,7 @@ picture: place-7.webp behind; place-1, 2, 5, 8 inside
     <fieldset class="list"><legend><span>Huts</span></legend><label><input type="radio" name="rise-hut" value="0" checked><img src="pictures/place-8.webp" alt=""><span>North Col<small>2,410 m</small></span></label><label><input type="radio" name="rise-hut" value="1"><img src="pictures/place-5.webp" alt=""><span>Boathouse<small>1,490 m</small></span></label><label><input type="radio" name="rise-hut" value="2"><img src="pictures/place-1.webp" alt=""><span>Canoe Dock<small>1,730 m</small></span></label><label><input type="radio" name="rise-hut" value="3"><img src="pictures/place-23.webp" alt=""><span>Fog End<small>980 m</small></span></label></fieldset>
     <div class="main"><div class="pic"><img alt=""><h2></h2></div><div class="week" role="group" aria-label="Nights"></div><p class="sum" role="status"></p></div></div></div>
 </section>
-<script type="module">
+<script type="module" async>
 const HUTS = [['North Col', 'pictures/place-8.webp', [6, 4, 0, 2, 9, 0, 3], 34], ['Boathouse', 'pictures/place-5.webp', [2, 2, 1, 0, 2, 2, 0], 60], ['Canoe Dock', 'pictures/place-1.webp', [8, 5, 5, 3, 0, 1, 6], 28], ['Fog End', 'pictures/place-23.webp', [12, 11, 9, 0, 4, 7, 12], 22]], DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 for (const s of document.querySelectorAll('.c-rise')) {
   const week = s.querySelector('.week'), sum = s.querySelector('.sum'), app = s.querySelector('.app'), calm = matchMedia('(prefers-reduced-motion:reduce)'), kept = HUTS.map(() => new Set()); kept[0].add(0).add(1); let h = 0;

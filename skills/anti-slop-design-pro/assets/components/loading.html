@@ -39,7 +39,7 @@ keys: the region says when it is busy; retry is a button
     <div class="try" role="group" aria-label="Try each state"><button type="button" data-t="ok">Load</button><button type="button" data-t="none">Load nothing</button><button type="button" data-t="bad">Fail</button></div></div>
   <div role="region" aria-label="Orders for the 16:00 truck" aria-live="polite"></div>
 </div></div>
-<script type="module">
+<script type="module" async>
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const rows = (l) => `<ul>${l.map(([n, who, what, state, ok]) => `<li><span class="who" aria-hidden="true">${who[0]}</span><span><b>${n} ${who}</b><small>${what}</small></span><span class="tag${ok ? '' : ' no'}">${state}</span></li>`).join('')}</ul>`;
 const bones = `<ul aria-hidden="true">${[58, 44, 66].map((w, n) => `<li style="--n:${n}"><i class="sq"></i><span><i style="width:${w}%"></i><i></i></span><i style="width:56px"></i></li>`).join('')}</ul>`;

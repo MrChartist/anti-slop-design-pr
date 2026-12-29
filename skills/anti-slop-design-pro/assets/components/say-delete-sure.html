@@ -37,7 +37,7 @@ picture: the first picture out of each thing that would go
 <div class="safe"><button class="keep" type="button">Keep it</button><button class="away" type="button">Put it away for 30 days</button></div>
 <div class="bad"><label for="say-delete-sure-w">To delete it, type “quay”, or hold the button for three seconds.</label><input id="say-delete-sure-w" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="quay"><button class="del" type="button">Hold to delete</button></div></div>
 <div class="end"><ul aria-hidden="true"></ul><h2 tabindex="-1"></h2><p></p><button type="button">Bring it back</button></div><span class="sr" role="status"></span></div></section>
-<script type="module">
+<script type="module" async>
 const HOLD = 3000;
 for (const s of document.querySelectorAll('.c-say-delete-sure')) {
   const $ = (q) => s.querySelector(q), del = $('.del'), inp = $('input'), sr = $('.sr'); inp.id += Math.random().toString(36).slice(2, 6); $('label').htmlFor = inp.id; $('.end ul').innerHTML = [...s.querySelectorAll('.q li img')].map((i) => `<li>${i.outerHTML}</li>`).join(''); let v = 0, down = false, raf = 0, last = 0, typed = false;

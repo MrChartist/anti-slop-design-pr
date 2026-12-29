@@ -44,7 +44,7 @@ picture: vincent, head-1, head-2, head-3, syndics, person-lynch, person-wing
     <li class="p6" style="order:6" data-k="carved"><button type="button" class="cut" style="--w:#8a7b4f;--h:112%;--d:26%"><img width="723" height="1400" src="pictures/head-2.webp" alt=""><span class="say"><b>Gallus, perhaps</b><span>First Roman governor of Egypt, and a poet. Carved about 30 BCE; the name is a good guess.</span></span></button></li>
   </ul>
 </section>
-<script type="module">
+<script type="module" async>
 for (const [k, s] of [...document.querySelectorAll('.c-ppl-grid')].entries()) {
   const ul = s.querySelector('ul'), all = [...ul.children], calm = matchMedia('(prefers-reduced-motion:reduce)'); let order = [...all], kind = '';
   s.querySelectorAll('[type=radio]').forEach((r) => { r.name = `ppl-grid-${k}`; });

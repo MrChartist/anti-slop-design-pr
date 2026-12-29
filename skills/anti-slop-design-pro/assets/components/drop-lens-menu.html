@@ -30,7 +30,7 @@ picture: your own; eight that touch each other, so mix light and dark
 <div class="c-drop-lens-menu"><div class="wall" role="group" aria-label="The wall"></div>
   <div class="lift" aria-hidden="true"></div><div class="menu" role="menu" aria-label="With this picture"></div>
   <p class="hint"><span role="status">Hold a picture</span><button type="button" hidden>Put it back</button></p></div>
-<script type="module">
+<script type="module" async>
 const WALL = [['Sun on cloth', 'pictures/room-2.webp'], ['The butte', 'pictures/place-22.webp'], ['Leaves', 'pictures/green-2.webp'], ['Red wood', 'pictures/place-11.webp'], ['Storm coming in', 'pictures/sky-3.webp'], ['Plate and tomato', 'pictures/food-4.webp'], ['White chair', 'pictures/made-5.webp'], ['The cove', 'pictures/place-24.webp']];
 const PIC = { keep: '<path d="M12 19.500C7 15.500 4 12.700 4 9.300A4.200 4.200 0 0 1 12 7.300a4.200 4.200 0 0 1 8 2c0 3.400-3 6.200-8 10.200Z"/>', grey: '<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16Z" fill="currentColor"/>', first: '<path d="M5 5v14M20 12H9.500M13.500 7.500 9 12l4.500 4.500"/>', off: '<path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.8 12a1.500 1.500 0 0 0 1.500 1.300h6.400a1.500 1.500 0 0 0 1.500-1.300l.8-12"/>' }, svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 for (const s of document.querySelectorAll('.c-drop-lens-menu')) {

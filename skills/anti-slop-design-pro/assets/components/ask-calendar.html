@@ -47,7 +47,7 @@ picture: made-8.webp, a bicycle against a white wall; the block hangs on that wa
   <div class="cal" tabindex="0" role="group" aria-label="Calendar block. Right arrow tears a day off, left arrow puts it back."><div class="pad"></div><div class="bind"></div></div>
   <div class="say"><h2 id="ask-calendar-h">Bring the bike in</h2><p role="status"></p><div class="do"><button class="go" type="button"></button><button class="alt" type="button">Not that day</button></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-ask-calendar')) {
   // data-full: days from today that are taken. data-shut: weekdays nobody is there (0 is Sunday). Put your own diary here.
   const $ = (q) => s.querySelector(q), nums = (v) => (v || '').split(/\s+/).filter(Boolean).map(Number), full = nums(s.dataset.full), shut = nums(s.dataset.shut), lang = document.documentElement.lang || undefined, cal = $('.cal'), say = $('[role=status]'), keep = $('.go'), next = $('.alt'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;

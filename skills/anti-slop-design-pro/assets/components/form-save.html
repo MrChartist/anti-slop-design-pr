@@ -64,7 +64,7 @@ keys: Tab reaches the bar after the last setting; Ctrl or Cmd S saves, Escape in
     <p class="vh" role="status"></p>
   </div>
 </form>
-<script type="module">
+<script type="module" async>
 for (const f of document.querySelectorAll('.c-form-save')) {
   const bar = f.querySelector('.bar'), head = f.querySelector('.what span'), list = f.querySelector('.what small'), idle = f.querySelector('.idle'), live = f.querySelector('[role=status]'), fields = [...f.querySelectorAll('input')];
   const read = () => fields.map((i) => (i.type === 'checkbox' || i.type === 'radio' ? i.checked : i.value.trim()));

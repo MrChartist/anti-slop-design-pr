@@ -40,7 +40,7 @@ picture: the product cut out, standing on nothing
     <div class="many" role="group" aria-label="In your bag" inert><button type="button" data-by="-1" aria-label="One fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><output aria-hidden="true"></output><button type="button" data-by="1" aria-label="One more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div></div>
   <p class="sr" role="status"></p>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-basket')) {
   const $ = (q) => s.querySelector(q), pot = $('.pot'), dock = $('.dock'), slot = $('.slot'), add = $('.add'), many = $('.many'), out = $('output'), say = $('.sr'), MAX = 6, calm = matchMedia('(prefers-reduced-motion:reduce)'); let n = 0;
   const show = () => { const f = s.contains(document.activeElement) && document.activeElement; add.inert = n > 0; many.inert = !n; if (n) out.innerHTML = `${n}<small>in your bag</small>`; $('.cost').textContent = `€${Math.max(1, n) * 64}`; $('[data-by="1"]').ariaDisabled = String(n >= MAX); if (f && f.closest('[inert]')) (n ? $('[data-by="1"]') : add).focus({ preventScroll: true, focusVisible: f.matches(':focus-visible') }); };

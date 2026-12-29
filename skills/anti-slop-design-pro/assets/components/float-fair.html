@@ -55,7 +55,7 @@ picture: your own; it stands for your page
   <button type="button" class="again" hidden>Change your cookie choice</button>
   <span class="sr" role="status"></span>
 </div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-float-fair')) {
   const $ = (s) => r.querySelector(s), ask = $('.ask'), set = $('fieldset'), two = $('.two'), more = $('.more'), save = $('.save'), again = $('.again'), live = $('[role=status]'), [count, keep] = [$('[name=count]'), $('[name=keep]')];
   const choosing = (on) => { set.hidden = save.hidden = !on; more.setAttribute('aria-expanded', on); more.textContent = on ? 'Back to the short question' : 'Choose one by one'; };

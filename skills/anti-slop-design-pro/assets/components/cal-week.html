@@ -43,7 +43,7 @@ picture: work-2.webp
   <header><img src="pictures/work-2.webp" alt="A woodworking shop lit by bench lamps"><div><h2></h2><p>Drag a booking to move it, or its lower edge to lengthen it.</p></div><div class="go"><button type="button" data-by="-1" aria-label="Earlier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6 8.500 12l6 6"/></svg></button><button type="button" data-by="0">Today</button><button type="button" data-by="1" aria-label="Later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div></header>
   <div class="top"></div><div class="body"></div><span class="gone" role="status"></span>
 </div></div>
-<script type="module">
+<script type="module" async>
 // A shared workshop's week, sample bookings: [day from Monday, start in hours, minutes long, what, who, colour]
 const PLAN = [[0, 9, 120, 'Turning', 'Beginners', 1], [0, 17.5, 90, 'Sharpening', 'Open bench', 2], [1, 10, 90, 'Spoon carving', 'Over sixties', 3], [1, 18, 150, 'Evening joinery', 'Full', 1], [2, 8.5, 60, 'Timber delivery', 'Yard gate', 4], [2, 13, 120, 'School visit', 'Year five', 5], [3, 11, 180, 'Open workshop', 'Members', 2], [3, 18.5, 90, 'Sharpening', 'Full', 2], [4, 9.5, 90, 'Turning', 'Two places', 1], [4, 14, 60, 'Saw service', 'No cutting', 4], [5, 10, 180, 'Family morning', 'Bird boxes', 5], [6, 12, 120, 'Repair café', 'Bring it in', 3]];
 const FIRST = 7, SPAN = 14 * 60, two = (n) => String(n).padStart(2, '0'), add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12);

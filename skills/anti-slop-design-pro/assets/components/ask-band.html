@@ -41,7 +41,7 @@ picture: your own, wide, with a quiet side for the words
   <h2>You have sat in it for thirty days.</h2>
   <div class="do"><button class="go" type="button">Keep the chair</button><p role="status">Otherwise we fetch it on Friday, free.</p></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // data-hold is how long it is kept, in seconds; leave it out where nothing runs out.
 for (const s of document.querySelectorAll('.c-ask-band')) {
   const h = s.querySelector('h2'), go = s.querySelector('.go'), say = s.querySelector('[role=status]'), was = [h, go, say].map((e) => e.textContent), hold = +s.dataset.hold || 0; let on = false, end = 0, tick;

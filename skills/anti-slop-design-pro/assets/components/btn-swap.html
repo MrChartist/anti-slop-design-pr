@@ -36,7 +36,7 @@ picture: pale and calm, with the subject low down
   <p role="status">One message a day, half an hour before the sand is widest.</p>
   <button type="button" aria-label="Follow the tide"><span class="roll" aria-hidden="true"></span></button>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-swap')) {
   const b = s.querySelector('button'), roll = s.querySelector('.roll'), say = s.querySelector('p'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let on = false, asks = false, away = false, timer, now = '';
   const spring = getComputedStyle(s).getPropertyValue('--spring').trim() || 'ease-out', move = (el, k, delay, back = 'both') => { const o = { duration: 420, delay, fill: back }; try { return el.animate(k, { ...o, easing: spring }); } catch { return el.animate(k, { ...o, easing: 'ease-out' }); } };

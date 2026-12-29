@@ -49,7 +49,7 @@ picture: jug.webp, which takes any colour; your own product in each of its colou
   <section class="ch size"><canvas width="860" height="877" aria-hidden="true"></canvas><div class="rule"><span>22 cm</span></div><h3>1.2 litres</h3><p>It goes in the door of a fridge, and in the dishwasher.</p></section>
   <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
 </div>
-<script type="module">
+<script type="module" async>
 const GLAZES = [['Rust', .58, .125, 38, 'Iron and ash. It breaks to black where the clay is thin.'], ['Lagoon', .64, .085, 205, 'Copper. The kiln decides how green, and it never decides the same twice.'], ['Mustard', .77, .13, 84, 'The first one we made, and the one we sell out of.'], ['Shell', .9, .025, 50, 'Nearly nothing: clear glaze over pale clay.']];
 for (const s of document.querySelectorAll('.c-nav-buy-bar')) {
   const $ = (q) => s.querySelector(q), $$ = (q) => [...s.querySelectorAll(q)], bar = $('.bar'), links = $$('.chap a'), parts = $$('.ch'), pic = new Image(), dip = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), own = $$('canvas').filter((c) => !c.closest('.three')), three = $$('.three canvas'), key = `nav-buy-bar-${Math.random().toString(36).slice(2, 7)}`; let at = 0, bag = 0;

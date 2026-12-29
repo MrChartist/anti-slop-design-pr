@@ -31,7 +31,7 @@ keys: the edge is a slider, arrows one minute, Page Up and Page Down five; the m
   <p class="end"></p><button class="back" type="button" hidden></button>
   <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
 </section>
-<script type="module">
+<script type="module" async>
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg>', HOLD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.500v16H6zM13.500 4H18v16h-4.500z"/></svg>';
 for (const s of document.querySelectorAll('.c-clock-focus')) {
   const $ = (q) => s.querySelector(q), mid = $('.mid'), disc = $('.disc'), go = $('.go'), back = $('.back'), calm = matchMedia('(prefers-reduced-motion:reduce)');

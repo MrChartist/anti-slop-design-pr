@@ -43,7 +43,7 @@ picture: a white mug on a notebook in morning light
   <div class="say"><h2 id="dat-guess-line-h" role="status">How fast does tea go cold?</h2><p></p></div>
   <div class="pa"><div class="pl"><svg aria-hidden="true"></svg><fieldset class="sl"><legend class="vh">Your guess, every ten minutes</legend></fieldset><span class="hint" aria-hidden="true">Draw on from here</span></div><div class="bt"><button class="go" type="button" aria-disabled="true">Show me</button><button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg>Table</button></div></div>
 </div><div class="tb" hidden></div></section>
-<script type="module">
+<script type="module" async>
 const sheet = (s, get) => { const b = s.querySelector('.as'), t = s.querySelector('.tb'), i = s.querySelector('.in'), shut = () => { t.hidden = true; i.inert = false; b.focus(); }; t.onkeydown = (e) => e.key === 'Escape' && shut();
   b.onclick = () => { const [cap, head, rows] = get(); t.innerHTML = `<header>${cap}<button class="as" type="button">Back</button></header><div tabindex="0" role="region" aria-label="${cap}"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, n) => n ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`; t.hidden = false; i.inert = true; t.querySelector('button').onclick = shut; t.querySelector('button').focus(); }; };
 // A sample mug of 300 ml in a room of 21 degrees: it loses a fixed part of what it is warmer than the room, minute by minute.

@@ -35,6 +35,6 @@ picture: two from the same place in the same light
   </div>
   <figcaption>The shadows opened, the green put back in the water, the sky left alone. Nothing was put in and nothing taken out.</figcaption>
 </figure>
-<script type="module">
+<script type="module" async>
 for (const f of document.querySelectorAll('.c-wipe')) { const i = f.querySelector('input'); i.addEventListener('input', () => { f.style.setProperty('--at', `${i.value}%`); i.setAttribute('aria-valuetext', `${100 - i.value}% after`); }); }
 </script>

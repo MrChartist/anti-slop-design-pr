@@ -66,7 +66,7 @@ picture: place-24.webp, the whole ground, with the form on frosted glass over it
     </div>
   </div>
 </form>
-<script type="module">
+<script type="module" async>
 for (const f of document.querySelectorAll('.c-form-dates')) {
   const $ = (s) => f.querySelector(s), body = $('tbody'), h = $('h2'), nights = $('.nights'), go = $('.go'), prev = $('.prev'), PRICE = +f.dataset.price, lang = document.documentElement.lang || undefined, fmt = (o) => new Intl.DateTimeFormat(lang, o);
   const day = (y, m, d) => new Date(y, m, d), add = (d, n) => day(d.getFullYear(), d.getMonth(), d.getDate() + n), now = new Date(), today = day(now.getFullYear(), now.getMonth(), now.getDate()), gap = (a, b) => Math.round((b - a) / 864e5), short = fmt({ weekday: 'short', day: 'numeric', month: 'short' });

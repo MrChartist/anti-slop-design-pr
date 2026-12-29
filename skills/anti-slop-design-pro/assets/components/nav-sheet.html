@@ -29,7 +29,7 @@ picture: your own, at the head of the page
   <button type="button" class="pill" aria-expanded="false" aria-controls="nav-sheet-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg>Menu</button><div class="veil"></div>
   <!-- Most wanted last: that is where the thumb already is. -->
   <nav class="sheet" id="nav-sheet-s" aria-label="Main"><div class="grip" aria-hidden="true"></div><ul><li><a href="#/about">Who looks after it</a></li><li><a href="#/birds">Birds this month <small>14 seen</small></a></li><li><a href="#/swim">Swimming <small>16° today</small></a></li><li><a href="#/walks" aria-current="page">Walks</a></li><li><a href="#/way">Getting here <small>Bus until 19:10</small></a></li><li><a href="#/park">Pay for parking</a></li></ul></nav></div></div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-up')) {
   const $ = (s) => r.querySelector(s), pill = $('.pill'), sheet = $('.sheet'), veil = $('.veil'), page = $('.page'); let y0 = 0, past = [], on = false, pid;
   const set = (v, back) => { on = v; sheet.classList.remove('held'); sheet.style.setProperty('--drag', '0px'); for (const x of [sheet, veil]) x.classList.toggle('on', v); pill.setAttribute('aria-expanded', v); page.inert = v; pill.inert = v; if (v) (sheet.querySelector('[aria-current]') || sheet.querySelector('a')).focus({ preventScroll: true }); else if (back) pill.focus({ preventScroll: true }); };

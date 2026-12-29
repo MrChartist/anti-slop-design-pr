@@ -62,7 +62,7 @@ picture: sea-1.webp, made-3.webp, sky-3.webp, room-5.webp; the first must be a s
   <section class="four"><header><h2 aria-live="polite"></h2><fieldset aria-label="What for?"></fieldset></header><ol></ol></section>
   <section class="five" id="page-app-get"><img src="pictures/room-5.webp" alt="The sea at evening, seen from a bench inside a dark wooden shelter" loading="lazy"><h2>Then put it away</h2><div class="get"><a href="#/iphone">For iPhone</a><a href="#/android">For Android</a></div><small>Free for one beach, €9 once for all of them. This page works its tides out from the moon alone, for a beach that does not exist. Never plan a real walk by it.</small></section>
 </div>
-<script type="module">
+<script type="module" async>
 // Swap height() for your own tide table: metres of water at a moment. BEACH is where the sand runs out.
 const M = 6e4, H = 60 * M, NEW = Date.UTC(2000, 0, 6, 18, 14), MOON = 29.530588853 * 24 * H, HALF = 12.4206 * H, BEACH = 40, TAU = 2 * Math.PI;
 const height = (t) => 3 + (2 + .6 * Math.cos(2 * TAU * ((t - NEW) / MOON - .06))) * Math.cos(TAU * (t - NEW - 3.2 * H) / HALF), sand = (t) => Math.round((5.8 - height(t)) * 20), rises = (t) => height(t + M) > height(t);

@@ -35,7 +35,7 @@ scene: one dot for each person, near or far by how often you write to each other
 </style>
 <section class="c-soc-who-sees" aria-labelledby="soc-who-sees-h"><canvas aria-hidden="true"></canvas><div class="ring" role="slider" tabindex="0" aria-label="How many may see it" aria-valuemin="0"></div><img class="pic" src="pictures/green-3.webp" alt="A tree in a misty meadow">
   <div class="say"><span class="n d">23</span><h2 id="soc-who-sees-h">Your friends, all of them</h2><p>They can see it and write something under it.</p></div><button class="go" type="button">Show it to 23 people</button><p class="sr" role="status"></p></section>
-<script type="module">
+<script type="module" async>
 /* How many stand in each circle, how far out it reaches (of the way to the last one), what it is called. */
 const RINGS = [[4, .2, 'The four you write to every day'], [19, .46, 'Your friends, all of them'], [118, .97, 'Everybody who follows you']], ALL = RINGS.reduce((a, r) => a + r[0], 0);
 for (const s of document.querySelectorAll('.c-soc-who-sees')) {

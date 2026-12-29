@@ -38,7 +38,7 @@ sound: none is loaded. A press on play makes a quiet tone in the browser; put yo
     <div class="bar"><button class="play" type="button" aria-label="Play"><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.600a.8.8 0 0 0 1.2.7l10.8-6.800a.8.8 0 0 0 0-1.400L9.2 4.500A.8.8 0 0 0 8 5.200Z"/></svg><svg class="halt" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.3"/><rect x="13.5" y="5" width="4" height="14" rx="1.3"/></svg></button>
       <div class="what"><b></b><span role="status"></span></div><nav aria-label="Station"><ul></ul></nav></div></div>
 </div>
-<script type="module">
+<script type="module" async>
 const DAY = [[0, 'Empty Roads', 'For whoever is still driving. Slow records and no talking until five.'], [5, 'First Buses', 'The weather, the tides and one song you know.'], [9, 'Kitchen Table', 'Somebody cooks, somebody asks, the microphone gets floury.'], [13, 'Long Sides', 'One record, both sides, nothing said between.'], [17, 'Lights On', 'The way home, street by street, with the brass turned up.'], [21, 'Low Voices', 'Two people and a lamp. Letters are read out at ten.']];
 const PLACES = ['Now', 'Today', 'Shows', 'Studio'];
 for (const s of document.querySelectorAll('.c-nav-radio')) {

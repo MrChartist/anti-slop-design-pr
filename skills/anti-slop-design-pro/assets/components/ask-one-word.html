@@ -36,7 +36,7 @@ picture: sea-1.webp fills the letters once they are pressed
   <button class="word" type="button" aria-pressed="false" aria-describedby="ask-one-word-p" aria-label="Swim"><span aria-hidden="true"><i class="up">Swim</i><i class="sheen">Swim</i><i class="lip">Swim</i><i class="sea">Swim</i><i class="dim">Swim</i></span></button>
   <div class="foot"><p id="ask-one-word-p" role="status">Press it and we look out for you. No list, no fee, no wetsuit needed.</p><button class="no" type="button" hidden>Not this week</button></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-ask-one-word')) {
   const $ = (q) => s.querySelector(q), word = $('.word'), p = $('p'), no = $('.no'), first = p.textContent;
   /* The next Saturday at seven that is still to come. */

@@ -52,7 +52,7 @@ scene: a row of houses on a canal, drawn
   </nav>
   <div class="canal"><p class="who"></p><a href="#/harm">In danger? Ring 112</a><p class="say" role="status"></p></div>
 </footer>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-foot-night')) {
   const $ = (q) => s.querySelector(q), homes = [...s.querySelectorAll('.h')], canal = $('.canal'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, { from, to } = s.dataset; let a = 5; const r = () => (a = (a * 16807) % 2147483647) / 2147483647;
   const smear = homes.map((h) => { h.insertAdjacentHTML('afterbegin', `<span class="glow"></span><span class="up" aria-hidden="true">${Array.from({ length: +h.dataset.n }, () => `<i${r() < .22 ? ' class="on"' : ''}></i>`).join('')}</span>`); const i = document.createElement('i'); canal.prepend(i); return i; });

@@ -27,7 +27,7 @@ scene: one lump of soft clay in daylight on a plain ground, modelled in light by
   <div class="who" aria-hidden="true"><svg viewBox="-2 -2.62 4 3.2"><ellipse class="floor" cy=".02" ry=".1" opacity=".2"/><path class="lump" fill="var(--clay)"/><g class="face" fill="none" stroke="var(--ink2)" stroke-width=".05" stroke-linecap="round"><circle cx="-.3" cy="-.16" r=".06" fill="var(--ink2)" stroke="none"/><circle cx=".3" cy="-.16" r=".06" fill="var(--ink2)" stroke="none"/><path class="lid"/><path class="mouth"/></g></svg><canvas></canvas></div>
   <div class="ask"><h2 id="ctl-mood-h">How was today?</h2><output class="word">Lovely</output><input type="range" min="0" max="100" value="82" aria-labelledby="ctl-mood-h" aria-valuetext="Lovely"></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // The clay: a soft body cut flat by the floor; the mouth is a groove, the eyes two beads pressed in, the brows two thin rolls
 const FS = `precision highp float;uniform vec2 S;uniform vec4 B,M,E,W;uniform vec3 C,G;float bead;
 float bez(vec2 p,vec2 A,vec2 B,vec2 C){vec2 a=B-A,b=A-2.*B+C,c=a*2.,d=A-p;float k=1./max(dot(b,b),1e-5),x=k*dot(a,b),y=k*(2.*dot(a,a)+dot(d,b))/3.,z=k*dot(d,a),P=y-x*x,q=x*(2.*x*x-3.*y)+z,h=q*q+4.*P*P*P;if(h>=0.){h=sqrt(h);vec2 u=(vec2(h,-h)-q)/2.,v=sign(u)*pow(abs(u),vec2(1./3.));float t=clamp(v.x+v.y-x,0.,1.);return length(d+(c+b*t)*t);}float r=sqrt(-P),v=acos(clamp(q/(P*r*2.),-1.,1.))/3.,m=cos(v),n=sin(v)*1.7320508;vec2 t=clamp(vec2(m+m,-n-m)*r-x,0.,1.);vec2 e=d+(c+b*t.x)*t.x,f=d+(c+b*t.y)*t.y;return sqrt(min(dot(e,e),dot(f,f)));}

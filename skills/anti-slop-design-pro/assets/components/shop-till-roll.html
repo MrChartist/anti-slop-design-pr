@@ -58,7 +58,7 @@ scene: a till on a counter late in the day, drawn
   <div class="feed"><div class="roll"></div></div>
   <div class="till"><div class="top"></div><div class="slot"></div><div class="lip"></div><div class="body"><div class="lcd"><span class="sr">So far </span><span class="n"></span></div><span class="led"></span></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-shop-till-roll')) {
   const $ = (q) => s.querySelector(q), roll = $('.roll'), box = $('.in'), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, eur = (c) => `€${(c / 100).toFixed(2)}`, esc = (t) => t.replace(/[<>&"]/g, (c) => `&#${c.charCodeAt(0)};`), now = new Date();
   const GOODS = [['Umbrella, long, black', 3400], ['Boot polish, 2 × €6.50', 1300]], on = (d) => { const t = new Date(now); do t.setDate(t.getDate() + d); while (!t.getDay()); return t.toLocaleDateString('en-GB', { weekday: 'long' }); }, day = on(2);

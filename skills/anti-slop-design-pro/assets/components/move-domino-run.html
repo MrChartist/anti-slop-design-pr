@@ -40,7 +40,7 @@ scene: black dominoes on a sea-green table
     <p role="status">Church and orchard, 30 min there and back.</p></div>
   <ol></ol></div>
 </section>
-<script type="module">
+<script type="module" async>
 // name, kilometres, metres of climb. The time is worked out: five kilometres an hour, and ten minutes for every hundred metres up.
 const WALKS = [['Church and orchard', 2.1, 45], ['The mill and back', 3.2, 40], ['Quarry steps', 4.6, 210], ['Round the reservoir', 6.4, 30], ['Down to the ferry', 7.5, 90], ['The far hut', 12.4, 610]], PIPS = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]], TH = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
 const time = ([, k, m]) => { const t = Math.round(k * 12 + m / 10), h = t / 60 | 0; return h ? `${h} h ${String(t % 60).padStart(2, '0')}` : `${t} min`; };

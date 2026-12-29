@@ -46,7 +46,7 @@ picture: one thing cut out for each floor, and one picture for the top and the b
   <nav class="shaft" aria-label="Floors"><div class="well"><span class="rope"></span><span class="car" aria-hidden="true"><b></b></span></div></nav>
   <p class="live" role="status" style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)"></p>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-way-elevator')) {
   const $ = (q) => s.querySelector(q), page = $('.page'), well = $('.well'), num = $('.car b'), live = $('.live'), parts = [...s.querySelectorAll('section')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let raf = 0, now = -1, idle;
   const calls = parts.map((p, i) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'call', innerHTML: `${p.dataset.n}<small>${p.dataset.w}</small>`, onclick: () => ride(i) }); b.setAttribute('aria-label', `Floor ${p.dataset.n}: ${p.dataset.w}`); b.style.setProperty('--f', i); well.append(b); return b; });

@@ -39,7 +39,7 @@ picture: a disc of honed limestone from above; the hour lines are cut into it fo
 @media (prefers-reduced-motion:reduce){.c-sun *{transition:none!important}}
 </style>
 <div class="c-sun" data-lat="38.7"><div class="garden"><div class="say"><p aria-live="polite"></p><div class="set"><input type="range" min="0" max="1435" step="5" aria-label="Time of day"><button type="button">Now</button></div></div><div class="dial"><img src="pictures/sundial.webp" alt=""><svg viewBox="0 0 400 400" aria-hidden="true"></svg></div></div></div>
-<script type="module">
+<script type="module" async>
 // The hour lines are not evenly spread. On a flat plate each one lies at atan(sin(latitude) × tan(hour angle)), so set data-lat to where the page is.
 const R = Math.PI / 180, ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'], two = (n) => String(n).padStart(2, '0'), HOURS = Array.from({ length: 15 }, (_, i) => i + 5);
 for (const r of document.querySelectorAll('.c-sun')) {

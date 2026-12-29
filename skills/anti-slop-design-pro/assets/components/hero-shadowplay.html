@@ -47,7 +47,7 @@ picture: jug.webp, a white jug with its shade; any thing with its background cut
   <div class="jug"><img class="lit" src="pictures/jug.webp" alt="A plain white jug on a table by a white wall"><img class="dim" src="pictures/jug.webp" alt=""><img class="gloss" src="pictures/jug.webp" alt=""></div>
   <div class="hour"><p>White clay, a litre and a bit. <i>Stand it where the sun comes past.</i></p><label><span>16:20</span><input type="range" min="420" max="1200" step="10" value="980" aria-label="Hour of the day"></label><a class="go" href="#/jug">Take it home, €64</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 /* A palm frond: a bent rib, and leaves that get shorter towards the tip. */
 const frond = (len, bend, turn) => { let d = '', x = 0, y = 0, a = turn; const n = 17; for (let i = 0; i <= n; i++) { const t = i / n, nx = x + Math.cos(a) * len / n, ny = y + Math.sin(a) * len / n; d += `M${x} ${y}L${nx} ${ny}l2 3L${x + 2} ${y + 4}z`; x = nx; y = ny; a += bend / n; for (const side of [-1, 1]) { const b = a + side * (1.15 - t * .75), l = len * .42 * Math.sin(Math.PI * (.14 + t * .82)) + 14, cx = x + Math.cos(b - side * .2) * l * .5, cy = y + Math.sin(b - side * .2) * l * .5, ex = x + Math.cos(b) * l, ey = y + Math.sin(b) * l + l * .12, px = -Math.sin(b) * l * .075, py = Math.cos(b) * l * .075; d += `M${x} ${y}Q${cx + px} ${cy + py} ${ex} ${ey}Q${cx - px} ${cy - py} ${x} ${y}z`; } } return `<path d="${d.replace(/(\.\d)\d+/g, '$1')}"/>`; };
 for (const s of document.querySelectorAll('.c-hero-shadowplay')) {

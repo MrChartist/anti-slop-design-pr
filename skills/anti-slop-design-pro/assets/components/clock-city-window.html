@@ -29,7 +29,7 @@ picture: city-2.webp
 @media (prefers-reduced-motion:reduce){.c-clock-city-window *,.c-clock-city-window .grid i::after{transition:none!important}}
 </style>
 <section class="c-clock-city-window" aria-label="Clock of windows"><img src="pictures/city-2.webp" alt="A city skyline at dusk"><div class="block"><div class="grid" role="timer"></div></div><div class="do" role="group" aria-label="What the windows spell"><button type="button" aria-pressed="true">Time</button><button type="button" aria-pressed="false">Date</button></div></section>
-<script type="module">
+<script type="module" async>
 // Three windows wide and five floors high for each figure
 const ROWS = ['75557', '26227', '71747', '71717', '55711', '74717', '74757', '71111', '75757', '75717'], two = (n) => String(n).padStart(2, '0'), calm = matchMedia('(prefers-reduced-motion:reduce)');
 const hash = (i) => { const n = Math.sin(i * 78.233) * 43758.5453; return n - Math.floor(n); };

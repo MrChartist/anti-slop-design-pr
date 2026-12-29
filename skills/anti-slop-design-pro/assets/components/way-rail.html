@@ -39,7 +39,7 @@ picture: your own, one at the head of each part
   </div>
   <div class="rail" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Where you are" aria-controls="way-rail-p" aria-valuemin="0" aria-valuemax="100"><span class="grip"></span><span class="say" aria-hidden="true"></span></div>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-way-rail')) {
   const page = s.querySelector('.page'), rail = s.querySelector('.rail'), say = s.querySelector('.say'), parts = [...s.querySelectorAll('section')], names = parts.map((p) => p.querySelector('h2').textContent), calm = matchMedia('(prefers-reduced-motion:reduce)');
   const marks = parts.map(() => rail.insertBefore(Object.assign(document.createElement('span'), { className: 'mark' }), rail.firstChild)); let room = 1, tops = [], from = null, timer;

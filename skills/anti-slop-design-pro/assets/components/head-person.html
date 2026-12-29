@@ -41,7 +41,7 @@ picture: person-wing.webp, Irma Lee McElroy at work, 1942, photographed by Howar
   <div class="do"><button class="whole" type="button">Whole photograph</button><button class="keep" type="button" aria-pressed="false">Keep it</button></div>
   <div class="more"><h3>Also at work, 1942 and 1943</h3><ul><li><a href="#/duke"><img src="pictures/person-duke.webp" alt="A woman holds a spark plug up to the light"><span>Doris Duke<small>Spark plugs, Corpus Christi</small></span></a></li><li><a href="#/kwint"><img src="pictures/person-kwint.webp" alt="A woman in overalls kneels by a large tyre"><span>Angeline Kwint<small>Tires, Milwaukee</small></span></a></li><li><a href="#/lynch"><img src="pictures/person-lynch.webp" alt="A man with round glasses and a cap, close"><span>James Lynch<small>The roundhouse, Proviso yard</small></span></a></li></ul></div>
 </div><button class="back" type="button">Back to her page</button><span role="status" style="position:absolute;opacity:0;pointer-events:none"></span></div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-head-person')) {
   const $ = (q) => s.querySelector(q), run = $('.run'), face = $('.face'), h = $('h2'), say = $('[role=status]'), keep = $('.keep'); let from = null;
   /* Everything the scroll does comes from one number; the name and the round piece are laid from measures, not from guesses. */

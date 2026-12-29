@@ -39,7 +39,7 @@ picture: painting.webp, Thomas Cole, Distant View of Niagara Falls, 1830
     <p>The title says distant view, and it is one. He could have stood under the water and painted the noise. He went a long way back instead, until the falls were small enough to think about and the people were only just large enough to see.</p>
     <p>That is the size he wanted them. Cover the rock with your thumb and the picture becomes a place. Take your thumb away and it is a moment, and somebody is in it.</p></article>
 </div><span role="status" style="position:absolute;opacity:0;pointer-events:none"></span></div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-head-article-glass')) {
   const $ = (q) => s.querySelector(q), run = $('.run'), art = $('article'), play = $('button'), left = $('.left'), voice = window.speechSynthesis, count = (t) => t.trim().split(/\s+/).length, clock = (n) => `${n / 60 | 0}:${String(Math.round(n) % 60).padStart(2, '0')}`;
   /* Every sentence is one piece: it is what is lit, and what is said. Two and a half words a second. */

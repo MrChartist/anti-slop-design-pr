@@ -29,7 +29,7 @@ scene: three red strings between brass pins on white
   <button class="str" type="button" aria-label="Pluck the A string"></button><button class="str" type="button" aria-label="Pluck the D string"></button><button class="str" type="button" aria-label="Pluck the G string"></button>
   <div class="low"><p role="status">Room 4, the instrument makers. Hands are welcome.</p><button class="k" type="button" aria-pressed="false">Sound</button></div>
 </section>
-<script type="module">
+<script type="module" async>
 const NS = 'http://www.w3.org/2000/svg', N = 72, NOTE = [['A', 440, 2.4], ['D', 293.66, 3.4], ['G', 196, 4.6]];
 for (const s of document.querySelectorAll('.c-move-elastic-line')) {
   const $ = (q) => s.querySelector(q), wire = $('.wire'), say = $('p'), key = $('.k'), calm = matchMedia('(prefers-reduced-motion:reduce)'), cl = (x, a, b) => Math.max(a, Math.min(b, x)); let W = 0, H = 0, held = null, air, last0;

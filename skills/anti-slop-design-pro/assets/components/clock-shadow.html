@@ -24,7 +24,7 @@ scene: a white floor under the open sky; light and shadow are worked out from th
 @media (prefers-reduced-motion:reduce){.c-clock-shadow button{transition:none}}
 </style>
 <section class="c-clock-shadow" data-lat="48" aria-label="Clock with a real shadow"><svg aria-hidden="true"><path/></svg><time role="timer"><span class="n"><i class="soft"></i><i class="core"></i><b></b><s></s></span><span class="n dots"><i class="soft"></i><i class="core"></i><b></b><s></s></span><span class="n"><i class="soft"></i><i class="core"></i><b></b><s></s></span></time><p></p><div class="sun" role="slider" tabindex="0" aria-label="Sun" aria-valuemin="0" aria-valuemax="1439"></div><button type="button" hidden>Now</button></section>
-<script type="module">
+<script type="module" async>
 // You look south, so the sun stands before you: mornings on the left. Set data-lat to where the page is; the clock hour stands in for solar time.
 const D = Math.PI / 180, two = (n) => String(n).padStart(2, '0'), name = (m) => `${two(Math.floor(m / 60))}:${two(Math.floor(m % 60))}`, WAYS = ['south', 'south-west', 'west', 'north-west', 'north', 'north-east', 'east', 'south-east'], calm = matchMedia('(prefers-reduced-motion:reduce)');
 /* It waits until it has a size, so it may start in a closed tab or window. */

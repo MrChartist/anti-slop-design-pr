@@ -39,7 +39,7 @@ picture: one for each moment, with calm in its upper half
       <div class="say"><h3></h3><p></p></div><button class="back" type="button" aria-label="Back"></button><button class="on2" type="button" aria-label="On"></button></div>
     <button class="side n" type="button" tabindex="-1" aria-hidden="true"><img src="pictures/sea-1.webp" alt=""></button></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 const SAID = [['Day one, nobody', 'Six kilometres of sand and four people on it.'], ['Day two, wet feet', 'We walked where the sea had just been. It is hard there, and quick.'], ['Day three, no walking', 'The hut had a stove, a chess board and one missing knight.'], ['Day four, above it', 'Out of the clouds in ten minutes. It took us three days on foot.']], STAY = 6000;
 for (const s of document.querySelectorAll('.c-soc-story')) {
   const $ = (q) => s.querySelector(q), tale = $('.tale'), pics = [...tale.querySelectorAll(':scope>img')], stop = $('.stop'), src = ['pictures/sea-2.webp', 'pictures/sea-1.webp', 'pictures/sky-3.webp', 'pictures/sky-1.webp'], calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = -1, t = 0, still = calm.matches, held = false, seen = false, last = 0, frame = 0;

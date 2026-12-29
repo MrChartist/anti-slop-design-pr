@@ -46,7 +46,7 @@ keys: Tab to the hills, left and right go five seconds, Page Up and Page Down go
     <div class="mid"><button class="prev" type="button" aria-label="Chapter before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 6v12L10 12zM6 6v12"/></svg></button><button class="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5v14L19 12z"/></svg></button><button class="next" type="button" aria-label="Next chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 6v12l8.5-6zM18 6v12"/></svg></button></div>
     <div class="end"><label class="q">Cut silences<input type="checkbox"><i></i></label><button class="sp" type="button"></button></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* A sample episode of five chapters. Two people in turn: who (0 above, 1 below), seconds of talk, seconds of silence after it. */
 const CH = [['The cold kitchen', [[0, 14, 3], [1, 9, 8], [0, 18, 2], [1, 6, 7]]], ['A jar from 1974', [[1, 22, 9], [0, 5, 2], [1, 12, 6]]], ['Too much salt', [[0, 8, 2], [1, 7, 2], [0, 9, 11], [1, 16, 4]]], ['Ringing the mill', [[1, 6, 12], [0, 20, 3], [1, 11, 9]]], ['It rises', [[0, 7, 10], [1, 13, 2], [0, 5, 2], [1, 9, 5]]]];
 const TURNS = []; const STARTS = []; let end = 0; for (const [, l] of CH) { STARTS.push(end); for (const [w, t, q] of l) { TURNS.push({ w, a: end, b: end + t, c: end + t + q }); end += t + q; } } const LONG = end, WHO = ['Ines', 'Tomas'], SPEED = [1, 1.25, 1.5, 2, .75];

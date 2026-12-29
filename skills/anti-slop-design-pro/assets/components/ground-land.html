@@ -34,7 +34,7 @@ picture: three wide ones with a calm sky, each with the colour its words need
   <div class="say"><h2>Nobody for nine miles</h2><p role="status"></p></div>
   <div class="row"><fieldset><legend>Light</legend><label><input type="radio" name="ground-land" value="day" checked>Day</label><label><input type="radio" name="ground-land" value="dusk">Dusk</label><label><input type="radio" name="ground-land" value="fog">Fog</label></fieldset><div class="hand"><button type="button" class="go">Walk this one</button><button type="button" class="stop" aria-label="Stop the movement"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M8.500 6v12M15.500 6v12"/><path class="p" d="M8.500 5.500 18 12l-9.500 6.500z"/></svg></button></div></div>
 </section>
-<script type="module">
+<script type="module" async>
 const LINE = { day: 'The dunes, before eleven. After that the sand is too warm for bare feet.', dusk: 'The mountain, after supper. Bring a lamp for the way down.', fog: 'The valley, before anyone is up. It lifts at about nine.' };
 for (const s of document.querySelectorAll('.c-gland')) {
   const p = s.querySelector('p'), show = () => { const v = s.querySelector(':checked').value; s.dataset.at = v; p.textContent = LINE[v]; };

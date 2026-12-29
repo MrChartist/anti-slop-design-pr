@@ -27,7 +27,7 @@ picture: any; four colours are read out of it. Where a browser may not read it (
   <div class="row"><fieldset><legend>Colours</legend><label><input type="radio" name="ground-silk" aria-label="Poppy" checked><img src="pictures/poppy-close.webp" alt="" data-c="#5c0410 #c3101f #ff5a4d #0c4a52"></label><label><input type="radio" name="ground-silk" aria-label="Shore"><img src="pictures/sea-1.webp" alt="" data-c="#06343f #0f6f80 #dcc7a4 #f3efe6"></label><label><input type="radio" name="ground-silk" aria-label="Evening clouds"><img src="pictures/sky-2.webp" alt="" data-c="#4c4752 #a9675a #e79a78 #f2c3a4"></label><label><input type="radio" name="ground-silk" aria-label="Your own page"><i></i></label></fieldset>
   <div class="hand"><button type="button" class="go">Choose a size</button><button type="button" class="stop" aria-label="Stop the movement"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M8.500 6v12M15.500 6v12"/><path class="p" d="M8.500 5.500 18 12l-9.500 6.500z"/></svg></button></div></div>
 </section>
-<script type="module">
+<script type="module" async>
 const FRAG = `#version 300 es
 precision highp float;uniform vec2 r;uniform float t,w;uniform vec3 c[4];out vec4 o;
 float S(float x,float k){return asin(k*sin(x));}

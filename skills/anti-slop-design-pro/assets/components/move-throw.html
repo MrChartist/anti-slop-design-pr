@@ -22,7 +22,7 @@ picture: city-5.webp in the window, food-2.webp behind
   <div class="page"><h2>Now let it rest</h2><p>Forty minutes under a cloth, away from the window. It is ready when a finger leaves a mark.</p></div>
   <button type="button" class="win"><img src="pictures/city-5.webp" alt=""><span>Front door</span></button><button type="button" class="tuck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><p class="say" role="status"></p>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-mthrow')) {
   const win = s.querySelector('.win'), tuck = s.querySelector('.tuck'), icon = tuck.querySelector('svg'), say = s.querySelector('.say'), calm = matchMedia('(prefers-reduced-motion:reduce)'), M = 18; let W = 1, H = 1, w = 1, h = 1, x, y, vx = 0, vy = 0, cx = 1, cy = 1, away = false, hold = null, raf = 0, last = 0;
   const place = () => ({ x: cx ? (away ? W + 8 : W - w - M) : (away ? -w - 8 : M), y: cy ? H - h - M : M }), put = () => { win.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`; /* The mark hangs on the inner upper corner, and never leaves the frame */ const bx = Math.max(M, Math.min(W - 48 - M, cx ? x - 58 : x + w + 10)); tuck.style.transform = `translate(${bx.toFixed(2)}px,${(cy ? y + h - 48 : y).toFixed(2)}px)`; };

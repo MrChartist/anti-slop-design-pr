@@ -27,7 +27,7 @@ keys: one field for all six: type, paste, arrows and Backspace work as anywhere
 </style>
 <section class="c-form-code-soft" aria-label="Enter the code"><div class="in"><div class="t"><h2>Six digits, please</h2><p>We sent them to the phone ending in 41. In this sample they are <b></b>.</p></div>
   <div class="w"><input inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" aria-label="Code of six digits"><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i></div><div class="m"><p role="status"></p><button type="button"></button></div></div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-form-code-soft')) {
   const $ = (q) => s.querySelector(q), box = $('.in'), i = $('input'), I = [...s.querySelectorAll('.w i')], p = $('.m p'), b = $('.m button'), WORD = ['six', 'five', 'four', 'three', 'two', 'one']; let code = '402918', tries = 0, busy = false, left = 30, tick; I.forEach((e, k) => e.style.setProperty('--i', k));
   const show = () => { $('.t b').textContent = `${code.slice(0, 3)} ${code.slice(3)}`; }, draw = () => { const v = i.value, f = document.activeElement === i; I.forEach((e, k) => { if (v[k]) e.firstChild.textContent = v[k]; e.classList.toggle('on', !!v[k]); e.classList.toggle('at', f && !busy && k === v.length); }); };

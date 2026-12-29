@@ -86,7 +86,7 @@ keys: type to find one, Tab to it, Enter copies its markup
   <div class="bar"><input class="find" type="search" placeholder="Find an icon" aria-label="Find an icon"><fieldset><legend>Drawn as</legend><label><input type="radio" name="icon-set" value="line" checked>Line</label><label><input type="radio" name="icon-set" value="two">Two tones</label><label><input type="radio" name="icon-set" value="solid">Filled</label></fieldset></div>
   <ul></ul><p class="none" hidden>Nothing by that name. Try what it does: buy, send, talk.</p><p class="say" role="status"></p>
 </section>
-<script type="module">
+<script type="module" async>
 const ALSO = { bag: 'buy shop basket', card: 'pay money', share: 'send', mail: 'send letter write', message: 'talk chat', phone: 'call talk', place: 'map where', trash: 'delete', bin: 'delete remove', edit: 'write change', settings: 'options gear', notices: 'bell alert', person: 'account user me', people: 'team group', sound: 'volume loud', truck: 'delivery', package: 'box parcel', eye: 'see show', go: 'next arrow', close: 'cross', tag: 'price label', cloud: 'weather', sun: 'light day', moon: 'dark night', home: 'house start', bookmark: 'save', star: 'rate', heart: 'like love' };
 const MOVES = { notices: 'swing', phone: 'swing', heart: 'beat', star: 'beat', settings: 'turn', plus: 'turn', sun: 'turn', go: 'go', truck: 'go', down: 'drop', download: 'drop' }, OPEN = new Set('search menu close plus minus check go down share people upload download copy settings'.split(' ')), CUT = new Set('calendar clock place camera image card tag package truck mail eye lock home bin bag music'.split(' '));
 for (const s of document.querySelectorAll('.c-icon-set')) {

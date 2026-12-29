@@ -35,7 +35,7 @@ scene: a made-up town, drawn: streets, houses with height, a river with two brid
     <div class="m"><div><div class="p"><img src="pictures/food-1.webp" alt="A flat white in a glass on a wooden counter"><div><p class="o"></p><p class="w"></p></div></div><button class="go" type="button">Walk me there</button></div></div></div>
   <span class="sr" id="card-map-place-s" role="status"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 // The town, in metres: blocks of 96 by 74 with streets of 14 between. The river lies between two streets and is crossed on two bridges.
 const BX = 110, BY = 88, ST = 14, COLS = 9, ROWS = 8, RIVER = 1, BRIDGE = [-2, 1], GOAL = [-1, -1], PARK = [[-2, 1], [-2, 2], [3, -2]], PACE = 75, OPEN = 7.5, SHUT = 18;
 const X = (i) => i * BX, Y = (j) => j * BY, wet = (x) => x > X(RIVER) + 20 && x < X(RIVER + 1) - 20;

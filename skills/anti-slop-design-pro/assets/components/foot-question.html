@@ -38,7 +38,7 @@ keys: two buttons; after Yes the field has the focus, Escape takes the answer ba
   </div>
   <div class="base"><a href="tel:01632960155"><span>Ring a plumber who answers: <span style="white-space:nowrap">01632&nbsp;960&nbsp;155</span></span></a><a href="#/all">All repairs</a></div>
 </footer>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-flast')) {
   const two = r.querySelector('.two'), form = r.querySelector('form'), first = r.querySelector('.no .then p'), was = first.textContent;
   const go = (k) => { two.className = `two ${k ? `${k}-on` : ''}`; for (const d of two.children) { const on = d.classList.contains(k); d.querySelector('.pick').hidden = !!k; d.querySelector('.then').hidden = !on; } };

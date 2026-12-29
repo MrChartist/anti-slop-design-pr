@@ -33,7 +33,7 @@ keys: Shift and arrows choose words, Tab goes into the bar, arrows along it, Esc
     <form><input type="text" aria-label="Where the link goes" placeholder="Paste an address" autocomplete="off" spellcheck="false"><button type="submit" aria-label="Link it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.500 12.500 4.500 4.500 9-10"/></svg></button></form></div>
   <span role="status" style="position:absolute;clip-path:inset(50%)"></span>
 </div>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-float-toolbar-text')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), text = $('.text'), bar = $('.bar'), field = $('input'), tools = [...s.querySelectorAll('.tools button')]; let at = null, down = false;

@@ -70,7 +70,7 @@ keys: arrows move through suggestions, Enter picks, Escape closes; one button sw
     <div class="row"><button type="button" class="soft swap" aria-pressed="false">Type it by hand</button><button class="go">Send it here</button></div>
   </div>
 </form>
-<script type="module">
+<script type="module" async>
 // Sample addresses, made up. Put your own look-up in `search`.
 const HAS = [['4 Quay Street', 'Porthwen', 'PW1 4QS'], ['18 Quay Street', 'Porthwen', 'PW1 4QT'], ['2 Old Quay Court', 'Lannick', 'LN3 8AD'], ['27 Orchard Lane', 'Lannick', 'LN3 2OL'], ['9 Chapel Row', 'Porthwen', 'PW2 7CR'], ['51 Station Road', 'Ebbsworth', 'EB5 1SR'], ['Flat 3, 12 Market Hill', 'Ebbsworth', 'EB5 6MH'], ['6 Mill Meadow', 'Lannick', 'LN4 9MM']];
 const search = (q) => { const w = q.toLowerCase().split(/[\s,]+/).filter(Boolean); return HAS.filter((a) => w.every((x) => a.join(' ').toLowerCase().includes(x))).slice(0, 4); };

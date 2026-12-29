@@ -51,7 +51,7 @@ picture: a headland under a dark sky, sky-3.webp
     <div class="scale" role="slider" tabindex="0" aria-label="Point the beam at an hour"><span class="bar"></span><span class="dark"></span><span class="at"></span></div></div>
   <p class="vh" role="status"></p>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-say-lighthouse')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), box = $('.in'), scale = $('.scale'), at = $('.at'), now = $('.now'), beam = $('.beam'), glow = $('.glow'), house = $('.house'), lamp = $('.lamp'), grad = $('linearGradient'), live = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, MIN = 6e4, HR = 36e5;

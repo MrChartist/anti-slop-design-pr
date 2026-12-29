@@ -32,7 +32,7 @@ keys: arrows go up and down, right goes in, left comes back, a letter jumps, Esc
     <button role="menuitem" tabindex="-1" aria-haspopup="menu" aria-expanded="false">Save as</button><div class="lev sub" role="menu" aria-label="Save as"><button role="menuitem" class="back" tabindex="-1">Save as</button><button role="menuitem" tabindex="-1">PDF <small>to print and sign</small></button><button role="menuitem" tabindex="-1">Word <small>to change</small></button><button role="menuitem" tabindex="-1">Plain words <small>for anything</small></button></div>
     <button role="menuitem" tabindex="-1">Read it to me</button><hr><button role="menuitem" tabindex="-1">Throw away</button></div></div>
   <output>Go to “Move to”, then cut the corner.</output></div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-inner')) {
   const b = r.querySelector(':scope>button'), pop = r.querySelector('[popover]'), main = pop.querySelector('.lev'), out = r.querySelector('output'), shown = (e) => e.offsetParent !== null, items = (l) => [...l.children].filter((e) => e.matches('button') && shown(e)), subOf = (i) => i?.getAttribute('aria-haspopup') ? i.nextElementSibling : null, narrow = () => matchMedia('(max-width:36rem)').matches;
   let open = null, was = [0, 0], t;

@@ -36,7 +36,7 @@ picture: food-5, room-5, sea-3, city-5, work-2 in the list. The town is drawn he
   <div class="long" aria-hidden="true"><span></span><i></i></div><div class="zoom"><button type="button" aria-label="Closer"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" aria-label="Further away"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
   <div class="side"><h2 id="sec-map-h">Five ways out of the rain</h2><ol></ol></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* On the map a unit is a metre and a bit: 1000 across is 1200 m. Name, what, picture, across, down. */
 const DOOR = [546, 590], METRE = 1.2, PLACE = [['The Glass Dome', 'Coffee and one kind of cake', 'pictures/food-5.webp', 612, 408], ['The end of the jetty', 'A roof, a bench, the sea', 'pictures/room-5.webp', 716, 540], ['Boat house', 'Dry since 1911, mostly', 'pictures/sea-3.webp', 402, 452], ['Mill Lane', 'Eaves on both sides, walk in the middle', 'pictures/city-5.webp', 356, 250], ['The workshop', 'They will find you something to sand', 'pictures/work-2.webp', 812, 330]], COAST = 'M-60-60H1060V392c-60 34-96 20-150 52s-104 14-168 24-94 10-150 6-96 30-150 26-104-40-170-26S120 560 20 540-60 520-60 520Z', NAMES = [['Old Town', 452, 262], ['Hill Park', 684, 196], ['Ferry', 575, 640]];
 /* It waits until it has a size, so it may start in a closed tab or window. */

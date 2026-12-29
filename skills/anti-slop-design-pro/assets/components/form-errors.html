@@ -61,7 +61,7 @@ picture: place-12.webp, the whole ground, with the form on frosted glass over it
     <p class="vh" role="status"></p>
   </div>
 </form>
-<script type="module">
+<script type="module" async>
 // Each rule returns what to do about it, not what is wrong with the person.
 const RULES = { who: (v) => (v ? '' : 'Give a name for the table.'), mail: (v) => (!v ? 'Give an email, so we can confirm.' : /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) ? '' : 'The email needs an @ and an ending, like .com.'), people: (v) => (!v ? 'Say how many are coming.' : !/^\d+$/.test(v) || +v < 1 ? 'Write the number of people in figures.' : +v > 8 ? 'Eight at most here. Ring us for more.' : ''), time: (v) => { const m = /^(\d{1,2})[:.h]?(\d\d)?$/.exec(v); return !v ? 'Give a time.' : !m || +(m[2] || 0) > 59 ? 'Write the time like 19:30.' : +m[1] < 18 || +m[1] > 21 ? 'The kitchen takes tables from 18:00 to 21:59.' : ''; } };
 for (const f of document.querySelectorAll('.c-form-errors')) {

@@ -40,7 +40,7 @@ picture: your own, the thing being worked on
   <div class="ring" aria-hidden="true" hidden></div>
   <div class="note" role="dialog" aria-labelledby="say-coach-h" aria-describedby="say-coach-p" hidden><h3 id="say-coach-h"></h3><p id="say-coach-p"></p><div><span></span><button type="button" class="leave">Leave</button><button type="button" class="next">Next</button></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 const TIPS = [['light', 'Too dark? One press', 'Lifts the whole picture a little. Press again to put it back.'], ['square', 'For the noticeboard', 'Trims to a square. The corners are kept, only hidden.'], ['mono', 'Printing without colour', 'See how it will look on the black and white printer.']];
 for (const r of document.querySelectorAll('.c-say-coach')) {
   const $ = (q) => r.querySelector(q), scene = $('.scene'), note = $('.note'), ring = $('.ring'), next = $('.next'), KEY = 'say-coach-done'; let i = -1;

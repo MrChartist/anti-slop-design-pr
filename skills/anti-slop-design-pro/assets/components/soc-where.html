@@ -51,7 +51,7 @@ keys: Tab to the ring, arrows change it by a minute, Page Up and Down by ten; th
     <button class="go" type="button"></button></div>
   <p class="sr" role="status"></p>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* The town: a turned grid of streets, houses inside every block, a river, a sea, a park. The same every time. */
 const TOWN = (() => {
   let z = 41; const R = () => (z = (z * 16807) % 2147483647) / 2147483647, X = 168, Y = 118, inRiv = (x, y) => { const c = 250 + 90 * Math.sin(y / 330) ; return Math.abs(x - c) < 74; }, sea = (y) => y > 640; let b = '', r = '', t = '';

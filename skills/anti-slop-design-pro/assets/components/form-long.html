@@ -61,7 +61,7 @@ picture: place-5.webp, the whole ground, with the form on frosted glass over it
     </div>
   </div>
 </form>
-<script type="module">
+<script type="module" async>
 for (const f of document.querySelectorAll('.c-form-long')) {
   const t = f.querySelector('textarea'), go = f.querySelector('.go'), left = f.querySelector('.left'), num = left.querySelector('span'), live = f.querySelector('[role=status]'), MOST = +f.dataset.most; let was = '';
   const fit = () => { if (CSS.supports('field-sizing', 'content')) return; t.style.height = 'auto'; t.style.height = `${t.scrollHeight}px`; };

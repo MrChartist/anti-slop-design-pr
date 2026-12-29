@@ -48,7 +48,7 @@ picture: your own place or thing; it is dark while locked and light when open, s
     <button class="again" type="button" hidden>Lock it</button>
   </div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-slide')) {
   const $ = (q) => s.querySelector(q), track = $('.track'), thumb = $('.thumb'), key = $('input'), say = $('p'), again = $('.again'); let p = 0, open = false, from = null, shut;
   const put = (v) => { p = Math.max(0, Math.min(1, v)); s.style.setProperty('--p', p.toFixed(4)); key.value = p * 100; if (!open) key.setAttribute('aria-valuetext', p ? `${Math.round(p * 100)} percent across` : 'Locked'); };

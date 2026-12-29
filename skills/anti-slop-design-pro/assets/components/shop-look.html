@@ -40,7 +40,7 @@ picture: one very sharp photograph can give several views; put its focus and wid
   <div class="dock" role="group" aria-label="Pictures"></div><p class="back">Press again to step back</p><i class="ring"></i>
   <span role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
 </section>
-<script type="module">
+<script type="module" async>
 // what it shows, what to say about it, focus across and down (0 to 1), width of the photograph: in the stage (wide, phone, in % of it) and in the thumbnail
 const VIEWS = [['The whole helmet', 'Steel, about 1535. Press anywhere to look closer.', .46, .545, 48, 98, 78], ['The sight', 'One slot, eleven millimetres high. This was all he saw.', .4, .44, 118, 250, 190], ['The breaths', 'Drilled by eye. No two rows are quite straight.', .27, .66, 112, 250, 200], ['The hinge', 'One rosette carries the whole visor, up and down.', .82, .5, 124, 270, 230], ['The rope', 'Filed into the edge by hand, so a blade would slip off.', .6, .85, 114, 250, 210]];
 for (const s of document.querySelectorAll('.c-shop-look')) {

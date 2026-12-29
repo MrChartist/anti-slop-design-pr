@@ -47,7 +47,7 @@ picture: your own, wide, one for each place
     <section class="leaf" id="nav-split-3"><img src="pictures/sky-4.webp" alt="The Milky Way over bare trees, a warm glow low in the sky"><h2>One ticket, both sides</h2><p>€18 at the gate on either bank. Under twelve walks in free, with somebody taller.</p></section>
   </div>
 </div>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-nav-split')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const nav = s.querySelector('nav'), run = s.querySelector('.run'), [A, B] = s.querySelectorAll('.isle'), skin = s.querySelector('.skin'), paths = nav.querySelectorAll('.shade path,.rim>path'), links = [...B.querySelectorAll('a')], leaves = [...s.querySelectorAll('.leaf')], calm = matchMedia('(prefers-reduced-motion:reduce)');

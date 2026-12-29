@@ -42,7 +42,7 @@ picture: what the number does something to, cut out
   <div class="pot"><svg class="steam" viewBox="0 0 100 130" aria-hidden="true"><path d="M20 126C4 98 40 84 22 54S30 18 24 4M44 116c-12-22 18-36 6-62S56 20 60 8"/></svg><img src="pictures/thing-9.webp" alt="A white porcelain teapot with red scrolls"></div>
   <div class="ring"><svg class="marks" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="knob"><div class="hand"></div><div class="n" aria-hidden="true">80°</div></div><input type="range" id="c-dial-heat" min="60" max="100" step="1" value="80"></div>
 </div></div>
-<script type="module">
+<script type="module" async>
 // What the number means, from this value up. A knob that only shows a number leaves the thinking to the person.
 const MEANS = [[60, 'The best shaded green', 'Ninety seconds, little water, and the same leaves twice more.'], [70, 'White tea', 'Four minutes. It is hard to spoil.'], [76, 'Green tea', 'Two minutes. Hotter than this and it turns bitter.'], [86, 'Oolong', 'Three minutes, and up to five more cups from the same leaves.'], [94, 'Black tea, or with milk', 'Just off the boil. Four minutes, five with milk.'], [99, 'Herbs and ginger', 'A full boil, and ten minutes with the lid on.']];
 for (const d of document.querySelectorAll('.c-dial')) {

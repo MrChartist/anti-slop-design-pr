@@ -30,7 +30,7 @@ picture: your own, the sea in good light, one for each place
   <div class="view"></div><div class="is"><h2></h2><p role="status"></p></div>
   <nav aria-label="Main"><svg class="sea" aria-hidden="true"><path/><path/><path/><circle r="6"/></svg><div class="row"><b>Slack Water</b><ul></ul></div></nav>
 </div>
-<script type="module">
+<script type="module" async>
 const PLACES = [['Swell', 'Knee high at noon, shoulder high by five. Wind from the land all day.', 'pictures/sea-1.webp'], ['Lessons', 'Two hours in the white water, six to a teacher. Suits are warm and dry.', 'pictures/sea-2.webp'], ['Boards', 'Take one for the day. If it comes back in two, we talk about it.', 'pictures/place-19.webp'], ['The bay', 'Park at the top and walk down. The path is steep and worth it.', 'pictures/place-12.webp']];
 for (const s of document.querySelectorAll('.c-nav-tide')) {
   const $ = (q) => s.querySelector(q), nav = $('nav'), svg = $('.sea'), paths = [...svg.querySelectorAll('path')], dot = $('circle'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 0, over = null, x = null, v = 0, seen = false, raf = 0, last = 0, T = 0, mids = [], W = 0, H = 92;

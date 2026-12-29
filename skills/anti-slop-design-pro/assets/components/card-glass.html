@@ -28,7 +28,7 @@ picture: your own, wide, with two to four places worth a word
 <section class="c-card-glass" aria-label="The jetty in the morning"><div class="see"><img src="pictures/place-1.webp" alt="A red canoe on a wooden jetty, dark firs on the left bank and mountains in the mist">
   <div class="card" tabindex="0" role="group" aria-roledescription="card you can move" aria-label="Move with the arrow keys"><div><h3></h3><p></p></div><div class="foot"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16M9.500 6.500 12 4l2.500 2.500M9.500 17.500 12 20l2.500-2.500M6.500 9.500 4 12l2.500 2.500M17.500 9.500 20 12l-2.500 2.500"/></svg></div></div>
   <p class="gone" role="status"></p></div></section>
-<script type="module">
+<script type="module" async>
 // Places are given in hundredths of the picture itself, so they stay put however it is cropped.
 const PLACES = [[26, 63, 'The canoe', 'Turn it over with two. The paddles are under the seat, and one of them is a little short.', 'Free, ask at the house'], [54, 72, 'The end of the jetty', 'Deep enough to jump from. The third board from the end is loose and everybody knows.', 'Four metres of water'], [17, 36, 'The firs', 'Behind them is the path to the road. Take a lamp: it is dark in there by four.', 'Eleven minutes on foot'], [76, 27, 'The far wall', 'When cloud comes over it, you have about an hour to get back.', 'Look here first']];
 for (const s of document.querySelectorAll('.c-card-glass')) {

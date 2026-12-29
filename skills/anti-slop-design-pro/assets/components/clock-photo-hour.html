@@ -32,7 +32,7 @@ set: data-lat is how far north the street lies; sunrise and sunset come from tha
 @container (max-width:39.99rem){.c-clock-photo-hour .pl{grid-template-columns:1fr;gap:18px;padding:22px 20px 8px}.c-clock-photo-hour .r{grid-template-columns:1fr auto;align-items:center;justify-items:start;text-align:left}}
 </style>
 <section class="c-clock-photo-hour" data-lat="42" aria-label="The time"><div class="in"><img class="p" src="pictures/city-5.webp" alt="A cobbled lane between brick houses, with a gas lamp"><div class="low"></div><div class="tint"></div><img class="p warm" src="pictures/city-5.webp" alt=""><div class="glow"></div><div class="pl"><strong class="d t" aria-hidden="true"></strong><div class="r"><p></p><button class="now" type="button">Now</button></div><div class="dial" role="slider" tabindex="0" aria-label="Try another hour"><i></i></div></div></div></section>
-<script type="module">
+<script type="module" async>
 const LAMP = [.684, .39], AT = [.62, .4], hm = (m) => { m = (Math.round(m) + 1440) % 1440; return `${m / 60 | 0}:${String(m % 60).padStart(2, '0')}`; }, soft = (a, b, x) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 for (const s of document.querySelectorAll('.c-clock-photo-hour')) {
   const $ = (q) => s.querySelector(q), inn = $('.in'), pic = $('.p'), low = $('.low'), tint = $('.tint'), warm = $('.warm'), glow = $('.glow'), T = $('.t'), p = $('.r p'), now = $('.now'), d = $('.dial'), dot = $('.dial i'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let m = 0, own = false, raf = 0;

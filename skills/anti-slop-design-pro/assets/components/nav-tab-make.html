@@ -50,7 +50,7 @@ picture: your own; here for the pictures on the wall
     <button type="button" data-k="0" style="--a:-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.500" cy="10" r="5.500"/><circle cx="14.500" cy="14" r="5.500"/></svg>Colour</button><button type="button" data-k="1" style="--a:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.500V5h14v2.500M12 5v14M9.500 19h5"/></svg>Word</button><button type="button" data-k="2" style="--a:1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="m4 16.500 4.500-4.500 4 4 2.500-2.500 5 4.500"/></svg>Picture</button></div>
   <button class="plus" type="button" aria-label="Make something" aria-expanded="false" aria-controls="nav-tab-make-d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 </div></div>
-<script type="module">
+<script type="module" async>
 // colours as light, strength and hue; words; pictures with what is in them
 const STOCK = [[['Clay', .66, .13, 45], ['Moss', .5, .09, 130], ['Salt', .94, .02, 90], ['Ink', .3, .07, 265], ['Apricot', .82, .11, 65], ['Sea glass', .82, .07, 175], ['Plum', .4, .11, 340]], ['Slow', 'Loose', 'Warm', 'Enough', 'Outside', 'Again'], [['Red desert', 'pictures/place-14.webp'], ['Coneflower', 'pictures/green-4.webp'], ['Haze', 'pictures/place-4.webp'], ['Sun on cloth', 'pictures/room-2.webp'], ['Tuscan roofs', 'pictures/place-21.webp'], ['Pink cloud', 'pictures/sky-2.webp']]], NAMES = ['The hall', 'Colours', 'Words', 'Pictures'];
 for (const s of document.querySelectorAll('.c-nav-tab-make')) {

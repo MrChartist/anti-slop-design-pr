@@ -39,7 +39,7 @@ keys: Enter or Down opens on the first item; arrows, Home, End and letters move;
     <hr><button role="menuitem" tabindex="-1" data-say="Order 8841 is cancelled. The school is told now."><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Cancel the order</button>
   </div>
 </div>
-<script type="module">
+<script type="module" async>
 for (const m of document.querySelectorAll('.c-menu')) {
   const b = m.querySelector('button'), p = m.querySelector('[popover]'), items = [...p.querySelectorAll('[role=menuitem]')], go = (i) => items[(i + items.length) % items.length].focus();
   const place = () => { const r = b.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight, up = r.bottom + h + 8 > innerHeight && r.top > h, end = r.left + w > innerWidth - 8; p.style.left = `${Math.max(8, end ? r.right - w : r.left)}px`; p.style.top = `${up ? r.top - h - 6 : r.bottom + 6}px`; p.style.transformOrigin = `${up ? 'bottom' : 'top'} ${end ? 'right' : 'left'}`; };

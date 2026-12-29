@@ -38,7 +38,7 @@ picture: food-2.webp
   <div class="face"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="clock-timer-lift" filterUnits="userSpaceOnUse" x="-40" y="-40" width="280" height="280" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="1" stdDeviation="1" style="flood-color:rgb(0 0 0/.3)"/></filter></defs><path class="wedge"/><g class="ticks"></g></svg><div class="knob"></div><svg viewBox="0 0 200 200" aria-hidden="true" style="pointer-events:none;filter:drop-shadow(0 2px 2px rgb(0 0 0/.4))"><circle class="nub" r="7"/></svg><input type="range" min="0" max="60" step="1" value="12" aria-label="Minutes"></div>
   <div class="pane"><div class="n" role="timer"></div><p aria-live="polite"></p><div class="do"><button type="button" class="go">Start</button><button type="button" class="again">Back to 12</button></div></div>
 </div></div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-timer')) {
   const face = r.querySelector('.face'), input = r.querySelector('input'), n = r.querySelector('.n'), p = r.querySelector('p'), go = r.querySelector('.go'), again = r.querySelector('.again'), wedge = r.querySelector('.wedge'), nub = r.querySelector('.nub'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   // The end is a moment in the clock, so a slow frame cannot make it late; and it is looked at twice a second even when nothing is drawn, or after the lid was shut.

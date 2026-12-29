@@ -46,7 +46,7 @@ picture: your own, a path or a place that can be moved along
     </form>
   </div>
 </div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-acc-new')) {
   const $ = (s) => r.querySelector(s), qs = [...r.querySelectorAll('.q')], [name, mail, pw] = r.querySelectorAll('input'), f = $('form'), back = $('.back'), next = $('.next'), err = $('.err'), img = $('.view img'), help = $('#acc-new-help'), meter = $('.meter'); let at = 0;
   const why = () => at === 0 ? (name.value.trim() ? '' : 'Type any name you like.') : at === 1 ? (/^\S+@\S+\.\S+$/.test(mail.value.trim()) ? '' : 'That does not look like an address yet: name@example.com') : (pw.value.length >= 12 ? '' : `${12 - pw.value.length} more to go.`);

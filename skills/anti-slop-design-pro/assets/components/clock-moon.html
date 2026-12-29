@@ -23,7 +23,7 @@ scene: the night sky; the moon is drawn from a list of its seas and craters and 
 @media (prefers-reduced-motion:reduce){.c-clock-moon *{transition:none!important}}
 </style>
 <section class="c-clock-moon" aria-label="Moon clock"><canvas class="moon" aria-hidden="true"></canvas><div class="say"><time role="timer"></time><h3></h3><p></p></div><div class="month"><div class="row" role="slider" tabindex="0" aria-label="Night of the month" aria-valuemin="0" aria-valuemax="29"></div><button type="button" hidden>Tonight</button></div></section>
-<script type="module">
+<script type="module" async>
 // Moon and sun along the ecliptic, the largest terms only (Meeus): the angle between them is the phase, right to a degree.
 const R = Math.PI / 180, S = (x) => Math.sin(x * R), DAY = 864e5, mod = (a, n) => ((a % n) + n) % n, calm = matchMedia('(prefers-reduced-motion:reduce)');
 const age = (t) => { const d = (t - Date.UTC(2000, 0, 1, 12)) / DAY, L = 218.316 + 13.176396 * d, M = 134.963 + 13.064993 * d, D = 297.85 + 12.190749 * d, N = 357.529 + .98560028 * d, F = 93.272 + 13.22935 * d; return mod(L + 6.289 * S(M) + 1.274 * S(2 * D - M) + .658 * S(2 * D) + .214 * S(2 * M) - .186 * S(N) - .114 * S(2 * F) + .059 * S(2 * D - 2 * M) + .057 * S(2 * D - M - N) + .053 * S(2 * D + M) + .046 * S(2 * D - N) - .035 * S(D) - .031 * S(M + N) - (280.466 + .98564736 * d + 1.915 * S(N) + .02 * S(2 * N)), 360); };

@@ -40,7 +40,7 @@ picture: city-1.webp and place-26.webp, two nights, one loud and one not
     <h2><span></span><span aria-hidden="true"></span><span aria-hidden="true"></span></h2><p class="say"></p>
     <div class="bar"><output></output><div class="tr"><i></i><input class="lvl" type="range" min="0" max="56" value="8" aria-label="Quieter"></div><button class="snd" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5Z"/><path class="yes" d="M15.3 9a4.3 4.3 0 0 1 0 6M17.8 6.5a7.8 7.8 0 0 1 0 11"/><path class="no" d="m16 10 4.4 4.4m0-4.4L16 14.4"/></svg></button></div></div>
 </section>
-<script type="module">
+<script type="module" async>
 /* Decibels everybody can place. The street is 80, the lake is 24. */
 const LEVELS = [[74, 'Roaring', 'At the kerb. You have to shout to be heard.'], [66, 'Loud', 'As loud as a vacuum cleaner in the same room.'], [56, 'Busy', 'Two people talking across a table.'], [44, 'Low', 'Rain on the other side of the glass.'], [33, 'Hushed', 'A library, an hour before it shuts.'], [0, 'Quiet', 'You can hear your own watch.']];
 for (const s of document.querySelectorAll('.c-feature-sound-hush')) {

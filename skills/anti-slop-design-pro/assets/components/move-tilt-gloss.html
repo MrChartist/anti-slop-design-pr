@@ -35,7 +35,7 @@ picture: jelly.webp in front of sea-4.webp, out of focus
   <div class="stage" role="slider" tabindex="0" aria-label="Turn the block" aria-valuemin="-28" aria-valuemax="28" aria-valuenow="0"><div class="shade"></div><div class="block"><div class="back"><img src="pictures/sea-4.webp" alt="" draggable="false"></div><div class="dark"><img src="pictures/jelly.webp" alt="" draggable="false"></div><div class="jelly"><img src="pictures/jelly.webp" alt="A blue jellyfish with pale, curly arms, floating in clear acrylic" draggable="false"></div><div class="face"></div></div></div>
   <div class="foot"><h2>Jellyfish, held</h2><p>Three layers in four centimetres of clear acrylic. 24 by 30, stands by itself.</p></div>
 </section>
-<script type="module">
+<script type="module" async>
 const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
 for (const s of document.querySelectorAll('.c-move-tilt-gloss')) {
   const st = s.querySelector('.stage'), block = s.querySelector('.block'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, REST = [5, -17]; let x = 0, y = 0, vx = 0, vy = 0, tx = REST[0], ty = REST[1], held;

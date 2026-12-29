@@ -46,7 +46,7 @@ keys: it is a set of radio buttons, so Tab goes in and arrows choose
       <label><input type="radio" name="c-slide" value="month" data-price="₹2,400" data-why="A dry store by the jetty, and you may swap it for a rowing boat."><span>A month</span></label>
     </div></div></fieldset>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-slide')) {
   const track = s.querySelector('.track'), all = [...track.querySelectorAll('input')], over = Object.assign(document.createElement('div'), { className: 'over', ariaHidden: 'true' }), price = s.querySelector('.so b'), why = s.querySelector('.so span');
   over.append(...all.map((i) => Object.assign(document.createElement('span'), { textContent: i.parentNode.textContent.trim() }))); track.style.setProperty('--n', all.length); track.append(Object.assign(document.createElement('i'), { className: 'thumb' }), over);

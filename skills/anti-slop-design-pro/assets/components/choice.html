@@ -98,7 +98,7 @@ keys: native inputs, so Space ticks and flips and arrows move between radios; Ta
     <label data-ask><span><b><span class="if-on">Night alarm is on</span><span class="if-off">Night alarm is off</span></b><small class="then" role="status" data-on="The box answered. It arms at 20:15." data-off="The box answered. The shop is not watched.">Last on yesterday at 20:15.</small></span><input type="checkbox" role="switch" aria-label="Night alarm"></label>
     </div></div>
 </div></div>
-<script type="module">
+<script type="module" async>
 for (const c of document.querySelectorAll('.c-pick')) {
   // Checkbox: a mixture ticked by hand is remembered, so pressing "Everything" goes all, none, and back to that mixture.
   const all = c.querySelector('[data-all]'), kids = [...c.querySelectorAll('.many div input')], out = c.querySelector('.many output'); let mix, state;

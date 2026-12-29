@@ -29,7 +29,7 @@ scene: a pale wall in the first colour, with a rail
   <div class="low"><p class="say" role="status">Letters for shopfronts, boats and gravestones. The l is steel, mind your hand.</p><button type="button">Give them a push</button>
     <nav aria-label="The workshop"><a href="#/made">Our signs</a><a href="#/order">Order a word</a><a href="#/mend">Mend a sign</a><a href="#/yard">Come to the yard</a><a href="tel:01632960166">01632 960 166</a><a href="#/privacy">Privacy</a><span></span></nav></div>
 </footer>
-<script type="module">
+<script type="module" async>
 const PAINT = ['var(--accent)', 'var(--color-2,var(--ink))', 'var(--color-4,var(--color-1,var(--accent)))', 'var(--ink)', 'var(--color-3,var(--color-2,var(--accent)))', 'var(--color-1,var(--accent))'];
 for (const s of document.querySelectorAll('.c-foot-letters')) {
   const $ = (q) => s.querySelector(q), hang = $('.hang'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, word = s.dataset.word, words = word.split(' '); let L = [], run = 0, was = 0; hang.ariaLabel = word; $('nav span').textContent = `Plumb Signs © ${new Date().getFullYear()}`;

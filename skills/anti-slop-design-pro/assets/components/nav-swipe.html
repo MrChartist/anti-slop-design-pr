@@ -38,7 +38,7 @@ picture: one a page, filling the screen, calm at the top
     <section><img src="pictures/room-2.webp" alt="Low chair with a cushion by a bright curtain"><div><h2>One chair, on purpose</h2><p>Whoever is up first has it until lunch.</p></div></section>
     <section><img src="pictures/room-5.webp" alt="Wooden shelter looking out at the sea in the evening"><div><h2>End of the garden</h2><p>Forty steps down, and then only water.</p></div></section></div>
   <nav aria-label="Rooms"><div class="row"><div class="all"><a href="#/bedroom">Bedroom</a><a href="#/kitchen">Kitchen</a><a href="#/loft">Loft</a><a href="#/corner">Corner</a><a href="#/shelter">Shelter</a></div><div class="lit" aria-hidden="true"></div></div></nav></div></div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-nav-swipe')) {
   const $ = (q) => s.querySelector(q), pages = $('.pages'), nav = $('nav'), row = $('.row'), links = [...s.querySelectorAll('nav a')], secs = [...s.querySelectorAll('section')], N = links.length - 1; let at = -1, held = null;
   $('.lit').innerHTML = links.map((a) => `<span>${a.textContent}</span>`).join('');

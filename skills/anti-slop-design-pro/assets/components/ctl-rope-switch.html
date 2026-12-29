@@ -39,7 +39,7 @@ scene: a white dish with two hollows; the honey is one drawn outline
   <h2>Sweet</h2></div>
   <p role="status">Tea, as it comes.</p>
 </section>
-<script type="module">
+<script type="module" async>
 const calm = matchMedia('(prefers-reduced-motion:reduce)'), A = 110, B = 370, Y = 105, R = 61, BREAK = 178, DEW = 11, clip = (v, a, b) => Math.max(a, Math.min(b, v)), f = (n) => n.toFixed(1);
 // Where the skin between two drops on one line leaves each of them, and how far it bends: null when they are too far apart.
 const skin = (p, q, far) => { const d = q.x - p.x; if (d > far) return null; const k = 1 - d / far, on = d < p.r + q.r, u1 = on ? Math.acos((p.r ** 2 + d * d - q.r ** 2) / (2 * p.r * d)) : 0, u2 = on ? Math.acos((q.r ** 2 + d * d - p.r ** 2) / (2 * q.r * d)) : 0, m = Math.acos(clip((p.r - q.r) / d, -1, 1)), s = .22 + .4 * k, a = u1 + (m - u1) * s, b = Math.PI - u2 - (Math.PI - u2 - m) * s, P = [p.x + p.r * Math.cos(a), p.r * Math.sin(a)], Q = [q.x + q.r * Math.cos(b), q.r * Math.sin(b)], h = Math.hypot(Q[0] - P[0], Q[1] - P[1]) * .42, low = 1.3 + 5 * k;

@@ -33,7 +33,7 @@ picture: painting.webp
     <div class="to" role="group" aria-label="Go closer"><button type="button" aria-pressed="false" data-at=".503 .70 4.2">Two people</button><button type="button" aria-pressed="false" data-at=".44 .50 3">The edge</button><button type="button" aria-pressed="false" data-at=".86 .10 2.6">The light</button><button type="button" aria-pressed="false" data-at=".2 .74 3">The red wood</button></div>
     <a href="#/hour">Choose an hour</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 const WHOLE = 'Thomas Cole, Distant View of Niagara Falls, 1830. Oil on a wood panel 60 cm across.', SAY = { 'Two people': 'This was Haudenosaunee, Wenrohronon and Attiwonderonk land. The painter made its people two small figures on a rock.', 'The edge': 'There were hotels, factories and viewing platforms here by 1830. Cole left them out.', 'The light': 'The dark is on the left and leaving. Follow it across and you end up here.', 'The red wood': 'He was here in May 1829. The autumn was added a year later, at home.' };
 for (const box of document.querySelectorAll('.c-painting')) {
   const img = box.querySelector('img'), say = box.querySelector('p'), all = [...box.querySelectorAll('button')]; let on = null;

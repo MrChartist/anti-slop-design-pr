@@ -38,7 +38,7 @@ picture: where the work is done, dark, so that the cards are the bright thing
   <div class="top"><div><p class="q">What is between us and the water?</p><h3></h3></div><button class="undo" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button></div>
   <div class="cols"></div><p class="off" role="status"></p><p class="off" id="dat-board-how">Space picks it up, arrows carry it, Space puts it down, Escape takes it back.</p>
 </div></section>
-<script type="module">
+<script type="module" async>
 const calm = matchMedia('(prefers-reduced-motion:reduce)'), spring = getComputedStyle(document.documentElement).getPropertyValue('--spring').trim() || 'ease-out';
 // Sample jobs: what, who, how many hours. A column's hours and the answer are added up from what lies in it.
 const COLS = [['todo', 'To do'], ['now', 'On the go'], ['done', 'Done']], JOBS = [['todo', 'Two coats below the line', 'Leela', 5], ['todo', 'New rope for the sail', 'Tom', 2], ['todo', 'Test the bilge pump', 'Noor', 1], ['now', 'Sand the keel', 'Tom', 3], ['now', 'Oil the tiller', 'Leela', 1], ['done', 'Scrape the hull', 'Everyone', 6], ['done', 'Order the paint', 'Noor', 1]], HOW = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'];

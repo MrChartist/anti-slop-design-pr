@@ -58,7 +58,7 @@ picture: green-1.webp, green-4.webp, sea-2.webp, green-3.webp, one for each seas
     <div class="grid" role="group" aria-label="Days"></div>
   </div><span class="gone" role="status"></span>
 </div></div>
-<script type="module">
+<script type="module" async>
 // Sample things that come round again, so that any month has something in it. [time, what, colour, which days]
 const nth = (d, n) => Math.ceil(d.getDate() / 7) === n, last = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getDate() === 1;
 const EVENTS = [['18:30', 'Pottery', 1, (d) => d.getDay() === 2], ['09:00', 'Market', 2, (d) => d.getDay() === 6], ['19:30', 'Choir', 3, (d) => d.getDay() === 4 && nth(d, 2)], ['09:00', 'Rent goes out', 4, (d) => d.getDate() === 1], ['17:00', 'Read the meter', 5, last], ['12:30', 'Lunch at Mum’s', 2, (d) => d.getDay() === 0 && nth(d, 3)], ['All day', 'Leap day, take it off', 3, (d) => d.getMonth() === 1 && d.getDate() === 29]];

@@ -38,7 +38,7 @@ picture: five pieces with their backgrounds cut away, from the Metropolitan Muse
   <div class="lamp"><svg aria-hidden="true"><defs><linearGradient id="move-pendulum-tabs-e"><stop stop-color="#000" stop-opacity=".5"/><stop offset=".3" stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs><g style="color:oklch(from var(--accent) .5 .12 160)"><ellipse cx="66" cy="66" rx="58" ry="11" style="fill:oklch(from var(--accent) .97 .06 90)"/><path d="M58 0H74V14C98 18 122 40 125 66Q66 52 7 66C10 40 34 18 58 14Z" fill="currentColor"/><path d="M58 0H74V14C98 18 122 40 125 66Q66 52 7 66C10 40 34 18 58 14Z" fill="url(#move-pendulum-tabs-e)"/><path d="M7 66Q66 52 125 66" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6"/><circle cx="66" cy="67" r="10" fill="#fff"/></g></svg></div>
   <div class="say" role="tabpanel" id="move-pendulum-tabs-p" aria-live="polite"><h2></h2><p></p></div>
 </section>
-<script type="module">
+<script type="module" async>
 // picture, height against the tallest, name, what is known of it
 const THINGS = [['pictures/thing-1.webp', 1, 'Violin', 'Nicolò Amati, Cremona, 1669'], ['pictures/thing-9.webp', .52, 'Teapot', 'Chelsea, about 1752 to 1755'], ['pictures/thing-5.webp', .8, 'Vase', 'American, after 1885'], ['pictures/thing-4.webp', .5, 'Pocket watch', 'Robert Roskell, 1820 to 1821'], ['pictures/thing-3.webp', .33, 'Shoes', 'European, 1690 to 1710']];
 for (const s of document.querySelectorAll('.c-move-pendulum-tabs')) {

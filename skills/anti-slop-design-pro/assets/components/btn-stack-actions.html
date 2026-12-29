@@ -40,7 +40,7 @@ picture: one still subject with room round it
   <div class="hub"><div class="fan" role="menu" aria-label="With this picture" inert><span class="leaf"></span><svg class="rim" viewBox="0 0 360 360" aria-hidden="true"><defs><linearGradient id="btn-stack-actions-rim" x1=".2" y1="0" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient></defs><path class="line" stroke="url(#btn-stack-actions-rim)" stroke-width="1.500"/></svg></div>
     <button type="button" class="main" aria-haspopup="menu" aria-expanded="false" aria-label="Do something with this picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
 </section>
-<script type="module">
+<script type="module" async>
 const DO = [['Keep', 'Kept with the others.', 'Not kept any more.', '<path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10Z"/>'], ['Closer', 'Closer now.', 'All of it again.', '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>'], ['Flip', 'She looks the other way now.', 'The way it was taken.', '<path d="M12 3.500v17M8.500 7 3.500 17h5V7ZM15.500 7l5 10h-5V7Z"/>'], ['Grey', 'Without its colour.', 'The colour is back.', '<circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17a8.500 8.500 0 0 0 0-17Z"/>']];
 const A0 = 1.500, STEP = 29, MID = 168, place = (i) => { const g = (A0 + STEP * i) * Math.PI / 180; return [260 - Math.cos(g) * MID, 260 - Math.sin(g) * MID]; };
 for (const s of document.querySelectorAll('.c-btn-stack-actions')) {

@@ -36,7 +36,7 @@ scene: a dark table seen from its end, drawn
   <button class="mine" type="button"><span></span></button>
   <button class="alt back" type="button" hidden>Take my light back</button>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-ask-pledge')) {
   const $ = (q) => s.querySelector(q), box = $('.in'), cv = $('canvas'), c = cv.getContext('2d'), b = $('.mine'), tag = b.firstElementChild, say = $('[role=status]'), back = $('.back'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, n = +s.dataset.people || 0;
   let W = 1, H = 1, me = { u: .16, v: .17 }, lit = 0, seen = true, seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;

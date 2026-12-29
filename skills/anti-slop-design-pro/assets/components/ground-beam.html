@@ -36,7 +36,7 @@ picture: head-2.webp, one object with its background cut away
   <div class="say"><h2>Come for the light</h2><p>One room, one head, one window. Stay as long as it takes to cross the wall.</p></div>
   <div class="row"><button type="button" class="go">Hold a quiet hour</button><label class="hour"><output></output><input type="range" min="480" max="1080" step="15" value="585" aria-label="Hour of the day"></label><button type="button" class="stop" aria-label="Stop the movement"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M8.500 6v12M15.500 6v12"/><path class="p" d="M8.500 5.500 18 12l-9.500 6.500z"/></svg></button></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-gbeam')) {
   const r = s.querySelector('input'), out = s.querySelector('output');
   /* A branch, grown: a bent line with leaves on both sides, smaller towards the end */

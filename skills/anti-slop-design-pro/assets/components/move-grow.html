@@ -26,7 +26,7 @@ picture: city-4.webp, or any with a calm sky for one line
   <figure class="pic"><img src="pictures/city-4.webp" alt="A long cable bridge running out over still water at dawn"></figure><p class="c off" style="margin:0">Four lanes and a lot of sky</p>
   <div class="b off"><h2>And then you are over</h2><p>The café on the far side opens when the first lorry does.</p><button type="button">See it again</button></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-mgrow')) {
   const eye = s.querySelector('.eye'), pic = s.querySelector('.pic'), img = pic.querySelector('img'), [a, b, c] = ['.a', '.b', '.c'].map((q) => s.querySelector(q)), calm = matchMedia('(prefers-reduced-motion:reduce)'); let raf = 0, seen = false;
   const soft = (v, p, q) => { const t = Math.max(0, Math.min(1, (v - p) / (q - p))); return t * t * (3 - 2 * t); }, set = (e, on) => e.classList.toggle('off', !on);

@@ -32,7 +32,7 @@ keys: Tab to a side, Enter speaks; Enter on the round button turns the far half
   <button class="mid" type="button" aria-pressed="true" aria-label="Turn the far half to face the other person"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4.5M4 8.5l4-4 4 4M16 4v15.5M12 15.5l4 4 4-4"/></svg></button>
   <div class="h near" lang="en" role="group" aria-label="English"><p class="t" aria-live="polite"></p><div class="f"><button class="sp" type="button"><span></span></button><p></p></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* A sample talk: who says it (0 far, 1 near), then the same line in both languages. No microphone is opened. */
 const TALK = [[1, 'Há autocarro de volta hoje à noite?', 'Is there a bus back tonight?'], [0, 'O último sai às nove, ao pé da igreja.', 'The last one leaves at nine, by the church.'], [1, 'Então temos tempo para comer.', 'Then we have time to eat.'], [0, 'O meu primo cozinha. Fica a duas ruas.', 'My cousin cooks. It is two streets away.'], [1, 'Também vem?', 'Are you coming too?'], [0, 'Depois das nove, sim.', 'After nine, yes.']];
 const UI = [{ speak: 'Falar', stop: 'Um momento', turn: 'É a sua vez. Exemplo, sem microfone', wait: 'A outra pessoa está a falar', you: 'Está a falar', rest: 'À espera da resposta' }, { speak: 'Speak', stop: 'One moment', turn: 'Your turn. A sample, no microphone', wait: 'The other person is speaking', you: 'You are speaking', rest: 'Waiting for the answer' }];

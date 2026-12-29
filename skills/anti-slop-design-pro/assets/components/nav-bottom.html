@@ -58,7 +58,7 @@ picture: your own: one for each large tile, and it becomes the page
     <div class="row"><span class="name">Upper Nine</span><button class="menu" type="button" aria-expanded="false" aria-controls="nav-bottom-more"><i></i><span>Menu</span></button><button class="stay" type="button" data-h="Two nights, from Friday" data-p="The small room at the back is free. €96 a night with supper.">Stay</button></div>
   </nav>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-nav-bottom')) {
   const bar = s.querySelector('.bar'), menu = s.querySelector('.menu'), more = s.querySelector('.more'), view = s.querySelector('.view'), text = s.querySelector('.text'), [h, p] = text.children, calm = matchMedia('(prefers-reduced-motion:reduce)');
   const set = (on, back) => { bar.style.setProperty('--h', `${more.offsetHeight + 72}px`); bar.classList.toggle('open', on); menu.setAttribute('aria-expanded', on); menu.lastElementChild.textContent = on ? 'Close' : 'Menu'; if (back) menu.focus(); };

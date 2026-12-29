@@ -33,7 +33,7 @@ keys: Tab through the pills, Space says yes or no; the rooms have minus and plus
 @media (forced-colors:active){.c-sec-price-talk .pills [aria-pressed=true]{outline:3px solid Highlight}}
 </style>
 <section class="c-sec-price-talk" aria-label="What it costs to have us clean"><div class="in"><div class="talk"></div><div class="end"><div class="pills" role="group" aria-label="What else"></div><div class="sum"><span></span><strong class="d" aria-hidden="true"></strong></div></div><p class="sr" role="status"></p></div></section>
-<script type="module">
+<script type="module" async>
 const WORD = ['', 'one room', 'two rooms', 'three rooms', 'four rooms', 'five rooms', 'six rooms'], NUM = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen'], CASH = (n) => `€${n}`;
 /* Each line: key, pill, how much it adds to the visit (given rooms and what stands so far), how it is said. */
 const LINE = [['oven', 'The oven too', () => 12, () => ['The oven takes half an hour on its knees, ', '.']], ['glass', 'Windows', (r) => (2 * r + 1) * 4, (r) => [`You have ${NUM[2 * r + 1]} windows, inside and out at €4 each, `, '.']], ['dog', 'There is a dog', () => 0, () => ['The dog adds hair and ', '. We like dogs.']], ['often', 'Every other week', (r, so) => -Math.round(so * .15), () => ['Every other week it never gets bad, so we take 15% off, ', '.']]];

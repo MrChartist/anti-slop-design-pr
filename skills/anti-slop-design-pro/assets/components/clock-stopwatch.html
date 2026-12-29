@@ -32,7 +32,7 @@ keys: S starts and stops, L takes a lap, R sets it to nothing, when the watch ha
 @media (prefers-reduced-motion:reduce){.c-watch button{transition:none}}
 </style>
 <div class="c-watch"><div class="case"><div class="side"><div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="clock-stopwatch-lift" filterUnits="userSpaceOnUse" x="-40" y="-40" width="280" height="280" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="3" stdDeviation="2" style="flood-color:rgb(0 0 0/.6)"/></filter></defs><g class="face"></g><g class="hand"><path d="M100 109V13" stroke-width="1.8" stroke-linecap="round"/><circle cx="100" cy="100" r="4.5" stroke="none"/></g><g class="nums"></g></svg><div class="n" role="timer"><span>0:00</span><small>.00</small></div></div><div class="do"><button type="button" class="go">Start</button><button type="button" class="lap" aria-disabled="true">Lap</button><button type="button" class="nil" aria-disabled="true">To zero</button></div></div><ol></ol></div><span class="say" aria-live="polite"></span></div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-watch')) {
   const [big, small] = r.querySelector('.n').children, [go, lap, nil] = r.querySelectorAll('button'), ol = r.querySelector('ol'), say = r.querySelector('.say'); let from = 0, kept = 0, laps = [], frame; const hand = r.querySelector('.hand'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   r.querySelector('.face').innerHTML = Array.from({ length: 60 }, (_, i) => `<path class="marks" d="M100 ${i % 5 ? 9 : 7}V${i % 5 ? 14 : 18}" transform="rotate(${i * 6} 100 100)"/>`).join('');

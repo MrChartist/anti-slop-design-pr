@@ -37,7 +37,7 @@ picture: something quiet and pale; the lists lie on frosted sheets over it
   <section><h3>Words used here</h3><dl><dt>Bothy</dt><dd>A plain hut, left open, with no charge.</dd><dt>Painter</dt><dd>The rope at the front of a small boat.</dd><dt>Damper</dt><dd>The plate that lets the stove breathe.</dd></dl></section>
   <section><h3>In the shed</h3><ul class="nest"><li>By the door<ul><li>Two paraffin lamps</li><li>Matches, in the tin</li></ul></li><li>On the back wall<ul><li>Oars, four</li><li>Life jackets<ul><li>Adult, three</li><li>Child, two</li></ul></li></ul></li></ul></section>
 </div></div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-bit-list')) {
   const ul = r.querySelector('.ticks'), left = r.querySelector('.left');
   ul.innerHTML = ['Fill the water can', 'Charge the torch', 'Tell someone when you are back', 'Pack the dry socks', 'Look at the forecast'].map((t, i) => `<li><label><input type="checkbox"${i ? '' : ' checked'}><svg viewBox="0 0 30 30" aria-hidden="true"><path pathLength="1" d="M8 15.500l5 5 9.500-10.500"/></svg><span>${t}</span></label></li>`).join('');

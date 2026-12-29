@@ -48,7 +48,7 @@ picture: sea-2.webp for the view, work-3.webp for the wood
   <header><b>Sill</b><nav aria-label="Main"><a href="#/views">Views</a><a href="#/sizes">Sizes</a><a href="#/fitting">Fitting</a></nav></header>
   <ol aria-label="Steps"></ol><span class="far" role="status"></span>
 </section>
-<script type="module">
+<script type="module" async>
 const STEPS = [['Six thin sheets', 'Apart, they are not much. Scroll, and see what they are for.'], ['Oak, to hang by', 'It goes on two screws and stands a finger away from the wall.'], ['Tin, to stay cool', 'The back takes the warmth, so the front is only ever light.'], ['Lamps in rows', 'Small and many, so that no single one is ever seen.'], ['One white sheet', 'It mixes them all into one even sky. Then the view goes on, then the glass.'], ['A wall with a view', 'For the hall, the cellar, the side of the bed that never gets the sun.']];
 for (const s of document.querySelectorAll('.c-hero-scroll-build')) {
   const sc = s.querySelector('.sc'), thing = s.querySelector('.thing'), lays = [...s.querySelectorAll('.lay')], h = s.querySelector('h2'), p = s.querySelector('.words p'), go = s.querySelector('.go'), ol = s.querySelector('ol'), said = s.querySelector('.far'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let due = 0, now = -1, at = 0, last = 0;

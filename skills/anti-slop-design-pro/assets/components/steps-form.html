@@ -98,7 +98,7 @@ picture: place-17.webp, the whole ground, with the form on frosted glass over it
     </fieldset></div></div></div></section>
   <section data-name="Book"><div class="body"><div><div class="in last"><h3 tabindex="-1">Is this right?</h3><p class="sum"></p></div></div></div></section>
 </form></div>
-<script type="module">
+<script type="module" async>
 for (const root of document.querySelectorAll('.c-steps')) {
   const f = root.querySelector('form'), S = [...f.querySelectorAll('section')], last = S.length - 1, KEY = 'c-steps:draft', sum = f.querySelector('.sum'); let at = 0;
   const val = (n) => f.elements[n]?.value?.trim() || '', tag = (html) => document.createRange().createContextualFragment(html);

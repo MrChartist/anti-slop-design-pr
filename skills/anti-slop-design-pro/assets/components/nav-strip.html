@@ -43,7 +43,7 @@ picture: your own, wide, under the bar
     <div class="words"><h2>Eleven beds over the water</h2><p>Shut from November until the ice is off. <button class="again" type="button">Show the news again</button></p></div></div>
   <span class="say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-nav-strip')) {
   const line = s.querySelector('.line'), win = s.querySelector('.win'), all = [...win.children], say = s.querySelector('.say'), key = `nav-strip:${line.dataset.key}`; let at = 0, from = null;
   const kept = (v) => { try { return v === undefined ? localStorage.getItem(key) : v ? localStorage.setItem(key, '1') : localStorage.removeItem(key); } catch { return null; } }; // no storage: it is shut until the next visit

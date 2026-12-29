@@ -39,7 +39,7 @@ keys: the clear space is a switch, the colour three radio buttons
   <div class="tile small" role="img" aria-label="The mark as an app icon, at 32 and at 16 pixels"><span><b class="app"></b>App</span><span class="s32">32 px</span><span class="s16">16 px</span></div>
   <div class="bar"><fieldset><legend>Colour of the mark</legend><label><input type="radio" name="c-bit-logo" value="accent" checked>Colour</label><label><input type="radio" name="c-bit-logo" value="ink">Ink</label><label><input type="radio" name="c-bit-logo" value="white">Reversed</label></fieldset><button type="button" class="space" aria-pressed="false">Show the room it needs</button></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-bit-logo')) {
   const set = r.querySelector('.set'), mark = r.querySelector('.mark'), copy = () => mark.cloneNode(true);
   const one = r.querySelector('.lock').cloneNode(true); one.ariaLabel = 'Skerry in one colour'; r.querySelector('.one').append(one);

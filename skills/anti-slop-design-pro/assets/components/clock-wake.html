@@ -32,7 +32,7 @@ keys: Tab to a time, Enter opens it; on the wheel arrows are five minutes, Page 
 @media (prefers-reduced-motion:reduce){.c-clock-wake,.c-clock-wake *,.c-clock-wake .sw::before{transition:none!important}}
 </style>
 <section class="c-clock-wake" aria-label="Alarms"><div class="in"><h2 aria-live="polite"></h2><ul></ul></div></section>
-<script type="module">
+<script type="module" async>
 // Minutes after midnight, what for, which days (0 is Sunday; none means the next time it comes round), on or off
 const ALARMS = [[390, 'Weekdays', [1, 2, 3, 4, 5], true], [500, 'Weekend, bread first', [6, 0], true], [840, 'Twenty minutes, no more', [], false]];
 const two = (n) => String(n).padStart(2, '0'), hm = (m) => `${two(Math.floor(m / 60))}:${two(m % 60)}`, wrap = (m) => ((m % 1440) + 1440) % 1440, STEP = 22;

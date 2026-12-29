@@ -35,7 +35,7 @@ picture: your own last picture, with something quiet along its lower edge
   </div>
   <p class="left" hidden><span role="status"></span><button type="button">Ask me again</button></p>
 </section>
-<script type="module">
+<script type="module" async>
 // What was answered is kept on this device alone, so the question truly comes once.
 const KEY = 'ask-quiet-foot', store = { get: () => { try { return localStorage.getItem(KEY); } catch { return null; } }, set: (v) => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch { /* it then lasts as long as the page */ } } };
 for (const s of document.querySelectorAll('.c-ask-quiet-foot')) {

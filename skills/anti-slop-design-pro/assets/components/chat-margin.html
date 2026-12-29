@@ -42,7 +42,7 @@ scene: cream paper on green leather, a lamp from the left
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="chat-margin-lead" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.7"/></filter></svg>
   <div class="sheet"><div class="text"><h2 id="chat-margin-h">Note for the stairs</h2><p class="body"></p></div><ol class="notes" aria-label="Notes in the margin"></ol><svg class="lines" aria-hidden="true"></svg><i class="pencil"></i><p class="foot" role="status"></p></div>
 </section>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-chat-margin')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   // A string is left alone; a list is [what stands there, what the pencil suggests, why]

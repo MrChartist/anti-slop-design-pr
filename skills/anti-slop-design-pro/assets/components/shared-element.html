@@ -32,7 +32,7 @@ picture: one for each; the same file is used small and large
 @media (prefers-reduced-motion:reduce){.c-shelf li .art img,.c-shelf .back{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:1ms!important}}
 </style>
 <section class="c-shelf" aria-label="Flowers in the show"></section>
-<script type="module">
+<script type="module" async>
 const works = [['Turban lily', 'pictures/plate-6.webp', 'Turban lily, drawn in colour on white', 'France, 1802 to 1816', 'The petals roll back until they touch the stem, and the pollen hangs where a passing wing has to brush it.'], ['Passion flower', 'pictures/plate-9.webp', 'Blue passion flowers on their climbing stem', 'London, 1799 to 1807', 'It opens for a day. The ring of threads round the middle is what a bee sees first.'], ['Rhododendron', 'pictures/plate-12.webp', 'Purple rhododendron in front of a mountain', 'London, 1799 to 1807', 'Honey made from it leaves people dizzy. The painter put it on a mountain he had never been to.']];
 const root = document.querySelector('.c-shelf'), art = (i) => `<span class="art" data-art="${i}"><img src="${works[i][1]}" alt="${works[i][2]}"></span>`;
 const list = () => { root.innerHTML = `<ul>${works.map((w, i) => `<li><button data-i="${i}">${art(i)}<span class="name" data-name="${i}">${w[0]}</span></button></li>`).join('')}</ul>`; };

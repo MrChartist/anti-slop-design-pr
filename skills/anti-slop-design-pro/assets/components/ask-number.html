@@ -38,7 +38,7 @@ picture: any cut-out plant; only its shadow is seen
     <fieldset><legend>Colour</legend><label class="dot"><input type="radio" name="c" value="" checked aria-label="House colour"></label><label class="dot s1"><input type="radio" name="c" value="s1" aria-label="Bottle green"></label><label class="dot s2"><input type="radio" name="c" value="s2" aria-label="Butter"></label><label class="dot s3"><input type="radio" name="c" value="s3" aria-label="Black on white"></label></fieldset>
     <p role="status"></p><button class="go"></button></div>
 </form></div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-number')) {
   const form = r.querySelector('form'), n = r.querySelector('.n input'), sign = r.querySelector('.sign'), out = r.querySelector('output'), say = r.querySelector('[role=status]'), go = r.querySelector('.go'), lang = document.documentElement.lang || undefined;
   const money = (v) => v.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });

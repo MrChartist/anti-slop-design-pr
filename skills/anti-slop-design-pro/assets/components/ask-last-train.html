@@ -40,7 +40,7 @@ picture: city-3.webp, an empty platform; the time comes from data-end, or from a
   <img class="view" src="pictures/city-3.webp" alt="A wooden platform with a row of white lamps, and rails running into the city">
   <div class="hang"><div class="sign"><h2 id="ask-last-train-h"></h2><p class="left" role="timer" aria-live="off"></p><ol class="week" aria-hidden="true"></ol></div><div class="sign after"><p role="status"></p><button class="go" type="button"></button></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-ask-last-train')) {
   const $ = (q) => s.querySelector(q), D = s.dataset, lang = document.documentElement.lang || undefined, say = $('[role=status]'), left = $('.left'), go = $('.go'), week = $('.week'), DAY = 864e5, money = (v) => (+v).toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }), f = (d, o) => d.toLocaleString(lang, o);
   let end; if (D.end) end = new Date(D.end); else { const [h, m] = D.time.split(':').map(Number), n = new Date(); end = new Date(n.getFullYear(), n.getMonth(), n.getDate() + (+D.day - n.getDay() + 7) % 7, h, m); if (end <= n) end.setDate(end.getDate() + 7); }

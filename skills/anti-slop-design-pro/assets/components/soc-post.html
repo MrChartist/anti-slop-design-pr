@@ -47,7 +47,7 @@ picture: taken by whoever wrote it, large enough to look at
     <ol><li><span class="me" aria-hidden="true">T</span><div><b>Tove</b><small>2 hours ago</small><br>Is the little bridge still there?</div></li><li><span class="me" aria-hidden="true">B</span><div><b>Bram</b><small>1 hour ago</small><br>It is. Crossed it at nine, with a very wet dog.</div></li></ol>
     <form><textarea rows="1" maxlength="280" aria-label="Your answer" placeholder="Say something back"></textarea><button type="submit">Send</button></form><p role="status"></p></div>
 </article></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-soc-post')) {
   const $ = (q) => s.querySelector(q), list = $('ol'), text = $('textarea'), say = $('[role=status]'), lang = document.documentElement.lang || undefined, calm = matchMedia('(prefers-reduced-motion:reduce)'), WORDS = ['Nobody has answered yet', 'One answer', 'Two answers', 'Three answers', 'Four answers'];
   const now = new Date(); $('time').dateTime = now.toISOString().slice(0, 10); $('time').textContent = now.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' });

@@ -30,7 +30,7 @@ keys: the word is a button for the next one; the round button stops and starts
   <div class="foot"><p></p><button type="button" class="hush" aria-pressed="false" aria-label="Stop the words"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M8.6 5.4v13.200M15.4 5.4v13.200" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path class="b" d="M8.4 5.9v12.2c0 .8.8 1.3 1.5.9l9.8-6.1c.7-.4.7-1.4 0-1.8L9.900 5c-.7-.4-1.500.1-1.500.9z"/></svg></button></div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="move-text-swap-melt-f" x="-20%" y="-20%" width="140%" height="140%"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 24 -9.500"/></filter></svg>
 </section>
-<script type="module">
+<script type="module" async>
 const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
 /* The word, what is said about it, then the field: hue, light, colour */
 const WORDS = [['kettle', 'Kettles: mostly the switch. €12, and you can wait.', 92, .86, .17], ['radio', 'Radios: dust, or one tired wire. From €15, back on Thursday.', 22, .72, .17], ['coat', 'Coats: linings, pockets, zips. From €20, back in a week.', 155, .8, .14], ['toaster', 'Toasters: crumbs, nine times in ten. €5, and a word about crumbs.', 48, .78, .165], ['lamp', 'Lamps: new flex, new switch. €18, tested before it leaves.', 300, .76, .12], ['umbrella', 'Umbrellas: one rib at a time, €4 a rib.', 232, .78, .115]];

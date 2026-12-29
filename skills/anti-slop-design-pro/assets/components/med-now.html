@@ -44,7 +44,7 @@ picture: the covers; the colour is measured from them, not chosen by hand
     <div class="bar" role="group" aria-label="Playing"><img alt=""><span class="what"><span></span><small></small></span><button class="play" type="button" aria-label="Play"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.500v15l12-7.500z"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.200" height="14" rx="1.400"/><rect x="13.800" y="5" width="4.200" height="14" rx="1.400"/></svg></button><i class="run"></i></div></div>
   <audio loop></audio>
 </div></section>
-<script type="module">
+<script type="module" async>
 // name, about, cover, colour if it cannot be measured (a page opened from disk may not look into its pictures), beats a minute, notes in eighths (60 is the middle C)
 const TUNES = [['Poppy, close', 'A short round in A', 'pictures/poppy-close.webp', 'var(--color-1)', 108, [57, 64, 69, 73, 76, 73, 69, 64, 54, 61, 66, 69, 73, 69, 66, 61, 50, 57, 62, 66, 69, 66, 74, 73, 52, 59, 64, 68, 71, 68, 74, 71]], ['Green lake', 'Slow drops in D', 'pictures/place-3.webp', 'var(--color-1)', 72, [50, 0, 66, 69, 74, 0, 69, 0, 47, 0, 62, 66, 71, 0, 74, 0, 43, 0, 59, 62, 67, 0, 71, 0, 45, 0, 61, 64, 69, 0, 76, 0]], ['Violet hour', 'For the walk down', 'pictures/place-19.webp', 'var(--color-1)', 88, [53, 60, 65, 69, 72, 69, 77, 72, 51, 58, 63, 67, 70, 67, 75, 70, 48, 55, 60, 63, 67, 63, 72, 67, 49, 56, 61, 65, 68, 65, 73, 68]]];
 const RATE = 22050, kept = new Map(), clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`, long = (T) => T[5].length * 2 * 30 / T[4];

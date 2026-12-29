@@ -51,7 +51,7 @@ picture: your own, of what you sell
   </header>
   <h2></h2>
 </div>
-<script type="module">
+<script type="module" async>
 const DAY = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'], LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], WARM = ['', 'The first loaves of the week', 'Rye on Tuesdays, and only then', 'Warm at seven, gone by three', 'Open late, for the second loaf', 'Bread for the weekend', 'Get here before the rolls do'];
 for (const s of document.querySelectorAll('.c-nav-shop-hours')) {
   const $ = (q) => s.querySelector(q), bar = $('.bar'), key = $('button'), min = (t) => { const [h, m] = t.split(':'); return +h * 60 + +(m || 0); }, clock = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, 0)}`;

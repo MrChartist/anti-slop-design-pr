@@ -23,7 +23,7 @@ picture: painting.webp, 2400 pixels wide, so that the lens has something to show
 <section class="c-mfollow" aria-label="A closer look"><div class="art"><img src="pictures/painting.webp" alt="Painting of a great waterfall in autumn; two small figures stand on a rock in front of it"><button type="button" class="lens"><span class="in"><img src="pictures/painting.webp" alt=""></span></button></div>
   <div class="foot"><div><h2>Distant View of Niagara Falls</h2><p>Thomas Cole, 1830. Oil on panel</p></div><div class="go" role="group" aria-label="Look at"><button type="button" data-x=".492" data-y=".715">Two people</button><button type="button" data-x=".43" data-y=".5">The edge</button><button type="button" data-x=".165" data-y=".77">Red leaves</button></div></div><p class="say" role="status"></p>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-mfollow')) {
   const art = s.querySelector('.art'), base = art.querySelector('img'), lens = s.querySelector('.lens'), big = lens.querySelector('img'), say = s.querySelector('.say'), calm = matchMedia('(prefers-reduced-motion:reduce)'), Z = 2.3; let W = 1, H = 1, w = 1, h = 1, ox = 0, oy = 0, D = 1, x, y, vx = 0, vy = 0, tx = .492, ty = .715, raf = 0, last = 0, held = null, seen = false;
   /* The picture may be cut at its sides on a phone: the lens is told where the whole of it lies */

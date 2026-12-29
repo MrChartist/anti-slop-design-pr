@@ -42,7 +42,7 @@ picture: your own camera's picture; here a photograph stands in for it and sways
     <div class="body"><div class="plate"><button class="shoot" type="button" aria-label="Take the picture"><span aria-hidden="true">Take it</span></button></div></div></div>
   <div class="prints"></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-shutter')) {
   s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
   const $ = (q) => s.querySelector(q), b = $('.shoot'), view = $('.view'), say = $('.say'), prints = $('.prints'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let half = 0, n = 0, x = 0, y = 0, seen = false, raf = 0, still;

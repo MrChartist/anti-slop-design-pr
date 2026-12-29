@@ -41,7 +41,7 @@ keys: Tab to the slider, arrows add one person; the plan names jump to where eac
   <div class="tr"><input id="sec-pricing-slide-n" type="range" min="1" max="30" value="9" aria-label="People"><span class="th" aria-hidden="true">9<small>people</small></span></div>
   <button class="go" type="button">Try Workshop for a month</button><span class="sr" role="status"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* Three plans: where each begins, what it costs, and how the sum is made. */
 const PLANS = [{ n: 'Bench', from: 1, to: 3, f: 'a', sum: () => 9, how: () => 'one price for up to three' }, { n: 'Workshop', from: 4, to: 12, f: 'b', sum: (n) => n * 6, how: (n) => `${n} × €6` }, { n: 'Works', from: 13, to: 30, f: 'c', sum: (n) => 27 + n * 4, how: (n) => `€27 and ${n} × €4` }];
 const GETS = [[1, 'Quotes and bills'], [2, 'One shared week'], [4, 'Stock, with photos'], [6, 'Prices per customer'], [9, 'Second till'], [13, 'Hours and wages'], [18, 'Your own programs'], [24, 'Somebody on the phone']];

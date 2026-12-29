@@ -29,7 +29,7 @@ picture: city-3.webp
 </style>
 <section class="c-clock-train" aria-label="Station clock" data-trains="Harbour 12 3 2, Airport 20 8 1, Old Town 15 11 2"><img src="pictures/city-3.webp" alt="An empty raised platform and tracks running into the city"><div class="in"><div class="hang"><div class="face"><svg viewBox="0 0 400 400" role="timer"><g class="marks"></g><g class="hand h mark"><rect x="189" y="92" width="22" height="152" rx="1.500"/></g><g class="hand m mark"><rect x="191.500" y="26" width="17" height="220" rx="1.500"/></g><g class="hand s"><path d="M195.500 268L198.800 34H201.200L204.500 268Q200 274 195.500 268z" stroke="none"/><path d="M200 60L207 96H193z" stroke="none"/><circle cx="200" cy="200" r="9" stroke="none"/></g></svg><div class="glass"></div></div></div>
 <div class="board"><h3></h3><ol></ol><div class="walk"><span>Walk to the platform</span><div><button type="button" aria-label="A minute less"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><output></output><button type="button" aria-label="A minute more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div></div></div></section>
-<script type="module">
+<script type="module" async>
 // data-trains: where to, every how many minutes, the first minute after midnight, the platform
 const two = (n) => String(n).padStart(2, '0'), calm = matchMedia('(prefers-reduced-motion:reduce)'), clock = (m) => `${two(Math.floor(m / 60) % 24)}:${two(m % 60)}`;
 for (const r of document.querySelectorAll('.c-clock-train')) {

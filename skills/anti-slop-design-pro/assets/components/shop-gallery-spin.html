@@ -39,7 +39,7 @@ scene: a white vase painted in blue, thrown and lit by the script, on a seamless
   <div class="say"><h2 id="shop-gallery-spin-h">Go round it once</h2><p role="status"></p><ul></ul><button class="go" type="button">Take it home, €185</button></div>
   <div class="st"><i></i><i></i><canvas width="840" height="1120" role="slider" tabindex="0" aria-label="The vase, turned" aria-valuemin="0" aria-valuemax="359"></canvas></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-shop-gallery-spin')) {
   const $ = (q) => s.querySelector(q), cv = $('canvas'), ctx = cv.getContext('2d'), stage = $('.st'), list = $('ul'), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, W = 840, H = 1120, TW = 2048, TH = 1024, TAU = Math.PI * 2;
   // Where on it, how far down, what to say

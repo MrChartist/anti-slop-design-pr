@@ -56,7 +56,7 @@ picture: sea-1.webp, the water the question is about
     </ul></nav>
   </div>
 </footer>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-foot .reach')) {
   /* The hours are the shop's, so the clock is too, wherever the reader is. */
   const { zone, open, shut, daysOff } = r.dataset, days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], off = daysOff.split(',').map(Number), now = new Date();

@@ -35,7 +35,7 @@ scene: a deep box of cut card, lit from above at dusk
   <div class="box" aria-hidden="true"></div><fieldset><legend class="vh">Age</legend></fieldset>
   <div class="say"><h2 id="dat-ridge-lines-h" role="status"></h2><p></p></div><button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg>Table</button>
 </div><div class="tb" hidden></div></section>
-<script type="module">
+<script type="module" async>
 const sheet = (s, get) => { const all = [...document.querySelectorAll('.c-dat-ridge-lines')], my = all.indexOf(s); if (my) for (const r of s.querySelectorAll('[type=radio]')) r.name += my; for (const c of all) if (!c.querySelector(':checked')) for (const r of c.querySelectorAll('[type=radio]')) if (r.defaultChecked) r.checked = true; const b = s.querySelector('.as'), t = s.querySelector('.tb'), i = s.querySelector('.in'), shut = () => { t.hidden = true; i.inert = false; b.focus(); }; t.onkeydown = (e) => e.key === 'Escape' && shut();
   b.onclick = () => { const [cap, head, rows] = get(); t.innerHTML = `<header>${cap}<button class="as" type="button">Back</button></header><div tabindex="0" role="region" aria-label="${cap}"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, n) => n ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`; t.hidden = false; i.inert = true; t.querySelector('button').onclick = shut; t.querySelector('button').focus(); }; };
 // Sample curves: age, the middle night in hours, how far nights spread, half an hour of sleep more or less on one side.

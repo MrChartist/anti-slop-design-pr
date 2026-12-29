@@ -28,7 +28,7 @@ picture: one of the person's own photographs, for the largest square
 @media (prefers-reduced-motion:reduce){.c-acc-data-yours :is(.q,.r,button){transition:none!important}}
 </style>
 <section class="c-acc-data-yours" aria-label="What is kept about you, sample figures"><div class="in"><h2></h2><div class="m" aria-hidden="true"></div><ul></ul><div class="ft"><p role="status"></p><button class="un" type="button" hidden>Undo</button><button class="rm" type="button" hidden></button><button class="cp" type="button"></button></div></div></section>
-<script type="module">
+<script type="module" async>
 // Sizes in kilobytes. The side of a square is the root of its size, so its area is the truth.
 const KEEP = [['Photographs', 2100000], ['Voice notes', 412000, 25, .7, .17], ['Messages', 38000, 262, .55, .17], ['Places you were', 6400, 330, .6, .2], ['Orders', 900, 60, .6, .16], ['Name and email', 2]], size = (k) => k >= 1e6 ? `${(k / 1e6).toFixed(1)} GB` : k >= 1000 ? `${(k / 1000).toFixed(k < 10000 ? 1 : 0)} MB` : `${k} KB`;
 const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;

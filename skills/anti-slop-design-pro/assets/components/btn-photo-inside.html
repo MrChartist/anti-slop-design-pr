@@ -32,7 +32,7 @@ picture: one with no single subject, so that any part of it is good, seen from a
     <span class="pane"><span class="before"><b>Walk under it</b><small>Sunday at half past nine, €12</small></span><span class="after" aria-hidden="true"><b>Sunday</b><small>You are coming. Meet at the gate, half past nine,<br>with shoes that may get wet.</small></span></span></button>
   <div class="foot"><p>Nine kilometres, slowly, with soup half way.</p><p role="status">You can still say no on Saturday.</p></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-photo-inside')) {
   const b = s.querySelector('button'), [one, two] = b.querySelectorAll('.pane>span'), say = s.querySelector('[role=status]');
   b.onclick = () => { const on = b.ariaPressed !== 'true'; b.ariaPressed = String(on); one.ariaHidden = String(on); two.ariaHidden = String(!on); say.textContent = on ? 'You are on the list. Press again to come off it.' : 'You are off the list. Come another time.'; };

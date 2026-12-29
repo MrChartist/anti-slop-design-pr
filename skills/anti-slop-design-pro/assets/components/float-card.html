@@ -30,7 +30,7 @@ picture: your own, one for each thing linked
   <span popover="manual" id="float-card-c2" role="group" aria-label="Thomas Cole"><img src="pictures/painting.webp" alt="A wide painting of the falls among autumn trees"><span><b>Distant View of Niagara Falls</b><small>Thomas Cole, 1830</small>He left out what was already built there and kept the autumn.<a href="#float-card-cole">Open the painting</a></span></span>
   <span popover="manual" id="float-card-c3" role="group" aria-label="Eadweard Muybridge"><img src="pictures/gallop.webp" alt="A strip of photographs of a horse and rider galloping"><span><b>Eadweard Muybridge</b><small>English photographer, 1830 to 1904</small>Many cameras in a row, to see what an eye is too slow for.<a href="#float-card-muybridge">Open his page</a></span></span>
 </article>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-float-card')) {
   let at = null, card = null, open, shut, touch = false, quiet = false;
   const hide = () => { clearTimeout(open); clearTimeout(shut); if (!at) return; at.removeAttribute('aria-expanded'); card.hidePopover(); at = card = null; };

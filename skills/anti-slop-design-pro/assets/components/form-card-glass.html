@@ -36,7 +36,7 @@ picture: one with a strong pattern, so the glass has something to bend
     <label>Card number<input name="n" inputmode="numeric" maxlength="19" placeholder="9700 0000 0000 0000" autocomplete="cc-number"></label><label>Name on the card<input name="w" maxlength="26" autocomplete="cc-name" placeholder="As it is printed"></label>
     <div class="tw"><label>Good until<input name="e" inputmode="numeric" maxlength="7" placeholder="MM / YY" autocomplete="cc-exp"></label><label>Code on the back<input name="c" inputmode="numeric" maxlength="3" placeholder="3 figures" autocomplete="cc-csc"></label></div>
     <p class="er" role="alert">Never type a real card into a sample.</p><button class="go" type="submit">Pay €38</button><button class="li" type="button">Fill in the sample card</button></form></div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-form-card-glass')) {
   const $ = (q) => s.querySelector(q), f = $('form'), cd = $('.cd'), sc = $('.sc'), F = f.elements, calm = matchMedia('(prefers-reduced-motion:reduce)'), only = (e) => e.value.replace(/\D/g, ''), SAMPLE = ['9700 1200 3400 5603', 'Runa Falk', `09 / ${String((new Date().getFullYear() + 2) % 100).padStart(2, '0')}`, '214'];
   // The figures of a card add up to a round ten when every second one is doubled; that finds a slip of the finger.

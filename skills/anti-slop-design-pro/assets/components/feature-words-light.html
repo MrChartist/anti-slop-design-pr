@@ -32,7 +32,7 @@ picture: four small ones set in the line, your own
   <h2 id="feature-words-light-h">Shut the desk, <button type="button" data-say="Half past four. The rest of it will still be there tomorrow." aria-label="The desk, picture"><img src="pictures/room-6.webp" alt=""></button> go past the last lamp, <button type="button" data-say="The last lamp stands on Mill Lane. After it, use your ears." aria-label="The last lamp, picture"><img src="pictures/city-5.webp" alt=""></button> through the trees <button type="button" data-say="Eleven minutes of pine. The path is wide enough for two." aria-label="The trees, picture"><img src="pictures/green-1.webp" alt=""></button> and over the hill. Wait until your eyes stop looking for a screen, and the sky <button type="button" data-say="It takes about twenty minutes for eyes to get used to the dark. We bring tea." aria-label="The sky, picture"><img src="pictures/sky-4.webp" alt=""></button> switches itself on.</h2>
   <div class="end"><p role="status">A walk in the dark, for eight people at a time. No torches, no hurry.</p><a href="#/walk">Come on the next clear night</a></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-feature-words-light')) {
   const h = s.querySelector('h2'), said = s.querySelector('.end p'), rest = said.textContent, chips = [...h.querySelectorAll('button')], calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let due = 0, now = 0, far = 0;
   /* The words become spans for the eye; a screen reader still gets the sentence whole. */

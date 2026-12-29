@@ -30,7 +30,7 @@ picture: earth.mp4 (0.8 MB, no sound), earth.webp to show before it has come
   <div class="foot"><p>The space station goes round once every hour and a half. We tell you when it crosses your garden.</p>
     <div class="deck pane"><button type="button" aria-label="Stop the film" data-on="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M6 5h4.4v14H6zM13.600 5H18v14h-4.400z"/><path class="p" d="M8 4.600 19.500 12 8 19.400z"/></svg></button><input type="range" min="0" max="1" step=".001" value="0" aria-label="Place in the film"></div><a class="go" href="#/garden">When is it over me?</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-film')) {
   const v = s.querySelector('video'), b = s.querySelector('button'), r = s.querySelector('input'); let want = !matchMedia('(prefers-reduced-motion:reduce)').matches && !navigator.connection?.saveData, held = false, raf = 0;
   const show = () => { b.dataset.on = v.paused ? 0 : 1; b.ariaLabel = v.paused ? 'Play the film' : 'Stop the film'; if (!v.paused && !raf) raf = requestAnimationFrame(tick); };

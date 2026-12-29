@@ -44,7 +44,7 @@ picture: the thing being bought, wide, calm above it
     <section><h2 tabindex="-1">How do you pay?</h2><fieldset class="ways"><label><span>Card<small>The one ending 4417</small></span><input type="radio" name="nav-buy-pay" value="now" checked></label><label><span>Later<small>One bill, in thirty days</small></span><input type="radio" name="nav-buy-pay" value="later"></label></fieldset><p class="sum"></p></section>
     <section><h2 tabindex="-1">They are yours</h2><p class="sum end"></p></section></div></div>
   <nav aria-label="Checkout"><button class="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><p class="where" role="status"><span></span><i aria-hidden="true"><b></b><b></b><b></b></i></p><button class="main" type="submit"><span class="w"></span><span class="t"></span></button></nav></form></div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-nav-buy')) {
   const $ = (q) => s.querySelector(q), form = $('form'), secs = [...s.querySelectorAll('section')], [less, more] = s.querySelectorAll('.many button'), calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches; let at = 0, n = 1, shown = '';
   $('.sizes').insertAdjacentHTML('beforeend', [38, 39, 40, 41, 42, 43, 44, 45].map((z) => `<label>${z}<input type="radio" name="nav-buy-size" value="${z}"></label>`).join(''));

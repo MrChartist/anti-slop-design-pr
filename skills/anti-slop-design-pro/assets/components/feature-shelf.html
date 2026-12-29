@@ -53,7 +53,7 @@ picture: four photographs of single things on pale or plain ground
     <li class="mug mul"><img src="pictures/made-6.webp" alt="A plain white mug on a notebook" draggable="false"><h3>White mug, 0.3 l</h3><p class="pr">€14</p><div class="ask"><output></output><p></p><label>Your pot<input type="range" min="4" max="24" value="12"></label></div></li>
   </ul>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-feature-shelf')) {
   const row = s.querySelector('.row'), cards = [...row.children], [prev, next] = s.querySelectorAll('.nav button'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const proof = (q, f) => { const c = s.querySelector(q), i = c.querySelector('input'), o = c.querySelector('output'), p = c.querySelector('.ask p'), go = () => { const [big, unit, say, val] = f(+i.value); i.style.setProperty('--p', `${(i.value - i.min) / (i.max - i.min) * 100}%`); o.innerHTML = `${big}<small>${unit}</small>`; p.textContent = say; i.setAttribute('aria-valuetext', `${val}: ${big} ${unit}. ${say}`); }; i.addEventListener('input', go); go(); return go; };

@@ -44,7 +44,7 @@ scene: a sheet of colour that follows the opening hours, with a sketch of the st
   <div class="do"><a class="call" href="tel:01632960166">Call<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 4h3.3l1.6 4.2-2 1.5a11.5 11.5 0 0 0 6.2 6.2l1.5-2L20 15.5v3.3c0 .8-.6 1.3-1.4 1.2C10.7 19.2 4.8 13.3 4 5.4 3.9 4.6 4.4 4 5.2 4z"/></svg></a><a class="walk" href="#/way">Way there<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11a5 5 0 0 1 5-5h9M14.5 1.8 19 6l-4.5 4.2"/></svg></a></div>
   <div class="foot"><a href="#/repairs">Repairs</a><a href="#/prices">Prices</a><a href="#/by-post">By post</a><a href="#/holidays">Days off</a><a href="#/privacy">Privacy</a><span></span></div>
 </div></footer>
-<script type="module">
+<script type="module" async>
 /* Minutes since midnight, Sunday first; null is a day off. */
 const HOURS = [null, [600, 1110], [600, 1110], [600, 1110], [600, 1200], [600, 1110], [570, 840]], NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 for (const s of document.querySelectorAll('.c-foot-open-now')) {

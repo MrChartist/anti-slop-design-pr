@@ -45,7 +45,7 @@ picture: of what is being talked about
       <button class="o send" type="submit" aria-label="Send"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2.200" d="M12 19V5.500M6 11.500l6-6 6 6"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2.500"/></svg></button></form>
     <p role="status"></p></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // Put your own here: it gets the words and the files and gives the answer piece by piece. It must stop when `signal` says so.
 async function* answer({ text, files }, signal) { const t = `${files.length ? `I have ${files.length === 1 ? 'the file' : `${files.length} files`} you sent. ` : ''}This page is only the box, so nobody is thinking yet. Join it to your own answers and they come in here, word by word, and the round button stops them at any moment. What has been written so far stays.`; for (const w of t.split(/(?<= )/)) { if (signal.aborted) return; await new Promise((ok) => setTimeout(ok, 60)); yield w; } }
 const MOST = 4, BIG = 10e6, size = (n) => n < 1e6 ? `${Math.max(1, Math.round(n / 1e3))} KB` : `${(n / 1e6).toFixed(1)} MB`, clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;

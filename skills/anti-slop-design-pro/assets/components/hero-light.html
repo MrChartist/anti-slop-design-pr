@@ -35,7 +35,7 @@ picture: vase.webp, one object with its background cut away
   <div class="thing"><img class="on" src="pictures/vase.webp" alt="A pink glass vase with a woven pattern inside the glass, after 1885"><img class="dark" src="pictures/vase.webp" alt=""><img class="thru" src="pictures/vase.webp" alt=""><img class="hot" src="pictures/vase.webp" alt=""></div>
   <div class="foot"><p>Air is trapped in the glass in a net of diamonds. Move the lamp and look for it.</p><a href="#/vase">See how it is made</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-light')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const calm = matchMedia('(prefers-reduced-motion:reduce)'); let x = .68, y = .24, tx = x, ty = y, raf = 0, last = 0;

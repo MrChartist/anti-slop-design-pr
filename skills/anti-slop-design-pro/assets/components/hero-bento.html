@@ -48,7 +48,7 @@ picture: place-8, place-9, poppy-close, vase
   <div class="t hour"><p><b>At home</b></p><strong><span></span><span></span></strong></div>
   <div class="t pic"><img class="full" src="pictures/place-11.webp" alt="Autumn trees in red and gold, seen from straight above"><div class="pane"><p><b>On the wall tonight</b></p><button type="button" aria-pressed="false" aria-label="Keep this picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500 4.500 13A5 5 0 0 1 12 6.300 5 5 0 0 1 19.500 13z"/></svg></button></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-bento')) {
   const lamp = s.querySelector('.lamp'), l = lamp.querySelector('input'), disc = s.querySelector('.disc button'), keep = s.querySelector('.pic button'), h = s.querySelectorAll('.hour span');
   const light = () => { lamp.style.setProperty('--l', l.value); lamp.toggleAttribute('data-dark', l.value < .5); lamp.querySelector('small').textContent = l.value < .01 ? 'Off' : `${Math.round(l.value * 100)}%`; l.ariaValueText = lamp.querySelector('small').textContent; }; l.addEventListener('input', light); light();

@@ -39,7 +39,7 @@ picture: green-1.webp, any path that goes away from you, with room in the middle
   <form class="say"><h1>Wrong<br>turn</h1><p>There is no page at this address. Mend it here, or take the nearest one.</p><label>What you asked for<span><input type="text" name="address" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-controls="page-lost-names"></span></label><p role="status"></p></form>
   <ol id="page-lost-names"></ol>
   <nav aria-label="Ways out"><a href="#/" data-back>Back the way you came</a><a href="#/">Start again at the gate</a></nav></section></div>
-<script type="module">
+<script type="module" async>
 // Your pages: name, address, and other words people use for them. The first four are shown when nothing fits.
 const PAGES = [['Opening hours', '/opening-hours', 'open times when closed season'], ['Book a pitch', '/book', 'booking reserve tent camper'], ['Pitches and prices', '/prices', 'cost price rates tent camping'], ['Getting here', '/getting-here', 'bus train road directions parking address'], ['Map of the wood', '/map', 'map plan paths'], ['Showers', '/showers', 'wash hot water toilets'], ['Dogs', '/dogs', 'dog pets animals'], ['Firewood', '/firewood', 'fire wood logs stove'], ['Lost things', '/lost-things', 'lost property found jacket'], ['Ring us', '/ring-us', 'contact phone telephone call mail']];
 const plain = (t) => t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, ' ').trim();

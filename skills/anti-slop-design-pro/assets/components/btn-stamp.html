@@ -51,7 +51,7 @@ scene: a bill on a desk, drawn; the date is today's
   <div class="foot"><fieldset><legend>What the stamp says</legend><label><input type="radio" name="btn-stamp-word" value="Paid" checked>Paid</label><label><input type="radio" name="btn-stamp-word" value="Seen">Seen</label></fieldset><button class="new" type="button" hidden>Fresh copy</button></div>
   <p class="sr" role="status"></p>
 </section>
-<script type="module">
+<script type="module" async>
 let ids = 0;
 for (const s of document.querySelectorAll('.c-btn-stamp')) {
   s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });

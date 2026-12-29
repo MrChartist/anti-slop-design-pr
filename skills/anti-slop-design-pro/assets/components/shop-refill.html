@@ -48,7 +48,7 @@ picture: a bright kitchen, out of focus behind it
     <div class="acts"></div></div>
   <div class="jar" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Look at another day" aria-valuemin="0"><svg viewBox="0 0 352 534" aria-hidden="true"></svg><div class="tagg"></div><div class="now"><b></b><span></span></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 let ids = 0;
 for (const s of document.querySelectorAll('.c-shop-refill')) {
   const g = `shop-refill-${++ids}`, $ = (q) => s.querySelector(q), box = $('.in'), jar = $('.jar'), rng = $('input'), acts = $('.acts'), o = (c) => `oklch(${c})`, u = (n) => `url(#${g}${n})`;

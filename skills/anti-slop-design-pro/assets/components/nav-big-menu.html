@@ -76,7 +76,7 @@ picture: your own, wide, for the page; one small one for each group in the panel
   <div class="veil"></div>
   <div class="page"><img src="pictures/poppies.webp" alt="Red poppies in a field against the sun"><h2>The top field is out</h2><p>Four packets of seed, two summers. Bring the size of your gap and we will find what fills it.</p></div>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-big')) {
   const nav = s.querySelector('nav'), tops = [...s.querySelectorAll('.top>li>:is(a,button)')], btns = tops.filter((x) => x.matches('button')), sec = (b) => b.nextElementSibling;
   let cur = null, wait, px = 0, py = 0;

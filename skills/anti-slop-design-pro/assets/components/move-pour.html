@@ -39,7 +39,7 @@ scene: two heavy tumblers of blackcurrant in daylight, worked out point by point
   <div class="n"><span>330</span><small>ml for Noor</small></div><div class="n"><span>150</span><small>ml for Bo</small></div>
   <div class="mid"><span class="air" aria-hidden="true">480 ml in all</span><button class="k" type="button">Make it even</button></div>
 </section>
-<script type="module">
+<script type="module" async>
 const FRAG = `precision highp float;uniform vec2 z;uniform float q,gw,gh,base,foot,turn,pour;uniform vec4 G[2],S[2],P;uniform vec2 M;uniform vec3 g0,g1,wn;const float E=.115;
 vec3 bg(vec2 p){vec2 d=(p-z*vec2(.4,.34))/z;return mix(g0,g1,smoothstep(.0,.8,p.y/z.y))+.05*exp(-dot(d,d)*7.);}
 float in1(float x){return clamp(x*q+.5,0.,1.);}

@@ -37,7 +37,7 @@ keys: Tab to the two buttons, Enter; the number itself is plain text for a scree
     <div class="row"><button class="me" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.100A4.200 4.200 0 0 1 12 7.300a4.200 4.200 0 0 1 7.500 2.600C19.500 15.400 12 20 12 20Z"/></svg><span>So do I</span></button><button class="re" type="button">See it turn again</button></div></div>
   <p class="sr" role="status"></p>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-soc-milestone')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), inn = $('.in'), cv = $('canvas'), c = cv.getContext('2d'), big = $('h2'), me = $('.me'), sum = $('small'), num = $('.n'), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)'), COUNT = 1000, TOP = 10000;

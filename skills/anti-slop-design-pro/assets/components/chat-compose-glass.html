@@ -53,7 +53,7 @@ picture: a place with a wide, quiet sky, because the words stand in it
     <div class="row"><button class="add" type="button" aria-expanded="true" aria-label="Settings and pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><textarea rows="1" aria-label="What should it write" placeholder="To my sister"></textarea><button class="go" type="submit" aria-label="Send" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6 11l6-6 6 6"/></svg></button></div>
   </form><span class="sr" role="status"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 const TONE = ['plain', 'polite', 'friendly', 'warm', 'funny'], LEN = [['one line', 'line', '1 line'], ['a short note', 'short note', 'about 60 words'], ['a letter', 'letter', 'about 200 words'], ['a long letter', 'long letter', 'about 500 words'], ['a whole story', 'story', 'about 1,200 words']], NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six'], PICS = [['pictures/place-9.webp', 'A sea of dunes'], ['pictures/place-22.webp', 'A red rock and a road'], ['pictures/place-27.webp', 'A straight road']];
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-chat-compose-glass')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));

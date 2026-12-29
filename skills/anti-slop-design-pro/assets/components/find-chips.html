@@ -37,7 +37,7 @@ keys: every chip is a button that is in or out; the count is read with it; one b
 @media (forced-colors:active){.c-chips .q [aria-pressed=true]{background:Highlight;color:HighlightText}.c-chips .q button{border:1px solid ButtonText}}
 </style>
 <section class="c-chips" aria-label="Plants on paper"><div class="card"><div class="top"><h2 aria-live="polite"></h2><button type="button" class="all" hidden>Show all</button></div><div class="ask"></div><ul class="has"></ul></div></section>
-<script type="module">
+<script type="module" async>
 const ASK = { What: ['Flowers', 'Fruit'], Colour: ['Red', 'Purple', 'White', 'Orange'], Behind: ['Hills', 'Leaves', 'Bare paper', 'Brown'] };
 const HAS = [['Dragon arum', 'pictures/plate-1.webp', 'Flowers Purple Hills'], ['Orange lily', 'pictures/plate-2.webp', 'Flowers Orange Bare paper'], ['Auriculas', 'pictures/plate-3.webp', 'Flowers Red Orange Hills'], ['Peaches', 'pictures/plate-4.webp', 'Fruit Orange Brown'], ['American cowslip', 'pictures/plate-5.webp', 'Flowers Purple Hills'], ['Turban lily', 'pictures/plate-6.webp', 'Flowers Red Bare paper'], ['Plums', 'pictures/plate-7.webp', 'Fruit Purple Brown'], ['Marigolds, one anemone', 'pictures/plate-8.webp', 'Flowers Red Bare paper'], ['Blue passion flower', 'pictures/plate-9.webp', 'Flowers White Leaves'], ['White lily', 'pictures/plate-10.webp', 'Flowers White Bare paper'], ['Melon', 'pictures/plate-11.webp', 'Fruit Orange Brown'], ['Rhododendron', 'pictures/plate-12.webp', 'Flowers Purple Hills'], ['Cherries', 'pictures/plate-13.webp', 'Fruit Red Brown'], ['Sensitive plant', 'pictures/plate-14.webp', 'Flowers Red Hills']];
 for (const r of document.querySelectorAll('.c-chips')) {

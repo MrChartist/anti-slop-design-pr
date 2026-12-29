@@ -21,7 +21,7 @@ picture: open country with a clear line where land meets sky. Set HORIZON to tha
 </style>
 <section class="c-ground-photo-breathe" aria-label="A drive with nothing on the way"><img src="pictures/place-27.webp" alt="A straight road over a dry plain towards snowy mountains, under a wide blue sky"><canvas aria-hidden="true"></canvas><div class="in"><h2><span>Nothing</span> <span>on the way</span></h2>
 <div class="ft"><p>That is the plan. Fill the tank here, and put the phone in the glove box.</p><label class="g">Depth<input type="range" min="0" max="100" value="60"></label><button type="button" aria-pressed="false" aria-label="Hold its breath"><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5l10 6.5-10 6.5z"/></svg></button></div></div></section>
-<script type="module">
+<script type="module" async>
 const HORIZON = .555, BREATH = 14, NEAR = .5;
 for (const s of document.querySelectorAll('.c-ground-photo-breathe')) {
   const img = s.querySelector('img'), cv = s.querySelector('canvas'), c = cv.getContext('2d'), h = s.querySelector('h2'), deep = s.querySelector('input'), hold = s.querySelector('button'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let W = 0, H = 0, d = 1, t = 0, last = 0, raf = 0, seen = true, stop = false, amt = .6, a = 0, lx = 0, ly = 0, tx = 0, ty = 0;

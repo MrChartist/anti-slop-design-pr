@@ -30,7 +30,7 @@ picture: work-3.webp, a desk from above. The names are samples
   <div class="pane"><fieldset aria-label="How"><label><input type="radio" name="sec-contact" value="ring">Ring</label><label><input type="radio" name="sec-contact" value="write">Write</label><label><input type="radio" name="sec-contact" value="come">Come by</label></fieldset>
     <div class="way" aria-live="polite"></div><div class="day" aria-hidden="true"></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* From, until, who, what they otherwise do. Monday to Friday; on Saturday only the first shift. The names are samples. */
 const DAY = [7, 21], SHIFT = [[8, 13, 'Imke', 'who packs the orders'], [13, 17.5, 'Tunde', 'who mends what comes back'], [17.5, 20, 'Marit', 'who made the thing in the first place']], hm = (t) => `${Math.floor(t)}:${String(Math.round(t % 1 * 60)).padStart(2, '0')}`;
 for (const [k, s] of [...document.querySelectorAll('.c-sec-contact')].entries()) {

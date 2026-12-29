@@ -39,7 +39,7 @@ picture: something the camera would be held at
 <div class="ways" role="group" aria-label="What do you want to do"><button type="button">Name a leaf</button><button type="button">Shops near me</button><button type="button">Tell me</button></div>
 <div class="ask"><h2 tabindex="-1"></h2><p class="why"></p><div class="how" role="group" aria-label="How exactly"><button type="button">Roughly</button><button type="button">To the metre</button></div><div class="an"><button type="button"></button><button type="button"></button><button type="button">Not now</button></div><button class="ch" type="button" hidden>Change</button></div>
 <span role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></div></section>
-<script type="module">
+<script type="module" async>
 // Nothing is really asked here. On your page, call getUserMedia, geolocation or Notification only after the yes.
 const ASK = [['May we look through the camera?', 'To tell you what this leaf is. We look at one picture, on your phone, and forget it.', 'We see what is in the square, and nothing round it.', 'Just this once', 'While I use it', 'Camera'], ['May we know where you are?', 'To put the nearest plant shop first. A rough place is enough for that.', '', 'Just this once', 'While I use it', 'Place'], ['May we tell you when one is dry?', 'This is what it looks like. Twice a week at most, never after nine in the evening.', 'Exactly this, and nothing else.', 'Yes, tell me', 'Mornings only', 'Notices']];
 for (const s of document.querySelectorAll('.c-say-may-camera')) {

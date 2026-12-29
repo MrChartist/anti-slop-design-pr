@@ -31,7 +31,7 @@ picture: red-chair.webp; which part of it is what stands in the script. The 23 o
 </style>
 <section class="c-soc-point-like" aria-labelledby="soc-point-like-h"><img class="bg" src="pictures/red-chair.webp" alt="A red wing chair with a patterned cushion, yellow tulips and two candles in front, shelves behind"><canvas aria-hidden="true"></canvas><div class="me" hidden></div>
   <div class="say" role="status"><h2 id="soc-point-like-h">Press what you like in it</h2><p></p></div><ul></ul></section>
-<script type="module">
+<script type="module" async>
 /* name, the middle of it (across and down, 0 to 1), how far it reaches, and where the others pressed */
 const PART = [['Chair', .36, .27, .2, [[.33, .2], [.38, .3], [.3, .34], [.42, .22], [.62, .72], [.35, .25], [.7, .55], [.4, .17], [.32, .27]]], ['Tulips', .09, .6, .12, [[.08, .6], [.11, .58], [.21, .54], [.09, .63], [.2, .56], [.13, .66]]], ['Cushion', .53, .57, .09, [[.52, .55], [.55, .6], [.5, .58], [.54, .53]]], ['Candles', .32, .87, .11, [[.35, .85], [.21, .82], [.34, .88]]], ['Shelf', .77, .3, .15, [[.73, .28]]]], N = PART.reduce((a, p) => a + p[4].length, 0);
 for (const s of document.querySelectorAll('.c-soc-point-like')) {

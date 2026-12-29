@@ -35,7 +35,7 @@ picture: a small collection worth looking at large
   <div class="line" role="separator" tabindex="0" aria-label="The line between the pictures and the large one" aria-valuemin="0" aria-valuemax="100"><i></i></div>
   <div class="show"><img alt=""><div class="note" role="status"><b></b><span></span></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 const SHOTS = [['pictures/sea-3.webp', 'The long jetty', 'Seven in the morning, no wind at all'], ['pictures/sea-2.webp', 'Low tide', 'You could walk out for ten minutes'], ['pictures/city-4.webp', 'The bridge at dawn', 'From the first ferry'], ['pictures/sky-3.webp', 'Before the storm', 'We ran for the car after this one'], ['pictures/sea-1.webp', 'From the cliff', 'Straight down, holding the rail'], ['pictures/place-3.webp', 'The round lake', 'An hour up from the road'], ['pictures/room-5.webp', 'The shelter', 'Where we ate lunch, out of the rain'], ['pictures/peak.webp', 'The hill, twice', 'The water held still for a minute'], ['pictures/sea-4.webp', 'Under the kelp', 'Borrowed camera, cold hands']];
 for (const s of document.querySelectorAll('.c-dat-panes')) {
   const $ = (q) => s.querySelector(q), card = $('.card'), line = $('.line'), grid = $('.grid'), big = $('.show>img'); let at, hold = null, down = () => getComputedStyle(card).gridTemplateColumns.split(' ').length === 1;

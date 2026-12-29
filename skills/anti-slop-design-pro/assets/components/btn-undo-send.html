@@ -37,7 +37,7 @@ keys: Enter sends, Enter again takes it back; the seconds are read out at the st
   <div class="post"><div class="in"></div><div class="flap"></div><div class="letter"><b>Dear Ada,</b>the blue house is for sale again. Come before I do something foolish.</div><div class="front"></div></div>
   <div class="foot"><button type="button"><svg aria-hidden="true"><rect class="wait-on"/><rect class="run" pathLength="1"/></svg><span>Send it to Ada</span></button><p role="status">Eight seconds to change your mind.</p></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-undo-send')) {
   const $ = (q) => s.querySelector(q), b = $('button'), word = b.querySelector('span'), run = $('.run'), say = $('p'), post = $('.post'), WAIT = 8000, calm = matchMedia('(prefers-reduced-motion:reduce)'); let is = 'ready', till = 0, timer;
   const fit = () => { const w = b.offsetWidth, h = b.offsetHeight, r = Math.min(h / 2, parseFloat(getComputedStyle(b).borderTopLeftRadius) || 0); for (const q of b.querySelectorAll('rect')) for (const [k, v] of Object.entries({ x: -4.5, y: -4.5, width: w + 9, height: h + 9, rx: r ? r + 4.5 : 0 })) q.setAttribute(k, v); }; new ResizeObserver(fit).observe(b);

@@ -40,7 +40,7 @@ keys: Tab to one of the eight places on the line, up and down bend it, left and 
   <div class="t"><button class="play" type="button" aria-label="Play a loop to hear it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5v14L19 12z"/></svg></button><fieldset><legend>Presets</legend></fieldset></div>
   <span class="sr" role="status"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 // Eight places in the sound, in hertz, and what each preset does there, in decibels.
 const HZ = [60, 125, 250, 500, 1000, 2500, 6000, 12000], SET = [['Flat', [0, 0, 0, 0, 0, 0, 0, 0]], ['Deep', [10, 8, 3, -2, -4, -2, 1, 2]], ['Voice', [-9, -6, -1, 5, 8, 6, 0, -5]], ['Bright', [-3, -3, -2, 0, 2, 6, 9, 8]], ['Night', [-11, -7, 0, 4, 3, -1, -6, -10]]], MAX = 13, PLAY = 'M7.5 5v14L19 12z', STOP = 'M7 5.5h3v13H7zM14 5.5h3v13h-3z';
 document.querySelectorAll('.c-media-equal').forEach((s, no) => {

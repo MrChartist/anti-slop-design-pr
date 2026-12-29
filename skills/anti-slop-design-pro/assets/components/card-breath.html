@@ -29,7 +29,7 @@ keys: hold Space to breathe in, let go to breathe out; arrows choose the side th
   <button class="pad" type="button" aria-describedby="card-breath-t"><i class="dent"></i><span class="w"><b>Breathe</b><span>Press, and hold</span></span></button>
   <p class="t" id="card-breath-t" role="status">Down for as long as you breathe in, up while you breathe out.</p>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-card-breath')) {
   const pad = s.querySelector('.pad'), big = s.querySelector('b'), sub = s.querySelector('.w span'), say = s.querySelector('.t'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   let d = 0, v = 0, is = 'rest', t0 = 0, raf = 0, last = 0, ins = [], outs = [], side = [0, 0];

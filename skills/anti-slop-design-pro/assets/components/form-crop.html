@@ -67,7 +67,7 @@ picture: a lake with red kayaks, as the sample
     <input type="file" accept="image/*" hidden aria-label="Picture file">
   </div>
 </form>
-<script type="module">
+<script type="module" async>
 for (const f of document.querySelectorAll('.c-form-crop')) {
   const $ = (s) => f.querySelector(s), frame = $('.frame'), img = $('.frame img'), range = $('.zoom input'), file = $('[type=file]'), cv = $('canvas'), status = $('[role=status]'), note = status.firstChild, size = status.querySelector('small');
   let z = 1, cx = .5, cy = .5, ar = 1, round = false;

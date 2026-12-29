@@ -58,7 +58,7 @@ keys: choose Type it instead and write your name; Ctrl or Cmd Z takes the last s
     <button class="go" aria-disabled="true">Sign for it</button>
   </div>
 </form>
-<script type="module">
+<script type="module" async>
 for (const f of document.querySelectorAll('.c-form-sign')) {
   const $ = (s) => f.querySelector(s), cv = $('canvas'), g = cv.getContext('2d'), undo = $('.undo'), wipe = $('.wipe'), mode = $('.mode'), go = $('.go'), says = $('.says'), name = $('#form-sign-t'), out = $('output'), ghost = $('.ghost'); let strokes = [], live = null;
   // Points are [x, y, width], with x as a share of the pad so a turned phone keeps the name.

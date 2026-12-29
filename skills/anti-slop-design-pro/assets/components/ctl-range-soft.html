@@ -32,7 +32,7 @@ keys: three places to stop at: from, to, and both together. Arrows half a degree
 @media (forced-colors:active){.c-ctl-range-soft .mid{background:Highlight;forced-color-adjust:none}.c-ctl-range-soft .k{outline:2px solid ButtonText}}
 </style>
 <section class="c-ctl-range-soft" aria-labelledby="ctl-range-soft-h"><div class="in"><h2 id="ctl-range-soft-h" aria-label="How warm the room may be"></h2><div><div class="tr"><div class="run"><div class="mid" role="slider" tabindex="0" aria-label="Both together"></div><div class="k" role="slider" tabindex="0" aria-label="Not colder than"><b></b></div><div class="k" role="slider" tabindex="0" aria-label="Not warmer than"><b></b></div></div></div><div class="sc" aria-hidden="true"></div></div><div class="say"><p></p><p></p></div></div></section>
-<script type="module">
+<script type="module" async>
 const LOW = 12, HIGH = 28, STEP = .5, GAP = 1, deg = (v) => `${v % 1 ? v.toFixed(1) : v}°`;
 for (const s of document.querySelectorAll('.c-ctl-range-soft')) {
   const $ = (q) => s.querySelector(q), h = $('h2'), run = $('.run'), mid = $('.mid'), K = [...s.querySelectorAll('.k')], sc = $('.sc'), P = [...s.querySelectorAll('.say p')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let v = [17, 21], x = [17, 21], u = [0, 0], raf = 0, last = 0;

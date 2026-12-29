@@ -41,7 +41,7 @@ picture: one photograph; the drawing is made from it, line for line, by a filter
   <div class="more"><p><b>Quay Lane, second floor.</b> The sink wanted the window, so the pipes moved and nothing else did.</p><p><b>Fourteen weeks,</b> nine of them waiting for the worktop.</p></div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="head-split-lines" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feGaussianBlur stdDeviation=".9"/><feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1"/><feComponentTransfer><feFuncR type="linear" slope="5" intercept="-.12"/><feFuncG type="linear" slope="5" intercept="-.12"/><feFuncB type="linear" slope="5" intercept="-.12"/></feComponentTransfer></filter></svg>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-head-split')) {
   const top = s.querySelector('.top'), seam = s.querySelector('.seam'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 50, v = 0, run = 0, hold = null;
   const put = (n) => { at = Math.min(97, Math.max(3, n)); s.style.setProperty('--s', `${at}%`); seam.setAttribute('aria-valuenow', Math.round(at)); };

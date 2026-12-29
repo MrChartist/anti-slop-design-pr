@@ -31,7 +31,7 @@ keys: Enter on the card goes one hour on; the slider under it takes arrows, Home
 <section class="c-card-weather-now" aria-label="Weather at the harbour, sample hours"><div class="k"><canvas aria-hidden="true"></canvas>
   <button type="button" class="card" aria-label="One hour on"><span class="when"><span>The harbour</span><time></time></span><h2></h2><p class="say" role="status"></p></button>
   <label><input type="range" min="0" max="23" value="0" step="1" aria-label="Hours from now"><output></output></label></div></section>
-<script type="module">
+<script type="module" async>
 // A sample day, midnight to midnight: degrees, cloud from 0 to 1, millimetres of rain in the hour.
 const T = [9, 8, 8, 7, 7, 8, 9, 11, 13, 15, 17, 18, 19, 20, 20, 17, 15, 14, 15, 14, 13, 12, 11, 10], C = [.1, .1, .3, .3, .2, .1, .1, 0, 0, .1, .2, .3, .2, .3, .7, 1, 1, .9, .4, .2, .1, 0, 0, .1], R = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 5, 1, 0, 0, 0, 0, 0, 0];
 // The sky by the hour: lightness, colour, hue.

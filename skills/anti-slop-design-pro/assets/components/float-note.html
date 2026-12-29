@@ -38,7 +38,7 @@ scene: a letting agreement on a raspberry desk
   </div>
   <p class="say" role="status" style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)"></p>
 </section>
-<script type="module">
+<script type="module" async>
 const SAID = [['Follows the index', 'If prices in the country went up 3%, the rent may go up 3%. On €940 that is €28.20.'], ['Third party', 'A deposit office. It gives the money back, not your landlord, so nobody has to ask twice.'], ['Break clause', 'After six months either of you may stop, with two months’ notice. In by 1 March: out on 1 November at the earliest.']];
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-float-note')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));

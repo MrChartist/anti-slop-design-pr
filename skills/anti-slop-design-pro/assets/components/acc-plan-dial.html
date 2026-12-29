@@ -37,7 +37,7 @@ scene: a brass order telegraph from a ship’s bridge at night, drawn
   <div class="say"><h2 id="acc-plan-dial-h" role="status"></h2><p></p><div class="acts"><button class="go y" type="button"></button><button class="go q" type="button"></button></div></div>
   <div class="tel" role="slider" tabindex="0" aria-label="Your plan" aria-valuemin="0" aria-valuemax="3"><svg viewBox="0 0 496 608" aria-hidden="true"></svg></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 let ids = 0;
 for (const s of document.querySelectorAll('.c-acc-plan-dial')) {
   const g = `acc-plan-dial-${++ids}`, $ = (q) => s.querySelector(q), tel = $('.tel'), svg = $('svg'), h = $('h2'), p = $('p'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, o = (c) => `oklch(${c})`, u = (n) => `url(#${g}${n})`, CX = 248, CY = 292, eur = (c) => `€${(c / 100).toFixed(2)}`.replace('.00', '');

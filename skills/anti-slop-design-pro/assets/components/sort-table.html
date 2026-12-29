@@ -57,7 +57,7 @@ keys: headers are buttons, the direction is announced through aria-sort; Tab goe
   </table></div>
   <div class="bar idle"><p role="status">Choose the ones to write to.</p><button type="button" class="no" hidden>None</button><button type="button" class="do" hidden></button></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 const calm = matchMedia('(prefers-reduced-motion:reduce)'), spring = getComputedStyle(document.documentElement).getPropertyValue('--spring').trim() || 'ease-out';
 for (const s of document.querySelectorAll('.c-table')) {
   const $ = (q) => s.querySelector(q), t = $('table'), body = t.tBodies[0], rows = [...body.rows], bar = $('.bar'), told = $('.bar p'), go = $('.do'), none = $('.no'), num = (c) => +c.textContent.replace(/[^\d.-]/g, '');

@@ -42,7 +42,7 @@ picture: the light is one photograph, enlarged and blurred, so any cover works
   <button class="back" type="button">Back to the singing</button>
   <div class="bar"><button class="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5v14L19 12z"/></svg></button><p>Nine Lights<small>A song made for this page</small></p><label class="t"><i></i><input type="range" min="0" max="48" step="1" value="0" aria-label="Place in the song"></label><p class="n">0:00</p></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // The words are ours. Each line: how many seconds it is sung for, the words, and one note for each word, in half steps above A.
 const SONG = [[6, 'Nine lights along the harbour wall', [0, 3, 7, 7, 10, 7]], [6, 'I count them when I cannot sleep', [7, 5, 3, 5, 7, 3, 0]], [6, 'One for every boat that is small', [0, 3, 7, 10, 12, 10, 7]], [6, 'One for what the tide will keep', [7, 10, 7, 5, 3, 2, 0]], [5, 'Turn around, turn around', [12, 15, 14, 10]], [6, 'The water knows the way to town', [10, 12, 10, 7, 5, 7, 3]], [6, 'Eight lights now, the ninth is you', [0, 3, 7, 7, 10, 12, 15]], [7, 'On the stairs in your wet shoes', [14, 12, 10, 7, 5, 3, 0]]], ROOT = [0, -4, -9, -2, -4, -9, -4, 0];
 const PLAY = 'M7.5 5v14L19 12z', STOP = 'M7 5.5h3v13H7zM14 5.5h3v13h-3z';

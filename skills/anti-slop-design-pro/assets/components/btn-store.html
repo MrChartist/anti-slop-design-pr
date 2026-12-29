@@ -50,7 +50,7 @@ picture: what the app really shows; the drawn device is only a frame
       <a href="https://example.com/app/computer" data-for="desk"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="6" width="20" height="14" rx="2.500"/><path d="M2.500 24h25"/></svg><span><small>For a</small>Mac or PC</span></a>
     </div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-store')) {
   const all = [...s.querySelectorAll('a')], ua = navigator.userAgent, touch = navigator.maxTouchPoints > 1;
   // The one that fits what is in the hand comes first and shines. A new iPad says it is a Mac; only its touch gives it away.

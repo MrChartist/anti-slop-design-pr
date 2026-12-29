@@ -39,7 +39,7 @@ picture: poppy-close.webp
     <div class="eg" role="group" aria-label="Examples"><button type="button">sorry I forgot</button><button type="button">a first flat</button><button type="button">someone in hospital</button></div>
     <p class="said" aria-live="polite">You get one answer, a price, and a time it can be there.</p></div>
 </section>
-<script type="module">
+<script type="module" async>
 const KNOW = [[/sorry|forgot|late/i, 'Ranunculus, a lot of them.', 'They open slowly, so it goes on being an apology for a week. £34, there by six.'], [/flat|home|house|move/i, 'One branch of quince in a tall bottle.', 'It fills an empty room by itself and needs no vase. £26, there tomorrow.'], [/hospital|ill|surgery|well/i, 'Three stems, no scent, in water already.', 'Most wards allow it. Ring first; some don’t. £22, there by four.'], [/neighbour|cat|thank/i, 'Sweet peas, tied with string.', 'Enough to be meant, not so much that they have to pay you back. £18, there by five.'], [/mum|mother|mom|dad/i, 'Whatever they grew when you were small.', 'Tell us which, and we’ll find it. From £28, there tomorrow.']];
 for (const box of document.querySelectorAll('.c-ask')) {
   const form = box.querySelector('form'), field = form.querySelector('input'), said = box.querySelector('.said'); const answer = () => { const v = field.value.trim(); if (!v) { field.focus(); return; } const k = KNOW.find(([r]) => r.test(v)) || [0, 'Poppies, cut in bud.', 'They open overnight, which is a second present. £24, there by six.'], b = document.createElement('b'); b.textContent = k[1]; said.replaceChildren(b, k[2]); said.removeAttribute('data-new'); void said.offsetWidth; said.setAttribute('data-new', ''); };

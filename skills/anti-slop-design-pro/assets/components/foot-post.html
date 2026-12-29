@@ -31,7 +31,7 @@ picture: plate-9.webp on the stamp
     <div class="to"><label for="foot-post-mail">To</label><div class="line"><input id="foot-post-mail" type="email" name="email" autocomplete="email" inputmode="email" placeholder="your address" aria-describedby="foot-post-say"><button>Send me the next one</button></div><p class="say" id="foot-post-say" role="status">The next one leaves on <span></span>. One link in every letter ends it.</p></div></form>
   <div class="foot"><p>The walled garden, open Wednesday to Sunday</p><nav aria-label="Foot of the page"><a href="#/visit">Visit</a><a href="#/old-letters">Old letters</a><a href="#/privacy">What we keep</a></nav></div>
 </div></footer>
-<script type="module">
+<script type="module" async>
 for (const [k, s] of [...document.querySelectorAll('.c-foot-post')].entries()) {
   const f = s.querySelector('form'), i = f.querySelector('input'), say = f.querySelector('.say'), [a, b] = s.querySelectorAll('.mark text'), now = new Date(); if (k) { i.id += k; say.id += k; s.querySelector('label').htmlFor = i.id; i.setAttribute('aria-describedby', say.id); }
   /* The first of March, June, September and December: the next of them from today. */

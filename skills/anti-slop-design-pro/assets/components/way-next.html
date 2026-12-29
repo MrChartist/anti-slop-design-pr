@@ -30,7 +30,7 @@ picture: your own, one for each piece, larger than its window
   <h3 class="here" role="status"></h3>
   <nav aria-label="More stories"><a href="#/" rel="prev"><img alt=""><span class="key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span><small>Before</small><b></b></a><a href="#/" rel="next"><img alt=""><span class="key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><small>Next</small><b></b></a></nav>
 </div>
-<script type="module">
+<script type="module" async>
 const TALES = [['The red canoe', 'pictures/place-1.webp'], ['Under the black dune', 'pictures/place-2.webp'], ['Four in the morning, fog', 'pictures/place-4.webp'], ['A house on stilts', 'pictures/place-5.webp'], ['Eleven minutes of violet', 'pictures/place-19.webp'], ['One field, nine mornings', 'pictures/poppies.webp']];
 for (const s of document.querySelectorAll('.c-way-next')) {
   const sides = [...s.querySelectorAll('a')], here = s.querySelector('.here'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 2;

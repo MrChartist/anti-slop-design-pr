@@ -39,7 +39,7 @@ picture: sea-2.webp, green-3.webp
   <figure class="one"><div class="wall"><img src="pictures/green-3.webp" alt="A track through a misty field to a lone tree"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>One hand</b>It goes round once a day. For a garden, a hotel, a slow Sunday.</figcaption></figure>
   <figure class="works"><div class="wall"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>Minutes first</b>The long hand has the dial to itself. The hour is a word in a window.</figcaption></figure>
 </div></div>
-<script type="module">
+<script type="module" async>
 const at = (n, of, r) => { const a = n / of * 2 * Math.PI; return [100 + r * Math.sin(a), 100 - r * Math.cos(a)]; }, turn = (n, of) => `rotate(${n / of * 360} 100 100)`;
 const marks = (count, draw) => Array.from({ length: count }, (_, i) => draw(i)).join('');
 // Light comes from above: every case and hand drops its shadow downwards, whichever way the hand points.

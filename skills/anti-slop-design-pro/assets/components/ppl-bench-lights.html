@@ -35,7 +35,7 @@ picture: work-2.webp, a real workshop at night. Where each lamp hangs and how fa
 @media (prefers-reduced-motion:reduce){.c-ppl-bench-lights *,.c-ppl-bench-lights ::before,.c-ppl-bench-lights ::after{transition:none!important;animation:none!important}}
 </style>
 <section class="c-ppl-bench-lights" aria-labelledby="ppl-bench-lights-h"><div class="in"><div class="stage"><img class="off" src="pictures/work-2.webp" alt="A workshop at night: benches, a lathe, tools on the wall and five lamps"></div><div class="say"><div aria-live="polite"><h2 id="ppl-bench-lights-h"></h2><p></p></div><button class="all" type="button"></button></div></div></section>
-<script type="module">
+<script type="module" async>
 /* who, what they do, where the lamp hangs, the middle of its light and how far that reaches, all in hundredths of the picture */
 const LAMP = [['The carver', 'Cuts the first shape by hand. Everything here starts on this bench.', .362, .36, .4, .58, .34, .56], ['The driller', 'One hole at a time. Changes the bit before it complains, not after.', .484, .235, .52, .36, .2, .38], ['The finisher', 'Oil, a cloth, and an hour in which nobody opens the door.', .766, .29, .75, .42, .19, .34], ['The turner', 'Runs the lathe. Ask before you lean on it.', .922, .3, .92, .5, .24, .5], ['Whoever is last', 'Sweeps up, looks round once and turns this one off.', .66, .058, .66, .4, .46, 1]], NONE = ['Five lamps are out', 'Somebody works under each of them. Turn one on.'];
 for (const s of document.querySelectorAll('.c-ppl-bench-lights')) {

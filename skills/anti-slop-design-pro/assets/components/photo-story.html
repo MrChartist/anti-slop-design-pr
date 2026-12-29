@@ -51,7 +51,7 @@ picture: sky-4, city-1, city-2, city-4, food-1; nothing is cropped
   </div></div>
   <dialog aria-label="Pictures, enlarged"><div class="bg"></div><ol tabindex="-1"></ol><div class="bar"><p aria-live="polite"></p><span></span><button type="button" data-by="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M14.500 5.500L8 12l6.500 6.500"/></svg></button><button type="button" data-by="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></button><button type="button" class="x">Close</button></div></dialog>
 </section>
-<script type="module">
+<script type="module" async>
 for (const root of document.querySelectorAll('.c-story')) {
   const box = root.querySelector('dialog'), rail = box.querySelector('ol'), bg = box.querySelector('.bg'), bar = box.querySelector('.bar'), figs = [...root.querySelectorAll('figure')], homes = figs.map((f) => f.querySelector('button')), pics = homes.map((h) => h.firstElementChild);
   const slides = figs.map((f) => { const li = document.createElement('li'); li.style.setProperty('--r', f.style.getPropertyValue('--r')); rail.append(li); return li; }); let at = 0, aim, closing = false;

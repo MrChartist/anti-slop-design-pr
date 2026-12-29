@@ -57,7 +57,7 @@ picture: your own; one a place
   <form role="search"><button class="press" type="button" aria-label="Search the rooms" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg></button><input type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="What should be in the room" placeholder="Lamp, sea, books"><button class="shut" type="button">Close</button></form>
   <div class="keys" role="group" aria-label="Keys" inert></div>
 </div></div>
-<script type="module">
+<script type="module" async>
 // name, line, picture, what can really be seen in it
 const ROOMS = [['Linen room', 'One bed, and a curtain that never quite shuts.', 'pictures/room-1.webp', 'bed lamp curtain radiator window'], ['Low chair', 'For the first cup, before anybody asks anything.', 'pictures/room-2.webp', 'chair cushion curtain'], ['Cabin', 'All pine. The weaving keeps the wall warm.', 'pictures/room-3.webp', 'bed lamps pillows weaving'], ['Kitchen', 'Whoever washes up has the view.', 'pictures/room-4.webp', 'sink tap toaster window cupboards'], ['Sea shelter', 'A bench, a roof, and the evening.', 'pictures/room-5.webp', 'bench sea sky wood'], ['Corner desk', 'High up. The work gets done after dark.', 'pictures/room-6.webp', 'desk computer city window'], ['Red armchair', 'Somebody has left the candles on.', 'pictures/red-chair.webp', 'books candles tulips cushion'], ['Quiet corner', 'One chair and nothing to put on it.', 'pictures/made-5.webp', 'chair floor']];
 for (const s of document.querySelectorAll('.c-nav-tab-keys')) {

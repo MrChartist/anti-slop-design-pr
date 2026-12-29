@@ -31,7 +31,7 @@ picture: one for each hour, of where the thing was
   <div class="say"><h3>Filled at half past five. Still hot at half past nine.</h3><div class="deg"><i aria-hidden="true"></i><span></span></div><p aria-live="polite"></p></div>
   <ol aria-label="Hours"></ol>
 </div></div>
-<script type="module">
+<script type="module" async>
 const DAY = [['5:40', 96, 'Poured in the kitchen, in the dark.', 'pictures/place-4.webp', 'Fog lying in a valley before sunrise'], ['7:10', 91, 'First cup, by the boats. Too hot to drink yet.', 'pictures/place-1.webp', 'Red kayaks on a jetty by a misty lake'], ['11:00', 83, 'Second cup. The lid is the cup; it is the only one you need.', 'pictures/place-3.webp', 'A turquoise lake among fir trees'], ['14:20', 74, 'Sand in everything except the thread.', 'pictures/place-6.webp', 'One person walking up a dune under a pale sky'], ['18:05', 66, 'Fell off the pack here. One dent, no leak.', 'pictures/place-22.webp', 'A desert rock standing alone in evening light'], ['21:30', 59, 'Last cup, sixteen hours on. Still hot enough to wait for.', 'pictures/place-26.webp', 'Northern lights over a dark lake and a snowy rock']];
 for (const r of document.querySelectorAll('.c-lasts')) {
   const $ = (s) => r.querySelector(s), day = $('.day'), ol = $('ol'), n = $('.deg span'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let now = -1, shown = 0, raf;

@@ -38,7 +38,7 @@ picture: place-24.webp
   <button type="button" class="grip" aria-expanded="false" aria-label="The view, shut. Enter opens it, arrows pull it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9.200 12 5.200l4 4M8 14.800l4 4 4-4"/></svg><span>Pull it open</span></button>
   <div class="foot"><p role="status">Four houses on a coast road. We leave the door open and the kettle full.</p><a class="go" href="#/week">Take a week</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-hero-split-type')) {
   const grip = s.querySelector('.grip'), tag = grip.querySelector('span'), p = s.querySelector('.foot p'), first = p.textContent, calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let o = 0, v = 0, to = 0, held, due = 0, last = 0, was;
   const say = () => { const open = to > .5; if (open === was) return; was = open; grip.ariaExpanded = String(open); grip.ariaLabel = `The view, ${open ? 'open. Enter shuts it' : 'shut. Enter opens it'}, arrows pull it.`; tag.textContent = open ? 'Shut it again' : 'Pull it open'; p.textContent = open ? 'From the second house: a cove with a waterfall, and no way down to it but looking.' : first; };

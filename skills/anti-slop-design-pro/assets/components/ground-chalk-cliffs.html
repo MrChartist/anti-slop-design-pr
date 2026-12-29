@@ -29,7 +29,7 @@ scene: sixteen sheets of card, each cut to its own height line; sunrise and suns
   <div class="say"><h2>Walk the white edge</h2><p></p></div>
   <div class="row"><button type="button" class="go" aria-pressed="false">Show me the path</button><div class="hour"><output></output><input type="range" min="0" max="1435" step="5" aria-label="Hour of the day"><button type="button" class="now">Now</button></div></div><span class="vh" role="status"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const program = (gl, v, f) => { const P = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, '#version 300 es\nprecision highp float;' + src); gl.compileShader(h); gl.attachShader(P, h); } gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(P)); const at = {}; return { P, u: (n) => at[n] ??= gl.getUniformLocation(P, n) }; };
 const FULL = 'void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}';

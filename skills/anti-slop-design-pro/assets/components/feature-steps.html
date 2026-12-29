@@ -46,7 +46,7 @@ picture: a few your visitors would send themselves
   <li><h3><b>2</b>Write one line</h3><label class="line"><span hidden>Your line</span><textarea maxlength="70" aria-label="Your line">The water was warmer than you said.</textarea><span class="left" aria-live="off"></span></label></li>
   <li class="post"><h3><b>3</b>We print and post it</h3><div class="made"><img alt=""><div class="back"><p></p><div class="to"><span class="stamp"><img src="pictures/plate-2.webp" alt=""></span><span class="mark" hidden></span></div></div></div><div class="end"><button class="go" type="button"></button><p role="status"></p></div></li>
 </ol></section>
-<script type="module">
+<script type="module" async>
 const PICS = [['pictures/place-3.webp', 'The green lake'], ['pictures/place-1.webp', 'The red canoe'], ['pictures/place-6.webp', 'On the dune']];
 for (const [n, s] of [...document.querySelectorAll('.c-feature-steps')].entries()) {
   const $ = (q) => s.querySelector(q), fan = $('.fan'), text = $('textarea'), front = $('.made>img'), go = $('.go'), say = $('[role=status]'), mark = $('.mark'), lang = document.documentElement.lang || undefined, long = { weekday: 'long', day: 'numeric', month: 'long' };

@@ -37,7 +37,7 @@ keys: the arrows lean it, Escape lays it flat; the number and the lock are butto
     <div class="face ice"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.500 11h13v9h-13Z"/></svg></span></div></div>
   <div class="do"><button class="num" type="button" aria-pressed="false">Show the number</button><button class="lock" type="button" aria-pressed="false">Lock the card</button></div><p class="say" role="status">Hold it up at the door, or say the last four.</p>
 </div></section>
-<script type="module">
+<script type="module" async>
 const NUMBER = '2206 0417 1938';
 // The engraving: one line drawn round a wheel in a wheel, forty times over, each a little turned. Change the numbers for your own.
 const wheel = (cx, cy, R, r, d, turns, grow) => { let p = ''; for (let i = 0; i <= turns * 90; i++) { const t = i / 90 * Math.PI * 2, k = 1 + grow * i / (turns * 90), x = ((R - r) * Math.cos(t) + d * Math.cos((R - r) / r * t)) * k, y = ((R - r) * Math.sin(t) - d * Math.sin((R - r) / r * t)) * k; p += `${i ? 'L' : 'M'}${(cx + x).toFixed(1)} ${(cy + y).toFixed(1)}`; } return p; };

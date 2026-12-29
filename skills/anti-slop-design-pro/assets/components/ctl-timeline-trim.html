@@ -33,7 +33,7 @@ picture: one still that can be driven into, a road to the horizon; the part says
   <div class="strip"><canvas aria-hidden="true"></canvas><span class="gone"></span><span class="gone b"></span><span class="kept"></span><span class="grip a" role="slider" tabindex="0" aria-label="Start" aria-valuemin="0"></span><span class="grip z" role="slider" tabindex="0" aria-label="End" aria-valuemax="12"></span><span class="head"></span></div>
   <div class="foot"><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 4.800v14.400a1 1 0 0 0 1.500.86l12-7.200a1 1 0 0 0 0-1.720l-12-7.200a1 1 0 0 0-1.500.86Z"/></svg><span>Play</span></button><p role="status">Every frame here is made from one still, moved closer.</p></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 const T = 12, LEAST = 1, PLAY = 'M7.5 4.8v14.4a1 1 0 0 0 1.500.86l12-7.200a1 1 0 0 0 0-1.720l-12-7.200a1 1 0 0 0-1.500.86Z', HALT = 'M7 5h3.500v14H7ZM13.500 5H17v14h-3.500Z', near = (t) => 1 + (t / T) ** 1.3 * 1.5;
 for (const s of document.querySelectorAll('.c-ctl-timeline-trim')) {
   const $ = (q) => s.querySelector(q), img = $('img'), strip = $('.strip'), cv = $('canvas'), A = $('.grip.a'), Z = $('.grip.z'), num = $('.num'), play = $('button'), say = $('.foot p'); let a = 2.1, b = 9.5, h = 2.1, on = false, raf = 0, last = 0, held = null, off = 0;

@@ -42,7 +42,7 @@ picture: one small photograph a card, any shape
   <div class="box"><svg class="wood" aria-hidden="true"><filter id="card-recipe-wood" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .13" numOctaves="4" seed="8"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .16 0 0 0 0 .06 1.6 1.2 0 0 -1.05"/></filter><rect width="100%" height="100%" filter="url(#card-recipe-wood)"/></svg>
     <button class="knob" type="button" data-by="-1" aria-label="Card before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><div class="plate" role="status"></div><button class="knob" type="button" data-by="1" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-card-recipe')) {
   const DATA = [
     ['Coffee', 'Flat white', 4, 68, 'pictures/food-1.webp', 'A flat white in a white cup', ['18 g coffee, fine', '36 g out, 28 seconds', '120 ml milk'], 'Stop the milk at 60 degrees. Bang the jug once, then pour low and slow.'],

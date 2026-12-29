@@ -37,7 +37,7 @@ picture: room-6.webp, a desk over a city, seen through the panes that are clear
   <div class="win" role="group" aria-label="What may leave the phone"></div>
   <div class="low"><div><h2 id="feature-privacy-glass-h">Three of eight leave this phone</h2><p role="status">We get your town, crash notes and the version. The rest stays behind the frost.</p></div><div class="set"><button type="button" class="all">Clear them all</button><button type="button" class="hot">Only what it needs</button></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* Name, short name in the sentence, what is sent when clear, what happens when frosted, and how it starts. */
 const THINGS = [['Town', 'your town', 'The town, never the street', 'Weather for the whole land', 1], ['Face', 'your face', 'A copy, to sort albums', 'Known on this phone only'], ['Steps', 'your steps', 'One number a day', 'Counted here, kept here'], ['Contacts', 'your contacts', 'Numbers, to find friends', 'Nobody else’s business'], ['Voice', 'your voice', 'What you say to it', 'Understood on the phone'], ['Crashes', 'crash notes', 'What broke, and when', 'You will have to tell us', 1], ['Photos', 'your photos', 'A copy, in case of loss', 'On this phone, so back it up'], ['Version', 'the version', 'Always. It gets the right update', '', 2]];
 for (const s of document.querySelectorAll('.c-feature-privacy-glass')) {

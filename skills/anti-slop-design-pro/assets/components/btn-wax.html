@@ -47,7 +47,7 @@ scene: a letter on green cloth, drawn
         <path filter="url(#btn-wax-warm)" d="M96 34C124 30 146 42 158 62C171 84 167 98 165 112C162 134 148 154 126 163C104 171 82 168 64 157C44 145 33 124 34 102C35 82 40 66 54 51C66 39 80 36 96 34Z"/></svg>
       <svg class="set" viewBox="0 0 200 200" aria-hidden="true"><g filter="url(#btn-wax-lit)"><path fill-rule="evenodd" d="M94 22C112 17 128 25 144 32C163 41 176 56 180 76C184 94 177 106 180 122C182 141 165 157 148 167C131 178 118 173 102 178C84 183 66 177 51 165C38 155 27 146 24 128C21 113 26 104 23 90C20 70 32 52 48 41C62 31 77 27 94 22ZM100 42A58 58 0 1 0 100 158A58 58 0 1 0 100 42Z"/><circle cx="100" cy="100" r="59" fill-opacity=".42"/><g fill="none" stroke="#000" stroke-linecap="round" stroke-width="5" stroke-opacity=".92"><path d="M100 140V74"/><path fill="#000" fill-opacity=".8" stroke-width="3" d="M100 82C92 72 93 62 100 55C107 62 108 72 100 82ZM100 104C86 104 78 96 77 84C89 84 98 92 100 104ZM100 104C114 104 122 96 123 84C111 84 102 92 100 104ZM100 126C86 126 77 118 75 106C88 106 98 114 100 126ZM100 126C114 126 123 118 125 106C112 106 102 114 100 126Z"/></g></g></svg></button></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-wax')) {
   s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
   const $ = (q) => s.querySelector(q), wax = $('.wax'), again = $('.again'), say = $('p'), START = say.textContent, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;

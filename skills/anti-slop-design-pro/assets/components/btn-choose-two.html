@@ -40,7 +40,7 @@ picture: two, one for each answer, one dark and one bright so the line between t
 <section class="c-btn-choose-two" aria-labelledby="btn-choose-two-h"><div class="top"><h2 id="btn-choose-two-h">Soup at ours on Saturday?</h2><p role="status">Lena would like to know how much to make.</p></div>
   <div class="pair"><button class="yes" type="button" aria-label="Yes, I am coming to supper"><img src="pictures/food-6.webp" alt=""><b aria-hidden="true">Yes</b></button><button class="no" type="button" aria-label="No, I am staying in"><img src="pictures/room-2.webp" alt=""><b aria-hidden="true">No</b></button><button class="back" type="button" inert>Think again</button></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-choose-two')) {
   const pair = s.querySelector('.pair'), [yes, no] = pair.querySelectorAll('.yes,.no'), back = s.querySelector('.back'), say = s.querySelector('p'), first = say.textContent, lean = (to) => { if (to) pair.dataset.to = to; else delete pair.dataset.to; }; let was;
   const set = (is, line) => { if (is) { pair.dataset.is = is; was = is === 'yes' ? yes : no; } else delete pair.dataset.is; yes.inert = no.inert = !!is; back.inert = !is; say.textContent = line; lean(); };

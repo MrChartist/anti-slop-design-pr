@@ -34,7 +34,7 @@ picture: the real goods, close
 <section class="c-dash-shop-today" aria-label="The vegetable stall today"><div class="in">
   <div class="ph"><img src="pictures/work-4.webp" alt="A market stall in the sun: crates of leeks, greens and carrots"><div class="now"><h2></h2><p></p><button class="go" type="button"></button></div></div>
   <div class="d"><div class="hd"><span class="cl"></span><div><button class="as hold" type="button" aria-pressed="false">Live</button><button class="as see" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M10 7v10"/></svg>Table</button></div></div><div class="sum"><b></b><span></span></div><ul></ul><div class="ax" aria-hidden="true"></div></div><p class="sr" role="status"></p></div><div class="tb" role="region" aria-label="The same numbers as a table" hidden><header><span></span><button class="as shut" type="button">Close</button></header><div tabindex="0"><table></table></div></div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-dash-shop-today')) {
   // name, what one is, price, on the stall, sold so far, sold in an hour, how many a crate brings, crates behind the stall
   const T = [['Leeks', 'leek', 1.2, 9, 41, 8, 20, 2], ['Greens', 'bunch', 1.8, 16, 22, 5, 12, 2], ['Carrots', 'bunch', 1.5, 38, 30, 7, 15, 1], ['Beetroot', 'bunch', 2, 7, 12, 2.5, 10, 1], ['Kale', 'head', 2.2, 15, 11, 2, 8, 0]].map(([n, u, p, left, sold, pace, crate, back]) => ({ n, u, p, left, sold, pace, crate, back }));

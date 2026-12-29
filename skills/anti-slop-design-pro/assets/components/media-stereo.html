@@ -42,7 +42,7 @@ picture: two of one place from one spot, the same size; here one photograph is g
   <div class="rod" role="slider" tabindex="0" aria-label="How much of the lane is still day" aria-valuemin="0" aria-valuemax="100"></div>
   <button class="tilt" type="button" aria-pressed="false" hidden>Tilt</button>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-media-stereo')) {
   const $ = (q) => s.querySelector(q), rod = $('.rod'), say = $('p'), tilt = $('.tilt'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let x = 58, to = 58, raf = 0, last, off, word = '';
   const twin = $('.scene').cloneNode(true); twin.setAttribute('aria-hidden', 'true'); twin.querySelector('img').alt = ''; rod.append(twin);

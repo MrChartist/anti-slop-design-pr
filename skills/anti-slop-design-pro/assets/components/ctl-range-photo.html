@@ -29,7 +29,7 @@ picture: a dark one with light in it, so that every step shows something new
   <button type="button" class="was" aria-pressed="false">Hold to compare</button>
   <div class="rule" role="slider" tabindex="0" aria-label="Exposure" aria-valuemin="-2" aria-valuemax="2"><span class="val"></span><canvas aria-hidden="true"></canvas></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 const LO = -6, HI = 6; // thirds of a stop
 for (const s of document.querySelectorAll('.c-ctl-range-photo')) {
   const $ = (q) => s.querySelector(q), img = $('img'), rule = $('.rule'), cv = $('canvas'), g = cv.getContext('2d'), val = $('.val'), cap = $('.cap'), was = $('.was'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let x = 0, v = 0, goal = 0, n = 0, held = false, raf = 0, last = 0, W = 0, PX = 44, raw = 0, px = 0, pt = 0, off = false;

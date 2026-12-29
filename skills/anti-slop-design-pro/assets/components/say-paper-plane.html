@@ -41,7 +41,7 @@ picture: a sky with room to fly in, sky-1.webp
   <div class="say"><h2 id="say-paper-plane-h">A note next door</h2><p class="p">Change your mind while it is in the air.</p><button class="k" type="button">Send it to Ingrid</button></div>
   <svg aria-hidden="true"><path/><g></g></svg><p class="vh" role="status"></p>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-say-paper-plane')) {
   const $ = (q) => s.querySelector(q), sheet = $('.sheet'), text = $('textarea'), h = $('h2'), p = $('.p'), go = $('.k'), live = $('[role=status]'), g = $('g'), trail = $('path'), box = $('.in'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const FOLD = 1.1, FLY = 9, H = 2.667, K = .34, { sin, cos, PI, hypot, min, max } = Math, ease = (t) => (t = max(0, min(1, t)), t * t * (3 - 2 * t));

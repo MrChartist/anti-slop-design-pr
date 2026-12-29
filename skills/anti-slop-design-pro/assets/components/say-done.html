@@ -40,7 +40,7 @@ keys: focus lands on the ticket's heading; both its actions are buttons
   <div class="slot" aria-hidden="true"></div>
   <span role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-say-done')) {
   const $ = (q) => r.querySelector(q), before = $('.before'), ticket = $('.ticket'), pay = $('.pay'), say = $('[role=status]');
   pay.onclick = async () => {

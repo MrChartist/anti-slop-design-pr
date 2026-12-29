@@ -58,7 +58,7 @@ picture: your own two: a dark wide one, and a face or a pair of hands
   <form hidden aria-label="Write to the workshop"><label for="head-profile-words">What should we make?</label><textarea id="head-profile-words" placeholder="A bowl about this big"></textarea><div class="send"><button class="shut" type="button">Not now</button><button class="main" type="submit">Send it</button></div></form>
   <p class="said" role="status"></p>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-head-profile')) {
   const $ = (q) => s.querySelector(q), run = $('.run'), follow = $('.follow'), write = $('.write'), form = $('form'), said = $('.said'), text = $('textarea'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let fans = 318, t;
   const count = () => { $('.fans').textContent = `${fans} people follow along.`; }; count();

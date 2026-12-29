@@ -35,7 +35,7 @@ picture: sky-4.webp, the night sky over bare trees; August 12 is when most of th
     <h2>Lie down and look up</h2><p class="when"></p><p class="date" role="img" aria-label="12 August"><span aria-hidden="true">12.8</span></p></div>
   <div class="night"><ol><li><time>21:30</time><b>The gate opens</b><span>Walk up with a small light, and turn it off at the wall.</span></li><li><time>22:15</time><b>Blankets, and soup</b><span>One of each a person. Dogs are welcome, telephones less so.</span></li><li><time>23:00</time><b>Dark enough</b><span>Look high, a little to the north-east. Give your eyes twenty minutes.</span></li><li><time>02:00</time><b>Most of them now</b><span>The later it gets, the more fall. Sleep is allowed.</span></li></ol></div>
 </div><span role="status" style="position:absolute;opacity:0;pointer-events:none"></span></div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-head-event')) {
   const $ = (q) => s.querySelector(q), run = $('.run'), cv = $('canvas'), g = cv.getContext('2d'), keep = $('button'), calm = matchMedia('(prefers-reduced-motion:reduce)'), falling = []; let raf = 0, last = 0, next = 0, seen = true;
   /* Whole days from today to the next 12 August. */

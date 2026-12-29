@@ -30,7 +30,7 @@ picture: food-2, food-3, food-1
   <figure class="three" data-in><img src="pictures/food-3.webp" alt="Half an avocado and a whole one on sacking"><figcaption><span><b>On toast</b>Salt, lemon, that is all</span><span>until 11:00</span></figcaption></figure>
   <p class="day" data-in style="margin:0"><b>Thursday</b><span>Rye, dark and sour</span></p><p class="day" data-in style="margin:0"><b>Friday</b><span>Plaited, with egg and honey</span></p><p class="day" data-in style="margin:0"><b>Saturday</b><span>Everything, and a queue</span></p>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-marrive')) {
   const calm = matchMedia('(prefers-reduced-motion:reduce)'), all = [...s.querySelectorAll('[data-in]')], run = new Map();
   /* Held at its first frame until it is seen. Nothing is written into the styles, so if this never runs, nothing is ever missing */

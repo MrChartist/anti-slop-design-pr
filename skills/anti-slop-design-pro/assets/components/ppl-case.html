@@ -31,7 +31,7 @@ picture: room-2.webp, a chair by a window
   <div class="mid"><p class="big"><span></span><small>minutes</small></p><p class="why" aria-live="polite"></p></div>
   <div class="go"><div class="weeks"><input type="range" min="0" max="11" step="1" value="0" aria-label="Week"></div><p class="foot"><span></span><small>Sample clinic, every visit timed at the door</small></p></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* Minutes, one number a week, and what was changed in the weeks when something was. */
 const WEEK = [52, 50, 47, 31, 30, 27, 26, 19, 18, 12, 10, 9], DID = { 0: 'Everybody was asked to come at nine. So everybody did.', 3: 'Bookings spread over the morning. No new staff, no new software, only honest times.', 7: 'Blood is taken by the door, before you sit down at all.', 9: 'A nurse rings the day before. A third of the questions are answered there.', 11: 'Most people no longer sit down. The chair is still there for those who like it.' };
 for (const s of document.querySelectorAll('.c-ppl-case')) {

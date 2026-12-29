@@ -52,7 +52,7 @@ keys: the filters are buttons that are on or off; the way out is one button and 
     <p class="vh" role="status"></p>
   </div>
 </section>
-<script type="module">
+<script type="module" async>
 // Sample huts: [name, price, what is true of it, picture]. Each wish says how a hut misses it.
 const HUTS = [['Jetty hut', 74, 'water dog', 'pictures/sea-3.webp'], ['Round lake', 58, 'water stove', 'pictures/place-3.webp'], ['Last hut', 32, 'stove dog', 'pictures/place-18.webp']];
 const WISH = [['By the water', (h) => h[2].includes('water'), () => 'not by the water'], ['With a stove', (h) => h[2].includes('stove'), () => 'no stove'], ['Dog comes too', (h) => h[2].includes('dog'), () => 'no dogs'], ['Under €50', (h) => h[1] < 50, (h) => `€${h[1] - 49} over`]];

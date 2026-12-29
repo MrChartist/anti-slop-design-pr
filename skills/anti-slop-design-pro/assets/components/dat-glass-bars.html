@@ -40,7 +40,7 @@ picture: a dark one, so that the light in the glass is the brightest thing in it
 <section class="c-dat-glass-bars" aria-label="A week of sun on the coast"><div class="in">
   <img src="pictures/sky-3.webp" alt="Dark cloud over breaking waves and a low headland">
   <div class="t"><h2></h2><p></p><button class="as see" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M10 7v10"/></svg>Table</button></div><ol class="wait"></ol><p class="sr" role="status"></p></div><div class="tb" role="region" aria-label="The same numbers as a table" hidden><header><span></span><button class="as shut" type="button">Close</button></header><div tabindex="0"><table></table></div></div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-dat-glass-bars')) {
   // minutes of sun in each hour, 5:00 to 21:00
   const D = [['Monday', '0 12 40 55 60 60 58 60 52 45 38 50 41 20 6 0'], ['Tuesday', '4 30 48 52 44 20 8 0 0 0 0 0 0 0 0 0'], ['Wednesday', '0 0 0 0 0 0 0 6 14 10 0 0 0 0 0 0'], ['Thursday', '0 0 0 0 5 18 26 12 0 0 22 35 28 10 0 0'], ['Friday', '0 6 20 34 45 51 38 40 56 60 60 58 46 30 12 0'], ['Saturday', '8 38 57 60 60 60 60 60 59 60 60 60 58 51 24 0'], ['Sunday', '6 30 50 58 60 57 36 22 40 55 48 30 12 0 0 0']].map(([n, m]) => { m = m.split(' ').map(Number); return { n, m, t: m.reduce((a, b) => a + b) }; });

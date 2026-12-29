@@ -42,7 +42,7 @@ picture: four or so of the same trip, each with a calm lower left
   <article hidden><img src="pictures/place-21.webp" alt="Fields and stone houses in the last light"><div><h3>Inland, slowly</h3><p>Thursday, eleven miles, all of them flat.</p></div></article></div>
   <button class="back" type="button" aria-hidden="true">A day back</button><button class="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><p class="sr" role="status"></p>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-corner')) {
   const $ = (q) => s.querySelector(q), card = $('.card'), days = [...s.querySelectorAll('article')], next = $('.next'), back = $('.back'), say = $('.sr'), calm = matchMedia('(prefers-reduced-motion:reduce)'), n = days.length; let at = 0, run;
   const name = (i) => days[i].querySelector('h3').textContent;

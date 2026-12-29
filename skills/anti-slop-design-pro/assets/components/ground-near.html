@@ -28,7 +28,7 @@ scene: metal and paper have their own colours; the page gives the type
   <div><h2>Your name, for good</h2><p>Steel for the gate, copper for the door, paper for the table. Cut or pressed by hand.</p></div>
   <div class="row"><fieldset><legend>Made of</legend><label><input type="radio" name="ground-near" value="steel" checked>Steel</label><label><input type="radio" name="ground-near" value="copper">Copper</label><label><input type="radio" name="ground-near" value="paper">Paper</label></fieldset><button type="button" class="go">Send us the name</button></div>
 </section>
-<script type="module">
+<script type="module" async>
 const FRAG = `#version 300 es
 precision highp float;uniform vec2 r;uniform vec3 l;uniform float a,b,f,k;out vec4 o;
 float R(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}

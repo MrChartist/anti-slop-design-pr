@@ -31,7 +31,7 @@ keys: one slider: arrows, Page Up and Page Down, Home and End
   <div class="num" aria-hidden="true"></div><p class="hid" role="status"></p>
   <div class="foot"><p><b></b>of 70 cm, every day</p><label><i></i><input type="range" min="2000" max="20000" step="500" value="7500" aria-label="Steps a day"></label></div>
 </section>
-<script type="module">
+<script type="module" async>
 const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
 for (const s of document.querySelectorAll('.c-move-number-odometer-soft')) {
   const $ = (q) => s.querySelector(q), num = $('.num'), r = $('input'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, fmt = (n) => n.toLocaleString('en-GB'); let late;

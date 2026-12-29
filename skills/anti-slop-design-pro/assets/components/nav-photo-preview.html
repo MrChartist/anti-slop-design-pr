@@ -40,7 +40,7 @@ picture: one wide photograph for each place, good even as a slice
   <header><a class="name" href="#/long-house">The Long House</a><button type="button" aria-expanded="false" aria-controls="nav-photo-preview-menu">Look</button></header>
   <nav id="nav-photo-preview-menu" aria-label="Main"><ul><li><a href="#/sleep">Sleep<span>Nine rooms in timber, all with a lamp to read by</span></a></li><li><a href="#/eat">Eat<span>One long table, one dish, at seven</span></a></li><li><a href="#/swim">Swim<span>Off the jetty, forty steps from bed</span></a></li><li><a href="#/walk">Walk<span>Round the green lake and back, two hours</span></a></li><li><a href="#/come">Come<span>The last hour is one straight road</span></a></li></ul></nav>
   <div class="page"><h2>Sleep like timber</h2><p>Thick walls, thick covers and nothing on the wall that has to be switched off.</p></div><p class="vh" role="status"></p></div></div>
-<script type="module">
+<script type="module" async>
 const PAGE = [['Sleep like timber', 'Thick walls, thick covers and nothing on the wall that has to be switched off.'], ['One table for all', 'Somebody will pass you the bread and ask where you came from. Supper is at seven.'], ['Cold, then warm', 'The lake is cold until July. The stove by the jetty is lit from six.'], ['Two hours round', 'The path keeps to the shore. There are no signs, because there is no other way.'], ['Keep going straight', 'When the mountains stop getting nearer, slow down. We are on the left.']];
 for (const s of document.querySelectorAll('.c-nav-photo-preview')) {
   const $ = (q) => s.querySelector(q), k = $('.k'), b = $('button'), nav = $('nav'), ul = $('ul'), A = [...nav.querySelectorAll('a')], I = [...s.querySelectorAll('.pics img')], calm = matchMedia('(prefers-reduced-motion:reduce)');
@@ -56,6 +56,6 @@ for (const s of document.querySelectorAll('.c-nav-photo-preview')) {
   b.onclick = () => show(!open); $('.name').onclick = (e) => { e.preventDefault(); here = 0; page(); show(false, false); };
   A.forEach((a, i) => { a.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && at !== i) point(i); }); a.onfocus = () => { if (at !== i) point(i); }; a.onclick = (e) => { e.preventDefault(); here = i; page(); show(false); $('[role=status]').textContent = `${a.querySelector('b').textContent}: ${PAGE[i][0]}`; }; });
   s.addEventListener('keydown', (e) => { if (!open) return; const n = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: 4 }[e.key]; if (e.key === 'Escape') { e.preventDefault(); show(false); } else if (n !== undefined) { e.preventDefault(); A[(n + 5) % 5].focus({ preventScroll: true }); } });
-  new ResizeObserver(() => aim(true)).observe(k); page(); point(0);
+  new ResizeObserver(() => aim(true)).observe(k); page(); point(0); aim(true);
 }
 </script>

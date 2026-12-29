@@ -52,7 +52,7 @@ picture: painting, a view of Niagara from 1830, as the painted back cloth; thing
   <div class="house" role="img" aria-label="The stage from your seat: a green velvet armchair in a beam of light before a painted waterfall"><div class="eye"><div class="cloth"><img src="pictures/painting.webp" alt=""></div><div class="boards"></div></div><div class="eye room"><div class="wing w3"></div><div class="wing w4"></div><div class="prop"><img src="pictures/thing-7.webp" alt=""></div><div class="beam"></div><div class="wing w1"></div><div class="wing w2"></div><div class="swag"></div><div class="arch"></div><div class="apron"></div></div></div>
   <div class="desk"><div class="say"><h2 id="form-seats-h"></h2><p role="status"></p><button class="go"></button></div><fieldset class="plan"><legend class="sr">Seats, the stage is above row A</legend></fieldset></div>
 </form></section>
-<script type="module">
+<script type="module" async>
 for (const [n, s] of document.querySelectorAll('.c-form-seats').entries()) {
   // row, seats, price. The rows stand 1.05 m apart, each 0.24 m above the one before; the eye is 1.15 m over the floor of its row, the stage 1 m high.
   const ROWS = [['A', 6, 32], ['B', 7, 28], ['C', 8, 28], ['D', 8, 19]], W = .61, Z = (r) => 2.1 + r * 1.05, UP = (r) => r * .24, taken = (s.dataset.taken || '').split(','), euro = (v) => `€${v}`;

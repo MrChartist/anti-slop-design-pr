@@ -32,7 +32,7 @@ picture: one worth waiting for, with its best part in the upper half
   <button class="pane" type="button" aria-pressed="false" aria-label="Wipe the window clear"><img class="view" src="pictures/place-13.webp" alt=""><span class="frost"><img src="pictures/place-13.webp" alt=""><span class="milk"></span><svg class="grit" aria-hidden="true"><filter id="btn-ice-f" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="3"/><feColorMatrix type="matrix" values="1.6 0 0 0 -.3 1.6 0 0 0 -.3 1.6 0 0 0 -.3 0 0 0 0 1"/></filter><rect width="100%" height="100%" filter="url(#btn-ice-f)"/></svg><canvas></canvas></span><span class="rime"></span><span class="glass"></span></button>
   <div class="say"><h2 id="btn-ice-h">Something is up out there</h2><p role="status">Wipe the window</p></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-ice')) {
   s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
   const $ = (q) => s.querySelector(q), b = $('.pane'), frost = $('.frost'), calm = matchMedia('(prefers-reduced-motion:reduce)'), warm = [0, 1, 2].map(() => ({ x: 0, y: 0, r: 0 })); let to = { x: 0, y: 0, r: 0 }, clear = false, here = false, raf = 0, last = 0;

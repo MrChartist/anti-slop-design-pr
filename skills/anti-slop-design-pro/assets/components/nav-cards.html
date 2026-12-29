@@ -39,7 +39,7 @@ picture: your own, one for each card, tall
   <nav aria-label="Main"><ul class="cards" id="nav-cards-all"></ul>
     <div class="bar"><b>Glen Inn</b><button type="button" aria-expanded="false" aria-controls="nav-cards-all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14M5 12h14M5 17.5h14"/></svg><span>Look inside</span></button><a href="#/stay">Book</a></div></nav>
 </div>
-<script type="module">
+<script type="module" async>
 const CARDS = [['Sleep', 'pictures/room-3.webp', [['Rooms', 'Lamps lit from four. The bed nearest the stairs is the warm one.'], ['The attic', 'Low beams, one window, no telephone signal at all.'], ['With a dog', 'Ground floor, a towel by the door and a bowl.']]], ['Eat', 'pictures/food-6.webp', [['Supper', 'One soup, one roast, one pie. We ring a bell at seven.'], ['Breakfast', 'From six for walkers, until ten for everyone else.'], ['Sundays', 'The table is full by noon. Ring on Friday.']]], ['Walk', 'pictures/green-1.webp', [['Pine loop', 'Two hours in the trees, dry even in rain.'], ['The ridge', 'Take the map and tell us when you mean to be back.'], ['Boots', 'Pairs to borrow, sizes 36 to 47, by the back door.']]]];
 for (const s of document.querySelectorAll('.c-nav-cards')) {
   const $ = (q) => s.querySelector(q), key = $('button'), views = [...s.querySelectorAll('.view img')];

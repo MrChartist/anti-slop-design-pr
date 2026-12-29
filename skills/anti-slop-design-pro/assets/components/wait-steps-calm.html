@@ -31,7 +31,7 @@ picture: something still, with fog or sky in it
 <section class="c-wait-steps-calm" aria-label="Your book is being made, a sample"><img src="pictures/green-1.webp" alt="A straight path between tall pines in morning fog"><div class="in">
 <div class="col"><ol></ol><div class="ln"><i></i></div></div><div class="ft"><button class="go" type="button">Leave it running</button><p class="left"></p></div>
 <div class="free"><div class="rd"><h2 tabindex="-1"></h2><p hidden></p><button class="ag" type="button" hidden>Make another</button></div></div><button class="pill" type="button"><span></span><span></span></button><span class="sr" role="status"></span></div></section>
-<script type="module">
+<script type="module" async>
 // Minutes are what your own server says each step takes. In this sample a minute passes in a second and a half.
 const STEP = [['Reading 48 pages', 2], ['Checking the names', 3], ['Setting the type', 5], ['Making a proof', 3], ['Folding and sewing', 4]], ALL = STEP.reduce((a, s) => a + s[1], 0), MIN = 1500, mins = (n) => n < 1 ? 'less than a minute' : `${Math.ceil(n)} ${Math.ceil(n) === 1 ? 'minute' : 'minutes'}`;
 for (const s of document.querySelectorAll('.c-wait-steps-calm')) {

@@ -33,7 +33,7 @@ picture: full of texture, so that even a slice of it can be recognised
   <button class="word" type="button" aria-expanded="false" aria-label="Swim: open the hours of the sea pool"></button><p class="hint"><span>Penny Sands sea pool</span><span>15° today</span></p>
   <div class="next" inert><img src="pictures/sea-1.webp" alt="Surf running up a beach, seen from straight above"><div><span><h3>In from sunrise to eight</h3><p>Free, all year. Someone watches from ten to six. Sample hours.</p></span><button class="back" type="button">Back to the sand</button></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-btn-big-type')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), page = $('.page'), word = $('.word'), next = $('.next'), img = next.querySelector('img'), back = $('.back'), calm = matchMedia('(prefers-reduced-motion:reduce)'); word.innerHTML = [...'Swim'].map((c) => `<b aria-hidden="true">${c}</b>`).join(''); const L = [...word.children].map((el) => ({ el, a: 0, v: 0, to: 0, q: 1, w: 0, qt: 1 })); let raf = 0, last = 0;

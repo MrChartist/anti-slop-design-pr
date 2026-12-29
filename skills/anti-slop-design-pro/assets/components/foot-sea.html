@@ -41,7 +41,7 @@ picture: sea-4.webp under water, jelly.webp cut out
   </div>
   <p class="gauge" aria-hidden="true"></p>
 </footer>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-foot-sea')) {
   const $ = (q) => s.querySelector(q), run = $('.run'), water = $('.water'), deep = $('.deep'), links = [...s.querySelectorAll('nav a')], calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let hand = null, x = 0, y = 0, vx = 0, vy = 0, was = 0, live = 0, seen = false;
   /* Where the light is, in the water; everything else follows from it. */

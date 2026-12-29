@@ -44,7 +44,7 @@ keys: Tab through, arrows choose a plan, Enter confirms, Escape closes what you 
     <ul></ul></section>
   <output role="status">A sample account: no money moves.</output>
 </div>
-<script type="module">
+<script type="module" async>
 // name, euros a month, gigabytes, what it is for
 const PLANS = [['Free', 0, 15, 'For one person'], ['Family', 6, 100, 'Up to five people'], ['Studio', 14, 500, 'For work with many pictures']], USED = 62;
 for (const r of document.querySelectorAll('.c-acc-pay')) {

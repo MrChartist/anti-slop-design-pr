@@ -62,7 +62,7 @@ keys: Enter opens and goes to the nearest; arrows, Home and End move; Escape clo
     <button class="add" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="c-plus-menu" aria-label="Start something"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   </div>
 </div></div></div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-plus')) {
   const add = s.querySelector('.add'), items = [...s.querySelectorAll('[role=menuitem]')], page = s.querySelector('.page'), isOpen = () => s.classList.contains('is-open'); items.forEach((x, i) => x.style.setProperty('--i', i));
   const set = (on, back = true) => { if (on === isOpen()) return; s.classList.toggle('is-open', on); add.ariaExpanded = String(on); page.inert = on; if (on) items[0].focus({ focusVisible: add.matches(':focus-visible') }); else if (back) add.focus({ focusVisible: false }); };

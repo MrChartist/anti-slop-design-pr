@@ -39,7 +39,7 @@ picture: one a step, filling the screen
   <nav aria-label="How a chair is made"><ul></ul></nav>
   <p class="top"><span></span><button class="stop" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button></p>
   <div class="say" aria-live="polite"><h2></h2><p></p></div></div></div>
-<script type="module">
+<script type="module" async>
 const STEPS = [['Monday', 'The shop is lit by five', 'Ash, cut in winter, dry since spring.'], ['Wednesday', 'Measured, then measured', 'A leg may be half a millimetre out. Not more.'], ['Friday', 'It stands by itself', 'Nobody sits in it until the glue has had a night.'], ['A year on', 'Somebody’s place', 'The arms go dark where the hands are.']], LONG = 7000;
 for (const s of document.querySelectorAll('.c-nav-story')) {
   const $ = (q) => s.querySelector(q), phone = $('.phone'), air = $('.air'), pics = [...s.querySelectorAll('.pics img')], calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let at = -1, t = 0, on = !calm, held = 0, wait = 0, seen = true, last = 0, live = false;

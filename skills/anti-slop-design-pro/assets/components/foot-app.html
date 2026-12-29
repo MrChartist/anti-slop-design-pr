@@ -32,7 +32,7 @@ keys: Enter opens the panel, Escape closes it and gives the focus back
   <footer class="line"><button type="button" class="state" aria-expanded="false"><i class="dot"></i><span></span></button><span class="saved" role="status"></span><div class="rest"><a href="#/keys">Keys</a><a href="#/changes">What changed</a><a class="keep" href="#/help">Help</a></div></footer>
   <div popover role="dialog" aria-label="State of the service"><h2></h2><p class="why"></p><ul></ul><a class="more" href="#/status">The last ninety days</a></div>
 </div>
-<script type="module">
+<script type="module" async>
 /* What your own service would answer. For each part: name, state, what to say. */
 const STATE = { fine: ['All well', 'Everything works', 'Nothing has been wrong for 41 days.', [['Writing and saving', 'fine', '80 ms'], ['Search', 'fine', '120 ms'], ['Export', 'fine', '2 s']]], slow: ['Export is slow', 'Export is slow', 'Files take about four minutes instead of two seconds. They do arrive. We are on it since 14:05.', [['Writing and saving', 'fine', '80 ms'], ['Search', 'fine', '130 ms'], ['Export', 'slow', '4 min']]], down: ['Saving is down', 'You cannot save right now', 'What you write stays in this window and is saved as soon as we are back. Do not close it. Next word from us at 14:30.', [['Writing and saving', 'down', 'since 14:12'], ['Search', 'fine', '110 ms'], ['Export', 'slow', '4 min']]] };
 for (const [k, s] of [...document.querySelectorAll('.c-foot-app')].entries()) {

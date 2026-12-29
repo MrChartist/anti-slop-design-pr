@@ -49,7 +49,7 @@ picture: a view from above the clouds, wide
     </div>
   </div>
 </section>
-<script type="module">
+<script type="module" async>
 /* A sample trip. The way is the shortest line between the two cities, so the distance and what lies below are worked out, not written down. */
 const A = [38.77, -9.13], B = [60.19, 11.1], MIN = 225, BELOW = [[.13, 'northern Portugal'], [.21, 'Spain'], [.4, 'the Bay of Biscay'], [.45, 'Brittany'], [.54, 'the Channel'], [.65, 'England'], [.91, 'the North Sea'], [2, 'Norway']];
 const vec = ([a, b]) => { a *= Math.PI / 180; b *= Math.PI / 180; return [Math.cos(a) * Math.cos(b), Math.cos(a) * Math.sin(b), Math.sin(a)]; }, KM = Math.acos(vec(A).reduce((n, x, i) => n + x * vec(B)[i], 0)) * 6371;

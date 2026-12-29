@@ -37,7 +37,7 @@ picture: whatever hangs behind it; the glass takes its light from there
 <section class="c-dash-widgets" aria-label="Start screen"><div class="wall"><img src="pictures/sea-4.webp" alt="Small fish in a kelp forest with light from above">
   <div class="top"><p class="q">What needs me now?</p><h2>Rain at three. Take a coat.</h2><button class="edit" type="button" aria-pressed="false">Arrange</button></div><div class="hold"><div class="grid"></div></div><p class="tell" role="status"></p></div>
 </section>
-<script type="module">
+<script type="module" async>
 const calm = matchMedia('(prefers-reduced-motion:reduce)'), spring = getComputedStyle(document.documentElement).getPropertyValue('--spring').trim() || 'ease-out';
 // Sample contents. Every widget knows what to say in each of its sizes; more room means more answers, not larger ones.
 const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.500 1.500M16.900 16.900l1.500 1.500M5.600 18.400l1.500-1.500M16.900 7.100l1.500-1.500"/>', rain = '<path d="M7 15h10a3.700 3.700 0 0 0 .5-7.400A6 6 0 0 0 6 7a4.200 4.200 0 0 0 1 8zM9 18l-1 2.500M13 18l-1 2.500M17 18l-1 2.500"/>', icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, HOURS = [[13, 18, sun], [14, 19, sun], [15, 17, rain], [16, 15, rain], [17, 15, rain], [18, 16, sun]], WEEK = [['Tue', 10, 15], ['Wed', 8, 17], ['Thu', 9, 21], ['Fri', 12, 23]], TODAY = [['14:00', 'Dentist, Bridge Street'], ['16:30', 'Call with Amara'], ['18:00', 'Bread for tomorrow'], ['20:15', 'Film, row 7']];

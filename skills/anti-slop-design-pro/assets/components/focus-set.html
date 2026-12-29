@@ -38,7 +38,7 @@ picture: any, for the lens
   <div class="text"><h3 id="focus-set-ring">Select these words</h3><p>One line is light, one is dark. Whatever is behind them, one of the two is seen.</p></div>
   <div class="look" tabindex="0" role="img" aria-label="Old painting of men around a table, with a magnifying lens. Arrow keys move the lens."><img src="pictures/syndics.webp" alt=""><span class="lens"><img src="pictures/syndics.webp" alt=""></span><p>Look closer</p></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-focus-set')) {
   const ring = Object.assign(document.createElement('span'), { className: 'ring' }), look = s.querySelector('.look'), lens = s.querySelector('.lens'), big = look.querySelector(':scope>img'); s.append(ring); s.classList.add('walks');
   const walk = () => { const a = document.activeElement; if (!s.contains(a) || a === look || !a.matches(':focus-visible')) return ring.classList.remove('on'); const r = a.getBoundingClientRect(), o = s.getBoundingClientRect(), fresh = !ring.classList.contains('on'); if (fresh) ring.style.transition = 'none'; ring.style.cssText += `;translate:${r.left - o.left - 6}px ${r.top - o.top - 6}px;width:${r.width + 12}px;height:${r.height + 12}px;--rr:calc(${getComputedStyle(a).borderRadius} + 6px)`; if (fresh) { ring.offsetWidth; ring.style.transition = ''; } ring.classList.add('on'); };

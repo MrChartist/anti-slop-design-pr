@@ -35,7 +35,7 @@ picture: a dawn. The night is made from the same picture, darkened
 <section class="c-say-done-bloom" aria-label="A berth on a night train, a sample booking"><img class="night" src="pictures/city-4.webp" alt=""><div class="veil"></div><div class="day"><img src="pictures/city-4.webp" alt="A long bridge on tall cables over still water at dawn"></div><div class="lit"></div>
 <div class="in"><div class="a"><h2>Sleep over the river</h2><p>Night train, Friday 22:10. Berth 14, lower, with sheets and a reading lamp. €89</p><button class="go" type="button">Book berth 14</button></div>
 <div class="b" role="group" aria-label="Booked"><h2 class="d" tabindex="-1">Berth 14 is yours</h2><p></p><ol><li style="--i:0"><b>Now</b><span>Your ticket is in your post. It opens without a connection.</span></li><li style="--i:1"><b>Friday 21:40</b><span>Doors open, carriage 6. The kettle is already on.</span></li><li style="--i:2"><b>Saturday 6:50</b><span>We knock before the bridge, so you see it.</span></li></ol><div class="ft"><button class="cal" type="button">Add to calendar</button><button class="no" type="button">Give it back</button></div></div></div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-say-done-bloom')) {
   const $ = (q) => s.querySelector(q), go = $('.go'), b = $('.b'), a = $('.a'), fri = new Date(); fri.setHours(22, 10, 0, 0); fri.setDate(fri.getDate() + ((5 - fri.getDay() + 7) % 7 || 7)); const say = fri.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); b.inert = true;
   $('.b>p').textContent = `${say}, 22:10. Paid, €89.`;

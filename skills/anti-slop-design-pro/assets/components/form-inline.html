@@ -58,7 +58,7 @@ keys: Enter or Space on a line opens it, Enter keeps, Escape gives back what was
     <p class="foot" role="status">Press a line to change it. Enter keeps, Escape gives back.</p>
   </div>
 </section>
-<script type="module">
+<script type="module" async>
 const PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L9 18l-4 1ZM14.500 6.500l3 3"/></svg>', TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>', CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>';
 for (const r of document.querySelectorAll('.c-form-inline')) {
   const live = r.querySelector('[role=status]');

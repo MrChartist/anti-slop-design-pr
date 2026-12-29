@@ -36,7 +36,7 @@ picture: your own, tall or wide, beside the list
     <li><time>17:00</time><b>Doors</b><small>Coats on the left, soup on the right</small></li><li><time>17:20</time><b>One painting, twenty minutes</b><small>Room 1, sit on the floor</small></li><li><time>17:45</time><b>How a frame is mended</b><small>Workshop, eleven people at most</small></li><li><time>18:15</time><b>Two violins</b><small>On the stairs, so come early</small></li><li><time>18:40</time><b>Draw a helmet</b><small>Room 4, pencils are there</small></li><li><time>19:10</time><b>Supper</b><small>Long tables, no places kept</small></li><li><time>20:00</time><b>What the X-ray showed</b><small>Room 7, with the lights off</small></li><li><time>20:30</time><b>Room 9 by torch</b><small>Children first</small></li><li><time>21:00</time><b>The roof</b><small>If it is dry</small></li><li><time>21:30</time><b>One violin</b><small>Room 1 again</small></li><li><time>22:00</time><b>Last soup</b><small>Until it is gone</small></li><li><time>22:30</time><b>Doors, the other way</b><small>The night bus stops outside</small></li></ul></div>
     <div class="bar" aria-hidden="true"><i></i></div><button class="on" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg><span></span></button></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-way-more')) {
   const list = s.querySelector('.list'), bar = s.querySelector('.bar'), on = s.querySelector('.on'), rows = [...s.querySelectorAll('li')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let from = null;
   const see = () => {

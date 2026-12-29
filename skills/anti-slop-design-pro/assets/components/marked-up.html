@@ -35,7 +35,7 @@ picture: painting.webp, large enough to walk up to
     <li data-n="4" data-at="76 14 2.2"><b>The weather is leaving</b><p>Dark on the left, sky on the right. Read it like a line of writing: the storm comes first.</p></li>
   </ol></div><div class="do"><button type="button" class="next">Start walking</button><button type="button" class="back">Step back</button><span></span></div></div>
 </div></figure>
-<script type="module">
+<script type="module" async>
 for (const [k, f] of [...document.querySelectorAll('.c-marks')].entries()) {
   const box = f.querySelector('.thing'), art = f.querySelector('.in'), notes = [...f.querySelectorAll('li')], next = f.querySelector('.next'), num = f.querySelector('.do span'), R = 2400 / 1859; let at = -1, ready = false;
   const marks = notes.map((n, i) => { const [x, y] = n.dataset.at.split(' '), b = document.createElement('button'); n.id = `${k ? `m${k}-` : ''}note-${i + 1}`; b.type = 'button'; b.dataset.n = i + 1; b.style.cssText = `--x:${x};--y:${y}`; b.setAttribute('aria-describedby', n.id); b.ariaLabel = n.querySelector('b').textContent; art.append(b); return b; });

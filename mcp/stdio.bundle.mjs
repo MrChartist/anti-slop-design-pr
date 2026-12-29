@@ -3412,12 +3412,14 @@ async function blindFocus(page, max = 14) {
       return { x, y, width: Math.max(8, Math.min(innerWidth - x, b2.width + 32)), height: Math.max(8, Math.min(innerHeight - y, b2.height + 32)) };
     }) });
     await page.waitForTimeout(300);
-    const on = await wide(), still2 = await wide();
+    const on = await wide(), still2 = await wide(), worn3 = await dress(page);
     await page.evaluate(() => window.__at.blur());
     await page.waitForTimeout(300);
-    const off = await wide();
+    const off = await wide(), bare3 = await dress(page);
     await page.evaluate(() => window.__at.focus({ preventScroll: true }));
-    if (!on.equals(still2) || on.equals(off)) bad.push(at6.n);
+    if (bare3 === null || worn3 === null) continue;
+    if (on.equals(still2) ? !on.equals(off) : worn3 !== bare3) continue;
+    bad.push(at6.n);
   }
   await page.evaluate(() => {
     document.activeElement?.blur?.();
@@ -3568,7 +3570,7 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain: plain3, sch
     if (!given) await browser.close();
   }
 }
-var large, unit, ok, hx, SLICE, page_quiet, SOURCE_TOO, notes;
+var large, unit, ok, hx, SLICE, page_quiet, SOURCE_TOO, dress, notes;
 var init_look = __esm({
   "skills/anti-slop-design-pro/scripts/lib/look.mjs"() {
     init_rules();
@@ -3588,6 +3590,16 @@ var init_look = __esm({
       return r.colourShare < 0.06 && ok(m.page).c < 0.03 && (big[big.length >> 1] || 0) < 0.08;
     };
     SOURCE_TOO = /* @__PURE__ */ new Set(["no-reduced-motion", "focus-removed"]);
+    dress = (page) => page.evaluate(() => {
+      let e = window.__at;
+      if (!e.isConnected || !e.checkVisibility()) return null;
+      const out = [];
+      for (let k2 = 0; e && k2 < 5 && e !== document.body; k2++, e = e.parentElement) {
+        const c = getComputedStyle(e);
+        out.push(c.outlineStyle === "none" || c.outlineWidth === "0px" ? "" : [c.outlineStyle, c.outlineWidth, c.outlineColor].join(" "), c.boxShadow, c.borderColor, c.backgroundColor, c.textDecorationLine);
+      }
+      return out.join("|");
+    });
     notes = () => {
       const out = [], w2 = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT);
       while (w2.nextNode()) out.push(w2.currentNode.data);

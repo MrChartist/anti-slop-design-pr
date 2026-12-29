@@ -19,7 +19,7 @@ picture: work-1, food-1, sea-1, green-4
 @media (prefers-reduced-motion:reduce){.c-sec-strip :is(img,button){transition:none}}
 </style>
 <section class="c-sec-strip" aria-label="What we make"><div class="see"><div class="rail"><p>made by hand <img src="pictures/work-1.webp" alt="" draggable="false"> used every day <img src="pictures/food-1.webp" style="--o:50% 34%" alt="" draggable="false"> mended for life <img src="pictures/green-4.webp" alt="" draggable="false"> and never by sea <img src="pictures/sea-1.webp" alt="" draggable="false"></p></div></div><button type="button">Stop</button></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-sec-strip')) {
   const see = s.querySelector('.see'), rail = s.querySelector('.rail'), one = rail.firstElementChild, b = s.querySelector('button'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let x = 0, v = -60, on = true, near = false, grip, hist = [], raf = 0, last;
   const fill = () => { const still = calm.matches; s.classList.toggle('still', still); b.hidden = still; while (rail.children.length > 1) rail.lastChild.remove(); rail.style.transform = ''; if (still) return; for (let i = 0; i < 2; i++) { const c = one.cloneNode(true); c.ariaHidden = 'true'; rail.append(c); } };

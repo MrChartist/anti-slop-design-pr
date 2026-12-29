@@ -47,7 +47,7 @@ picture: a cut-out with soft light and clear relief
   <div class="rail"><button class="lamp" type="button" role="slider" aria-label="Lamp" aria-valuemin="-100" aria-valuemax="100"><svg viewBox="0 0 60 62" aria-hidden="true"><path d="M28 8h4v14h-4z" fill="oklch(from var(--w) .55 .02 70)"/><path d="M20 20h20l5 24H15Z" fill="oklch(from var(--w) .3 .02 65)"/><path d="M22 20h5l-3 24h-9Z" fill="oklch(from var(--w) .52 .02 70)"/><ellipse cx="30" cy="44" rx="15" ry="4.500" fill="#fff"/></svg></button></div>
   <button class="plate" type="button" aria-expanded="false"><span><span><b>Claudia Octavia</b>Rome, about 50 to 70</span><span aria-hidden="true">Daughter of one emperor, first wife of the next. Nero sent her away in 62, and she did not live out the year.</span></span></button>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-card-museum')) {
   const $ = (q) => s.querySelector(q), lamp = $('.lamp'), plate = $('.plate'), sides = [...s.querySelectorAll('.plate span span')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let to = -.5, a = -.5, v = 0, grab, raf = 0, last;
   const paint = () => s.style.setProperty('--a', a.toFixed(4));

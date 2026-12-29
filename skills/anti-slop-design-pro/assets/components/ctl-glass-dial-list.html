@@ -32,7 +32,7 @@ set: it counts from the reader's own clock; data-now="22:40" shows another eveni
 .c-ctl-glass-dial-list .f{position:absolute;left:clamp(20px,4.4cqi,50px);right:clamp(20px,4.4cqi,50px);bottom:clamp(20px,3.6cqi,38px);min-height:4.4rem;display:grid;align-content:end;justify-items:center;text-align:center;text-shadow:0 1px 14px oklch(from var(--accent) .2 .05 240/.7)}.c-ctl-glass-dial-list .f h2{font-size:clamp(1.5rem,3.4cqi,2.2rem);line-height:1.1;text-wrap:balance}.c-ctl-glass-dial-list .f p{font-weight:600;margin-top:4px}
 </style>
 <section class="c-ctl-glass-dial-list" aria-labelledby="ctl-glass-dial-list-h"><div class="in"><img src="pictures/sky-1.webp" alt=""><div class="wh"><div class="w" role="slider" tabindex="0" aria-label="Hours of sleep" aria-orientation="vertical"></div><div class="w" role="slider" tabindex="0" aria-label="Wake at" aria-orientation="vertical"></div></div><div class="lens" aria-hidden="true"><div></div><div></div></div><div class="f"><h2 id="ctl-glass-dial-list-h"></h2><p></p></div></div></section>
-<script type="module">
+<script type="module" async>
 const STEP = 10, LOW = 240, HIGH = 660, ROWS = 6, two = (n) => String(n).padStart(2, '0');
 for (const s of document.querySelectorAll('.c-ctl-glass-dial-list')) {
   const W = [...s.querySelectorAll('.w')], G = [...s.querySelectorAll('.lens div')], h = s.querySelector('h2'), p = s.querySelector('.f p'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let pos = 480 / STEP, v = 0, aim = null, raf = 0, last = 0, rest = -1;

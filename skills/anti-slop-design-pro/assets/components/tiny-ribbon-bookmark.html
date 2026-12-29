@@ -38,7 +38,7 @@ scene: a book page with a silk ribbon
     <svg aria-hidden="true"><defs><linearGradient id="tiny-ribbon-bookmark-g" x1="0" x2="1"><stop offset="0" style="stop-color:oklch(from var(--accent) .36 .15 22)"/><stop offset=".3" style="stop-color:oklch(from var(--accent) .56 .2 24)"/><stop offset=".55" style="stop-color:oklch(from var(--accent) .46 .185 24)"/><stop offset="1" style="stop-color:oklch(from var(--accent) .34 .14 22)"/></linearGradient></defs><path class="rb" fill="url(#tiny-ribbon-bookmark-g)"/><path class="sh" fill="none" stroke="#fff" stroke-opacity=".26" stroke-width="1.4"/></svg>
     <button class="pull" type="button" aria-describedby="tiny-ribbon-bookmark-n"></button><p class="note" role="status" id="tiny-ribbon-bookmark-n"></p></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-tiny-ribbon-bookmark')) {
   const $ = (q) => s.querySelector(q), book = $('.book'), text = $('.text'), pull = $('.pull'), rb = $('.rb'), sh = $('.sh'), lit = $('.lit'), note = $('.note'), calm = matchMedia('(prefers-reduced-motion:reduce)'), cl = (x, a, b) => Math.max(a, Math.min(b, x)), REST = 74, KEY = 'night-boat-ribbon';
   let mark = null, len = 0, v = 0, sway = 0, sv = 0, hold = null, roll = null, lastX = 0; try { mark = JSON.parse(localStorage.getItem(KEY)); } catch {}

@@ -52,7 +52,7 @@ picture: a room in the evening; the pins are set in parts of the picture, so the
   <div class="win"><div class="pic"><img src="pictures/room-3.webp" alt="A bed in a room of pale timber: a knotted hanging above it, a lamp on either side, a framed print on the right"></div></div>
   <div class="pane"><h2 id="shop-lookbook-h">Take the room, or a lamp</h2><ul></ul><div class="sum" role="status"><span></span><b></b></div><div class="two"><button class="go all" type="button"></button><button class="go buy" type="button"></button></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-shop-lookbook')) {
   const $ = (q) => s.querySelector(q), pic = $('.pic'), list = $('ul'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, eur = (n) => `€${n.toLocaleString('en-GB')}`;
   // name, euros, where the pin sits, and the part of the picture shown beside the name

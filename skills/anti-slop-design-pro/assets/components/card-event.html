@@ -34,7 +34,7 @@ picture: the place at the hour it happens
   <div class="w"><div><h3>Swim until you see stars</h3><p class="of"></p></div>
     <div class="side"><div class="seats"><div class="dots" aria-hidden="true"></div><p role="status"></p></div><div class="do"><button class="go" type="button" aria-pressed="false">I’m coming</button><button class="cal" type="button" hidden>To my calendar</button></div></div></div>
 </article></section>
-<script type="module">
+<script type="module" async>
 const ALL = 20, TAKEN = 14, HOUR = 21, LONG = 2; // places, taken before you, the hour it starts, how many hours
 for (const s of document.querySelectorAll('.c-card-event')) {
   const $ = (q) => s.querySelector(q), lang = document.documentElement.lang || undefined, go = $('.go'), cal = $('.cal'); let me = false;

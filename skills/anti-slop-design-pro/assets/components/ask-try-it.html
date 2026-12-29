@@ -44,7 +44,7 @@ picture: your own, a little dull on purpose, so that there is something to do
   <div class="desk"><label>Light<output></output><input type="range" min="-100" max="100" data-n="l"></label><label>Warmth<output></output><input type="range" min="-100" max="100" data-n="k"></label><button class="back" type="button">Back</button></div>
   <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
 </section>
-<script type="module">
+<script type="module" async>
 const signed = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
 const words = (l, k) => { const a = Math.abs(l) < 5 ? '' : `${Math.abs(l) < 40 ? 'a little ' : ''}${l > 0 ? 'lighter' : 'darker'}`, b = Math.abs(k) < 5 ? '' : `${Math.abs(k) < 40 ? 'a little ' : ''}${k > 0 ? 'warmer' : 'cooler'}`, t = [a, b].filter(Boolean).join(', '); return t ? t[0].toUpperCase() + t.slice(1) : 'Just as it was'; };
 for (const s of document.querySelectorAll('.c-ask-try-it')) {

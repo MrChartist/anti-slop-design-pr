@@ -36,7 +36,7 @@ picture: your own, wide, one for each place, with room for one word low down
   <nav aria-label="Main"><span class="name">Rooms to borrow</span><ul><li><a href="#/rest" aria-current="page">Rest</a></li><li><a href="#/cook">Cook</a></li><li><a href="#/look">Look</a></li><li><a href="#/work">Work</a></li></ul></nav>
   <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-nav-stage')) {
   const $ = (q) => s.querySelector(q), leaves = [...s.querySelectorAll('.leaf')], links = [...s.querySelectorAll('a')], list = $('ul'), seam = $('.seam'), calm = matchMedia('(prefers-reduced-motion:reduce)'), N = links.length; let at = 0, to = 0, x = 0, v = 0, raf = 0, last = 0, hand = false, moved = false, x0 = 0;
   /* x runs from 0 to N-1. Between two places the page is cut at the same share of its width. */

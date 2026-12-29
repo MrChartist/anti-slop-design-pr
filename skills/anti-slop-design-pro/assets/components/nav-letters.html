@@ -41,7 +41,7 @@ picture: your own, one for each place
   <nav aria-label="Shelves"><b>Loft Negatives</b><ul></ul><button type="button" aria-pressed="false" aria-label="Show the letters. Hold G"><span>Hold</span><kbd>G</kbd></button></nav>
   <div class="is"><h2></h2><p role="status"></p></div>
 </div>
-<script type="module">
+<script type="module" async>
 const PLACES = [['Woods', 'Box 4, from the air, the second week of October', 'pictures/place-11.webp'], ['Dunes', 'Box 9, two people for scale', 'pictures/place-2.webp'], ['Nights', 'Box 2, long exposures, handle by the edge', 'pictures/place-26.webp'], ['Tracks', 'Box 7, platforms before the first train', 'pictures/city-3.webp'], ['Fog', 'Box 1, nearly nothing on the negative', 'pictures/place-20.webp']];
 for (const s of document.querySelectorAll('.c-nav-letters')) {
   const $ = (q) => s.querySelector(q), nav = $('nav'), key = $('button'); let held = 0, off = 0;

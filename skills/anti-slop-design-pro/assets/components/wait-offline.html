@@ -22,7 +22,7 @@ keys: writing never stops; Enter keeps the note, whatever the connection does
 @media (prefers-reduced-motion:reduce){.c-offline .net,.c-offline form button{transition:none}}
 </style>
 <section class="c-offline" aria-label="Notes from the walk"><div class="book"><figure><img src="pictures/place-6.webp" alt="One walker on the ridge of a dune, footprints behind"><figcaption><h2>Notes from the walk</h2>Signal comes and goes past the ridge.</figcaption></figure><div class="net" role="status"><p><span></span></p></div><ol tabindex="0" aria-label="Notes"></ol><form><input aria-label="A note" placeholder="What do you see?" autocomplete="off" enterkeyhint="send"><button>Keep</button><button type="button" class="cut" aria-pressed="false">Cut the connection</button></form></div></section>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-offline')) {
   const ol = r.querySelector('ol'), f = r.querySelector('form'), q = f.querySelector('input'), cut = r.querySelector('.cut'), net = r.querySelector('.net span'), lang = document.documentElement.lang || undefined, KEY = 'notes-not-sent', say = (d) => new Date(d).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }); let down = !navigator.onLine, forced = false, t, sending = false;
   const notes = [{ x: 'Two cranes over the mill, going north.', d: Date.now() - 41 * 6e4, s: 1 }, { x: 'The bridge is shut. There is a sign, but only on the far side.', d: Date.now() - 19 * 6e4, s: 1 }];

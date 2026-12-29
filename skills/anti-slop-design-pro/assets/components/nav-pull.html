@@ -35,7 +35,7 @@ picture: one a place, filling the page, dark at the foot
     <li><a href="#/tonight">Tonight</a></li><li><a href="#/supper">Supper</a></li><li><a href="#/on-foot">On foot</a></li><li><a href="#/trains">Trains</a></li></ul></nav>
   <button class="key" type="button" aria-label="All places" aria-expanded="false" aria-controls="nav-pull-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
   <div class="page"><img src="pictures/city-2.webp" alt="" draggable="false"><div class="say" aria-live="polite"><h2></h2><p></p></div></div></div></div>
-<script type="module">
+<script type="module" async>
 const PAGES = [['Lights on along the water', 'The last boat across is at ten to one.', 'pictures/city-2.webp'], ['One plate, whatever came in', 'Two sittings, seven and nine. Ask for the bench.', 'pictures/food-4.webp'], ['The lane behind the church', 'Twelve minutes, cobbles all the way.', 'pictures/city-5.webp'], ['Platform two, on the right', 'Every eight minutes until midnight.', 'pictures/city-3.webp']], ROW = 76;
 for (const s of document.querySelectorAll('.c-nav-pull')) {
   const $ = (q) => s.querySelector(q), phone = $('.phone'), page = $('.page'), key = $('.key'), links = [...s.querySelectorAll('nav a')]; let order = [0, 1, 2, 3], y = 0, v = 0, to = 0, raf = 0, last = 0, held = null, open = false, lit = 0;

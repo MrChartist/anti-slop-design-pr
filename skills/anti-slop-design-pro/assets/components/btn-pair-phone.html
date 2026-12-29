@@ -42,7 +42,7 @@ picture: a desk from above with a large empty part
   <div class="say"><h2 id="btn-pair-phone-h">Forty minutes on foot</h2><p role="status">Along the harbour, then up the steps. Take the way with you.</p></div>
   <button type="button" aria-expanded="false"><span class="word"><svg viewBox="0 0 22 32" aria-hidden="true"><rect x="2.5" y="2.5" width="17" height="27" rx="4"/><path d="M9 25.5h4"/></svg><span>Send to phone</span></span><span class="screen" aria-hidden="true"><svg class="code" viewBox="0 0 25 25"></svg><svg class="tick" viewBox="0 0 24 24"><path pathLength="1" d="m4.5 12.5 5 5 10-11"/></svg><b></b></span></button>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-pair-phone')) {
   const $ = (q) => s.querySelector(q), b = $('button'), word = $('.word>span'), note = $('.screen b'), say = $('[role=status]'), first = say.textContent; let up = false, timer, seed = 41;
   // A plain pattern that looks the part. It holds nothing; put the code from your own server here.

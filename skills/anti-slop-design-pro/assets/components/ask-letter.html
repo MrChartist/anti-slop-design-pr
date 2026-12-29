@@ -35,7 +35,7 @@ picture: one the letter is about; it lies under the sheet and on the stamp
   <div class="reply"><label for="ask-letter-t">Write back</label><textarea id="ask-letter-t" name="reply" required maxlength="1200"></textarea></div>
   <div class="end"><button class="go">Send to Ilse</button><p role="status">She reads post on Tuesdays and Fridays.</p></div>
 </form></div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-letter')) {
   const $ = (s) => r.querySelector(s), lang = document.documentElement.lang || undefined;
   // Where the browser cannot size a field by its text, do it by hand.

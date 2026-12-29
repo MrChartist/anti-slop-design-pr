@@ -78,7 +78,7 @@ picture: sea-1.webp, the whole ground, with the form on frosted glass over it
     <p class="note">This is a sample. It sends nothing and takes no money.</p>
   </div>
 </form>
-<script type="module">
+<script type="module" async>
 for (const f of document.querySelectorAll('.c-form-card')) {
   const $ = (s) => f.querySelector(s), [n, w, d, c] = ['n', 'w', 'd', 'c'].map((k) => $(`#form-card-${k}`)), flip = $('.flip'), groups = [...f.querySelectorAll('.num i')], err = $('.err'), go = $('.go');
   const paint = () => { const digits = n.value.replace(/\D/g, ''); groups.forEach((g, i) => { const s = digits.slice(i * 4, i * 4 + 4); g.innerHTML = s + '<u></u>'.repeat(4 - s.length); }); $('.name b').textContent = w.value || 'Your name'; $('.date b').textContent = d.value || 'MM / YY'; $('.sign').textContent = c.value || '•••'; };

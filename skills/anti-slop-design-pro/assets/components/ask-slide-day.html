@@ -34,7 +34,7 @@ picture: your own place at dawn, noon, dusk and night; here they are four differ
     <div class="bar"><button class="step" type="button" data-d="-1"></button><button class="go" type="button"></button><button class="step" type="button" data-d="1"></button></div></div>
   <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
 </section>
-<script type="module">
+<script type="module" async>
 // Six hours each, in the order of the day; the first is at its best at half past six.
 const LIGHTS = [['pictures/sea-3.webp', '78% 50%'], ['pictures/peak.webp', '50% 60%'], ['pictures/place-7.webp', '50% 50%'], ['pictures/place-26.webp', '50% 50%']], DAY = 1440, DAYS = 7;
 const two = (n) => String(n).padStart(2, '0'), time = (m) => `${Math.floor(m / 60)}:${two(m % 60)}`, mod = (a, n) => ((a % n) + n) % n;

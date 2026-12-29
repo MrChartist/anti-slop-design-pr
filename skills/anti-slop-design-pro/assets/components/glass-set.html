@@ -65,7 +65,7 @@ picture: your own, wide; the glass measures it and picks dark or light words
     <p class="say" role="status"></p>
   </div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-glass')) {
   const $ = (q) => s.querySelector(q), panes = [...s.querySelectorAll('.pane')], views = [...s.querySelectorAll('.view img')], hours = $('.hours'), radios = [...hours.querySelectorAll('input')], say = $('.say');
   let at = 0, n = 2;

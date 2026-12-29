@@ -39,7 +39,7 @@ picture: your own; the question sits low on it
     <div class="step answer" hidden><h2 tabindex="-1"></h2><p role="status"></p><button type="button" class="change">Change my answer</button></div>
   </div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-say-may')) {
   const $ = (q) => r.querySelector(q), ask = $('.ask'), ans = $('.answer'), KEY = 'say-may-boat';
   const SAY = { yes: ['We will tell you.', 'Only if the 17:40 on Saturday changes.'], no: ['No messages.', 'We will not ask again. The time on this page stays right.'] };

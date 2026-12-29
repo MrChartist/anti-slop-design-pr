@@ -21,7 +21,7 @@ keys: the menu key or Shift and F10 on a picture; arrows; Escape goes back to it
 @media (forced-colors:active){.c-press [role=menuitem].at{outline:2px solid}}
 </style>
 <div class="c-press"><h2>Two weeks at the lakes <output aria-live="polite">Hold a picture, or right-click it</output></h2><ul class="grid"></ul><div popover="manual" role="menu"></div></div>
-<script type="module">
+<script type="module" async>
 const PICS = [['First morning', 'pictures/place-1.webp', 'Red kayaks on a jetty under mountains'], ['Before the rain', 'pictures/place-5.webp', 'A boathouse under grey peaks'], ['Where we turned back', 'pictures/place-3.webp', 'A round turquoise lake in a forest'], ['Last evening', 'pictures/place-10.webp', 'A tall waterfall over green cliffs at sunset']];
 for (const r of document.querySelectorAll('.c-press')) {
   const ul = r.querySelector('.grid'), pop = r.querySelector('[popover]'), out = r.querySelector('output'); let on = null, from = null, t, at = [0, 0], by = '', slid = false;

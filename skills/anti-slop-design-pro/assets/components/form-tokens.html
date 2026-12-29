@@ -67,7 +67,7 @@ picture: place-1.webp, the whole ground, with the form on frosted glass over it
     <button class="go">Share the list</button>
   </div>
 </form>
-<script type="module">
+<script type="module" async>
 const KNOWN = ['Stove', 'Coffee pot', 'Tent', 'Two paddles', 'Dry bags', 'First aid kit', 'Firewood', 'Bread', 'Tomatoes', 'Swimming towels', 'Lantern', 'Map'];
 for (const f of document.querySelectorAll('.c-form-tokens')) {
   const i = f.querySelector('input'), well = f.querySelector('.well'), ul = f.querySelector('ul'), ideas = f.querySelector('.ideas'), sum = f.querySelector('.sum'), go = f.querySelector('.go'), MAX = +f.dataset.max; let have = ['Tent', 'Coffee pot'], list = [], at = 0;

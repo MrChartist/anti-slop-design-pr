@@ -42,7 +42,7 @@ picture: your own, one for each part; the bar measures them as they pass and pic
   <section class="leaf" id="nav-glass-3"><img src="pictures/place-14.webp" alt="A red desert between dark cliffs, one small car on it"><h2>The long way over the sand</h2><p>Four kilometres that take three hours. Carry twice the water.</p></section>
   <section class="leaf" id="nav-glass-4"><img src="pictures/place-18.webp" alt="A snow-covered road through a white forest"><h2>One night under the snow line</h2><p>The hut has nine beds and a stove. The last bus back is on Sunday.</p></section>
 </div>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-nav-glass')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const pane = s.querySelector('.pane'), to = s.querySelector('.to'), links = [...to.querySelectorAll('a')], leaves = [...s.querySelectorAll('.leaf')], calm = matchMedia('(prefers-reduced-motion:reduce)'), small = new Map(), W = 72, H = 54;

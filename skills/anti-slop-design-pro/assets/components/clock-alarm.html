@@ -50,7 +50,7 @@ picture: sky-4.webp
     <button type="button" class="on" role="switch" aria-checked="true">Alarm<i aria-hidden="true"></i></button>
   </div><span class="gone" role="status"></span>
 </div></div>
-<script type="module">
+<script type="module" async>
 const DAY = 1440, two = (n) => String(n).padStart(2, '0'), wrap = (m) => ((Math.round(m / 5) * 5) % DAY + DAY) % DAY, name = (m) => `${two(Math.floor(m / 60))}:${two(m % 60)}`, read = (s) => { const [h, m] = s.split(':'); return +h * 60 + +m; };
 const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], long = (m) => [m >= 60 ? `${Math.floor(m / 60)} h` : '', m % 60 ? `${m % 60} min` : ''].filter(Boolean).join(' ') || '0 min';
 for (const r of document.querySelectorAll('.c-clock-alarm')) {

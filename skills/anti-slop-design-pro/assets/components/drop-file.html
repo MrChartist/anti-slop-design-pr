@@ -72,7 +72,7 @@ keys: Enter on the button opens the file list, Ctrl or Cmd V pastes, Tab reaches
   <span class="vh" role="status"></span>
   </div>
 </div>
-<script type="module">
+<script type="module" async>
 // Put the real upload here: start at `from` (0 to 1), report how far it is, stop on `signal`, throw when it fails.
 // REPLACE THIS before it ships: nothing is uploaded, and it drops the connection once for every third file, so the way back can be tried.
 let nth = 0; const send = (file, from, tell, signal) => new Promise((ok, no) => { const drops = !from && ++nth % 3 === 0; let p = from; const t = setInterval(() => { p = Math.min(1, p + .06 + Math.random() * .06); tell(p); if (drops && p > .55) { clearInterval(t); no(new Error('dropped')); } else if (p === 1) { clearInterval(t); ok(); } }, 120); signal.addEventListener('abort', () => { clearInterval(t); no(signal.reason); }); });

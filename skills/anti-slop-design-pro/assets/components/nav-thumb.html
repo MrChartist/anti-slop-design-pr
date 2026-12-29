@@ -64,7 +64,7 @@ picture: your own, one at the head of each place
     <a class="p5" href="#c-thumb-5"><span class="ico"><svg viewBox="0 0 26 26" aria-hidden="true"><circle class="f" cx="13" cy="8.5" r="4.5"/><path class="f" d="M4 23c0-5 4-7.5 9-7.5s9 2.5 9 7.5z"/></svg></span><span class="w">Me</span></a>
   </nav>
 </div></div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-thumb')) {
   const nav = s.querySelector('nav'), links = [...nav.querySelectorAll('a')], page = (a) => s.querySelector(a.hash), kept = new Map(), calm = matchMedia('(prefers-reduced-motion: reduce)');
   for (const a of links) { a.querySelector('.ico').insertAdjacentHTML('beforeend', '<svg class="top" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 4h16M13 22V9M7 14.5 13 8.5l6 6"/></svg>'); a.insertAdjacentHTML('beforeend', '<span class="hid"></span>'); }

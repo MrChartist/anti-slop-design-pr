@@ -40,7 +40,7 @@ keys: arrows walk day by day, Home and End go to the ends; the language and ligh
     <div class="set"><label class="lang"><select aria-label="Language"><option value="en">English</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></label>
     <button type="button" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.6 7 7M17 17l1.400 1.4M18.400 5.6 17 7M7 17l-1.4 1.4"/></svg></button></div><p class="legal"></p></div>
 </footer>
-<script type="module">
+<script type="module" async>
 /* Sample days, counted back from today: how many minutes were slow or down, and what it was. */
 const BAD = { 12: [18, 0, 0], 37: [0, 6, 1], 38: [41, 0, 2], 71: [9, 0, 0] };
 const T = { en: { all: 'Everything works', today: 'Today', docs: 'Docs', status: 'Status', help: 'Help', person: 'Write to a person', privacy: 'Privacy', from: '90 days ago', fine: 'worked all day', slow: 'slow for', down: 'down for', min: 'minutes', sum: (p) => `${p} of the last 90 days without trouble. Run along them. These are sample days.`, dark: 'Dark', why: ['sign-in was waiting for email', 'one of three machines stopped', 'it was catching up'], lang: 'Language', days: 'The last 90 days', open: 'Opening' },

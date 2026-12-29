@@ -48,7 +48,7 @@ picture: what is being talked about
     <div class="row"><button class="k" type="button" data-c="@" aria-label="Name a person">@</button><button class="k" type="button" data-c="#" aria-label="Name a subject">#</button><p class="hear"></p><button class="go" type="button">Send</button></div></div>
   <p class="sr" role="status"></p>
 </div></section>
-<script type="module">
+<script type="module" async>
 const PEOPLE = [['Oona', 'Has the bench keys'], ['Otto', 'Sharpens on Tuesdays'], ['Runa', 'Chairs, mostly'], ['Pim', 'New since spring'], ['Tomas', 'Orders the wood']], THINGS = [['long clamps', '4 notes'], ['Saturday bench', '11 notes'], ['shavings', '2 notes'], ['the blue lathe', '7 notes']];
 for (const s of document.querySelectorAll('.c-soc-mention')) {
   const $ = (q) => s.querySelector(q), e = $('.e'), pop = $('.pop'), low = $('.low'), hear = $('.hear'), say = $('[role=status]'), said = $('.said'); let hit = null, list = [], at = 0, saved = null;

@@ -35,7 +35,7 @@ picture: your own, cut out, large enough to be looked into
   <section class="near" id="way-sub-2"><img src="pictures/thing-4.webp" alt="The engraved dial of the same watch, very near"><h3>Look into it. Somebody did this by hand.</h3><p>The leaves in the middle were cut with one tool, turned a hair each time.</p></section>
   <section id="way-sub-3"><h3>In figures</h3><dl><div><dt>Across</dt><dd>48 mm</dd></div><div><dt>Weight</dt><dd>112 g</dd></div><div><dt>Runs for</dt><dd>30 hours</dd></div><div><dt>Loses</dt><dd>about 2 minutes a day</dd></div><div><dt>Comes with</dt><dd>its key, and a spare</dd></div></dl></section>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-way-sub')) {
   const sub = s.querySelector('.sub'), bar = s.querySelector('.bar'), links = [...s.querySelectorAll('.parts a')], parts = links.map((a) => s.querySelector(a.hash)), buy = s.querySelector('.buy'), main = s.querySelector('.main'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   const see = () => { const y = s.scrollTop, done = y + s.clientHeight >= s.scrollHeight - 2; bar.classList.toggle('stuck', y > main.offsetHeight + main.offsetTop - 2); const i = done ? parts.length - 1 : Math.max(0, parts.findLastIndex((p) => p.offsetTop <= y + s.clientHeight * .45)); links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); };

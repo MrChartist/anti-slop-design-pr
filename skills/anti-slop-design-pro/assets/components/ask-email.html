@@ -42,7 +42,7 @@ picture: one from each letter you have really sent
     <form novalidate><div class="box"><input type="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" aria-label="Your email address" aria-describedby="ask-email-h"><button class="go">Send it to me</button></div><p class="hint" id="ask-email-h" role="status"></p></form></div>
   <button class="pile" type="button"></button>
 </div></section>
-<script type="module">
+<script type="module" async>
 const LETTERS = [['December', 'Lift the lilies before the frost does', 'pictures/plate-6.webp'], ['November', 'Prune the plums, but never now', 'pictures/plate-7.webp'], ['October', 'Auriculas want a roof, not a fire', 'pictures/plate-3.webp']];
 for (const s of document.querySelectorAll('.c-ask-email')) {
   const $ = (q) => s.querySelector(q), form = $('form'), field = $('input'), hint = $('.hint'), pile = $('.pile'), lang = document.documentElement.lang || undefined; let top = 0;

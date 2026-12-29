@@ -42,7 +42,7 @@ picture: one, wide
       <p>Stay until the first roof comes through. After that it goes fast, and the walk down is an ordinary walk.</p></div></div></div>
     <div class="foot"><button class="go" type="button" aria-expanded="false" aria-controls="card-article-t">Start reading here</button><p role="status"></p></div></div>
 </article></section>
-<script type="module">
+<script type="module" async>
 for (const [n, s] of [...document.querySelectorAll('.c-card-article')].entries()) {
   const $ = (q) => s.querySelector(q), card = $('article'), text = $('.text'), go = $('.go'), say = $('[role=status]'), keep = $('.keep'); if (n) { $('.open').id += n; go.setAttribute('aria-controls', $('.open').id); }
   // The time is worked out from the words, at two hundred and twenty a minute.

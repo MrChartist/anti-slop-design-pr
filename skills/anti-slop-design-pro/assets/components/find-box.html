@@ -70,7 +70,7 @@ picture: place-23.webp, fog between autumn trees, calm enough to hold a headline
   </div>
   <div class="bar"><b>Cabin list</b><form class="small" role="search"><div class="box"><input type="search" aria-label="Search places, small" placeholder="Search" autocomplete="off" enterkeyhint="search"><button class="go" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/></svg></button></div></form></div>
 </section>
-<script type="module">
+<script type="module" async>
 // Sample places: [name, words that find it, picture]. Put your own search in `look`.
 const PLACES = [['Jetty hut', 'lake kayak water', 'pictures/place-1.webp'], ['The boathouse', 'lake boat mountain water', 'pictures/place-5.webp'], ['Round lake cabin', 'lake forest pine', 'pictures/place-3.webp'], ['Matheson rooms', 'lake dusk water town', 'pictures/place-7.webp'], ['Last hut', 'mountain snow hut high', 'pictures/place-18.webp'], ['Dune camp', 'desert sand', 'pictures/place-14.webp']];
 const look = (q) => { const w = q.toLowerCase().split(/\s+/).filter(Boolean); return PLACES.filter((p) => w.every((x) => `${p[0]} ${p[1]}`.toLowerCase().includes(x))); };

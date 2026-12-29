@@ -50,7 +50,7 @@ picture: one for each plate, or leave the plates white
   <ol aria-label="Places at the table"><li>Ruth</li><li>Omar</li><li>Ines</li><li>Tom</li><li>Wen</li><li>Ada</li><li>Piet</li><li></li><li>Sol</li><li>Mara</li></ol>
   <div class="say"><p role="status">31 December, 19:00, €8 a head, bread included.</p><button class="do" hidden>Sit down</button><button type="button" class="back" hidden>Give it back</button></div>
 </form></div>
-<script type="module">
+<script type="module" async>
 const PLATES = ['pictures/plate-4.webp', 'pictures/plate-9.webp', 'pictures/plate-13.webp', 'pictures/plate-2.webp', 'pictures/plate-7.webp', 'pictures/plate-11.webp', 'pictures/plate-3.webp', '', 'pictures/plate-12.webp', 'pictures/plate-10.webp'];
 for (const r of document.querySelectorAll('.c-seats')) {
   const $ = (s) => r.querySelector(s), form = $('form'), all = [...r.querySelectorAll('li')], names = all.map((l) => l.textContent), i = names.indexOf(''), me = all[i], say = $('[role=status]'), first = say.textContent, h = $('h3'), title = h.textContent;

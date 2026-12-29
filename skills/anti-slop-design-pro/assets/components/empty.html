@@ -49,7 +49,7 @@ picture: tools-1.webp holds four photographs: the hooks, the full board and the 
   <div><h3>The door code is for keyholders</h3><p>Priya and Tom can add you. They usually answer the same day.</p><div class="go"><button type="button" data-ask>Ask them to add me</button></div><p role="status"></p></div>
 </div></section>
 </div></div>
-<script type="module">
+<script type="module" async>
 // Four separate situations; take the one you need. Each next step here stands in for the real one.
 for (const root of document.querySelectorAll('.c-empties')) {
   const first = root.querySelector('.first'), lost = root.querySelector('.lost'), head = (el, text) => { const h = el.querySelector('h3'); h.textContent = text; h.focus({ preventScroll: true }); };

@@ -19,7 +19,7 @@ scene: open space; the sun and the three bodies are drawn and lit from the sun
 @media (prefers-reduced-motion:reduce){.c-clock-orbit button{transition:none}}
 </style>
 <section class="c-clock-orbit" aria-label="Clock in orbit"><canvas aria-hidden="true"></canvas><time role="timer"></time><p></p><div class="hold" role="slider" tabindex="0" aria-label="Hour planet" aria-valuemin="0" aria-valuemax="1439"></div><button type="button" hidden>Now</button></section>
-<script type="module">
+<script type="module" async>
 // Angles are those of a clock: twelve is the far side, six is nearest to you. All light comes from the sun, so what is near shows its night side.
 const T = 2 * Math.PI, two = (n) => String(n).padStart(2, '0'), calm = matchMedia('(prefers-reduced-motion:reduce)'), mod = (a, n) => ((a % n) + n) % n;
 const hash = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); }, noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), s = (t) => t * t * (3 - 2 * t), u = s(x - i), v = s(y - j); return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v; }, cloud = (x, y) => noise(x, y) * .5 + noise(x * 2.1, y * 2.1) * .28 + noise(x * 4.3, y * 4.3) * .14 + noise(x * 9, y * 9) * .08;

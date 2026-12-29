@@ -41,7 +41,7 @@ picture: five things with their backgrounds cut away
   <header><b>The Prop Store</b><nav aria-label="Main"><a href="#/things">Things</a><a href="#/prices">Prices</a><a href="#/van">The van</a></nav></header>
   <div class="foot"><p>Everything here has been on a stage. Walk round it, then take it home for a night.</p><a class="go" href="#/hire">Hire the chair, €14</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-hero-type-room')) {
   const room = s.querySelector('.room'), word = s.querySelector('.word'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, END = 62, N = 26; let yaw = calm ? -26 : -58, v = 0, to = -26, held, due = 0, last = 0;
   const slices = () => { const deep = parseFloat(getComputedStyle(room).fontSize) * .2; word.innerHTML = `<span class="floor" aria-hidden="true">PROPS</span>${[...Array(N)].map((_, i) => `<span aria-hidden="true" style="--z:${(-deep / 2 + deep * i / N).toFixed(1)};--d:${(1 - i / N).toFixed(2)}">PROPS</span>`).join('')}<h2 style="--z:${deep / 2}">PROPS</h2>`; };

@@ -40,7 +40,7 @@ picture: a pale wooden desk from above; the sheet of paper lies on it
     <label><input type="checkbox" checked><i></i><span>Passports, both</span></label><label><input type="checkbox" checked><i></i><span>Water the tomatoes</span></label><label><input type="checkbox"><i></i><span>Shut the skylight</span></label><label><input type="checkbox"><i></i><span>Spare key to number 9</span></label><label><input type="checkbox"><i></i><span>Something for seasickness</span></label>
   <span class="rubber" aria-hidden="true"></span></fieldset></div>
 </section>
-<script type="module">
+<script type="module" async>
 const calm = matchMedia('(prefers-reduced-motion:reduce)'), NUM = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-ctl-ink-check')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));

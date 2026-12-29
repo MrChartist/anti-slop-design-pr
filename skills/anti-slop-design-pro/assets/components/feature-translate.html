@@ -34,7 +34,7 @@ scene: a menu painted on Portuguese wall tiles
   <div class="fr"></div><h2 id="feature-translate-h">Dinner in Porto, in your words</h2><p class="no">Slide the glass over the wall. It needs no signal; both languages are in it.</p>
   <button class="ph" type="button" aria-label="Glass, move it with the arrows"></button><dl class="me"></dl><p class="sr" role="status"></p>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-feature-translate')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const MENU = [['Pão e azeite', 'Bread and olive oil', 3], ['Sopa de tomate', 'Tomato soup', 6], ['Peixe do dia', 'Fish of the day', 14], ['Arroz de pato', 'Duck rice', 12], ['Bolo de maçã', 'Apple cake', 5], ['Vinho da casa', 'House wine', 4]];

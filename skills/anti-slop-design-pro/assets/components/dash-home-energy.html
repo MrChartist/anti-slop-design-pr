@@ -38,7 +38,7 @@ picture: roofs under a wide sky
   <div class="t"><div><h2></h2><p></p></div><button class="as see" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M10 7v10"/></svg>Table</button></div>
   <div class="g"><div class="p s"><span>The roof</span><b></b><em></em></div><div class="p h"><span>The house is using</span><b></b><em></em></div><div class="p r"><span>The street</span><b></b><em></em></div><div class="p b"><div><span>Battery</span><em></em></div><b></b></div></div>
   <div class="bar"><button class="go" type="button">Run the day</button><div class="sl"><svg viewBox="0 0 288 60" preserveAspectRatio="none" aria-hidden="true"><path class="sun"/><path class="use"/></svg><u></u><input type="range" min="0" max="287" value="156" aria-label="Time of day"></div><output></output><p class="lg" aria-hidden="true"><span>From the roof</span><span>Used</span></p></div><p class="sr" role="status"></p></div><div class="tb" role="region" aria-label="The same numbers as a table" hidden><header><span></span><button class="as shut" type="button">Close</button></header><div tabindex="0"><table></table></div></div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-dash-home-energy')) {
   // One sample day in steps of five minutes: kW off the roof and into the house; the rest follows from a battery of 10 kWh that takes and gives 3 kW at most.
   const $ = (q) => s.querySelector(q), bump = (h, a, w, k) => k * Math.exp(-(((h - a) / w) ** 2)), CAP = 10; let c = 3.2;

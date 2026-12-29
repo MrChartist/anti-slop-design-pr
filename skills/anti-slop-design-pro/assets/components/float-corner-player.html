@@ -47,7 +47,7 @@ picture: earth.mp4 (0.8 MB, no sound) and earth.webp before it
     <button type="button" class="play" aria-label="Play"></button><span class="bar"></span><span class="t" aria-hidden="true"></span><button type="button" class="out" aria-label="Put the film back into the text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button><span class="size"></span></div>
   <p class="live" role="status" style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)"></p>
 </section>
-<script type="module">
+<script type="module" async>
 const PLACE = ['tl', 'tr', 'bl', 'br'], WORDS = ['top left', 'top right', 'bottom left', 'bottom right'];
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-float-corner-player')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));

@@ -49,7 +49,7 @@ picture: made-2.webp, a camera on dark planks, seen from above like the paper
     <div class="do"><button class="go" aria-disabled="true">I bring it back</button><button class="alt how" type="button">Type it instead</button><button class="alt no" type="button" hidden>Start again</button></div>
     <svg class="stamp" viewBox="0 0 200 104" aria-hidden="true"><rect x="4" y="4" width="192" height="96" rx="12" stroke-width="6"/><path d="M18 62h164" stroke-width="2.5"/><text x="100" y="49" font-size="40" letter-spacing="2">LENT</text><text class="d" x="100" y="87" font-size="21"></text></svg></div>
 </form></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-ask-sign')) {
   const $ = (q) => s.querySelector(q), form = $('form'), cv = $('canvas'), c = cv.getContext('2d'), name = $('.line input'), go = $('.go'), how = $('.how'), no = $('.no'), say = $('.s'), lang = document.documentElement.lang || undefined;
   const now = new Date(), due = new Date(now.getFullYear(), now.getMonth(), now.getDate() + +s.dataset.days), back = due.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' }); $('time').textContent = back; $('.d').textContent = now.toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric' });

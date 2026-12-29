@@ -26,7 +26,7 @@ picture: food-5.webp
 @media (forced-colors:active){.c-until .now,.c-until .aim{forced-color-adjust:none;border:2px solid}}
 </style>
 <div class="c-until" data-what="the doors open" data-after="The doors are open." data-on="Doors at"><div class="wall"><img src="pictures/food-5.webp" alt="A café counter with pastries under glass"><div class="head"><h3></h3><p></p></div><ol aria-hidden="true"></ol></div></div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-until')) {
   // Give data-to a real moment, 2027-03-14T19:00. Without one this sample looks seventeen days ahead.
   const sample = new Date(); sample.setDate(sample.getDate() + 17); sample.setHours(19, 0, 0, 0); const to = r.dataset.to ? new Date(r.dataset.to) : sample, h3 = r.querySelector('h3'), p = r.querySelector('p'), ol = r.querySelector('ol'), lang = document.documentElement.lang || undefined, midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());

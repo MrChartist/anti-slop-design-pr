@@ -27,7 +27,7 @@ picture: peak-front.webp, a mountain with its own sky cut away; the hour colours
 @media (prefers-reduced-motion:reduce){.c-gsky *{transition:none!important}}
 </style>
 <section class="c-gsky" aria-label="The view now"><canvas aria-hidden="true"></canvas><i class="sun" aria-hidden="true"></i><div class="land"><img src="pictures/peak-front.webp" alt="A steep green mountain on the far shore of a lake"></div><i class="haze"></i><div class="lake"><img src="pictures/peak-front.webp" alt=""></div><h2><b></b><span></span></h2><form><input type="range" min="0" max="1439" step="15" aria-label="Hour"><button type="button">Now</button></form></section>
-<script type="module">
+<script type="module" async>
 // Colours of a clear sky by the height of the sun, in degrees: top, middle, low, hills, near hills. A sky is a picture, so it has its own.
 const SKY = [[-18, [.15, .05, 270], [.2, .06, 270], [.26, .06, 275], [.12, .03, 270], [.08, .02, 270]], [-9, [.24, .08, 268], [.36, .1, 285], [.52, .11, 350], [.16, .04, 280], [.1, .03, 280]], [-2, [.38, .09, 258], [.58, .1, 330], [.76, .14, 55], [.24, .05, 300], [.15, .04, 300]], [4, [.5, .09, 250], [.68, .08, 290], [.86, .11, 75], [.34, .05, 270], [.22, .04, 260]], [16, [.52, .12, 252], [.66, .1, 240], [.84, .05, 225], [.42, .07, 175], [.3, .06, 160]], [60, [.48, .14, 254], [.62, .12, 245], [.82, .06, 230], [.45, .09, 155], [.33, .08, 150]]];
 for (const r of document.querySelectorAll('.c-gsky')) {

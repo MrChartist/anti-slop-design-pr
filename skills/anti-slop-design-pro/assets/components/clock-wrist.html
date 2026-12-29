@@ -26,7 +26,7 @@ scene: a watch lying on cloth; steel, rubber and glass are drawn
 @media (prefers-reduced-motion:reduce){.c-clock-wrist *,.c-clock-wrist .crown::before{transition:none!important}}
 </style>
 <section class="c-clock-wrist" aria-label="Wrist watch" data-battery="82" data-next="09:30 Physio, 12:30 Lunch at Mum's, 15:45 Call the garage, 18:30 Choir"><div class="watch"><div class="strap"></div><div class="crown" role="slider" tabindex="0" aria-label="Crown: face" aria-valuemin="1" aria-valuemax="3"></div><div class="case"></div><div class="screen"><div class="roll" role="timer"></div></div><div class="shine"></div></div><div class="say"><h3></h3><p role="status"></p></div></section>
-<script type="module">
+<script type="module" async>
 // data-battery is shown only where the browser does not tell the real one
 const two = (n) => String(n).padStart(2, '0'), calm = matchMedia('(prefers-reduced-motion:reduce)'), at = (m, x) => `${two(Math.floor(m / 60))}${x}${two(m % 60)}`, NAMES = [['Hands', 'Date on the left, battery on the right, the next thing below.'], ['Figures', 'The hour on top of the minute, big enough to read while running.'], ['The day', 'Twenty-four hours round the edge. The dots are what is still to come.']];
 const tick = (i, n, a, b, w, o = 1) => `<path d="M150 ${a}V${b}" stroke="#fff" stroke-opacity="${o}" stroke-width="${w}" stroke-linecap="round" transform="rotate(${i * 360 / n} 150 150)"/>`, arc = (x, y, k, c, rad = 27) => `<circle class="arc" cx="${x}" cy="${y}" r="${rad}" pathLength="100" stroke-dasharray="75 100" transform="rotate(135 ${x} ${y})"/><circle class="arc" style="--k:var(--${c})" cx="${x}" cy="${y}" r="${rad}" pathLength="100" stroke-dasharray="${k * 75} 100" transform="rotate(135 ${x} ${y})"/>`;

@@ -60,7 +60,7 @@ scene: a street in morning light, drawn
   <div class="say"><h2 id="ask-doorbell-row-h">There is a room free at number 7</h2><p>First floor, at the back, with the morning sun. €480 a month from <time></time>. Go on, knock.</p></div>
   <form novalidate inert><h2 class="t">Come in out of the wind</h2><label><span class="l">Where can we write to you?</span><input type="email" name="email" autocomplete="email" inputmode="email" aria-describedby="ask-doorbell-row-s"></label><button class="go">Ask to see the room</button><button class="alt" type="button">Shut the door</button><p role="status" id="ask-doorbell-row-s" class="s"></p></form>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-ask-doorbell-row')) {
   // number, wall, door
   const ROW = [[3, 20, '.44 .12 258'], [5, 92, '.42 .09 165'], [7, 215, '.84 .165 90'], [9, 58, '.5 .17 24'], [11, 330, '.38 .1 305']];

@@ -36,7 +36,7 @@ picture: your own, one for each room; they are what the menu is made of
     <div class="in"><div class="bar"><b>Hall of Things</b><button type="button" class="shut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>Shut</button></div>
       <nav aria-label="Rooms"><ol><li><a href="#/landscape">Big skies <small>Room 1, ground floor</small></a></li><li><a href="#/armour">Steel <small>Room 4, down the stairs</small></a></li><li><a href="#/faces">People at tables <small>Room 7, please do not touch the carpet</small></a></li><li><a href="#/plants">Things that grow <small>Rooms 9 and 10</small></a></li><li><a href="#/roof">The roof <small>When it is dry</small></a></li></ol></nav>
       <div class="foot"><a href="#/hours">Open until 18:00</a><a href="#/way">Getting here</a><a href="#/step-free">Without stairs</a></div></div></dialog></div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-house')) {
   const d = r.querySelector('dialog'), pics = [...d.querySelectorAll('.back img')], links = [...d.querySelectorAll('ol a')], show = (i) => pics.forEach((p, k) => p.classList.toggle('on', k === i)); let here = 0;
   r.querySelector('.open').onclick = () => { show(here); d.showModal(); links[here].focus(); pics.forEach((p) => p.decode().catch(() => {})); }; d.querySelector('.shut').onclick = () => d.close();

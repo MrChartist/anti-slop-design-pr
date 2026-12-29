@@ -35,7 +35,7 @@ picture: your own, one for each floor
   <section class="floor"><img src="pictures/work-2.webp" alt="A workshop lit by two bench lamps, shavings on the floor"><div class="text"><h2>Where the chairs are made</h2><p>The bench is open on Thursdays. Bring one that wobbles.</p></div></section>
   <nav aria-label="Floors"><div class="shaft"><i class="car"></i><a href="#/roof"><span>Roof</span></a><a href="#/bar"><span>Bar</span></a><a href="#/table"><span>Table</span></a><a href="#/cellar"><span>Cellar</span></a></div></nav>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-nav-edge')) {
   const nav = s.querySelector('nav'), shaft = s.querySelector('.shaft'), car = s.querySelector('.car'), links = [...s.querySelectorAll('a')], floors = [...s.querySelectorAll('.floor')], calm = matchMedia('(prefers-reduced-motion:reduce)'), last = links.length - 1;
   let x = 0, v = 0, to = 0, t = 0, id = 0, hold = null, flat = false;

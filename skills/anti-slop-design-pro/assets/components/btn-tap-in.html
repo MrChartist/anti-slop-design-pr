@@ -28,7 +28,7 @@ keys: hold Enter or Space
   <div class="field"><button type="button" aria-label="Hold to pay €3.40, a sample"><svg class="near" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.500c1.800 2 1.800 5 0 7M11 6c3.300 3.500 3.300 8.500 0 12M15 3.500c4.800 5 4.800 12 0 17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m6 12.500 4.200 4.200L18.500 8"/></svg></button></div>
   <p class="say" role="status">Hold until the rings close.</p>
 </div></section>
-<script type="module">
+<script type="module" async>
 const FAR = [118, 168, 224, 286, 354], HOLD = 1.4;
 for (const s of document.querySelectorAll('.c-btn-tap-in')) {
   const box = s.querySelector('.in'), field = s.querySelector('.field'), b = s.querySelector('button'), say = s.querySelector('.say'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let p = 0, held = false, paid = false, raf = 0, last = 0, t0 = performance.now(), seen = true, flash = 0;

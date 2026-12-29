@@ -44,7 +44,7 @@ picture: your own, several of one kind to choose from
   </form>
   <div class="home"><div class="phone" aria-label="Your home screen, as it will be" role="group"><img src="pictures/green-2.webp" alt=""><h3></h3><p></p><ul></ul></div></div>
 </div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-acc-first')) {
   const $ = (s) => r.querySelector(s), f = $('form'), qs = [...r.querySelectorAll('.q')], name = $('[type=text]'), back = $('.back'), next = $('.next'), skip = $('.skip'), ul = $('ul'); let at = 0, had = '';
   const draw = () => {

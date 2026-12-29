@@ -36,7 +36,7 @@ keys: Ctrl or Command with Enter keeps it; Tab to the pin and the colours, arrow
 <section class="c-card-note" aria-label="Notes for the cabin"><div class="s"><div class="b">
   <div class="n w"><textarea rows="1" maxlength="240" aria-label="A new note" placeholder="Write it down before the boat leaves"></textarea><div class="r"><fieldset><legend>Colour</legend></fieldset><button class="pin" type="button" aria-pressed="false" aria-label="Pin it"></button><button class="keep" type="button" disabled>Keep it</button></div></div>
 </div><span class="sr" role="status"></span></div></section>
-<script type="module">
+<script type="module" async>
 const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4h7M9.5 4v6L7 13.5h10L14.5 10V4M12 13.5V20"/></svg>', HUES = [[88, 'Butter'], [155, 'Mint'], [232, 'Sky'], [12, 'Rose']];
 for (const s of document.querySelectorAll('.c-card-note')) {
   const $ = (q) => s.querySelector(q), b = $('.b'), w = $('.w'), t = $('textarea'), keep = $('.keep'), wp = $('.w .pin'), sr = $('.sr'); wp.innerHTML = PIN; let hue = 88;

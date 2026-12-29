@@ -35,7 +35,7 @@ keys: Tab to the period, arrows change it; Tab to a figure, Enter shows its bars
   <h2 aria-live="polite"></h2>
   <ol class="bars"></ol>
 </div></header>
-<script type="module">
+<script type="module" async>
 // Loaves sold and loaves left over, piece by piece, and what was sold the time before. Everything in the sentence is added up from these.
 const EACH = 4.6, KINDS = { Today: ['yesterday', 'hour', ['7', '8', '9', '10', '11', '12', '13', '14'], [22, 41, 38, 19, 14, 27, 16, 9], [0, 0, 0, 0, 1, 0, 2, 4], 171], Week: ['last week', 'day', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], [141, 156, 149, 203, 188, 241, 109], [12, 6, 9, 3, 5, 0, 18], 1102], Month: ['last month', 'week', ['1 to 7', '8 to 14', '15 to 21', '22 to 28'], [1064, 1187, 1010, 1131], [61, 53, 90, 48], 4471] };
 const FULL = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' }, sum = (l) => l.reduce((a, b) => a + b, 0), num = (n) => Math.round(n).toLocaleString('en-GB');

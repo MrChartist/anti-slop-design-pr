@@ -29,7 +29,7 @@ picture: something dark and soft; the glass takes its light from it
 </style>
 <section class="c-find-glass-everything" aria-label="Search everything"><div class="in"><img class="bg" src="pictures/place-23.webp" alt="Mist between autumn firs"><div class="gl"><div class="se"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="text" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-label="Search everything" placeholder="Search, or do a sum" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" hidden>Empty</button></div>
   <div class="bd"><div class="li"><p></p><div role="listbox" aria-label="Found"></div></div><div class="pv"></div></div></div><p class="sr" role="status"></p></div></section>
-<script type="module">
+<script type="module" async>
 for (const [n, s] of document.querySelectorAll('.c-find-glass-everything').entries()) {
   const $ = (q) => s.querySelector(q), inp = $('input'), box = $('[role=listbox]'), pv = $('.pv'), id = `find-glass-everything-${n}`; box.id = id; inp.setAttribute('aria-controls', id); const esc = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), day = (k) => { const d = new Date(); d.setDate(d.getDate() + k); return d; };
   // A small sample: every thing has a kind, a name, further words to be found by, and what the preview says.

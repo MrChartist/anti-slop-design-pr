@@ -39,7 +39,7 @@ picture: poppies.webp, poppies-front.webp
   <div class="window"><h2>North meadow, square 14</h2><p class="sum" aria-live="polite"></p><ul></ul></div>
   <img class="front" src="pictures/poppies-front.webp" alt="" width="1920" height="1100">
 </section>
-<script type="module">
+<script type="module" async>
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 for (const box of document.querySelectorAll('.c-field')) {
   const kinds = [['Common poppy', '#e2401c', 38], ['Forking larkspur', '#7a4fc4', 17], ['Cornflower', '#2f62d8', 4]], list = box.querySelector('ul'), sum = box.querySelector('.sum'), total = () => { sum.textContent = `${kinds.reduce((a, k) => a + k[2], 0)} plants, ${kinds.filter((k) => k[2]).length} kinds, one square metre`; };

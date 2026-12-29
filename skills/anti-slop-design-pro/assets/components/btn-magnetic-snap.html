@@ -46,7 +46,7 @@ picture: the thing being joined, on white, so that it lies in the white half
   <div class="say"><h2 id="btn-magnetic-snap-h">Two that belong together</h2><p role="status">Headphones and phone, not joined.</p></div>
   <button class="pair" type="button" aria-pressed="false" aria-label="Join the headphones to this phone"><span class="half a"><i class="cast"></i><i class="pins"><i></i><i></i><i></i></i><span class="face"><img src="pictures/made-1.webp" alt=""></span></span><span class="half b"><i class="cast"></i><span class="face"><span class="t"><b>Join</b><span class="eq"><i style="--n:1"></i><i style="--n:4"></i><i style="--n:2"></i><i style="--n:5"></i><i style="--n:3"></i></span></span><i class="pins"><i></i><i></i><i></i></i></span></span></button>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-magnetic-snap')) {
   s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
   const b = s.querySelector('.pair'), say = s.querySelector('p'); let late;

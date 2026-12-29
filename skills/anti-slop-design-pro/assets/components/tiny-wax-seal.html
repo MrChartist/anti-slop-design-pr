@@ -40,7 +40,7 @@ scene: oat paper, a silk ribbon, bottle blue wax
       <g class="half a"><g clip-path="url(#tiny-wax-seal-a)"><use href="#tiny-wax-seal-s"/></g></g><g class="half b"><g clip-path="url(#tiny-wax-seal-c)"><use href="#tiny-wax-seal-s"/></g></g></svg></button>
   </div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-tiny-wax-seal')) {
   const $ = (q) => s.querySelector(q), words = $('.words'), seal = $('.seal'), say = $('[role=status]'), key = $('.k'), suns = s.querySelectorAll('.sun'), TEXT = words.textContent; let whole = true, raf = 0;
   // A small sum over the words. Enough to see a change by accident, not enough to stop a forger.

@@ -24,7 +24,7 @@ keys: hold and go on is one button; stopping keeps what is done and offers it ba
 @media (prefers-reduced-motion:reduce){.c-far .bar i,.c-far button{transition:none}}
 </style>
 <section class="c-far" aria-label="Sending the film"><div class="scene"><img src="pictures/place-4.webp" alt="Low fog lying between wooded hills"><div class="in"><h2></h2><div class="bar" role="progressbar" aria-label="Sent" aria-valuemin="0" aria-valuemax="100"><i></i></div><p class="now"><span class="done"></span><span class="rate"></span></p><ul></ul><div class="do"><button type="button" class="hold">Hold</button><button type="button" class="stop">Stop</button></div><p class="say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p></div></div></section>
-<script type="module">
+<script type="module" async>
 const FILES = [['Wedding, the speeches.mov', 412], ['Wedding, the dance.mov', 655], ['The dog and the cake.mov', 48]];
 for (const r of document.querySelectorAll('.c-far')) {
   const $ = (s) => r.querySelector(s), box = $('.in'), h = $('h2'), bar = $('.bar'), ul = $('ul'), hold = $('.hold'), stop = $('.stop'), total = FILES.reduce((a, f) => a + f[1], 0), lang = document.documentElement.lang || undefined, n1 = (n) => n.toLocaleString(lang, { maximumFractionDigits: 1 }), mb = (n) => n >= 1000 ? `${n1(n / 1000)} GB` : `${Math.round(n)} MB`;

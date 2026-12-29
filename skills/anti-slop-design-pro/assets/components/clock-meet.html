@@ -29,7 +29,7 @@ scene: three skies in the colours of the real height of the sun, worked out for 
 .c-clock-meet .good[style*=rtl]::before{left:auto;right:-6px}
 </style>
 <section class="c-clock-meet" aria-label="An hour for three cities" data-places="New York America/New_York 40.7 -74, Nairobi Africa/Nairobi -1.3 36.8, Singapore Asia/Singapore 1.35 103.8"><div class="top"><div><h3 role="timer"></h3><p></p></div><button type="button">Next hour that suits all</button></div><div class="skies"><div class="line" role="slider" tabindex="0" aria-label="Moment" aria-valuemin="0" aria-valuemax="96"></div></div></section>
-<script type="module">
+<script type="module" async>
 // data-places: city, time zone, latitude, longitude. The wall begins three hours ago, so that now, NOW quarters in, has some room on its left.
 const D = Math.PI / 180, DAY = 864e5, Q = 9e5, NOW = 12, calm = matchMedia('(prefers-reduced-motion:reduce)');
 const sun = (t, lat, lon) => { const n = (t - Date.UTC(2000, 0, 1, 12)) / DAY, g = (357.529 + .98560028 * n) * D, l = (280.466 + .98564736 * n + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * D, e = 23.439 * D, dec = Math.asin(Math.sin(e) * Math.sin(l)), ra = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l)), h = (280.46062 + 360.98564737 * n + lon) * D - ra; return Math.asin(Math.sin(lat * D) * Math.sin(dec) + Math.cos(lat * D) * Math.cos(dec) * Math.cos(h)) / D; };

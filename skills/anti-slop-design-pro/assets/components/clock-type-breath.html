@@ -15,7 +15,7 @@ keys: Tab to a figure, Enter opens it wide and says how long until it changes, E
 @media (prefers-reduced-motion:reduce){.c-clock-type-breath button{transition:none}}
 </style>
 <section class="c-clock-type-breath" aria-label="Clock"><span role="timer" style="position:absolute;opacity:0;pointer-events:none"></span><svg aria-hidden="true"><path/><path/><path/><path/><path class="dots"/></svg><button type="button" aria-pressed="false"></button><button type="button" aria-pressed="false"></button><button type="button" aria-pressed="false"></button><button type="button" aria-pressed="false"></button><p></p></section>
-<script type="module">
+<script type="module" async>
 // Every figure is a line through a box of any width: the bends keep their size, only the straights grow. x, y is the corner of the box, w and h its size.
 const figure = (n, x, y, w, h) => {
   const X = x + w, Y = y + h, m = y + h / 2, r = Math.min(w / 2, h / 4), R = Math.min(w / 2, h * .36), a = (r, s, x, y) => `A${r} ${r} 0 0 ${s} ${x} ${y}`, c = x + w / 2;

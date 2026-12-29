@@ -26,7 +26,7 @@ picture: green-1.webp, once, cut into three rings with soft edges round the poin
   <div class="say"><h2>Go as far as you like</h2><h2 class="off">Then turn round</h2></div>
   <div class="foot"><p>Two kilometres of pine, one bench, and no way to get lost.</p><button type="button" class="back">Back to the gate</button></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-mdepth')) {
   const eye = s.querySelector('.eye'), ring = [...s.querySelectorAll('.ring')], [a, b] = s.querySelectorAll('h2'), sun = s.querySelector('.sun'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let raf = 0, seen = false;
   const draw = () => { raf = 0; if (calm.matches) return; const r = s.getBoundingClientRect(), top = parseFloat(getComputedStyle(eye).top), t = Math.max(0, Math.min(1, (top - r.top) / Math.max(1, r.height - eye.offsetHeight)));

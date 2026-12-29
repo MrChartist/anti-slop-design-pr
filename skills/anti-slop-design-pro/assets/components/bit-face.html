@@ -43,7 +43,7 @@ keys: each person is a button; pressing says in words what the mark shows
     </ul></div>
   <div class="card row"><div class="pile" aria-hidden="true"></div><p class="say count"></p><div class="sizes" aria-hidden="true"><span class="face md"><b style="--hue:12">YT</b></span><span class="face sm"><b style="--hue:12">YT</b></span><span class="face xs"><b style="--hue:12">YT</b></span></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-bit-face')) {
   const all = [...r.querySelectorAll('ul button')], say = r.querySelector('.say'), count = r.querySelector('.count'), pile = r.querySelector('.pile');
   const paint = () => {

@@ -36,7 +36,7 @@ picture: your own, the place from inside
   <div class="in"><div class="say"><h2></h2><p></p></div><div class="pic"><img src="pictures/green-2.webp" alt="Long, pleated green leaves with a wet shine"></div><div class="week" role="tablist" aria-label="Days"></div><div class="more" role="tabpanel"></div></div>
   <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
 </nav>
-<script type="module">
+<script type="module" async>
 /* Sunday first, as the clock counts them: opens, shuts, and what is on. */
 const HOURS = [[10, 17, ['11:00', 'Drawing the big leaves'], ['14:00', 'Cake, until it is gone']], [13, 17, ['13:30', 'The glass is clean, come and see'], ['15:00', 'Tea, and it is quiet']], [9, 17, ['9:30', 'Watering, you may help'], ['13:00', 'A walk with the gardener']], [9, 17, ['10:00', 'Under fives in the fern room'], ['15:00', 'Repotting, bring your own']], [9, 21, ['12:30', 'Lunch among the palms'], ['19:00', 'The orchids by torch light']], [9, 17, ['11:00', 'Seeds to take home'], ['13:00', 'A walk with the gardener']], [9, 20, ['10:00', 'Plant hospital, no charge'], ['17:30', 'Music under the glass']]];
 const NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], clock = (h) => { const m = Math.round(h * 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };

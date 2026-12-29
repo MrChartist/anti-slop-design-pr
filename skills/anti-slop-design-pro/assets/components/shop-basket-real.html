@@ -49,7 +49,7 @@ picture: four things cut out of their ground
     <button class="t" type="button" data-c="6450" data-n="Red teapot" style="--x:47%;--b:40%;--w:44%;--q:560/449;--r:-4deg;--tx:43%;--ty:30%"><img src="pictures/thing-9.webp" alt="" draggable="false"><span class="tag"></span></button>
     <svg class="front" viewBox="0 0 464 512" aria-hidden="true"></svg></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 let ids = 0;
 for (const s of document.querySelectorAll('.c-shop-basket-real')) {
   const g = `shop-basket-real-${++ids}`, $ = (q) => s.querySelector(q), box = $('.in'), bk = $('.bk'), T = [...s.querySelectorAll('.t')], say = $('[role=status]'), eur = (c) => `€${(c / 100).toFixed(2)}`.replace('.00', ''), o = (c) => `oklch(from var(--accent) ${c})`;

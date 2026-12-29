@@ -48,7 +48,7 @@ keys: Enter starts it; Enter again, or Escape, stops it
   <ol></ol>
   <button type="button"><span class="say"><span class="on">Check them</span><span><svg class="turn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".25"/><path d="M12 3a9 9 0 0 1 9 9"/></svg>Stop</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>Check again</span><span>Start again</span></span></button></div>
 </div></div>
-<script type="module">
+<script type="module" async>
 // Each kind of work is one rule: when, between 0 and 1, does the dot at x, y light up?
 const hyp = (x, y) => Math.hypot(x - 3, y - 3) / 4.25;
 const WORK = { read: (x, y) => (y + x / 7) / 7, look: hyp, add: (x, y) => ((6 - y) + x) / 13, write: (x, y) => ((y * 3 + x) % 7) / 7 };

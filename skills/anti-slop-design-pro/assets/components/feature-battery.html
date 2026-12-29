@@ -43,7 +43,7 @@ picture: place-17, a road winding through a dark valley
   <div class="ctl"><fieldset><legend class="sr">How bright</legend><label class="m"><input type="radio" name="feature-battery-m" value="0.8">Low</label><label class="m"><input type="radio" name="feature-battery-m" value="2" checked>Middle</label><label class="m"><input type="radio" name="feature-battery-m" value="5">Full</label></fieldset>
   <label class="min"><span>Riding in the dark<output></output></span><input type="range" min="10" max="180" step="5" value="65" aria-label="Riding in the dark, minutes a day"></label><p role="status"></p></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 let n = 0;
 for (const s of document.querySelectorAll('.c-feature-battery')) {
   // 10 Wh in the lamp; the road traced in the picture, 1280 by 860, with its width; where each day ends on it

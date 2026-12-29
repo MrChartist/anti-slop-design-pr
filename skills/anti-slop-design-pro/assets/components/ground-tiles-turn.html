@@ -36,7 +36,7 @@ scene: glazed tiles, all lit from above: the shine stays where it is while the f
   <div class="say"><h2>Lay it your own way</h2><p></p><button type="button" class="go"></button></div>
   <fieldset><legend class="vh">Figure</legend><label><input type="radio" name="ground-tiles-turn" value="moons" checked>Moons</label><label><input type="radio" name="ground-tiles-turn" value="waves">Waves</label><label><input type="radio" name="ground-tiles-turn" value="leaves">Leaves</label></fieldset><span class="vh" role="status"></span>
 </section>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-ground-tiles-turn')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const q = (x) => s.querySelector(x), wall = q('.wall'), say = q('[role=status]'), go = q('.go'), radios = [...s.querySelectorAll('input')], my = [...document.querySelectorAll('.c-ground-tiles-turn')].indexOf(s); for (const r of radios) { r.name += my; r.checked = r.defaultChecked; } let C, R, tiles = [], at = -1, box, last = null, asked = false;

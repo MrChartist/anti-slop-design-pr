@@ -29,7 +29,7 @@ keys: each edge is a slider, arrows five minutes, Page Up and Page Down an hour
 @media (prefers-reduced-motion:reduce){.c-dat-ring-day *,.c-dat-ring-day ::before,.c-dat-ring-day ::after{transition:none!important;animation:none!important}}
 </style>
 <section class="c-dat-ring-day" aria-label="Where a day goes"><div class="in"><div class="r"><div class="w"></div><svg class="sh" viewBox="0 0 100 100" aria-hidden="true"></svg><svg class="ma" viewBox="0 0 100 100" aria-hidden="true"></svg><svg class="hl" viewBox="0 0 100 100" aria-hidden="true"></svg><svg class="tk" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="m"><b></b><span></span><em></em></div></div></div><p class="sr" role="status"></p></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-dat-ring-day')) {
   // share, verb for the middle, colour, start and end in minutes after midnight
   const S = [['Sleep', 'asleep', '.47 .15 275'], ['Outside', 'outside', '.62 .15 150'], ['Work', 'at work', '.7 .13 235'], ['Screen', 'at a screen', '.68 .18 42']], $ = (q) => s.querySelector(q), T = [1380, 405, 525, 1035], R0 = 41.5, D = 1440, LOW = 30;

@@ -51,7 +51,7 @@ picture: your own, upright, with the thing you are lending low in it
     <button class="go">Ask for it</button></div>
   <div class="yes" hidden><h2 tabindex="-1"></h2><p role="status"></p><button class="back" type="button">Change something</button></div>
 </form></div>
-<script type="module">
+<script type="module" async>
 // The next five days; the ones named in TAKEN (counted from tomorrow) are gone already.
 const TAKEN = [1];
 for (const [k, r] of [...document.querySelectorAll('.c-ask-form')].entries()) {

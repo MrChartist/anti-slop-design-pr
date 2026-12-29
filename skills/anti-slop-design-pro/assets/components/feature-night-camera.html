@@ -36,7 +36,7 @@ picture: place-26, northern lights over a still lake
   <div class="say"><output aria-hidden="true"></output><h2 id="feature-night-camera-h">Hold it, and let the night in</h2><p role="status">This one wants about four seconds.</p></div>
   <button class="go" type="button" aria-label="Hold to take the picture"><i></i></button><ol aria-label="Your pictures"></ol><div class="me" aria-hidden="true"></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-feature-night-camera')) {
   // The scene is right after four seconds. Twice the time is twice the light, one stop; the screen shows light to the power 1/2.2.
   const RIGHT = 4, MAX = 16, $ = (q) => s.querySelector(q), box = $('.in'), go = $('.go'), out = $('output'), say = $('[role=status]'), roll = $('ol'), me = $('.me'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, lang = document.documentElement.lang || undefined, f = (v) => v.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });

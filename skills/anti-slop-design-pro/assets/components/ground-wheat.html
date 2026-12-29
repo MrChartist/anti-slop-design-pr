@@ -25,7 +25,7 @@ picture: wheat-1.webp, its horizon a little over half way down. The words are me
   <h2>Bread that has a field</h2><p>Four hectares behind the mill, one kind of wheat. We grind it the week you ask.</p><button type="button" class="go" aria-pressed="false">Grind me a sack</button>
   <button type="button" class="stop" aria-label="Stop the movement"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M8.500 6v12M15.500 6v12"/><path class="p" d="M8.500 5.500 18 12l-9.500 6.500z"/></svg></button><span class="vh" role="status"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 const calm = matchMedia('(prefers-reduced-motion:reduce)'), HOR = .523; // where the field begins in the picture
 const program = (gl, v, f) => { const P = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, '#version 300 es\nprecision highp float;' + src); gl.compileShader(h); gl.attachShader(P, h); } gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(P)); const at = {}; return { P, u: (n) => at[n] ??= gl.getUniformLocation(P, n) }; };
 const FULL = 'void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}';

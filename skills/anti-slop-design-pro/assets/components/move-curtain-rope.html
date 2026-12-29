@@ -33,7 +33,7 @@ scene: the velvet is worked out fold by fold in WebGL and lit from the upper lef
   <div class="say"><h2 id="move-curtain-rope-h"></h2><p role="status"></p></div>
   <button class="rope" type="button" aria-label="Raise the curtain"><span class="hang"><img src="pictures/rope-tassel.webp" alt="" width="270" height="1532" draggable="false"><span class="hint" aria-hidden="true">Pull</span></span></button>
 </section>
-<script type="module">
+<script type="module" async>
 const SCENES = [['Before the boats', 'The jetty at half past six. Nobody has said anything yet.', 'morning'], ['Supper is late', 'The same week, four lakes further on.', 'evening'], ['Nobody goes to bed', 'Ten below, and all of us on the ice in our socks.', 'night']];
 // Each half of the cloth is a net of threads: q runs from the side to the middle, u from the top to the hem. o is how far it is up.
 const VERT = `attribute vec3 a;uniform vec2 z;uniform float o,m;varying float q,y,s,c,h;varying vec2 g;

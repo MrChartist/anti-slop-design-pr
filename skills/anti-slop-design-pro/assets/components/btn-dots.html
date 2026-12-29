@@ -33,7 +33,7 @@ picture: the thing the work is about, from above, with room beside it for what c
   <div class="out" aria-hidden="true"><img src="pictures/place-17.webp" alt="" style="--n:0;--x:-1.02;--y:2.4rem;--r:-9deg"><img src="pictures/green-4.webp" alt="" style="--n:2;--x:.96;--y:1.8rem;--r:7deg"><img src="pictures/city-4.webp" alt="" style="--n:1;--x:-.46;--y:.6rem;--r:3deg"></div>
   <div class="foot"><button type="button"><canvas aria-hidden="true"></canvas><span>Develop the film</span></button><div class="sr" role="progressbar" aria-label="Developing" aria-valuemin="0" aria-valuemax="100" hidden></div><p role="status">24 pictures. It takes a few seconds.</p></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-dots')) {
   const $ = (q) => s.querySelector(q), b = $('button'), word = b.querySelector('span'), c = $('canvas'), x = c.getContext('2d'), bar = $('.sr'), say = $('p'), calm = matchMedia('(prefers-reduced-motion:reduce)'), ALL = 24, DOTS = 24; let is = 'ready', part = 0, grains = [], raf = 0, timer, w, h, d;
   const fit = () => { d = Math.min(2, devicePixelRatio || 1); w = b.offsetWidth; h = b.offsetHeight; if (c.width !== w * d || c.height !== h * d) { c.width = w * d; c.height = h * d; } };

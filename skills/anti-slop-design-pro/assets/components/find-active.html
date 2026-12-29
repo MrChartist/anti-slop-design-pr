@@ -46,7 +46,7 @@ keys: Tab to each, Enter or Space takes it off, Delete does too; focus moves to 
     <ul></ul>
   </div>
 </section>
-<script type="module">
+<script type="module" async>
 // Sample cabins and the filters that are on to begin with.
 const HAS = [['Jetty hut', 2, 74, 'water dog', 'pictures/place-1.webp'], ['The boathouse', 11, 40, 'water stove', 'pictures/place-5.webp'], ['Round lake', 3, 58, 'water stove dog', 'pictures/place-3.webp'], ['Matheson', 4, 96, 'water', 'pictures/place-19.webp'], ['Last hut', 8, 32, 'stove dog', 'pictures/place-18.webp'], ['Fog house', 5, 66, 'stove', 'pictures/place-23.webp']];
 const ON = [['By the water', (c) => c[3].includes('water')], ['Has a stove', (c) => c[3].includes('stove')], ['Dogs welcome', (c) => c[3].includes('dog')], ['Under €70', (c) => c[2] < 70], ['Sleeps 3 or more', (c) => c[1] >= 3]];

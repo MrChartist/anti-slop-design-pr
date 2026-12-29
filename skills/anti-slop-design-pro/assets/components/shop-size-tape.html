@@ -39,7 +39,7 @@ scene: a linen dummy and a yellow tape in a dark workshop, drawn
   <div class="tape" role="slider" tabindex="0" aria-valuemin="70" aria-valuemax="130"><div class="run"></div></div>
   <svg class="nt" viewBox="0 0 42 122" aria-hidden="true"><path d="M12 1h18v7L21 16L12 8ZM12 121h18v-7H12Z" fill="oklch(.8 .1 84)"/><path d="M21 15v24" stroke="oklch(.5 .2 28)" stroke-width="2"/></svg>
 </div></section>
-<script type="module">
+<script type="module" async>
 let ids = 0;
 for (const s of document.querySelectorAll('.c-shop-size-tape')) {
   const g = `shop-size-tape-${++ids}`, $ = (q) => s.querySelector(q), tape = $('.tape'), run = $('.run'), doll = $('.doll'), say = $('[role=status]'), h = $('h2'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, LO = 70, HI = 130, o = (c) => `oklch(${c})`;

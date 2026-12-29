@@ -37,7 +37,7 @@ set: data-zone is the time zone of the workshop; each person's days, hours and h
 @media (prefers-reduced-motion:reduce){.c-ppl-ask-person *,.c-ppl-ask-person ::before,.c-ppl-ask-person ::after{transition:none!important;animation:none!important}}
 </style>
 <section class="c-ppl-ask-person" data-zone="Europe/Dublin" aria-labelledby="ppl-ask-person-h"><form><fieldset class="things"><legend class="sr">What is broken?</legend></fieldset><div class="w"><div aria-live="polite"><h2 id="ppl-ask-person-h"></h2><p></p></div><div class="box"><textarea aria-label="What happened to it?" name="text"></textarea><button class="go" type="submit">Send</button><div class="done" role="status" tabindex="-1" hidden><b></b><span></span><button type="button">Take it back</button></div></div></div></form></section>
-<script type="module">
+<script type="module" async>
 /* thing, picture, who, what they are good for, days (0 is Sunday), from, to, hours of work until they answer, what to write */
 const ASK = [['violin', 'pictures/thing-1.webp', 'Ask the string bench', 'Violins, guitars, anything with a neck.', [1, 2, 3, 4], 9, 16, 3, 'It fell off the piano and now it buzzes on the low string.'], ['pocket watch', 'pictures/thing-4.webp', 'Ask the small parts', 'Watches and clocks. Works with the radio off.', [2, 4], 10, 15, 4, 'It stops at twenty past four, every day.'], ['armchair', 'pictures/thing-7.webp', 'Ask upholstery', 'Chairs and sofas, inside and out.', [1, 2, 3, 4, 5], 8, 17, 1, 'One spring has come through and it bites.']], DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 let own = 0; for (const s of document.querySelectorAll('.c-ppl-ask-person')) {

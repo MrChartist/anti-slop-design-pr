@@ -51,7 +51,7 @@ picture: soft and light, so that the black pill is the darkest thing on it
   <div class="start" role="group" aria-label="Start something"><button type="button" data-go="eggs" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 2M9.500 3h5"/></svg>Eggs</button><button type="button" data-go="music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.500"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></svg>Music</button><button type="button" data-go="call" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16 16 0 0 1 4 5.700 2 2 0 0 1 6 3.500Z"/></svg>A call</button></div>
   <span class="ear" role="status"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 const WORD = { eggs: 'Eggs on', music: 'Listening', call: 'Home' }, SAY = { eggs: 'Timer started, six minutes', music: 'Music is playing', call: 'Home is calling, a sample' }, GONE = { eggs: 'Timer ended', music: 'Music stopped', call: 'Call ended' };
 for (const s of document.querySelectorAll('.c-ctl-island')) {
   const $ = (q) => s.querySelector(q), $$ = (q) => [...s.querySelectorAll(q)], pill = $('.pill'), bar = $('.bar'), bead = $('.bead'), ear = $('.ear'), calm = matchMedia('(prefers-reduced-motion:reduce)');

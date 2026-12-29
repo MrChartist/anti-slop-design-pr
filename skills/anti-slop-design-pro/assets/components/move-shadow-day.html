@@ -29,7 +29,7 @@ scene: a bottle, a pear, a cup and a box of plaster, worked out point by point o
   <div class="say"><h2 id="move-shadow-day-h"></h2><p role="status"></p></div>
   <div class="day"><span aria-hidden="true">06:00</span><span aria-hidden="true">20:00</span><input type="range" min="360" max="1200" step="15" value="985" aria-label="Time of day"><i></i></div>
 </section>
-<script type="module">
+<script type="module" async>
 // A day of fourteen hours with the sun 56 degrees up at its highest, from the left in the morning to the right in the evening.
 const FRAG = `precision highp float;uniform vec2 z;uniform vec3 L,C,K;uniform vec3 P;
 float sm(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}

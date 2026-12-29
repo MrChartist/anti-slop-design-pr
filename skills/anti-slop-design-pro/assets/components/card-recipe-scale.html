@@ -30,7 +30,7 @@ picture: the food itself, close, with a calm dark side for the words
 <section class="c-card-recipe-scale" aria-label="Guacamole for as many as you are"><div class="k"><img src="pictures/food-3.webp" alt="A halved avocado with its stone, and a whole one behind it, on brown cloth">
   <div class="l"><h2>Guacamole<small></small></h2><ul></ul></div><p class="note" role="status"></p>
   <div class="foot"><output for="card-recipe-scale-n"><b></b><span></span></output><input id="card-recipe-scale-n" type="range" min="1" max="16" value="4" aria-label="How many are eating"></div></div></section>
-<script type="module">
+<script type="module" async>
 // For one: how much, the smallest step worth cutting or measuring, and the words for one and for more.
 const PER = [[.75, .5, 'avocado', 'avocados', 'ripe '], [.375, .5, 'lime', 'limes', ''], [.125, .25, 'red onion', 'red onions', ''], [.25, .5, 'tomato', 'tomatoes', ''], [.25, .5, 'green chilli', 'green chillies', ''], [.125, .25, 'spoon of salt', 'spoons of salt', '']];
 const frac = (n) => { const w = Math.floor(n), f = { .25: '¼', .5: '½', .75: '¾' }[n - w] || ''; return `${w || (f ? '' : 0)}${f}`; };

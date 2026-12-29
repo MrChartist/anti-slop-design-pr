@@ -23,7 +23,7 @@ picture: very large. The bytes shown are the true size of the file
 .c-wait-image-blur-up :is(h1,h2,h3,h4,p,button,a,td,th,label,li,b,span,small,strong,dt,dd,output,figcaption,summary,legend,em,i){overflow-wrap:anywhere;min-width:0}.c-wait-image-blur-up :where(*){min-width:0}.c-wait-image-blur-up :is(button,a,label,li,span,b,small){white-space:normal}
 </style>
 <section class="c-wait-image-blur-up" aria-label="A painting on its way"><canvas role="img" aria-label="Niagara Falls from afar, painted by Thomas Cole in 1830: white water between red autumn woods under a dark sky, two people on a rock"></canvas><img hidden src="pictures/painting.webp" alt=""><div class="in"><div class="b"><div><h2>Distant View of Niagara Falls, Thomas Cole, 1830</h2><p role="status"></p></div><fieldset aria-label="How fast is the line"></fieldset><button type="button">Again</button></div></div></section>
-<script type="module">
+<script type="module" async>
 // The file, in bytes, and three lines in bytes a second. The picture is here already; the line is played, at its true speed.
 const SIZE = 287112, LINE = [['Old phone', 7000], ['On a train', 50000], ['At home', 2500000]]; let own = 0;
 for (const s of document.querySelectorAll('.c-wait-image-blur-up')) {

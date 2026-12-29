@@ -38,7 +38,7 @@ picture: your own places by the water, one wide and calm for the top
   <div class="top"><img src="pictures/place-24.webp" alt="A turquoise cove between dark rocks"><h2>Sleep by the water</h2></div>
   <ul class="list"><li><img src="pictures/place-1.webp" alt="A red canoe on a jetty"><b>Jetty hut</b><span>Sleeps 2, 74 a night</span></li><li><img src="pictures/place-5.webp" alt="Boathouse under grey mountains"><b>The boathouse</b><span>Sleeps 11, 40 a bed</span></li><li><img src="pictures/place-3.webp" alt="Round turquoise lake in a forest"><b>Forester’s room</b><span>Sleeps 3, 58 a night</span></li><li><img src="pictures/place-4.webp" alt="Treetops in fog"><b>Above the fog</b><span>Nine rooms, from 96</span></li></ul>
 </div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-pill')) {
   const head = r.querySelector('header'), form = r.querySelector('form'), fold = r.querySelector('.fold'), say = fold.querySelector('span'), el = form.elements, lang = document.documentElement.lang || undefined; let held = false;
   const d = new Date(); d.setDate(d.getDate() + 12); el.from.value = d.toISOString().slice(0, 10); el.from.min = new Date().toISOString().slice(0, 10);

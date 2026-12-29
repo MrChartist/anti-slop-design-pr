@@ -41,7 +41,7 @@ keys: Tab to the line, Enter opens and folds it; Stop is next to it
   <div class="foot"><p>Sample bills, made up here. The search in them is real.</p><button type="button" hidden>Look again</button></div>
   <span class="sr" role="status"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* A year of made-up bills, with two of them paid twice. The page does not know which: it has to look. */
 const KIND = [['Gas', 40, 110], ['Electricity', 38, 95], ['Phone', 12, 34], ['Water', 22, 60], ['Bakery', 3, 14], ['Trains', 8, 120], ['Pharmacy', 5, 48], ['Hardware shop', 6, 140], ['Insurance', 30, 90], ['Market', 7, 38], ['Garage', 60, 280], ['Dentist', 45, 160]], SHOP = KIND.map((k) => k[0]), MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const bills = () => { let r = 1 + Math.floor(Math.random() * 1e6); const n = () => (r = r * 16807 % 2147483647) / 2147483647, l = Array.from({ length: 312 }, () => { const s = Math.floor(n() * KIND.length); return { s, d: 1 + Math.floor(n() * 355), c: Math.round((KIND[s][1] + n() * (KIND[s][2] - KIND[s][1])) * 100) }; }); for (let i = 0; i < 2; i++) { const b = l[Math.floor(n() * 300)]; l.push({ ...b, d: b.d + 1 + Math.floor(n() * 3) }); } return l; }, day = (d) => { const t = new Date(2026, 0, d); return `${t.getDate()} ${MONTH[t.getMonth()]}`; }, eur = (c) => `€${(c / 100).toLocaleString('en-GB', { minimumFractionDigits: 2 })}`, sec = (ms) => `${(ms / 1000).toFixed(1)} s`;

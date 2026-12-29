@@ -79,7 +79,7 @@ picture: your own, wide; a second one for the whole plan
     <div class="acts"><button class="c-sheetbtn quiet" value="keep" data-first>Close</button><button class="c-sheetbtn">Plan is right</button></div>
   </form>
 </dialog>
-<script type="module">
+<script type="module" async>
 const phone = () => matchMedia('(max-width:40rem)').matches;
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-open]');

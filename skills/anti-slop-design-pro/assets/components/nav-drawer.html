@@ -31,7 +31,7 @@ picture: your own; one for each place
   <nav id="nav-drawer-n" aria-label="Collections"><h3>Collections</h3><ul></ul></nav>
   <div class="page"><img src="pictures/plate-9.webp" alt="" draggable="false"><button class="open" type="button" aria-expanded="false" aria-controls="nav-drawer-n" aria-label="Collections"><i></i><i></i></button><div class="words"><h2></h2><p role="status"></p></div></div>
 </div>
-<script type="module">
+<script type="module" async>
 const SETS = [['Still water', 'pictures/place-26.webp', 41, 'Lakes, before anyone is up'], ['Sand', 'pictures/place-9.webp', 27, 'One light, from one side'], ['Fog', 'pictures/place-23.webp', 18, 'Taken between six and ten'], ['Poppies', 'pictures/poppies.webp', 9, 'One field, nine mornings'], ['Snow line', 'pictures/place-18.webp', 33, 'From the same window'], ['Boathouses', 'pictures/place-5.webp', 12, 'All of them still in use'], ['Up close', 'pictures/poppy-close.webp', 22, 'A hand away, no nearer']];
 for (const s of document.querySelectorAll('.c-nav-drawer')) {
   const page = s.querySelector('.page'), nav = s.querySelector('nav'), ul = s.querySelector('ul'), b = s.querySelector('.open'), img = s.querySelector('.page>img'); let on = false, from = null, quiet = false;

@@ -42,7 +42,7 @@ picture: place-22.webp, with an empty sky and a clear edge between sky and land
   <div class="line"><h2></h2></div>
   <div class="foot"><div class="time"><output aria-hidden="true"></output><input type="range" min="300" max="1440" step="10" value="1130" aria-label="Time of day"></div><a class="go" href="#/book"></a></div>
 </section>
-<script type="module">
+<script type="module" async>
 /* From this minute on: the line, the action, and where that leads */
 const HOURS = [[300, 'You have it to yourself', 'Breakfast at first light', '#/breakfast'], [600, 'Too hot to walk', 'Borrow two horses', '#/horses'], [990, 'This is why you came', 'Keep the west table', '#/supper'], [1220, 'Now look up', 'Sleep outside tonight', '#/night']];
 for (const s of document.querySelectorAll('.c-hero-slider-time')) {

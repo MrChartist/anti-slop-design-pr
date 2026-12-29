@@ -37,7 +37,7 @@ picture: place-20.webp, a bridge and a harbour in blue fog
   </ul></div>
   <div class="do"><button type="button" class="hold">Stop</button><button type="button" class="all">Show them all</button></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-ppl-logos')) {
   const w = s.querySelector('.w'), see = s.querySelector('.see'), ul = s.querySelector('ul'), one = [...ul.children], hold = s.querySelector('.hold'), all = s.querySelector('.all'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let on = true, still = calm.matches, near = true, hot = false, x = 0, v = -30, grip, hist = [], raf = 0, last;
   /* Two more sets behind the first, so the row has no seam; a reader hears the names once. */

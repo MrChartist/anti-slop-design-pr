@@ -28,7 +28,7 @@ picture: one of each place, so nobody has to read an address
 .c-dash-crew-board .fr :is(h3,p){overflow-wrap:anywhere}
 </style>
 <section class="c-dash-crew-board" aria-label="The crew this week"><div class="in"><div class="t"><h2><span></span></h2><div class="dy" role="radiogroup" aria-label="Day"></div></div><div class="js"></div><div class="fr" data-j="3"><button class="put" type="button" tabindex="-1"></button><h3>Free</h3><ul></ul><p class="aw"></p></div><p class="sr" role="status"></p></div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-dash-crew-board')) {
   const $ = (q) => s.querySelector(q), DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], J = [['The kitchen', 'worktop and sink', 'pictures/room-4.webp', 'A white kitchen with a sink under a bay window'], ['The brick lane', 'gutters, six houses', 'pictures/city-5.webp', 'A cobbled lane between red brick houses'], ['The workshop', 'doors for next week', 'pictures/work-2.webp', 'A dark woodworking shop under bench lamps']], WHO = [['Ada', 25], ['Bram', 95], ['Celia', 145], ['Dov', 200], ['Esi', 250], ['Finn', 310], ['Greta', 55]], NEED = [[2, 2, 2, 1, 1], [2, 3, 3, 3, 2], [1, 1, 1, 2, 3]];
   // where each person is on each day: a job, 3 for free, or a word for why they are away. A sample week.

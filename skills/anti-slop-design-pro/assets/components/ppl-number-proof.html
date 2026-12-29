@@ -34,7 +34,7 @@ set: the counts at the top of the script. They are samples and the part says so 
 </style>
 <section class="c-ppl-number-proof" aria-labelledby="ppl-number-proof-h"><div class="in"><div class="n"><strong class="big" aria-hidden="true"><span></span><i>%</i></strong><div class="dots" role="img"></div></div><h2 class="what" id="ppl-number-proof-h" aria-live="polite"></h2><fieldset class="who"><legend class="sr">Who is counted</legend></fieldset>
   <div class="notes"><p><b>How it was counted</b>We wrote to everybody who finished in the spring, once, and asked one question: would you do it again? Yes, or anything else.</p><p><b>What it does not say</b>Whether it was cheap, or quick, or right for you. These are sample figures.</p></div></div></section>
-<script type="module">
+<script type="module" async>
 /* Everybody asked, in the order of the dots: yes and here over a year, yes, no and over a year, no, and those who never wrote back. */
 const N = { yesLong: 22, yes: 19, noLong: 9, no: 2, mute: 9 }, WAY = [['Those who answered', (k) => k !== 'mute', 'who wrote back would do it again'], ['Everybody we asked', () => true, 'we asked said yes, if silence is a no'], ['A year or longer', (k) => k.endsWith('Long'), 'who stayed a year would do it again']];
 let own = 0; for (const s of document.querySelectorAll('.c-ppl-number-proof')) {

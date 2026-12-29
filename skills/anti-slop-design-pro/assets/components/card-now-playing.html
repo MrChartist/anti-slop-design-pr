@@ -41,7 +41,7 @@ picture: one cover for each; the colour is the cover itself, enlarged and blurre
     <div><label class="bar"><i></i><input type="range" min="0" max="40" step="1" value="0" aria-label="Place in the tune"></label><p class="n"><span>0:00</span><span>0:40</span></p></div>
     <div class="do"><button class="prev" type="button" aria-label="The one before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 6v12L10 12zM6 6v12" /></svg></button><button class="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5v14L19 12z"/></svg></button><button class="next" type="button" aria-label="The next one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 6v12l8.5-6zM18 6v12"/></svg></button></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // Four short tunes the page plays itself, note by note: the lowest note, the steps, beats a second, the kind of wave.
 const ALL = [['Poppy', 'Quick and bright, for a clear morning', 'pictures/poppy-close.webp', 220, [0, 4, 7, 11, 12, 7, 16, 11], 3.2, 'triangle'], ['Kelp', 'Slow, from under the water', 'pictures/sea-4.webp', 98, [0, 7, 10, 14, 15, 10, 7, 19], 1.4, 'sine'], ['Wheat', 'Warm and even, for the way home', 'pictures/place-25.webp', 147, [0, 7, 12, 16, 14, 12, 7, 9], 2.2, 'triangle'], ['Aurora', 'Thin and high, for a cold night', 'pictures/place-13.webp', 294, [0, 2, 7, 14, 12, 19, 14, 7], 1.8, 'sine']], LONG = 40;
 const PLAY = 'M7.5 5v14L19 12z', STOP = 'M7 5.5h3v13H7zM14 5.5h3v13h-3z';

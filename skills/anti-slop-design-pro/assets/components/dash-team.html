@@ -42,7 +42,7 @@ keys: arrows go through one person's work and from person to person; Enter opens
   <div class="rows"><div class="cap" aria-hidden="true"><div><i></i><span>35 hours, a full week</span></div></div></div>
   <div class="give idle" role="status"><p></p><div class="to" role="group" aria-label="Who could take it"></div></div>
 </section>
-<script type="module">
+<script type="module" async>
 const calm = matchMedia('(prefers-reduced-motion:reduce)'), spring = getComputedStyle(document.documentElement).getPropertyValue('--spring').trim() || 'ease-out';
 // Sample team: who, what they do, and per week their work as [project, what, hours].
 const PROJ = ['The museum guide', 'The ferry app', 'Everything else'], FULL = 35, PEOPLE = [['Meera', 'Design', [[[0, 'Floor plan', 16], [1, 'Ticket screen', 14], [0, 'Icons', 9], [2, 'Hiring', 5]], [[0, 'Floor plan', 12], [1, 'Pier signs', 10], [2, 'Hiring', 4]]]], ['Anil', 'Code', [[[1, 'Timetable', 14], [2, 'Backups', 6]], [[1, 'Timetable', 20], [1, 'Payments', 16], [2, 'Backups', 5]]]], ['Jo', 'Design', [[[0, 'Audio player', 18], [2, 'New website', 11]], [[0, 'Audio player', 12], [2, 'New website', 12]]]], ['Tomas', 'Code', [[[0, 'Offline maps', 20], [1, 'Payments', 13]], [[0, 'Offline maps', 22], [2, 'Clean-up', 8]]]], ['Lena', 'Words', [[[0, 'Room texts', 15], [1, 'Notices', 7], [2, 'Letters', 4]], [[0, 'Room texts', 24], [1, 'Notices', 6]]]]], W = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'], hrs = (n) => `${W[n] || n} hour${n === 1 ? '' : 's'}`;

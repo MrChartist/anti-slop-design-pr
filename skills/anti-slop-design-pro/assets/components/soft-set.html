@@ -88,7 +88,7 @@ keys: Tab to each control, arrows turn the lamp and choose the scene, Space pres
     <button class="main" type="button">Keep it like this</button>
   </div></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-soft')) {
   const $ = (q) => s.querySelector(q), bar = $('.lamp input'), out = $('.read output'), now = $('.now'), power = $('.power'), scene = $('.scene'), radios = [...scene.querySelectorAll('input')];
   const show = () => { const v = +bar.value, on = power.ariaChecked === 'true'; s.style.setProperty('--l', on ? (.08 + v / 100 * .92).toFixed(3) : 0); $('.lamp').style.setProperty('--p', v / 100); out.textContent = `${v}%`; bar.setAttribute('aria-valuetext', `${v} percent`); s.classList.toggle('off', !on); };

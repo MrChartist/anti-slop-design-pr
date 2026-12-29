@@ -28,7 +28,7 @@ scene: one soft material under one light, whose side, height and warmth are work
   <div class="dial" role="slider" tabindex="0" aria-label="The time" aria-valuemin="0" aria-valuemax="1439"><time aria-hidden="true"></time></div>
   <p></p><button type="button" hidden>Now</button>
 </section>
-<script type="module">
+<script type="module" async>
 // The clock's own zone says how far east it is; data-lat says how far north. Three rings: radius, width, turns of the ring in a minute-count.
 const RAD = Math.PI / 180, two = (n) => String(n).padStart(2, '0'), WAYS = ['south', 'south‑west', 'west', 'north‑west', 'north', 'north‑east', 'east', 'south‑east'], RINGS = [['h', 45.4, 6.6], ['m', 34.6, 6.6], ['s', 24, 5.8]], BIGC = 2 * Math.PI;
 const sunAt = (ms, lat, lon) => { const d = (ms - 946728e6) / 864e5, g = (357.529 + .98560028 * d) * RAD, l = (280.459 + .98564736 * d + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * RAD, e = 23.44 * RAD, dec = Math.asin(Math.sin(e) * Math.sin(l)), ha = (280.46062 + 360.98564737 * d + lon) * RAD - Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l)), p = lat * RAD; return { up: Math.asin(Math.sin(p) * Math.sin(dec) + Math.cos(p) * Math.cos(dec) * Math.cos(ha)) / RAD, way: Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(p) - Math.tan(dec) * Math.cos(p)) }; };

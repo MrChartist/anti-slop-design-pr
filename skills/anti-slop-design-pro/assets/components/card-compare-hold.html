@@ -34,7 +34,7 @@ picture: one each, of the same kind and taken from a like distance
   <button type="button" class="side" aria-expanded="false"><img src="pictures/room-2.webp" alt="A low chair with bent wooden arms and a patterned cushion by a white curtain"><span class="n">Low and<br>easy</span></button>
   <button type="button" class="side" aria-expanded="false"><img src="pictures/red-chair.webp" alt="A red wing chair with a cushion, in front of a shelf of records"><span class="n">High and<br>held</span></button>
   <dl></dl><p class="vh" role="status"></p></div></section>
-<script type="module">
+<script type="module" async>
 const ROWS = [['Seat', '38 cm up', '46 cm up'], ['Arms', 'Bare wood', 'Padded'], ['For the neck', 'Nothing', 'Two wings'], ['Cover', 'Comes off', 'Comes off'], ['Here in', '2 weeks', '2 weeks'], ['Price', '€240', '€590']];
 for (const s of document.querySelectorAll('.c-card-compare-hold')) {
   const k = s.querySelector('.k'), B = [...s.querySelectorAll('.side')], n = ROWS.filter((r) => r[1] !== r[2]).length; let open = -1, t0 = 0, was = -1, byHand = false;

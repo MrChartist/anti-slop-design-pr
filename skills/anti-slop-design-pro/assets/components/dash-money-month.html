@@ -29,7 +29,7 @@ keys: every bill is a slider: arrows a day earlier or later, Home and End as far
 .c-dash-money-month .t .big{min-height:.8em}.c-dash-money-month .w{min-height:4.6rem}@container (max-width:40rem){.c-dash-money-month .w{min-height:10rem;align-content:start}}
 </style>
 <section class="c-dash-money-month" aria-label="What is left this month"><div class="in"><div class="t"><p class="big" aria-hidden="true"><sup>£</sup>97</p><button class="as see" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M10 7v10"/></svg>Table</button><div class="w"><h2>is really yours until payday</h2><p>After the bills and £14 a day for food, for the 17 days between. Move a bill past payday and look again. Sample month.</p></div></div><div class="st"><svg aria-hidden="true"><path class="ar"/><path class="ze"/><path class="ln"/><circle class="lo" r="7"/></svg></div><p class="sr" role="status"></p></div><div class="tb" role="region" aria-label="The same numbers as a table" hidden><header><span></span><button class="as shut" type="button">Close</button></header><div tabindex="0"><table></table></div></div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-dash-money-month')) {
   // From the 8th to the 30th; pay comes on the 26th. Each bill: name, amount, day, earliest and latest day it may be paid.
   const $ = (q) => s.querySelector(q), st = $('.st'), A = 8, Z = 30, PAY = [26, 1940], START = 1265, FOOD = 14, B = [['Rent', 620, 12, 12, 12], ['Power', 84, 15, 10, 28], ['Phone', 29, 18, 14, 24], ['Insurance', 132, 21, 14, 30], ['Trains', 65, 24, 20, 29]].map(([n, a, d, lo, hi]) => ({ n, a, d, lo, hi, was: d }));

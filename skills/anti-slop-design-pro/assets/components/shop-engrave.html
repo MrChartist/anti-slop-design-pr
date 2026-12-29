@@ -64,7 +64,7 @@ scene: three surfaces, made by filters: brushed brass, walnut, tanned leather
   <label class="plate"><span class="sr">The name to cut, up to 14 letters</span><span class="cut" aria-hidden="true"></span><input type="text" maxlength="14" autocomplete="off" spellcheck="false" value="Marlow" placeholder="A name"></label>
   <div class="bar"><fieldset><legend class="sr">Cut into</legend></fieldset><p role="status"></p><button class="go" type="button">Have it cut</button></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 let ids = 0;
 for (const s of document.querySelectorAll('.c-shop-engrave')) {
   const g = `shop-engrave-${++ids}`, $ = (q) => s.querySelector(q), box = $('.in'), plate = $('.plate'), cut = $('.cut'), inp = $('.plate input'), say = $('[role=status]'), go = $('.go'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, eur = (c) => `€${(c / 100).toFixed(2)}`;

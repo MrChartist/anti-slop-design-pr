@@ -36,7 +36,7 @@ picture: the first picture of the next page
   <a class="go" href="#/day-five"><b><span>On to</span><br><span class="last">the sea<i class="arrow"></i></span></b></a>
   <div class="page" inert><img src="pictures/place-19.webp" alt="A rocky beach at dusk, violet clouds over far mountains"><button type="button" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Day four</button><h2>Day five</h2><p class="first" role="status">Eleven kilometres, all of it along the water.</p></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-long-arrow')) {
   const go = s.querySelector('.go'), page = s.querySelector('.page'), back = s.querySelector('.back'), arrow = s.querySelector('.arrow'), box = s.querySelector('.in'); let there = false;
   // How far the arrow may reach: from where it starts to the edge of the next page, leant in.

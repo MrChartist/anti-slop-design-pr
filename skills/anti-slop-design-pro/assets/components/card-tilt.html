@@ -30,7 +30,7 @@ picture: the thing cut out, on a clear ground
 <section class="c-card-tilt" aria-label="One piece to hold"><div class="room"><div class="card" tabindex="0" role="group" aria-label="A steel helmet. The arrow keys lean it">
   <div class="shade"></div><div class="face"></div><img class="thing" src="pictures/thing-6.webp" alt="A steel helmet with a pointed visor, made in Germany around 1535" draggable="false">
   <div class="words"><div><h3>Helmet, about 1535</h3><p>Two kilos of steel, made to look like folded cloth</p></div><button class="go" type="button" aria-pressed="false">Put it by</button></div></div></div><p class="gone" role="status"></p></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-card-tilt')) {
   const card = s.querySelector('.card'), go = s.querySelector('.go'), say = s.querySelector('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)'), MAX = 11; let to = [0, 0], at = [0, 0], v = [0, 0], run = 0, last = 0;
   const put = () => { card.style.setProperty('--rx', at[0].toFixed(2)); card.style.setProperty('--ry', at[1].toFixed(2)); };

@@ -39,7 +39,7 @@ picture: a still from the film, shown until it plays
     <div class="mid"><p class="say"><span></span><span class="t"></span></p><div class="line"><input type="range" min="0" step="any" value="0" aria-label="Time"><span class="tip" aria-hidden="true"></span></div></div>
     <div class="ways"><button class="o pip" type="button" aria-label="Small window" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 11V7.500A2.500 2.500 0 0 0 18 5H6a2.500 2.500 0 0 0-2.500 2.500v8A2.500 2.500 0 0 0 6 18h3.500"/><rect x="12.500" y="13.500" width="8.500" height="6" rx="1.500"/></svg></button><button class="o full" type="button" aria-label="Fill the screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 9V6.500a2 2 0 0 1 2-2H9M15 4.500h2.500a2 2 0 0 1 2 2V9M19.500 15v2.500a2 2 0 0 1-2 2H15M9 19.500H6.500a2 2 0 0 1-2-2V15"/></svg></button></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // The second each chapter begins, and its name. This film has no sound; for one that has, take `muted` away and add a sound button and captions.
 const PARTS = [[0, 'Snow below'], [5, 'Cloud over dry land'], [10.5, 'Back where it began']], clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 for (const s of document.querySelectorAll('.c-med-film')) {

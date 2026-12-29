@@ -89,7 +89,7 @@ keys: Tab walks the parts; Enter goes there and moves focus to its heading; on n
   </article>
  </div>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-cont')) {
   const nav = s.querySelector('nav'), btn = s.querySelector('.now'), strip = s.querySelector('.strip'), links = [...s.querySelectorAll('.all a')], heads = links.map((a) => s.querySelector(a.hash)), calm = matchMedia('(prefers-reduced-motion: reduce)');
   const bars = links.map((a) => [a.appendChild(document.createElement('i')), strip.appendChild(document.createElement('i'))]); for (const [i] of bars) i.ariaHidden = 'true';

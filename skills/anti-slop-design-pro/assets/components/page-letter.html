@@ -95,7 +95,7 @@ picture: sea-3.webp, a jetty in the evening; the letter, the island and the peop
 <section class="re"><h3>Write back</h3><textarea aria-label="Your answer" placeholder="Dear Tom,"></textarea><div><button class="go" type="button">Fold it and close it</button><span role="status"></span></div></section>
 <footer class="ft"><p>Tom, Ines and the island are invented, and nothing you write here is sent.</p><button type="button" class="up">Back to the first line</button></footer></div>
 <div class="bar"><button class="pl" type="button" aria-pressed="false" aria-label="Read it to me"><svg class="rg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="29" pathLength="1"/></svg><svg class="ic a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2a1 1 0 0 0 1.5.8l10.6-6.6a1 1 0 0 0 0-1.6L9.5 4.6A1 1 0 0 0 8 5.4Z"/></svg><svg class="ic b" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1.5"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.5"/></svg></button><p class="lf"></p><div class="gr pc"><button type="button" aria-label="Pace"></button></div><div class="gr"><button type="button" data-z="-1" aria-label="Smaller type">A</button><button type="button" data-z="1" aria-label="Larger type">A</button></div></div></div>
-<script type="module">
+<script type="module" async>
 const PACE = [[1, 'calm'], [1.25, 'brisk'], [.8, 'slow']], SIZE = [1.0625, 1.1875, 1.3125, 1.5, 1.75];
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-page-letter')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));

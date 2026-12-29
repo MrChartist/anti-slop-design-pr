@@ -62,7 +62,7 @@ keys: Tab goes from tool to tool, arrows inside alignment and colour; the size c
     <button class="apart up" type="button">Hold it up<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
 </div></div>
-<script type="module">
+<script type="module" async>
 for (const t of document.querySelectorAll('.c-tools')) {
   const sign = t.querySelector('.sign'), words = sign.querySelector('p'), size = t.querySelector('.size input'), back = t.querySelector('.back'), past = [], $ = (s) => t.querySelector(s), min = +size.min, max = +size.max;
   const read = () => ({ bold: $('[data-do=bold]').ariaPressed, slant: $('[data-do=slant]').ariaPressed, caps: $('[data-do=caps]').ariaPressed, size: sign.style.getPropertyValue('--size'), side: $('[name$="-a"]:checked').value, colour: $('[name$="-c"]:checked').value, text: words.textContent });

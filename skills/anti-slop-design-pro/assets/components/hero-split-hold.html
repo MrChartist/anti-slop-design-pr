@@ -36,7 +36,7 @@ picture: room-3.webp and place-18.webp, one warm and one cold
   <button type="button" class="hold a" aria-expanded="false" aria-label="Stay"></button><div class="words a"><h2>Stay</h2><div class="more"><p>Two lamps, one door, nobody expecting you. Supper can come to the room.</p><a class="go" href="#/room">Keep the room, €120</a></div><span class="hint" aria-hidden="true">Hold this side</span></div>
   <button type="button" class="hold b" aria-expanded="false" aria-label="Go"></button><div class="words b"><h2>Go</h2><div class="more"><p>The track begins behind the house and comes back to it. 6 km, and we lend the skis.</p><a class="go" href="#/skis">Put two pairs aside</a></div><span class="hint" aria-hidden="true">Or this one</span></div>
 </section>
-<script type="module">
+<script type="module" async>
 const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
 for (const s of document.querySelectorAll('.c-hero-split-hold')) {
   const $ = (q) => s.querySelector(q), right = $('.go-out'), line = $('.edge path'), holds = [...s.querySelectorAll('.hold')], words = [...s.querySelectorAll('.words')], imgs = [...s.querySelectorAll('.side>img')], calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let W, H, tall, a = .5, v = 0, to = .5, b = 0, vb = 0, at = .5, held = -1, kept = -1, t0 = 0, lean = 0;

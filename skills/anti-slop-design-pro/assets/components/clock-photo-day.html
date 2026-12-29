@@ -26,7 +26,7 @@ scene: a sky worked out from the date, the hour and the latitude
 <section class="c-clock-photo-day" data-lat="48" role="slider" tabindex="0" aria-label="The time, in a field of poppies" aria-valuemin="0" aria-valuemax="1439">
   <img class="stars" src="pictures/sky-4.webp" alt=""><i class="sun"></i><time></time><img class="front" src="pictures/poppies-front.webp" alt=""><i class="low"></i><p></p><button type="button" hidden>Now</button>
 </section>
-<script type="module">
+<script type="module" async>
 // Skies by the height of the sun: height, then top, middle and foot of the sky as light, strength and hue; then how bright, how brown and how strong the flowers are.
 const SKY = [[-14, [.17, .05, 272], [.22, .06, 270], [.3, .07, 280], .3, .1, .62, 14], [-6, [.27, .09, 275], [.42, .1, 300], [.66, .12, 45], .46, .16, .8, 8], [0, [.48, .1, 262], [.72, .1, 40], [.84, .13, 66], .72, .26, 1.15, 0], [8, [.64, .1, 250], [.84, .06, 80], [.93, .07, 88], .98, .16, 1.15, 0], [24, [.6, .13, 250], [.78, .085, 238], [.93, .03, 225], 1.06, 0, 1.05, 0], [90, [.54, .15, 252], [.73, .11, 243], [.9, .04, 230], 1.12, 0, 1.05, 0]];
 const RAD = Math.PI / 180, lab = ([l, c, h]) => [l, c * Math.cos(h * RAD), c * Math.sin(h * RAD)], tone = ([l, a, b]) => `oklch(from var(--accent) ${l.toFixed(3)} ${Math.hypot(a, b).toFixed(3)} ${((Math.atan2(b, a) / RAD + 360) % 360).toFixed(1)})`, two = (n) => String(n).padStart(2, '0'), mix = (a, b, t) => (Array.isArray(a) ? a.map((v, i) => mix(v, b[i], t)) : a + (b - a) * t), hm = (m) => `${two(Math.floor(m / 60))}:${two(Math.round(m) % 60)}`;

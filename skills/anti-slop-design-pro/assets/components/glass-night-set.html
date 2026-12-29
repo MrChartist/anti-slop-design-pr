@@ -50,7 +50,7 @@ picture: sky-4.webp, the sky the roof opens on; the longer the exposure, the bri
     <label class="c"><span>Exposure <b></b></span><input class="ex" type="range" min="0" max="8" value="5" aria-label="Exposure"></label>
     <label class="c"><span>This light <b></b></span><input class="li" type="range" min="0" max="10" value="6" aria-label="Brightness of this panel"></label>
     <p class="say" role="status"></p></div></section>
-<script type="module">
+<script type="module" async>
 const EXP = [1, 2, 4, 8, 15, 30, 60, 120, 240];
 for (const s of document.querySelectorAll('.c-glass-night-set')) {
   const $ = (q) => s.querySelector(q), pane = $('.pane'), roof = $('.roof'), ex = $('.ex'), li = $('.li'), say = $('.say'), C = [...s.querySelectorAll('.c')]; let off = 0, open = true;

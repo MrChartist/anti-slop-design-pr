@@ -40,7 +40,7 @@ scene: a cushion on linen, drawn; the light in the room goes down for the minute
   <div class="bed"><div class="cast"></div><button class="puff" type="button" aria-pressed="false" aria-label="Breathe with the cushion for a minute"><span class="body"></span><span class="knot"></span></button></div><div class="night"></div>
   <div class="say"><h2 id="btn-cushion-h">Lie back a minute</h2><p role="status">Press the cushion. It breathes, you follow.</p></div>
 </section>
-<script type="module">
+<script type="module" async>
 const N = ['', 'One breath', 'Two breaths', 'Three breaths', 'Four breaths', 'Five breaths', 'Six breaths'];
 for (const s of document.querySelectorAll('.c-btn-cushion')) {
   s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });

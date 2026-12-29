@@ -32,7 +32,7 @@ picture: your own, one an hour, filling the screen
   <div class="say" role="status"><time></time><p></p></div>
   <div class="bars"><button class="stop" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="halt" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="go" d="M8 5v14l11-7z"/></svg></button></div>
 </div>
-<script type="module">
+<script type="module" async>
 const DAY = [['07:10', 'The cloud is still asleep in the valley. We are not.', 'pictures/place-23.webp'], ['11:30', 'Nobody has walked here since the wind did.', 'pictures/place-6.webp'], ['15:45', 'It looked close at breakfast. It is not close.', 'pictures/place-22.webp'], ['19:20', 'Twenty minutes of this, and everybody stopped talking.', 'pictures/place-9.webp'], ['23:05', 'Boots off. Lights out. Look up.', 'pictures/sky-4.webp']], LONG = 6000;
 for (const s of document.querySelectorAll('.c-way-story-taps')) {
   const $ = (q) => s.querySelector(q), stage = $('.stage'), bars = $('.bars'), stop = $('.stop'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = -1, t = 0, on = !calm.matches, held = null, last = 0, raf = 0, seen = false;

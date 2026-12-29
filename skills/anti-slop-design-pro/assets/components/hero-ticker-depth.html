@@ -33,7 +33,7 @@ picture: head-3.webp, or any object with its background cut away
   <div class="band" tabindex="0" role="application" aria-label="Three rows of running words. Arrow keys push them."><div class="line far" data-depth=".45" aria-hidden="true">Thursdays, lights down at eight</div><div class="line mid" data-depth="1" aria-hidden="true">Stay late</div><img class="thing" src="pictures/head-3.webp" alt="A Roman portrait bust in marble: a young woman with waved hair and long curls"><div class="line near" data-depth="1.9" aria-hidden="true">Look her in the eye</div></div>
   <div class="foot"><p>Forty marble heads, one bar, and nobody telling you to keep moving.</p><button type="button" class="go" aria-pressed="false">Hold the words</button><a class="go" href="#/late">Come on Thursday, €7</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-hero-ticker-depth')) {
   const band = s.querySelector('.band'), thing = s.querySelector('.thing'), btn = s.querySelector('button'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, lines = [...s.querySelectorAll('.line')].map((e) => ({ e, text: e.textContent, d: +e.dataset.depth, w: 1 }));
   let at = 0, v = calm ? 0 : -70, held, over = false, stop = calm, seen = true, due = 0, last = 0, W0;

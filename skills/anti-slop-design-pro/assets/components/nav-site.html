@@ -84,7 +84,7 @@ picture: your own, wide; quiet at the bottom left, where the words are
     <p>On school holidays the lessons stop and everyone can swim all day. The changing rooms have twelve family cubicles.</p></div>
   </div>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-site')) {
   const head = s.querySelector('header'), bar = s.querySelector('.bar'), rest = s.querySelector('.rest'), more = s.querySelector('.more'), btn = more.querySelector('button'), all = [...bar.querySelectorAll('li:not(.more)')];
   const open = (on) => { rest.style.setProperty('--at', `${btn.getBoundingClientRect().left - head.getBoundingClientRect().left}px`); rest.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };

@@ -37,7 +37,7 @@ picture: sky-4.webp; your own ground after dark will do. Which places are free i
   <div class="field" role="group" aria-label="Free places"></div>
   <div class="low"><p role="status">Each light is a free place. Press one to sit there, three at the most.</p><button class="go" type="button">Pick a place</button></div>
 </section>
-<script type="module">
+<script type="module" async>
 // Thirty-six places; these are the ones still free.
 const FREE = [3, 4, 5, 9, 12, 16, 17, 20, 21, 22, 27, 30, 34, 35], ALL = 36, MOST = 3, EACH = 9, list = (l) => (l.length < 2 ? `${l[0]}` : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen'];

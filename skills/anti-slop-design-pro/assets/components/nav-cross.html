@@ -42,7 +42,7 @@ picture: your own, wide, with a quiet middle
     <div class="foot"><a href="#/ask">Ask for a week</a><a href="#/change">Change a booking</a></div></nav>
   <div class="words"><h2>Six tents, no signal</h2><p>A camp at the foot of the black dune, from October to April.</p></div>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-nav-cross')) {
   const b = s.querySelector('.x'), all = s.querySelector('.all'), links = [...all.querySelectorAll('ul a')], ring = [b, ...all.querySelectorAll('a')], words = s.querySelector('.words'), name = s.querySelector('.name');
   const open = (on) => { all.classList.toggle('on', on); b.setAttribute('aria-expanded', on); b.ariaLabel = on ? 'Shut the menu' : 'Menu'; words.inert = name.inert = on; if (on) { all.scrollTop = 0; links[0].focus({ preventScroll: true }); } else b.focus({ preventScroll: true }); };

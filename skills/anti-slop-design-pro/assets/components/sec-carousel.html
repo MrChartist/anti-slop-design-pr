@@ -37,7 +37,7 @@ picture: work-2, food-2, green-1, sea-2, city-5, room-5
   </ol></div>
   <div class="under"><div class="dots"></div></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-sec-carousel')) {
   const view = s.querySelector('.view'), ol = s.querySelector('ol'), li = [...ol.children], [bk, fw] = s.querySelectorAll('.go button'), dots = s.querySelector('.dots'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let stop = [], end = 0, x = 0, to = 0, v = 0, at = 0, raf = 0, then, grip, hist = [], dragged = false;
   dots.innerHTML = li.map((l, i) => `<button type="button" value="${i}" aria-label="${i + 1} of ${li.length}: ${l.querySelector('b').textContent}"></button>`).join(''); li.forEach((l, i) => { l.ariaLabel = `${i + 1} of ${li.length}`; });

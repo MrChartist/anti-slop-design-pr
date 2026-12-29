@@ -37,7 +37,7 @@ picture: place-7, place-13, place-17, place-18, place-25 and place-27.webp; use 
   <div class="in"><div class="pic"><div class="stack"></div><div class="say"><h2 id="tiny-key-caps-h">Keep six, or none</h2><p role="status" id="tiny-key-caps-d">Press P on your own keyboard. The key here goes down too.</p></div></div>
     <div class="keys"><button class="key" type="button" data-k="x" aria-keyshortcuts="X"><span><b>X</b><small>Drop</small></span></button><button class="key" type="button" data-k="u" aria-keyshortcuts="U"><span><b>U</b><small>Undo</small></span></button><button class="key" type="button" data-k="z" aria-keyshortcuts="Z" aria-pressed="false"><span><b>Z</b><small>Closer</small></span></button><button class="key main" type="button" data-k="p" aria-keyshortcuts="P"><span><b>P</b><small>Keep</small></span></button></div></div>
 </section>
-<script type="module">
+<script type="module" async>
 const PICS = [['pictures/place-7.webp', 'The lake at dusk'], ['pictures/place-17.webp', 'The valley road'], ['pictures/place-18.webp', 'Snow in the wood'], ['pictures/place-25.webp', 'Wheat, end of July'], ['pictures/place-13.webp', 'Lights over the bay'], ['pictures/place-27.webp', 'The straight road']];
 for (const s of document.querySelectorAll('.c-tiny-key-caps')) {
   const stack = s.querySelector('.stack'), say = s.querySelector('[role=status]'), keys = Object.fromEntries([...s.querySelectorAll('.key')].map((k) => [k.dataset.k, k])), done = []; let over = false, zoom = false;

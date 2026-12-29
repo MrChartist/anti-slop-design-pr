@@ -48,7 +48,7 @@ picture: wet leaves close up, behind the glass
   <div class="say"><h2 id="dat-rain-gauges-h"></h2><p><span role="status"></span> <span style="white-space:nowrap"><i class="k"></i>usual</span></p></div><button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg>Table</button>
   <div class="row dry"><input type="range" min="0" max="11" aria-label="Rain, month by month"></div>
 </div><div class="tb" hidden></div></section>
-<script type="module">
+<script type="module" async>
 const sheet = (s, get) => { const b = s.querySelector('.as'), t = s.querySelector('.tb'), i = s.querySelector('.in'), shut = () => { t.hidden = true; i.inert = false; b.focus(); }; t.onkeydown = (e) => e.key === 'Escape' && shut();
   b.onclick = () => { const [cap, head, rows] = get(); t.innerHTML = `<header>${cap}<button class="as" type="button">Back</button></header><div tabindex="0" role="region" aria-label="${cap}"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, n) => n ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`; t.hidden = false; i.inert = true; t.querySelector('button').onclick = shut; t.querySelector('button').focus(); }; };
 // Millimetres in the gauge by the shed, a sample year; the brass ring is what is usual for the month.

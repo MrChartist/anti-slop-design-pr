@@ -25,7 +25,7 @@ picture: room-4.webp
 @media (forced-colors:active){.c-clock-water .band::before{background:Highlight}}
 </style>
 <section class="c-clock-water" aria-label="Water clock"><img src="pictures/room-4.webp" alt="A white kitchen with a sink under a bay window"><div class="say"><time role="timer"></time><p></p></div><div class="jar"><canvas aria-hidden="true"></canvas><div class="band" role="slider" tabindex="0" aria-label="Rubber band" aria-valuemin="1" aria-valuemax="59"><span></span></div></div></section>
-<script type="module">
+<script type="module" async>
 // In the jar: 0 minutes is at the bottom, 60 at the shoulder. Water in a round glass turns the room behind it left to right, so it does here.
 const two = (n) => String(n).padStart(2, '0'), calm = matchMedia('(prefers-reduced-motion:reduce)'), Y = (m) => 474 - m / 60 * 396;
 for (const r of document.querySelectorAll('.c-clock-water')) {

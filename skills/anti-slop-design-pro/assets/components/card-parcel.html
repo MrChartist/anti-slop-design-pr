@@ -68,7 +68,7 @@ picture: the thing inside, cut out
   </button>
   <div class="days" role="group" aria-label="Days"></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-card-parcel')) {
   // Posted today, there in three days. Sundays do not count for the post.
   const $ = (q) => s.querySelector(q), step = (d, by) => { const n = new Date(d); do n.setDate(n.getDate() + by); while (!n.getDay()); return n; }, now = new Date(), D = [now.getDay() ? now : step(now, -1)]; for (let i = 0; i < 3; i++) D.push(step(D[i], 1));

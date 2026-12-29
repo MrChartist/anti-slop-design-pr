@@ -35,7 +35,7 @@ picture: a desk, dimmed; the caps are the brightest thing on it
   </ul>
   <p class="say" role="status"></p>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-bit-keys')) {
   const NAMES = { mac: { mod: ['⌘', 'Command'], alt: ['⌥', 'Option'], shift: ['⇧', 'Shift'], enter: ['↩', 'Return'] }, win: { mod: ['Ctrl', 'Control'], alt: ['Alt', 'Alt'], shift: ['Shift', 'Shift'], enter: ['Enter', 'Enter'] } };
   const rows = [...r.querySelectorAll('li')], say = r.querySelector('.say'), held = new Set(); let os = /Mac|iPhone|iPad/.test(navigator.platform) ? 'mac' : 'win';

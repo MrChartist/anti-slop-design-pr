@@ -38,7 +38,7 @@ keys: Enter marks it, Enter again takes the ink away
 <section class="c-btn-marker"><h2>The ferry goes at six. <button type="button" aria-pressed="false"><svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path class="full" pathLength="1" d="M6 19C70 15 200 21 284 16L14 34C110 30 210 36 282 31L14 49C90 45 200 51 290 46"/><path class="line" pathLength="1" d="M4 54C60 50 130 57 190 52S270 54 297 50"/><path class="line" pathLength="1" d="M8 57C80 54 160 59 288 53"/></svg><span>Keep me a place</span></button> and I will bring the bread.</h2>
   <p role="status">Rosa has the list. Two places are open.</p><div class="pen" aria-hidden="true"><i class="tip"></i><i class="neck"></i><i class="body"></i></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-marker')) {
   const b = s.querySelector('button'), say = s.querySelector('p');
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { b.classList.add('seen'); o.disconnect(); } }, { threshold: .6 }).observe(b);

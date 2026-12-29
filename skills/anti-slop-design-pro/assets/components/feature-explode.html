@@ -38,7 +38,7 @@ scene: a camera lens, drawn, on dark cloth under one lamp
   <label class="pull"><span class="sr">Pull the parts from one another</span><input type="range" min="0" max="100" value="0" aria-valuetext="Together"></label>
   <div class="say" role="status"></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 let ids = 0;
 for (const s of document.querySelectorAll('.c-feature-explode')) {
   const $ = (q) => s.querySelector(q), svg = $('svg'), bar = $('input'), say = $('.say'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, g = `feature-explode-${++ids}`, K = .3;

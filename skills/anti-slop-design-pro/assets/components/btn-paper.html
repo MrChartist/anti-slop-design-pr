@@ -46,7 +46,7 @@ picture: what lies under the page, seen through the gap; dark and quiet
   <div class="cut"><div class="gap"><img src="pictures/place-7.webp" alt=""><button class="back" type="button" hidden>Put it back</button></div>
     <button class="tab" type="button"><span class="sheet"><b>One of us</b><span class="day"></span><span class="num">31</span><span class="do">Tear it off</span></span><i class="fold"></i></button></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-paper')) {
   s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
   const $ = (q) => s.querySelector(q), tab = $('.tab'), back = $('.back'), say = $('p'), day = new Date(); day.setDate(day.getDate() + ((5 - day.getDay() + 7) % 7 || 7));

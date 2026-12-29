@@ -39,7 +39,7 @@ picture: food-2.webp
   <div class="case"><time class="say"></time><div class="clock" aria-hidden="true"></div></div>
   <div class="next"><table data-every="25" data-from="6:10" data-until="22:40"><caption>Next out of the oven</caption><tbody></tbody></table></div>
 </div></div>
-<script type="module">
+<script type="module" async>
 const WHAT = ['Sourdough', 'Rye with caraway', 'Seeded tin', 'Morning rolls', 'Olive'], two = (n) => String(n).padStart(2, '0');
 for (const r of document.querySelectorAll('.c-flap')) {
   const clock = r.querySelector('.clock'), say = r.querySelector('.say'), t = r.querySelector('table'), min = (s) => s.split(':').reduce((h, m) => h * 60 + +m), from = min(t.dataset.from), until = min(t.dataset.until), every = +t.dataset.every;

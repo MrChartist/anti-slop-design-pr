@@ -40,7 +40,7 @@ picture: one a place, filling the screen, dark at the foot
     <li><a href="#/bread" data-h="Out of the oven at seven" data-p="Rye on Tuesdays. The rest of it every day."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 11.5A3.5 3.5 0 0 1 7 4.8h10a3.5 3.5 0 0 1 1.5 6.7v7a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Bread</span></a></li>
     <li><a href="#/soup" data-h="Tomato, until the pot is empty" data-p="With bread from this morning and butter you spread yourself."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0zM9 8.2c-1.2-1.5 1.2-2.7 0-4.2M14.5 8.2c-1.2-1.5 1.2-2.7 0-4.2"/></svg><span>Soup</span></a></li>
     <li><a href="#/cakes" data-h="Under the glass since nine" data-p="Lemon, plum and a plain one. Whole cakes a day ahead."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5h17M5.5 18.5V14a6.5 6.5 0 0 1 13 0v4.5M12 7.5V5M9 18.5v-3h6v3"/></svg><span>Cakes</span></a></li></ul></nav></div></div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-nav-tab-word')) {
   const $ = (q) => s.querySelector(q), nav = $('nav'), pill = $('nav i'), links = [...s.querySelectorAll('nav a')], pics = s.querySelectorAll('img'); let at = 0;
   // the chosen place is as wide as its word needs; the others share what is left

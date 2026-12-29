@@ -50,7 +50,7 @@ picture: bright and full of colour, so the light bar has something to dim
     <div class="sheet" role="group" aria-label="Quiet, for how long" inert><h3>Quiet</h3></div>
   </div>
 </div></section>
-<script type="module">
+<script type="module" async>
 const NAMES = { wifi: 'Wifi', plane: 'Aeroplane', torch: 'Torch', warm: 'Evening', turn: 'Upright', saver: 'Spare' };
 for (const s of document.querySelectorAll('.c-ctl-control-center')) {
   const $ = (q) => s.querySelector(q), box = $('.in'), quiet = $('.quiet'), sheet = $('.sheet'), big = $('.say b'), under = $('.say span'); let loud = 40, wait, held = false, till = '', ac;

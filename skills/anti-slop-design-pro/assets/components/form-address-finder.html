@@ -31,7 +31,7 @@ keys: arrows go through what is found, Enter takes it, Escape shuts the list; ev
   <div role="listbox" aria-label="Addresses found" hidden></div><p class="tip">Try <b>mill</b>, <b>7</b> or <b>HV2</b>. Fourteen doors of one invented town.</p>
   <div class="ln" hidden><label><span>House and street</span><input name="street" autocomplete="off"></label><label><span>Flat or floor<em>only if there is one</em></span><input name="flat" autocomplete="off" placeholder="None"></label><label><span>Town</span><input name="town" autocomplete="off"></label><label><span>Postcode</span><input name="code" autocomplete="off"></label></div>
   <div class="en" hidden><button class="go" type="submit">Send it here</button><p role="status"></p></div></form></div></section>
-<script type="module">
+<script type="module" async>
 for (const [n, s] of document.querySelectorAll('.c-form-address-finder').entries()) {
   const LIST = ['3 Mill Lane|HV1 2AB', '7 Mill Lane|HV1 2AB', '14 Mill Lane|HV1 2AD', '2 Millers Court|HV1 4QE', '7 Millers Court|HV1 4QE', '1 Quay Street|HV2 1AA', '9 Quay Street|HV2 1AA', '22 Quay Street|HV2 1AF', '5 Rope Walk|HV2 3DN', '11 Rope Walk|HV2 3DN', '7 Lantern Hill|HV3 6RT', '18 Lantern Hill|HV3 6RT', '4 Orchard Row|HV3 8LP', '30 Orchard Row|HV3 8LP'].map((t) => { const [street, code] = t.split('|'); return { street, code, town: 'Haven' }; });
   const $ = (q) => s.querySelector(q), f = $('form'), i = $('.bx input'), box = $('[role=listbox]'), id = `form-address-finder-${n}`; box.id = id; i.setAttribute('aria-controls', id); let hits = [], at = -1, was = null, calm = matchMedia('(prefers-reduced-motion:reduce)'); const esc = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);

@@ -41,7 +41,7 @@ picture: your own, a place that people come to all year round; a calm part at th
   <div class="drum open"><div class="hand"></div><div class="roll" role="listbox" tabindex="-1" aria-label="Month"><ul role="presentation"></ul></div><span class="shade"></span>
     <button type="button" class="btn" aria-haspopup="listbox" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4-4 4 4M8 14l4 4 4-4"/></svg></button></div>
 </section>
-<script type="module">
+<script type="module" async>
 const SAY = [['January', 'Ask if the road is open before you pack.'], ['February', 'Snow on the tops, nobody on the sand.'], ['March', 'Everything is shut except the weather.'], ['April', 'Lambs. The first ferry runs again.'], ['May', 'The dry month, if there is one.'], ['June', 'It does not really get dark.'], ['July', 'Bring a net. The midges bring friends.'], ['August', 'Book the bed before the boat.'], ['September', 'The heather is out and the coaches are not.'], ['October', 'Deer on the road at six.'], ['November', 'Come for the waves and a stove.'], ['December', 'The sun clears the ridge, just.']];
 /* How long the sun is up on the 15th, at 57.2 degrees north. */
 const light = (m) => { const r = Math.PI / 180, d = -23.44 * Math.cos(2 * Math.PI * (m * 30.44 + 25) / 365.25) * r, l = 57.2 * r; return 24 / Math.PI * Math.acos((Math.sin(-.833 * r) - Math.sin(l) * Math.sin(d)) / (Math.cos(l) * Math.cos(d))); };

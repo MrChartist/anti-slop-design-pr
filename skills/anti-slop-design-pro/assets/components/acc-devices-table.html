@@ -56,7 +56,7 @@ picture: what is on four of the screens; the devices stand side by side in their
     <button class="d odd" type="button" style="--s:11.6;--w:7.2;--h:14.8;--r:calc(1.35*var(--u));--i:calc(.42*var(--u));--q:calc(.98*var(--u));--m:oklch(from var(--accent) .8 .13 85)"><span class="bd"><span class="rim"></span><span class="sc"><img src="pictures/place-9.webp" alt=""><time></time></span></span><span class="cap"></span></button>
   </div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-acc-devices-table')) {
   const $ = (q) => s.querySelector(q), B = [...s.querySelectorAll('.d')], h = $('h2'), say = $('[role=status]'), go = $('.go'), now = new Date(), ago = (min) => { const t = new Date(now - min * 6e4), hm = t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); return min < 60 ? `${min} minutes ago` : t.toDateString() === now.toDateString() ? `today, ${hm}` : min < 2880 && new Date(now - 864e5).toDateString() === t.toDateString() ? `yesterday, ${hm}` : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }); };
   // what it is, when it was last used, and whether it is one you know

@@ -42,7 +42,7 @@ picture: place-4.webp, or any wide landscape; it is mirrored so it never ends
     <div class="blind"><b aria-hidden="true">Good night</b><div class="bar" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Blind" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="up"><i></i></div></div></div>
   <div class="sill"><p><b>Carriage 6, seat 41, facing forward</b>21:40 to 06:52, €49 with a bed</p><button type="button" class="stop" aria-pressed="false">Stop the train</button><a href="#/seat">Take this seat</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-window')) {
   const bar = s.querySelector('.bar'), stop = s.querySelector('.stop'); let at = 0, held;
   const set = (v) => { at = Math.max(0, Math.min(1, v)); s.style.setProperty('--b', at); bar.ariaValueNow = String(Math.round(at * 100)); bar.ariaValueText = at < .02 ? 'up' : at > .98 ? 'down' : `${Math.round(at * 100)}% down`; };

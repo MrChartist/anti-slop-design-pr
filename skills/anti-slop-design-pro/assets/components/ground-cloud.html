@@ -36,7 +36,7 @@ picture: sky-1.webp and sky-2.webp. Each lies there twice, and one is always com
   <div class="say"><h2></h2><p role="status"></p></div>
   <div class="row"><fieldset><legend>Where you look from</legend><label><input type="radio" name="ground-cloud" value="above" checked>Above</label><label><input type="radio" name="ground-cloud" value="below">Below</label></fieldset><div class="hand"><button type="button" class="go">Sit by the window</button><button type="button" class="stop" aria-label="Stop the movement"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M8.500 6v12M15.500 6v12"/><path class="p" d="M8.500 5.500 18 12l-9.500 6.500z"/></svg></button></div></div>
 </section>
-<script type="module">
+<script type="module" async>
 const SAY = { above: ['Sunny since take-off', 'Sit on the left going north and it stays with you until supper.'], below: ['Going your way', 'The evening flight leaves at ten past eight, under exactly this.'] };
 for (const s of document.querySelectorAll('.c-gcloud')) {
   const show = () => { const v = s.querySelector(':checked').value; s.dataset.at = v; [s.querySelector('h2').textContent, s.querySelector('p').textContent] = SAY[v]; };

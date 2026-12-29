@@ -43,7 +43,7 @@ picture: rows of seats in the dark; the free ones are the photograph itself, lit
   <button class="buy" type="button"><span><b></b><small></small></span><span class="price"></span></button>
   <div class="foot"><p>The red seats are free.</p><button class="back" type="button" hidden>Give it back</button></div><p class="sr" role="status"></p>
 </div></section>
-<script type="module">
+<script type="module" async>
 // The free seats as your box office sends them: a name, its row and number, and where it is in the photograph.
 const PRICE = 9, FREE = { A7: 'M290 454Q540 420 775 452L773 500 779 577 700 580 566 591 424 587 281 576Z', A8: 'M860 456Q1100 424 1343 456L1343 500 1349 583Q1220 586 1149 597L1069 594Q960 579 853 576Z', B7: 'M566 598Q820 568 1069 603L1068 640 1072 741 1012 747 913 737Q740 719 650 720L557 723Z', B8: 'M1149 604Q1400 576 1657 606L1657 660 1664 747 1541 750Q1410 734 1270 734L1140 738Z', C7: 'M384 742Q650 712 913 746L913 800 919 926 760 927 602 942 470 942 370 932 378 870Z', C8: 'M1013 754Q1278 726 1541 758L1543 800 1549 930 1420 934 1296 944 1164 942 1000 927 1007 870Z' };
 let ids = 0;

@@ -33,7 +33,7 @@ picture: one with something tall in it, and calm sky beside it
 <section class="c-dat-photo-scale" aria-label="How far a drop has fallen"><div class="in"><img src="pictures/place-10.webp" alt="A tall waterfall drops from a green cliff into a dark pool, a wide green plain and a pink sky beside it" draggable="false">
   <svg class="sc" aria-hidden="true"></svg><div class="dp"></div><div class="say"><b aria-hidden="true"></b><h2></h2><p></p></div><button class="as see" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M10 7v10"/></svg>Table</button>
   <div class="bar"><button class="go" type="button">Let one go</button><input type="range" min="0" max="3.5" step="0.05" value="2" aria-label="Seconds since it left the edge"><output></output></div><p class="sr" role="status"></p></div><div class="tb" role="region" aria-label="The same numbers as a table" hidden><header><span></span><button class="as shut" type="button">Close</button></header><div tabindex="0"><table></table></div></div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-dat-photo-scale')) {
   // The fall is taken as 60 metres; in the picture its edge is at A and the pool at B. Free fall, g = 9.81, without the air.
   const $ = (q) => s.querySelector(q), A = [1082, 78], B = [938, 668], ALL = 60, G = 9.81, END = 3.5, img = $('.in>img'), r = $('input'), svg = $('.sc'), calm = matchMedia('(prefers-reduced-motion:reduce)'), far = (t) => G * t * t / 2, f1 = (x) => x.toFixed(1); let raf = 0;

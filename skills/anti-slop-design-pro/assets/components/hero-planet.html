@@ -34,7 +34,7 @@ picture: saturn.webp
     <fieldset><legend><span>Look with</span></legend><label><input type="radio" name="by" value="eye">your eye</label><label><input type="radio" name="by" value="binoculars">binoculars</label><label><input type="radio" name="by" value="telescope" checked>the telescope</label></fieldset>
     <a href="#/friday">Come on Friday</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 // Stars show to the eye and in binoculars. Against a planet this bright no camera sees them, so the last view has none.
 const SAY = { eye: 'A steady yellow star. It does not twinkle, which is how you can tell.', binoculars: 'Still small, and not quite round. That is all most people ever see.', telescope: 'Rings, and the planet’s own shadow lying across them. People go quiet.' };
 for (const box of document.querySelectorAll('.c-planet')) {

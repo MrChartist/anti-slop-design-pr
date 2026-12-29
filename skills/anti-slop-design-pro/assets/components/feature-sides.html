@@ -30,7 +30,7 @@ picture: each as two files, the whole and its near part cut out
   <article><div class="see" style="--w:160cqi;--x:-7cqi;--y:-13cqi;--off:.0297"><span class="far"><img src="pictures/poppies.webp" alt="Red poppies against a blue sky with the sun behind them"></span><span class="near" aria-hidden="true"><img src="pictures/poppies-front.webp" alt=""></span></div>
     <div class="say"><h2>Then lunch in the poppies</h2><p>The field is the farmer’s and he knows we are there. Sit at the edge, eat what you carried, and leave the flowers standing.</p><dl><div><dt>In flower</dt><dd>June</dd></div><div><dt>Rest</dt><dd>1 hour</dd></div><div><dt>Shade</dt><dd>None</dd></div></dl></div></article>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-feature-sides')) {
   const calm = matchMedia('(prefers-reduced-motion:reduce)'), all = [...s.querySelectorAll('article')]; let asked = false;
   const set = () => { asked = false; if (calm.matches) return; for (const a of all) { const r = a.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) continue; a.style.setProperty('--t', Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight * 1.4)).toFixed(3)); } };

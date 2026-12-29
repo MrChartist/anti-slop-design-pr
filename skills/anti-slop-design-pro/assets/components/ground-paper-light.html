@@ -23,7 +23,7 @@ scene: a sheet of paper on a wall across from a window to the south, at 48 degre
 </style>
 <section class="c-ground-paper-light" aria-label="An empty day"><div class="w" aria-hidden="true"><b></b></div><div class="sh" aria-hidden="true"><svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice"><path fill-rule="evenodd"/></svg></div><div class="warm"></div>
 <div class="in"><p role="status"></p><div class="ft"><output></output><input type="range" min="0" max="24" step=".25" aria-label="Hour"><button type="button">Now</button></div></div></section>
-<script type="module">
+<script type="module" async>
 const LAT = 48 * Math.PI / 180, DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], WIND = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
 for (const s of document.querySelectorAll('.c-ground-paper-light')) {
   const $ = (q) => s.querySelector(q), r = $('input'), out = $('output'), p = $('p'), path = $('path'), now = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; }; let mine = null;

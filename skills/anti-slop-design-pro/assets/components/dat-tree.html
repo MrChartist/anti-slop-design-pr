@@ -38,7 +38,7 @@ keys: up and down go through what is open, right opens or goes in, left shuts or
   <ul role="tree" aria-label="Folders, with their size"></ul>
   <div class="foot"><p></p><button type="button"></button></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // Sample disk, in gigabytes. Only the last things have a size; a folder weighs what is in it.
 const DISK = 750, HOME = [['Films', [['The island, raw', 214], ['Eightieth birthday', 37]]], ['Pictures', [['2023', 48], ['2024', 71], ['2025', 96]]], ['Old phone', 64], ['Music', [['Records', 22], ['Voice notes', 3]]], ['Work', [['Invoices', 1], ['Archive', [['2019', 4], ['2020', 6]]]]]];
 const FOLDER = '<path d="M3.500 7.500a2 2 0 0 1 2-2h4l2 2.500h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>', FILE = '<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 15l4.500-4 4 3.500 2.500-2 5 4"/>';

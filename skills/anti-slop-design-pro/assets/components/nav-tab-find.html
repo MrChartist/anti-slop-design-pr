@@ -54,7 +54,7 @@ picture: one a place, filling the screen, calm at the top
       <li><a href="#/woods"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 6.5 11H9l-4 6h14l-4-6h2.5zM12 17v3.5"/></svg><span>Woods</span></a></li></ul></div>
     <div class="box find" role="search"><button class="press" type="button" aria-label="Find a walk" aria-expanded="false" aria-controls="nav-tab-find-got"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.500" r="6.500"/><path d="m15.5 15.5 5 5"/></svg></button><input type="search" aria-label="Find a walk" placeholder="Lake, dune, arch" autocomplete="off" enterkeyhint="go"><button class="shut" type="button" aria-label="Close the search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     <div class="got" id="nav-tab-find-got"><ol></ol><p role="status"></p></div></nav></div></div>
-<script type="module">
+<script type="module" async>
 // name, kilometres, picture; the first three are what the tabs open
 const WALKS = [['The arch', 7, 'pictures/place-12.webp'], ['White hill', 16, 'pictures/place-8.webp'], ['Tall pines', 4, 'pictures/green-1.webp'], ['Green cove', 3, 'pictures/place-24.webp'], ['Mirror lake', 5, 'pictures/place-7.webp'], ['Heart lake', 9, 'pictures/place-3.webp'], ['Canoe lake', 2, 'pictures/place-1.webp'], ['Long dune', 11, 'pictures/place-9.webp'], ['Footprint dune', 6, 'pictures/place-6.webp'], ['Behind the falls', 1, 'pictures/place-10.webp'], ['Autumn wood', 8, 'pictures/place-11.webp'], ['Red valley', 13, 'pictures/place-14.webp'], ['Snow road', 10, 'pictures/place-18.webp'], ['Quiet beach', 12, 'pictures/sea-2.webp']];
 for (const s of document.querySelectorAll('.c-nav-tab-find')) {

@@ -42,7 +42,7 @@ picture: place-9.webp, cut along its horizon; the sky is drawn
   <header><b>Dune Camp</b><nav aria-label="Main"><a href="#/tents">Tents</a><a href="#/table">The table</a><a href="#/road">The road in</a></nav></header>
   <div class="foot"><p role="status">Shade, tea and lunch at one. Pull the sun down to see the other half.</p><a class="go" href="#/come">Come for the day</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-hero-night-day')) {
   const sun = s.querySelector('.sun'), cv = s.querySelector('canvas'), say = s.querySelector('p'), link = s.querySelector('.foot a'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, soft = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   let p = 0, v = 0, to = 0, held, due = 0, last = 0, side;

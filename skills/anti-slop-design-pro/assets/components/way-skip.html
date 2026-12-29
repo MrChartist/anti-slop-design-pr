@@ -39,7 +39,7 @@ picture: your own, wide; it is only the page behind
   <div class="foot"><article class="story" id="way-skip-story" tabindex="-1" aria-labelledby="way-skip-h"><h2 id="way-skip-h">Nine days of poppies</h2><p>With a keyboard, eight presses come before this line. Unless there is a way past.</p><button class="try" type="button">Show the way past</button></article>
     <form role="search"><input id="way-skip-q" type="search" placeholder="Search the notes" aria-label="Search the notes"></form></div>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-way-skip')) {
   const links = [...s.querySelectorAll('.skip a')];
   s.querySelector('.skip').addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const t = s.querySelector(a.hash), box = t.closest('form') || t; t.focus({ preventScroll: true }); box.classList.remove('lit'); box.offsetWidth; box.classList.add('lit'); });

@@ -33,7 +33,7 @@ picture: poppies.webp
   <h2>Clear</h2>
   <div class="foot"><p>Glass so clean you only find it by its edges. Ground here, to your own two eyes.</p><button type="button" class="hush" aria-pressed="false" aria-label="Hold the picture still"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M8.6 5.4v13.2M15.4 5.4v13.2" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path class="b" d="M8.4 5.9v12.2c0 .8.8 1.3 1.5.9l9.8-6.1c.7-.4.7-1.4 0-1.8L9.900 5c-.7-.4-1.500.1-1.500.9z"/></svg></button><a class="go" href="#/test">Have your eyes tested</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 /* The letters as a surface: how far each point is from the edge gives a rounded shoulder, its slope bends the picture. */
 const FRAG = `precision highp float;uniform sampler2D i,m,s;uniform vec2 R,P,O,Z,F,L;uniform float t,b;varying vec2 v;
 vec3 pic(vec2 p){float k=max(R.x/P.x,R.y/P.y)*1.12;vec2 s=P*k,q=p+(s-R)*(F+vec2(sin(t*.16)*.12,sin(t*.21+1.)*.09));return texture2D(i,clamp(q/s,.002,.998)).rgb;}

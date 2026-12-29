@@ -42,7 +42,7 @@ picture: four pieces, each with its true name and year
     <div class="acts"><button class="follow" type="button" aria-pressed="false" aria-label="Follow the Plate Room"><b aria-hidden="true">Follow</b><b aria-hidden="true">Following</b></button><p class="n" role="status"></p></div>
     <fieldset class="pieces" aria-label="Four of them"></fieldset><p class="cap"></p></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 const PIECES = [['pictures/plate-12.webp', 'The Pontic Rhododendron', '1799 to 1807, from The Temple of Flora', 'A mauve rhododendron painted in front of a pale mountain sky'], ['pictures/plate-9.webp', 'The Blue Passion-flower', '1799 to 1807, from the same book', 'White and blue passion-flowers climbing past a dark column'], ['pictures/plate-14.webp', 'Large Flowering Sensitive Plant', '1799, engraved by Joseph Constantine Stadler', 'A tall plant with pink thread-like flowers and two hummingbirds'], ['pictures/plate-5.webp', 'The American Cowslip', '1801, engraved by Thomas Warner', 'Pale pink cowslips on one stem against dark rocks']];
 for (const [n, s] of [...document.querySelectorAll('.c-soc-profile')].entries()) {
   const $ = (q) => s.querySelector(q), others = 2316, follow = $('.follow'), num = (v) => new Intl.NumberFormat(document.documentElement.lang || undefined).format(v), calm = matchMedia('(prefers-reduced-motion:reduce)');

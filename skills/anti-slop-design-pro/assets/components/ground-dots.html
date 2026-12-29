@@ -25,7 +25,7 @@ picture: head-3.webp, one thing with its background cut away; the paper and the 
 @media (prefers-reduced-motion:reduce){.c-gdots *{transition:none!important}}
 </style>
 <section class="c-gdots" aria-label="Late at the museum"><div class="print" role="img" aria-label="A marble empress, two thousand years old, printed in dots"><div class="raw"><img src="pictures/head-3.webp" alt=""></div></div><div><h2>Dance with the empress</h2><p>The marble hall, Friday, until two. Shoes off after midnight.</p></div><div class="row"><button type="button" class="go">Two for Friday</button><label>Dot<input type="range" min="5" max="22" value="9" aria-label="Size of the dot"></label></div></section>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-gdots')) {
   const i = r.querySelector('input'), set = () => { r.style.setProperty('--d', `${i.value}px`); i.setAttribute('aria-valuetext', `${i.value} pixels`); }; i.oninput = set; set();
   // Light ink on a dark paper prints the lights, not the shadows. Otherwise the picture is its own negative.

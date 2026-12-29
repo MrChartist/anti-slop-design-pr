@@ -33,7 +33,7 @@ picture: large, with one tiny thing far off that is worth finding
   <div class="ctl" role="slider" tabindex="0" aria-label="Zoom" aria-valuemin="0.5" aria-valuemax="5"><div class="wheel"><canvas aria-hidden="true"></canvas><span class="val"></span></div><div class="row"><button type="button" tabindex="-1">.5</button><button type="button" tabindex="-1">1</button><button type="button" tabindex="-1">2</button><button type="button" tabindex="-1">5</button></div></div>
   <span class="ear" role="status"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 // The thing worth finding, as shares of the picture.
 const STOPS = [.5, 1, 2, 5], X = .387, Y = .838;
 for (const s of document.querySelectorAll('.c-ctl-zoom-ring')) {

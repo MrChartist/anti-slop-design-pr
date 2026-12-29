@@ -26,7 +26,7 @@ keys: arrows move between the people, Tab to the switches, Space turns one; the 
 @media (prefers-reduced-motion:reduce){.c-acc-family :is(.who label,.s,.s i),.c-acc-family .s i::after{transition:none!important}}
 </style>
 <section class="c-acc-family" aria-label="Who may do what at home, sample people"><div class="in"><fieldset class="who" aria-label="Who"></fieldset><h2 aria-live="polite"></h2><p class="not"></p><div class="ab" role="group" aria-label="May do"></div></div></section>
-<script type="module">
+<script type="module" async>
 // The words must run on after "Ida can" and after "She has to ask before …".
 const CAN = [['Front door', 'open the front door', 'opening the front door'], ['Heating', 'turn up the heating', 'turning up the heating'], ['Buy things, to €10', 'buy things up to €10', 'buying anything'], ['Any film', 'watch any film', 'watching a grown-up film'], ['Let guests in', 'let guests in', 'letting guests in'], ['See who is home', 'see who is home', 'looking who is home']];
 const WHO = [['Ida', 'She has', [1, 0, 0, 0, 0, 1]], ['Otto', 'He has', [1, 1, 1, 0, 0, 1]], ['Vera', 'She has', [1, 1, 1, 1, 1, 1]], ['Sitter', 'They have', [1, 1, 0, 0, 0, 0]]], list = (a, w = 'and') => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} ${w} ${a.at(-1)}`; let own = 0;

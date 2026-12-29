@@ -59,7 +59,7 @@ scene: a copper kettle on a gas ring, dark green tiles, a lamp in the hood above
   <div class="say"><h2 id="say-kettle-h"></h2><p></p><div class="row"><button class="k w" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.500L12 18V6L7.500 10z"/><path class="on" d="M15.500 9.500a4 4 0 0 1 0 5M18 7a8 8 0 0 1 0 10"/><path class="no" d="m16 10 4 4m0-4-4 4"/></svg><span></span></button><button class="k stop" type="button"></button></div></div>
   <p class="vh" role="status"></p>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-say-kettle')) {
   const $ = (q) => s.querySelector(q), art = $('.art'), h = $('h2'), p = $('.say p'), w = $('.w'), stop = $('.stop'), live = $('[role=status]'), needle = $('.needle'), ALL = 1240;
   $('.marks').innerHTML = Array.from({ length: 9 }, (_, i) => `<path d="M200 192v${i % 2 ? 5 : 9}" stroke="#000" stroke-width="${i % 2 ? 1.5 : 2.5}" transform="rotate(${-120 + i * 30} 200 236)"/>`).join('');

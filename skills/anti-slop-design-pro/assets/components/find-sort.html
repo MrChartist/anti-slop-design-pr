@@ -47,7 +47,7 @@ keys: orders are radio buttons, arrows change them; pressing the one that is on 
 .c-sorts{overflow-wrap:break-word}.c-sorts :where(*){min-width:0}
 </style>
 <section class="c-sorts" aria-label="Nine old things"><div class="card"><div class="by"><div class="set" role="radiogroup" aria-label="Order"></div><div class="set look" role="radiogroup" aria-label="Look"><button type="button" role="radio" aria-checked="true" value="">Pictures</button><button type="button" role="radio" aria-checked="false" value="rows" tabindex="-1">Lines</button></div><p aria-live="polite"></p></div><ol></ol></div></section>
-<script type="module">
+<script type="module" async>
 // [name, picture, year, price, centimetres]
 const HAS = [['Violin', 'pictures/thing-1.webp', 1669, 9000, 59], ['Teapot with a landscape', 'pictures/thing-2.webp', 1795, 340, 16], ['Embroidered shoes', 'pictures/thing-3.webp', 1700, 610, 24], ['Pocket watch', 'pictures/thing-4.webp', 1820, 275, 5], ['Pink quilted vase', 'pictures/thing-5.webp', 1885, 120, 26], ['Steel helmet', 'pictures/thing-6.webp', 1535, 7400, 35], ['Green velvet armchair', 'pictures/thing-7.webp', 1860, 890, 118], ['Painted fan', 'pictures/thing-8.webp', 1850, 95, 28], ['Red scroll teapot', 'pictures/thing-9.webp', 1753, 410, 14]];
 const lang = document.documentElement.lang || undefined, BY = { Age: [2, (n) => `${n}`, ['oldest first', 'newest first']], Price: [3, (n) => n.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }), ['cheapest first', 'dearest first']], Size: [4, (n) => `${n} cm`, ['smallest first', 'largest first']] };

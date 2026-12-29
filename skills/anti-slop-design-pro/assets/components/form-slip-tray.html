@@ -40,7 +40,7 @@ picture: plate-2, an orange lily printed in 1807; the lines at its foot are what
   <div class="bed"><div class="paper"><img class="dim" src="pictures/plate-2.webp" alt="A printed orange lily with a line of small engraved writing along the foot"><img class="lit" src="pictures/plate-2.webp" alt=""></div><div class="ray"></div></div>
   <div class="side"><h2 id="form-slip-tray-h">A print for the archive</h2><p role="status">Reading the small print at the foot.</p><div class="rows"></div><div class="do"><button class="go">Put it in the archive</button><button type="button" class="alt again">Scan it again</button><label class="alt own">Lay your own<input type="file" accept="image/*"></label></div></div>
 </form></section>
-<script type="module">
+<script type="module" async>
 // What is read: label, name, value, where on the paper (left, top, width, height in its own pixels), and why it may be wrong.
 const FOUND = [['Published by', 'publisher', 'Curtis', [0, 813, 48, 18]], ['Address', 'address', 'St Geo: Crescent', [46, 813, 94, 18]], ['Date', 'date', 'May 1 1807', [139, 813, 70, 18]], ['Drawn by', 'artist', 'Syd Edwards', [458, 818, 68, 13]], ['Engraved by', 'engraver', 'F. Sanfom', [552, 818, 64, 13], 'In 1807 a long s looks like an f. Is it Sansom?']], PW = 640, PH = 831;
 /* It waits until it has a size, so it may start in a closed tab or window. */

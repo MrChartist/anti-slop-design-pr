@@ -54,7 +54,7 @@ keys: Tab to the lines, arrows read them week by week, Home and End the ends, Es
   </div>
   <div class="tbl" tabindex="0" role="region" aria-label="Water, as a table" hidden></div>
 </div></figure>
-<script type="module">
+<script type="module" async>
 const table = (cap, head, rows) => `<table><caption>${cap}</caption><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
 const flip = (s, get) => { const b = s.querySelector('.as'), f = s.querySelector('.fig'), t = s.querySelector('.tbl'), draw = () => { if (!t.hidden) t.innerHTML = get(); }; b.onclick = () => { const on = t.hidden; if (on) t.style.height = `${Math.max(f.offsetHeight, 320)}px`; t.hidden = !on; f.hidden = on; b.lastChild.textContent = on ? 'Chart' : 'Table'; draw(); }; return draw; };
 // Sample readings, taken at seven on Monday mornings from 4 May to 20 July.

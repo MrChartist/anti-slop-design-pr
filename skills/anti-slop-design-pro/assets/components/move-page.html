@@ -33,7 +33,7 @@ and the rules for ::view-transition-old(root) and ::view-transition-new(root) as
   <article id="move-page-swim" hidden><img src="pictures/sea-3.webp" alt="A wooden jetty running out into a still lake"><h2>Swim</h2><p>Forty steps from the door. The water is sixteen degrees in June.</p></article></div>
   <nav aria-label="Pages"><a href="#move-page-sleep" aria-current="page">Sleep</a><a href="#move-page-eat">Eat</a><a href="#move-page-swim">Swim</a></nav><p class="say" role="status"></p>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-mpage')) {
   const view = s.querySelector('.view'), nav = s.querySelector('nav'), links = [...nav.children], pages = [...view.children], calm = matchMedia('(prefers-reduced-motion:reduce)'), top = document.documentElement; let at = 0, live = null, moves = [];
   const set = (i) => { pages.forEach((p, n) => { p.hidden = n !== i; }); links.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))); };

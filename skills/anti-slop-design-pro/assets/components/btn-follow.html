@@ -52,7 +52,7 @@ picture: the thing being booked; the bar carries a small copy of it
   </div>
   <div class="bar" inert><img src="pictures/place-3.webp" alt=""><span><b>The green lake</b><small>€168, two nights</small></span><button class="go" type="button">Book</button></div>
 </article>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-follow')) {
   const first = s.querySelector('.first'), bar = s.querySelector('.bar'), second = bar.querySelector('.go'), told = s.querySelector('.told'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let on = false, held = false;
   // One button seen to travel: a copy goes from the place it leaves to the place it is needed.

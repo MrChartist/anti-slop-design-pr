@@ -39,7 +39,7 @@ keys: arrows choose, Enter goes on; the answered cards are buttons behind the op
 @media (prefers-reduced-motion:reduce){.c-form-one-question *,.c-form-one-question ::before,.c-form-one-question ::after{transition:none!important;animation:none!important}}
 </style>
 <section class="c-form-one-question" aria-label="Ask for the piano tuner"><form class="in" novalidate></form><p class="sr" role="status"></p></section>
-<script type="module">
+<script type="module" async>
 for (const [n, s] of document.querySelectorAll('.c-form-one-question').entries()) {
   // question, short name for the stack, name, then either choices or [type, autocomplete, inputmode, what to say when it is empty]
   const Q = [['Which piano is it?', 'Piano', 'piano', ['An upright', 'A grand', 'I cannot tell']], ['When was it last tuned?', 'Last tuned', 'tuned', ['This year', 'A few years ago', 'Nobody knows']], ['Where does it stand?', 'Address', 'address', ['text', 'street-address', 'text', 'The tuner needs a door to knock on.', 'Street and town']], ['Which number do we ring?', 'Phone', 'tel', ['tel', 'tel', 'tel', 'A number has at least seven digits.', 'With the area code']]];

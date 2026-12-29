@@ -42,7 +42,7 @@ keys: Tab goes from disc to disc, Enter gathers, Escape lets go; the same as a p
 .c-ppl-org-soft{overflow-wrap:break-word}
 </style>
 <section class="c-ppl-org-soft" aria-labelledby="ppl-org-soft-h"><div class="top"><h2 id="ppl-org-soft-h">Who talks to whom</h2><div class="sw" role="group" aria-label="Show as"><button type="button" aria-pressed="true">Round</button><button type="button" aria-pressed="false">List</button></div></div><div class="st"></div><ul class="li" hidden></ul><p class="say" role="status"></p></section>
-<script type="module">
+<script type="module" async>
 /* A small theatre. Each one: the name of the desk, its colour. Then who works with whom, and on what. */
 const WHO = [['Director', 0], ['Stage', 1], ['Lights', 1], ['Sound', 1], ['Costumes', 1], ['Tickets', 2], ['Posters', 2], ['The bar', 2], ['Money', 0]], TINT = ['oklch(from var(--accent) .9 .12 100)', 'oklch(from var(--accent) .97 .02 165)', 'oklch(from var(--accent) .84 .11 45)'];
 const WITH = [[0, 1, 'what fits through the door'], [0, 2, 'what is seen'], [0, 3, 'what is heard'], [0, 4, 'who is who'], [0, 8, 'what it may cost'], [1, 2, 'ladders'], [1, 3, 'cables'], [1, 4, 'quick changes'], [2, 4, 'colours that change under a lamp'], [5, 6, 'the date, spelled right'], [5, 7, 'how many are coming'], [5, 8, 'the evening’s takings'], [6, 0, 'the one good picture'], [7, 8, 'ice']];

@@ -41,7 +41,7 @@ picture: your own, from above or far off, with a calm upper left corner
   <button type="button" class="pad" aria-haspopup="menu"></button><span class="cross"></span><div class="marks"></div>
   <div class="ring" role="menu" tabindex="-1" aria-label="What is here"><span class="pane"></span><span class="beam"></span><span class="word" aria-hidden="true"></span><span class="dot"></span></div>
 </section>
-<script type="module">
+<script type="module" async>
 const KIND = [['Swim here', 'swim', 'M3 17c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0M4 13l5-4 4 4M9 9l4.5-2.5M17.5 9.5h.01'], ['Lunch here', 'lunch', 'M7 3v7M4.5 3v4.5a2.5 2.5 0 0 0 5 0V3M7 10v11M17 21v-7h-3c0-6 1-10 3-11v18'], ['Lie down here', 'nap', 'M4 18v-4l13-6 3 1.5V18M4 14h16M8 18v2M17 18v2'], ['Look from here', 'view', 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 14.6a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2Z'], ['Mind the edge', 'edge', 'M12 4 2.8 19.5h18.4L12 4ZM12 10v4.5M12 17v.01'], ['Leave the car', 'car', 'M4 16v-4l2-5h12l2 5v4M4 12h16M4 16h16v3h-2.5v-3M6.500 19H4v-3M7.500 14h.01M16.500 14h.01']];
 const icon = (i) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${KIND[i][2]}"/></svg>`;
 for (const s of document.querySelectorAll('.c-drop-orbit')) {

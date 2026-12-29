@@ -43,7 +43,7 @@ picture: your own, any shape; it is framed in a circle
     <button class="save">Save</button><output role="status">A sample: nothing is uploaded.</output>
   </form>
 </div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-acc-me')) {
   const $ = (s) => r.querySelector(s), stage = $('.stage'), big = stage.querySelector('img'), small = $('.face img'), zoom = $('[type=range]'), f = $('form'), out = $('output'), S = 208; let x = 0, y = 0, z = 1.2, w = S, h = S, grip = null;
   // The picture covers the circle and can never be pulled off it. x and y are how far its middle is from the middle.

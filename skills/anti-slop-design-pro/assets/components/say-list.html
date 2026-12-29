@@ -49,7 +49,7 @@ keys: Enter reads a row, Delete or its Put away button puts it away, Undo brings
     <p role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
   </div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-say-list')) {
   const $ = (q) => r.querySelector(q), h = $('h2'), bar = $('.bar'), all = $('.all'), said = $('[role=status]'), gone = [];
   for (const li of r.querySelectorAll('li')) li.insertAdjacentHTML('beforeend', '<button type="button" class="away"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'), li.lastChild.ariaLabel = `Put away: ${li.querySelector('b').firstChild.textContent}`;

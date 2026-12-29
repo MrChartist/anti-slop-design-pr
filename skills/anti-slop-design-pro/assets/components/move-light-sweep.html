@@ -36,7 +36,7 @@ picture: room-1.webp, used twice: as it is, and turned down to night
   <h2 data-t="Morning">Morning</h2>
   <div class="foot"><output>06:20</output><input type="range" min="0" max="1000" value="0" aria-label="How far the morning is"><button type="button">Wake it again</button></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-move-light-sweep')) {
   const $ = (q) => s.querySelector(q), r = $('input'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let raf = 0;
   const put = (t) => { const m = 20 + Math.round(t * 40), c = `${m > 59 ? '07' : '06'}:${String(m % 60).padStart(2, '0')}`; s.style.setProperty('--t', t.toFixed(4)); $('output').textContent = c; r.ariaValueText = `${c}, ${t < .15 ? 'dark' : t < .6 ? 'first light' : t < .95 ? 'nearly day' : 'light'}`; };

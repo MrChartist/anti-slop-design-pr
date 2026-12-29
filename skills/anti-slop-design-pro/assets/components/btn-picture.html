@@ -39,7 +39,7 @@ picture: wide, with its best part along the middle
   <h2 class="big up" id="btn-picture-h">Nine days</h2><p class="big dn">on foot</p>
   <div class="in" id="btn-picture-d" hidden><b>Camp four, on the red floor</b><span>Water at the north wall. The sand holds its heat until about nine.</span></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-picture')) {
   const b = s.querySelector('button'), t = s.querySelector('.t'), more = s.querySelector('.in'); more.hidden = false; more.ariaHidden = 'true';
   const set = (on) => { s.classList.toggle('open', on); b.ariaExpanded = String(on); more.ariaHidden = String(!on); if (on) b.setAttribute('aria-label', 'Back to the words'); else b.removeAttribute('aria-label'); };

@@ -38,7 +38,7 @@ keys: one button takes the seat, then the calendar link and the way back follow 
   <div class="show"><div class="words"><h3>A violin from 1669, played again</h3><p>Bach and Biber, fifty minutes, no interval.</p><p class="when">Saturday 9 January, 20:00<br>Old Corn Hall, north door</p></div><img src="pictures/thing-1.webp" alt="A violin with a dark red varnish, made by Nicolò Amati in 1669"></div>
   <div class="stub"><p class="seat">Free</p><p role="status">62 of 90 seats are still open.</p><button class="take">Keep me a seat</button><a class="cal" download="violin.ics" hidden>Add to calendar</a><button class="back" hidden>Give the seat back</button></div>
 </div></div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-ticket')) {
   const $ = (s) => r.querySelector(s), t = $('.t'), seat = $('.seat'), say = $('[role=status]'), was = [seat.textContent, say.textContent];
   const text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//violin//EN', 'BEGIN:VEVENT', 'UID:violin-20270109', 'DTSTAMP:20261227T120000Z', 'DTSTART:20270109T200000', 'DTEND:20270109T205000', 'SUMMARY:A violin from 1669', 'LOCATION:Old Corn Hall\\, north door\\, seat C 14', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');

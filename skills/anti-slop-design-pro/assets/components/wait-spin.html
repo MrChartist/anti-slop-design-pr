@@ -40,7 +40,7 @@ keys: each request is a button; what is being waited for is said aloud
   </div>
   <label class="fast"><input type="checkbox">Answers come at once (you should see no spinner)</label>
 </section>
-<script type="module">
+<script type="module" async>
 const ring = (big) => `<svg class="spin${big ? ' big' : ''}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="10" pathLength="1"/></svg>`;
 for (const r of document.querySelectorAll('.c-wait-spin')) {
   const at = (n) => r.querySelector(`[data-say=${n}]`), check = r.querySelector('.check'), fast = r.querySelector('.fast input');

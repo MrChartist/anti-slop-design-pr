@@ -36,7 +36,7 @@ picture: bicycle-1.webp, two wide to one high, the bicycle on the right; the pla
 </style>
 <section class="c-form-body-map" aria-labelledby="form-body-map-h"><form class="in"><div class="say"><h2 id="form-body-map-h">What is wrong with it?</h2><p class="hint" role="status">Point at the part. You do not have to know its name.</p><ul></ul><button class="go" aria-disabled="true">Book it in</button></div>
   <div class="view"><fieldset class="bike"><legend class="sr">Parts of the bicycle</legend><img src="pictures/bicycle-1.webp" width="2400" height="1200" alt="A white bicycle with a brown saddle against a dark wall" draggable="false"></fieldset></div></form></section>
-<script type="module">
+<script type="module" async>
 // name, middle and size of the place you may point at (percent of the picture), article, what it can do, where its point sits in it
 const PARTS = [['Saddle', 51.400, 31, 11.500, 12, 'The saddle', ['slips down', 'creaks', 'is split']], ['Handlebar', 75, 33, 12, 14, 'The handlebar', ['comes loose', 'rattles', 'is too low']], ['Front brake', 73.700, 48.500, 4, 8, 'The front brake', ['squeaks', 'rubs', 'does not grip']], ['Front wheel', 76.900, 71, 22.600, 45.200, 'The front wheel', ['wobbles', 'clicks', 'is flat'], 62, 50], ['Pedals', 61.500, 75.600, 5.500, 9, 'The pedal', ['clicks', 'wobbles', 'is bent']], ['Chain', 50, 75, 9, 12, 'The chain', ['slips', 'drops off', 'grinds']], ['Frame', 61.900, 41.500, 15, 8, 'The frame', ['creaks', 'is bent', 'is scratched']], ['Back wheel', 44.900, 71, 22.600, 45.200, 'The back wheel', ['wobbles', 'clicks', 'is flat'], 26, 40]];
 for (const s of document.querySelectorAll('.c-form-body-map')) {

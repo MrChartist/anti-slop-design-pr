@@ -29,7 +29,7 @@ picture: the ones the page is about
 <div class="t"><div class="x hd" data-ms="900"><h2>The house by the falls</h2></div><div class="x pl" data-ms="1150"><p>Two rooms, one stove, and a noise like steady rain that nobody hears after the first night.</p></div><div class="x pr" data-ms="1300"><p>€140 a night, from April</p></div><div class="x bt" data-ms="1300"><button class="see" type="button">See the free weeks</button></div></div>
 <div class="x p2" data-ms="2300"><img src="pictures/room-3.webp" alt="A bedroom in a timber house with two lamps lit"></div>
 <div class="ft"><p role="status"></p><button class="ag" type="button">Load it again</button></div></div></section>
-<script type="module">
+<script type="module" async>
 // In this sample the pieces come after set times. On your page, call come(piece) when each one is really there.
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-wait-glass-shape')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));

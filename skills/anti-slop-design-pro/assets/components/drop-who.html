@@ -25,7 +25,7 @@ keys: Enter or Down opens on the one you are in; arrows and letters move; Escape
 <div class="c-which"><header><img class="cover" src="pictures/room-2.webp" alt=""><button type="button" class="now" aria-haspopup="menu" aria-expanded="false" aria-controls="drop-who-m"></button></header>
   <div popover role="menu" id="drop-who-m" aria-label="Your places"><div role="group" aria-label="Go to"></div><div class="rest"><button role="menuitem" tabindex="-1">Add a place</button><button role="menuitem" tabindex="-1">Sign out</button></div></div>
   <div class="body" aria-live="polite"><h2></h2><ul></ul></div></div>
-<script type="module">
+<script type="module" async>
 // [name, what you are there, picture, what waits]
 const PLACES = [['Home', 'You and Ines', 'pictures/room-2.webp', ['Bins out tonight, both of them', 'The boiler man, Thursday between 8 and 12']], ['Rowing club', 'You keep the keys', 'pictures/place-1.webp', ['Two people want the key on Sunday', 'Boat 4 leaks again', 'Buy tea']], ['Aunt Rosa', 'You help with the post', 'pictures/food-1.webp', []], ['The allotment', 'Every third week', 'pictures/green-1.webp', ['It is your week to water']]];
 for (const r of document.querySelectorAll('.c-which')) {

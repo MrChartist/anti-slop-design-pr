@@ -43,7 +43,7 @@ picture: work-1.webp, a woodturner measuring what is on the lathe
   </div></div>
   <div class="end"><div class="do" data-for="one"><button type="button" data-by="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M14.500 5.500L8 12l6.500 6.500"/></svg></button><span aria-live="polite"></span><button type="button" data-by="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></button></div><div class="do" data-for="row" hidden><button type="button" data-stop>Stop the row</button></div><a href="#/class/reviews?sort=lowest">Read every one, lowest marks first</a></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* These six are samples. Replace them with what real people wrote, once they agree. */
 for (const [k, s] of [...document.querySelectorAll('.c-voice')].entries()) {
   const w = s.querySelector('.w'), see = s.querySelector('.see'), rail = s.querySelector('.rail'), all = [...rail.children], calm = matchMedia('(prefers-reduced-motion:reduce)'), stop = s.querySelector('[data-stop]'); let at = 0, on = !calm.matches, x = 0, v = 0, hold, hot = false, raf = 0, last, hist = [];

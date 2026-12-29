@@ -39,7 +39,7 @@ keys: Space lifts, arrows move, Space drops, Escape puts it back; every step is 
   <div class="side"><h2 id="reorder-list-h">Thursday’s round</h2><p class="sum"><b></b><i class="sr">kilometres</i><em></em></p>
     <p class="sr" id="reorder-list-help">Space lifts a stop. Arrows move it. Space drops it.</p><ol aria-label="Stops, in order"></ol><p class="how">In straight lines, from the depot and back to it.</p><p class="sr" role="status"></p></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // name and place on the map; one unit is 0.02 km. The van starts and ends at the square mark. With a real map, put its own distances in `far`.
 const STOPS = [['Hallam Road', 880, 470], ['Station Yard', 560, 440], ['Mill Lane', 640, 170], ['The Old Dairy', 880, 235]], HOME = [470, 619], UNIT = .02, far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) * UNIT, km = (n) => `${n.toFixed(1)} km`;
 const round = (l) => l.reduce((d, p, i) => d + far(p, l[i + 1] ?? HOME), far(HOME, l[0])), every = (l) => l.length < 2 ? [l] : l.flatMap((x, i) => every(l.toSpliced(i, 1)).map((r) => [x, ...r]));

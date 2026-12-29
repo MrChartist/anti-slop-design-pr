@@ -42,7 +42,7 @@ picture: made-8, a bicycle leaning on a white wall
   <button class="pl" type="button" aria-label="Glass plate, move it with the arrows"><i></i><b aria-hidden="true"></b></button>
   <div class="bar"><p role="status"></p><button class="go" type="button">Mark it</button></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-feature-xray')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   // The picture is 960 units wide; the wheel is 70 cm across and 288 units, so a centimetre is 4.1 units. A stud every 40 cm.

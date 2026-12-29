@@ -39,7 +39,7 @@ picture: one for each door, upright, with somebody or something to stand for it
       <div class="in"><b>Four evenings and one good brush</b><p>You start with a straight line and go home with a sign of your own. Eight people, paint on us, bring an apron.</p><a class="go" href="#evenings">See the evenings</a></div></div>
   </div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-ask-two')) {
   s.classList.add('js'); const doors = [...s.querySelectorAll('.door')], who = doors.map((d) => d.querySelector('.who'));
   const open = (i) => doors.forEach((d, k) => { d.classList.toggle('open', k === i); who[k].setAttribute('aria-expanded', k === i); });

@@ -45,7 +45,7 @@ picture: your own, one that is full of each colour
   <section class="fog pale"><img src="pictures/place-20.webp" alt="A long bridge and a city, nearly lost in pale blue fog"><h2>Fog</h2></section>
   <section class="flat fog"><div><h3>White, until you hold white next to it</h3><p>No. 2, matt. Two coats.<br>€46 for 2.5 litres, about 15 m²</p></div><div class="lit" aria-hidden="true"><span>Morning</span><span>Noon</span><span>By lamp</span></div></section>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-nav-tint')) {
   const $ = (q) => s.querySelector(q), bar = $('.bar'), coats = [...s.querySelectorAll('.coat')], links = [...s.querySelectorAll('nav a')], parts = [...s.querySelectorAll('section')], NAMES = links.map((a) => a.textContent.toLowerCase()), probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   for (const c of coats) c.innerHTML = `<span class="name">Four Pots</span><span class="in">${links.map((a) => `<span class="${a.textContent.toLowerCase()}"><i></i>${a.textContent}</span>`).join('')}</span>`; for (const a of links) a.insertAdjacentHTML('afterbegin', '<i style="visibility:hidden"></i>');

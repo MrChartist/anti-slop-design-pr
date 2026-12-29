@@ -28,7 +28,7 @@ picture: work-1.webp, or any dark one with room at the side
   <div><h2>Your first bowl will wobble</h2><p>Everyone's does. Saturday mornings, six lathes, shavings up to the ankles.</p></div>
   <div class="row"><button type="button" class="go">Take a lathe</button><button type="button" class="stop" aria-label="Stop the movement"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M8.500 6v12M15.500 6v12"/><path class="p" d="M8.500 5.500 18 12l-9.500 6.500z"/></svg></button></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-gdust')) {
   const cv = s.querySelector('canvas'), g = cv.getContext('2d'), dot = document.createElement('canvas'); let W = 1, H = 1, K = 1, D = [], hx = -1e4, hy = 0, vx = 0, vy = 0, was = 0;
   dot.width = dot.height = 64; const q = dot.getContext('2d'), f = q.createRadialGradient(32, 32, 0, 32, 32, 32); for (const [a, c] of [[0, 1], [.35, .75], [.7, .16], [1, 0]]) f.addColorStop(a, `rgb(255 232 190/${c})`); q.fillStyle = f; q.fillRect(0, 0, 64, 64);

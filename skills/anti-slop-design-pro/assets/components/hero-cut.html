@@ -28,7 +28,7 @@ picture: chair.webp, one object with its background cut away
   <button class="seat" type="button" aria-label="A green velvet armchair with gilded rope legs, about 1860. Press to rock it."><img src="pictures/chair.webp" alt="" draggable="false"></button>
   <div class="foot"><p>We put the spring back into old chairs. This one has been sat in since 1860.</p><a href="#/bring">Send us a picture</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-cut')) {
   const seat = s.querySelector('.seat'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let a = 0, v = 0, raf = 0, last;
   const step = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; for (; dt > 0; dt -= .004) { const h = Math.min(.004, dt); v += (-96 * a - 3.4 * v) * h; a += v * h; } if (Math.abs(a) < .02 && Math.abs(v) < .2) a = v = 0; s.style.setProperty('--a', a.toFixed(3)); s.style.setProperty('--k', (Math.abs(a) * 2.2).toFixed(2)); raf = a || v ? requestAnimationFrame(step) : 0; };

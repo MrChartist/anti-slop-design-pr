@@ -37,7 +37,7 @@ scene: a sky and a field, worked out from the place and the minute
   <nav aria-label="The camp"><a href="#/walks">Walks</a><a href="#/beds">Beds</a><a href="#/food">Food</a><a href="#/the-road-in">The road in</a><a href="#/weather">Weather</a><a href="#/work-here">Work here</a></nav>
   <div class="low"><p>Low Field Camp, Fen End</p><a href="tel:01632960144">01632 960 144</a><a href="#/privacy">What we keep about you</a><p class="say" role="status"></p></div>
 </footer>
-<script type="module">
+<script type="module" async>
 /* Height of the sun in degrees, then: sky top, sky middle, sky at the ground, the field. */
 const LIGHT = [[-14, [5, 9, 26], [12, 21, 50], [36, 50, 88], [8, 12, 22]], [-6, [19, 28, 66], [66, 60, 112], [206, 116, 96], [20, 20, 34]], [0, [44, 52, 118], [172, 104, 126], [255, 172, 96], [58, 44, 44]], [9, [44, 92, 160], [140, 170, 200], [252, 224, 176], [112, 106, 58]], [28, [34, 96, 170], [112, 168, 214], [222, 236, 238], [98, 122, 66]]];
 const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k)), css = (c, o = 1) => `rgb(${c.join(' ')}/${o})`, two = (n) => String(Math.floor(n)).padStart(2, '0'), clock = (h) => { const m = Math.round(h * 60); return `${two(m / 60)}:${two(m % 60)}`; };

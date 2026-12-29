@@ -35,7 +35,7 @@ picture: chair.webp. WebGL bends it by the depths written in the script (DEEP); 
   <ul><li class="l"><span>A. M. E. Fournier</span></li><li><span>About 1860</span></li><li class="l"><span>On castors</span></li></ul>
   <p>Go round it. There is a bench.</p><div class="foot"><a class="go" href="#/ticket">Come in, €9</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
 /* How near each piece of the chair is: across, down, how far it reaches, how near (minus is far). Turning moves near things more. */
 const DEEP = [[.5, .25, .34, -.34], [.2, .62, .3, .34], [.55, .68, .26, .3], [.14, .42, .12, .3], [.82, .5, .16, .12], [.54, .92, .16, .52], [.06, .8, .14, .2], [.8, .8, .16, -.12]];

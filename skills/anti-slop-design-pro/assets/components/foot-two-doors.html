@@ -42,7 +42,7 @@ picture: two, tall in the middle: city-5.webp the lane, made-6.webp the pen
   </div>
   <div class="low"><a href="tel:01632960171">01632 960 171</a><a href="#/chairs">All chairs</a><a href="#/mending">Mending</a><a href="#/delivery">Delivery</a><a href="#/privacy">Privacy</a><p role="status"></p></div>
 </footer>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-foot-two-doors')) {
   const pair = s.querySelector('.pair'), doors = [...s.querySelectorAll('.door')], say = s.querySelector('.low p'), lean = (i) => { if (i === null) delete pair.dataset.lean; else pair.dataset.lean = i; };
   /* Leaning is enough: the half of the wall you are over decides, not the exact door, so nothing flickers as they change size. */

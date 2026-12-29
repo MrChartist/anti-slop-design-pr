@@ -37,7 +37,7 @@ picture: three photographs, one for each pin
   <div class="say"><h2><span>Three ways</span><span>off the road</span></h2><p role="status">Leave the car at the bend. The rest is on foot, and it is worth the wet socks.</p></div>
   <div class="acts"><button type="button" class="go" hidden>Back to the map</button><a class="go" href="#/map">Get the map, €9</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 /* name, words, link, picture, place on the map: wide, then on a phone */
 const PLACES = [['The cove', 'Down the steps cut in the cliff. Swim an hour either side of low water.', 'Walk there, 3.2 km', 'pictures/place-24.webp', .6, .6, .27, .44, .5, .56], ['The jetty', 'Flat all the way round the tarn. Somebody has left a kettle in the boat shed.', 'Walk there, 5.5 km', 'pictures/sea-3.webp', .72, .27, .55, .25, .66, .74], ['The straight wood', 'Planted in rows, and never thinned. You can hear the cones.', 'Walk there, 8 km', 'pictures/green-1.webp', .885, .53, .765, .42, .5, .52]];
 const hash = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758; return n - Math.floor(n); }, ease = (t) => t * t * (3 - 2 * t), bump = (x, y, a, b, r) => Math.exp(-((x - a) ** 2 + (y - b) ** 2) / (r * r));

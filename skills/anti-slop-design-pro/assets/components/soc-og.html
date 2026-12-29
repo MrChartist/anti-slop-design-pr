@@ -41,7 +41,7 @@ picture: three to choose from, and your own
       <div class="save"><button class="go" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.500-4.500M12 15l-4.500-4.500M5 19.500h14"/></svg>Save as PNG</button><p role="status">1200 by 630</p></div></div>
   </div>
 </div></section>
-<script type="module">
+<script type="module" async>
 const SITE = 'example.com', PICS = ['pictures/city-2.webp', 'pictures/place-9.webp', 'pictures/sky-1.webp'];
 for (const [n, s] of [...document.querySelectorAll('.c-soc-og')].entries()) {
   const $ = (q) => s.querySelector(q), big = $('.big'), g = big.getContext('2d'), small = $('.small').getContext('2d'), title = $('textarea'), line = $('.t input'), say = $('[role=status]'), own = $('[type=file]'); let img = new Image(), name = PICS[0];

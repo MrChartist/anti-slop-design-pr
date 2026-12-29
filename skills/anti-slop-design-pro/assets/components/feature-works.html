@@ -35,7 +35,7 @@ picture: the thing it is about, cut out
   <div class="run"><button type="button" class="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M7 4v16l13-8z"/><path class="z" d="M6 5h4.500v14H6zM13.500 5H18v14h-4.500z"/></svg></button><label><span>Speed<output></output></span><input type="range" min="40" max="120" step="5" value="80" aria-label="Speed"></label></div>
   <div class="roll" role="group" aria-label="Bars to play"></div>
 </div></div>
-<script type="module">
+<script type="module" async>
 // The first half of each of the first four bars of the Prelude from Bach's first cello suite, an octave up. [when in the bar, how long, note]; four beats a bar.
 const TUNE = [[[0, .5, 55], [.5, .5, 62], [1, .5, 71], [1.5, .5, 69], [2, .5, 71], [2.5, .5, 62], [3, 1, 71]], [[0, .5, 55], [.5, .5, 64], [1, .5, 72], [1.5, .5, 71], [2, .5, 72], [2.5, .5, 64], [3, 1, 72]], [[0, .5, 55], [.5, .5, 66], [1, .5, 72], [1.5, .5, 71], [2, .5, 72], [2.5, .5, 66], [3, 1, 72]], [[0, .5, 55], [.5, .5, 67], [1, .5, 71], [1.5, .5, 69], [2, .5, 71], [2.5, .5, 67], [3, 1, 71]]];
 for (const r of document.querySelectorAll('.c-works')) {

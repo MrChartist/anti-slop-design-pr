@@ -48,7 +48,7 @@ picture: a square crop with a dark ground, for the sleeve
   <div class="side"><h2 id="card-record-h">One side, 20&nbsp;minutes</h2><p role="status">In its sleeve. Pull it out by the edge.</p>
     <div class="bars" aria-hidden="true"></div><ol></ol></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-card-record')) {
   const TRACKS = [['Leaving', 252], ['The long shadow', 338], ['Mostly ice', 231], ['Nobody hums', 380]], ALL = TRACKS.reduce((n, t) => n + t[1], 0), calm = matchMedia('(prefers-reduced-motion:reduce)');
   const $ = (q) => s.querySelector(q), disc = $('.disc'), say = $('p'), list = $('ol'), bars = $('.bars'), svg = $('.disc svg'), clock = (n) => `${n / 60 | 0}:${String(n % 60 | 0).padStart(2, '0')}`;

@@ -34,7 +34,7 @@ picture: work-2, work-1, city-5, food-1. There is no real film here: the player 
   <p class="words"></p>
   <div class="bar"><button type="button" class="pp" aria-label="Play"><svg viewBox="0 0 24 24"><path/></svg></button><div class="line"><input type="range" min="0" step="0.1" value="0" aria-label="Where in the film"></div><div class="end"><span class="at"></span><button type="button" class="cw" aria-pressed="true" aria-label="Words on the picture">CC</button></div><ul class="parts" aria-label="Chapters"></ul></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* Seconds, picture, chapter. And the words: from, until, what is said. Told by a voice, not put into anybody's mouth. */
 const LONG = 42, PART = [[0, 1, 'Workshop'], [10, 0, 'Bench'], [18, 2, 'Street'], [27, 3, 'Saucer']], SAY = [[.5, 6, 'Every spoon starts as a branch that somebody else was going to burn.'], [6.3, 9.7, 'It dries for a year on that shelf.'], [10.4, 14, 'Measured twice: once by eye, once with the calipers.'], [14.3, 17.7, 'Wood shrinks as it dries. So it starts too big.'], [18.4, 22.5, 'Two hundred spoons, carried by hand.'], [22.8, 26.7, 'Nobody has dropped the crate yet.'], [27.4, 33, 'Metal rings on glass. Wood does not, and the room is quieter.'], [33.4, 40, 'It lasts about a year. Then it goes on the fire after all.']];
 for (const s of document.querySelectorAll('.c-ppl-film')) {

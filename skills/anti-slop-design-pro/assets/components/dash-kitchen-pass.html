@@ -45,7 +45,7 @@ scene: a steel pass at the height of the evening, two heat lamps, paper tickets 
   <div class="rl"></div><ol class="tk" aria-label="Orders, oldest first"></ol>
   <div class="ps"><span>Still to cook</span><ul></ul><div class="sp"></div></div>
 </div><div class="tb" hidden></div></section>
-<script type="module">
+<script type="module" async>
 const sheet = (s, get) => { const b = s.querySelector('.as'), t = s.querySelector('.tb'), i = s.querySelector('.in'), shut = () => { t.hidden = true; i.inert = false; b.focus(); }; t.onkeydown = (e) => e.key === 'Escape' && shut();
   b.onclick = () => { const [cap, head, rows] = get(); t.innerHTML = `<header>${cap}<button class="as" type="button">Back</button></header><div tabindex="0" role="region" aria-label="${cap}"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, n) => n ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`; t.hidden = false; i.inert = true; t.querySelector('button').onclick = shut; t.querySelector('button').focus(); }; };
 // A sample evening: table, minutes on the rail when the page opens, minutes promised, what is on it.

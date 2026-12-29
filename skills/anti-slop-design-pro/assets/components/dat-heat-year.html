@@ -35,7 +35,7 @@ touch: pinch goes in and out where the fingers are
 </style>
 <section class="c-dat-heat-year" aria-label="A year at the piano"><div class="in"><div class="t"><h2></h2><p></p><div class="c"><button class="z less" type="button" aria-label="Further out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button class="z more" type="button" aria-label="Closer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><button class="as see" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M10 7v10"/></svg>Table</button></div></div>
   <div class="st"><div class="day"><b></b><p></p></div></div><div class="lg" role="group" aria-label="Show only"></div><p class="sr" role="status"></p></div><div class="tb" role="region" aria-label="The same numbers as a table" hidden><header><span></span><button class="as shut" type="button">Close</button></header><div tabindex="0"><table></table></div></div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-dat-heat-year')) {
   const $ = (q) => s.querySelector(q), st = $('.st'), Y = 2026, M = [...Array(12)].map((_, m) => new Date(Y, m, 1).toLocaleDateString('en-GB', { month: 'long' })), W = ['No playing', 'A little', 'A while', 'A long time'], cap = (m) => m === 0 ? 0 : m < 20 ? 1 : m < 45 ? 2 : 3, PLAY = ['Scales, slowly, and then the waltz.', 'Only the left hand.', 'The waltz, all the way through.', 'Four bars, over and over.', 'Sight reading from the old book.', 'Duets with whoever was in.', 'The slow movement, lamp on.'];
   // The sample is worked out, not measured: fewer days in July and August, longer ones towards the concert in November.

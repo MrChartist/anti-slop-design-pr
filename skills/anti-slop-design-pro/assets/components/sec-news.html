@@ -36,7 +36,7 @@ picture: place-4, sea-3, work-4, city-4, food-4
     <li data-min="2"><a href="#/news/soup"><span><b>There is lunch on the 12:40 now</b><small>18 November, 2 minutes</small></span><span class="pic"><img src="pictures/food-4.webp" alt=""></span></a></li>
   </ul><p class="sum" role="status"></p>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-sec-news')) {
   const r = s.querySelector('input'), bar = s.querySelector('.bar'), out = s.querySelector('output'), row = [...s.querySelectorAll('li')], sum = s.querySelector('.sum'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   /* Every piece you could read in that time on its own; and how many of them fit one after another. */

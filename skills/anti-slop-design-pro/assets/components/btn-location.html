@@ -58,7 +58,7 @@ scene: a small town map, drawn in the script
   <ul class="taps" aria-hidden="true"></ul><div class="me" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i class="dot"></i><svg viewBox="0 0 26 32"><path class="pinned" d="M13 31.5C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 31.5Z"/><path fill="#fff" fill-opacity=".34" d="M13 2.5A10 10 0 0 0 3.5 10C7 5.5 18 5 22.5 10A10 10 0 0 0 13 2.5Z"/><circle cx="13" cy="12.5" r="4.2" fill="#fff"/></svg></div>
   <div class="foot"><button type="button"><svg viewBox="0 0 26 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M13 31.5C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 31.5Zm0-14.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z"/></svg><span>Water near me</span></button><p>Sample town. Your place is not asked for.</p></div><p class="sr" role="status"></p>
 </section>
-<script type="module">
+<script type="module" async>
 // Your own places here, and your own picture of the town. One step on this map is 1.4 metres.
 const TAPS = [['Quay steps', 408, 94], ['Mill bridge', 588, 42], ['Library', 352, 226], ['Market hall', 586, 226], ['Bath lane', 396, 272], ['Rose park', 740, 262], ['The old gate', 216, 130], ['Fire house', 846, 110], ['School', 170, 290]], SPOTS = [[500, 186], [566, 160], [448, 196]], STEP = 1.4;
 for (const s of document.querySelectorAll('.c-btn-location')) {

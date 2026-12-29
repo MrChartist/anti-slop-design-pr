@@ -33,7 +33,7 @@ keys: holding Space or Enter works the same; a screen reader gets an ordinary se
   <div class="foot"><button class="c-hold" type="button" aria-describedby="hold-help">Delete all 412 orders<span aria-hidden="true">Delete all 412 orders</span></button>
   <p id="hold-help" role="status">Hold the button for a second. This cannot be undone.</p></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const b of document.querySelectorAll('.c-hold')) {
   const help = b.nextElementSibling, all = b.closest('.c-hold-all'), n = all.querySelector('.n'), cv = all.querySelector('canvas'), x = cv.getContext('2d'), HOLD = 1200, MANY = +n.textContent, calm = matchMedia('(prefers-reduced-motion:reduce)'); let t, held = false, armed = false, p = 0, run = 0, w = 0, h = 0;
   // One small sheet for every order, in their own places; each has its moment to go, so you see how many there are and that they are going.

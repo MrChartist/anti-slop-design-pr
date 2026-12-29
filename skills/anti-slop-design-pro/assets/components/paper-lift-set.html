@@ -37,7 +37,7 @@ scene: one window from the upper left; every shadow is worked out from how many 
   <div class="s pic" tabindex="0" role="group" aria-label="Sheet: a print of cherries" data-n="The print" data-a=".67,.07,.25,.53" data-b=".57,.06,.36,.25" data-c=".695,.05,.27,.74" data-d=".51,.02,.45,.28"><img src="pictures/plate-13.webp" alt="Dark and red cherries on a branch, an old print"></div>
   <div class="s" tabindex="0" role="group" aria-label="Sheet: a note about rain" data-n="The note" data-a=".645,.53,.27,.27" data-b=".08,.565,.62,.17" data-c=".355,.435,.32,.355" data-d=".04,.59,.92,.17"><h3>Rain from four, so paint first</h3><p style="margin-top:auto">The gate needs two dry hours.</p></div>
   <p class="say" role="status">Pick a sheet up. Put it down on another.</p><button class="go" type="button">Lay them flat</button></section>
-<script type="module">
+<script type="module" async>
 const WORD = ['', 'one', 'two', 'three'];
 for (const s of document.querySelectorAll('.c-paper-lift-set')) {
   const S = [...s.querySelectorAll('.s')], say = s.querySelector('.say'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let W = 0, H = 0, order = [...S]; for (const e of S) e.o = { x: 0, y: 0, h: 0, z: 0, u: 0, v: 0, up: false, raf: 0 };

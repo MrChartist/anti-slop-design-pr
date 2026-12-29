@@ -41,7 +41,7 @@ keys: every entry is a button in the order of the clock; Enter takes it or lets 
   <div class="plan"><div class="hrs" aria-hidden="true"></div></div>
   <div class="end"><p role="status"></p><button class="go" type="button">Take this evening</button></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 let ids = 0;
 for (const s of document.querySelectorAll('.c-sec-programme')) {
   const id = `sec-programme-g${++ids}`;

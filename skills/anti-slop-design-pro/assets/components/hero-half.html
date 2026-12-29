@@ -38,7 +38,7 @@ picture: red-chair, room-1, room-2
     <div><fieldset><legend hidden>Room</legend><label><input type="radio" name="c-half" checked>Red</label><label><input type="radio" name="c-half">White</label><label><input type="radio" name="c-half">Quiet</label></fieldset>
       <div class="do"><span></span><a class="go" href="#/stay">Stay here</a></div></div></div>
 </section>
-<script type="module">
+<script type="module" async>
 const ROOM = [['The red chair', 'Ground floor, next to the kitchen. Eleven hundred discs, and you may play any of them.', '€92', 'Thursday'], ['The white one', 'Morning sun until ten. The bed is narrow, the window is not.', '€84', 'Tonight'], ['The quiet one', 'At the back, over the garden. No telephone, no clock, a very good chair.', '€78', 'Sunday']];
 for (const s of document.querySelectorAll('.c-half')) {
   const img = [...s.querySelectorAll('.see img')], box = [...s.querySelectorAll('input')]; let at = 0;

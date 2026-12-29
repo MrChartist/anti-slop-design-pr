@@ -30,7 +30,7 @@ picture: food-1.webp
     <div class="set"><div class="pane"><button type="button" data-d="-1" aria-label="One less"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="many"></span><button type="button" data-d="1" aria-label="One more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div><label class="pane">Oat milk, 40 cents a cup<input type="checkbox" role="switch"></label></div></div>
   <p class="say" role="status"></p>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-mdigits')) {
   const num = s.querySelector('.num'), many = s.querySelector('.many'), say = s.querySelector('.say'), oat = s.querySelector('input'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let n = 4, shown = '', was = 0, wheels = [], slide = { x: 0, v: 0 }, raf = 0, last = 0, t;
   const wheel = (d) => { const e = document.createElement('i'); e.innerHTML = Array.from({ length: 10 }, (_, i) => `<b>${i}</b>`).join(''); const w = { e, f: [...e.children], x: d, v: 0, to: d, seen: 1 }; paint(w); return w; };

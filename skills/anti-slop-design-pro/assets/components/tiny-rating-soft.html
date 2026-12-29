@@ -28,7 +28,7 @@ keys: one slider in half steps, arrows, Home and End; then the button
   <div class="row"><input type="range" min="1" max="10" step="1" value="7" aria-label="How did you sleep, in half stars"></div>
   <div class="foot"><p role="status">Slide along the stars.</p><button type="button">Tell the house</button></div>
 </section>
-<script type="module">
+<script type="module" async>
 const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
 /* Word for each half star, then the field: hue, light, colour */
 const SAY = [['Not at all', 268, .62, .11], ['Badly', 278, .66, .11], ['Two hours', 296, .7, .11], ['So-so', 322, .75, .11], ['Not bad', 350, .8, .11], ['Fine', 10, .83, .11], ['Well', 34, .85, .12], ['Really well', 58, .87, .135], ['Like a log', 80, .89, .15], ['Till noon', 95, .91, .165]];

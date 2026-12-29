@@ -30,7 +30,7 @@ picture: jelly.webp
   <div class="body front" aria-hidden="true"><img src="pictures/jelly.webp" alt=""></div>
   <div class="foot"><p>Forty jellyfish, one dark room, no talking. Stay as long as you like.</p><a href="#/tonight">Come tonight</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 // One photograph, bent a little sixty times a second. The bell squeezes along its own axis and the arms follow late, as they do.
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), FRAG = 'precision mediump float;uniform sampler2D i;uniform float t;varying vec2 v;void main(){vec2 c=vec2(.62,.66),q=v-c,ax=normalize(vec2(.34,.94));float along=dot(q,ax),side=dot(q,vec2(-ax.y,ax.x)),arm=smoothstep(.0,-.62,along),beat=sin(t*1.15)*.5+.5;beat=beat*beat;side*=1.+.085*beat*(1.-arm);along*=1.-.05*beat*(1.-arm);side+=arm*.034*sin(along*9.+t*1.05-1.)+arm*.012*sin(along*23.+t*1.9);along+=arm*.03*sin(t*1.15-1.1);vec2 p=c+ax*along+vec2(-ax.y,ax.x)*side;vec4 k=texture2D(i,p);if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)k=vec4(0);gl_FragColor=k;}';
 /* It waits until it has a size, so it may start in a closed tab or window. */

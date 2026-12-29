@@ -40,7 +40,7 @@ picture: your own; the tools sit on it
     </div><output>The picture as it came off the camera.</output></div>
   <div popover="manual" role="tooltip" id="float-tip-t"></div>
 </div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-float-tip')) {
   const bar = r.querySelector('.bar'), tip = r.querySelector('[role=tooltip]'), pic = r.querySelector('.pic'), out = r.querySelector('output'), all = [...bar.children], on = new Set();
   let at = null, wait, leave, cold = 0;

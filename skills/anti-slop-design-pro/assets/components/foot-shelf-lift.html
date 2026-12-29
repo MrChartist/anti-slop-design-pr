@@ -34,7 +34,7 @@ picture: room-1.webp, the last picture of the page
     <nav aria-label="Foot of the page"><a href="#/sheets">Sheets</a><a href="#/blankets">Blankets</a><a href="#/washing">Washing them</a><a href="#/send-back">Send it back</a><a href="tel:01632960155">01632 960 155</a><a href="#/privacy">Privacy</a><span></span></nav></footer>
   <div class="sheet"></div><span class="say" role="status"></span>
 </div></div></div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-foot-shelf-lift')) {
   const $ = (q) => s.querySelector(q), stage = $('.stage'), sheet = $('.sheet'), N = 24, all = [];
   $('nav span').textContent = `Plain Linen © ${new Date().getFullYear()}`;

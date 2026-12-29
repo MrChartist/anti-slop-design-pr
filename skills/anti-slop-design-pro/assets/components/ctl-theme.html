@@ -48,7 +48,7 @@ picture: a thing with an edge the sun can go behind, cut out; the sky is drawn
       <label><input type="radio" name="ctl-theme" value="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10Z"/></svg>Dark</label>
       <label><input type="radio" name="ctl-theme" value="auto" checked><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>Auto</label></fieldset></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-ctl-theme')) {
   const pick = s.querySelector('.pick'), all = [...pick.querySelectorAll('input')], h = s.querySelector('h2'), say = s.querySelector('p'), dusk = s.querySelector('.dusk'), night = matchMedia('(prefers-color-scheme:dark)'), calm = matchMedia('(prefers-reduced-motion:reduce)'), KEY = 'look'; let want = 'auto';
   const show = (first) => { const i = all.findIndex((x) => x.value === want), is = want === 'auto' ? (night.matches ? 'dark' : 'light') : want, was = s.dataset.is; all[i].checked = true; pick.style.setProperty('--at', i); s.dataset.is = is; h.textContent = is === 'dark' ? 'Dark now' : 'Bright now';

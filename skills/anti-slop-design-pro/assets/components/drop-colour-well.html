@@ -29,7 +29,7 @@ keys: in the well left and right turn the colour, up and down make it stronger o
 </style>
 <div class="c-drop-colour-well"><div class="k"><div class="sign" aria-hidden="true"><b>7</b></div><div class="say"><h2 role="status"></h2><p class="n"><span></span><button type="button" class="fix">Darken it</button></p><button type="button" class="b" aria-haspopup="dialog" aria-expanded="false">Colour of line 7</button>
   <div class="pane shut" role="dialog" aria-label="Colour of line 7"><div class="well" role="slider" tabindex="0" aria-label="Colour" aria-valuemin="0" aria-valuemax="359"><div class="bead"></div></div><input type="range" min="25" max="90" value="70" aria-label="Brightness"></div></div></div></div>
-<script type="module">
+<script type="module" async>
 // The colour is always kept inside what a plain screen can show, so the sum below is the sum of what is seen.
 const rgb = (L, C, H) => { const h = H * Math.PI / 180, a = C * Math.cos(h), b = C * Math.sin(h), l = (L + .3963 * a + .2158 * b) ** 3, m = (L - .1056 * a - .0639 * b) ** 3, s = (L - .0895 * a - 1.2915 * b) ** 3; return [4.0767 * l - 3.3077 * m + .231 * s, -1.2685 * l + 2.6098 * m - .3413 * s, -.0042 * l - .7034 * m + 1.7076 * s]; }, inside = (c) => c.every((x) => x > -.002 && x < 1.002);
 const hold = (L, C, H) => { while (C > .002 && !inside(rgb(L, C, H))) C -= .002; return C; }, ratio = (L, C, H) => { const [r, g, b] = rgb(L, C, H); return 1.05 / (.2126 * r + .7152 * g + .0722 * b + .05); }, MAX = .23;

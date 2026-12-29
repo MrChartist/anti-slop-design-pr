@@ -29,7 +29,7 @@ scene: a grey metal panel with a rubber key, a key cap, a pane of glass and a st
   <li><button type="button" class="key pane" aria-label="Press glass"><i class="shade"></i><i class="lamp"></i><i class="top"></i><i class="glint"></i></button><p><b>Glass</b>Hardly moves, the light does</p></li>
   <li><button type="button" class="key dome" aria-label="Press steel dome"><i class="shade"></i><i class="top"></i><i class="out"></i><i class="dent"></i></button><p><b>Steel dome</b>Holds, then snaps through</p></li></ul>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-mpress')) {
   /* stiff and drag, down and up: rubber is slower to come back than to go in; the dome moves a third of its way, then falls */
   const kinds = { rubber: { k: [420, 90], c: [34, 15] }, cap: { k: [2600, 1500], c: [88, 42] }, pane: { k: [900, 420], c: [54, 28] }, dome: { k: [520, 520], c: [44, 44], snap: true } }, calm = matchMedia('(prefers-reduced-motion:reduce)'), keys = [...s.querySelectorAll('.key')].map((e) => ({ e, ...kinds[e.classList[1]], x: 0, v: 0, on: 0, min: 0 })); let raf = 0, last = 0;

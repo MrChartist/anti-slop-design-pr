@@ -41,7 +41,7 @@ keys: Space or Enter on the big button plays and stops, arrows on the wave go on
     <div class="sp" role="group" aria-label="Speed"><button type="button" aria-pressed="true" data-v="1" aria-label="Normal speed">1×</button><button type="button" aria-pressed="false" data-v="1.5" aria-label="One and a half times as fast">1.5×</button><button type="button" aria-pressed="false" data-v="2" aria-label="Twice as fast">2×</button></div></div>
   <p class="sr" role="status"></p>
 </div></section>
-<script type="module">
+<script type="module" async>
 const RATE = 16000, FORM = { a: [760, 1250], e: [540, 1850], i: [320, 2250], o: [500, 900], u: [350, 850], y: [340, 2050] };
 /* A made voice: every syllable is a hum through two mouths’ worth of resonance, with a little breath for the consonant before it. Made faster it is spoken faster, not higher. */
 const speak = (text, speed) => {

@@ -31,7 +31,7 @@ picture: red-chair.webp, the chair you will sit in
 </style>
 <!-- PEOPLE: name, what they are good at, then the week, Sunday first: hours, or nothing for a free day. One list is all there is to keep. -->
 <div class="c-duty"><div class="w"><div class="see"><img src="pictures/red-chair.webp" alt="A high red armchair with a patterned cushion, waiting"><h3></h3></div><div class="on"><ul></ul><fieldset aria-label="Day"></fieldset></div></div></div>
-<script type="module">
+<script type="module" async>
 const PEOPLE = [['Ruth', 'cuts and colour', '||9-17|9-17|11-19|9-17|'], ['Omar', 'beards, short hair', '||9-13||11-19|9-17|9-15'], ['Ines', 'long hair, weddings', '||||11-19|11-19|9-15'], ['Tom', 'learning, half price', '||13-17|13-17|13-17||9-15']];
 for (const [k, r] of [...document.querySelectorAll('.c-duty')].entries()) {
   const ul = r.querySelector('ul'), h = r.querySelector('h3'), set = r.querySelector('fieldset'), lang = document.documentElement.lang || undefined, week = PEOPLE.map((p) => p[2].split('|').map((x) => x && x.split('-').map(Number)));

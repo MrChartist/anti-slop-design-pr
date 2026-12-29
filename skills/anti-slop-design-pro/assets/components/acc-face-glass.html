@@ -35,7 +35,7 @@ picture: the person's own, blurred in the page until they are in. On your page, 
 <button class="disc" type="button"><span>Come in</span></button>
 <div class="t"><p role="status">One press, and your phone or key says it is you. No password.</p><div class="row"><button class="stop" type="button" hidden>Stop</button><button class="oth" type="button" aria-expanded="false">Another way</button></div><div class="row ways" hidden><button type="button">Send me a code</button><button type="button">Ask my other phone</button><button type="button">I have lost them all</button></div></div>
 <div class="hi"><div><h2 tabindex="-1"></h2><p>Your 1,204 pictures are here. A sample: nothing was sent.</p></div><button class="out" type="button">Sign out</button></div></div></section>
-<script type="module">
+<script type="module" async>
 const WAYS = ['We would send six figures to the email you gave us. They work for ten minutes.', 'Your other phone would light up and ask. Press yes on it, and you are in here.', 'Then a person helps you, and it takes a day. That is slow on purpose: it keeps others out.'];
 for (const s of document.querySelectorAll('.c-acc-face-glass')) {
   const $ = (q) => s.querySelector(q), p = $('.t p'), disc = $('.disc'), ways = $('.ways'), oth = $('.oth'); let wait = 0; $('.hi').inert = true;

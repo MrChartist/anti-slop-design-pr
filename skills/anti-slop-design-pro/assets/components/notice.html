@@ -60,7 +60,7 @@ keys: Tab to the action, then to Close; after closing, focus goes to the next th
   <p class="again">Sample messages. <button type="button">Bring them all back</button></p>
   <span role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
 </section>
-<script type="module">
+<script type="module" async>
 // One set of marks; the kind of message picks which shows. Each has its own outline, so colour is never the only sign.
 const marks = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M12 1a11 11 0 1 0 .01 0Z"/><path class="i hit" d="M10.500 5.500h3v3h-3zM10.500 10.500h3v8h-3z"/><path class="c" d="M12 1L24 22H0Z"/><path class="c hit" d="M10.700 8.500h2.600l-.4 6.500h-1.800zM10.600 16.500h2.800v2.800h-2.800z"/><path class="w" d="M7.500 1h9L23 7.500v9L16.500 23h-9L1 16.500v-9Z"/><path class="w hit" d="M10.500 5.500h3l-.4 8h-2.200zM10.500 15.500h3v3h-3z"/><path class="d" d="M1 13L4 9.500 9.500 15 20 3.500 23 6.500 9.500 21Z"/></svg>';
 for (const root of document.querySelectorAll('.c-note')) {

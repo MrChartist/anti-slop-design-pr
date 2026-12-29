@@ -55,7 +55,7 @@ picture: sea-1.webp, or anything with fine lines in it; where a browser cannot b
   <div class="g pill" tabindex="0" role="group" aria-label="Glass pill, arrows move it"><div class="in"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>North beach</div></div>
   <div class="g disc" tabindex="0" role="group" aria-label="Round glass, arrows move it"><div class="in"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3 0 3 2 6 2s3-2 6-2 3 2 6 2M3 15c3 0 3 2 6 2s3-2 6-2 3 2 6 2"/></svg></div></div>
   <div class="foot"><output class="d" for="glass-thick-set-t">7 mm</output><input type="range" id="glass-thick-set-t" min="0" max="100" value="72" aria-label="Thickness of the glass"><p role="status">A table top. The edge begins to pull the foam round. 17.5 kg a square metre.</p></div></section>
-<script type="module">
+<script type="module" async>
 /* Glass weighs 2.5 kg a square metre for every millimetre. The slider runs finer where glass is thin. */
 const SAY = [[.6, 'A film. It holds a colour and hardly an edge; put it where the picture is calm.'], [3, 'Window glass. A bright rim, and almost no bend.'], [9, 'A table top. The edge begins to pull the foam round.'], [20, 'A shelf. It has a side now, and its own shade of green.'], [99, 'A block. The rim turns the sea over, so one such piece on a page is enough.']];
 let own = 0; const NS = 'http://www.w3.org/2000/svg';

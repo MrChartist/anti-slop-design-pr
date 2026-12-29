@@ -50,7 +50,7 @@ picture: of the thing they write about
       <form><textarea rows="1" maxlength="1000" placeholder="Write to the desk" aria-label="Write to the desk"></textarea><button class="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.500M6 11.500l6-6 6 6"/></svg></button></form></div>
     <p class="sr" role="status"></p></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // who (1 is you), minutes ago, words, picture, answers line number …
 const SAID = [[1, 64, 'Good evening. I left a brown bag on the 17:40, third carriage I think.'], [0, 61, 'Good evening. Something came in from that train.'], [0, 61, 'Is it this one?', 'pictures/made-7.webp'], [1, 58, 'That is it! The buckle on the left is bent.'], [0, 57, 'It is, yes.', null, 3], [0, 57, 'We keep it for thirty days. The desk is open from seven to nine in the evening too.'], [1, 9, 'There should be a green notebook in it. Could you look?'], [0, 6, 'There is. Two pens as well, and a sandwich we should talk about.', null, 6]];
 // What the other side says back in this example. With real people: call `add` when a line comes in, `mark` when yours is read.

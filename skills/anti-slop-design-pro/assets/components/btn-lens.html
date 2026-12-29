@@ -27,7 +27,7 @@ picture: two views of one place; the first full of small detail, seen from above
   <button type="button"><canvas aria-hidden="true"></canvas><span>Go down there</span></button>
   <p role="status">You are 200 metres above it.</p>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-lens')) {
   const b = s.querySelector('button'), c = s.querySelector('canvas'), x = c.getContext('2d'), [hi, lo] = s.querySelectorAll('img'), word = b.querySelector('span'), say = s.querySelector('p'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   const at = { x: 0, y: 0, z: 0 }, v = { x: 0, y: 0, z: 0 }, to = { x: 0, y: 0, z: 0 }; let W, H, w, h, r, d, raf = 0, last = 0, seen = true;

@@ -51,7 +51,7 @@ keys: arrows on the time track, Tab to the seats, Enter sets the last one, Enter
     <div class="do"><button class="k" type="button">Copy the link <span>example.com/in/boat</span></button><button class="g" type="button">Let a sample guest in</button><p role="status"></p></div>
   </div>
 </div></section>
-<script type="module">
+<script type="module" async>
 const N = ['Nobody', 'One person', 'Two people', 'Three people', 'Four people', 'Five people', 'Six people', 'Seven people', 'Eight people', 'Nine people', 'Ten people', 'Eleven people', 'Twelve people'], HOURS = [1, 24, 72, 168, 0], LONG = ['one hour', 'a day', 'three days', 'a week', 'until you shut it'], GUESTS = ['Ru', 'Ot', 'Pi', 'Bo', 'Ka', 'Lu', 'Em', 'Jo', 'An', 'Si', 'Mo', 'Vi'];
 for (const s of document.querySelectorAll('.c-soc-invite')) {
   const $ = (q) => s.querySelector(q), h = $('h2'), seats = $('.seats'), time = $('input'), say = $('[role=status]'), guest = $('.g'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let max = 6, used = 0, made = new Date(), was = [];

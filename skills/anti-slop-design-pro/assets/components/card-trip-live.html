@@ -43,7 +43,7 @@ picture: four of your own, one a stage; the third should be wide, it runs past t
   <div class="say" role="status"><h2></h2><p class="do"><b></b><span></span></p></div>
   <div class="line"><div class="bar"><i></i><i></i><i></i><i></i><u></u><input type="range" min="0" step="1" value="0" aria-label="Look ahead along the journey"></div><div class="st" aria-hidden="true"><span>Home</span><span>Station</span><span>Train</span><span>There</span></div><button type="button">Now</button></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // Minutes from now: at home until 32, at the station until the train goes at 50, 96 on board, then nine on foot.
 const HOME = 32, GO = 50, RIDE = 96, WALK = 9, OFF = GO + RIDE, END = OFF + WALK, ENDS = [HOME, GO, OFF, END];
 for (const s of document.querySelectorAll('.c-card-trip-live')) {

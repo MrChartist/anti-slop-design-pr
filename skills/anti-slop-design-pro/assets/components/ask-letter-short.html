@@ -28,7 +28,7 @@ keys: Tab to a word, arrows change it on the spot, Enter opens all the choices, 
   <p class="text"><span>Dear baker,</span><span>please keep <span class="slot" data-w="0"></span> <span class="slot" data-w="1"></span> <span class="many">loaves</span> for me every <span class="slot" data-w="2"></span>. I come by before noon. Thank you.</span></p>
   <div class="foot"><button class="go" type="button"></button><p role="status">You pay at the counter. Write again and it stops.</p></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // Each word: what may stand there, and what a loaf of it costs. The first number is where it starts.
 const SLOTS = [['How many', 1, [['one'], ['two'], ['three'], ['four']]], ['Which bread', 0, [['rye', 5.2], ['white', 3.8], ['walnut', 6.4], ['olive', 5.9]]], ['Which day', 3, [['Tuesday'], ['Wednesday'], ['Thursday'], ['Friday'], ['Saturday']]]];
 const euro = (n) => `€${n.toFixed(2)}`;

@@ -51,7 +51,7 @@ picture: your own, taken in daylight; the night is laid over it
     <span role="status" hidden></span>
   </div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // SUN is when the sun comes over the ridge, in minutes; work it out for your own place and day.
 const SUN = 432, clock = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
 for (const s of document.querySelectorAll('.c-ask-glass')) {

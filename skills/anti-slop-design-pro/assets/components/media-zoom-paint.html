@@ -41,7 +41,7 @@ picture: one, 1800 wide or more, with its title and maker from the credits; list
   <div class="map"><div class="sheet"><img src="pictures/syndics.webp" alt="" draggable="false"><i class="here"></i></div><span role="status"></span></div>
   <div class="hand"><button class="face" type="button">Next face</button><div style="display:flex"><button class="less" type="button" aria-label="Step back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button class="more" type="button" aria-label="Go closer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
 </section>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-media-zoom-paint')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const FACES = [[.093, .395], [.318, .315], [.42, .455], [.528, .315], [.583, .47], [.808, .4]], IW = 1800, IH = 1000, MAX = 5;

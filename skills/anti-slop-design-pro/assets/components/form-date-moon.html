@@ -43,7 +43,7 @@ picture: place-8, a white mountain over dark forest, brighter the more moon ther
   <div class="tonight"><canvas class="big" width="560" height="560" aria-hidden="true"></canvas><h2 id="form-date-moon-h">Which night shall we walk?</h2><p role="status"></p><button class="go">Keep this night</button></div>
   <fieldset class="cal"><legend class="sr">Night</legend><div class="top"><b></b><button type="button" class="step" aria-label="Month before"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button><button type="button" class="step" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button></div><div class="days"></div><div class="key"><span><svg viewBox="0 0 30 18"><path d="M8 17a6 6 0 0 1-.6-12A8 8 0 0 1 22 6a5.6 5.6 0 0 1 0 11z"/></svg>Cloud expected</span><span><i></i>Taken</span></div></fieldset>
 </form></section>
-<script type="module">
+<script type="module" async>
 const R = Math.PI / 180, S = (x) => Math.sin(x * R), mod = (a, n) => ((a % n) + n) % n, calm = matchMedia('(prefers-reduced-motion:reduce)');
 // The angle from sun to moon, largest terms only (Meeus), at ten in the evening: right to about a degree.
 const age = (t) => { const d = (t - Date.UTC(2000, 0, 1, 12)) / 864e5, L = 218.316 + 13.176396 * d, M = 134.963 + 13.064993 * d, D = 297.85 + 12.190749 * d, N = 357.529 + .98560028 * d, F = 93.272 + 13.22935 * d; return mod(L + 6.289 * S(M) + 1.274 * S(2 * D - M) + .658 * S(2 * D) + .214 * S(2 * M) - .186 * S(N) - .114 * S(2 * F) - (280.466 + .98564736 * d + 1.915 * S(N)), 360); };

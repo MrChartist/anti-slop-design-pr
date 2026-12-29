@@ -31,7 +31,7 @@ scene: chips are cut from the place where they lie and the number of the floor, 
   <div class="floor" tabindex="0" role="group" aria-label="The floor. Arrow keys walk over it"><canvas aria-hidden="true"></canvas></div>
   <div class="slab"><h2>It never says it twice</h2><p>Chips of stone in lime, poured for one room. You have walked <b>0.0 m</b> over it and nothing has come back.</p><div class="row"><label class="no">Floor <input inputmode="numeric" maxlength="4" value="4127" aria-label="Number of the floor"><button type="button" class="so" aria-label="Pour another floor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6.600M20 4.500V11h-6.500"/></svg></button></label><button type="button" class="go">Send me a piece</button></div></div><span class="vh" role="status"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const rgb = (s, names) => { const g = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), i = s.appendChild(document.createElement('i')), l = names.map((n) => { i.style.color = `var(${n})`; g.fillStyle = getComputedStyle(i).color; g.fillRect(0, 0, 1, 1); return [...g.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255); }); i.remove(); return l.flat(); };
 for (const s of document.querySelectorAll('.c-ground-terrazzo')) {

@@ -29,7 +29,7 @@ keys: a spin button: up and down one, Page keys five, Home and End
   <button type="button" class="more" tabindex="-1" aria-label="One more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12h15M12 4.500v15"/></svg></button>
   <p class="sum" role="status"></p>
 </div></section>
-<script type="module">
+<script type="module" async>
 const MIN = 1, MAX = 24, PRICE = 4.2;
 for (const s of document.querySelectorAll('.c-ctl-stepper-soft')) {
   const wheel = s.querySelector('.wheel'), less = s.querySelector('.less'), more = s.querySelector('.more'), sum = s.querySelector('.sum'), calm = matchMedia('(prefers-reduced-motion:reduce)'), S = Array.from({ length: 3 }, () => wheel.appendChild(Object.assign(document.createElement('span'), { ariaHidden: 'true' })));

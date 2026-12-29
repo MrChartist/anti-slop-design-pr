@@ -37,7 +37,7 @@ picture: one for each card; for words on it, one that is quiet at the bottom
   <li class="under" style="--p:36% 50%"><div class="pic"><img src="pictures/place-2.webp" alt="Two people walking along the foot of a tall dune, long shadows"></div><div class="w"><h3><a class="all" href="https://example.com/days/sand">A morning on the sand</a></h3><p>Nine kilometres, most of them flat</p></div></li>
   <li class="up" style="--p:58% 50%"><div class="pic"><img src="pictures/place-17.webp" alt="A road winding down a brown valley towards water"></div><div class="w"><h3><button type="button" aria-expanded="false" aria-controls="card-picture-m">Down to the water</button></h3><div class="more" id="card-picture-m"><p>Eleven bends and no house until the last one. The bus takes you back up at six, if you wave.</p><a class="go" href="https://example.com/days/water">Go on Saturday</a></div></div></li>
 </ul></section>
-<script type="module">
+<script type="module" async>
 for (const [n, s] of [...document.querySelectorAll('.c-card-picture')].entries()) for (const up of s.querySelectorAll('.up')) {
   const b = up.querySelector('button'), more = up.querySelector('.more'); if (n) { more.id += n; b.setAttribute('aria-controls', more.id); } let by = '', quiet = false;
   const open = (v) => { up.classList.toggle('open', v); b.setAttribute('aria-expanded', v); };

@@ -45,7 +45,7 @@ scene: cotton paper on dark red cloth, one lamp
   </div>
   <p class="note" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-card-letterpress')) {
   const $ = (q) => s.querySelector(q), card = $('.card'), front = $('.front'), flap = $('.flap'), back = $('.back'), corner = $('.corner'), lamp = s.querySelector('fePointLight'), calm = matchMedia('(prefers-reduced-motion:reduce)'), note = $('.note');
   $('.sun').innerHTML = '<circle cx="50" cy="50" r="17"/>' + Array.from({ length: 12 }, (_, i) => `<path d="M50 ${i % 2 ? 25 : 23}V${i % 2 ? 15 : 7}" transform="rotate(${i * 30} 50 50)"/>`).join('');

@@ -47,7 +47,7 @@ picture: vase.webp, a glass vase cut out; a second, brighter copy shows only whe
   <div class="row"><button type="button" class="go" aria-pressed="false">Save me a stool</button><div class="hour"><output></output><input type="range" min="960" max="1230" step="5" aria-label="Hour of the day"><button type="button" class="back2" hidden>By the hour</button></div></div>
   <div class="rod" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Rod of the blind: turns the slats" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="vh" role="status"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-ground-venetian')) {
   const q = (x) => s.querySelector(x), rod = q('.rod'), hour = q('input'), back = q('.back2'), say = q('[role=status]'), go = q('.go'); let a = .6, own = false;
   // The lower the sun, the further people turn the slats against it, until dusk opens them again

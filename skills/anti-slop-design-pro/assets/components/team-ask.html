@@ -43,7 +43,7 @@ picture: six portraits of people at work, 1942 and 1943
   </fieldset>
   <div class="to"><label for="team-ask-t">Your question</label><textarea id="team-ask-t" rows="1" required maxlength="1500"></textarea><button class="go">Send it</button></div><p role="status"></p>
 </form></div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-askwho')) {
   const $ = (s) => r.querySelector(s), t = $('textarea'), say = $('[role=status]'), go = $('.go'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let hint = '';
   const to = (l, first) => { const who = l.querySelector('input').value; $('.to label').textContent = `To ${who}`; go.textContent = `Ask ${who}`; say.textContent = 'They answer themselves, by the next working day.';

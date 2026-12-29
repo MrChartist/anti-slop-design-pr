@@ -40,7 +40,7 @@ picture: place-2.webp, wide, with two small walkers one can lose. Where they are
   <div class="fr" tabindex="0" role="group" aria-label="The frame, arrows move it"><img src="pictures/place-2.webp" alt=""></div>
   <div class="top"><h2 id="soc-share-frame-h" role="status"></h2><p></p></div>
   <div class="dock"><fieldset aria-label="Shape"><label><i></i><input type="radio" name="soc-share-frame-r" value="0" checked><span>Square</span></label><label><i></i><input type="radio" name="soc-share-frame-r" value="1"><span>Tall</span></label><label><i></i><input type="radio" name="soc-share-frame-r" value="2"><span>Wide</span></label></fieldset><button class="go" type="button" aria-pressed="false">As they get it</button></div></section>
-<script type="module">
+<script type="module" async>
 const SHAPE = [1, 4 / 5, 16 / 9], WALK = [.285, .765, .345, .865]; let own = 0;
 for (const s of document.querySelectorAll('.c-soc-share-frame')) {
   const $ = (q) => s.querySelector(q), bg = $('.bg'), fr = $('.fr'), im = fr.firstChild, h = $('h2'), p = $('.top p'), go = $('.go'), R = [...s.querySelectorAll('input')], calm = matchMedia('(prefers-reduced-motion:reduce)'); own++; for (const r of R) r.name += own; R[0].checked = true;

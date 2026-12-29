@@ -45,7 +45,7 @@ picture: a night with a light in it; dark enough by itself that white words need
     <form novalidate><label for="acc-lost-p">New password</label><input id="acc-lost-p" type="password" autocomplete="new-password"><span class="err" role="status"></span><button>Keep this one</button><button type="button" class="quiet show" aria-pressed="false">Show what I type</button></form></div>
   <div class="step" data-s="done" hidden><h2 tabindex="-1">You are back in</h2><p>Other devices are signed out, to be safe. A sample: nothing was changed.</p><form><button>Start over</button></form></div>
 </div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-acc-lost')) {
   const $ = (s) => r.querySelector(s), steps = [...r.querySelectorAll('.step')], six = $('.six'), mail = $('[type=email]'), pw = $('[type=password]'), CODE = '482915';
   six.insertAdjacentHTML('beforeend', Array.from({ length: 6 }, (_, i) => `<input inputmode="numeric" pattern="[0-9]*" autocomplete="${i ? 'off' : 'one-time-code'}" aria-label="Figure ${i + 1} of 6">`).join(''));

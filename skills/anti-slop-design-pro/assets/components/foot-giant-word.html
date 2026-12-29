@@ -38,7 +38,7 @@ picture: place-11.webp, an even picture, full of colour from edge to edge
     <nav aria-label="Reach us"><a href="tel:01632960119">01632 960 119</a><a href="#/dying">Mine is dying</a><a href="#/privacy">Privacy</a><p class="fine" style="line-height:44px"></p></nav></div>
   <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
 </div></footer>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-foot-giant-word')) {
   const $ = (q) => s.querySelector(q), box = $('.in'), word = $('.word'), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   $('.fine').textContent = `© ${new Date().getFullYear()} Maple Yard`;

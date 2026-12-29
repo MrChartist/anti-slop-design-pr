@@ -43,7 +43,7 @@ picture: one for each choice, upright, all of one kind
   <fieldset aria-labelledby="soc-vote-h"></fieldset>
   <div class="foot"><button class="give" type="button" aria-disabled="true">Give my vote</button><button class="peek" type="button">Only look</button><p role="status"></p></div>
 </section>
-<script type="module">
+<script type="module" async>
 // name, picture, what it shows, where to look on a phone, votes of the others
 const JAM = [['Peach', 'pictures/plate-4.webp', 'Three peaches with blossom and leaves', '46%', 14], ['Plum', 'pictures/plate-7.webp', 'Plums on the branch, blue and yellow', '32%', 9], ['Cherry', 'pictures/plate-13.webp', 'Black and red cherries on two branches', '70%', 15]], MEMBERS = 112, ENDS = 2;
 for (const [n, s] of [...document.querySelectorAll('.c-soc-vote')].entries()) {

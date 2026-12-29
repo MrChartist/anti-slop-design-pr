@@ -29,7 +29,7 @@ picture: sky-1.webp. The readings are samples; the clock times are counted from 
   <article data-n="bus"><button type="button" class="face" aria-expanded="false"><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="13.500"/><path class="hand" d="M19 19V9.500"/><path d="M19 19h5.500"/></svg><span></span></button><div class="in"><p></p><button type="button"></button></div></article>
   <article data-n="door"><button type="button" class="face" aria-expanded="false"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M5.500 32.500h27M10.500 32.500V7.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v25"/><path class="leaf" d="M11.500 6h15.500v26.500H11.500z"/></svg><span></span></button><div class="in"><p></p><button type="button"></button></div></article>
 </section>
-<script type="module">
+<script type="module" async>
 const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
 for (const s of document.querySelectorAll('.c-tiny-living-chips')) {
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, start = Date.now(), chips = [...s.querySelectorAll('article')].map((e) => ({ e, n: e.dataset.n, face: e.querySelector('.face'), tag: e.querySelector('.face span'), p: e.querySelector('.in p'), b: e.querySelector('.in button'), at: null, v: [0, 0, 0, 0], to: [0, 0, 0, 0] })), it = Object.fromEntries(chips.map((c) => [c.n, c])); let open = null, save = false, told = false, call = false, shut = false;

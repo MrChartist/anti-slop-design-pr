@@ -44,7 +44,7 @@ picture: what is being bought, from above, so that each thing on it can carry it
     <div class="sum"><p class="hint"></p><div class="bar" aria-hidden="true"><i></i></div><dl><dt>Bread</dt><dd class="b"></dd><dt>Brought by bicycle</dt><dd class="s"></dd></dl><p class="all"><span>With tax</span><b></b></p><button class="go" type="button"></button></div></div>
   <span role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
 </section>
-<script type="module">
+<script type="module" async>
 // name, what it is, cents for one, how many, where it lies on the picture. Bringing it costs SEND until the bread comes to FREE.
 const THINGS = [['Butter roll', 'Baked at six', 140, 4, '15%', '46%'], ['Long loaf', 'Flour, water, salt, two days', 380, 1, '54.500%', '27%'], ['Seeded corner', 'Rye with sunflower and flax', 520, 1, '83%', '24%']], SEND = 350, FREE = 2000;
 for (const s of document.querySelectorAll('.c-shop-basket')) {

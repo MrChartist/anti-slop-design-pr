@@ -36,7 +36,7 @@ picture: your own, one wide one behind
   <button class="pill" type="button" aria-expanded="false" aria-controls="drop-date-soft-p"><b></b><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.500 6 6 6-6"/></svg></button>
   <div class="panel" id="drop-date-soft-p" role="dialog" aria-label="When to come and when to go" inert><button class="turn" type="button" aria-label="A month back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg></button><button class="turn fwd" type="button" aria-label="A month on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button><div class="months"></div><div class="foot"><p role="status"></p><button class="keep" type="button">Keep these</button></div></div>
 </div>
-<script type="module">
+<script type="module" async>
 const DAY = 864e5, NIGHT = 84, f = (o) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...o }), F = { month: f({ month: 'long', year: 'numeric' }), long: f({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), short: f({ weekday: 'short', day: 'numeric', month: 'short' }), bare: f({ weekday: 'short', day: 'numeric' }), full: f({ weekday: 'long', day: 'numeric', month: 'long' }) };
 for (const s of document.querySelectorAll('.c-drop-date-soft')) {
   const $ = (q) => s.querySelector(q), pill = $('.pill'), panel = $('.panel'), months = $('.months'), [prev, fwd] = s.querySelectorAll('.turn'), n = new Date(), today = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());

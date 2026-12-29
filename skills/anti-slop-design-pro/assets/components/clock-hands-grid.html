@@ -23,7 +23,7 @@ keys: one button: each clock shows its own city, or all of them draw the time ag
 @media (prefers-reduced-motion:reduce){.c-clock-hands-grid *{transition:none!important}}
 </style>
 <section class="c-clock-hands-grid" aria-label="Clock of clocks"><div class="in"><div class="all" role="timer"></div><div class="foot"><p></p><button type="button" aria-pressed="false">Show 24 cities</button></div></div></section>
-<script type="module">
+<script type="module" async>
 // Two hands a clock, six clocks a figure. u r d l: where a hand points; two of the same lie on each other; - is at rest.
 const FIG = ['rd ld ud ud ur ul', '-- dd -- ud -- uu', 'rr ld rd ul ur ll', 'rr ld rr ul rr ul', 'dd dd ur ud -- uu', 'rd ll ur ld rr ul', 'rd ll ud ld ur ul', 'rr ld -- ud -- uu', 'rd ld ur ul ur ul', 'rd ld ur ud rr ul'].map((s) => s.split(' ')), DEG = { u: 0, r: 90, d: 180, l: 270, '-': 225 };
 const CITY = 'Pacific/Honolulu America/Anchorage America/Los_Angeles America/Denver America/Chicago America/New_York America/Halifax America/Sao_Paulo Atlantic/South_Georgia Atlantic/Azores Europe/Lisbon Europe/Paris Africa/Cairo Africa/Nairobi Asia/Dubai Asia/Karachi Asia/Kolkata Asia/Dhaka Asia/Bangkok Asia/Singapore Asia/Tokyo Australia/Sydney Pacific/Noumea Pacific/Auckland'.split(' ');

@@ -37,7 +37,7 @@ picture: your own, close and full of detail, one for each place
   <nav aria-label="Main"><span class="pane"></span><ul></ul></nav>
   <div class="lens" aria-hidden="true"><div class="in"><div class="copy"><div class="view"></div><div class="big"><ul></ul></div></div></div></div>
 </div>
-<script type="module">
+<script type="module" async>
 const PLACES = [['Leaves', 'Every pleat has a job: rain runs down it to the root.', 'pictures/green-2.webp'], ['Poppies', 'The dark crown in the middle is what the bees come for.', 'pictures/poppy-close.webp'], ['Petals', 'One flower is a few hundred, standing in a spiral.', 'pictures/green-4.webp'], ['Trees', 'In October the wood is best from above.', 'pictures/place-11.webp']];
 for (const s of document.querySelectorAll('.c-nav-lens')) {
   const $ = (q) => s.querySelector(q), nav = $('nav'), lens = $('.lens'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 0, x = null, v = 0, raf = 0, last = 0, held = null;

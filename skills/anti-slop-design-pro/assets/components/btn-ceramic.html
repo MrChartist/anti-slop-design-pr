@@ -33,7 +33,7 @@ scene: a bathroom wall of hand made tiles, drawn
   <div class="tile words"><h2 id="btn-ceramic-h">Bare feet at seven</h2><p role="status">The bathroom is cold.</p></div>
   <button class="tile go" type="button" aria-pressed="false" aria-label="Warm the bathroom"><b aria-hidden="true">16°</b><span aria-hidden="true">Warm it</span></button>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-ceramic')) {
   s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
   const $ = (q) => s.querySelector(q), b = $('.go'), words = $('.words'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let deg = 16, count, far = 1;

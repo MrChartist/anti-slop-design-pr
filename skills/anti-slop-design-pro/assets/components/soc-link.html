@@ -49,7 +49,7 @@ picture: of the thing they are let into
     <div class="link"><output tabindex="0" role="button"></output><button type="button" aria-label="Copy the link"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="leaf"><rect x="8.500" y="8.500" width="12" height="12" rx="3"/><path d="M15.500 5.500v-.200A2.300 2.300 0 0 0 13.200 3H5.800A2.300 2.300 0 0 0 3.500 5.300v7.400A2.300 2.300 0 0 0 5.800 15"/></g><path class="tick" pathLength="1" d="M5 12.500l4.500 4.500L19 7.500"/></svg><span class="w"><span>Copy</span><span>Copied</span></span></button></div>
     <label class="try">Paste here to see that you have it<input type="text" autocomplete="off" spellcheck="false" placeholder="Nothing pasted yet"></label><p role="status"></p></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 const LINKS = [['https://example.com/hut/calendar?see=7fq2-m4xk-90tb', 'They see which nights are free and nothing else. You can shut this link at any time.'], ['https://example.com/hut/calendar?book=c81w-p3vd-55ra', 'They can take nights in your name. Give this one only to people with a key.']];
 // A QR code, whole: bytes, error correction M, up to 106 characters. It follows the standard step by step, so any camera reads it.
 const SIZE = [[16, 10, 1], [28, 16, 1], [44, 26, 1], [64, 18, 2], [86, 24, 2], [108, 16, 4]], EXP = [], LOG = []; for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x > 255) x ^= 285; }

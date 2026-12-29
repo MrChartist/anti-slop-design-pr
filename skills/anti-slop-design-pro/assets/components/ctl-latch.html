@@ -49,7 +49,7 @@ picture: a cove with green water, seen past the edge of the door
     <span class="cover"></span></div>
   <div class="say"><h2 id="ctl-latch-h">The boat shed</h2></div><p role="status">Open. Push the bolt all the way home.</p>
 </section>
-<script type="module">
+<script type="module" async>
 const calm = matchMedia('(prefers-reduced-motion:reduce)'), clip = (v, a, b) => Math.max(a, Math.min(b, v));
 for (const s of document.querySelectorAll('.c-ctl-latch')) {
   const $ = (q) => s.querySelector(q), grab = $('label'), key = $('input'), door = $('.door'), say = $('p');

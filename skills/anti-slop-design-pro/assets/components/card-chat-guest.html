@@ -44,7 +44,7 @@ scene: a large paper face on yellow
     <fieldset><legend>Where do you get your bread?</legend><div class="pick"><button type="button" data-r="Quay Lane it is. I will be there at eight.">Quay Lane</button><button type="button" data-r="The market, then. I need carrots anyway.">The market</button><button type="button" data-r="You bake? I am moving in with you.">I bake it</button></div></fieldset>
     <p class="say" role="status">New on the second floor since Friday.</p></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-card-chat-guest')) {
   const $ = (q) => s.querySelector(q), svg = $('.face'), input = $('input'), say = $('.say'), look = $('.look'), body = $('.body'), rim = $('.rim'), calm = matchMedia('(prefers-reduced-motion:reduce)'), WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'];
   // The rules: a bump for each letter, a freckle for each vowel, the colour from the first letter, the eyes from the last.

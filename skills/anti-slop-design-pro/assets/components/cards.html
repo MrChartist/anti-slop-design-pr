@@ -50,7 +50,7 @@ picture: each thing cut out; give its width in decimetres and all are shown to o
   <li class="out"><img style="--m:2.6" src="pictures/thing-6.webp" alt="A steel helmet with a pointed visor">
     <h3><a href="#/props/helmet">Helmet</a></h3><p>Heavier than the actor thinks<b>Out now, back Thursday</b></p><button type="button" aria-pressed="false">Save<span> Helmet</span></button></li>
 </ul></div>
-<script type="module">
+<script type="module" async>
 for (const c of document.querySelectorAll('.c-card')) c.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   b.ariaPressed = String(b.ariaPressed !== 'true'); b.dispatchEvent(new CustomEvent('save', { bubbles: true, detail: b.ariaPressed === 'true' }));

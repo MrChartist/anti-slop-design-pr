@@ -24,7 +24,7 @@ keys: nothing to press; read as plain time, never announced
 @media (prefers-reduced-motion:reduce){.c-dig .full,.c-dig .layer>span>*{transition:none}}
 </style>
 <div class="c-dig"><div class="wall"><time class="t"><span class="layer low"></span><span class="layer full" aria-hidden="true"></span></time><p><span data-day></span><span data-left></span></p></div></div>
-<script type="module">
+<script type="module" async>
 const two = (n) => String(n).padStart(2, '0'), calm = matchMedia('(prefers-reduced-motion:reduce)');
 for (const r of document.querySelectorAll('.c-dig')) {
   const t = r.querySelector('.t'), layers = [...r.querySelectorAll('.layer')]; let was = '';

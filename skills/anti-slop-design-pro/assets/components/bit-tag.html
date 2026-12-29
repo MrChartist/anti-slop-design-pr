@@ -34,7 +34,7 @@ keys: type and press Enter to add; each tag's cross is a button, and Backspace i
   <div class="text"><h2>The one by the gate</h2><p>Came up on its own in May. Tag it so it can be found again next spring.</p>
     <ul aria-label="Tags"></ul><input aria-label="A new tag" placeholder="Add a tag, then Enter" maxlength="24" autocomplete="off" enterkeyhint="done"><p class="say" role="status"></p></div>
 </div></article>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-bit-tag')) {
   const ul = r.querySelector('ul'), q = r.querySelector('input'), say = r.querySelector('.say'), cap = r.querySelector('figcaption');
   const names = () => [...ul.children].map((li) => li.textContent), mirror = () => cap.replaceChildren(...names().slice(0, 4).map((n) => Object.assign(document.createElement('span'), { textContent: n })));

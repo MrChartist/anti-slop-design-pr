@@ -38,7 +38,7 @@ picture: one, with light and dark in it. Both sides are made from it with filter
     <p class="tag a">Raw</p><p class="tag z">Finished</p><div class="rod" tabindex="0" role="slider" aria-label="From raw to finished" aria-valuemin="0" aria-valuemax="100"><img src="pictures/place-10.webp" alt="" draggable="false"></div><span class="hold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
   <div class="f"><div><h2 id="card-before-after-h">Five steps, nothing added</h2><p role="status"></p></div><div class="k" role="group" aria-label="Settings on the finished side"></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // Each setting: its name, what the screen says, the filter it moves, that filter raw and finished. The last one is the darkened edge.
 const SET = [['Light', '+18', 'brightness', .86, 1.04], ['Contrast', '+34', 'contrast', .66, 1.02], ['Colour', '+52', 'saturate', .4, 1.06], ['Warmth', '−9', 'sepia', .2, 0], ['Edges', '−40', '', 0, 1]], NUM = ['no', 'one', 'two', 'three', 'four', 'all five'];
 /* It waits until it has a size, so it may start in a closed tab or window. */

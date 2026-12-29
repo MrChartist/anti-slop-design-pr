@@ -497,6 +497,7 @@ function moving() {
   return [...new Set((document.getAnimations?.() || []).filter((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations === Infinity && a.effect.target && !/spin|load|progress|busy/i.test(`${a.animationName || ''} ${a.effect.target.className?.baseVal ?? a.effect.target.className}`) && a.effect.getKeyframes().some((k) => Object.keys(k).some((p) => travel.test(p)))).map((a) => `${a.effect.target.tagName.toLowerCase()} (${a.animationName || a.id || 'script'})`))];
 }
 /** Tabs through the first controls and compares each with and without focus. Identical pictures mean a keyboard user is lost. */
+const dress = (page) => page.evaluate(() => { let e = window.__at; if (!e.isConnected || !e.checkVisibility()) return null; const out = []; for (let k = 0; e && k < 5 && e !== document.body; k++, e = e.parentElement) { const c = getComputedStyle(e); out.push(c.outlineStyle === 'none' || c.outlineWidth === '0px' ? '' : [c.outlineStyle, c.outlineWidth, c.outlineColor].join(' '), c.boxShadow, c.borderColor, c.backgroundColor, c.textDecorationLine); } return out.join('|'); });
 async function blindFocus(page, max = 14) {
   await page.evaluate(() => { document.activeElement?.blur?.(); scrollTo(0, 0); }); const bad = [], seen = new Set();
   for (let i = 0; i < max; i++) {
@@ -507,7 +508,10 @@ async function blindFocus(page, max = 14) {
     const a = await page.screenshot(opts); await page.evaluate(() => window.__at.blur()); await page.waitForTimeout(25); const b = await page.screenshot(opts); await page.evaluate(() => window.__at.focus({ preventScroll: true })); if (!a.equals(b)) continue;
     // The ring may stand on what holds the control (a knob, a card), or the page was still sliding to it: once more, wider and slower.
     const wide = async () => page.screenshot({ ...opts, clip: await page.evaluate(() => { let e = window.__at, b = e.getBoundingClientRect(); for (let p = e.parentElement, k = 0; p && k < 4 && p !== document.body; p = p.parentElement, k++) { const q = p.getBoundingClientRect(); if (q.width > 700 || q.height > 500) break; b = q; } const x = Math.max(0, b.x - 16), y = Math.max(0, b.y - 16); return { x, y, width: Math.max(8, Math.min(innerWidth - x, b.width + 32)), height: Math.max(8, Math.min(innerHeight - y, b.height + 32)) }; }) });
-    await page.waitForTimeout(300); const on = await wide(), still = await wide(); await page.evaluate(() => window.__at.blur()); await page.waitForTimeout(300); const off = await wide(); await page.evaluate(() => window.__at.focus({ preventScroll: true })); if (!on.equals(still) || on.equals(off)) bad.push(at.n);
+    await page.waitForTimeout(300); const on = await wide(), still = await wide(), worn = await dress(page); await page.evaluate(() => window.__at.blur()); await page.waitForTimeout(300); const off = await wide(), bare = await dress(page); await page.evaluate(() => window.__at.focus({ preventScroll: true }));
+    if (bare === null || worn === null) continue; // it has left the page meanwhile, as a Stop button does
+    // Something beside it keeps moving (a clock, an answer being written), so pictures prove nothing: compare what the control and its holders wear.
+    if (on.equals(still) ? !on.equals(off) : worn !== bare) continue; bad.push(at.n);
   }
   await page.evaluate(() => { document.activeElement?.blur?.(); scrollTo({ top: 0, behavior: 'instant' }); }); await page.waitForTimeout(120);
   return bad;

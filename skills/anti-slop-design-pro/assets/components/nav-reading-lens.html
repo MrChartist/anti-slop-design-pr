@@ -41,7 +41,7 @@ picture: one for each part
     <section><img src="pictures/place-19.webp" alt="Rock pools and wet sand below a violet sky"><div><h3>What it leaves behind</h3><p>Every hollow keeps its own small sea. Crouch down, let your shadow fall behind you, and wait for the pool to forget you.</p><p>What looks like a stone will walk away. Put back everything you turn over, the same way up.</p></div></section>
     <section><img src="pictures/sky-3.webp" alt="Dark cloud over breaking waves and a headland"><div><h3>The turn</h3><p>There is a quarter of an hour in which nothing happens. Then the channels behind you begin to fill, and they fill first.</p><p>That is what catches people: the sea does not come at you, it comes round you. When the birds get up, go.</p></div></section>
     <section><img src="pictures/place-12.webp" alt="A curved beach and a stone arch seen from above"><div><h3>Home by the wall</h3><p>Take the high path back. From up here you can see where you stood, and that it is water now.</p><p>In six hours it will be sand again, a little further along.</p></div></section></article></div></div>
-<script type="module">
+<script type="module" async>
 const PIC = ['pictures/sea-2.webp', 'pictures/place-19.webp', 'pictures/sky-3.webp', 'pictures/place-12.webp'];
 for (const s of document.querySelectorAll('.c-nav-reading-lens')) {
   const $ = (q) => s.querySelector(q), nav = $('nav'), run = $('.run'), eye = $('.eye'), S = [...s.querySelectorAll('section')], calm = matchMedia('(prefers-reduced-motion:reduce)'), words = S.map((e) => e.textContent.trim().split(/\s+/).length), name = S.map((e) => e.querySelector('h3').textContent); let mode = 'full', last = 0, near = false, still = 0;

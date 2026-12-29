@@ -33,7 +33,7 @@ keys: arrows choose the prize; each article is a link
     <fieldset aria-label="Prizes"><label><input type="radio" name="ppl-press" value="Bread of the year" checked><b>Bread of the year</b><i>2026</i><small>Gold, Sample Guild of Bakers, for the rye</small></label><label><input type="radio" name="ppl-press" value="Best small shop"><b>Best small shop</b><i>2025</i><small>Silver, Sample Street Prize, of 212 shops</small></label><label><input type="radio" name="ppl-press" value="Honest wrapping"><b>Honest wrapping</b><i>2023</i><small>Bronze, Sample Paper Society, for a plain bag</small></label></fieldset></div>
   <div class="said"><div><blockquote>“Go for the rye. Stay for the argument about the rye.”</blockquote><a href="#/press/post">The Sample Post, 4 May 2026</a></div><div><blockquote>“Four people, one oven, and no sign outside. You will find it by the queue.”</blockquote><a href="#/press/sunday">Sample on Sunday, 9 November 2025</a></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const [k, s] of [...document.querySelectorAll('.c-ppl-press')].entries()) {
   const m = s.querySelector('.medal'), arc = s.querySelector('textPath'), yr = s.querySelector('.yr'), all = [...s.querySelectorAll('input')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 0;
   all.forEach((r) => { r.name = `ppl-press-${k}`; }); if (k) { s.querySelector('svg path').id += k; arc.setAttribute('href', `#ppl-press-arc${k}`); }

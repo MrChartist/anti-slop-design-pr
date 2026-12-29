@@ -47,7 +47,7 @@ picture: place-12.webp, with open sea at the top right; the days are the true ne
   <form><div class="bit main"><p class="what"><b>10:40 from the slipway</b><span>Back at 12:10</span></p><fieldset><legend>Day</legend></fieldset><div class="who" role="group" aria-label="People"><button type="button" data-d="-1" aria-label="One fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output></output><button type="button" data-d="1" aria-label="One more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
     <div class="bit stub"><p><span role="status"></span><b class="sum"></b></p><button class="go" type="submit"></button></div></form>
 </section>
-<script type="module">
+<script type="module" async>
 let set = 0; const EACH = 18, WORDS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 for (const s of document.querySelectorAll('.c-hero-glass-ticket')) {
   const $ = (q) => s.querySelector(q), me = set++, box = $('fieldset'), said = $('[role=status]'); let n = 2, torn = false;

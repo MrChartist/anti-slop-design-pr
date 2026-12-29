@@ -71,7 +71,7 @@ picture: the place the settings are about, dimmed at the top so the title reads;
   <small>A sample: your choices are kept only until you leave.</small>
   <span role="status" style="position:absolute;clip-path:inset(50%)"></span>
 </div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-acc-set')) {
   const $ = (s) => r.querySelector(s), tabs = [...r.querySelectorAll('[role=tab]')], panels = [...r.querySelectorAll('section')], q = $('[type=search]'), toast = $('.toast'), live = $('[role=status]'), past = []; let at = 0, t;
   const value = (c) => c.type === 'checkbox' ? c.checked : c.value, last = new Map([...r.querySelectorAll('section :is(input,select)')].map((c) => [c, value(c)]));

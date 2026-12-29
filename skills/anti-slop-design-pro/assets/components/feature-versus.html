@@ -41,7 +41,7 @@ picture: one for each choice, square enough to be small
   <table><caption hidden>Three ways to spend a week at the lake</caption><colgroup><col><col><col><col></colgroup><thead></thead><tbody></tbody></table>
   <div class="say"><p role="status"></p><button class="go" type="submit"></button></div>
 </form></section>
-<script type="module">
+<script type="module" async>
 // [name, picture], then for every row: what matters, what each one offers, and who does it best (0 is us).
 const WHO = [['Our house', 'pictures/place-5.webp', 'See a free week'], ['A hotel', 'pictures/place-21.webp', 'Hotels we would pick'], ['A tent', 'pictures/place-22.webp', 'Where you may camp']], ROWS = [['Price for two, a week', ['€640', '€1,180', '€140'], 2], ['Steps to the water', ['Nine', 'Four hundred', 'You choose'], 0], ['Breakfast made for you', ['Bread at the door', 'Yes, until eleven', 'No'], 1], ['Warm in October', ['Stove and wood', 'Always', 'No'], 1], ['Room for a dog', ['Free, and a bowl', 'Not allowed', 'On a lead'], 0], ['Quiet after ten', ['Nobody near', 'The bar is below', 'Depends who camps'], 0], ['Leave when you like', ['By the week', 'By the night', 'By the hour'], 2]];
 for (const s of document.querySelectorAll('.c-feature-versus')) {

@@ -31,7 +31,7 @@ picture: a sample for the fourth look, until somebody picks their own; it stays 
 <h2></h2><div class="w"><div><b>Runa</b>On the 12:10. Save me the window seat, and I bring the bread.</div><div><b>Saturday</b>Nothing until noon. Then boots, and the long way round.</div></div>
 <div class="more"><p role="status" style="margin:0"></p><div class="sun" hidden><output></output><input type="range" min="0" max="24" step=".25" aria-label="Hour"></div><label class="own" hidden>Pick your own<input type="file" accept="image/*"></label></div>
 <fieldset class="look" aria-label="Look"></fieldset></div></section>
-<script type="module">
+<script type="module" async>
 // The sky by the hour: top, bottom, and whether the words on it are white.
 const o = (l, c, h) => `oklch(from var(--accent) ${l.toFixed(3)} ${c.toFixed(3)} ${h})`, SKY = [[0, [.17, .05, 270], [.27, .07, 262]], [5, [.24, .07, 268], [.44, .09, 300]], [6.75, [.52, .09, 262], [.83, .11, 55]], [9, [.8, .08, 235], [.96, .035, 90]], [13, [.8, .1, 236], [.95, .04, 220]], [17, [.79, .08, 238], [.94, .08, 85]], [19.25, [.47, .12, 285], [.75, .16, 48]], [21, [.27, .08, 272], [.46, .1, 315]], [24, [.17, .05, 270], [.27, .07, 262]]];
 const sky = (t) => { const i = Math.max(0, SKY.findIndex((x, k) => k && t <= x[0]) - 1), [a, A, B] = SKY[i], [b, C, D] = SKY[i + 1], f = (t - a) / (b - a), m = (p, q) => p.map((v, k) => k === 2 ? ((v + ((q[2] - v + 540) % 360 - 180) * f) + 360) % 360 : v + (q[k] - v) * f), u = m(A, C); return { bg: `linear-gradient(${o(...u)},${o(...m(B, D))})`, dark: u[0] < .6 }; };

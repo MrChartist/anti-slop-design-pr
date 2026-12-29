@@ -40,7 +40,7 @@ picture: your own, one to a card
   </div>
   <div class="tin"><output></output><div><button type="button" data-d="-1" aria-label="Card before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14.500 6-6 6 6"/></svg></button><button type="button" data-d="1" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.500 6 6 6-6"/></svg></button></div></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-way-peek-tabs')) {
   const $ = (q) => s.querySelector(q), deck = $('.deck'), cards = [...s.querySelectorAll('article')], tabs = [...s.querySelectorAll('.tab')], out = $('output'), btn = [...s.querySelectorAll('.tin button')], N = cards.length, calm = matchMedia('(prefers-reduced-motion:reduce)'); let p = 0, v = 0, to = 0, raf = 0, last = 0, held = null, now = -1, moved = false;
   /* One number says how far through the tin we are; every card works out its own lean from it. */

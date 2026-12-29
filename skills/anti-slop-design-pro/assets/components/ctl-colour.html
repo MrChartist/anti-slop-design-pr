@@ -45,7 +45,7 @@ keys: arrows choose a swatch; in the field left and right change the hue, up and
     <div class="field"><canvas width="96" height="40" aria-hidden="true"></canvas><span class="ring"></span><label class="hush">Hue<input class="hue" type="range" min="0" max="359" step="3"></label><label class="hush">Tone<input class="tone" type="range" min="28" max="92" step="2"></label></div>
     <button class="go" type="button">Glaze it like this</button></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // From hue and tone to a colour a screen can show. The strength is the most that fits, less a little, so nothing shouts and nothing is cut off.
 const lin = (l, c, h) => { const r = h * Math.PI / 180, a = c * Math.cos(r), b = c * Math.sin(r), L = (l + .3963377774 * a + .2158037573 * b) ** 3, M = (l - .1055613458 * a - .0638541728 * b) ** 3, S = (l - .0894841775 * a - 1.291485548 * b) ** 3; return [4.0767416621 * L - 3.3077115913 * M + .2309699292 * S, -1.2684380046 * L + 2.6097574011 * M - .3413193965 * S, -.0041960863 * L - .7034186147 * M + 1.707614701 * S]; };
 const rgb = (h, l) => { let c = .17; while (c > 0 && lin(l, c, h).some((v) => v < 0 || v > 1)) c -= .006; return lin(l, Math.max(0, c) * .92, h).map((v) => Math.round(255 * ((v = Math.max(0, Math.min(1, v))) <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055))); };

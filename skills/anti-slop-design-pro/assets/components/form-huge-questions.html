@@ -27,7 +27,7 @@ keys: Enter goes on; the answers at the top are buttons that go back to their qu
 @media (prefers-reduced-motion:reduce){.c-form-huge-questions *,.c-form-huge-questions ::before,.c-form-huge-questions ::after{transition:none!important;animation:none!important}}
 </style>
 <section class="c-form-huge-questions" aria-label="Borrow the rowing boat"><div class="in"><div class="up" data-say="The rowing boat is free to borrow. Five short questions."></div><form novalidate><h2 tabindex="-1"></h2><div class="a"></div><p class="m"><b role="alert"></b><span></span></p></form></div></section>
-<script type="module">
+<script type="module" async>
 for (const [n, s] of document.querySelectorAll('.c-form-huge-questions').entries()) {
   const $ = (q) => s.querySelector(q), day = (k) => { const d = new Date(); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7) + (k > 1 ? 7 : 0) + k % 2); return [d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric' }), d.toLocaleDateString('en-GB', { month: 'long' })]; }, W = ['', 'Only me', 'Two of us', 'Three of us', 'Four of us', 'Five of us'];
   // question, colour, light, then a field or the choices; each answer is said back in the words that go to the top

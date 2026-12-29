@@ -38,7 +38,7 @@ picture: your own, seen from above or far off; the pins are placed on it
   <button type="button" class="pin" style="left:68%;top:86%" data-name="The high rock" data-say="Steep for the last stretch. The whole lake from the top." data-min="40" data-pic="pictures/place-8.webp" aria-haspopup="dialog" aria-expanded="false">High rock</button>
   <div popover role="dialog" id="float-pop-p" aria-labelledby="float-pop-h"><img alt=""><h3 id="float-pop-h"></h3><p></p><button type="button" class="add" aria-pressed="false"></button></div>
 </div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-float-pop')) {
   const p = r.querySelector('[popover]'), add = p.querySelector('.add'), out = r.querySelector('output'), pins = [...r.querySelectorAll('.pin')]; let from = null, was = null;
   const place = () => { if (!from) return; const q = from.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight, mid = q.left + q.width / 2, up = q.bottom + h + 20 > innerHeight && q.top - h - 20 > 0, x = Math.max(12, Math.min(mid - w / 2, innerWidth - w - 12)); p.classList.toggle('up', up); p.style.left = `${x}px`; p.style.top = `${up ? q.top - h - 14 : q.bottom + 14}px`; p.style.setProperty('--at', `${Math.max(24, Math.min(w - 24, mid - x))}px`); };

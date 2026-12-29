@@ -30,7 +30,7 @@ picture: the place it is about, under the field
 </style>
 <div class="c-drop-day-time"><div class="k"><h2>Come and see the flat</h2><button type="button" class="f" aria-haspopup="dialog" aria-expanded="false"><span>Thursday, half past three</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button><p class="after">Half an hour, until 16:30. Come up on foot, the lift is slow.</p><img class="room" src="pictures/room-1.webp" alt="A bright bedroom with long curtains, a lamp and an iron bed">
   <div class="pane shut" role="dialog" aria-label="Day and hour"><div class="sky"><div class="th" role="slider" tabindex="0" aria-label="Day and hour"></div></div><div class="foot"><div class="days" aria-hidden="true"></div><button type="button" class="ok">Keep this time</button></div></div></div></div>
-<script type="module">
+<script type="module" async>
 const DAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], NUM = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'], A = 8, N = 24, GAP = 1.4;
 // Taken: day, first half hour, how many.
 const TAKEN = [[0, 0, 5], [0, 12, 4], [1, 4, 6], [1, 17, 7], [2, 8, 3], [3, 0, 8], [3, 18, 3], [4, 6, 9], [5, 0, 4], [5, 13, 11], [6, 0, 14]], busy = (d, i) => TAKEN.some(([a, f, n]) => a === d && i >= f && i < f + n);

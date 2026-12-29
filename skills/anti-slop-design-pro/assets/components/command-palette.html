@@ -31,7 +31,7 @@ keys: Ctrl or Command K opens; arrows, Home and End move; Enter runs; Escape clo
   <ul id="cmd-list" role="listbox" aria-label="Actions"></ul>
   <p class="none" role="status" hidden></p>
 </dialog>
-<script type="module">
+<script type="module" async>
 const acts = [['Move order to a later truck', 'M'], ['Print the pick list', 'P'], ['Assign to a picker', 'A'], ['Mark as short', 'S'], ['Call the customer', 'C'], ['Show orders for bay 3', 'B 3'], ['Undo the last change', 'Ctrl Z']].map(([name, key]) => ({ name, key, run: () => document.dispatchEvent(new CustomEvent('command', { detail: name })) }));
 const d = document.querySelector('.c-cmd'), q = d.querySelector('input'), ul = d.querySelector('ul'), none = d.querySelector('.none'), open = document.querySelector('.c-cmdbtn'); let list = [], at = 0;
 const mac = /Mac|iPhone|iPad/.test(navigator.platform); if (mac) open.querySelector('kbd').textContent = '⌘K';

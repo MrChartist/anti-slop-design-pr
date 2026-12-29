@@ -47,7 +47,7 @@ picture: of what it is about; the people are pictures of things they chose
     <form class="main"><textarea rows="1" maxlength="600" aria-label="What do you think" placeholder="What do you think?"></textarea><button type="submit">Send</button></form><p role="status"></p>
     <ol class="list"></ol></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // who, their picture, minutes ago, what they said, answers
 const TALK = [['Marit, no. 14', 'pictures/thing-9.webp', 52, 'Yes. My two could play outside the door again, and I could hear the lamp hum.', [['Joost, no. 3', 'pictures/thing-4.webp', 31, 'It does hum. I thought it was me.']]], ['Elke, the bakery', 'pictures/thing-2.webp', 190, 'Flour comes at eleven on Tuesdays and there is nobody else who brings it. Make it eleven and I am for it.', [['Marit, no. 14', 'pictures/thing-9.webp', 160, 'Eleven would be fine with us.'], ['Sef, street meeting', 'pictures/thing-8.webp', 150, 'Noted for the 12th: until eleven on Tuesdays.']]], ['Ada, no. 22', 'pictures/thing-3.webp', 1500, 'I walk with a stick, and a taxi to the door is not a luxury. How would that work?', []]];
 for (const [n, s] of [...document.querySelectorAll('.c-soc-talk')].entries()) {

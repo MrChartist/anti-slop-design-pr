@@ -45,7 +45,7 @@ picture: red-chair.webp, with the outline of the chair kept beside it
     <div class="low"><fieldset><legend>Way of seeing</legend><label class="m"><input type="radio" name="feature-camera-modes" value="0" checked>Portrait</label><label class="m"><input type="radio" name="feature-camera-modes" value="1">Night</label><label class="m"><input type="radio" name="feature-camera-modes" value="2">Wide</label><label class="m"><input type="radio" name="feature-camera-modes" value="3">Close</label></fieldset>
       <div class="b"><p role="status"></p><label class="amt"><span></span><output></output><input type="range" min="0" max="100" value="70"></label></div></div></div>
 </section>
-<script type="module">
+<script type="module" async>
 /* For each way: what is said, what the slider is called, where it starts, how far in, and the point it looks at. */
 const WAYS = [['The chair is cut out by hand and the rest is blurred. A real lens does it with glass, and gets the edges right for nothing.', 'Blur', 70, () => 1.22, .5, .4], ['We turned the daylight down and left the candles. A filter cannot find light that never reached the picture.', 'Dark', 78, () => 1.38, .4, .72], ['All of the photograph, edge to edge. Nothing is added at the sides, because we do not know what was there.', 'Out', 100, (k) => 1.35 - k * .35, .5, .5], ['No lens moved. We cut a piece out and made it bigger, which is why it goes soft.', 'In', 45, (k) => 2 + k * 3.4, .267, .79]];
 for (const s of document.querySelectorAll('.c-feature-camera-modes')) {

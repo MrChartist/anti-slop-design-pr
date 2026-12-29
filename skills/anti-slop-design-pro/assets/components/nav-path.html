@@ -68,7 +68,7 @@ keys: Tab walks the path; Enter on an arrow opens what is beside it; arrows, Hom
   <img src="pictures/room-4.webp" alt="A white kitchen, the sink and its tap under a window" width="1180" height="787">
   <div class="list" popover id="c-path-list"></div>
 </div>
-<script type="module">
+<script type="module" async>
 // Replace `inside` with your own: it gives the names one level below a path, and `note` a few words about one of them.
 const floors = ['Ground floor', 'First floor', 'Second floor', 'Third floor', 'Fourth floor'];
 const inside = (p) => [['Hallam Court'], ['Block A', 'Block B', 'Block C'], floors, Array.from({ length: 12 }, (_, i) => `Flat ${floors.indexOf(p[2]) * 12 + i + 1}`), ['Boiler', 'Front door', 'Kitchen tap', 'Windows']][p.length] || [];

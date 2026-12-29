@@ -39,7 +39,7 @@ picture: green-3.webp, the place the letter is about
   <div class="alert"><span class="ring" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="10" pathLength="1"/></svg><b></b></span><h3></h3><p></p><div class="do"><button type="button" class="now">Try now</button><button type="button" class="halt">Stop trying</button></div></div>
   <span role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
 </div></div></section>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-say-wrong')) {
   const $ = (q) => r.querySelector(q), box = $('.alert'), h = $('h3'), p = $('.alert p'), ring = $('.ring'), num = ring.querySelector('b'), doing = $('.do'), send = $('.send'), text = $('textarea'), say = $('[role=status]'), KEY = 'say-wrong-letter';
   let tries = 1, timer, until = 0, of = 8;

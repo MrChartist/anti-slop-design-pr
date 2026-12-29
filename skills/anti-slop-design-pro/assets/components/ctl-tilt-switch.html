@@ -52,7 +52,7 @@ scene: a dark plaster wall, a glass tube on a brass fork, a lamp with a real thr
   <label class="tube"><input type="checkbox" role="switch" aria-label="Hall lamp"><span class="glass"></span><span class="pin a"></span><span class="pin b"></span><span class="hg"></span><span class="shine"></span><span class="cap l"></span><span class="cap r"></span></label>
   <p role="status">Off. Press the right end down.</p>
 </section>
-<script type="module">
+<script type="module" async>
 const calm = matchMedia('(prefers-reduced-motion:reduce)'), clip = (v, a, b) => Math.max(a, Math.min(b, v)), TIP = 13;
 for (const s of document.querySelectorAll('.c-ctl-tilt-switch')) {
   const $ = (q) => s.querySelector(q), tube = $('.tube'), key = $('input'), hg = $('.hg'), lamp = $('.lamp'), say = $('p'), wires = s.querySelectorAll('.wires path');

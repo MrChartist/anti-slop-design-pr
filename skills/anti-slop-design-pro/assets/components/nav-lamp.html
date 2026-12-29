@@ -36,7 +36,7 @@ picture: your own, a room or a wall in even light; the page darkens it and the l
   <span class="air"></span><span class="lamp"><svg viewBox="0 0 52 40" aria-hidden="true"><defs><linearGradient id="nav-lamp-g" x2="1"><stop stop-color="#fff" stop-opacity=".28"/><stop offset=".3" stop-color="#fff" stop-opacity=".62"/><stop offset=".7" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient></defs><path d="M20-1h12v5H20zM24.5 4h3v6h-3z" fill="#fff" fill-opacity=".5"/><path d="M20 10h12c8 3 14 9 16 19H4c2-10 8-16 16-19Z" fill="#000"/><path d="M20 10h12c8 3 14 9 16 19H4c2-10 8-16 16-19Z" fill="url(#nav-lamp-g)"/><ellipse cx="26" cy="29" rx="22" ry="3.6" fill="#fff"/><path d="M17 30a9 6.5 0 0 0 18 0Z" fill="#fff"/></svg></span>
   <div class="is"><h2></h2><p role="status"></p></div>
 </div>
-<script type="module">
+<script type="module" async>
 const PLACES = [['Repair', 'In by six, out by eight', 'Leave it at the back door. We ring when it is done, or when it is worse than you said.'], ['Bikes', 'Eleven, all ridden', 'We buy old steel, take it apart and put it back better. This one has new cables.'], ['Hire', 'Out until midnight', 'A lamp, a lock and a map with the hills marked. Bring something with your name on.'], ['Find us', 'The door with the light', 'Under the railway, second arch. If the lamp is on, somebody is in.']];
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-nav-lamp')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));

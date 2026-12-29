@@ -33,7 +33,7 @@ keys: Tab goes from note to note, Enter opens one; Escape closes it; Enter in th
   <div class="cd" role="dialog" aria-label="A note" hidden><p></p><form><input aria-label="Correct it" autocomplete="off" maxlength="24"><button class="b ok" type="submit">Correct</button></form><div class="two"><button class="b ps" type="button"></button><button class="b fg" type="button">Forget</button></div></div>
   <div class="ft"><p role="status"></p><div><button class="b un" type="button" hidden>Take it back</button><button class="b al" type="button" aria-pressed="false"></button></div></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 /* A sample person. Every note stands in its own short sentence, so any of them can go and the rest still reads. */
 const KNOWN = [['You live in', 'Trieste', '.', 'You said so on 12 March, when you asked about ferries.'], ['You cook for', 'four', '.', 'It guessed this from three shopping lists in May.'], ['You never eat', 'walnuts', '.', 'You said so on 2 June: “Please, no walnuts, ever.”'], ['You are learning', 'Portuguese', '.', 'You said so on 19 August.'], ['On Sundays you write to', 'Mira', '.', 'It guessed this from five letters since spring.'], ['You like answers', 'short', '.', 'You said so on 1 September, rather firmly.']];
 for (const s of document.querySelectorAll('.c-chat-memory')) {

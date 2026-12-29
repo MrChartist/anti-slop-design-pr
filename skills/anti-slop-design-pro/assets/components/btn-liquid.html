@@ -37,7 +37,7 @@ picture: somewhere dry
   <div class="in"><div><h2 id="btn-liquid-h">Nine kilometres to water</h2><p role="status">The bottle is empty.</p></div>
     <button class="fill" type="button" aria-label="Fill the bottle"><span class="room" aria-hidden="true"><svg preserveAspectRatio="none"><defs><linearGradient id="btn-liquid-w" x2="0" y2="1"><stop/><stop offset="1"/></linearGradient></defs><path class="back"/></svg><i class="jet"></i><svg preserveAspectRatio="none"><path class="front"/><path class="top"/></svg></span><span class="shine"></span><span class="t" aria-hidden="true"><b>0.0</b><span>Fill the bottle</span></span></button></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-liquid')) {
   s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
   const $ = (q) => s.querySelector(q), b = $('.fill'), room = $('.room'), say = $('p'), num = $('.t b'), word = $('.t>span'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, N = 44, FULL = 2; let done = 0, want = 0, state = 'empty', raf = 0, last = 0, t = 0, told = 0; const h = Array(N).fill(0), v = Array(N).fill(0);

@@ -37,7 +37,7 @@ picture: one thing, cut out, sharp enough to go near
   <div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>It goes through a door of 75 without taking anything off. The seat is 42 from the floor, which is low, so leave room for your knees.</div>
   <div role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>The gold has worn thin on the arms, just where hands go. We have left it: that is the best part.</div>
 </div></div></div>
-<script type="module">
+<script type="module" async>
 for (const c of document.querySelectorAll('.c-tabs')) {
   const bar = c.querySelector('.bar'), tabs = [...bar.querySelectorAll('[role=tab]')], over = Object.assign(document.createElement('div'), { className: 'over', ariaHidden: 'true' });
   over.append(...tabs.map((t) => Object.assign(document.createElement('span'), { textContent: t.textContent }))); bar.append(over);

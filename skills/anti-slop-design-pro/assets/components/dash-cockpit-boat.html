@@ -50,7 +50,7 @@ scene: the wheelhouse of a small boat at sea after midnight, dimmed amber instru
     <div class="st"><div><span>Engine</span><b>1,900 rpm</b><i style="--v:63%"></i></div><div><span>Water</span><b>82°</b><i style="--v:68%"></i></div><div><span>Fuel</span><b>34 l, 5 h</b><i style="--v:57%"></i></div><div class="kn" role="group" aria-label="Course"><button type="button" data-d="-10" aria-label="Ten degrees left">−10</button><button type="button" data-d="-1" aria-label="One degree left">−1</button><button type="button" data-d="1" aria-label="One degree right">+1</button><button type="button" data-d="10" aria-label="Ten degrees right">+10</button></div></div>
   </div>
 </div><div class="tb" hidden></div></section>
-<script type="module">
+<script type="module" async>
 const sheet = (s, get) => { const b = s.querySelector('.as'), t = s.querySelector('.tb'), i = s.querySelector('.in'), shut = () => { t.hidden = true; i.inert = false; b.focus(); }; t.onkeydown = (e) => e.key === 'Escape' && shut();
   b.onclick = () => { const [cap, head, rows] = get(); t.innerHTML = `<header>${cap}<button class="as" type="button">Back</button></header><div tabindex="0" role="region" aria-label="${cap}"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, n) => n ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`; t.hidden = false; i.inert = true; t.querySelector('button').onclick = shut; t.querySelector('button').focus(); }; };
 // A sample passage at 6 knots. One rock lies about five minutes off, near bearing 062; the wind comes from 025. Everything else is worked out from the course.

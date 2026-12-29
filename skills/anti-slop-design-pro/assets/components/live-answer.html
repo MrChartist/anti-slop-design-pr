@@ -46,7 +46,7 @@ keys: native range inputs, so arrows go one step and Home and End the ends; the 
   <p class="rule">Five meetings a month are free. After that it is $12 a person, and $2 more for each if you begin before 8 or end after 18.</p>
   <p class="hush" role="status"></p>
 </div></section>
-<script type="module">
+<script type="module" async>
 // The one line to change: turn the inputs into the figure.
 const answer = ({ people, meetings, from, till }) => (meetings <= 5 ? 0 : people * (12 + (from < 8 || till > 18 ? 2 : 0))), money = (n) => `$${n.toLocaleString('en-US')}`;
 for (const root of document.querySelectorAll('.c-live')) {

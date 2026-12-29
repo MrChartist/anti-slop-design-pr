@@ -55,7 +55,7 @@ picture: one flower with quiet ground around it
     <button class="strip" type="button" aria-label="Tear the packet open"><i></i><i></i><span>Tear here</span></button></div>
   <button class="back" type="button">Put them back</button><canvas aria-hidden="true"></canvas>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-card-seed')) {
   s.classList.add('js'); const $ = (q) => s.querySelector(q), strip = $('.strip'), back = $('.back'), say = $('p'), facts = [...s.querySelectorAll('.facts li')], cv = $('canvas'), x = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const FROM = 1, TO = 3, now = new Date(), y = now.getFullYear(), m = now.getMonth(), DAY = 864e5, midnight = (a, b, c) => Math.round((Date.UTC(a, b, c) - Date.UTC(y, m, now.getDate())) / DAY), days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;

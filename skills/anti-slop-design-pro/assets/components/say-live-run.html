@@ -43,7 +43,7 @@ picture: the place where it happens
 <button class="gr" type="button" aria-expanded="false"></button>
 <div class="l l2"><h2></h2><div class="km"></div><p class="say"></p><div class="hill"><svg viewBox="0 0 422 100" preserveAspectRatio="none" aria-hidden="true"><path class="z"/><path class="y"/><path class="m"/></svg><input type="range" min="1" max="42" step="1" aria-label="Kilometre"></div><button class="sm" type="button" aria-label="Make it smaller"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7"/></svg></button></div>
 </div><span class="sr" role="status"></span></div></section>
-<script type="module">
+<script type="module" async>
 // Sample: seconds for each kilometre, and the height of the road. Everything shown is worked out from these and the clock.
 const D = 42.2, H = (k) => 60 + 230 * Math.exp(-(((k - 18) / 6.5) ** 2)) + 120 * Math.exp(-(((k - 31) / 3.4) ** 2)) + 14 * Math.sin(k * 1.3) - k * .8, PACE = Array.from({ length: 43 }, (_, i) => Math.round(282 + (H(i + 1) - H(i)) * 1.15 + i * .55)), SUM = PACE.reduce((a, p) => [...a, a.at(-1) + p], [0]);
 const kmAt = (t) => { let i = 0; while (i < 42 && SUM[i + 1] < t) i++; return Math.min(D, i + (t - SUM[i]) / PACE[i]); }, ALL = SUM[42] + .2 * PACE[42], mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`, hm = (t) => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });

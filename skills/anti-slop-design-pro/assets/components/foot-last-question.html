@@ -47,7 +47,7 @@ picture: red-chair.webp, a room with a lamp or a candle in it
     <button class="again" type="button" hidden>And something else</button></form>
   <div class="foot"><a href="#/chairs">All chairs</a><a href="#/to-try">Come and sit</a><a href="#/delivery">Delivery</a><a href="tel:01632960143">01632 960 143</a><a href="#/privacy">Privacy</a><p></p></div>
 </div></footer>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-foot-last-question')) {
   const $ = (q) => s.querySelector(q), t = $('textarea'), field = $('.field'), h = $('h2'), note = $('.note'), again = $('.again'), first = note.textContent;
   $('.foot p').textContent = `Good Chairs © ${new Date().getFullYear()}`;

@@ -35,7 +35,7 @@ picture: one with a lot of warm colour in it, so its going is felt
 <div class="in"><div class="hd" role="status"><h2></h2><p></p></div>
 <ul aria-label="What works now"></ul>
 <div class="ft"><button type="button"></button></div></div></section>
-<script type="module">
+<script type="module" async>
 const YES = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>', LATE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5.5l3.2 2"/></svg>', clock = (t) => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 for (const s of document.querySelectorAll('.c-say-offline-soft')) {
   const h = s.querySelector('h2'), p = s.querySelector('p'), ul = s.querySelector('ul'), b = s.querySelector('button'); let on = false, since = Date.now(), busy = 0;

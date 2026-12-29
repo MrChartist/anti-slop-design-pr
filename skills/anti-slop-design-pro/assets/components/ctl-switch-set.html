@@ -54,7 +54,7 @@ picture: a room with lamps in it, so the first switch has something to put out
   <button type="button" class="tile" role="switch" aria-checked="false"><span class="w"><i></i><b>Off</b></span><span class="name">Fridge<small data-on="Cold, at four degrees" data-off="Empty, door ajar"></small></span></button>
   <p class="say">If somebody rings the bell, <button type="button" class="told" role="switch" aria-checked="true" aria-label="If somebody rings the bell, tell me">tell me</button></p>
 </div></section>
-<script type="module">
+<script type="module" async>
 const N = ['Nothing is', 'One thing is', 'Two things are', 'Three things are', 'Four things are', 'Five things are', 'Six things are', 'All seven are'];
 let own = 0;
 for (const s of document.querySelectorAll('.c-ctl-switch-set')) {

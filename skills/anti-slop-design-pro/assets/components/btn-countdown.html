@@ -38,7 +38,7 @@ picture: where it happens, dark enough that the button is the warmest thing
   <button class="hot" type="button"><i></i><small></small><b></b></button>
   <div class="foot"><p role="status"></p><button class="fast" type="button">Run the sample faster</button></div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-countdown')) {
   // Give it your own moment: `end` is a time, not a number of ticks, so a sleeping tab wakes up right.
   const $ = (q) => s.querySelector(q), hot = $('.hot'), small = $('small'), big = $('.hot b'), say = $('[role=status]'), fast = $('.fast'), WAIT = +s.dataset.wait * 1000; let end = Date.now() + WAIT, open = false, taken = false, quick = false, last = Date.now(), timer;

@@ -32,7 +32,7 @@ scene: orange tent cloth with a brass zip
   <button class="pull" type="button" role="slider" aria-label="Zip" aria-controls="tiny-zip-m" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></button>
   <p class="foot" role="status">Open the zip to see inside</p>
 </section>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-tiny-zip')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), pull = $('.pull'), more = $('.more'), say = $('.foot'), sl = $('.sl'), tab = $('.tab'), G = ['.up', '.dn'].map((q) => ({ c: s.querySelectorAll(`${q} .c`), tape: $(`${q} .tape`), seam: $(`${q} .seam`), teeth: $(`${q} .teeth`) })), calm = matchMedia('(prefers-reduced-motion:reduce)'), cl = (x, a, b) => Math.max(a, Math.min(b, x));

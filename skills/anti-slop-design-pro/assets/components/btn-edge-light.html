@@ -30,7 +30,7 @@ picture: a thing in the dark, lit from one side
   <img src="pictures/saturn.webp" alt="Saturn and its rings, lit from one side, the rest in shadow">
   <div class="foot"><h2 id="btn-edge-light-h">Saturn clears the roof at 4:32</h2><button type="button" aria-pressed="false"><svg aria-hidden="true"><defs><filter id="btn-edge-light-soft" x="-20%" y="-100%" width="140%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="8"/></filter></defs><rect class="soft"/></svg><span>Wake me for it</span></button><p role="status">Clear sky until six. Sample times.</p></div>
 </section>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-btn-edge-light')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const b = s.querySelector('button'), svg = b.querySelector('svg'), LONG = [.15, .24, .21, .18, .15, .12, .09, .06, .03]; svg.insertAdjacentHTML('beforeend', '<rect/>'.repeat(7) + '<rect class="core"/>');

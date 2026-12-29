@@ -46,7 +46,7 @@ picture: any still with water in it; the film is made from it while you watch, s
     <button class="h R" type="button" aria-label="Pull the film out again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button></div>
   <span class="sr" role="status"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 const LONG = 24, PLAY = 'M7.5 5v14L19 12z', STOP = 'M7 5.5h3v13H7zM14 5.5h3v13h-3z', CORNER = ['top left', 'top right', 'bottom left', 'bottom right'];
 for (const s of document.querySelectorAll('.c-media-pip')) {
   const $ = (q) => s.querySelector(q), k = $('.k'), r = $('.r'), d = $('.d'), v = $('.v'), c = $('canvas'), x = c.getContext('2d'), play = $('.play'), pull = $('.h'), sr = $('.sr'), calm = matchMedia('(prefers-reduced-motion:reduce)'), img = new Image(); img.src = 'pictures/place-7.webp';

@@ -29,7 +29,7 @@ picture: your own; one behind everything and one for the first sheet
 @media (prefers-reduced-motion:reduce){.c-float-stack-sheets *{transition:none!important}}
 </style>
 <div class="c-float-stack-sheets"><div class="bed"><img src="pictures/place-26.webp" alt="Green northern lights over dark rocks and still water"><div><h2>One night<br>of green</h2><button type="button" aria-haspopup="dialog">See the cabin</button></div></div><p role="status" style="position:absolute;clip-path:inset(50%)"></p></div>
-<script type="module">
+<script type="module" async>
 const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg>', OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.500 12.500 4.500 4.500 9-10"/></svg>', EXTRA = [['Dinner, whatever was caught', 26], ['Breakfast in a basket', 14], ['Somebody wakes you for the lights', 0]];
 for (const s of document.querySelectorAll('.c-float-stack-sheets')) {
   const $ = (q) => s.querySelector(q), bed = $('.bed'), calm = matchMedia('(prefers-reduced-motion:reduce)'), stack = [], from = [], fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });

@@ -45,7 +45,7 @@ picture: your own, wide, one for each answer
     <button class="go" type="button" hidden>Find the days</button>
   </form>
 </header>
-<script type="module">
+<script type="module" async>
 const PLACES = [['Durdle Door', 'Dorset, England', 'pictures/place-12.webp'], ['Wadi Rum', 'Jordan', 'pictures/place-14.webp'], ['McWay Falls', 'California', 'pictures/place-24.webp'], ['Seljalandsfoss', 'Iceland', 'pictures/place-10.webp'], ['Kirkjufell', 'Iceland', 'pictures/peak.webp'], ['Black Cuillin', 'Skye, Scotland', 'pictures/place-19.webp'], ['Goblin Valley Road', 'Utah', 'pictures/place-22.webp'], ['Brooklyn Bridge', 'New York', 'pictures/place-20.webp'], ['Lake Matheson', 'New Zealand', 'pictures/place-7.webp']];
 const plain = (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 let set = 0;

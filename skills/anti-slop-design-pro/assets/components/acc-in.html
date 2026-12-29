@@ -51,7 +51,7 @@ picture: your own, tall or wide, behind the panel
     <div class="done" hidden><h2 tabindex="-1">You are in</h2><p></p><button type="button" class="out">Sign out</button></div>
   </div>
 </div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-acc-in')) {
   const $ = (s) => r.querySelector(s), ask = $('.ask'), done = $('.done'), f = $('form'), mail = $('[type=email]'), pw = $('[type=password]'), show = $('.show'), errs = r.querySelectorAll('.err');
   const say = (i, field, text) => { errs[i].textContent = text; field.setAttribute('aria-invalid', !!text); return !text; };

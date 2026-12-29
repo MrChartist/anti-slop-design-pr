@@ -31,7 +31,7 @@ keys: each dish is a button: arrows move it round the table, Home puts it in the
 </style>
 <section class="c-form-split-bill" data-people="Ada,Tomas,Wen,Ines" aria-labelledby="form-split-bill-h"><form class="in"><div class="table"><div class="cloth"></div></div>
   <div class="say"><h2 id="form-split-bill-h" aria-live="off"></h2><p role="status">Move a dish to whoever ate it. Between two people they share it, in the middle everybody does.</p><fieldset><legend class="sr">Tip</legend><div class="tip"></div></fieldset><button class="go">Ask each for theirs</button></div></form></section>
-<script type="module">
+<script type="module" async>
 // name, price in cents, where it stands first: 0 to 7 round the table from the top left (even: before a person, odd: between two), 8 the middle. The picture holds them in this order, three to a row.
 const DISHES = [['Pizza', 1650, 8], ['Noodles', 1650, 0], ['Dumplings', 1490, 4], ['Grilled fish', 1790, 2], ['Cheesecake', 890, 5], ['Coffee', 420, 6]];
 const euro = (v) => `€${(v / 100).toFixed(2)}`;

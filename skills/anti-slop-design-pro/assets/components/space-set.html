@@ -35,7 +35,7 @@ picture: your own page inside
   <div class="room"><div class="page"><div class="in"><img src="pictures/place-1.webp" alt="A red canoe on a jetty in morning mist"><div class="words"><h3>A canoe for the morning</h3><p>Two seats, two paddles, and the lake to yourselves until ten.</p></div><ul><li><span>Two hours</span><b>₹900</b></li><li><span>All morning</span><b>₹1,500</b></li><li><span>With a guide</span><b>₹2,400</b></li></ul></div><div class="cols" aria-hidden="true"></div></div>
   <div class="grip" role="slider" tabindex="0" aria-label="Width of the page" aria-orientation="horizontal"></div></div>
 </section>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-space-set')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const room = s.querySelector('.room'), page = s.querySelector('.page'), grip = s.querySelector('.grip'), out = s.querySelector('output'), cols = s.querySelector('.cols'), b = s.querySelector('button'); let at = 1e4, from;

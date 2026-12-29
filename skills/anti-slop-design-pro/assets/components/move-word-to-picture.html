@@ -38,7 +38,7 @@ picture: place-10.webp; say in the script where its upright thing stands (AT)
   <div class="then" role="group" aria-label="The walk"><h3 tabindex="-1">Bring a coat.</h3><p>The spray reaches the path long before you do. Go in the evening: the buses have left and the sun comes in from the side.</p></div>
   <button type="button" class="orb" aria-label="Back into the letter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
 </section>
-<script type="module">
+<script type="module" async>
 const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
 const AT = .787, SIZE = [1280, 860]; // where the water stands across the picture, and the picture's own size
 for (const s of document.querySelectorAll('.c-move-word-to-picture')) {

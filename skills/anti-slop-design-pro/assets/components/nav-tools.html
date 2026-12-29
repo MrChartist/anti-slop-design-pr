@@ -46,7 +46,7 @@ picture: your own, wide: what is being talked about
   <button class="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5 4 9.500 8.500 14M4.500 9.500H14a5.500 5.500 0 0 1 0 11h-3"/></svg>Undo</button>
   <nav aria-label="Tools"><div class="rack"></div><div class="tray"></div></nav><p class="sr" role="status"></p>
 </div>
-<script type="module">
+<script type="module" async>
 let seed = 0;
 /* The tools are drawn as things, each 60 by 90, so what rises out of the tray is the thing itself. */
 const G = (n, a, b, x = 1, y = 0) => `<linearGradient id="nav-tools-${n}" x2="${x}" y2="${y}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`, U = (n) => `url(#nav-tools-${n})`;

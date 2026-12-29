@@ -30,7 +30,7 @@ picture: place-21.webp, a view with a far and a near part
     <div class="say"><h2></h2><p></p></div>
     <div class="bar"><a href="#/tasting">Tasting</a><a href="#/the-cellar">The cellar</a><a href="#/post">By post</a><a href="#/the-road-up">The road up</a><a href="tel:01632960195">01632 960 195</a><a href="#/privacy">Privacy</a><p role="status"></p></div></div>
 </footer>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-foot-goodbye')) {
   const $ = (q) => s.querySelector(q), { days, open, shut, zone } = s.dataset, on = days.split(' ').map(Number), say = $('.bar p'), min = (t) => { const [h, m] = t.split(':'); return h * 60 + +m; }, word = (n) => new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: 'UTC' }).format(Date.UTC(2023, 0, 1 + n));
   const draw = () => {

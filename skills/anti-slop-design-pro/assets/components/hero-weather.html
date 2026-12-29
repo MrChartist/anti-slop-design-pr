@@ -34,7 +34,7 @@ picture: place-17.webp, or any wide view with a bright sky and dark ground
   <h2><span>Stay till</span><span>it clears</span></h2>
   <div class="foot"><p role="status"></p><button type="button" class="go" aria-pressed="false">Let it clear</button><a class="go" href="#/bunk">Keep me a bunk</a></div>
 </section>
-<script type="module">
+<script type="module" async>
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-hero-weather')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), cv = $('canvas'), x = cv.getContext('2d'), pic = $('img'), btn = $('button'), say = $('p'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, R = Math.random, new2 = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };

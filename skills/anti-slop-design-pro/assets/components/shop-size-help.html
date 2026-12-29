@@ -64,7 +64,7 @@ scene: two bars drawn to one scale; the clear one is ours
 <section class="c-shop-size-help" aria-labelledby="shop-size-help-h"><div class="top"><h2 id="shop-size-help-h">Bring the one that fits</h2><p class="why" role="status"></p><div class="big" aria-hidden="true"><b class="d"></b></div></div>
   <div class="m"><i class="me"></i><i class="us"></i><span class="lab l1"></span><span class="lab l2"></span><div class="gap" aria-hidden="true"><span></span></div><input type="range" min="42" max="66" step=".5" value="53" aria-label="Your jumper, laid flat, from armpit to armpit"><span class="grip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
   <div class="qs"><fieldset><legend>How should ours sit?</legend><div class="s"><label><input type="radio" name="shop-size-help-sit" value="1">Close</label><label><input type="radio" name="shop-size-help-sit" value="4" checked>Easy</label><label><input type="radio" name="shop-size-help-sit" value="8">Roomy</label></div></fieldset><fieldset><legend>Washed how?</legend><div class="s"><label><input type="radio" name="shop-size-help-wash" value="0" checked>Cold</label><label><input type="radio" name="shop-size-help-wash" value="2">Warm</label></div></fieldset><button class="go" type="button"></button></div></section>
-<script type="module">
+<script type="module" async>
 /* Our jumper laid flat, from armpit to armpit, in centimetres. Wool loses about two of them in a warm wash. */
 const SIZES = [['XS', 46], ['S', 49], ['M', 53], ['L', 57], ['XL', 61], ['XXL', 66], ['3XL', 71]], cm = (n) => `${+n.toFixed(1)} cm`, FULL = 76;
 for (const s of document.querySelectorAll('.c-shop-size-help')) {

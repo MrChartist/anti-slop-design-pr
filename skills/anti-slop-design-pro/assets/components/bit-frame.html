@@ -37,7 +37,7 @@ keys: everything inside the screens can be reached and pressed
   <div class="phone"><div class="screen" role="group" aria-label="On a phone"></div></div>
   <span role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
 </div></section>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-bit-frame')) {
   const screens = [...r.querySelectorAll('.screen')], say = r.querySelector('[role=status]'), state = { lamp: false, stove: true };
   for (const s of screens) s.innerHTML = '<img src="pictures/place-26.webp" alt=""><div class="app"><h3>Cabin three<small></small></h3><div><button type="button" data-k="lamp">Porch lamp</button><button type="button" data-k="stove">Stove timer</button></div></div>';

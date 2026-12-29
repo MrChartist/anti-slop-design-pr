@@ -40,7 +40,7 @@ picture: work-3.webp, the desk the orders are looked at on
     <ul class="c-list"><li><span>Order 8841, Hallam<small>Two crates of jars</small></span><button type="button" aria-label="Archive order 8841">Archive</button></li><li><span>Order 8852, Okafor<small>Flour, 25 kg</small></span><button type="button" aria-label="Archive order 8852">Archive</button></li><li><span>Order 8860, Lindqvist<small>Seed trays and soil</small></span><button type="button" aria-label="Archive order 8860">Archive</button></li></ul></div>
   <ol class="c-toasts" role="status" aria-live="polite"></ol>
 </section>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-toast-undo')) {
   const box = r.querySelector('.c-toasts'), list = r.querySelector('.c-list'), stack = [];
   /* Do the thing first, then offer the way back. `undo` must restore exactly what was there. */

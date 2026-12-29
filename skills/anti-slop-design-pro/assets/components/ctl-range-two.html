@@ -39,7 +39,7 @@ picture: one real mountain at nightfall, with a window for every cabin; the dear
   <div class="flag lo"><input type="range" name="from" min="40" max="400" step="10" value="140" aria-label="From"><b></b></div>
   <div class="flag hi"><input type="range" name="to" min="40" max="400" step="10" value="290" aria-label="Up to"><b></b></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 // One number for each cabin, what a night costs. Put your own here; the lights and the count are made from it.
 const PRICES = [48, 56, 84, 96, 112, 124, 132, 146, 158, 164, 168, 176, 184, 188, 192, 198, 204, 206, 209, 212, 216, 219, 224, 227, 232, 238, 244, 248, 256, 262, 274, 286, 292, 306, 318, 334, 352, 384];
 const clip = (v, a, b) => Math.max(a, Math.min(b, v)), MIN = 40, MAX = 400, GAP = 20;

@@ -50,7 +50,7 @@ picture: two layers of one place, the far one whole and the near one cut out
     </div>
   </div>
 </section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-card-window')) {
   const $ = (q) => s.querySelector(q), win = $('.win'), act = $('.act'), say = $('p'), OPEN = say.textContent, calm = matchMedia('(prefers-reduced-motion:reduce)');
   const now = { x: 0, y: 0, o: 0 }, to = { x: .25, y: -.1, o: 0 }, v = { x: 0, y: 0, o: 0 }, K = { x: 70, y: 70, o: 130 }; let shut = false, grab, raf = 0, last;

@@ -36,7 +36,7 @@ keys: the figures in the sentence are buttons; the slider takes arrows, Home and
   <div class="y"><h3></h3><div><p></p><input type="range"></div></div>
   <p class="s">A tap lets go <button type="button" data-k="r"></button> drops a minute, each of <button type="button" data-k="m"></button> millilitres. After <button type="button" data-k="d"></button> <span></span> that is <button type="button" data-k="l"></button> litres.</p>
   <p class="sr" role="status"></p></div></section>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-dat-one-number')) {
   const $ = (q) => s.querySelector(q), n = $('.n'), r = $('input'), calm = matchMedia('(prefers-reduced-motion:reduce)'), v = { r: 60, m: .05, d: 365 }, R = { r: [5, 120, 1], m: [.03, .08, .01], d: [1, 365, 1] };
   const f = (x, d = 0) => x.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }), day = () => v.r * 1440 * v.m / 1000, all = () => day() * v.d, big = (x) => f(x, x < 10 ? 1 : 0), txt = (k) => k === 'l' ? big(all()) : f(v[k], k === 'm' ? 2 : 0), few = (x) => x === 1 ? '' : 's';

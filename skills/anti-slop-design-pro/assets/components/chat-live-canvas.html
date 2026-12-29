@@ -50,7 +50,7 @@ picture: one calm, bright place for the whole conversation
   <div class="chat"><h2>Three days by the sea</h2><ol class="log" role="log"></ol><div class="ask"></div></div>
   <div class="can"></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>', HAVE = 600, hm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`, long = (m) => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60}` : `${m / 60} h`;
 /* The three things. Each one is asked for by its question, and draws itself. */
 const Q = [['cost', 'Can four of us do it for €600?', 'Nearly. Pull a bar and the rest is counted.'], ['li', 'What do we have to bring?', 'Six things. The house has the rest.'], ['pl', 'How does Friday go?', 'Like this. Move what you like, the times follow.']];

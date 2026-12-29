@@ -25,7 +25,7 @@ picture: sea-3.webp. The picture itself is bent where the browser may read it; o
   <div><h2>Say nothing for an hour</h2><p>The jetty is yours until the first boat. Tea is on the step.</p></div>
   <div class="row"><button type="button" class="go">Keep an early hour</button><button type="button" class="drop">Drop a stone</button><button type="button" class="stop" aria-label="Stop the movement"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M8.500 6v12M15.500 6v12"/><path class="p" d="M8.500 5.500 18 12l-9.500 6.500z"/></svg></button></div>
 </section>
-<script type="module">
+<script type="module" async>
 /* The lake lies flat: every point of the picture under the shore is turned into a place on that plane, the rings are round there, and so they are ovals here. */
 const FRAG = `#version 300 es
 precision highp float;uniform vec2 r;uniform vec4 m;uniform float t,has;uniform vec4 d[8];uniform sampler2D i;out vec4 o;

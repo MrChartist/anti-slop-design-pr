@@ -31,7 +31,7 @@ keys: arrows choose the time, Tab goes to the one thing to do
     <label><input type="radio" name="min" value="1" checked>One minute</label><label><input type="radio" name="min" value="10">Ten minutes</label><label><input type="radio" name="min" value="240">An afternoon</label></fieldset>
   <div class="do"><p id="sign" aria-live="polite"></p><a class="go" href="#sign"></a></div>
 </div></div></div>
-<script type="module">
+<script type="module" async>
 // The three addresses are stand-ins; give each its own page.
 const WAYS = { 1: ['Put your name to the letter asking the council to leave the verge on Mill Road until August.', 'Sign the letter', '#sign'], 10: ['Count the flowers in one square metre near your door and send us the number. Nought is worth knowing too.', 'Get the counting sheet', '#count'], 240: ['Come and sow with us on Sunday 14 March. We bring seed, rakes and soup; you bring boots.', 'Come on 14 March', '#sow'] };
 for (const r of document.querySelectorAll('.c-minutes')) {

@@ -97,3 +97,8 @@ test('a first view drawn with lines and hatching is named; a table and a list ar
   const [a, b] = await Promise.all(['sheet', 'sheet-table'].map((n) => look(fx(n)))); const of = (r) => r.findings.find((f) => f.id === 'drawn-sheet');
   assert.match(of(a)?.sample || '', /\d+ lines in the first view.*3 hatched areas/); assert.equal(of(b), undefined);
 });
+
+test('a control without a ring is found beside something that keeps moving, and one with a ring is left alone', { skip }, async () => {
+  const f = join(mkdtempSync(join(tmpdir(), 'slop-')), 'p.html'); writeFileSync(f, `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Rings</title><style>body{font:18px sans-serif;margin:40px}div{width:300px}button{display:block;margin:30px;padding:14px;outline:0}.ok:focus-visible{box-shadow:0 0 0 3px #00f}</style><main><h1>Rings</h1><div><button>Bare beside a clock</button><b>0</b></div><div><button>Bare and still</button></div><div><button class="ok">Ringed beside a clock</button><b>0</b></div></main><script>setInterval(() => document.querySelectorAll('b').forEach((b) => { b.textContent = performance.now() | 0; }), 30)</script></html>`);
+  const hit = (await look(f)).findings.find((x) => x.id === 'focus-removed'); assert.match(hit?.sample || '', /Bare beside a clock.*Bare and still/); assert.doesNotMatch(hit.sample, /Ringed/);
+});

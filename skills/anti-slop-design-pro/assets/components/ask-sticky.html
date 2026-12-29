@@ -48,7 +48,7 @@ picture: your own, wide
   <div class="bar away"><span aria-hidden="true"><img class="on" src="pictures/place-5.webp" alt=""><img src="pictures/place-23.webp" alt=""><img src="pictures/place-10.webp" alt=""></span><div aria-live="polite"><b></b><small></small></div><button class="go" type="button">Choose a week</button></div>
   <footer><span>The Lake Houses, open April to October</span><a href="https://example.com/rules">House rules</a><a href="https://example.com/way">How to get there</a></footer>
 </div></section>
-<script type="module">
+<script type="module" async>
 const HOUSES = [['The Boat House', 640, 'It stands in the water. You swim from the kitchen.'], ['The Forest House', 560, 'Fir trees on every side and a path to the lake.'], ['The Hill House', 720, 'You see the weather an hour before it comes.']];
 for (const s of document.querySelectorAll('.c-ask-sticky')) {
   const $ = (q) => s.querySelector(q), bar = $('.bar'), box = $('fieldset'), lang = document.documentElement.lang || undefined, money = (n) => n.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });

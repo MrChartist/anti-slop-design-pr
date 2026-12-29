@@ -35,7 +35,7 @@ picture: the thing cut out once; the other colours are made from it by a filter
     <fieldset><legend>Colour: <b></b></legend></fieldset>
     <p class="price"></p><div class="buy"><button class="go" type="button">Put it in the basket</button><p class="left" role="status"></p></div></div>
 </article></section>
-<script type="module">
+<script type="module" async>
 // name, filter over the one picture, price, how many are in the shop
 const COLOURS = [['Rose', 'none', 180, 3], ['Reed', 'hue-rotate(108deg) saturate(.55) brightness(1.12)', 140, 12], ['Night', 'hue-rotate(222deg) saturate(1.1) brightness(.72)', 140, 7], ['Honey', 'hue-rotate(42deg) saturate(1.25) brightness(1.1)', 160, 1], ['Ash', 'saturate(0) brightness(1.12)', 120, 0]];
 for (const [n, s] of [...document.querySelectorAll('.c-card-product')].entries()) {

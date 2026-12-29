@@ -51,7 +51,7 @@ picture: your own, wide, one for each place
   <div class="text"><h2>Baked while you slept</h2><div class="go"><button type="button" data-start="loaf" aria-label="Time the dough"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M10 2.500h4"/><circle cx="12" cy="13" r="8"/></svg>Dough</button><button type="button" data-start="files" aria-label="Send the pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5m0 0L7.500 9.500M12 5l4.500 4.500M5 19.500h14"/></svg>Pictures</button><button type="button" data-start="flour" aria-label="Follow the flour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 16.500V7h11v9.500M13.500 10h4l4 3.500v3h-2M9.500 16.500h5M2.500 16.500h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Flour</button></div></div>
   <p class="sr" role="status"></p>
 </div>
-<script type="module">
+<script type="module" async>
 for (const s of document.querySelectorAll('.c-nav-island')) {
   const $ = (q) => s.querySelector(q), isle = $('.isle'), [mini, tell, all] = s.querySelectorAll('.face'), knob = $('.knob'), say = $('[role=status]'), h = $('h2'), views = [...s.querySelectorAll('.view img')], tos = [...s.querySelectorAll('.to button')], to = $('.to'), run = []; let open = false, telling = 0, saw = '';
   const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, ring = '<svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><circle class="in" cx="12" cy="12" r="9.500" pathLength="1"/></svg>';

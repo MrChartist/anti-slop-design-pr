@@ -36,7 +36,7 @@ picture: your own, one large picture that can carry the page alone
       <div class="small"><a href="tel:01632960131">01632 960 131</a><a href="#/changes">Change a booking</a></div></div></div></nav></header></div>
   <div class="top"><img src="pictures/place-19.webp" alt="A rocky shore under a violet sky, mountains across the water"><h2>Nine rooms, all on the water</h2></div><div class="text"><p>Six look at the mountains and three at the woods, which is where the owls are. Breakfast is on the jetty until October.</p></div>
 </div>
-<script type="module">
+<script type="module" async>
 for (const r of document.querySelectorAll('.c-grows')) {
   const head = r.querySelector('header'), b = r.querySelector('.menu'), set = (on, back) => { head.classList.toggle('open', on); b.setAttribute('aria-expanded', on); if (back) b.focus(); }, on = () => head.classList.contains('open');
   b.onclick = () => set(!on());

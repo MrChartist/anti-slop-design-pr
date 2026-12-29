@@ -44,7 +44,7 @@ picture: one wooden chair by a white wall; the stripes are the same picture, bri
   <div class="sill"><span class="bob"></span><input type="range" name="slats" min="0" max="100" value="58" aria-label="How far the slats are open"></div>
   <div class="say"><h2 id="ctl-blinds-h"></h2><p role="status"></p></div>
 </div></section>
-<script type="module">
+<script type="module" async>
 const clip = (v, a, b) => Math.max(a, Math.min(b, v)), N = 13, WORDS = ['Shut', 'A crack of light', 'Half light', 'Afternoon', 'Full sun'];
 for (const s of document.querySelectorAll('.c-ctl-blinds')) {
   const $ = (q) => s.querySelector(q), win = $('.window'), sill = $('.sill'), key = $('input'), sun = $('.sun'); let v = key.value / 100, held = null;
