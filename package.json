@@ -1,7 +1,7 @@
 {
   "name": "anti-slop-design-pro",
   "version": "1.1.0",
-  "description": "Design direction and measurement for coding agents: a skill, an MCP server, a connector and a project kit. Catches generated defaults and the anti-slop costume that replaced them.",
+  "description": "On Purpose: a design kit for people who build with AI. A skill, an MCP server, a connector and a project kit, with 929 working parts and a check that uses the finished site like a person would.",
   "homepage": "https://mrchartist.github.io/anti-slop-design-pr/",
   "type": "module",
   "license": "MIT",
@@ -11,6 +11,7 @@
     "url": "git+https://github.com/MrChartist/anti-slop-design-pr.git"
   },
   "bin": {
+    "on-purpose": "skills/anti-slop-design-pro/scripts/cli.mjs",
     "anti-slop-design-pro": "skills/anti-slop-design-pro/scripts/cli.mjs",
     "antislop": "skills/anti-slop-design-pro/scripts/cli.mjs"
   },

@@ -30,7 +30,9 @@ import { HOUSES, house, houseText } from './lib/houses.mjs';
 import { lch } from './lib/color.mjs';
 import { collect, lintFiles, readConfig, readLog, addLog } from './lib/project.mjs';
 
-const HELP = `antislop <command>
+const HELP = `On Purpose ${VERSION}. The command is on-purpose or antislop, whichever you like.
+
+antislop <command>
 
   direct "<subject>"      deal three directions, with solved colours and real fonts
       --mode ${Object.keys(MODES).join('|')}
@@ -308,7 +310,7 @@ const commands = {
   async init() {
     const { init, initHere, serve } = await import('./lib/kit.mjs'); if (o.for !== undefined && o.parts !== undefined) throw new Error('Use --for or --parts, not both.');
     print((o.for !== undefined ? serve(process.cwd(), csv(String(o.for))) : o.parts ? init(process.cwd(), csv(o.parts)) : initHere()).join('\n'));
-    if (o.parts === undefined) print(`\nReady. Start your assistant again in this folder, then tell it what you want, for example:\n\n  Use the anti-slop-design-pro skill. Make a site for my bakery, people order bread for the next morning.\n\nIt will ask you a few things first. Three of its checks open a browser: npm i -D playwright && npx playwright install chromium\nTo see everything there is: https://github.com/MrChartist/anti-slop-design-pr`);
+    if (o.parts === undefined) print(`\nReady. Start your assistant again in this folder, then tell it what you want, for example:\n\n  Use the On Purpose skill. Make a site for my bakery, people order bread for the next morning.\n\nIt will ask you a few things first. Three of its checks open a browser: npm i -D playwright && npx playwright install chromium\nTo see everything there is: https://github.com/MrChartist/anti-slop-design-pr`);
   },
   async mcp() {
     const here = dirname(fileURLToPath(import.meta.url)); const entry = join(here, '../../../mcp', o.http ? 'http.mjs' : 'stdio.bundle.mjs');

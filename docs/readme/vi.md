@@ -8,7 +8,11 @@
 
 Đó là câu hỏi đằng sau mỗi trang. Những gì AI làm trông giống nhau vì không ai quyết định cả. On Purpose cho trợ lý lập trình của bạn một hướng đi, 929 thành phần hoạt động được và một bước kiểm tra. Dùng như skill, máy chủ MCP, trình kết nối hoặc bộ công cụ ngay trong dự án.
 
-![On Purpose](../img/parts.webp)
+```bash
+npx github:MrChartist/anti-slop-design-pr init
+```
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../img/film-still.webp"><img src="../img/film.webp" width="1160" alt="On Purpose"></picture>
 
 ## Cách làm một trang web
 

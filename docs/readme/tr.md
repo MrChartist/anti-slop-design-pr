@@ -8,7 +8,11 @@
 
 Her sayfanın arkasındaki soru bu. Yapay zekâyla yapılanlar birbirine benziyor, çünkü kimse karar vermedi. On Purpose, kod asistanınıza bir yön, çalışan 929 parça ve bir denetim verir. Skill, MCP sunucusu, bağlayıcı ya da projenizin içinde bir kit olarak kullanılır.
 
-![On Purpose](../img/parts.webp)
+```bash
+npx github:MrChartist/anti-slop-design-pr init
+```
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../img/film-still.webp"><img src="../img/film.webp" width="1160" alt="On Purpose"></picture>
 
 ## Bir site nasıl yapılır
 

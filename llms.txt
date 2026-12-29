@@ -9,7 +9,7 @@ One part, dressed in your tokens: `npx github:MrChartist/anti-slop-design-pr com
 ## The kit
 
 - [The method, for an agent](https://raw.githubusercontent.com/MrChartist/anti-slop-design-pr/main/skills/anti-slop-design-pro/SKILL.md): how a page is made, step by step
-- [README](https://github.com/MrChartist/anti-slop-design-pr#readme): every command and tool
+- [Every command and tool](https://raw.githubusercontent.com/MrChartist/anti-slop-design-pr/main/docs/COMMANDS.md)
 - [How it compares](https://github.com/MrChartist/anti-slop-design-pr/blob/main/docs/COMPARE.md): blind rounds against other kits, the lost ones included
 - [Hosting the connector](https://github.com/MrChartist/anti-slop-design-pr/blob/main/docs/CONNECTOR.md)
 

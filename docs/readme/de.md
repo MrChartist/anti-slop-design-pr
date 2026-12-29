@@ -8,7 +8,11 @@
 
 Das ist die Frage hinter jeder Seite. Von KI Gemachtes sieht gleich aus, weil niemand entschieden hat. On Purpose gibt deinem Coding-Agenten eine Richtung, 929 funktionierende Teile und eine Prüfung. Als Skill, MCP-Server, Connector oder Baukasten im eigenen Projekt.
 
-![On Purpose](../img/parts.webp)
+```bash
+npx github:MrChartist/anti-slop-design-pr init
+```
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../img/film-still.webp"><img src="../img/film.webp" width="1160" alt="On Purpose"></picture>
 
 ## So entsteht damit eine Website
 

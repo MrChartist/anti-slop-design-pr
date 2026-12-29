@@ -8,7 +8,11 @@
 
 Esa es la pregunta detrás de cada página. Lo hecho con IA se parece porque nadie decidió. On Purpose da a tu agente de código una dirección, 929 piezas que funcionan y una revisión. Úsalo como skill, servidor MCP, conector o kit dentro de tu proyecto.
 
-![On Purpose](../img/parts.webp)
+```bash
+npx github:MrChartist/anti-slop-design-pr init
+```
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../img/film-still.webp"><img src="../img/film.webp" width="1160" alt="On Purpose"></picture>
 
 ## Cómo se hace un sitio con él
 

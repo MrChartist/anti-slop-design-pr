@@ -8,7 +8,11 @@
 
 Этот вопрос стоит за каждой страницей. Сделанное ИИ похоже одно на другое, потому что никто не принимал решений. On Purpose даёт вашему ассистенту для кода направление, 929 работающих деталей и проверку. Работает как skill, MCP-сервер, коннектор или набор внутри проекта.
 
-![On Purpose](../img/parts.webp)
+```bash
+npx github:MrChartist/anti-slop-design-pr init
+```
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../img/film-still.webp"><img src="../img/film.webp" width="1160" alt="On Purpose"></picture>
 
 ## Как с ним делают сайт
 

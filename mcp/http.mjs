@@ -31,7 +31,7 @@ export function start(port = Number(process.env.PORT) || 8787, host = process.en
     if (token && !same(req.headers.authorization || '', `Bearer ${token}`)) return send(401, { error: 'Bearer token required.' }, { 'www-authenticate': 'Bearer' });
     try { await mcp(req, res); } catch (e) { console.error(e); if (!res.headersSent) send(500, { error: 'Something failed on the server.' }); }
   });
-  http.listen(port, host, () => console.error(`anti-slop-design-pro: connector on http://${host}:${http.address().port}/mcp`));
+  http.listen(port, host, () => { const at = `http://${host}:${http.address().port}`; console.error(`On Purpose is running. Open ${at}/ in your browser. The connector is at ${at}/mcp. Ctrl+C stops it.`); });
   return http;
 }
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) start();

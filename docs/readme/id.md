@@ -8,7 +8,11 @@
 
 Itulah pertanyaan di balik setiap halaman. Buatan AI tampak serupa karena tidak ada yang memutuskan. On Purpose memberi agen koding Anda arah, 929 bagian yang berfungsi, dan pemeriksaan. Pakai sebagai skill, server MCP, konektor, atau kit di dalam proyek Anda.
 
-![On Purpose](../img/parts.webp)
+```bash
+npx github:MrChartist/anti-slop-design-pr init
+```
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../img/film-still.webp"><img src="../img/film.webp" width="1160" alt="On Purpose"></picture>
 
 ## Cara membuat situs dengannya
 

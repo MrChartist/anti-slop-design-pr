@@ -8,7 +8,11 @@
 
 هذا هو السؤال وراء كل صفحة. ما يصنعه الذكاء الاصطناعي يتشابه لأن أحدًا لم يقرر. يمنح On Purpose مساعد البرمجة لديك اتجاهًا، و929 جزءًا يعمل، وفحصًا. استخدمه مهارةً أو خادم MCP أو موصلًا أو عدةً داخل مشروعك.
 
-![On Purpose](../img/parts.webp)
+```bash
+npx github:MrChartist/anti-slop-design-pr init
+```
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../img/film-still.webp"><img src="../img/film.webp" width="1160" alt="On Purpose"></picture>
 
 ## كيف يُصنع موقع به
 

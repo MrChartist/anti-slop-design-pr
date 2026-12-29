@@ -8,7 +8,11 @@
 
 हर पेज के पीछे यही सवाल है। AI से बने पेज एक जैसे इसलिए दिखते हैं क्योंकि किसी ने फ़ैसला नहीं लिया। On Purpose आपके कोडिंग एजेंट को दिशा, 929 काम करने वाले हिस्से और जाँच देता है। इसे skill, MCP server, connector या अपने प्रोजेक्ट के अंदर एक किट की तरह इस्तेमाल करें।
 
-![On Purpose](../img/parts.webp)
+```bash
+npx github:MrChartist/anti-slop-design-pr init
+```
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../img/film-still.webp"><img src="../img/film.webp" width="1160" alt="On Purpose"></picture>
 
 ## वेबसाइट कैसे बनती है
 

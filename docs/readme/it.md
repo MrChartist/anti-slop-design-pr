@@ -8,7 +8,11 @@
 
 È la domanda dietro ogni pagina. Ciò che fa l’IA si somiglia perché nessuno ha deciso. On Purpose dà al tuo agente di programmazione una direzione, 929 parti che funzionano e un controllo. Si usa come skill, server MCP, connettore o kit dentro il progetto.
 
-![On Purpose](../img/parts.webp)
+```bash
+npx github:MrChartist/anti-slop-design-pr init
+```
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../img/film-still.webp"><img src="../img/film.webp" width="1160" alt="On Purpose"></picture>
 
 ## Come si fa un sito
 

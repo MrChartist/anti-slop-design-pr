@@ -8,7 +8,11 @@
 
 প্রতিটি পাতার পেছনে এই প্রশ্নটাই থাকে। AI দিয়ে বানানো পাতা একরকম দেখায়, কারণ কেউ সিদ্ধান্ত নেয়নি। On Purpose আপনার কোডিং এজেন্টকে দেয় ডিজাইনের দিশা, ৯২৯টি কাজ করা অংশ আর যাচাই। skill, MCP server, connector বা প্রজেক্টের ভেতরে একটা কিট হিসেবে ব্যবহার করুন।
 
-![On Purpose](../img/parts.webp)
+```bash
+npx github:MrChartist/anti-slop-design-pr init
+```
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../img/film-still.webp"><img src="../img/film.webp" width="1160" alt="On Purpose"></picture>
 
 ## ওয়েবসাইট কীভাবে তৈরি হয়
 

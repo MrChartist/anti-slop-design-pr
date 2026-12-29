@@ -64,7 +64,7 @@ One part, dressed in your tokens: \`npx github:MrChartist/anti-slop-design-pr co
 ## The kit
 
 - [The method, for an agent](https://raw.githubusercontent.com/MrChartist/anti-slop-design-pr/main/skills/anti-slop-design-pro/SKILL.md): how a page is made, step by step
-- [README](${REPO}#readme): every command and tool
+- [Every command and tool](https://raw.githubusercontent.com/MrChartist/anti-slop-design-pr/main/docs/COMMANDS.md)
 - [How it compares](${REPO}/blob/main/docs/COMPARE.md): blind rounds against other kits, the lost ones included
 - [Hosting the connector](${REPO}/blob/main/docs/CONNECTOR.md)
 

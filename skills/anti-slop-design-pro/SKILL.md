@@ -1,11 +1,9 @@
 ---
 name: anti-slop-design-pro
-description: Direction, craft and measurement for anything a person will look at. Use when designing, building, restyling, reviewing or fixing a website, landing page, app screen, dashboard, form, component, email or HTML artifact, and whenever someone says a design looks generic, templated, AI-made, "like every other site", or asks for it to be bolder, better or more distinctive. Deals concrete directions, then measures the built page for both generated defaults and the "anti-slop" costume that replaced them.
+description: On Purpose, a design kit. Direction, craft and measurement for anything a person will look at. Use when someone says "use On Purpose", and when designing, building, restyling, reviewing or fixing a website, landing page, app screen, dashboard, form, component, email or HTML artifact, and whenever someone says a design looks generic, templated, AI-made, "like every other site", or asks for it to be bolder, better or more distinctive. Deals concrete directions, then measures the built page for both generated defaults and the "anti-slop" costume that replaced them.
 ---
 
 # On Purpose
-
-*Anti-slop design pro.*
 
 There are four ways to look generated. **The default:** indigo gradient, Inter, icon cards; what comes out when nobody decides. **The costume:** cream paper, tasteful serif, terracotta italics, tiny tracked capitals, 01 02 03; what comes out when told to avoid the first. **The poster:** flat blocks of bright colour, one very wide heavy sans, nothing else; what comes out of kits like this one when followed without thinking. **The older format:** a page with boxes on it, thin rules, hatching, printed-chart colours; what comes out when a careful model plays safe.
 

@@ -2433,7 +2433,7 @@ __export(look_exports, {
   look: () => look
 });
 import { createRequire } from "node:module";
-import { pathToFileURL, fileURLToPath as fileURLToPath2 } from "node:url";
+import { pathToFileURL, fileURLToPath as fileURLToPath3 } from "node:url";
 import { existsSync as existsSync8, mkdirSync as mkdirSync4, readFileSync as readFileSync9 } from "node:fs";
 import { resolve as resolve2, join as join5 } from "node:path";
 async function findPlaywright() {
@@ -3564,7 +3564,7 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain: plain3, sch
     faults.push(...fourK);
     if (crashes.size && !mine) faults.unshift(`a script threw while loading: ${[...crashes].slice(0, 2).join(" | ")}`);
     const crash = crashes.size && mine ? [{ id: "script-crash", count: crashes.size, sample: [...crashes].slice(0, 2).join(" | ") }] : [];
-    const source = url2.startsWith("file:") ? lintSource(readFileSync9(fileURLToPath2(url2), "utf8"), "page.html").filter((f3) => RULE[f3.id].by === "static" || SOURCE_TOO.has(f3.id)).map(({ waived, note, ...f3 }) => ({ ...f3, view: "source" })) : [];
+    const source = url2.startsWith("file:") ? lintSource(readFileSync9(fileURLToPath3(url2), "utf8"), "page.html").filter((f3) => RULE[f3.id].by === "static" || SOURCE_TOO.has(f3.id)).map(({ waived, note, ...f3 }) => ({ ...f3, view: "source" })) : [];
     const findings = applyWaivers([...crash, ...judge(m, ph, bare3), ...source], { ...allow, ...said }).filter((f3) => RULE[f3.id]);
     return { url: url2, findings, fingerprint: fingerprint(m), boldness: boldness(m), stranger: stranger(m, ph, plain3), faults, shots };
   } finally {
@@ -4143,7 +4143,7 @@ var init_checkuppage = __esm({
 import { existsSync as existsSync23, statSync as statSync5, readFileSync as readFileSync22, writeFileSync as writeFileSync13, mkdirSync as mkdirSync14, mkdtempSync as mkdtempSync2, rmSync as rmSync3, realpathSync as realpathSync2 } from "node:fs";
 import { tmpdir as tmpdir2 } from "node:os";
 import { join as join16, resolve as resolve12 } from "node:path";
-import { fileURLToPath as fileURLToPath4, pathToFileURL as pathToFileURL7 } from "node:url";
+import { fileURLToPath as fileURLToPath5, pathToFileURL as pathToFileURL7 } from "node:url";
 
 // node_modules/@modelcontextprotocol/server/dist/chunk-DW13PfO2.mjs
 var __create = Object.create;
@@ -28540,6 +28540,7 @@ Default drift ${v.drift.default}/${v.limit.default}, costume drift ${v.drift.cos
 // skills/anti-slop-design-pro/scripts/lib/components.mjs
 import { existsSync as existsSync5, readFileSync as readFileSync5, readdirSync } from "node:fs";
 import { join as join3 } from "node:path";
+import { fileURLToPath as fileURLToPath2 } from "node:url";
 var DIR = ["../../assets/components/", "../skills/anti-slop-design-pro/assets/components/"].map((p) => new URL(p, import.meta.url)).find((u) => existsSync5(u));
 var FIELDS = ["id", "title", "use", "not", "motion", "keys", "picture", "scene"];
 var PICTURES = DIR && new URL("../pictures/", DIR);
@@ -28601,7 +28602,7 @@ ${Object.keys(KIND).filter((k2) => n[k2]).map((k2) => `  ${k2.padEnd(8)} ${Strin
 
 Every one with when to use it is very long: antislop component all`;
 }
-var picturesOf = (c) => [...new Set(c.html.match(/pictures\/[\w-]+\.(?:webp|mp4)/g) || [])].map((p) => ({ name: p.slice(9), path: decodeURIComponent(new URL(p.slice(9), PICTURES).pathname) }));
+var picturesOf = (c) => [...new Set(c.html.match(/pictures\/[\w-]+\.(?:webp|mp4)/g) || [])].map((p) => ({ name: p.slice(9), path: fileURLToPath2(new URL(p.slice(9), PICTURES)) }));
 var picturesNote = (c) => {
   const l = PICTURES ? picturesOf(c) : [];
   return l.length ? `<!-- Its pictures are free to use (credits.json beside them). Copy into ./pictures/, or put your own there:
@@ -31672,7 +31673,7 @@ init_look();
 init_stress();
 import { existsSync as existsSync18, mkdirSync as mkdirSync10, readFileSync as readFileSync17, readdirSync as readdirSync5, statSync as statSync3, writeFileSync as writeFileSync9 } from "node:fs";
 import { dirname as dirname7, join as join11, relative as relative4, resolve as resolve10 } from "node:path";
-import { fileURLToPath as fileURLToPath3, pathToFileURL as pathToFileURL6 } from "node:url";
+import { fileURLToPath as fileURLToPath4, pathToFileURL as pathToFileURL6 } from "node:url";
 
 // skills/anti-slop-design-pro/scripts/lib/chores.mjs
 function tidy3() {
@@ -35288,7 +35289,7 @@ function start2(target) {
   return all3.map((x) => pathToFileURL6(join11(f3, x)).href);
 }
 async function alive(url2) {
-  if (url2.startsWith("file:")) return existsSync18(fileURLToPath3(url2.split(/[?#]/)[0]));
+  if (url2.startsWith("file:")) return existsSync18(fileURLToPath4(url2.split(/[?#]/)[0]));
   for (const method of ["HEAD", "GET"]) {
     try {
       const r = await fetch(url2, { method, redirect: "follow", signal: AbortSignal.timeout(8e3), headers: { "user-agent": "on-purpose-design-kit/1.0" } });
@@ -35305,7 +35306,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
   const press2 = mine || LOCAL2.test(start2(target)[0]);
   const queue = start2(target).map((url2) => ({ url: url2 })), seen = /* @__PURE__ */ new Set(), sites = [], left = [], same = /* @__PURE__ */ new Set(), shots = join11(resolve10(out), "pictures");
   mkdirSync10(shots, { recursive: true });
-  const origin = queue[0].url.startsWith("file:") ? null : new URL(queue[0].url).origin, base = origin ? null : dirname7(fileURLToPath3(queue[0].url));
+  const origin = queue[0].url.startsWith("file:") ? null : new URL(queue[0].url).origin, base = origin ? null : dirname7(fileURLToPath4(queue[0].url));
   const { chromium } = await findPlaywright(), began = Date.now();
   let browser = await chromium.launch(), fresh = null;
   const again = (was) => browser !== was && browser.isConnected() ? browser : fresh ??= was.close().catch(() => {
@@ -35389,8 +35390,8 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
       Object.assign(site, { sizes, dark, more: night0, eyes, night, tough, v: verdict(eyes.findings, limits) });
       for (const l of d.page.list) if (l.kind === "link" && l.full && /^(?:https?|file):/.test(l.full)) {
         const f3 = l.full.split("#")[0];
-        const same2 = origin ? f3.startsWith(origin) : f3.startsWith("file:") && fileURLToPath3(f3.split("?")[0]).startsWith(base);
-        if (same2 && (!/\.\w{2,5}(?:\?|$)/.test(f3.split("/").pop()) || /\.(?:html?|php|aspx?)(?:\?|$)/.test(f3)) && !seen.has(plain2(f3)) && (origin || existsSync18(fileURLToPath3(f3.split("?")[0])) && statSync3(fileURLToPath3(f3.split("?")[0])).isFile())) queue.push({ url: f3 });
+        const same2 = origin ? f3.startsWith(origin) : f3.startsWith("file:") && fileURLToPath4(f3.split("?")[0]).startsWith(base);
+        if (same2 && (!/\.\w{2,5}(?:\?|$)/.test(f3.split("/").pop()) || /\.(?:html?|php|aspx?)(?:\?|$)/.test(f3)) && !seen.has(plain2(f3)) && (origin || existsSync18(fileURLToPath4(f3.split("?")[0])) && statSync3(fileURLToPath4(f3.split("?")[0])).isFile())) queue.push({ url: f3 });
       }
     }
   } finally {
@@ -36090,9 +36091,9 @@ ${JSON.stringify({ light: h.light, dark: h.dark, text: h.text, motion: h.motion 
 };
 var start3 = () => {
   serveStdio(() => createServer({ local: true, project }));
-  console.error("anti-slop-design-pro: MCP server on stdio");
+  console.error("On Purpose: MCP server on stdio");
 };
-if (process.argv[1] && realpathSync2(process.argv[1]) === fileURLToPath4(import.meta.url)) start3();
+if (process.argv[1] && realpathSync2(process.argv[1]) === fileURLToPath5(import.meta.url)) start3();
 export {
   start3 as start
 };

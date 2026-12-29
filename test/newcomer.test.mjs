@@ -13,7 +13,7 @@ const CLI = fileURLToPath(new URL('../skills/anti-slop-design-pro/scripts/cli.mj
 const browser = await findPlaywright().catch(() => null);
 
 test('init says what to do next, and a command that names antislop says how to run it', () => {
-  const d = folder(), r = run(d, 'init', '--for', 'claude'); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /Ready\. Start your assistant again/); assert.match(r.stdout, /Use the anti-slop-design-pro skill\./);
+  const d = folder(), r = run(d, 'init', '--for', 'claude'); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /Ready\. Start your assistant again/); assert.match(r.stdout, /Use the On Purpose skill\./);
   const f = run(d, 'flow'); assert.match(f.stderr, /\(antislop = node .*cli\.mjs\)/); assert.doesNotMatch(f.stdout, /done {2}11 Keep/); assert.match(f.stdout, /1 Ask/);
   assert.doesNotMatch(run(d, 'component', '--json').stderr, /antislop =/);
 });

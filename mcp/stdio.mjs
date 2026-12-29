@@ -91,5 +91,5 @@ const project = {
     try { const p = await b.newPage({ viewport: { width: 1200, height: 900 } }); await p.setContent(html, { waitUntil: 'networkidle' }); await p.waitForSelector('html[data-fitted]', { timeout: 5000 }).catch(() => {}); return (await p.screenshot({ fullPage: true })).toString('base64'); } finally { await b.close(); }
   },
 };
-export const start = () => { serveStdio(() => createServer({ local: true, project })); console.error('anti-slop-design-pro: MCP server on stdio'); };
+export const start = () => { serveStdio(() => createServer({ local: true, project })); console.error('On Purpose: MCP server on stdio'); };
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) start();

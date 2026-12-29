@@ -8,7 +8,11 @@
 
 どのページの裏にもこの問いがあります。AIが作ったものが似てしまうのは、誰も決めていないからです。On Purposeは、コーディングエージェントにデザインの方向、929個の動く部品、そして点検を渡します。スキル、MCPサーバー、コネクター、またはプロジェクト内のキットとして使えます。
 
-![On Purpose](../img/parts.webp)
+```bash
+npx github:MrChartist/anti-slop-design-pr init
+```
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../img/film-still.webp"><img src="../img/film.webp" width="1160" alt="On Purpose"></picture>
 
 ## サイトができるまで
 

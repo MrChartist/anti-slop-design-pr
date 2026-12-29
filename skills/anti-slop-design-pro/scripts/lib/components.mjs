@@ -1,6 +1,7 @@
 // The parts: finished behaviour that takes its whole appearance from the dealt tokens, so it never becomes a house style.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { direct, tokensFile } from './direct.mjs';
 
 // Two places, because the MCP server is bundled into one file that sits elsewhere.
@@ -45,7 +46,7 @@ export function kindsText() {
 export const listText = () => components().map((c) => `${c.id}  ${c.title}\n  use:    ${c.use}\n  not:    ${c.not}\n  motion: ${c.motion}`).join('\n\n');
 
 /** The picture files a part needs, by name, and where they are on this disk. */
-export const picturesOf = (c) => [...new Set(c.html.match(/pictures\/[\w-]+\.(?:webp|mp4)/g) || [])].map((p) => ({ name: p.slice(9), path: decodeURIComponent(new URL(p.slice(9), PICTURES).pathname) }));
+export const picturesOf = (c) => [...new Set(c.html.match(/pictures\/[\w-]+\.(?:webp|mp4)/g) || [])].map((p) => ({ name: p.slice(9), path: fileURLToPath(new URL(p.slice(9), PICTURES)) }));
 /** Where the pictures of a part lie, said once, for whoever takes only its markup. */
 export const picturesNote = (c) => { const l = PICTURES ? picturesOf(c) : []; return l.length ? `<!-- Its pictures are free to use (credits.json beside them). Copy into ./pictures/, or put your own there:\n${l.map((p) => `     ${p.path}`).join('\n')}\n-->` : ''; };
 /** The same markup with its pictures inside it, for a page that has to stand alone. */

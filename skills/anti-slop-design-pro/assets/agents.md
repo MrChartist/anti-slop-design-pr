@@ -1,6 +1,6 @@
 ## Interface design
 
-For anything a person will look at, use the `anti-slop-design-pro` skill (`.claude/skills/anti-slop-design-pro/SKILL.md`). In short:
+For anything a person will look at, use **On Purpose**, the `anti-slop-design-pro` skill (`.claude/skills/anti-slop-design-pro/SKILL.md`). In short:
 
 - **Ask before research.** A new site: `node .claude/skills/anti-slop-design-pro/scripts/cli.mjs ask` gives the questions (what kind of site, which trade, who comes, which looks they love); `… ask --out ask.html` draws the looks to click on; `… ask save "…"` keeps the answers, and everything after works from them. Never ask twice.
 - **Study the trade.** `… cli.mjs sites "<their trade>"` names who everybody in it is held against, and what to look at in each. Open at least three.
