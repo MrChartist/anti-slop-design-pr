@@ -5,7 +5,7 @@
 # On Purpose
 
 **Your AI can build a page in a minute. So can everyone’s, and they all look alike.**<br>
-On Purpose gives it a direction, 929 working parts, and a check that uses the finished site like a person would.
+On Purpose gives it a direction, 929 working parts, and a check that uses the site like a person.
 
 [Start](#start-in-three-steps) · [Run it on your computer](#run-it-on-your-computer) · [Does it work?](#does-it-work) · [Every command](docs/COMMANDS.md)
 
