@@ -23,7 +23,7 @@ export const faint = async (p, root, least = 4.5) => {
 const wide = (p) => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 const read = async (p, ok, id, when = '') => { const bad = await faint(p, `#part-${id}>div`); ok(`words can be read${when && ' ' + when}${bad.length ? ': ' + bad.slice(0, 3).map((b) => `${b.t} ${b.r}`).join(', ') : ''}`, !bad.length); };
 /* Two photographs of one place: is anything going on there? */
-const moves = async (p, sel, ms = 700) => { const l = p.locator(sel).first(), a = await l.screenshot(); await p.waitForTimeout(ms); return !a.equals(await l.screenshot()); };
+const moves = async (p, sel, ms = 700) => { const l = p.locator(sel).first(); await l.screenshot(); /* the first photograph of a place may be rasterised a hair apart from the rest */ const a = await l.screenshot(); await p.waitForTimeout(ms); return !a.equals(await l.screenshot()); };
 const stops = (id, c) => [id, {}, async ({ p, ok, w }) => {
   await p.locator(c).scrollIntoViewIfNeeded(); await w(800); ok('fits', await wide(p)); await read(p, ok, id); const s = p.locator(`${c} .stop`), name = await s.getAttribute('aria-label');
   await s.click(); await w(400); ok('the button says what it does now', name !== await s.getAttribute('aria-label')); ok('stands still when told to', await p.locator(c).evaluate((e) => e.classList.contains('still'))); await p.mouse.move(2, 2); await w(500); ok('nothing goes on', !await moves(p, c, 500));

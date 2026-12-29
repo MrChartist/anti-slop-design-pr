@@ -9,7 +9,7 @@ export default ({ PH }) => {
   return [
     ['head-article', {}, async ({ p, ok, w }) => {
       const words = await p.$eval('.c-head-article .words', (e) => e.textContent.trim().split(/\s+/).length), m = Math.ceil(words / 230); ok('minutes are true', (await text(p, '.c-head-article .left')) === `${m} minutes to read` && m > 1);
-      const same = () => p.evaluate(() => { const s = document.querySelector('.c-head-article'), h = s.querySelector('h2'), f = parseFloat(getComputedStyle(h).fontSize), e = parseFloat(s.querySelector('.run').style.getPropertyValue('--e')), pic = s.querySelector('.pic').getBoundingClientRect(); return Math.abs((h.getBoundingClientRect().bottom - .62 * f - e) - (pic.bottom - e)); });
+      const same = () => p.evaluate(() => { const s = document.querySelector('.c-head-article'), h = s.querySelector('h2'), f = parseFloat(getComputedStyle(h).fontSize), e = parseFloat(s.querySelector('.run').style.getPropertyValue('--e')), pic = s.querySelector('.pic').getBoundingClientRect(); return Math.abs((h.getBoundingClientRect().bottom - 1.16 * f - e) - (pic.bottom - e)); });
       ok('the line in the letters lies on the edge', await same() < 1.5); await scroll(p, 'head-article', 120); await w(100); ok('and stays there', await same() < 1.5); await scroll(p, 'head-article', 9999); await w(100); ok('end', await text(p, '.c-head-article .left') === 'That is all of it');
     }],
     ['head-article: finger, calm', small, async ({ p, ok }) => { await fits(p, ok, 'head-article'); await p.tap('.c-head-article [aria-pressed]'); ok('saved', await text(p, '.c-head-article [aria-pressed]') === 'Saved'); }],

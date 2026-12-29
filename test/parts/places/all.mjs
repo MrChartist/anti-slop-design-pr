@@ -49,7 +49,7 @@ export default ({ PH }) => {
       const first = () => p.textContent('.c-page-lost li:first-child a'), f = p.locator('.c-page-lost input'); ok('mends what was asked', await first() === 'Opening hours' && /nearest is Opening hours/.test(await T(p, '.c-page-lost [role=status]')));
       for (const [q, a] of [['/shwoers', 'Showers'], ['/dgos', 'Dogs'], ['parking', 'Getting here'], ['how much does it cost', 'Pitches and prices'], ['/fierwood.html', 'Firewood'], ['telefone', 'Ring us'], ['/en/lost-thigns', 'Lost things']]) { await f.fill(q); ok(`${q} ${await first()}`, await first() === a); }
       await f.fill('/showers'); ok('exactly', /there it is/.test(await T(p, '.c-page-lost [role=status]'))); await f.fill('xqzw'); ok('says when it does not know', /Nothing here/.test(await T(p, '.c-page-lost [role=status]')) && await first() === 'Opening hours'); ok('four can be seen', await till(async () => await p.locator('.c-page-lost li a:visible').count() === 4));
-      await f.fill('mpa'); await f.press('Enter'); ok('Return goes there', p.url().endsWith('#/map')); await p.keyboard.press('Tab'); ok('Tab goes to the nearest', await p.evaluate(() => document.activeElement.textContent) === 'Map of the wood');
+      await f.fill('mpa'); await f.press('Enter'); ok('Return goes there', p.url().endsWith('#/map')); await p.keyboard.press('Tab'); ok('Tab goes to the nearest', await p.evaluate(() => document.activeElement.textContent) === 'Map of the site');
       ok('further off is higher up', await till(() => p.$$eval('.c-page-lost li', (l) => l.slice(0, 4).map((e) => e.getBoundingClientRect().y).every((y, i, s) => !i || y < s[i - 1]))));
     }],
 

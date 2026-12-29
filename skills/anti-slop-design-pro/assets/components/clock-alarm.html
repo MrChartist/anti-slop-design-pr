@@ -9,7 +9,7 @@ picture: place-7.webp
 -->
 <style>
 .c-clock-alarm{container-type:inline-size;--moon:oklch(from var(--accent) .74 .12 290);--dawn:oklch(from var(--accent) .87 .12 72);font-family:var(--font-body)}
-.c-clock-alarm .night{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:clamp(16px,2.6cqi,34px);min-height:clamp(43rem,66.8cqi,62rem);padding:clamp(20px,4cqi,58px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#1a1530}
+.c-clock-alarm .night{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;gap:clamp(16px,2.6cqi,34px);min-height:clamp(43rem,66.8cqi,62rem);padding:clamp(20px,4cqi,58px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#1a1530}
 .c-clock-alarm .night>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:46% 50%;filter:brightness(.8) saturate(1.2)}
 .c-clock-alarm .night::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(28 16 56/.62),rgb(28 16 56/.3) 46%,rgb(16 8 36/.66))}
 .c-clock-alarm .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}

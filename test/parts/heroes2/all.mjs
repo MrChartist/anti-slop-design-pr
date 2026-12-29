@@ -42,10 +42,10 @@ export default ({ PH }) => {
     ['hero-type-room: finger, calm', calm, async ({ p, ok }) => { const c = '.c-hero-type-room .room'; await keys(p, c, 'ArrowRight'); ok('it turns at once', await attr(p, c, 'aria-valuenow', '^-14$')); ok('nothing sticks out', await wide(p)); }],
 
     ['hero-map-dive', {}, async ({ p, ok }) => {
-      const c = '.c-hero-map-dive'; await p.locator(`${c} .pin`).nth(1).focus(); await p.keyboard.press('Enter'); ok('Enter dives in', await says(p, `${c} h2`, 'jetty') && await p.isVisible(`${c} .acts button`)); ok('the way back has the focus', await p.evaluate((q) => document.activeElement === document.querySelector(q), `${c} .acts button`));
+      const c = '.c-hero-map-dive'; await p.locator(`${c} .pin`).nth(1).focus(); await p.keyboard.press('Enter'); ok('Enter dives in', await says(p, `${c} h2`, 'The long sand') && await p.isVisible(`${c} .acts button`)); ok('the way back has the focus', await p.evaluate((q) => document.activeElement === document.querySelector(q), `${c} .acts button`));
       await p.keyboard.press('Escape'); ok('Escape comes back to the pin', await says(p, `${c} h2`, 'Three ways') && await till(p, (q) => document.activeElement === document.querySelectorAll(q)[1], `${c} .pin`));
     }],
-    ['hero-map-dive: finger, calm', calm, async ({ p, ok }) => { const c = '.c-hero-map-dive'; await p.locator(`${c} .pin`).first().tap(); ok('a tap dives in', await says(p, `${c} h2`, 'cove')); await p.tap(`${c} .acts button`); ok('and back', await says(p, `${c} h2`, 'Three ways')); ok('nothing sticks out', await wide(p)); }],
+    ['hero-map-dive: finger, calm', calm, async ({ p, ok }) => { const c = '.c-hero-map-dive'; await p.locator(`${c} .pin`).first().tap(); ok('a tap dives in', await says(p, `${c} h2`, 'The reef edge')); await p.tap(`${c} .acts button`); ok('and back', await says(p, `${c} h2`, 'Three ways')); ok('nothing sticks out', await wide(p)); }],
 
     ['hero-night-day', {}, async ({ p, ok }) => {
       const c = '.c-hero-night-day'; await drag(p, `${c} .sun`, 0, 330); ok('pulled down, the night comes', await attr(p, `${c} h2`, 'aria-label', 'Moon') && await attr(p, `${c} .sun`, 'aria-valuenow', '^100$')); await keys(p, `${c} .sun`, 'Home'); ok('Home brings the day', await attr(p, `${c} h2`, 'aria-label', 'Noon') && await says(p, `${c} .foot a`, 'day'));

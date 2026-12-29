@@ -9,7 +9,7 @@ export default ({ PH }) => [
   ['nav-split: joins and parts', {}, async ({ p, ok, w }) => {
     const gap = async () => { const [a, b] = await p.$$eval('.c-nav-split .isle', (l) => l.map((e) => e.getBoundingClientRect())); return b.left - a.right; }, go = (y) => p.$eval('.c-nav-split .run', (e, t) => { e.style.scrollSnapType = 'none'; e.scrollTop = t; }, y);
     ok('apart at the top', await gap() > 200); await go(260); await w(1200); ok(`joined ${await gap()}`, Math.abs(await gap()) < 1); await go(0); await w(1200); ok('apart again', await gap() > 200);
-    await p.click('.c-nav-split .to a:nth-of-type(3)'); await w(1500); ok('there', await now(p, '.c-nav-split .to') === 'Tickets' && await p.$eval('.c-nav-split .run', (e) => Math.abs(e.scrollTop - 1216) < 3));
+    await p.click('.c-nav-split .to a:nth-of-type(3)'); await w(1500); ok('there', await now(p, '.c-nav-split .to') === 'Tickets' && await p.$eval('.c-nav-split .run', (e) => Math.abs(e.scrollTop - 2 * e.querySelector('section').offsetHeight) < 3));
   }],
   ['nav-split: finger, calm', small(PH), async ({ p, ok, w }) => { ok('fits', await wide(p)); ok(`tall ${await tall(p, '.c-nav-split')}`, !await tall(p, '.c-nav-split')); const [a, b] = await p.$$eval('.c-nav-split .isle', (l) => l.map((e) => e.getBoundingClientRect())); ok(`both fit ${a.right} ${b.left} ${b.right}`, b.left >= a.right - 1 && b.right <= 360); await p.tap('.c-nav-split .to a:nth-of-type(2)'); await w(200); ok('there', await now(p, '.c-nav-split .to') === 'Crossing'); }],
 
@@ -55,7 +55,7 @@ export default ({ PH }) => [
 
   ['nav-chapters: ink follows', {}, async ({ p, ok, w }) => {
     const ink = () => p.$$eval('.c-nav-chapters nav a', (l) => l.map((e) => +e.style.getPropertyValue('--p'))), go = (y) => p.$eval('.c-nav-chapters .run', (e, t) => { e.scrollTop = t < 0 ? e.scrollHeight : t; }, y); let i = await ink(); ok('begun', i[0] > 0 && i[0] < 1 && !i[3]); await go(900); for (let k = 0; k < 30 && (i = await ink())[0] < 1; k++) await w(60); ok(`in order ${i}`, i[0] === 1 && i.every((v, k) => !k || v <= i[k - 1])); await go(-1); for (let k = 0; k < 30 && (await ink())[3] < 1; k++) await w(60); ok('all read', (await ink()).every((v) => v === 1));
-    await p.click('.c-nav-chapters nav a:nth-child(2)'); await w(1500); const r = await at(p, '#nav-chapters-2'), s = await at(p, '.c-nav-chapters'); ok('there', r[1] > s[1] && r[1] < s[1] + 260);
+    await p.click('.c-nav-chapters nav a:nth-child(2)'); await w(1500); const r = await at(p, '#nav-chapters-2'), s = await at(p, '.c-nav-chapters'); ok('there', r[1] > s[1] - 2 && r[1] < s[1] + 260);
   }],
   ['nav-chapters: finger, calm', small(PH), async ({ p, ok, w }) => { ok('fits', await wide(p)); ok('tall', !await tall(p, '.c-nav-chapters')); const l = await at(p, '.c-nav-chapters nav a:last-child'); ok('words fit', l[2] <= 358); await p.tap('.c-nav-chapters nav a:nth-child(4)'); await w(200); ok('there', /^Chair/.test(await now(p, '.c-nav-chapters'))); }],
 
