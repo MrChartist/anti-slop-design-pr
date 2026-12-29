@@ -8,6 +8,10 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 
 **A first screen that shows it.** The site’s bar is three pieces of clear glass with a bead of light on the link you mean. The first sentence holds a switch that works: it turns the lights of the whole page off and gives your look back. Every main button is moulded from the look you wear, lit from where the pointer is.
 
+**A last room with a lamp in it.** The website now ends at a wall with its name in raised letters, and the o is the lamp of the whole site: press it and the page goes to night. Below stand a few links, who made it, and all 31 kinds behind one button.
+
+**Hosts that start one file.** `server.mjs` runs the website and the connector on Hostinger and hosts like it.
+
 **A README that answers everything.** What it is, what to say to it, all eleven steps, the 31 kinds of part, the eighteen looks, every way to install, every command, how to remove it, and the questions people ask, with new pictures made from the working guide.
 
 **One name, and it runs on your computer.** The kit says On Purpose wherever you meet it, and the command answers to `on-purpose` as well as `antislop`. A new README opens with six parts filmed in use, and every line it tells you to type is typed on Windows and Linux before a change goes out, and on a Mac right after. All commands are in [docs/COMMANDS.md](docs/COMMANDS.md). On Windows the MCP server now starts, a part names its pictures by their right address, and `lint --since` tells old lines from new. What people install is a quarter of what it was, and goes out only after it worked there.

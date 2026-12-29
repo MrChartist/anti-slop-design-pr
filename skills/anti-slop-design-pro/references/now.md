@@ -21,6 +21,8 @@ Test: cover the words. If the shapes left over are rectangles with a line round 
 7. **One huge fact.** Then two or three medium ones. Everything else is one gesture away, not smaller.
 8. **It lives when nobody touches it,** slowly: the figure rolls, the light moves on. Still, at once, when less motion is asked for.
 
+**The last screen is a screen too.** A dark box with five columns of links and a giant flat name is the older format in every trade. End on one thing worth stopping for, made of the same stuff as the page above it, then ten to fifteen links in groups of four, and every other link behind one button. Say who made it in one true sentence.
+
 Three of these done superbly make a page new. All eight done halfway make a demo.
 
 ## Clean, the way a product page is clean

@@ -8,7 +8,7 @@ What is done, what comes next, and what only the owner of the repository can pre
 - [ ] **Let people report a danger in private.** Settings, Advanced Security: “Private vulnerability reporting” on, “Dependabot alerts” on. [SECURITY.md](../SECURITY.md) points there.
 - [ ] **Publish release 1.1.0.** Releases, Draft a new release, tag `v1.1.0` on `main`, text from [CHANGELOG.md](../CHANGELOG.md). A workflow then adds the double-click install for Claude Desktop and the registry entry by itself.
 - [ ] **Say what it is on GitHub.** The gear beside “About”: description “929 working UI parts and a design kit for AI coding agents: skill, MCP server, connector”, the website’s address, topics `design-system`, `ui-components`, `mcp-server`, `agent-skills`, `claude-code`, `cursor`, `anti-slop`.
-- [ ] **Give the connector an address.** [Import it into Vercel](CONNECTOR.md#vercel). The guide and the connector then stand at one address.
+- [ ] **Give the website and the connector one address.** A subdomain of mrchartist.com, set up in hPanel as a Node.js app from this repository ([four steps](HOSTING.md#hostinger-with-the-connector)). It then takes the place of GitHub Pages, and the address in `package.json` has to change with it.
 - [ ] **Take the name on npm.** `on-purpose` was free on 29 December 2026. With an npm account: `npm login`, then the package under that name. Everybody could then type `npx on-purpose init`.
 - [ ] **Enter it in the MCP registry**, after the release: [two commands](CONNECTOR.md#in-the-mcp-registry).
 - [ ] **Tell Google.** In Search Console add the website’s address and hand in `sitemap.xml`.

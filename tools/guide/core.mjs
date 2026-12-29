@@ -50,6 +50,10 @@ export const HOUSE = HOUSES.map((h) => ({ id: h.id, name: h.name.split(',')[0] }
 export const LOOKS = new Map([...OWN.map(([name, pins]) => [name, { name, pins }]), ...HOUSE.map((h) => [h.name, { name: h.name, pins: {}, house: h.id }])]);
 $('#d-look').append(...[...LOOKS.keys()].map((n) => el('option', { value: n, textContent: n }))); $('#d-look').onchange = (e) => LOOKS.has(e.target.value) && wear(LOOKS.get(e.target.value));
 
+// The lights of the whole site: out, and back on in the look that was worn before.
+export const night = () => { const [r, g, b] = d.ground.tokens.ground.match(/\w\w/g).map((x) => parseInt(x, 16)); return .3 * r + .59 * g + .11 * b < 110; }; let day = LOOKS.get('Still water');
+export const lights = (e) => { if (night()) wear(day, e); else { day = now; wear(LOOKS.get('Lamp off'), e); } };
+
 function paint() {
   const t = d.ground.tokens; $('#worn').textContent = now.name; [t.accent, ...d.colours.set.map((s) => s.fill)].slice(0, 3).forEach((x, i) => $('#marble').style.setProperty(`--c${i + 1}`, x));
   if (!LOOKS.has(now.name)) { $('#d-look [data-own]')?.remove(); const o = el('option', { value: now.name, textContent: now.name }); o.dataset.own = ''; $('#d-look').prepend(o); }

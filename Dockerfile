@@ -6,7 +6,7 @@ COPY skills ./skills
 COPY mcp ./mcp
 COPY docs ./docs
 COPY parts ./parts
-COPY index.html 404.html robots.txt sitemap.xml llms.txt site.webmanifest ./
+COPY index.html learn.html 404.html robots.txt sitemap.xml llms.txt site.webmanifest ./
 ENV HOST=0.0.0.0 PORT=8787
 USER node
 EXPOSE 8787

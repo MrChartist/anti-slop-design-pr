@@ -6,6 +6,10 @@ A connector is the MCP server at a public https address. The hosted form offers 
 
 [Import the repository](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMrChartist%2Fanti-slop-design-pr). No settings, no variables. The guide is at `https://<project>.vercel.app`, the connector at `https://<project>.vercel.app/mcp`. If the project has Deployment Protection on, turn it off for production or clients will meet a login page.
 
+## Hostinger and other hosts that start one file
+
+Entry file `server.mjs`, variable `ALLOWED_HOSTS`. The steps are in [HOSTING.md](HOSTING.md#hostinger-with-the-connector).
+
 ## Any container host
 
 ```bash

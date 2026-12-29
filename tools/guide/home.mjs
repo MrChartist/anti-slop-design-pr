@@ -1,5 +1,5 @@
 // The first page: the room, the wall, one part of each kind running, the looks, the comparison, how a page came to be, the apps, and the way to take it.
-import { $, $$, el, calm, GUIDE, packed, d, now, LOOKS, HOUSE, wear, onWear, LIB, items, at, pic, search, stage } from './core.mjs';
+import { $, $$, el, calm, GUIDE, packed, d, now, LOOKS, HOUSE, wear, onWear, LIB, items, at, pic, search, stage, night, lights } from './core.mjs';
 import { deal } from './looks.mjs';
 import { mountWall } from './wall.mjs';
 import { live, mountRoom } from './stage.mjs';
@@ -9,11 +9,7 @@ export function home() {
 room();
 
 /* the switch in the first sentence turns the lights of the whole page off, and gives back the look that was on */
-{
-  const lamp = $('#lamp'), dark = () => { const [r, g, b] = d.ground.tokens.ground.match(/\w\w/g).map((x) => parseInt(x, 16)); return .3 * r + .59 * g + .11 * b < 110; }; let day = LOOKS.get('Still water');
-  lamp.onclick = (e) => { if (dark()) wear(day, e); else { day = now; wear(LOOKS.get('Lamp off'), e); } };
-  onWear(() => { lamp.ariaChecked = String(dark()); });
-}
+$('#lamp').onclick = lights; onWear(() => { $('#lamp').ariaChecked = String(night()); });
 
 /* the wall */
 const wallBox = $('#wall'), order = LIB.order, wall = mountWall({ canvas: $('canvas', wallBox), label: $('.lens-name', wallBox), sheet: packed ? `${GUIDE}wall.webp` : `${GUIDE}wall.avif`, across: LIB.across, size: LIB.size, items: order.map((id) => items[at.get(id)] ?? { id, t: id, k: '', g: 0, c: [128, 128, 128] }), pic, open: (id) => { stage.among(); stage.go(id); } }), onWall = new Map(order.map((id, i) => [id, i]));

@@ -81,7 +81,7 @@ const CHAPTERS = [
 ];
 
 const out = {}, js = (await build({ entryPoints: [new URL('site.mjs', here).pathname], bundle: true, write: false, format: 'iife', minify: true, target: 'es2022', define: { 'import.meta.url': '""' }, plugins: [{ name: 'no-disk', setup(b) { b.onResolve({ filter: /^node:/ }, (a) => ({ path: a.path, namespace: 'none' })); b.onLoad({ filter: /.*/, namespace: 'none' }, () => ({ contents: 'export const existsSync = () => false, readFileSync = () => "", dirname = () => "", join = dirname, fileURLToPath = dirname;' })); } }] })).outputFiles[0].text;
-const css = read('frame.css') + read('style.css') + read('rooms.css') + MAKES.map((m) => makeCss(m, `[data-make=${m.id}]`)).join('\n'), first = deal(OWN[0][1]);
+const css = read('frame.css') + read('style.css') + read('rooms.css') + read('foot.css') + MAKES.map((m) => makeCss(m, `[data-make=${m.id}]`)).join('\n'), first = deal(OWN[0][1]);
 // Every page stands in the look of the first visit before any script has run; whoever chose another one gets it back before the first picture.
 const doc = ({ up = '', head, body, more = '' }) => `<!doctype html>
 <html lang="en" data-root="${up}" data-guide="${up}docs/guide/">
@@ -118,12 +118,13 @@ for (const g of GROUPS) { out[`docs/guide/parts-${g.id}.js`] = partsFile(g.id, g
 const root = new URL('../', import.meta.url), art = process.argv.indexOf('--artifact');
 if (art > 0) {
   // For claude.ai: one page, because links between files do not work there. The chapters stand below, a kind opens in the finder. One file of pictures for each kind, and no AVIF.
-  const { default: sharp } = await import('sharp'), { pathToFileURL } = await import('node:url'), to = pathToFileURL(`${process.argv[art + 1]}/`), disk = (f) => fileURLToPath(new URL(f, root)); for (const d of ['guide/show/', 'guide/lead/', 'guide/room/']) mkdirSync(new URL(d, to), { recursive: true });
-  const one = out['index.html'].replace('<html lang="en"', '<html lang="en" data-packed').replace('</main>', () => `${learnBody.replace('<main id="main" class="learn">', '<div class="learn">').replace('</main>', '</div>')}</main>`).replace(/<link rel="manifest"[^>]*>\n?/, '').replace(/docs\/guide\/p\/([\w-]+)\.avif/g, 'guide/lead/$1.webp').replace(/docs\/guide\/room\/([\w-]+)\.avif/g, 'guide/room/$1.webp').replace(/href="parts\/[\w-]+\.html(#part-[\w-]+)"/g, 'href="$1"').replaceAll('href="learn.html"', 'href="#learn"');
+  const { default: sharp } = await import('sharp'), { pathToFileURL } = await import('node:url'), to = pathToFileURL(`${process.argv[art + 1]}/`), disk = (f) => fileURLToPath(new URL(f, root)); for (const d of ['guide/show/', 'guide/lead/', 'guide/room/', 'guide/foot/']) mkdirSync(new URL(d, to), { recursive: true });
+  const one = out['index.html'].replace('<html lang="en"', '<html lang="en" data-packed').replace('</main>', () => `${learnBody.replace('<main id="main" class="learn">', '<div class="learn">').replace('</main>', '</div>')}</main>`).replace(/<link rel="manifest"[^>]*>\n?/, '').replace(/docs\/guide\/p\/([\w-]+)\.avif/g, 'guide/lead/$1.webp').replace(/docs\/guide\/room\/([\w-]+)\.avif/g, 'guide/room/$1.webp').replace(/docs\/guide\/foot\/([\w-]+)\.avif/g, 'guide/foot/$1.webp').replace(/href="parts\/[\w-]+\.html(#part-[\w-]+)"/g, 'href="$1"').replaceAll('href="learn.html"', 'href="#learn"');
   const near = (t) => t.replaceAll('docs/guide/', 'guide/').replaceAll('docs/img/', 'img/').replace(/href="parts\/([\w-]+)\.html"/g, 'href="#kind-$1"').replaceAll(PICS, 'pictures/');
   for (const g of GROUPS) out[`docs/guide/pics-${g.id}.js`] = `window.guidePics(${JSON.stringify(Object.fromEntries(await Promise.all(g.ids.map(async (id) => [id, (await sharp(disk(`docs/guide/p/${id}.avif`)).resize(560).webp({ quality: 62 }).toBuffer()).toString('base64')]))))});\n`;
   for (const g of GROUPS) await sharp(disk(`docs/guide/p/${shows(g)}.avif`)).webp({ quality: 74 }).toFile(fileURLToPath(new URL(`guide/lead/${shows(g)}.webp`, to)));
   for (const id of ROOM.flat()) await sharp(disk(`docs/guide/room/${id}.avif`)).resize(800).webp({ quality: 76 }).toFile(fileURLToPath(new URL(`guide/room/${id}.webp`, to)));
+  for (const f of readdirSync(disk('docs/guide/foot/'))) await sharp(disk(`docs/guide/foot/${f}`)).webp({ quality: 84 }).toFile(fileURLToPath(new URL(`guide/foot/${f.replace('.avif', '.webp')}`, to)));
   await sharp(disk('docs/guide/wall.avif')).webp({ quality: 62 }).toFile(fileURLToPath(new URL('guide/wall.webp', to))); delete out['learn.html']; out['index.html'] = one;
   for (const [f, t] of Object.entries(out)) writeFileSync(new URL(f.replace(/^docs\//, ''), to), near(t)); console.log(`wrote ${Object.keys(out).length + 1 + GROUPS.length} files`);
 } else {

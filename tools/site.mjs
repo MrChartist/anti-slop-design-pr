@@ -6,7 +6,7 @@ import { bar, foot, windows } from './guide/shell.mjs';
 // The address the site stands at: "homepage" in package.json. Change it there, then npm run build.
 export const SITE = `${JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).homepage.replace(/\/+$/, '')}/`, REPO = 'https://github.com/MrChartist/anti-slop-design-pr';
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replaceAll('</', '<\\/')}</script>`;
-const MAKER = { '@type': 'Organization', '@id': `${SITE}#maker`, name: 'Mr. Chartist', url: 'https://mrchartist.com', logo: `${SITE}docs/img/brand/mrchartist.svg` };
+const MAKER = { '@type': 'Organization', '@id': `${SITE}#maker`, name: 'Mr. Chartist', url: 'https://mrchartist.com', logo: `${SITE}docs/img/brand/mrchartist.svg`, sameAs: ['https://github.com/MrChartist', 'https://www.youtube.com/mr_chartist', 'https://x.com/Mr_Chartist', 'https://www.linkedin.com/in/rohit-mrchartist/'] };
 
 // up: the way from the page to the folder the site stands in.
 export const headOf = ({ path, title, say, up, kind, more = [], picture = 'docs/img/brand/share.jpg', shows = 'The words Made on purpose in a room with two curved rows of interface parts' }) => {
