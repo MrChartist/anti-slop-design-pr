@@ -13,7 +13,7 @@ Test: cover the words. If the shapes left over are rectangles with a line round 
 ## What makes it new
 
 1. **The content is the room.** The photograph, the map, the price, the film, the text itself runs edge to edge and carries the page. Nothing sits on a background, because there is none.
-2. **Controls float, and are few.** Glass where something real moves behind it, a soft solid where text is dense. One bar, not three. `antislop component find glass`
+2. **Controls float, and are few.** Glass where something real moves behind it, a soft solid where text is dense. One bar, not three. A blur runs thin at the edge of its own box and lets sharp words through there, so make the blurred layer about 44px larger than the glass and cut it back with `clip-path: inset(44px round …)`. `antislop component find glass`
 3. **Things open where they are.** The button grows into the form, the row into the page, and goes back into itself. One shape changing, sprung, 300 to 500 ms, interruptible. A new box in the middle of the screen is the older way.
 4. **Depth has a meaning.** Near is chosen or urgent, far is context, blur is “not now”. Say in one line what near means on your page. If you cannot, stay flat.
 5. **Light has a source, and the source is the content.** Its colour comes from the picture or the figures and changes with them. Never a glow behind nothing.

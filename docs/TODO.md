@@ -25,7 +25,7 @@ What is done, what comes next, and what only the owner of the repository can pre
 ## Done
 
 - [x] 929 working parts, each opened, pressed and tabbed through, dressed by your colours, in seven frameworks
-- [x] A README with the parts filmed in use, and every line it tells you to type typed on Windows before it goes out
+- [x] A README with the parts filmed in use and an answer to every question we could think of, and every line it tells you to type typed on Windows before it goes out
 - [x] The guide: every part on one wall, a search that knows what a part does, a page for each of 31 kinds
 - [x] Twelve iPhone apps and 106 native parts in SwiftUI, built and photographed on a simulated iPhone
 - [x] Asked first, 330 trades to study, eleven steps from the wish to the finished site

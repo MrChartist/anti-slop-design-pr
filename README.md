@@ -7,13 +7,49 @@
 **Your AI can build a page in a minute. So can everyone’s, and they all look alike.**<br>
 On Purpose gives it a direction, 929 working parts, and a check that uses the site like a person.
 
-[Start](#start-in-three-steps) · [Run it on your computer](#run-it-on-your-computer) · [Does it work?](#does-it-work) · [Every command](docs/COMMANDS.md)
+[Start](#start-in-three-steps) · [How it works](#from-one-sentence-to-a-finished-site) · [The parts](#929-parts-that-already-work) · [Does it work?](#does-it-work) · [Every command](#every-command) · [Questions](#questions-people-ask)
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/img/film-still.webp"><img src="docs/img/film.webp" width="1160" alt="Six of the parts in use: a clock behind a mountain that goes from morning to midnight as you drag the hour, four materials to press, an island menu that draws the way to each landing, a shoe that changes its dye, a room that takes on the colours of a record cover, and a glass that pours itself out until both are even"></picture>
 
 <sub>Six of the 929, filmed in use. Each is one file with nothing to install, and wears your colours.</sub>
 
 </div>
+
+On Purpose is a free design kit for AI coding assistants. It works in Claude Code, Cursor, Codex, Gemini, Copilot and 15 more, and you can use it by hand as well.
+
+<table>
+<tr><td><b>It asks first</b></td><td>What kind of site, who comes, which looks you love. It knows who to study in 330 trades</td></tr>
+<tr><td><b>It decides</b></td><td>One idea made for your subject: typefaces, colours that can be read, a first screen that is not the usual one</td></tr>
+<tr><td><b>It has the parts</b></td><td>929 working web parts in 31 kinds, and 12 iPhone apps with 106 native parts</td></tr>
+<tr><td><b>It checks</b></td><td>Opens the finished site on desktop and phone, presses, types, tabs, and shows you a picture of each fault</td></tr>
+<tr><td><b>It fits where you work</b></td><td>As a skill, an MCP server, a connector, a plugin, a command, or a folder inside your project</td></tr>
+</table>
+
+<details>
+<summary><b>Everything on this page</b></summary>
+
+1. [Start in three steps](#start-in-three-steps)
+2. [What to say to it](#what-to-say-to-it)
+3. [From one sentence to a finished site](#from-one-sentence-to-a-finished-site)
+4. [929 parts that already work](#929-parts-that-already-work)
+5. [Any look, or your own](#any-look-or-your-own)
+6. [Motion that answers](#motion-that-answers)
+7. [A check that does not take its word for it](#a-check-that-does-not-take-its-word-for-it)
+8. [iPhone apps](#iphone-apps)
+9. [Who to study, in 330 trades](#who-to-study-in-330-trades)
+10. [Four ways to look generated](#four-ways-to-look-generated)
+11. [Does it work?](#does-it-work)
+12. [Every way to install it](#every-way-to-install-it)
+13. [Run the guide on your computer](#run-the-guide-on-your-computer)
+14. [Every command](#every-command)
+15. [The MCP server](#the-mcp-server)
+16. [Update it, or remove it](#update-it-or-remove-it)
+17. [If something does not work](#if-something-does-not-work)
+18. [Questions people ask](#questions-people-ask)
+19. [What is in this repository](#what-is-in-this-repository)
+20. [Help it get better](#help-it-get-better)
+
+</details>
 
 ## Start in three steps
 
@@ -33,96 +69,182 @@ on-purpose init
 
 > Use the On Purpose skill. Make a site for my bakery, people order bread for the next morning.
 
-That is all. It asks you a few things first, and “I love how this one looks” is a good answer. It works with Claude Code, Cursor, Codex, Gemini, Copilot and [15 more](#install-it-your-way).
+That is all. It asks you a few things first, and “I love how this one looks” is a good answer.
 
 [हिन्दी](docs/readme/hi.md) · [Español](docs/readme/es.md) · [Português](docs/readme/pt-BR.md) · [Français](docs/readme/fr.md) · [Deutsch](docs/readme/de.md) · [简体中文](docs/readme/zh-CN.md) · [日本語](docs/readme/ja.md) · [한국어](docs/readme/ko.md) · [Русский](docs/readme/ru.md) · [Italiano](docs/readme/it.md) · [Türkçe](docs/readme/tr.md) · [Bahasa Indonesia](docs/readme/id.md) · [Tiếng Việt](docs/readme/vi.md) · [العربية](docs/readme/ar.md) · [বাংলা](docs/readme/bn.md)
 
-## What your assistant gets
+## What to say to it
 
-**A way to decide.** It asks who comes and what you love. It knows who to study in 330 trades, from bakeries to stockbrokers, in the world and in India. Then it designs from your answers, one named section at a time.
+Plain words are enough. The assistant picks the commands.
 
-**Parts that already work.** Navbars, clocks, dashboards, checkouts, footers: 929 of them in 31 kinds, with every state, for mouse, touch and keyboard. Take them as plain HTML, or as React, Vue, Svelte, Solid, Astro or web components.
+| You want | Say |
+|---|---|
+| A new site | “Make a site for my bakery, people order bread for the next morning.” |
+| A new page in a site you have | “Add a price page. Keep it in the look we already have.” |
+| A better page | “This page looks generated. Find out why, and make it ours.” |
+| One part | “I need a way to pick a delivery day. Find one in the library and put it here.” |
+| A look you love | “I like the calm of Apple’s pages and the colours of this photo.” |
+| An app screen | “Make the dashboard for a small shop. The owner looks at it once in the morning.” |
+| Movement | “The basket feels dead. Make it answer when something goes in.” |
+| The last look | “Run the full checkup and mend what it finds.” |
+| Only an opinion | “Look at this page like a stranger. What is unclear?” |
 
-![Twelve of the working parts: a widget board under glass, a footprint on a ruler, a lock screen in a poppy’s colours, a dyed shoe, a ring of sleep over a night sky, a shop whose bars carry their goods, islands as tiles, a clock behind a mountain, four materials to press, a shoal to like, a printer’s footer and a house at night](docs/img/parts.webp)
+## From one sentence to a finished site
 
-**First screens that are not the usual one.** No centred headline over two buttons. Built from real photographs and museum objects, all free to use, each with [its maker’s name](skills/anti-slop-design-pro/assets/pictures/CREDITS.md).
+This is how the ferry page further down came about, from the wish to the last check.
+
+![Six steps of one page. The wish: a small company with one boat. The questions people have. One idea, Time is land: the island is as long as your hours on it. Every place on the page gets a name. Three rounds of small things, with numbers drawn on the page. Then somebody uses it.](docs/img/how.webp)
+
+There are eleven steps, and each has a gate: `on-purpose flow` says where you are and what is still missing. For a single button nobody has to walk all of them.
+
+| | Step | What happens |
+|---|---|---|
+| 1 | Ask | What kind of site, who comes, which looks you love and which you hate, how much it may move |
+| 2 | Collect | Small helpers read real sites and facts side by side. Each line keeps its source |
+| 3 | Decide | What the visitor must be able to do, and what the first screen owes them |
+| 4 | Idea | One thing only this subject could show, with its type, colours and one signature move |
+| 5 | Outline | Every section gets a name, like `home/prices`, and a question it answers |
+| 6 | Parts | Each section takes a part from the library, changes one, or gets a new one with a reason |
+| 7 | Build | The strongest model keeps the first screen; a middle one builds the rest from short briefs |
+| 8 | Check | The whole site is used on a desktop and a phone |
+| 9 | Details | Three rounds of the small things: edges, gaps, middles, a word left alone on a line |
+| 10 | Read | Somebody who knows only the wish reads the page as a stranger |
+| 11 | Keep | What was learnt, and any new part that passes its test, stays for the next page |
+
+## 929 parts that already work
+
+Each part is one HTML file with its style and its script. It wears your colours and typefaces, works with mouse, touch and keyboard, fits from 320 pixels to 4K, and holds still for people who ask for less motion.
+
+![One picture for each of the 31 kinds of part, with how many there are](docs/img/kinds.webp)
+
+**See them all move:** [run the guide](#run-the-guide-on-your-computer) and say what you need. Or read [the full list with every name](docs/COMPONENTS.md).
+
+<details>
+<summary><b>The 31 kinds, one by one</b></summary>
+
+| | Kinds, and how many parts each has |
+|---|---|
+| **Where they arrive** | [First screens](docs/COMPONENTS.md#h-first-screens-or-heroes) 54 · [Headers](docs/COMPONENTS.md#ae-headers) 21 · [Navbars for the web](docs/COMPONENTS.md#d-navbars-for-the-web) 58 · [Navbars for the phone](docs/COMPONENTS.md#e-navbars-for-the-phone) 28 · [Sub navbars and moving through a page](docs/COMPONENTS.md#f-sub-navbars-and-moving-through-a-page) 22 · [Footers](docs/COMPONENTS.md#n-footers) 30 |
+| **What they touch** | [Buttons](docs/COMPONENTS.md#b-buttons) 58 · [Switches and small controls](docs/COMPONENTS.md#c-switches-and-small-controls) 37 · [Dropdowns and floating things](docs/COMPONENTS.md#g-dropdowns-and-floating-things) 36 · [Filters and search](docs/COMPONENTS.md#q-filters-and-search) 21 · [Forms](docs/COMPONENTS.md#r-forms) 30 · [Messages from the page](docs/COMPONENTS.md#s-messages-from-the-page) 19 · [Fillers](docs/COMPONENTS.md#p-fillers) 21 |
+| **What you say** | [Feature parts](docs/COMPONENTS.md#j-feature-parts) 32 · [Cards](docs/COMPONENTS.md#k-cards) 51 · [Call-to-action parts](docs/COMPONENTS.md#i-call-to-action-parts) 33 · [Team, people and proof](docs/COMPONENTS.md#l-team-people-and-proof) 25 · [Page sections](docs/COMPONENTS.md#m-page-sections) 39 · [Pictures, sound and film](docs/COMPONENTS.md#v-pictures-sound-and-film) 19 · [Share and social](docs/COMPONENTS.md#u-share-and-social) 33 |
+| **What it feels like** | [Finish](docs/COMPONENTS.md#a-finish-what-everything-is-made-of) 14 · [Backgrounds](docs/COMPONENTS.md#o-backgrounds) 30 · [Motion](docs/COMPONENTS.md#ab-motion) 30 · [Small things](docs/COMPONENTS.md#ac-small-things) 21 · [Clocks and time](docs/COMPONENTS.md#t-clocks-and-time) 38 |
+| **What they work with** | [Dashboards](docs/COMPONENTS.md#y-dashboards) 22 · [Data](docs/COMPONENTS.md#x-data) 29 · [Chat and assistants](docs/COMPONENTS.md#w-chat-and-assistants) 19 · [Shop](docs/COMPONENTS.md#z-shop) 25 · [Accounts and settings](docs/COMPONENTS.md#aa-accounts-and-settings) 15 · [Whole pages](docs/COMPONENTS.md#ad-whole-pages) 19 |
+
+</details>
+
+**Find one by what it should do.** Half a thought is enough:
+
+```bash
+on-purpose component find "compare prices"
+```
+
+**Take it in the form your project speaks**: plain HTML, or `react`, `vue`, `svelte`, `solid`, `astro`, or `element` for a web component:
+
+```bash
+on-purpose component btn-price-roll --as react --out src/components
+```
+
+You get readable files that are yours to change, not a dependency.
+
+**Twelve of them, closer:**
+
+![Twelve of the working parts: a widget board under glass, a shoe on a ruler, a lock screen in a poppy’s colours, a shop whose bars carry their goods, a dyed shoe, a ring of sleep over a night sky, four materials to press, islands as tiles, a clock behind a mountain, a house at night, a shoal to like and a printer’s footer](docs/img/parts.webp)
+
+**First screens that are not the usual one.** No centred headline over two buttons. They are built from real photographs and museum objects, all free to use, each with [its maker’s name](skills/anti-slop-design-pro/assets/pictures/CREDITS.md).
 
 ![Nine of the working first screens: a word behind a mountain, a night train window, a vase between two words, a hand holding a bus app, a painting to walk into, auction lots around a headline, a counting app in a poppy field, a chair as a letter, and a ring of botanical plates](docs/img/first-screens.webp)
 
-**iPhone apps too.** Twelve whole apps and 106 native parts in SwiftUI, to open in Xcode or copy from: [ios/](ios/README.md).
+## Any look, or your own
 
-![Five of the twelve apps, photographed on a simulated iPhone](docs/img/apps.webp)
+No colour is forced on you. The kit deals from 37 voices of type, 10 kinds of ground in any hue, and one to five colours whose contrast is already worked out. These eighteen looks are only starting points:
 
-**A check that does not take its word for it.** At the end it opens your site on a desktop and a phone, presses every button, fills in every form, follows the links, and hands back a picture of each fault, worst first.
+![The same small shop in eighteen looks: nine of our own and nine after the design systems of Apple, iOS, macOS, Google, Microsoft, IBM, GitHub, Atlassian and Adobe](docs/img/looks.webp)
 
-## Run it on your computer
+| You have | Do this |
+|---|---|
+| Nothing yet | `on-purpose direct "a bakery that takes orders"` deals three directions, far apart |
+| A company you admire | `on-purpose direct "…" --house apple`, and `--pin hue=150` for your own colour in it |
+| A site you like | `on-purpose adopt https://example.com --save calm` reads its theme |
+| A few sites, one thing from each | `on-purpose like stripe --for colour`, then another for its motion |
+| A page of your own | `on-purpose design-md index.html` writes its look down, so the next page matches |
+| Tailwind, shadcn/ui or Figma | `on-purpose tokens tailwind tokens.css`, or `shadcn`, or `dtcg` |
 
-**Just look around.** [Download the ZIP](https://github.com/MrChartist/anti-slop-design-pr/archive/refs/heads/main.zip), unpack it and open `index.html`. No install, no server. Say what you need, and the parts for it stand on the wall; press one and it runs.
+From a company comes the grammar: its colours, type, corners and motion. Never a logo, a font we may not share, or a copied page. All names belong to their owners, and none of them is behind this project.
 
-**Have the whole guide on your machine.** With [Git](https://git-scm.com/downloads), one line at a time, in PowerShell or a terminal:
+## Motion that answers
 
-```bash
-git clone https://github.com/MrChartist/anti-slop-design-pr.git on-purpose
-```
+Movement here says something: what you pressed, where a thing went, what belongs together. It follows the hand, can be caught half way, and stops when nobody looks.
 
-```bash
-cd on-purpose
-```
+- [30 moving parts](docs/COMPONENTS.md#ab-motion) to take, from a card that opens where it stands to a page that turns under your finger
+- [The motion chapter](skills/anti-slop-design-pro/references/motion.md): how long, how springy, what never to move, and how each works without motion
+- A test for it: `on-purpose look` finds motion that ignores the setting for less of it
 
-```bash
-npm install
-```
+## A check that does not take its word for it
 
-```bash
-npm start
-```
-
-Now open <http://127.0.0.1:8787>. At `/mcp` it is also the connector for your assistant. `Ctrl+C` stops it; `git pull` brings what is new.
-
-**Try it on a site of yours.** The command from step 1 works in any folder:
-
-```bash
-on-purpose ask --out ask.html
-```
-
-```bash
-on-purpose sites "bakery"
-```
+An assistant says “done” when the code is written. `checkup` opens the site and uses it: it points at, presses, tabs to and fills in every part of every page, on a desktop and on a phone. It types nonsense into your forms to see whether it is thanked for it.
 
 ```bash
 on-purpose checkup http://localhost:3000
 ```
 
-The first draws a page of questions with every look to click on. The second names who to study. The third needs a browser to work with, once per project: `npm i -D playwright`, then `npx playwright install chromium`.
+![The top of a real report. It says 22 things to mend, and shows for each a picture, what is wrong and what to do: a form that thanks you for a wrong address, a button hidden under a picture on phones, a filter with no keyboard ring, a dialog that does not close](docs/img/checkup.webp)
 
-<details>
-<summary><b>If something does not work</b></summary>
+<sub>A real report, on a small shop into which we had built faults on purpose. It took two minutes for four pages.</sub>
 
-| You see | Do this |
+| Tool | What it is for |
 |---|---|
-| `npm` is not recognised | Install [Node.js](https://nodejs.org), then open a new terminal |
-| PowerShell says that running scripts is disabled | Use Command Prompt, or type `npm.cmd` and `on-purpose.cmd` |
-| `git` is not found | Install [Git](https://git-scm.com/downloads), then open a new terminal |
-| `EACCES` or “permission denied” on a Mac or Linux | Put `sudo ` in front of the `npm install -g` line |
-| `on-purpose` is not recognised | Open a new terminal. Still not? `npm config get prefix` names the folder that has to be on your PATH |
-| You want the newest version | Run the `npm install -g` line again, then `on-purpose init` in your project |
-| Port 8787 is in use | PowerShell: `$env:PORT=8790; npm start`. Mac and Linux: `PORT=8790 npm start` |
-| The assistant does not know the skill | Close it and open it again in the folder where you ran `init` |
+| `checkup` | The whole site, really used, with one report |
+| `details` | The small things. Draws a number on each: edges that nearly meet, uneven gaps, a middle that is not |
+| `look` | One page, measured as it is painted: contrast, colliding lines, cut words |
+| `stress` | Five widths, very long words, text at double size |
+| `lint` | Reads the source, without a browser. [88 rules](docs/COMMANDS.md), each with its reason and when it is fine to break |
+| `fix` | Mends by itself what has only one right answer, and shows every line first |
+| `keep` and `kept` | Before and after an edit: what broke, and what changed that nobody asked for |
 
-Still stuck? [Open an issue](https://github.com/MrChartist/anti-slop-design-pr/issues) with what you typed and what it said.
+How much does it really find? On two sites it had never met, with forty faults hidden in each, 36 of the 80. So it is a strong pair of eyes, not a promise, and the rest still needs a person: [how it was measured](docs/SCORECARD.md#how-much-the-checks-really-find).
 
-</details>
+## iPhone apps
 
-## Was this chosen, or did it just happen?
+Twelve whole apps and 106 native parts in SwiftUI, for iOS 26. Open them in Xcode 26, or copy from them: [ios/](ios/README.md).
 
-That is the question behind every page here. There are four ways to look generated:
+![Five of the twelve apps, photographed on a simulated iPhone: tides, a museum cabinet, sounds to fall asleep to, night buses and plants](docs/img/apps.webp)
+
+Tides, Loaf, Night Line, Aloud, Cabinet, Lamp, Even, Post, Hut, Green, Margin and Pace. They were built and photographed on a simulated iPhone, not yet tried on a real one.
+
+## Who to study, in 330 trades
+
+Good work starts with good examples. Say your trade in your own words, and get six to nine leading sites with what to look at in each:
+
+```bash
+on-purpose sites "bakery"
+```
+
+```text
+Bakery
+
+The visitor asks: What do you bake? Can I order ahead? When is it fresh? Where is the shop?
+Expected, so keep it: Shows the bakes with prices and how to pre-order or collect.
+Worth reaching for: Tartine ties each location to its own menu and ordering.
+
+  Poilane (France)  https://www.poilane.com
+      look at: a close-up of the sourdough loaf under one large French word
+  Theobroma (India)  https://theobroma.in
+      look at: header asks for your location and order type before the menu
+  …
+```
+
+`--in IN` puts one country’s sites first. [All 330 trades](docs/SITES.md), in every section of the UN’s list of industries.
+
+## Four ways to look generated
+
+“Was this chosen, or did it just happen?” is the question behind every page here.
 
 - **The default.** Indigo gradient, Inter, three icon cards. What comes out when nobody decides.
 - **The costume.** Cream paper, a tasteful serif, one terracotta italic word, 01 02 03. What comes out when told not to look like AI.
 - **The poster.** Flat blocks of bright colour, one very wide heavy sans. What comes out when told to be bold.
 - **The older format.** Boxes on a page, thin rules, chart-paper colours. What comes out when a careful model plays safe.
 
-Most advice pushes you from one into the next. On Purpose starts somewhere else: with who the page is for, what they come to do, and what you like.
+Most advice pushes you from one into the next. On Purpose starts somewhere else: with who the page is for, what they come to do, and what you like. Nothing is banned either. If you want the indigo gradient, say why, and it stays.
 
 ## Does it work?
 
@@ -141,13 +263,23 @@ This is the ferry page, the one that was new for everybody:
 |---|---|---|
 | <img src="docs/img/proof/ferry-ours.webp" alt="An island in the sea, as long as the hours you have on it, with a boat coming in"> | <img src="docs/img/proof/ferry-impeccable.webp" alt="Pink, green and yellow bands with the crossings drawn as lines"> | <img src="docs/img/proof/ferry-frontend.webp" alt="A cream chart with the crossings in magenta"> |
 
-Read it with care. The judges were AI agents, the sample is small, and we wrote the wishes. On the two other pages ours was a later try and theirs the first. On the crypto dashboard frontend-design came first, 7.7 to 7.3. In the round before, Impeccable was ahead of us, 7.7 to 7.4. Ours also cost the most to make.
+> [!NOTE]
+> Read it with care. The judges were AI agents, the sample is small, and we wrote the wishes. On the two other pages ours was a later try and theirs the first. On the crypto dashboard frontend-design came first, 7.7 to 7.3. In the round before, Impeccable was ahead of us, 7.7 to 7.4. Ours also cost the most to make: $12 to $35 a page, against $3 to $7.
 
-What each does better than we do, and what we changed because of it: [docs/COMPARE.md](docs/COMPARE.md). Every score and its limits, also the rounds we lost to no kit at all: [eval/RESULTS.md](eval/RESULTS.md). Run it yourself, or against us: [eval/blind](eval/blind/).
+What each does better than we do, and what we changed because of it: [docs/COMPARE.md](docs/COMPARE.md). Every score and its limits, also the rounds we lost to no kit at all: [eval/RESULTS.md](eval/RESULTS.md). How good each side of this project is by our own count: [docs/SCORECARD.md](docs/SCORECARD.md). Run it yourself, or against us: [eval/blind](eval/blind/).
 
-## Install it your way
+## Every way to install it
 
-`on-purpose init` is the short way. Without installing anything first, `npx github:MrChartist/anti-slop-design-pr#kit init` does the same; on Windows npm sometimes trips over that form, so prefer the two steps there. These are the others.
+| You use | Take |
+|---|---|
+| A coding assistant, in a project | `on-purpose init`, the [three steps](#start-in-three-steps) above |
+| Claude Code, in every project | The plugin |
+| Another assistant that reads skills | The skill alone |
+| Claude Desktop, VS Code or any MCP client | The MCP server |
+| claude.ai in the browser | The connector |
+| No assistant at all | The command, or the parts straight from the guide |
+
+Without installing anything first, `npx github:MrChartist/anti-slop-design-pr#kit init` does the same as the three steps. On Windows npm sometimes trips over that form, so prefer the steps there.
 
 <details>
 <summary><b>Claude Code plugin</b>: the skill, the MCP server and a check after each edit</summary>
@@ -163,7 +295,7 @@ claude plugin install anti-slop-design-pro@anti-slop
 </details>
 
 <details>
-<summary><b>Any agent that reads skills</b>: Codex, Cursor, Gemini CLI, Copilot and others</summary>
+<summary><b>The skill alone</b>: Codex, Cursor, Gemini CLI, Copilot and others</summary>
 
 ```bash
 npx skills add MrChartist/anti-slop-design-pr
@@ -178,7 +310,7 @@ npx skills add MrChartist/anti-slop-design-pr
 { "mcpServers": { "anti-slop": { "command": "npx", "args": ["-y", "github:MrChartist/anti-slop-design-pr#kit", "mcp"] } } }
 ```
 
-[Add it to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522anti-slop%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522github%253AMrChartist%252Fanti-slop-design-pr%2523kit%2522%252C%2522mcp%2522%255D%257D) with one click. For Claude Desktop, each [release](https://github.com/MrChartist/anti-slop-design-pr/releases) carries `anti-slop-design-pro.mcpb`: download it and open it.
+[Add it to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522anti-slop%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522github%253AMrChartist%252Fanti-slop-design-pr%2523kit%2522%252C%2522mcp%2522%255D%257D) with one click. For Claude Desktop, each [release](https://github.com/MrChartist/anti-slop-design-pr/releases) carries `anti-slop-design-pro.mcpb`: download it and open it. What it can do: [the MCP server](#the-mcp-server).
 
 </details>
 
@@ -221,11 +353,245 @@ Checked against each assistant’s own documentation on 28 December 2026, and th
 
 </details>
 
-*The skill, the plugin and the repository are filed under the project’s first name, anti-slop-design-pro. It is the same thing, and what you installed keeps working.*
+## Run the guide on your computer
+
+The guide shows all 929 parts on one wall. Say what you need, press one, and it runs, in any look and at any width.
+
+**Just look around.** [Download the ZIP](https://github.com/MrChartist/anti-slop-design-pr/archive/refs/heads/main.zip), unpack it and open `index.html`. No install, no server.
+
+**Or have it at an address of its own.** With [Git](https://git-scm.com/downloads), one line at a time, in PowerShell or a terminal:
+
+```bash
+git clone https://github.com/MrChartist/anti-slop-design-pr.git on-purpose
+```
+
+```bash
+cd on-purpose
+```
+
+```bash
+npm install
+```
+
+```bash
+npm start
+```
+
+Now open <http://127.0.0.1:8787>. At `/mcp` it is also the connector for your assistant. `Ctrl+C` stops it; `git pull` brings what is new. To put it on the web: [docs/HOSTING.md](docs/HOSTING.md).
+
+## Every command
+
+Your assistant runs these by itself. By hand they work in any folder, and `on-purpose --help` shows them with every option. The older name `antislop` still works. More on each: [docs/COMMANDS.md](docs/COMMANDS.md).
+
+<details open>
+<summary><b>Before you build</b></summary>
+
+| Command | What you get |
+|---|---|
+| `ask --out ask.html` | The questions as a page, with every look to click on |
+| `sites "farm shop"` | Who to study in your trade |
+| `research` | Who uses this, for what, and what good ones do, each with its source |
+| `use booking` | What a kind of page owes its visitor, three good ways, what goes wrong. 20 kinds |
+| `flow` | Where you are on the way, and what comes next |
+| `plan` | The outline with every section named, and a short brief for each helper |
+
+</details>
+
+<details>
+<summary><b>Choosing the look</b></summary>
+
+| Command | What you get |
+|---|---|
+| `direct "a bakery…"` | Three directions with real fonts and solved colours. `--board out.html` draws them |
+| `house apple` | What a company’s look is made of, its lazy copy, and what to do instead |
+| `like stripe --for colour` | One thing borrowed from a site, an address or a picture |
+| `adopt https://…` | The theme of any site |
+| `hero` | Ideas for a first screen: why each works, what it needs, how it fails |
+| `buttons` | What a button can be made of: flat, a key, lacquer, light, glass |
+| `pictures "lighthouse"` | Real pictures, free to use, from six open collections, with their credits |
+| `design-md index.html` | The look of a page written down as `DESIGN.md` |
+| `match new.html` | Whether a page keeps to it |
+| `tokens tailwind tokens.css` | Your tokens for Tailwind, shadcn/ui or Figma |
+
+</details>
+
+<details>
+<summary><b>Building</b></summary>
+
+| Command | What you get |
+|---|---|
+| `component find "…"` | The parts that fit what you say |
+| `component <name> --as vue` | A part in the form your project speaks |
+| `component try <file>` | Whether a part of your own belongs in the library. `keep` puts it there |
+| `live http://localhost:3000` | Your running page with one key more: point at a part, write what should change |
+| `compare a.html b.html` | Two to five versions side by side, to choose from |
+
+</details>
+
+<details>
+<summary><b>Checking</b></summary>
+
+| Command | What you get |
+|---|---|
+| `checkup <address>` | The whole site used, and one report with pictures |
+| `details <page>` | Every small fault numbered on the picture |
+| `look`, `peek`, `stress` | One page measured, a quick small picture, and the hard cases |
+| `lint src`, `fix src` | The source read, and the plain faults mended |
+| `keep`, `kept` | What an edit broke or changed unasked |
+
+</details>
+
+<details>
+<summary><b>Getting better over time</b></summary>
+
+| Command | What you get |
+|---|---|
+| `lesson add "…"` | A correction that is shown before every new design |
+| `log` | What this project already used, so it is not dealt again |
+| `calibrate <folder>` | What your present model does by habit, measured, so the advice fits it |
+| `rules` | The rule book: 88 rules with why, how to mend, and when each is fine |
+| `init`, `mcp` | The kit inside a project, and the MCP server |
+
+</details>
+
+The browser checks (`checkup`, `look`, `details`, `stress`) need a browser to work with, once per project:
+
+```bash
+npm i -D playwright
+```
+
+```bash
+npx playwright install chromium
+```
+
+## The MCP server
+
+It gives any MCP client the kit as 23 tools. Pictures of your page come back into the conversation.
+
+| Where it runs | Tools |
+|---|---|
+| On your computer and hosted | `antislop_ask`, `_sites`, `_use`, `_direct`, `_board`, `_hero`, `_buttons`, `_house`, `_component`, `_lint`, `_rules`, `_guide` |
+| On your computer only, because they open pages or files | `antislop_look`, `_stress`, `_checkup`, `_keep`, `_match`, `_like`, `_adopt`, `_pictures`, `_flow`, `_live`, `_log` |
+
+It also brings three prompts, `design`, `critique` and `improve`, and 21 guide chapters as resources, `antislop://guide/motion` for one. Started with `npm start` it answers only your own computer.
+
+**The 21 chapters**, which the skill opens only when it needs them: [apple](skills/anti-slop-design-pro/references/apple.md), [buttons](skills/anti-slop-design-pro/references/buttons.md), [charts](skills/anti-slop-design-pro/references/charts.md), [checkup](skills/anti-slop-design-pro/references/checkup.md), [conflicts](skills/anti-slop-design-pro/references/conflicts.md), [copy](skills/anti-slop-design-pro/references/copy.md), [craft](skills/anti-slop-design-pro/references/craft.md), [critique](skills/anti-slop-design-pro/references/critique.md), [feedback](skills/anti-slop-design-pro/references/feedback.md), [frameworks](skills/anti-slop-design-pro/references/frameworks.md), [hand](skills/anti-slop-design-pro/references/hand.md), [heroes](skills/anti-slop-design-pro/references/heroes.md), [houses](skills/anti-slop-design-pro/references/houses.md), [idea](skills/anti-slop-design-pro/references/idea.md), [look](skills/anti-slop-design-pro/references/look.md), [motion](skills/anti-slop-design-pro/references/motion.md), [now](skills/anti-slop-design-pro/references/now.md), [product](skills/anti-slop-design-pro/references/product.md), [tells](skills/anti-slop-design-pro/references/tells.md), [uses](skills/anti-slop-design-pro/references/uses.md), [ux](skills/anti-slop-design-pro/references/ux.md).
+
+## Update it, or remove it
+
+**Update:** run the `npm install -g` line again, then `on-purpose init` in your project. [What changed](CHANGELOG.md).
+
+**Remove the command:**
+
+```bash
+npm uninstall -g anti-slop-design-pro
+```
+
+**Remove it from a project.** `init` only adds. For Claude Code and Cursor it adds these; delete them, or our lines in them if the file was yours before:
+
+- `.claude/skills/anti-slop-design-pro`, `.claude/skills/anti-slop-improve` and the four `.claude/agents/antislop-….md`
+- the block between our two marks in `AGENTS.md`
+- the `anti-slop` entry in `.mcp.json` and `.cursor/mcp.json`
+- the `after-edit.mjs` entry in `.claude/settings.json` and `.cursor/hooks.json`
+- `antislop.json`, and the folder `.antislop` with your answers and lessons
+
+The parts you took stay. They do not need the kit.
+
+## If something does not work
+
+<details>
+<summary><b>What you see, and what to do</b></summary>
+
+| You see | Do this |
+|---|---|
+| `npm` is not recognised | Install [Node.js](https://nodejs.org), then open a new terminal |
+| PowerShell says that running scripts is disabled | Use Command Prompt, or type `npm.cmd` and `on-purpose.cmd` |
+| `git` is not found | Install [Git](https://git-scm.com/downloads), then open a new terminal |
+| `EACCES` or “permission denied” on a Mac or Linux | Put `sudo ` in front of the `npm install -g` line |
+| `on-purpose` is not recognised | Open a new terminal. Still not? `npm config get prefix` names the folder that has to be on your PATH |
+| You want the newest version | Run the `npm install -g` line again, then `on-purpose init` in your project |
+| Port 8787 is in use | PowerShell: `$env:PORT=8790; npm start`. Mac and Linux: `PORT=8790 npm start` |
+| The assistant does not know the skill | Close it and open it again in the folder where you ran `init` |
+
+</details>
+
+Still stuck? [Open an issue](https://github.com/MrChartist/anti-slop-design-pr/issues) with what you typed and what it said.
+
+## Questions people ask
+
+<details>
+<summary><b>Do I need to know how to design, or how to code?</b></summary>
+
+No. You answer questions about your visitors and point at what you like. If you do design or code, every step can be overruled: pin a colour, a typeface or a layout, and the rest is dealt around it.
+
+</details>
+
+<details>
+<summary><b>What does it cost?</b></summary>
+
+Nothing. It is free under the MIT licence, for paid work too. Your assistant costs what it always costs. A whole site made with all eleven steps takes more of it than a plain request; one part from the library takes very little.
+
+</details>
+
+<details>
+<summary><b>What does it send, and where?</b></summary>
+
+No account, no tracking, nothing about you. It goes online only for what you ask of it: `pictures` searches the open collections, `like`, `adopt`, `look` and `checkup` open the address you name, and `checkup` tries the links on your pages (`--no-outside` leaves other people’s sites alone). Pages use Google Fonts unless you give them your own font files. The hosted connector reads no files and stores nothing.
+
+</details>
+
+<details>
+<summary><b>May I use the parts and pictures in work for clients?</b></summary>
+
+Yes. The parts are MIT. The pictures are in the public domain or CC0; [the credits](skills/anti-slop-design-pro/assets/pictures/CREDITS.md) name each maker. The icons are Lucide, under the ISC licence.
+
+</details>
+
+<details>
+<summary><b>Will everybody’s site look like On Purpose, then?</b></summary>
+
+That would be a failure. There is no house style: the typefaces, colours, layout and idea are dealt anew for each subject, it remembers what it dealt you before, and two bakeries start from their own answers.
+
+</details>
+
+<details>
+<summary><b>Does it slow my site down?</b></summary>
+
+A part is plain HTML, CSS and a little script, with no library behind it. The kit itself stays on your computer; nothing of it runs on your site.
+
+</details>
+
+<details>
+<summary><b>What if a newer model is better than your rules?</b></summary>
+
+Then the rules should go. `calibrate` measures what your model does unprompted and names the advice it no longer needs, and a change to the kit stays only if pages made with it win a blind comparison.
+
+</details>
+
+<details>
+<summary><b>Why is the repository called anti-slop-design-pr?</b></summary>
+
+It was the project’s first name, and the skill, the plugin and the package still carry it: anti-slop-design-pro. It is the same thing, and what you installed keeps working.
+
+</details>
+
+## What is in this repository
+
+| Folder | What is in it |
+|---|---|
+| [`skills/`](skills/anti-slop-design-pro/SKILL.md) | The skill, its chapters, the command, and every part and picture in `assets/` |
+| [`mcp/`](mcp/), [`api/`](api/) | The MCP server and the hosted connector |
+| [`agents/`](agents/) | Four helpers: one gathers, one builds, one checks, one reads as a stranger |
+| [`hooks/`](hooks/) | The check after each edit |
+| [`ios/`](ios/README.md) | Twelve apps and 106 native parts |
+| [`docs/`](docs/) | Every command, part and trade, hosting, sources, and this page in 15 languages |
+| [`eval/`](eval/RESULTS.md) | The blind rounds and the sites with hidden faults |
+| [`tools/`](tools/), [`test/`](test/) | What builds the guide, and what tests it all |
+| `index.html`, [`parts/`](parts/), `learn.html` | The guide itself, built from the parts |
 
 ## Help it get better
 
-A part you wish existed, a page that came out wrong, a site we should study: [tell us](https://github.com/MrChartist/anti-slop-design-pr/issues). What comes next is in [docs/TODO.md](docs/TODO.md).
+A part you wish existed, a page that came out wrong, a site we should study: [tell us](https://github.com/MrChartist/anti-slop-design-pr/issues). If it helped you, a star helps the next person find it. What comes next is in [docs/TODO.md](docs/TODO.md).
 
 To change something, from a clone:
 

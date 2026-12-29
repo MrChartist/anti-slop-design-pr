@@ -23,7 +23,7 @@ const loaded = new Set();
 export const load = (url) => { if (url && !loaded.has(url)) { loaded.add(url); document.head.append(el('link', { rel: 'stylesheet', href: url })); } };
 export const say = (t) => { const e = $('#told'); e.textContent = t; e.classList.add('g-on'); clearTimeout(say.t); say.t = setTimeout(() => e.classList.remove('g-on'), 2200); };
 export const copy = async (t, what) => { try { await navigator.clipboard.writeText(t); say(`${what} copied`); } catch { say('This browser did not allow copying'); } };
-const command = () => { const p = Object.entries(now.pins).filter(([k]) => k !== 'colours').map(([k, v]) => `${k}=${v}`).join(','); return `antislop direct "your subject"${now.house ? ` --house ${now.house}` : ''}${now.pins.colours ? ` --colours ${now.pins.colours}` : ''}${p ? ` --pin ${p}` : ''}`; };
+const command = () => { const p = Object.entries(now.pins).filter(([k]) => k !== 'colours').map(([k, v]) => `${k}=${v}`).join(','); return `on-purpose direct "your subject"${now.house ? ` --house ${now.house}` : ''}${now.pins.colours ? ` --colours ${now.pins.colours}` : ''}${p ? ` --pin ${p}` : ''}`; };
 
 /* ---- wearing a look: it spreads from where you pressed */
 export function wear(next, from) {

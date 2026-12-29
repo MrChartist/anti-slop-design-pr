@@ -126,7 +126,7 @@
 /* colour: a stone face, in one to five colours */
 .l-count{margin-top:.9rem}
 .l-scene{height:clamp(460px,61svh,860px);background:var(--color-1);color:var(--color-1-ink);isolation:isolate;container-type:size}
-.l-scene>i{position:absolute;transition:all .7s cubic-bezier(.2,.8,.2,1)}
+.l-scene>i{position:absolute;transition:opacity .7s,translate .7s,scale .7s,rotate .7s,filter .7s cubic-bezier(.2,.8,.2,1)}
 .l-scene .s-half{inset:0 0 0 100%;background:var(--color-2,var(--color-1))}
 .l-scene .s-disc{left:52cqw;top:50%;height:min(84cqh,46cqw);aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:color-mix(in oklab,var(--color-1),var(--color-1-ink) 14%)}
 .l-scene .s-floor{inset:100% 0 0;background:var(--color-5,var(--color-1))}
