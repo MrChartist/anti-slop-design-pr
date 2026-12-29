@@ -21,14 +21,14 @@
     ".claude-plugin",
     "agents",
     "NOTICE.md",
-    "docs"
+    "LICENSE"
   ],
   "engines": {
     "node": ">=20.3"
   },
   "scripts": {
     "build": "node tools/build-references.mjs && node tools/build-guide.mjs && node tools/build-list.mjs && node tools/build-sites.mjs && esbuild mcp/stdio.mjs --bundle --platform=node --format=esm --target=node20 --outfile=mcp/stdio.bundle.mjs --preserve-symlinks --external:playwright --banner:js=\"import{createRequire as __cr}from'node:module';const require=__cr(import.meta.url);\" --log-level=warning",
-    "test": "node tools/build-references.mjs --check && node tools/build-guide.mjs --check && node tools/build-list.mjs --check && node --test test/*.test.mjs",
+    "test": "node tools/build-references.mjs --check && node tools/build-thumbs.mjs --check && node tools/build-guide.mjs --check && node tools/build-list.mjs --check && node --test test/*.test.mjs",
     "test:parts": "node test/parts/run.mjs",
     "test:fit": "node tools/check-parts.mjs",
     "test:late": "node test/parts/late.mjs",
@@ -43,7 +43,8 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "^2.3.1",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6"
   },
   "peerDependencies": {
     "playwright": ">=1.40"

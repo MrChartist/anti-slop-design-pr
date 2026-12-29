@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { components, find } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
 
 const css = (h) => [...h.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -30,11 +30,12 @@ test('parts take every colour and face from the tokens', () => {
   }
 });
 
-test('every picture in the guide is really there', () => {
-  const page = readFileSync(new URL('../docs/guide.html', import.meta.url), 'utf8');
-  assert.deepEqual(page.match(/["'(]pictures\/[\w-]+\.webp/g) || [], []);
-  const paths = new Set(page.match(/\.\.\/skills\/[\w/-]+\.webp/g)); assert.ok(paths.size > 30);
-  for (const p of paths) assert.ok(existsSync(new URL(p, new URL('../docs/', import.meta.url))), p);
+test('everything the guide shows or fetches is really there', () => {
+  const docs = new URL('../docs/', import.meta.url), root = new URL('../', docs), page = readFileSync(new URL('index.html', root), 'utf8'), beside = readdirSync(new URL('guide/', docs)).filter((f) => f.startsWith('parts-')), all = page + beside.map((f) => readFileSync(new URL(`guide/${f}`, docs), 'utf8')).join('');
+  assert.deepEqual(all.match(/["'(]pictures\/[\w-]+\.webp/g) || [], []);
+  const paths = new Set([...all.match(/\bskills\/[\w/-]+\.webp/g), ...page.match(/\bdocs\/(?:img|guide)\/[\w/-]+\.(?:webp|avif|js)/g)]); assert.ok(paths.size > 900);
+  for (const p of paths) assert.ok(existsSync(new URL(p, root)), p);
+  for (const c of components()) { assert.ok(page.includes(`#${c.id}" data-part="${c.id}"`), `${c.id} is on no shelf`); assert.ok(existsSync(new URL(`guide/p/${c.id}.avif`, docs)), `no picture of ${c.id}: node tools/build-thumbs.mjs`); }
 });
 
 test('a part is found by the word people use for it', () => {

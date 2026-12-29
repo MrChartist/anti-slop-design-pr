@@ -45,6 +45,10 @@ test('http: the connector, without anything that touches the disk', async () => 
     const board = body(await client.callTool({ name: 'antislop_board', arguments: { ...brief, content: { lede: '<img src=x onerror=alert(1)>', claim: ['<b onclick=x>'] } } })); assert.ok(!board.includes('<img src=x') && !board.includes('<b onclick'), 'supplied words are escaped');
     const many = await Promise.all(Array.from({ length: 12 }, (_, i) => client.callTool({ name: 'antislop_direct', arguments: { ...brief, round: i } }))); assert.equal(new Set(many.map(body)).size, 12);
     await client.close();
+    // The website stands at the same address, and nothing but the website.
+    const home = await fetch(url); assert.equal(home.status, 200); assert.match(await home.text(), /<title>On Purpose/); for (const p of ['parts/buttons.html', 'docs/guide/wall.avif', 'docs/img/brand/favicon.svg', 'llms.txt', 'sitemap.xml']) assert.equal((await fetch(`${url}/${p}`)).status, 200, p);
+    assert.equal((await fetch(`${url}/docs/guide/wall.avif`, { headers: { range: 'bytes=0-99' } })).status, 206); for (const p of ['package.json', 'mcp/server.mjs', '.git/config', 'docs/../package.json', 'docs%2f..%2fpackage.json', 'docs/COMPARE.md']) assert.equal((await fetch(`${url}/${p}`)).status, 404, p);
+    for (const origin of ['null', 'nonsense']) assert.equal((await fetch(`${url}/mcp`, { method: 'POST', headers: { origin }, body: '{}' })).status, 403);
     assert.equal((await fetch(`${url}/nothing`)).status, 404); assert.equal((await fetch(`${url}/health`)).status, 200); assert.equal((await fetch(`${url}/mcp`, { method: 'POST', headers: { origin: 'https://evil.example' }, body: '{}' })).status, 403);
     assert.ok((await fetch(`${url}/mcp`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: `{"a":"${'x'.repeat(1_200_000)}"}` })).status >= 400);
   } finally { http.close(); http.closeAllConnections(); }

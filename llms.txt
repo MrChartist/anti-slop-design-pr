@@ -1,0 +1,48 @@
+# On Purpose
+
+> A free design kit for AI coding agents, and a library of 929 working interface parts. It asks who the page is for, studies the sites of that trade, deals directions, gives tested parts, then opens the finished page and measures it. MIT.
+
+Use it in a project: `npx github:MrChartist/anti-slop-design-pr init`
+As an MCP server: `npx -y github:MrChartist/anti-slop-design-pr mcp`
+One part, dressed in your tokens: `npx github:MrChartist/anti-slop-design-pr component <id>`, or `--as react|vue|svelte|solid|astro|element`
+
+## The kit
+
+- [The method, for an agent](https://raw.githubusercontent.com/MrChartist/anti-slop-design-pr/main/skills/anti-slop-design-pro/SKILL.md): how a page is made, step by step
+- [README](https://github.com/MrChartist/anti-slop-design-pr#readme): every command and tool
+- [How it compares](https://github.com/MrChartist/anti-slop-design-pr/blob/main/docs/COMPARE.md): blind rounds against other kits, the lost ones included
+- [Hosting the connector](https://github.com/MrChartist/anti-slop-design-pr/blob/main/docs/CONNECTOR.md)
+
+## Parts by kind
+
+- [First screens](https://mrchartist.github.io/anti-slop-design-pr/parts/first.html): 54 parts. A real thing, close up, and a few words that know where to stand. The pictures are photographs, museum objects and one planet, all free to use.
+- [Headers](https://mrchartist.github.io/anti-slop-design-pr/parts/headers.html): 21 parts. The top of an inner page: where you are, what this is, and the one thing people come here to do. Not the bar, not the home page.
+- [Navbars for the web](https://mrchartist.github.io/anti-slop-design-pr/parts/navbar.html): 58 parts. It answers two questions, where am I and where can I go, and then gets out of the way. Few links, in words people would say.
+- [Navbars for the phone](https://mrchartist.github.io/anti-slop-design-pr/parts/phonebar.html): 28 parts. Within reach of a thumb, and clear of the edge the phone keeps for itself. Five places at most.
+- [Sub navbars and moving through a page](https://mrchartist.github.io/anti-slop-design-pr/parts/moving.html): 22 parts. The quiet parts that tell people how far they are, what is next, and how to get back.
+- [Footers](https://mrchartist.github.io/anti-slop-design-pr/parts/footers.html): 30 parts. People who reach the end did not find it, or want more. Give them the way to a person, the full list, or a name to remember.
+- [Buttons](https://mrchartist.github.io/anti-slop-design-pr/parts/buttons.html): 58 parts. A button is a promise about what happens next. One main action in a view, named by its result; the rest step back.
+- [Switches and small controls](https://mrchartist.github.io/anti-slop-design-pr/parts/controls.html): 37 parts. Small things people touch all day. Show the answer while the hand is still moving, and let every one of them be worked without a mouse.
+- [Dropdowns and floating things](https://mrchartist.github.io/anti-slop-design-pr/parts/dropdowns.html): 36 parts. What opens has to come from where the hand is, land on the line that matters, and give the place back when it shuts.
+- [Filters and search](https://mrchartist.github.io/anti-slop-design-pr/parts/filters.html): 21 parts. A filter is a question. Ask it in words people use, say how many are behind each answer, and never leave them with nothing and no way back.
+- [Forms](https://mrchartist.github.io/anti-slop-design-pr/parts/forms.html): 30 parts. Every field costs people. Ask for less, keep what they typed, and say what is wrong where it is wrong.
+- [Messages from the page](https://mrchartist.github.io/anti-slop-design-pr/parts/messages.html): 19 parts. Say what happened, whether anything was lost, and what to do now. Then go away.
+- [Fillers](https://mrchartist.github.io/anti-slop-design-pr/parts/waiting.html): 21 parts. Nobody minds waiting as much as not knowing. Show the thing that is coming, say how long in round numbers, and offer the next step when it goes wrong.
+- [Feature parts](https://mrchartist.github.io/anti-slop-design-pr/parts/features.html): 32 parts. Three boxes with an icon, a word and two lines say nothing. Show the one thing: let people do it, look into it, count it.
+- [Cards](https://mrchartist.github.io/anti-slop-design-pr/parts/cards.html): 51 parts. A card is a thing you can pick up. If it cannot be opened, moved or bought, it is a paragraph.
+- [Call-to-action parts](https://mrchartist.github.io/anti-slop-design-pr/parts/asks.html): 33 parts. One ask. The best ones let people do the thing right there: sit down, make it, tear it off, write back.
+- [Team, people and proof](https://mrchartist.github.io/anti-slop-design-pr/parts/people.html): 25 parts. Say what each one is good for, when they are there, and how to reach them. Real photographs of real work, or none.
+- [Page sections](https://mrchartist.github.io/anti-slop-design-pr/parts/blocks.html): 39 parts. The shape of a section comes from what is in it. A price list is a list, a comparison is a table, a place is a map.
+- [Pictures, sound and film](https://mrchartist.github.io/anti-slop-design-pr/parts/media.html): 19 parts. Play, hold, look closer. The controls stay out of the picture until a hand comes near.
+- [Share and social](https://mrchartist.github.io/anti-slop-design-pr/parts/social.html): 33 parts. Let people take a thing with them in the way they already share, and show them exactly what the other person will see.
+- [Finish](https://mrchartist.github.io/anti-slop-design-pr/parts/finish.html): 14 parts. What everything is made of. Glass where there is something worth seeing behind it, soft touch where hands go all day, light where something is alive. One light for the whole page.
+- [Backgrounds](https://mrchartist.github.io/anti-slop-design-pr/parts/backgrounds.html): 30 parts. A ground should come from what the page is about, and leave the words alone. One to a page.
+- [Motion](https://mrchartist.github.io/anti-slop-design-pr/parts/live.html): 30 parts. Whole behaviours, ready to take. Each move says where something came from or where it went.
+- [Small things](https://mrchartist.github.io/anti-slop-design-pr/parts/small.html): 21 parts. The ones nobody notices until they are wrong.
+- [Clocks and time](https://mrchartist.github.io/anti-slop-design-pr/parts/clocks.html): 38 parts. A clock earns its place when it says something a phone does not: how much light is left, who is awake, how long until the doors open.
+- [Dashboards](https://mrchartist.github.io/anti-slop-design-pr/parts/dashboards.html): 22 parts. What needs me now, then the rest. A dashboard that shows everything has decided nothing.
+- [Data](https://mrchartist.github.io/anti-slop-design-pr/parts/data.html): 29 parts. Start from the question. The answer is the title, the chart is the proof, and the numbers are one press away.
+- [Chat and assistants](https://mrchartist.github.io/anti-slop-design-pr/parts/chat.html): 19 parts. What was asked, what came back, where it came from, and how to stop it.
+- [Shop](https://mrchartist.github.io/anti-slop-design-pr/parts/shop.html): 25 parts. See it closely, know it fits, know what it costs in all, and know when it comes.
+- [Accounts and settings](https://mrchartist.github.io/anti-slop-design-pr/parts/accounts.html): 15 parts. The shortest way in, and an easy way out.
+- [Whole pages](https://mrchartist.github.io/anti-slop-design-pr/parts/pages.html): 19 parts. Parts put together, with one idea in charge.

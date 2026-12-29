@@ -21,7 +21,7 @@ Most advice pushes you from one into the next. This kit starts somewhere else: w
 
 ## See it
 
-**[docs/guide.html](docs/guide.html)** is the kit in use. Download it and open it. Pick a look, ours or Apple, Google, IBM and others, and the whole guide puts it on: colour, fonts, buttons, navbar, forms, blocks, motion and UX, every one working, with the lazy version beside the better one.
+**[The guide](index.html)** is the kit in use: all 929 parts on one wall, live, with a search that understands what you need. Download the repository and open `index.html`; it needs no server. Pick a look, ours or Apple, Google, IBM and others, and the whole guide puts it on: colour, fonts, buttons, navbar, forms, blocks, motion and UX, every one working, with the lazy version beside the better one.
 
 **[ios/](ios/README.md)** has twelve iPhone apps and 106 native parts in SwiftUI, to open in Xcode or copy from.
 

@@ -6,6 +6,8 @@ import { HOUSES } from '../../skills/anti-slop-design-pro/scripts/lib/houses.mjs
 import { MAKES } from '../../skills/anti-slop-design-pro/scripts/lib/makes.mjs';
 import { USES } from '../../skills/anti-slop-design-pro/scripts/lib/uses.mjs';
 import { bring, inOrder, trades, tradesOf, world } from '../../skills/anti-slop-design-pro/scripts/lib/world.mjs';
+import { mountWall } from './wall.mjs';
+import { mountStage } from './stage.mjs';
 import { contrast } from '../../skills/anti-slop-design-pro/scripts/lib/color.mjs';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -36,7 +38,7 @@ const command = () => { const p = Object.entries(now.pins).filter(([k]) => k !==
 /* ---- wearing a look: it spreads from where you pressed */
 function wear(next, from) {
   const put = () => {
-    now = next; d = deal(now.pins, now.house); load(d.voice.css); $('#wear').textContent = tokensCss(d); paint();
+    now = next; d = deal(now.pins, now.house); load(d.voice.css); $('#wear').textContent = tokensCss(d); paint(); stage.wear();
     try { localStorage.setItem('look', JSON.stringify(now)); } catch { /* private window */ }
   };
   if (!document.startViewTransition || calm() || !from) return put();
@@ -46,24 +48,26 @@ function wear(next, from) {
 }
 const tune = (change, e) => wear({ ...now, name: now.house ? `${HOUSES.find((h) => h.id === now.house).name.split(',')[0]}, changed` : 'Your own', pins: { ...now.pins, ...change } }, e);
 
-/* ---- the two racks */
+/* ---- the lookbook: every look as a small page of its own, drawn with its own tokens */
 const face = (v) => v.display.family.startsWith('-') ? v.display.family : `"${v.display.family}", ${v.display.fallback}`;
-const strip = (name, note, dd, on) => { const g = dd.ground.tokens, b = el('button', { type: 'button' }); b.dataset.look = name; b.style.cssText = `--g:${g.ground};--i:${g.ink}`; const n = el('span', {}, name); const f = dd.voice.face ?? VOICES.find((v) => v.id === dd.voice.id); n.style.cssText = `font-family:${face(f)};font-weight:${dd.voice.set.weight};letter-spacing:${dd.voice.set.tracking};font-stretch:${dd.voice.set.stretch ?? '100%'}`; const c = el('span', { className: 'g-chips', ariaHidden: 'true' }); for (const x of [g.accent, ...dd.colours.set.map((s) => s.fill)].slice(0, 6)) { const i = el('i'); i.style.background = x; c.append(i); } b.append(n, c); b.onclick = on; load(dd.voice.css); return el('li', {}, b); };
-for (const [name, pins] of OWN) $('#own').append(strip(name, '', deal(pins), (e) => wear({ name, pins }, e)));
-for (const h of HOUSES) { const name = h.name.split(',')[0]; $('#houses').append(strip(name, '', deal({}, h.id), (e) => wear({ name, pins: {}, house: h.id }, e))); }
+const LOOKS = new Map(), near = new IntersectionObserver((list) => { for (const x of list) if (x.isIntersecting) { load(x.target.dataset.font); near.unobserve(x.target); } }, { rootMargin: '600px' });
+const leaf = (name, dd, next) => { const g = dd.ground.tokens, f = dd.voice.face ?? VOICES.find((v) => v.id === dd.voice.id), c = dd.colours.set, b = el('button', { type: 'button', className: 'leaf' }); b.dataset.look = name; b.dataset.font = dd.voice.css; near.observe(b); LOOKS.set(name, next);
+  b.style.cssText = `--g:${g.ground};--i:${g.ink};--p:${c[0].fill};--pi:${c[0].ink};--q:${(c[1] ?? c[0]).fill};--a:${g.accent};--ai:${g['accent-ink']};--rp:${dd.shape?.css?.plate ?? 'min(var(--lr,16px),16px)'};font-family:${face(f)};font-weight:${dd.voice.set.weight};letter-spacing:${dd.voice.set.tracking};font-stretch:${dd.voice.set.stretch ?? '100%'}`;
+  b.append(el('span', { className: 'word', textContent: name })); const s = el('span', { className: 'shapes', ariaHidden: 'true' }); for (const x of c.slice(0, 5)) { const e = el('i'); e.style.background = x.fill; s.append(e); } b.append(s, el('span', { className: 'go', ariaHidden: 'true' })); b.onclick = (e) => wear(next, e); return el('li', {}, b); };
+for (const [name, pins] of OWN) $('#own').append(leaf(name, deal(pins), { name, pins }));
+for (const h of HOUSES) { const name = h.name.split(',')[0]; $('#houses').append(leaf(name, deal({}, h.id), { name, pins: {}, house: h.id })); }
+$('#d-look').append(...[...LOOKS.keys()].map((n) => el('option', { value: n, textContent: n }))); $('#d-look').onchange = (e) => LOOKS.has(e.target.value) && wear(LOOKS.get(e.target.value));
 
 /* ---- dials */
 const fill = (id, list) => $(id).append(...list.map(([v, t]) => el('option', { value: v, textContent: t })));
-fill('#d-colours', SCHEMES.map((s) => [s.id, s.name])); fill('#d-ground', GROUNDS.map((g) => [g.id, g.name])); fill('#d-voice', VOICES.map((v) => [v.id, v.display.family])); fill('#d-shape', SHAPES.map((s) => [s.id, { square: 'Square', eased: 'Just eased', tool: 'Small', soft: 'Soft', 'pill-and-plate': 'Round controls, crisp plates', thick: 'Square with a heavy line' }[s.id]]));
+fill('#d-colours', SCHEMES.map((s) => [s.id, s.name])); fill('#d-ground', GROUNDS.map((g) => [g.id, g.name])); fill('#d-voice', VOICES.map((v) => [v.id, v.display.family])); fill('#d-shape', SHAPES.map((s) => [s.id, { square: 'Square', eased: 'Just eased', tool: 'Small', soft: 'Soft', smooth: 'Large and smooth', 'pill-and-plate': 'Round controls, crisp plates', thick: 'Square with a heavy line' }[s.id]]));
 fill('#d-make', MAKES.map((m) => [m.id, m.name])); $('#d-make').onchange = (e) => tune({ make: e.target.value });
 for (const b of $$('[data-wear-make]')) b.onclick = (e) => { tune({ make: b.dataset.wearMake }, e); say(`Buttons are ${MAKES.find((m) => m.id === b.dataset.wearMake).name.toLowerCase()} now`); };
-for (const b of $$('[data-mark-to]')) b.onclick = () => { b.closest('.g-live').querySelector('.c-thumb').dataset.mark = b.dataset.markTo; for (const x of b.parentNode.children) x.ariaPressed = String(x === b); };
 $('#d-hue').oninput = (e) => tune({ hue: +e.target.value, ...(now.house ? {} : { accent: (+e.target.value + 150) % 360 }) });
 for (const [id, k] of [['#d-colours', 'colours'], ['#d-ground', 'ground'], ['#d-voice', 'voice'], ['#d-shape', 'shape']]) $(id).onchange = (e) => { if (now.house && k !== 'colours') wear({ name: 'Your own', pins: { voice: 'epi', ground: 'daylight', colours: 'chord', shape: 'eased', hue: d.ground.hue, accent: d.ground.accentHue, [k]: e.target.value } }); else tune({ [k]: e.target.value }); };
 let round = 1; $('#roll').onclick = (e) => { const r = direct({ subject: SUBJECT, mode: 'persuade', material: ['words', 'data'], count: 1, round: round++ }).directions[0]; wear({ name: r.voice.display, pins: { voice: r.voice.id, ground: r.ground.id, hue: r.ground.hue, accent: Math.round(r.ground.accentHue), colours: r.colours.id, shape: r.shape.id, make: r.make.id } }, e); };
 $('#copy-css').onclick = () => copy(tokensFile(d), 'Tokens'); $('#copy-cmd').onclick = () => copy(command(), 'Command');
-document.addEventListener('click', (e) => { if (e.target.closest('#buttons :is(.g-bench,.g-sheet) .c-btn:not([disabled],[aria-disabled=true])')) say('A sample. There is nothing behind it.'); const b = e.target.closest('[data-take]'); if (b) copy(b.dataset.take, 'Command'); if (!e.target.closest('#tune')) $('#tune').open = false; });
-$('#tune').addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('#tune').open = false; $('#tune summary').focus(); } });
+document.addEventListener('click', (e) => { if (e.target.closest('#materials :is(.g-bench,.g-sheet) .c-btn:not([disabled],[aria-disabled=true])')) say('A sample. There is nothing behind it.'); const b = e.target.closest('[data-take]'); if (b) copy(b.dataset.take, 'Command'); });
 
 /* ---- colour */
 const poster = (t, set) => { const c = (i) => set[i % set.length], big = c(0), f = 'font-family="inherit"'; const day = ['Fri', 'Sat', 'Sun'];
@@ -74,7 +78,7 @@ function paint() {
   $('#palette').replaceChildren(...set.map((c, i) => sw(c.name.split(' / ')[0].replace(/^./, (x) => x.toUpperCase()), c.fill, c.ink, w[i], c.job && n < 5 ? `For ${c.job}.` : n === 5 ? 'One kind of thing.' : '')), sw('Page', tk.ground, tk.ink, 3, 'What everything sits on.'), sw('Panel', tk.surface, tk.ink, 3, 'One step off the page.'), sw('Ink', tk.ink, tk.ground, 3, 'Reading.'), sw('Action', tk.accent, tk['accent-ink'], 3, 'What you can press.'));
   $('#schemes').replaceChildren(...SCHEMES.map((s) => { const c = s.id === now.pins.colours ? d.colours.set : colours(s, d.ground.hue, d.ground.accentHue, t, () => 0.2), b = el('button', { type: 'button', ariaPressed: String(d.colours.id === s.id) }); b.innerHTML = `${poster(t, c)}<b>${s.name}</b><small>${s.say}</small>`; b.onclick = (e) => tune({ colours: s.id }, e); return el('li', {}, b); }));
   for (const b of $$('[data-look]')) b.ariaPressed = String(b.dataset.look === now.name); for (const b of $$('[data-voice]')) b.ariaPressed = String(b.dataset.voice === d.voice.id);
-  $('#worn').textContent = `Wearing: ${now.name}`; $('#cmd').textContent = command(); $('#d-hue').value = d.ground.hue; $('#hue-out').textContent = `${d.ground.hue}°`;
+  $('#worn').textContent = now.name; $('#worn-chips').replaceChildren(...[t.accent, ...d.colours.set.map((s) => s.fill)].slice(0, 3).map((x) => { const i = el('i'); i.style.background = x; return i; })); if (!LOOKS.has(now.name)) { $('#d-look [data-own]')?.remove(); const o = el('option', { value: now.name, textContent: now.name }); o.dataset.own = ''; $('#d-look').prepend(o); } $('#d-look').value = now.name; $('#cmd').textContent = command(); $('#d-hue').value = d.ground.hue; $('#hue-out').textContent = `${d.ground.hue}°`;
   $('#d-make').value = d.make.id; for (const b of $$('[data-wear-make]')) { const on = b.dataset.wearMake === d.make.id; b.textContent = on ? 'You are wearing it' : 'Use it everywhere'; b.ariaPressed = String(on); }
   if (!now.house) for (const k of ['colours', 'ground', 'voice', 'shape']) $(`#d-${k}`).value = now.pins[k] ?? d[k]?.id;
 }
@@ -94,7 +98,6 @@ $('#kindpick').append(...USES.map((u) => el('option', { value: u.id, textContent
 
 /* ---- fonts: each loads when it comes near */
 const WORDS = ['Weight 12.5 kg', 'KICK OFF 19:45', 'Punctures ₹120', 'Stretch', 'Council votes tonight', 'Ink on cheap paper', 'Two good chairs', 'Build passed, 41s', 'Here is the 6 o’clock', 'Load 88 of 120', 'Bid 1,204.50', 'ALT 11,250', 'git push', 'Soup of the day', 'Extra cheese?', 'YUM', 'नमस्ते, hello', 'Mangoes ₹80 a kilo', 'One hundred pounds', 'Est. price £240', 'She closed the book and', 'River bursts its banks', 'Curtain up', 'Death of a salesman', 'Plum jam', 'Let x be a point', 'Il1 O0 rn m', 'Open an account', 'Leaning in', 'NEXT TRAIN 4 MIN', 'Exit 14B', 'Room 3, new works'];
-const near = new IntersectionObserver((list) => { for (const x of list) if (x.isIntersecting) { load(x.target.dataset.font); near.unobserve(x.target); } }, { rootMargin: '600px' });
 $('#voices').append(...VOICES.map((v, i) => { const w = el('span', { className: 'w', textContent: WORDS[i] || v.display.family }); w.style.cssText = `font-family:${face(v)};font-weight:${v.set.weight};font-stretch:${v.set.stretch ?? '100%'};letter-spacing:${v.set.tracking}`; const b = el('button', { type: 'button' }, w, el('small', {}, el('b', { textContent: v.display.family === v.body.family ? v.display.family : `${v.display.family}, text in ${v.body.family}` }), v.voice)); b.dataset.voice = v.id; b.dataset.font = fontUrl(v); b.onclick = (e) => { if (now.house) wear({ name: 'Your own', pins: { voice: v.id, ground: 'daylight', colours: 'chord', shape: 'eased', hue: d.ground.hue, accent: d.ground.accentHue } }, e); else tune({ voice: v.id }, e); }; near.observe(b); return el('li', {}, b); }));
 
 /* ---- motion */
@@ -154,8 +157,8 @@ $('#run-race').onclick = () => $$('.g-track', race).forEach((t, i) => { const [,
 $('#lore').append(...HOUSES.map((h) => { const b = el('button', { type: 'button', textContent: `Wear ${h.name.split(',')[0]}` }); b.onclick = (e) => wear({ name: h.name.split(',')[0], pins: {}, house: h.id }, e); return el('article', {}, el('div', {}, el('h3', { textContent: h.name }), el('p', { textContent: h.says }), b), el('div', {}, el('h4', { textContent: 'The lazy copy' }), el('p', { textContent: h.lazy })), el('div', {}, el('h4', { textContent: 'Better' }), el('ul', {}, ...h.better.map((x) => el('li', { textContent: x.replace(/`([^`]+)`/g, '$1') }))))); }));
 
 /* ---- who to study */
-bring(JSON.parse($('#world').textContent));
-{
+window.guideWorld = (w) => {
+  bring(w);
   const every = trades(), field = $('#trade'), found = $('#found'), box = $('#tradebox'), lands = new Intl.DisplayNames(['en'], { type: 'region' }), mine = (navigator.language.split('-')[1] || '').toUpperCase();
   const say = (h, ...p) => { const d = el('div'); d.append(el('h4', { textContent: h }), ...p.map((x) => el('p', { textContent: x }))); return d; };
   const show = (t) => {
@@ -177,19 +180,92 @@ bring(JSON.parse($('#world').textContent));
   };
   field.oninput = search; field.form.onsubmit = (e) => { e.preventDefault(); search(); };
   pick(tabs[0]); offer(every.filter((t) => t.group === world().groups[0].name), every.find((t) => t.id === 'charting'));
+};
+// The trades are half a megabyte, so they come when somebody comes near them.
+{ const o = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) { o.disconnect(); document.head.append(el('script', { src: 'guide/world.js' })); } }, { rootMargin: '1800px 0px' }); o.observe($('#study')); }
+
+/* ---- the library: the wall, the shelves, the finder and the stage */
+const LIB = JSON.parse($('#items').textContent), items = LIB.items, at = new Map(items.map((it, i) => [it.id, i])), packed = 'packed' in document.documentElement.dataset;
+// In the packed form the pictures of a chapter travel in one file, and each becomes an address of its own when it arrives.
+const drawn = new Map(), asked = new Map(); let gotPics = () => {};
+window.guidePics = (all) => { for (const [id, b] of Object.entries(all)) drawn.set(id, URL.createObjectURL(new Blob([Uint8Array.from(atob(b), (c) => c.charCodeAt(0))], { type: 'image/webp' }))); gotPics(); };
+const pic = (id) => { if (!packed) return Promise.resolve(`guide/p/${id}.avif`); if (drawn.has(id)) return Promise.resolve(drawn.get(id)); const f = items[at.get(id)].f; if (!asked.has(f)) asked.set(f, new Promise((ok) => { const s = el('script', { src: `guide/pics-${f}.js` }); s.onload = ok; document.head.append(s); })); return asked.get(f).then(() => drawn.get(id)); };
+const img = (id) => { const i = el('img', { alt: '', width: 640, height: 427, loading: 'lazy', decoding: 'async' }); pic(id).then((s) => { i.src = s; }); return i; };
+if (packed) { const o = new IntersectionObserver((l) => { for (const x of l) if (x.isIntersecting) { o.unobserve(x.target); pic(x.target.dataset.p).then((s) => { x.target.src = s; }); } }, { rootMargin: '900px' }); $$('img[data-p]').forEach((i) => o.observe(i)); }
+
+const stage = mountStage({ items, say, pictures: pic, chapterFile: (f) => `guide/parts-${f}.js`, look: () => ({ css: tokensCss(d), font: d.voice.css }) });
+const wallBox = $('#wall'), order = LIB.order, wall = mountWall({ canvas: $('canvas', wallBox), label: $('.lens-name', wallBox), sheet: 'guide/wall.avif', across: LIB.across, size: LIB.size, items: order.map((id) => items[at.get(id)] ?? { id, t: id, k: '', g: 0, c: [128, 128, 128] }), pic, open: (id) => { stage.among(); stage.go(id); } }), onWall = new Map(order.map((id, i) => [id, i]));
+for (const b of $$('[data-sort]')) b.onclick = () => { for (const x of $$('[data-sort]')) x.ariaPressed = String(x === b); field.value = ''; field.ariaExpanded = 'false'; wall.sort(b.dataset.sort); };
+
+// What people call things, next to what the list calls them.
+const ALSO = { login: 'sign', signin: 'sign', signup: 'account', register: 'account', navbar: 'bar', nav: 'bar', menu: 'dropdown', popup: 'dialog', modal: 'dialog', toast: 'message', snackbar: 'message', alert: 'message', chart: 'data', graph: 'data', stats: 'data', price: 'pricing', pricing: 'price', carousel: 'gallery', slider: 'range', loader: 'waiting', loading: 'waiting', spinner: 'waiting', skeleton: 'waiting', testimonial: 'review', faq: 'questions', cart: 'basket', checkout: 'pay', hero: 'screens', landing: 'screens', toggle: 'switch', avatar: 'people', profile: 'account', map: 'place', calendar: 'date', upload: 'file' };
+const words = items.map((it) => [` ${it.t} `.toLowerCase(), ` ${it.k} ${it.id.replaceAll('-', ' ')} `.toLowerCase(), ` ${it.u} `.toLowerCase()]);
+function search(q, most = 60) {
+  const w = q.toLowerCase().match(/[\p{L}\d]+/gu) || []; if (!w.length) return []; const small = new Set(['a', 'an', 'the', 'of', 'for', 'to', 'in', 'on', 'with', 'and', 'my', 'some']), need = w.filter((x) => !small.has(x)); if (!need.length) return [];
+  const stem = (x) => (x.length > 4 ? x.replace(/(ies|es|s)$/, '') : x), mark = (i, x) => { const s = ` ${stem(x)}`, [t, k, u] = words[i]; return (t.includes(s) ? 6 : 0) + (k.includes(s) ? 5 : 0) + (u.includes(s) ? 2 : 0); };
+  const got = items.map((_, i) => { let sum = 0, hit = 0; for (const x of need) { const m = Math.max(mark(i, x), ALSO[x] ? mark(i, ALSO[x]) * .8 : 0); if (m) hit++; sum += m; } return [i, sum * hit * hit, hit]; }).filter((g) => g[1]), full = got.filter((g) => g[2] === need.length);
+  return (full.length ? full : got).sort((a, b) => b[1] - a[1]).slice(0, most).map((g) => g[0]);
 }
 
-/* ---- parts wake as you come near */
-// A part is text until then. Its box already has a place on the page, so nothing jumps when it wakes.
-const carried = JSON.parse($('#carried').textContent), wake = new IntersectionObserver((l) => { for (const x of l) if (x.isIntersecting) { wake.unobserve(x.target); const t = $('script[type="text/x-part"]', x.target); if (t) t.replaceWith(document.createRange().createContextualFragment(t.textContent.replaceAll('<~', '<').replace(/carried:[\w-]+\.webp/g, (m) => carried[m]))); } }, { rootMargin: '1400px 0px' });
-$$('.g-part').forEach((p) => wake.observe(p));
+/* the field on the wall */
+const field = $('#q'), hits = $('#hits'); let found = [], on = 0;
+const point = (n) => { on = (n + found.length) % found.length; $$('li', hits).forEach((l, i) => { l.ariaSelected = String(i === on); }); field.setAttribute('aria-activedescendant', `hit-${on}`); wall.choose(onWall.get(items[found[on]].id)); };
+const ask = () => { const q = field.value.trim(); found = search(q, innerWidth < 700 ? 24 : 40); const none = q && !found.length; wall.show(found.map((i) => onWall.get(items[i].id)).filter((i) => i !== undefined)); hits.replaceChildren(...found.map((i, n) => { const l = el('li', { id: `hit-${n}`, role: 'option', textContent: `${items[i].t}, ${items[i].k}` }); l.onclick = () => stage.go(items[i].id); return l; })); field.ariaExpanded = String(found.length > 0); if (found.length) point(0); else field.removeAttribute('aria-activedescendant'); $('#hits-say').textContent = none ? 'Nothing goes by that name' : q ? `${found.length} fit` : ''; wallBox.classList.toggle('none', Boolean(none)); };
+field.oninput = ask; field.onkeydown = (e) => { if (!found.length) return; if (e.key === 'ArrowDown' || (e.key === 'ArrowRight' && field.selectionStart === field.value.length)) { e.preventDefault(); point(on + 1); } if (e.key === 'ArrowUp') { e.preventDefault(); point(on - 1); } };
+$('#ask-wall').onsubmit = (e) => { e.preventDefault(); if (!found.length) return; stage.among(found); stage.go(items[found[on]].id); };
+
+/* the shelves */
+for (const s of $$('.shelf')) { const rail = $('.rail', s), all = $('.all', s); for (const b of $$('[data-roll]', s)) b.onclick = () => rail.scrollBy({ left: b.dataset.roll * rail.clientWidth * .85, behavior: calm() ? 'auto' : 'smooth' }); const ends = () => { const [a, z] = $$('[data-roll]', s); a.disabled = rail.scrollLeft < 8; z.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8; }; rail.addEventListener('scroll', ends, { passive: true }); new ResizeObserver(ends).observe(rail); all.onclick = () => { const o = s.classList.toggle('open'); all.ariaExpanded = String(o); all.textContent = o ? 'Fewer' : `All ${all.dataset.n}`; if (!o) rail.scrollLeft = 0; if (!o && s.getBoundingClientRect().top < 0) s.scrollIntoView(); ends(); }; }
+document.addEventListener('click', (e) => { const a = e.target.closest('a[data-part]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const id = a.dataset.part, rail = a.closest('.rail'); if ($('#finder').open) $('#finder').close(); stage.among(rail ? $$('a', rail).map((x) => at.get(x.dataset.part)) : a.closest('.f-out') ? $$('.f-out a[data-part]').map((x) => at.get(x.dataset.part)) : null); stage.go(id, $('img', a)); });
+
+/* the finder, from anywhere */
+const finder = $('#finder'), fq = $('#fq'), out = $('#f-out'), CHAPTERS = [...new Map($$('.bar nav a, .contents a, .where a').map((a) => [a.hash, a.firstChild.textContent]))];
+const card = (i) => { const a = el('a', { href: `#part-${items[i].id}` }, img(items[i].id), el('span', { textContent: items[i].t }), el('small', { textContent: items[i].k })); a.dataset.part = items[i].id; return a; };
+const FIRST = ['hero-peak', 'clock-day-ring', 'btn-jelly', 'nav-lens', 'chat-box', 'page-event', 'dat-week-body', 'card-weather-sky'].filter((id) => at.has(id)).map((id) => at.get(id));
+const look = () => { const q = fq.value.trim(), l = q ? search(q, 36) : FIRST, c = q ? CHAPTERS.filter(([, t]) => t.toLowerCase().includes(q.toLowerCase())) : CHAPTERS.slice(0, 7); out.replaceChildren(); if (c.length) out.append(el('ul', { className: 'f-chapters' }, ...c.map(([h, t]) => el('li', {}, el('a', { href: h, textContent: t }))))); if (l.length) out.append(el('div', { className: 'f-parts' }, ...l.map(card))); if (q && !l.length && !c.length) out.append(el('p', { className: 'f-none', textContent: `Nothing goes by “${q}”. Try what it does: choose, pay, wait, compare.` })); $('#f-say').textContent = q ? `${l.length} parts, ${c.length} chapters` : ''; };
+const seek = () => { if ($('#stage').open) stage.shut(); if (!finder.open) finder.showModal(); fq.select(); look(); };
+fq.oninput = look; $('#find').onclick = seek; $('#f-shut').onclick = () => finder.close(); $('form', finder).onsubmit = (e) => { e.preventDefault(); $('a[data-part], a', out.querySelector('.f-parts') ?? out)?.click(); };
+finder.addEventListener('keydown', (e) => { const l = $$('a', out), i = l.indexOf(document.activeElement); if (e.key === 'ArrowDown' && document.activeElement === fq) { e.preventDefault(); l[0]?.focus(); } else if (i >= 0 && (e.key === 'ArrowRight' || e.key === 'ArrowDown')) { e.preventDefault(); l[Math.min(l.length - 1, i + 1)].focus(); } else if (i >= 0 && (e.key === 'ArrowLeft' || e.key === 'ArrowUp')) { e.preventDefault(); (i ? l[i - 1] : fq).focus(); } });
+addEventListener('keydown', (e) => { if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !e.target.closest('input,select,textarea,[contenteditable]'))) { e.preventDefault(); seek(); } });
+for (const x of $$('dialog')) x.addEventListener('click', (e) => { if (e.target === x && x.id !== 'stage') x.close(); });
+
+/* what it wears, from anywhere */
+const dress = $('#dress'); $('#open-dress').onclick = $('#s-dress').onclick = () => dress.showModal(); $('#d-shut').onclick = () => dress.close();
+
+/* ---- four kits, one brief: a picture is as wide as its mark */
+const KITS = { ours: 'On Purpose', frontend: 'frontend-design', impeccable: 'Impeccable', promax: 'UI UX Pro Max' };
+const BRIEFS = {
+  ferry: { say: 'New for everybody. Ours let the island be as long as the hours you get on it; all three judges put it first.', marks: { ours: 8.7, impeccable: 7, frontend: 6 }, alt: 'the first screen of a ferry company' },
+  dogs: { say: 'Ours was a second try, made after reading what the judges said about the first: that one had got 5.7.', marks: { ours: 9, frontend: 7.7, impeccable: 6.7, promax: 5.3 }, alt: 'the first screen of a dog groomer' },
+  crypto: { say: 'Here we lost. frontend-design put its one new idea into the price chart, where a trader looks all day. Ours stood beside it.', marks: { frontend: 7.7, ours: 7.3, promax: 5.7, impeccable: 5.3 }, alt: 'a dashboard for crypto traders' },
+};
+function brief(id) {
+  const b = BRIEFS[id], sum = Object.values(b.marks).reduce((a, x) => a + x, 0); for (const x of $$('[data-brief]')) x.ariaPressed = String(x.dataset.brief === id); $('#brief-say').textContent = b.say;
+  $('#race-kits').replaceChildren(...Object.entries(b.marks).map(([k, m], i) => { const p = el('button', { type: 'button', className: k === 'ours' ? 'mine' : '' }, el('img', { src: `img/proof/${id}-${k}.webp`, width: 1280, height: 800, loading: 'lazy', alt: `${KITS[k]}: ${b.alt}` }), el('span', {}, el('b', { textContent: m.toFixed(1) }), el('i', { textContent: KITS[k] }))); p.style.setProperty('--m', m); p.style.setProperty('--share', m / sum); p.style.setProperty('--n', i); p.onclick = () => { const l = $('#large'); $('img', l).src = `img/proof/${id}-${k}.webp`; $('img', l).alt = `${KITS[k]}: ${b.alt}`; $('p', l).textContent = `${KITS[k]}, ${m.toFixed(1)} of 10`; l.showModal(); }; return p; }));
+}
+for (const b of $$('[data-brief]')) b.onclick = () => brief(b.dataset.brief); brief('ferry'); $('#l-shut').onclick = () => $('#large').close();
+const SUMS = [['Would ship, of 10', ['8.3', '7.1', '6.3', '5.5'], 0], ['Came first', ['7 of 9', '2 of 9', '0 of 9', '0 of 6'], 0], ['Works, of 10', ['8.3', '8.8', '8.8', '8.8'], 1], ['Keeps to the brief, of 10', ['8.0', '8.7', '9.0', '9.0'], 2], ['Price of making one page', ['$12 to $35', '$3', '$7', '$4'], 1], ['Hidden faults found on two sites it had never seen, of 40 each', ['21 and 15.5', 'no checks', '3.5 and 1.5', 'not measured'], 0], ['Ready parts on our list, of 10', ['10', '0', '0', '2'], 0]];
+$('#sums').append(...SUMS.map(([n, v, best]) => el('tr', { className: best ? 'lost' : 'won' }, el('th', { scope: 'row', textContent: n }), ...v.map((x, i) => { const top = i === best || v[i] === v[best], c = el('td', { textContent: x, className: top ? 'best' : '' }); c.dataset.k = Object.values(KITS)[i]; return c; }))));
+
+/* ---- how one page came to be */
+const MARKS = [[120, 270, 120, 360, 'The foam beside the hull was cut off straight at the stern.'], [64, 85, 210, 100, '£48 started 4px right of the heading above it.'], [556, 505, 60, 95, 'The toilet wall touched the first row of seats.'], [880, 320, 180, 280, 'The cabin roof hung over the side of the hull at the front.'], [64, 715, 430, 30, 'Sample data sat 4px from the words here and 14px in the first picture.'], [960, 760, 440, 130, 'Small headings of this column sat 1px lower than the rows beside them.']];
+$('#marks').append(...MARKS.map(([x, y, w, h, t], i) => { const b = el('button', { type: 'button', textContent: i + 1, ariaLabel: `${i + 1}: ${t}` }); b.style.cssText = `left:${(x + w / 2) / 14.4}%;top:${(y + h / 2) / 9}%`; b.onclick = () => { const f = $('#marks'), z = $('.box', f) ?? f.appendChild(el('i', { className: 'box' })); z.style.cssText = `left:${x / 14.4}%;top:${y / 9}%;width:${w / 14.4}%;height:${h / 9}%`; for (const o of $$('button', f)) o.ariaPressed = String(o === b); $('#mark-say').textContent = `${t} Mended.`; }; return b; }));
+const way = $('#way'); for (const b of $$('[data-way]')) b.onclick = () => { const w = way.firstElementChild.offsetWidth + 20; way.scrollBy({ left: b.dataset.way * w, behavior: calm() ? 'auto' : 'smooth' }); };
+const wayEnds = () => { const [a, z] = $$('[data-way]'); a.disabled = way.scrollLeft < 8; z.disabled = way.scrollLeft + way.clientWidth > way.scrollWidth - 8; }; way.addEventListener('scroll', wayEnds, { passive: true }); wayEnds();
+
+/* ---- iPhone */
+$('#phones').append(...[['tides', 'Tides', 'The day is a sea level. Drag along it and the water follows.'], ['cabinet', 'Cabinet', 'A museum in the pocket: turn a thing, light it, hear it.'], ['nightline', 'Night Line', 'The next bus is as large as it is urgent.'], ['loaf', 'Loaf', 'Cooking with floury hands; the elbow is enough.'], ['lamp', 'Lamp', 'A home is a floor plan with real light in it.'], ['green', 'Green', 'Plants ask for one thing a day.'], ['aloud', 'Aloud', 'A radio used without looking: the screen is the dial.'], ['hut', 'Hut', 'A bed for the night, chosen by the walk to it.'], ['pace', 'Pace', 'A run told by the next thing you will feel.'], ['post', 'Post', 'Letters that take a day to arrive, on purpose.'], ['margin', 'Margin', 'Your notes stand beside the line they belong to.'], ['even', 'Even', 'Money between friends, told in sentences.']].map(([f, n, t]) => el('li', {}, el('img', { src: `img/iphone/${f}.webp`, width: 520, height: 1130, loading: 'lazy', alt: `${n} on an iPhone` }), el('b', { textContent: n }), el('span', { textContent: t }))));
 
 /* ---- where am I */
-// Parts out of sight are not drawn yet, so their heights are guesses and a plain jump lands somewhere else. Go there, look again as things are drawn, and stop when it holds, or as soon as the reader takes over.
-const reach = (el) => { let left = 60, still = 0, mine = true; const stop = () => { mine = false; }; for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(t, stop, { once: true, passive: true }); const look = () => { if (!mine) return; const off = el.getBoundingClientRect().top; if (Math.abs(off) > 1) { still = 0; scrollTo({ top: scrollY + off, behavior: 'instant' }); } else still++; if (still < 12 && --left) requestAnimationFrame(look); }; look(); };
-addEventListener('click', (e) => { const a = e.target.closest?.('a[href^="#"]'), to = a && !a.closest('.g-live') && a.hash.length > 1 && document.getElementById(a.hash.slice(1)); if (!to || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); history.pushState(null, '', a.hash); reach(to); if (!to.matches('a,button,input,[tabindex]')) to.tabIndex = -1; to.focus({ preventScroll: true }); });
-addEventListener('popstate', () => { const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to) reach(to); });
-if (location.hash.length > 1) { const to = document.getElementById(location.hash.slice(1)); if (to) requestAnimationFrame(() => reach(to)); }
-const links = $$('.g-bar nav a'), seen = new IntersectionObserver((l) => { for (const x of l) if (x.isIntersecting) links.forEach((a) => { const on = a.hash === `#${x.target.id}`; on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); if (on) a.parentElement.parentElement.parentElement.scrollTo({ left: a.offsetLeft - 60, behavior: calm() ? 'auto' : 'smooth' }); }); }, { rootMargin: '-20% 0px -75% 0px' }); $$('.g-chapter').forEach((s) => seen.observe(s));
+const menu = $('#menu'), sheetBox = $('#sheet'), closeMenu = () => { sheetBox.hidden = true; menu.ariaExpanded = 'false'; }; menu.onclick = () => { sheetBox.hidden = !sheetBox.hidden; menu.ariaExpanded = String(!sheetBox.hidden); }; addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheetBox.hidden) { closeMenu(); menu.focus(); } }); document.addEventListener('click', (e) => { if (!e.target.closest('#menu')) closeMenu(); });
+// Some of the page is not drawn before it is near, so its height is a guess and a plain jump lands beside. Go there, look again, stop when it holds or when the reader takes over.
+const reach = (e) => { let left = 60, still = 0, mine = true; const stop = () => { mine = false; }; for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(t, stop, { once: true, passive: true }); const gap = e.id === 'top' ? -1e6 : 84, step = () => { if (!mine) return; const off = e.id === 'top' ? -scrollY : e.getBoundingClientRect().top - gap; if (Math.abs(off) > 1 && !(off > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1)) { still = 0; scrollTo({ top: scrollY + off, behavior: 'instant' }); } else still++; if (still < 12 && --left) requestAnimationFrame(step); }; step(); };
+addEventListener('click', (e) => { const a = e.target.closest?.('a[href^="#"]'), to = a && !a.hash.startsWith('#part-') && a.hash.length > 1 && document.getElementById(a.hash.slice(1)); if (!to || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); a.closest('dialog')?.close(); history.pushState(null, '', a.hash); reach(to); if (!to.matches('a,button,input,[tabindex]')) to.tabIndex = -1; to.focus({ preventScroll: true }); });
+const route = () => { const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith('part-') && stage.has(h.slice(5))) stage.go(h.slice(5), null, false); else { stage.shut(); const to = h && document.getElementById(h); if (to) reach(to); } }; addEventListener('popstate', route);
+const spy = (links, targets, root) => { const o = new IntersectionObserver((l) => { for (const x of l) if (x.isIntersecting) links.forEach((a) => { if (a.hash === `#${x.target.dataset.as ?? x.target.id}`) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }, { rootMargin: root }); targets.forEach((t) => o.observe(t)); return o; };
+$$('.learn > .g-chapter').forEach((s) => { s.dataset.as = 'learn'; }); spy($$('.bar nav a'), [$('.top'), ...$$('.band, .learn > .g-chapter, .foot')], '-20% 0px -75% 0px'); const where = $$('.where a'); spy(where, $$('.shelf'), '-18% 0px -70% 0px');
+new MutationObserver(() => { const a = $('.where a[aria-current]'), n = $('.where'); if (a && n.scrollWidth > n.clientWidth) n.scrollTo({ left: a.offsetLeft - 24, behavior: calm() ? 'auto' : 'smooth' }); }).observe($('.where'), { subtree: true, attributeFilter: ['aria-current'] });
+
 let was; try { was = JSON.parse(localStorage.getItem('look')); } catch { /* first visit */ }
 try { wear(was?.pins ? was : now); } catch { wear({ name: OWN[0][0], pins: OWN[0][1] }); }
+if (location.hash.length > 1) requestAnimationFrame(route);

@@ -14,7 +14,7 @@ const text = `# Every part of a website or an app
 
 **${all.length} kinds of part in ${G.length} groups.** Some are one part worn another way, so there are fewer files than lines. ${n('finished') === all.length ? 'All of them work and wear the same finish.' : `${n('finished')} finished, ${n('works, new finish next')} work and get the new finish next, ${n('to make')} still to make.`} Each has a number, so "do B5" is enough.
 
-The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. \`antislop component <id>\` prints a part that is made; all of them, working, are in \`docs/guide.html\`. The lines are in \`tools/list.txt\`.
+The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. \`antislop component <id>\` prints a part that is made; all of them, working, are in \`index.html\`. The lines are in \`tools/list.txt\`.
 
 ${G.map((g) => `## ${g.code}. ${g.name}\n\n| No. | Part | Kinds and states | Now | Id |\n|---|---|---|---|---|\n${g.rows.map((r, i) => `| ${g.code}${i + 1} | ${r.name} | ${r.kinds} | ${r.state} | ${r.ids.map((x) => `\`${x}\``).join(' ')} |`).join('\n')}`).join('\n\n')}
 `;

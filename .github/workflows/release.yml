@@ -1,0 +1,22 @@
+# When a release is published, puts the double-click install for Claude Desktop beside it.
+name: release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/build-bundle.mjs out
+      - run: npx -y @anthropic-ai/mcpb@2 pack out anti-slop-design-pro.mcpb
+      - run: node tools/build-bundle.mjs --entry anti-slop-design-pro.mcpb
+      - run: gh release upload "$TAG" anti-slop-design-pro.mcpb server.json --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}

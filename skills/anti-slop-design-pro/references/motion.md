@@ -2,7 +2,7 @@
 
 Good motion is an answer. Something was pressed, picked, moved or finished, and the screen says so in the shortest way that is still understood. Generated motion is a costume: everything fades up on scroll, everything grows on hover, numbers count to themselves. It answers nobody.
 
-Every recipe below uses the dealt tokens (`--ease-out`, `--ease-move`, `--spring`, `--t-press`, `--t-small`, `--t-panel`, `--t-spring`), so it takes the character of the direction or company you are working in. See them run, beside the lazy version of each, in `docs/guide.html`.
+Every recipe below uses the dealt tokens (`--ease-out`, `--ease-move`, `--spring`, `--t-press`, `--t-small`, `--t-panel`, `--t-spring`), so it takes the character of the direction or company you are working in. See them run, beside the lazy version of each, in the guide, https://mrchartist.github.io/anti-slop-design-pr/#motion.
 
 ## 1. Which question does it answer?
 

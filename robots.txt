@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mrchartist.github.io/anti-slop-design-pr/sitemap.xml

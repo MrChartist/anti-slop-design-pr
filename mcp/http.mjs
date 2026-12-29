@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Connector over Streamable HTTP. Stateless, reads no files a caller names, stores nothing.
+// Connector over Streamable HTTP at /mcp, and the website at /. Stateless, reads no files a caller names, stores nothing.
 //   PORT, HOST            where to listen (default 127.0.0.1:8787)
 //   ALLOWED_HOSTS         comma-separated names to answer to when HOST is not local
 //   ANTISLOP_TOKEN        if set, callers must send it as a bearer token
@@ -9,8 +9,10 @@ import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import { handler } from './web.mjs';
+import { site } from './site.mjs';
 
 const LOCAL = ['127.0.0.1', 'localhost', '[::1]'];
+const hostOf = (o) => { try { return new URL(o).hostname; } catch { return ''; } }; // a sandboxed page sends the word null
 const same = (a, b) => timingSafeEqual(createHash('sha256').update(a).digest(), createHash('sha256').update(b).digest());
 
 export function start(port = Number(process.env.PORT) || 8787, host = process.env.HOST || '127.0.0.1') {
@@ -24,8 +26,8 @@ export function start(port = Number(process.env.PORT) || 8787, host = process.en
     if (path === '/health') return send(200, { ok: true });
     // Without this a web page could rebind its own name to this machine and talk to the server.
     if (names.length && !names.includes(name)) return send(403, { error: 'This server does not answer to that host name. Set ALLOWED_HOSTS.' });
-    if (path !== '/mcp') return send(404, { error: 'The MCP endpoint is /mcp' });
-    if (isLocal && req.headers.origin && !LOCAL.includes(new URL(req.headers.origin).hostname)) return send(403, { error: 'Cross-site requests are refused.' });
+    if (path !== '/mcp') return site(req, res, path) || send(404, { error: 'The MCP endpoint is /mcp' });
+    if (isLocal && req.headers.origin && !LOCAL.includes(hostOf(req.headers.origin))) return send(403, { error: 'Cross-site requests are refused.' });
     if (token && !same(req.headers.authorization || '', `Bearer ${token}`)) return send(401, { error: 'Bearer token required.' }, { 'www-authenticate': 'Bearer' });
     try { await mcp(req, res); } catch (e) { console.error(e); if (!res.headersSent) send(500, { error: 'Something failed on the server.' }); }
   });
