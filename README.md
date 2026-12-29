@@ -17,15 +17,17 @@ On Purpose gives it a direction, 929 working parts, and a check that uses the fi
 
 ## Start in three steps
 
-**1.** Have [Node.js](https://nodejs.org) 22 or newer and [Git](https://git-scm.com/downloads).
-
-**2.** In your project’s folder, on Windows, Mac or Linux:
+**1.** With [Node.js](https://nodejs.org) 22 or newer on your Windows, Mac or Linux computer, get the command. It brings every part and picture along, so give it a moment:
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr init
+npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz
 ```
 
-The first time it fetches every part and picture, so give it a minute, or three on Windows.
+**2.** In your project’s folder:
+
+```bash
+on-purpose init
+```
 
 **3.** Open your assistant in that folder and say what you want:
 
@@ -57,7 +59,7 @@ That is all. It asks you a few things first, and “I love how this one looks”
 
 **Just look around.** [Download the ZIP](https://github.com/MrChartist/anti-slop-design-pr/archive/refs/heads/main.zip), unpack it and open `index.html`. No install, no server. Say what you need, and the parts for it stand on the wall; press one and it runs.
 
-**Have it all, with updates.** One line at a time, in PowerShell or a terminal:
+**Have the whole guide on your machine.** With [Git](https://git-scm.com/downloads), one line at a time, in PowerShell or a terminal:
 
 ```bash
 git clone https://github.com/MrChartist/anti-slop-design-pr.git on-purpose
@@ -75,13 +77,9 @@ npm install
 npm start
 ```
 
-Now open <http://127.0.0.1:8787>. That is the whole guide, on your machine, and at `/mcp` the connector for your assistant. `Ctrl+C` stops it; `git pull` brings what is new.
+Now open <http://127.0.0.1:8787>. At `/mcp` it is also the connector for your assistant. `Ctrl+C` stops it; `git pull` brings what is new.
 
-**Have the command everywhere.** Then try it on a site of yours:
-
-```bash
-npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/refs/heads/main.tar.gz
-```
+**Try it on a site of yours.** The command from step 1 works in any folder:
 
 ```bash
 on-purpose ask --out ask.html
@@ -102,10 +100,12 @@ The first draws a page of questions with every look to click on. The second name
 
 | You see | Do this |
 |---|---|
-| `npx` or `npm` is not recognised | Install [Node.js](https://nodejs.org), then open a new terminal |
-| PowerShell says that running scripts is disabled | Type `npx.cmd` and `npm.cmd` in place of `npx` and `npm`, or use Command Prompt |
+| `npm` is not recognised | Install [Node.js](https://nodejs.org), then open a new terminal |
+| PowerShell says that running scripts is disabled | Use Command Prompt, or type `npm.cmd` and `on-purpose.cmd` |
 | `git` is not found | Install [Git](https://git-scm.com/downloads), then open a new terminal |
-| `npx` ends and says nothing | Your Node.js is older than 22. Install the current one, open a new terminal, try again |
+| `EACCES` or “permission denied” on a Mac or Linux | Put `sudo ` in front of the `npm install -g` line |
+| `on-purpose` is not recognised | Open a new terminal. Still not? `npm config get prefix` names the folder that has to be on your PATH |
+| You want the newest version | Run the `npm install -g` line again, then `on-purpose init` in your project |
 | Port 8787 is in use | PowerShell: `$env:PORT=8790; npm start`. Mac and Linux: `PORT=8790 npm start` |
 | The assistant does not know the skill | Close it and open it again in the folder where you ran `init` |
 
@@ -147,7 +147,7 @@ What each does better than we do, and what we changed because of it: [docs/COMPA
 
 ## Install it your way
 
-`init` is the short way. These are the others.
+`on-purpose init` is the short way. Without installing anything first, `npx github:MrChartist/anti-slop-design-pr#kit init` does the same; on Windows npm sometimes trips over that form, so prefer the two steps there. These are the others.
 
 <details>
 <summary><b>Claude Code plugin</b>: the skill, the MCP server and a check after each edit</summary>
@@ -175,10 +175,10 @@ npx skills add MrChartist/anti-slop-design-pr
 <summary><b>MCP server</b>: for any client</summary>
 
 ```json
-{ "mcpServers": { "anti-slop": { "command": "npx", "args": ["-y", "github:MrChartist/anti-slop-design-pr", "mcp"] } } }
+{ "mcpServers": { "anti-slop": { "command": "npx", "args": ["-y", "github:MrChartist/anti-slop-design-pr#kit", "mcp"] } } }
 ```
 
-[Add it to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522anti-slop%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522github%253AMrChartist%252Fanti-slop-design-pr%2522%252C%2522mcp%2522%255D%257D) with one click. For Claude Desktop, each [release](https://github.com/MrChartist/anti-slop-design-pr/releases) carries `anti-slop-design-pro.mcpb`: download it and open it.
+[Add it to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522anti-slop%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522github%253AMrChartist%252Fanti-slop-design-pr%2523kit%2522%252C%2522mcp%2522%255D%257D) with one click. For Claude Desktop, each [release](https://github.com/MrChartist/anti-slop-design-pr/releases) carries `anti-slop-design-pro.mcpb`: download it and open it.
 
 </details>
 

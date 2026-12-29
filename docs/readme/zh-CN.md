@@ -9,7 +9,11 @@
 每个页面背后都是这个问题。AI 做出来的东西看着都一样,因为没有人真正做过决定。On Purpose 为你的编程智能体提供设计方向、929 个可用组件和一套检查。可以作为 skill、MCP 服务器、连接器,或直接放进你的项目里使用。
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr init
+npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz
+```
+
+```bash
+on-purpose init
 ```
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="../img/film-still.webp"><img src="../img/film.webp" width="1160" alt="On Purpose"></picture>
@@ -24,15 +28,15 @@ npx github:MrChartist/anti-slop-design-pr init
 ## 试一试
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr ask --out ask.html
+on-purpose ask --out ask.html
 ```
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr sites "charting platform"
+on-purpose sites "charting platform"
 ```
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr checkup http://localhost:3000
+on-purpose checkup http://localhost:3000
 ```
 
 ## 安装

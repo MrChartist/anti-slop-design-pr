@@ -1,6 +1,6 @@
 # Every command of On Purpose
 
-Your assistant uses these by itself. You can too: `npx github:MrChartist/anti-slop-design-pr <command>` from anywhere, `on-purpose <command>` after `npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/refs/heads/main.tar.gz`, or `node skills/anti-slop-design-pro/scripts/cli.mjs <command>` from a clone. `antislop` is the older name of the same command.
+Your assistant uses these by itself. You can too: `on-purpose <command>` after `npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz`, `npx github:MrChartist/anti-slop-design-pr#kit <command>` without installing, or `node skills/anti-slop-design-pro/scripts/cli.mjs <command>` from a clone. `antislop` is the older name of the same command.
 
 `look`, `stress` and `checkup` open a browser. Once per computer: `npm i -D playwright && npx playwright install chromium`. Everything else runs without it.
 
@@ -62,7 +62,7 @@ Each gets a brief of its own from `antislop plan give home/prices`, so nobody ha
 Rules record the habits of the model they were written for. So the kit measures yours:
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr calibrate --briefs
+on-purpose calibrate --briefs
 ```
 
 Build those pages plainly, run `calibrate` on the folder, and the deal steers away from what your model does unprompted and names the rules it no longer needs. A change to the kit stays only if pages made with it win a blind comparison; a tie means it goes. The loop is a skill of its own: [anti-slop-improve](../skills/anti-slop-improve/SKILL.md).

@@ -314,7 +314,7 @@ const commands = {
   },
   async mcp() {
     const here = dirname(fileURLToPath(import.meta.url)); const entry = join(here, '../../../mcp', o.http ? 'http.mjs' : 'stdio.bundle.mjs');
-    let m; try { m = await import(pathToFileURL(entry).href); } catch (e) { if (e.code === 'ERR_MODULE_NOT_FOUND') throw new Error('The MCP server is not part of a copied skill. Run it from the package: npx -y github:MrChartist/anti-slop-design-pr mcp'); throw e; }
+    let m; try { m = await import(pathToFileURL(entry).href); } catch (e) { if (e.code === 'ERR_MODULE_NOT_FOUND') throw new Error('The MCP server is not part of a copied skill. Run it from the package: npx -y github:MrChartist/anti-slop-design-pr#kit mcp'); throw e; }
     m.start(o.port ? Number(o.port) : undefined);
   },
 };

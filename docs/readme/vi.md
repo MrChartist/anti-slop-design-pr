@@ -9,7 +9,11 @@
 Đó là câu hỏi đằng sau mỗi trang. Những gì AI làm trông giống nhau vì không ai quyết định cả. On Purpose cho trợ lý lập trình của bạn một hướng đi, 929 thành phần hoạt động được và một bước kiểm tra. Dùng như skill, máy chủ MCP, trình kết nối hoặc bộ công cụ ngay trong dự án.
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr init
+npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz
+```
+
+```bash
+on-purpose init
 ```
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="../img/film-still.webp"><img src="../img/film.webp" width="1160" alt="On Purpose"></picture>
@@ -24,15 +28,15 @@ npx github:MrChartist/anti-slop-design-pr init
 ## Dùng thử
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr ask --out ask.html
+on-purpose ask --out ask.html
 ```
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr sites "charting platform"
+on-purpose sites "charting platform"
 ```
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr checkup http://localhost:3000
+on-purpose checkup http://localhost:3000
 ```
 
 ## Cài đặt

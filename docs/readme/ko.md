@@ -9,7 +9,11 @@
 모든 페이지 뒤에 있는 질문입니다. AI로 만든 화면이 비슷해 보이는 것은 아무도 결정하지 않았기 때문입니다. On Purpose는 코딩 에이전트에게 디자인 방향, 실제로 작동하는 부품 929개, 그리고 점검을 제공합니다. 스킬, MCP 서버, 커넥터 또는 프로젝트 안의 키트로 쓸 수 있습니다.
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr init
+npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz
+```
+
+```bash
+on-purpose init
 ```
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="../img/film-still.webp"><img src="../img/film.webp" width="1160" alt="On Purpose"></picture>
@@ -24,15 +28,15 @@ npx github:MrChartist/anti-slop-design-pr init
 ## 써 보기
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr ask --out ask.html
+on-purpose ask --out ask.html
 ```
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr sites "charting platform"
+on-purpose sites "charting platform"
 ```
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr checkup http://localhost:3000
+on-purpose checkup http://localhost:3000
 ```
 
 ## 설치

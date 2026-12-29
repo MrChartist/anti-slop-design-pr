@@ -14,6 +14,7 @@ const want = (r, code, ...res) => (code !== null && r.status !== code ? `ended w
 
 const from = process.env.ON_PURPOSE_FROM || '';
 if (from) await step(`npx ${from} init`, () => want(run(proj, 'npx', '-y', from, 'init'), 0, /Ready\. Start your assistant/));
+if (from) await step('npx again, which is how an assistant starts the MCP server', () => want(run(proj, 'npx', '-y', from, '--version'), 0, /^\d+\.\d+\.\d+/m));
 await step('npm install -g', () => { let what = process.env.ON_PURPOSE_TAR; if (!what) { const p = run(here, 'npm', 'pack', '--silent', '--pack-destination', root); if (p.status) return p.all; what = join(root, readdirSync(root).find((f) => f.endsWith('.tgz'))); } return want(run(root, 'npm', 'install', '-g', what), 0); });
 await step('on-purpose --version', () => want(run(proj, 'on-purpose', '--version'), 0, /^\d+\.\d+\.\d+/));
 await step('on-purpose init', () => want(run(proj, 'on-purpose', 'init'), 0, /Ready\. Start your assistant/) || ['AGENTS.md', '.claude/skills/anti-slop-design-pro/SKILL.md'].filter((f) => !existsSync(join(proj, f))).join(', '));

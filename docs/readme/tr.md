@@ -9,7 +9,11 @@
 Her sayfanın arkasındaki soru bu. Yapay zekâyla yapılanlar birbirine benziyor, çünkü kimse karar vermedi. On Purpose, kod asistanınıza bir yön, çalışan 929 parça ve bir denetim verir. Skill, MCP sunucusu, bağlayıcı ya da projenizin içinde bir kit olarak kullanılır.
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr init
+npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz
+```
+
+```bash
+on-purpose init
 ```
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="../img/film-still.webp"><img src="../img/film.webp" width="1160" alt="On Purpose"></picture>
@@ -24,15 +28,15 @@ npx github:MrChartist/anti-slop-design-pr init
 ## Deneyin
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr ask --out ask.html
+on-purpose ask --out ask.html
 ```
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr sites "charting platform"
+on-purpose sites "charting platform"
 ```
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr checkup http://localhost:3000
+on-purpose checkup http://localhost:3000
 ```
 
 ## Kurulum

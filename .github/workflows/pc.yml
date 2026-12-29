@@ -1,19 +1,31 @@
+# What people install, tried on the computers people have before it reaches them.
+# pack: what the command needs, a quarter of the repository, on the branch `kit-next`. pc: every line the README tells you to type.
+# out: only if all of that worked, the same thing on the branch `kit`, which `npm install -g …/archive/kit.tar.gz` fetches.
 name: pc
 on:
-  push: { branches: [main, ios] }
+  push: { branches: [main] }
   workflow_dispatch:
 permissions:
   contents: read
-concurrency: { group: "pc-${{ github.ref }}", cancel-in-progress: true }
+concurrency: { group: pc }
 jobs:
-  # What the README tells somebody to type, typed on the computers people have, with the two Nodes that are kept up.
+  pack:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: bash tools/push-kit.sh "$RUNNER_TEMP/kit" kit-next
   pc:
+    needs: pack
     strategy:
       fail-fast: false
       matrix:
         os: [windows-latest, macos-latest]
         node: [22, 24]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,15 +34,14 @@ jobs:
       - run: node test/pc.mjs
         env:
           PC_BROWSER: 1
-          ON_PURPOSE_FROM: github:${{ github.repository }}#${{ github.sha }}
-          ON_PURPOSE_TAR: https://github.com/${{ github.repository }}/archive/${{ github.sha }}.tar.gz
-  probe:
-    runs-on: windows-latest
+          ON_PURPOSE_FROM: github:${{ github.repository }}#kit-next
+          ON_PURPOSE_TAR: https://github.com/${{ github.repository }}/archive/kit-next.tar.gz
+  out:
+    needs: pc
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 24 }
-      - run: npm ci
-      - run: npm i --no-save playwright && npx playwright install chromium
-      - run: node --test --test-reporter=spec test/*.test.mjs
-        shell: bash
+        with: { node-version: 22 }
+      - run: bash tools/push-kit.sh "$RUNNER_TEMP/kit" kit

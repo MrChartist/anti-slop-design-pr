@@ -2,9 +2,10 @@
 
 > A free design kit for AI coding agents, and a library of 929 working interface parts. It asks who the page is for, studies the sites of that trade, deals directions, gives tested parts, then opens the finished page and measures it. MIT.
 
-Use it in a project: `npx github:MrChartist/anti-slop-design-pr init`
-As an MCP server: `npx -y github:MrChartist/anti-slop-design-pr mcp`
-One part, dressed in your tokens: `npx github:MrChartist/anti-slop-design-pr component <id>`, or `--as react|vue|svelte|solid|astro|element`
+Get the command: `npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz` (Node.js 22 or newer)
+Use it in a project: `on-purpose init`
+As an MCP server: `npx -y github:MrChartist/anti-slop-design-pr#kit mcp`
+One part, dressed in your tokens: `npx github:MrChartist/anti-slop-design-pr#kit component <id>`, or `--as react|vue|svelte|solid|astro|element`
 
 ## The kit
 

@@ -1,8 +1,8 @@
 # Coding assistants
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr init                       # those the project already uses
-npx github:MrChartist/anti-slop-design-pr init --for cursor,gemini   # those you name
+npx github:MrChartist/anti-slop-design-pr#kit init                       # those the project already uses
+npx github:MrChartist/anti-slop-design-pr#kit init --for cursor,gemini   # those you name
 ```
 
 **What was checked, and what was not.** Every file name and shape below was read in the assistant's own documentation on 28 December 2026. Tests write the files, read them back, feed the check what each documentation says it will be sent, and look at the answer. The assistants themselves were not run here. If one of them does not pick something up, its documentation has probably moved on: please open an issue.
@@ -81,7 +81,7 @@ After an interface file is written, the script reads it and tells the assistant 
       "command": "npx",
       "args": [
         "-y",
-        "github:MrChartist/anti-slop-design-pr",
+        "github:MrChartist/anti-slop-design-pr#kit",
         "mcp"
       ]
     }
@@ -94,7 +94,7 @@ Others keep the same entry elsewhere: OpenCode under `mcp`, then `servers` (as `
 ```toml
 [mcp_servers.anti-slop]
 command = "npx"
-args = ["-y", "github:MrChartist/anti-slop-design-pr", "mcp"]
+args = ["-y", "github:MrChartist/anti-slop-design-pr#kit", "mcp"]
 ```
 
 For Goose, add it as an extension in its own settings. The Copilot coding agent on github.com takes its servers from the repository's settings.

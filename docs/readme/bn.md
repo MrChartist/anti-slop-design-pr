@@ -9,7 +9,11 @@
 প্রতিটি পাতার পেছনে এই প্রশ্নটাই থাকে। AI দিয়ে বানানো পাতা একরকম দেখায়, কারণ কেউ সিদ্ধান্ত নেয়নি। On Purpose আপনার কোডিং এজেন্টকে দেয় ডিজাইনের দিশা, ৯২৯টি কাজ করা অংশ আর যাচাই। skill, MCP server, connector বা প্রজেক্টের ভেতরে একটা কিট হিসেবে ব্যবহার করুন।
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr init
+npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz
+```
+
+```bash
+on-purpose init
 ```
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="../img/film-still.webp"><img src="../img/film.webp" width="1160" alt="On Purpose"></picture>
@@ -24,15 +28,15 @@ npx github:MrChartist/anti-slop-design-pr init
 ## ব্যবহার করে দেখুন
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr ask --out ask.html
+on-purpose ask --out ask.html
 ```
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr sites "charting platform"
+on-purpose sites "charting platform"
 ```
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr checkup http://localhost:3000
+on-purpose checkup http://localhost:3000
 ```
 
 ## ইনস্টল

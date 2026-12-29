@@ -20,7 +20,7 @@ export const READ = '2026-12-28';
 const NAME = 'anti-slop-design-pro', SCRIPT = `${NAME}/scripts/after-edit.mjs`;
 export const HOOK_SCRIPT = SCRIPT, SERVER = 'anti-slop';
 
-const run = { command: 'npx', args: ['-y', 'github:MrChartist/anti-slop-design-pr', 'mcp'] };
+const run = { command: 'npx', args: ['-y', 'github:MrChartist/anti-slop-design-pr#kit', 'mcp'] };
 export const SHAPES = { plain: run, typed: { type: 'stdio', ...run }, list: { type: 'local', command: [run.command, ...run.args] } };
 
 const AGENTS = '.agents/skills', CLAUDE = '.claude/skills', EVENT = ['hooks', 'PostToolUse'];

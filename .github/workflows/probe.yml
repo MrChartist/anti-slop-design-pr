@@ -1,0 +1,19 @@
+name: probe
+on:
+  push: { branches: [ios] }
+permissions:
+  contents: read
+concurrency: { group: probe, cancel-in-progress: true }
+jobs:
+  own:
+    strategy: { fail-fast: false, matrix: { part: [1, 2, 3, 4] } }
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm i --no-save playwright && npx playwright install chromium
+      - run: node --test --test-timeout=150000 $(ls test/*.test.mjs | awk "NR%4==${{ matrix.part }}%4")
+        shell: bash
