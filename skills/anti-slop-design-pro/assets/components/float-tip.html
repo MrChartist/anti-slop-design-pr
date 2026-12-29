@@ -43,7 +43,7 @@ picture: your own; the tools sit on it
 <script type="module" async>
 for (const r of document.querySelectorAll('.c-float-tip')) {
   const bar = r.querySelector('.bar'), tip = r.querySelector('[role=tooltip]'), pic = r.querySelector('.pic'), out = r.querySelector('output'), all = [...bar.children], on = new Set();
-  let at = null, wait, leave, cold = 0;
+  let at = null, wait, leave, cold = -1e9;
   const show = (b) => { clearTimeout(wait); clearTimeout(leave); at?.removeAttribute('aria-describedby'); at = b; tip.innerHTML = `${b.dataset.tip}<kbd>${b.dataset.key}</kbd>`; if (!tip.matches(':popover-open')) tip.showPopover(); const q = b.getBoundingClientRect(), w = tip.offsetWidth; tip.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, q.left + q.width / 2 - w / 2))}px`; tip.style.top = `${q.top - tip.offsetHeight - 14}px`; b.setAttribute('aria-describedby', tip.id); };
   const hide = () => { clearTimeout(wait); clearTimeout(leave); if (!at) return; at.removeAttribute('aria-describedby'); at = null; tip.hidePopover(); cold = performance.now(); };
   // The first one waits, so a passing mouse says nothing. While one is up, or just was, the next comes at once.

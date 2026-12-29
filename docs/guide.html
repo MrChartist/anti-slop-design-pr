@@ -10344,7 +10344,7 @@ for (const s of document.querySelectorAll('.c-side')) {
   let had; new ResizeObserver(() => { const r = !small(); if (r !== had) { had = r; set(r ? wide : ICONS); } }).observe(s);
 
   // Names beside the icons: a short wait for the first, none for the next ones.
-  let t, seen = 0;
+  let t, seen = -1e9;
   const show = (el) => { const n = el.querySelector('.n'), r = el.getBoundingClientRect(); tip.textContent = el.querySelector('.t').textContent + (n ? `, ${n.textContent}` : ''); if (!tip.matches(':popover-open')) tip.showPopover(); tip.style.left = `${r.right + 10}px`; tip.style.top = `${r.top + (r.height - tip.offsetHeight) / 2}px`; };
   function hide() { clearTimeout(t); if (tip.matches(':popover-open')) { tip.hidePopover(); seen = performance.now(); } }
   const over = (el) => { clearTimeout(t); if (w === ICONS && el) t = setTimeout(show, performance.now() - seen < 300 || tip.matches(':popover-open') ? 0 : 250, el); };
@@ -16492,7 +16492,7 @@ for (const r of document.querySelectorAll('.c-float-lang')) {
 <script type="module" async>
 for (const r of document.querySelectorAll('.c-float-tip')) {
   const bar = r.querySelector('.bar'), tip = r.querySelector('[role=tooltip]'), pic = r.querySelector('.pic'), out = r.querySelector('output'), all = [...bar.children], on = new Set();
-  let at = null, wait, leave, cold = 0;
+  let at = null, wait, leave, cold = -1e9;
   const show = (b) => { clearTimeout(wait); clearTimeout(leave); at?.removeAttribute('aria-describedby'); at = b; tip.innerHTML = `${b.dataset.tip}<kbd>${b.dataset.key}</kbd>`; if (!tip.matches(':popover-open')) tip.showPopover(); const q = b.getBoundingClientRect(), w = tip.offsetWidth; tip.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, q.left + q.width / 2 - w / 2))}px`; tip.style.top = `${q.top - tip.offsetHeight - 14}px`; b.setAttribute('aria-describedby', tip.id); };
   const hide = () => { clearTimeout(wait); clearTimeout(leave); if (!at) return; at.removeAttribute('aria-describedby'); at = null; tip.hidePopover(); cold = performance.now(); };
   // The first one waits, so a passing mouse says nothing. While one is up, or just was, the next comes at once.
@@ -41480,7 +41480,7 @@ for (const s of document.querySelectorAll('.c-soc-caught-up')) {
   <div class="g news off"><span role="status"></span><button type="button">Undo</button></div><div class="heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.600-7.5-10.200A4.300 4.300 0 0 1 12 7.200a4.300 4.300 0 0 1 7.5 2.600C19.5 15.400 12 20 12 20Z"/></svg></div></section>
 <script type="module" async>
 for (const s of document.querySelectorAll('.c-soc-photo-post')) {
-  const $ = (q) => s.querySelector(q), like = $('.like'), keep = $('.keep'), news = $('.news'), said = news.firstChild, undo = news.lastChild, txt = $('.txt'), more = $('.open-it'), tap = $('.tap'), heart = $('.heart'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let n = 311, on = false, kept = false, away = 0, one = 0, back = null, from = null;
+  const $ = (q) => s.querySelector(q), like = $('.like'), keep = $('.keep'), news = $('.news'), said = news.firstChild, undo = news.lastChild, txt = $('.txt'), more = $('.open-it'), tap = $('.tap'), heart = $('.heart'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let n = 311, on = false, kept = false, away = 0, one = -1e9, back = null, from = null;
   const show = () => { like.ariaPressed = String(on); like.lastChild.textContent = n + on; like.setAttribute('aria-label', `Like, ${n + on} like it`); keep.ariaPressed = String(kept); keep.lastChild.textContent = kept ? 'Kept' : 'Keep'; };
   const hide = () => { const f = news.contains(document.activeElement); news.classList.add('off'); if (f) from?.focus({ preventScroll: true }); }, tell = (t, f, by) => { said.textContent = t; back = f; from = by; undo.hidden = !f; news.style.paddingRight = f ? '' : '24px'; news.classList.remove('off'); clearTimeout(away); away = setTimeout(function go() { if (news.matches(':focus-within,:hover')) away = setTimeout(go, 1500); else hide(); }, 7000); };
   const setLike = (v, x, y) => { if (v && x !== undefined && !calm.matches) { heart.style.translate = `${x}px ${y}px`; heart.animate([{ opacity: 0, scale: .2, rotate: '-18deg' }, { opacity: 1, scale: 1.16, rotate: '4deg', offset: .28 }, { opacity: 1, scale: 1, rotate: '-6deg', offset: .5 }, { opacity: 1, scale: 1.02, rotate: '-6deg', offset: .7 }, { opacity: 0, scale: 1.3, rotate: '-6deg' }], { duration: 760, easing: 'ease-out' }); } if (v === on) return; on = v; show(); tell(on ? 'You like this' : 'Not any more', () => { on = !on; show(); hide(); }, like); };

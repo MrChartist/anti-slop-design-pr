@@ -124,7 +124,7 @@ for (const s of document.querySelectorAll('.c-side')) {
   let had; new ResizeObserver(() => { const r = !small(); if (r !== had) { had = r; set(r ? wide : ICONS); } }).observe(s);
 
   // Names beside the icons: a short wait for the first, none for the next ones.
-  let t, seen = 0;
+  let t, seen = -1e9;
   const show = (el) => { const n = el.querySelector('.n'), r = el.getBoundingClientRect(); tip.textContent = el.querySelector('.t').textContent + (n ? `, ${n.textContent}` : ''); if (!tip.matches(':popover-open')) tip.showPopover(); tip.style.left = `${r.right + 10}px`; tip.style.top = `${r.top + (r.height - tip.offsetHeight) / 2}px`; };
   function hide() { clearTimeout(t); if (tip.matches(':popover-open')) { tip.hidePopover(); seen = performance.now(); } }
   const over = (el) => { clearTimeout(t); if (w === ICONS && el) t = setTimeout(show, performance.now() - seen < 300 || tip.matches(':popover-open') ? 0 : 250, el); };
