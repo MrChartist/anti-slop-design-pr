@@ -7,7 +7,7 @@
 **Your AI can build a page in a minute. So can everyone’s, and they all look alike.**<br>
 On Purpose gives it a direction, 929 working parts, and a check that uses the finished site like a person would.
 
-[Start](#start-in-a-minute) · [Run it on your computer](#run-it-on-your-computer) · [Does it work?](#does-it-work) · [Every command](docs/COMMANDS.md)
+[Start](#start-in-three-steps) · [Run it on your computer](#run-it-on-your-computer) · [Does it work?](#does-it-work) · [Every command](docs/COMMANDS.md)
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/img/film-still.webp"><img src="docs/img/film.webp" width="1160" alt="Six of the parts in use: a clock behind a mountain that goes from morning to midnight as you drag the hour, four materials to press, an island menu that draws the way to each landing, a shoe that changes its dye, a room that takes on the colours of a record cover, and a glass that pours itself out until both are even"></picture>
 
@@ -15,15 +15,17 @@ On Purpose gives it a direction, 929 working parts, and a check that uses the fi
 
 </div>
 
-## Start in a minute
+## Start in three steps
 
-**1.** Have [Node.js](https://nodejs.org) 20.3 or newer and [Git](https://git-scm.com/downloads).
+**1.** Have [Node.js](https://nodejs.org) 22 or newer and [Git](https://git-scm.com/downloads).
 
 **2.** In your project’s folder, on Windows, Mac or Linux:
 
 ```bash
 npx github:MrChartist/anti-slop-design-pr init
 ```
+
+The first time it fetches every part and picture, so give it a minute, or three on Windows.
 
 **3.** Open your assistant in that folder and say what you want:
 
@@ -103,6 +105,7 @@ The first draws a page of questions with every look to click on. The second name
 | `npx` or `npm` is not recognised | Install [Node.js](https://nodejs.org), then open a new terminal |
 | PowerShell says that running scripts is disabled | Type `npx.cmd` and `npm.cmd` in place of `npx` and `npm`, or use Command Prompt |
 | `git` is not found | Install [Git](https://git-scm.com/downloads), then open a new terminal |
+| `npx` ends and says nothing | Your Node.js is older than 22. Install the current one, open a new terminal, try again |
 | Port 8787 is in use | PowerShell: `$env:PORT=8790; npm start`. Mac and Linux: `PORT=8790 npm start` |
 | The assistant does not know the skill | Close it and open it again in the folder where you ran `init` |
 

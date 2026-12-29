@@ -6,13 +6,13 @@ permissions:
   contents: read
 concurrency: { group: "pc-${{ github.ref }}", cancel-in-progress: true }
 jobs:
-  # What the README tells somebody to type, typed on the computers people have, with the oldest and the newest Node.
+  # What the README tells somebody to type, typed on the computers people have, with the two Nodes that are kept up.
   pc:
     strategy:
       fail-fast: false
       matrix:
         os: [windows-latest, macos-latest]
-        node: [20.3, 24]
+        node: [22, 24]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -24,3 +24,13 @@ jobs:
           PC_BROWSER: 1
           ON_PURPOSE_FROM: github:${{ github.repository }}#${{ github.sha }}
           ON_PURPOSE_TAR: https://github.com/${{ github.repository }}/archive/${{ github.sha }}.tar.gz
+  probe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm i --no-save playwright && npx playwright install chromium
+      - run: node --test --test-reporter=spec test/*.test.mjs
+        shell: bash
