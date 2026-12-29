@@ -32,11 +32,11 @@ footer{margin-top:clamp(72px,9vw,140px);padding:clamp(36px,5vw,72px) var(--side)
 const logo = `<svg viewBox="0 0 100 100" aria-hidden="true">${mark({ small: true, chosen: 'var(--accent)' })}</svg>`;
 
 const kindPage = (g, all, part) => {
-  const path = `parts/${g.id}.html`, n = g.ids.length, title = `${g.name}: ${n} free HTML parts to copy | On Purpose`, say = `${n} working ${g.name.toLowerCase()} in plain HTML and CSS, also as React, Vue, Svelte, Solid and Astro components. ${g.say}`, pic = (id, i) => `docs/guide/${i ? 'p' : 'lead'}/${id}.avif`;
+  const path = `parts/${g.id}.html`, n = g.ids.length, title = [`${g.name}: ${n} free HTML parts to copy | On Purpose`, `${g.name}: ${n} free HTML parts | On Purpose`, `${g.name}: ${n} free parts | On Purpose`].find((t) => t.length <= 62) || `${g.name} | On Purpose`, say = `${g.name}: ${n} working parts in plain HTML and CSS, or as React, Vue, Svelte, Solid and Astro components. Free to copy, light and dark.`, pic = (id, i) => `docs/guide/${i ? 'p' : 'lead'}/${id}.avif`;
   const more = [{ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'On Purpose', item: SITE }, { '@type': 'ListItem', position: 2, name: g.name, item: SITE + path }] }, { '@type': 'CollectionPage', name: g.name, url: SITE + path, isPartOf: { '@id': `${SITE}#site` }, mainEntity: { '@type': 'ItemList', numberOfItems: n, itemListElement: g.ids.map((id, i) => ({ '@type': 'ListItem', position: i + 1, name: part(id).title, url: `${SITE}#part-${id}` })) } }];
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-${headOf({ path, title, say: say.length > 300 ? `${say.slice(0, 297)}…` : say, up: '../', more })}
+${headOf({ path, title, say, up: '../', more })}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${esc(look.voice.css)}">
 <style>${CSS}</style></head><body>
 <nav class="b" aria-label="On Purpose"><a href="../index.html">${logo}On Purpose</a><a href="../index.html#${g.id}">Open them live</a></nav>

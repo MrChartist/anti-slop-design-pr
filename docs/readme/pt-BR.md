@@ -1,3 +1,5 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="../img/brand/mark-on-dark.svg"><img src="../img/brand/mark.svg" width="72" height="72" alt=""></picture>
+
 # On Purpose
 
 [English](../../README.md) · [हिन्दी](hi.md) · [Español](es.md) · [Português](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [简体中文](zh-CN.md) · [日本語](ja.md) · [한국어](ko.md) · [Русский](ru.md) · [Italiano](it.md) · [Türkçe](tr.md) · [Bahasa Indonesia](id.md) · [Tiếng Việt](vi.md) · [العربية](ar.md) · [বাংলা](bn.md)

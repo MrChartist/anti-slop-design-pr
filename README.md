@@ -1,14 +1,32 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/brand/mark-on-dark.svg"><img src="docs/img/brand/mark.svg" width="72" height="72" alt=""></picture>
+
 # On Purpose
+
+**A design kit for people who build with AI.** It asks who your page is for, shows you who to study, gives you 929 working parts to start from, and checks the finished site like a person would.
+
+## Start in a minute
+
+In your project's folder:
+
+```bash
+npx github:MrChartist/anti-slop-design-pr init
+```
+
+Then tell your assistant what you want, in your own words:
+
+> Use the design kit. Make a site for my bakery, people order bread for the next morning.
+
+That is all. It serves the assistant you already use (Claude Code, Cursor, Codex, Gemini, Copilot and [15 others](#install)). It asks you a few things first, and a look you love is a good answer.
+
+![Twelve of the working parts: a widget board under glass, a footprint on a ruler, a lock screen in a poppy’s colours, a dyed shoe, a ring of sleep over a night sky, a shop whose bars carry their goods, islands as tiles, a clock behind a mountain, four materials to press, a shoal to like, a printer’s footer and a house at night](docs/img/parts.webp)
 
 [हिन्दी](docs/readme/hi.md) · [Español](docs/readme/es.md) · [Português](docs/readme/pt-BR.md) · [Français](docs/readme/fr.md) · [Deutsch](docs/readme/de.md) · [简体中文](docs/readme/zh-CN.md) · [日本語](docs/readme/ja.md) · [한국어](docs/readme/ko.md) · [Русский](docs/readme/ru.md) · [Italiano](docs/readme/it.md) · [Türkçe](docs/readme/tr.md) · [Bahasa Indonesia](docs/readme/id.md) · [Tiếng Việt](docs/readme/vi.md) · [العربية](docs/readme/ar.md) · [বাংলা](docs/readme/bn.md)
 
-**Was this chosen, or did it just happen?** That is the question behind every page here, and the only cure for work that looks generated.
-
 *Formerly Anti-slop design pro. Commands, the plugin and the repository keep the old name, so nothing you installed breaks.*
 
-Direction, working parts and measurement for anything a coding agent draws, and a guide to colour, type, UX and motion you can put on and try. Works as a **skill**, an **MCP server**, a **connector** and a **kit inside your project**, all running the same engine.
+## Was this chosen, or did it just happen?
 
-![Twelve of the working parts: a widget board under glass, a footprint on a ruler, a lock screen in a poppy’s colours, a dyed shoe, a ring of sleep over a night sky, a shop whose bars carry their goods, islands as tiles, a clock behind a mountain, four materials to press, a shoal to like, a printer’s footer and a house at night](docs/img/parts.webp)
+That is the question behind every page here, and the only cure for work that looks generated.
 
 There are three ways to look generated.
 
@@ -120,13 +138,15 @@ Or name them: `init --for cursor,gemini,copilot`. There is one copy of the skill
 
 Checked against each assistant's own documentation on 28 December 2026, and the check's input and output are tested. The assistants themselves were not run, and Cursor, Copilot, Devin, Kiro and Trae do not say how they name the edited file, so there the check tries the usual names. Files, sources and how to do it by hand: [docs/ASSISTANTS.md](docs/ASSISTANTS.md).
 
-**MCP server only**, for Cursor, Codex, VS Code, Claude Desktop and others. From a clone, with nothing to install:
+**MCP server only.** One command starts it in any client; Node 20.3 or later is all it needs:
 
 ```json
-{ "mcpServers": { "anti-slop": { "command": "node", "args": ["/path/to/anti-slop-design-pro/mcp/stdio.bundle.mjs"] } } }
+{ "mcpServers": { "anti-slop": { "command": "npx", "args": ["-y", "github:MrChartist/anti-slop-design-pr", "mcp"] } } }
 ```
 
-**Connector** for claude.ai and other hosted clients. It must live at a public address, so host it once: import the repository into Vercel as it is, or run the `Dockerfile` anywhere. Then add `https://your-host/mcp` as a custom connector. The hosted form reads no files, stores nothing and needs no account. See [docs/CONNECTOR.md](docs/CONNECTOR.md).
+[Add it to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522anti-slop%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522github%253AMrChartist%252Fanti-slop-design-pr%2522%252C%2522mcp%2522%255D%257D) with one click. For Claude Desktop, each release carries `anti-slop-design-pro.mcpb`: download it and open it.
+
+**Connector** for claude.ai and other hosted clients. It must live at a public address, so host it once: [put it on Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMrChartist%2Fanti-slop-design-pr) as it is, or run the `Dockerfile` anywhere. The same address then serves the guide at `/` and the connector at `/mcp`. Add `https://your-host/mcp` as a custom connector. The hosted form reads no files, stores nothing and needs no account. See [docs/CONNECTOR.md](docs/CONNECTOR.md).
 
 `look` and `stress` need a browser: `npm i -D playwright && npx playwright install chromium`. Everything else runs without it.
 
@@ -141,7 +161,7 @@ Checked against each assistant's own documentation on 28 December 2026, and the 
 | DESIGN.md | `design-md page.html` | `direct` reads it | The open format other tools use. One in your project settles the look; from any page, writes one so the next page matches. `match new.html` (`antislop_match`) lists what strayed |
 | Uses | `use booking` | `antislop_use` | Twenty kinds of page: the visitor's questions, what the first screen owes them, three good ways, what goes wrong, with sources |
 | References | `like youtube --for "colour, layout"` | `antislop_like` | Name Apple, Google, YouTube, any address or a picture, and which part you like. Several can each lend one: colours from one, motion from another |
-| The whole way | `flow` | `antislop_flow` | Ten steps from the first wish to a finished site: where you are, what is missing before the next one, who does it |
+| The whole way | `flow` | `antislop_flow` | Eleven steps from the first wish to a finished site: where you are, what is missing before the next one, who does it |
 | Validate a part | `component try`, `component keep` | `antislop_flow` | Whether a part is whole, wears the tokens, holds from 320px to 4K in light and dark, and is not a copy of one we have |
 | Plan | `plan new "…"`, `plan give`, `plan join` | in the workflow | The outline with every section named, a short brief for each helper, and one page out of the finished sections |
 | Direct | `direct` | `antislop_direct` | Deals three directions far apart: 37 type voices, 10 grounds at any hue, one to five colours with contrast already solved, 18 first-screen compositions, 13 signature moves. Names the page your subject always gets |

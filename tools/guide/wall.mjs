@@ -11,8 +11,8 @@ export function mountWall({ canvas, label, sheet, across, size: [tw, th], items,
   function lay(ids, few) {
     const n = ids.length; if (!n || !W) return;
     let cols = Math.max(1, Math.round(Math.sqrt((n * W) / (1.5 * H)))); if (few) while (W / cols > Math.min(380, W * .92)) cols++; cols = Math.min(cols, n);
-    const cw = W / cols; let k = 0;
-    for (let c = 0; c < cols; c++) { const many = Math.floor(((c + 1) * n) / cols) - Math.floor((c * n) / cols), stack = ids.slice(k, k + many), free = few ? Math.min(cw / 1.5, H / many) : H / many, top = (H - free * many) / 2; k += many; if (!few && order === 'colour') stack.sort((a, b) => light(items[b].c) - light(items[a].c)); stack.forEach((id, r) => { const t = tiles[id]; t.X = (c + .5) * cw; t.Y = top + (r + .5) * free; t.W = cw; t.H = free; t.A = 1; }); }
+    const cw = few ? Math.min(W / cols, 520) : W / cols, left = (W - cw * cols) / 2; let k = 0;
+    for (let c = 0; c < cols; c++) { const many = Math.floor(((c + 1) * n) / cols) - Math.floor((c * n) / cols), stack = ids.slice(k, k + many), free = few ? Math.min(cw / 1.5, H / many) : H / many, top = (H - free * many) / 2; k += many; if (!few && order === 'colour') stack.sort((a, b) => light(items[b].c) - light(items[a].c)); stack.forEach((id, r) => { const t = tiles[id]; t.X = left + (c + .5) * cw; t.Y = top + (r + .5) * free; t.W = cw; t.H = free; t.A = 1; }); }
   }
   function place() {
     still = false;
@@ -58,7 +58,7 @@ export function mountWall({ canvas, label, sheet, across, size: [tw, th], items,
     if (w > 90) { x.shadowColor = `rgb(8 14 30/${Math.min(.34, w / 900)})`; x.shadowBlur = w * .16 * D; x.shadowOffsetY = w * .05 * D; x.fillStyle = `rgb(${items[t.i].c.join(' ')})`; cut(x, X, Y, w, h, r); x.fill(); x.shadowColor = '#0000'; }
     cut(x, X, Y, w, h, r); x.clip(); const want = w / h, src = p || small, [ax, ay, aw, ah] = p ? [0, 0, p.naturalWidth, p.naturalHeight] : [sx, sy, tw, th]; if (src) { const k = Math.min(aw, ah * want), l = Math.min(ah, aw / want); x.drawImage(src, ax + (aw - k) / 2, ay + (ah - l) / 2, k, l, X, Y, w, h); } x.restore(); x.globalAlpha = 1;
   }
-  let told = null; function name(t) { const on = t && t.r && t.a > .6; label.hidden = !on; if (!on) { told = null; return; } if (told !== t.i) { told = t.i; label.firstElementChild.textContent = items[t.i].t; label.lastElementChild.textContent = items[t.i].k; } const [X, Y, w, h] = t.r, L = label.offsetWidth; label.style.translate = `${Math.round(Math.max(8, Math.min(W - L - 8, X + w / 2 - L / 2)))}px ${Math.round(Math.min(H - 60, Y + h + 8))}px`; canvas.dataset.at = items[t.i].id; }
+  let told = null; function name(t) { const on = t && t.r && t.a > .6; label.hidden = !on; if (!on) { told = null; return; } if (told !== t.i) { told = t.i; label.firstElementChild.textContent = items[t.i].t; label.lastElementChild.textContent = items[t.i].k; } const [X, Y, w, h] = t.r, L = label.offsetWidth; label.style.translate = `${Math.round(Math.max(8, Math.min(W - L - 8, X + w / 2 - L / 2)))}px ${Math.round(Math.min(H - (want ? W < 700 ? 190 : 130 : 60), Y + h + 8))}px`; canvas.dataset.at = items[t.i].id; }
   const wake = () => { if (!raf && seen) raf = requestAnimationFrame(draw); };
   const hit = (X, Y) => { let got = null, s = -1; for (const t of tiles) if (t.r && t.a > .5) { const [a, b, w, h] = t.r; if (X >= a && X <= a + w && Y >= b && Y <= b + h && w > s) { s = w; got = t; } } return got; };
   const at = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };

@@ -41,6 +41,10 @@ The OKLab conversion matrices are Björn Ottosson's, published in the public dom
 
 The pictures in `skills/anti-slop-design-pro/assets/pictures` are CC0 or in the public domain, from Wikimedia Commons, The Met, the Cleveland Museum of Art, the Art Institute of Chicago and NASA. Every one is named in [CREDITS.md](skills/anti-slop-design-pro/assets/pictures/CREDITS.md). None of these institutions endorses the kit.
 
+## The two marks
+
+The On Purpose mark (`docs/img/brand/mark*.svg`, `icon*`, `favicon*`) and the Mr. Chartist mark (`docs/img/brand/mrchartist.svg`) are not covered by the MIT licence. Show them to point at this project or its maker. Do not use them for a product of your own or to suggest that either stands behind it.
+
 ## Lucide icons
 
 The 48 drawings in `assets/components/icon-set.html`, and small signs in some other parts, are from [Lucide](https://lucide.dev). Its licence, whole:

@@ -246,4 +246,4 @@
 @media (max-width:40rem){.g-sites a{grid-template-columns:minmax(0,1fr)}.g-sites small{grid-row:3}}
 
 .g-holds a,.after a[href*="/ios"]{display:inline-block;padding-block:.35em}
-:where(p,li,dd,figcaption,blockquote):where(:not(.g-live *)){text-wrap:pretty}
+:where(p,li,dd,figcaption,blockquote):where(:not(.g-live *)){text-wrap-style:pretty}

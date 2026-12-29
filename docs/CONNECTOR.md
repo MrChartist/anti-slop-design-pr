@@ -4,7 +4,7 @@ A connector is the MCP server at a public https address. The hosted form offers 
 
 ## Vercel
 
-Import the repository. No settings, no variables. The endpoint is `https://<project>.vercel.app/mcp`. If the project has Deployment Protection on, turn it off for production or clients will meet a login page.
+[Import the repository](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMrChartist%2Fanti-slop-design-pr). No settings, no variables. The guide is at `https://<project>.vercel.app`, the connector at `https://<project>.vercel.app/mcp`. If the project has Deployment Protection on, turn it off for production or clients will meet a login page.
 
 ## Any container host
 
@@ -18,7 +18,7 @@ docker build -t anti-slop . && docker run -p 8787:8787 -e ALLOWED_HOSTS=mcp.exam
 | `ALLOWED_HOSTS` | Host names to answer to, comma-separated. Set it whenever the server is public |
 | `ANTISLOP_TOKEN` | If set, callers must send it as a bearer token. claude.ai custom connectors cannot send a fixed token, so leave it unset for those |
 
-Put it behind https. `/health` answers `{"ok":true}`.
+Put it behind https. `/` is the guide, `/mcp` the connector, and `/health` answers `{"ok":true}`.
 
 ## Add it
 
@@ -27,6 +27,18 @@ Put it behind https. `/health` answers `{"ok":true}`.
 
 ```bash
 claude mcp add --transport http anti-slop https://your-host/mcp
+```
+
+## In the MCP registry
+
+Publishing a release makes two files beside it: `anti-slop-design-pro.mcpb`, which Claude Desktop opens, and `server.json`, the entry for the [registry](https://github.com/modelcontextprotocol/registry). Only the owner of the GitHub account can hand the entry in. Download `server.json`, then in its folder:
+
+```bash
+mcp-publisher login github
+```
+
+```bash
+mcp-publisher publish
 ```
 
 ## On your own machine
