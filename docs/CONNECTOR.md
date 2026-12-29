@@ -8,7 +8,7 @@ A connector is the MCP server at a public https address. The hosted form offers 
 
 ## Hostinger and other hosts that start one file
 
-Entry file `server.mjs`, variable `ALLOWED_HOSTS`. The steps are in [HOSTING.md](HOSTING.md#hostinger-with-the-connector).
+Entry file `server.mjs`. The steps are in [HOSTING.md](HOSTING.md#hostinger-with-the-connector).
 
 ## Any container host
 

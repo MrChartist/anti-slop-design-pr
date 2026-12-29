@@ -45,7 +45,7 @@ $('#d-hue').oninput = (e) => tune({ hue: +e.target.value, ...(now.house ? {} : {
 for (const [id, k] of [['#d-colours', 'colours'], ['#d-ground', 'ground'], ['#d-voice', 'voice'], ['#d-shape', 'shape']]) $(id).onchange = (e) => { if (now.house && k !== 'colours') wear({ name: 'Your own', pins: { voice: 'epi', ground: 'daylight', colours: 'chord', shape: 'eased', hue: d.ground.hue, accent: d.ground.accentHue, [k]: e.target.value } }); else tune({ [k]: e.target.value }); };
 let round = 1; $('#roll').onclick = (e) => { const r = direct({ subject: SUBJECT, mode: 'persuade', material: ['words', 'data'], count: 1, round: round++ }).directions[0]; wear({ name: r.voice.display, pins: { voice: r.voice.id, ground: r.ground.id, hue: r.ground.hue, accent: Math.round(r.ground.accentHue), colours: r.colours.id, shape: r.shape.id, make: r.make.id } }, e); };
 $('#copy-css').onclick = () => copy(tokensFile(d), 'Tokens'); $('#copy-cmd').onclick = () => copy(command(), 'Command');
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-take]'); if (b) copy(b.dataset.take, 'Command'); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-take]'); if (b) copy(b.dataset.take, b.dataset.called || 'Command'); });
 export const HOUSE = HOUSES.map((h) => ({ id: h.id, name: h.name.split(',')[0] }));
 export const LOOKS = new Map([...OWN.map(([name, pins]) => [name, { name, pins }]), ...HOUSE.map((h) => [h.name, { name: h.name, pins: {}, house: h.id }])]);
 $('#d-look').append(...[...LOOKS.keys()].map((n) => el('option', { value: n, textContent: n }))); $('#d-look').onchange = (e) => LOOKS.has(e.target.value) && wear(LOOKS.get(e.target.value));

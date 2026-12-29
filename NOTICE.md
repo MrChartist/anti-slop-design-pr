@@ -45,6 +45,10 @@ The pictures in `skills/anti-slop-design-pro/assets/pictures` are CC0 or in the 
 
 The On Purpose mark (`docs/img/brand/mark*.svg`, `icon*`, `favicon*`) and the Mr. Chartist mark (`docs/img/brand/mrchartist*.svg`) are not covered by the MIT licence. Show them to point at this project or its maker. Do not use them for a product of your own or to suggest that either stands behind it.
 
+## Signs in the foot of the website
+
+The small signs that lead to Mr. Chartist's own pages on other sites use path data from [Simple Icons](https://simpleicons.org) (CC0 1.0), LinkedIn's drawn for this site. The signs are trade marks of their owners, who have no part in this project. They stand in the website only and are not in the kit.
+
 ## Lucide icons
 
 The 48 drawings in `assets/components/icon-set.html`, and small signs in some other parts, are from [Lucide](https://lucide.dev). Its licence, whole:

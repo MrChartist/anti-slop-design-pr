@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 import { start } from '../mcp/http.mjs';
@@ -49,6 +49,12 @@ test('http: the connector, without anything that touches the disk', async () => 
     // The website stands at the same address, and nothing but the website.
     const home = await fetch(url); assert.equal(home.status, 200); assert.match(await home.text(), /<title>On Purpose/); for (const p of ['parts/buttons.html', 'docs/guide/wall.avif', 'docs/img/brand/favicon.svg', 'llms.txt', 'sitemap.xml']) assert.equal((await fetch(`${url}/${p}`)).status, 200, p);
     assert.equal((await fetch(`${url}/docs/guide/wall.avif`, { headers: { range: 'bytes=0-99' } })).status, 206); for (const p of ['package.json', 'mcp/server.mjs', '.git/config', 'docs/../package.json', 'docs%2f..%2fpackage.json', 'docs/COMPARE.md']) assert.equal((await fetch(`${url}/${p}`)).status, 404, p);
+    // Every address any page names is one the server knows: a folder it has not heard of would show up as missing pictures.
+    const names = new Set(), root = new URL('../', import.meta.url); for (const page of ['index.html', 'learn.html', ...readdirSync(new URL('parts/', root)).map((f) => `parts/${f}`)]) for (const m of readFileSync(new URL(page, root), 'utf8').matchAll(/ (?:href|src|srcset|poster)="([^"]+)"/g)) for (const one of m[1].split(/,\s*/)) { const u = new URL(one.trim().split(/\s/)[0], `${url}/${page}`); if (u.origin === url) names.add(u.pathname); }
+    assert.ok(names.size > 200); const list = [...names], lost = []; await Promise.all(Array.from({ length: 8 }, async () => { for (let p; (p = list.pop());) { const r = await fetch(url + p, { method: 'HEAD' }); if (r.status !== 200) lost.push(`${r.status} ${p}`); } })); assert.deepEqual(lost, []);
+    const person = { headers: { accept: 'text/html' }, redirect: 'manual' }, to = async (p) => { const r = await fetch(url + p, person); return `${r.status} ${r.headers.get('location') || ''}`; };
+    assert.equal(await to('/learn'), '301 /learn.html'); assert.equal(await to('/parts/clocks/'), '301 /parts/clocks.html'); assert.equal(await to('/parts'), '301 /'); assert.equal(await to('/mcp'), '302 /#connector');
+    const wrong = await fetch(`${url}/a/wrong/one`, person); assert.equal(wrong.status, 404); assert.match(await wrong.text(), /Nothing was put here/); assert.match(await (await fetch(url)).text(), /<html data-served /);
     for (const origin of ['null', 'nonsense']) assert.equal((await fetch(`${url}/mcp`, { method: 'POST', headers: { origin }, body: '{}' })).status, 403);
     assert.equal((await fetch(`${url}/nothing`)).status, 404); assert.equal((await fetch(`${url}/health`)).status, 200); assert.equal((await fetch(`${url}/mcp`, { method: 'POST', headers: { origin: 'https://evil.example' }, body: '{}' })).status, 403);
     assert.ok((await fetch(`${url}/mcp`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: `{"a":"${'x'.repeat(1_200_000)}"}` })).status >= 400);

@@ -27,7 +27,9 @@ export function start(port = Number(process.env.PORT) || 8787, host = process.en
     // Without this a web page could rebind its own name to this machine and talk to the server.
     if (names.length && !names.includes(name)) return send(403, { error: 'This server does not answer to that host name. Set ALLOWED_HOSTS.' });
     if (path !== '/mcp') return site(req, res, path) || send(404, { error: 'The MCP endpoint is /mcp' });
-    if (isLocal && req.headers.origin && !LOCAL.includes(hostOf(req.headers.origin))) return send(403, { error: 'Cross-site requests are refused.' });
+    // Somebody opened the connector's address in a browser: show them where to paste it.
+    if (req.method === 'GET' && /text\/html/.test(req.headers.accept || '')) { res.writeHead(302, { location: '/#connector', 'cache-control': 'no-store' }); return res.end(); }
+    if (isLocal && req.headers.origin &&!LOCAL.includes(hostOf(req.headers.origin))) return send(403, { error: 'Cross-site requests are refused.' });
     if (token && !same(req.headers.authorization || '', `Bearer ${token}`)) return send(401, { error: 'Bearer token required.' }, { 'www-authenticate': 'Bearer' });
     try { await mcp(req, res); } catch (e) { console.error(e); if (!res.headersSent) send(500, { error: 'Something failed on the server.' }); }
   });

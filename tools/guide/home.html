@@ -74,13 +74,14 @@
 </section>
 
 <section class="band" id="get">
-  <header class="mid"><h2>Take it with you</h2><p>One engine, four ways in. Free, MIT.</p></header>
+  <header class="mid"><h2>Take it with you</h2><p>One engine, <span id="ways">four</span> ways in. Free, MIT.</p></header>
   <div class="take">
-    <div class="by" role="group" aria-label="Where you want it"><button type="button" aria-pressed="true" data-way-in="project">Project</button><button type="button" aria-pressed="false" data-way-in="skill">Skill</button><button type="button" aria-pressed="false" data-way-in="plugin">Claude Code</button><button type="button" aria-pressed="false" data-way-in="mcp">MCP</button></div>
+    <div class="by" role="group" aria-label="Where you want it"><button type="button" aria-pressed="true" data-way-in="project">Project</button><button type="button" aria-pressed="false" data-way-in="skill">Skill</button><button type="button" aria-pressed="false" data-way-in="plugin">Claude Code</button><button type="button" aria-pressed="false" data-way-in="mcp">MCP</button><button type="button" aria-pressed="false" data-way-in="connector" hidden>Connector</button></div>
     <div data-in="project"><button type="button" class="copy huge" data-take="npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz"><code>npm install -g https://github.com/<wbr>MrChartist/<wbr>anti-slop-design-pr/<wbr>archive/<wbr>kit.tar.gz</code><span>Copy</span></button><p>Once, with Node.js 22 or newer. Then in your project:</p><button type="button" class="copy huge short" data-take="on-purpose init"><code>on-purpose init</code><span>Copy</span></button><p>Looks which assistants you use, of twenty, and sets itself up for those.</p></div>
     <div data-in="skill" hidden><button type="button" class="copy huge" data-take="npx skills add MrChartist/anti-slop-design-pr"><code>npx skills add MrChartist/anti-slop-design-pr</code><span>Copy</span></button><p>For any agent that reads skills.</p></div>
     <div data-in="plugin" hidden><button type="button" class="copy huge" data-take="claude plugin marketplace add MrChartist/anti-slop-design-pr &amp;&amp; claude plugin install anti-slop-design-pro@anti-slop"><code>claude plugin marketplace add MrChartist/anti-slop-design-pr<br>claude plugin install anti-slop-design-pro@anti-slop</code><span>Copy</span></button><p>Two skills, the tools, four helpers and a check after each edit.</p></div>
     <div data-in="mcp" hidden><button type="button" class="copy huge" data-take="npx github:MrChartist/anti-slop-design-pr#kit mcp"><code>npx github:<wbr>MrChartist/<wbr><span>anti-slop-design-pr#kit</span> mcp</code><span>Copy</span></button><p>Runs beside your editor, or hosted once as a connector for claude.ai.</p></div>
+    <div data-in="connector" hidden><button type="button" class="copy huge" data-take="" data-called="Address"><code></code><span>Copy</span></button><p>Nothing to install. In claude.ai: Settings, Connectors, Add custom connector, paste. In Claude Code:</p><button type="button" class="copy huge" data-take=""><code></code><span>Copy</span></button><p>No account. It reads no files of yours and keeps nothing.</p></div>
   </div>
 </section>
 </main>

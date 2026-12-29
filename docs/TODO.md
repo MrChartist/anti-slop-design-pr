@@ -4,11 +4,11 @@ What is done, what comes next, and what only the owner of the repository can pre
 
 ## Only the owner can press these
 
-- [ ] **Show the website.** Repository, Settings, Pages: source “Deploy from a branch”, branch `main`, folder `/ (root)`, Save ([every way to host it](HOSTING.md)). It then stands at `https://mrchartist.github.io/anti-slop-design-pr/`.
+- [ ] **Put the website and the connector online** at `onpurpose.mrchartist.com`: [four steps in Hostinger](HOSTING.md#hostinger-with-the-connector). Everything in the repository already carries that address. GitHub Pages is then not needed.
 - [ ] **Let people report a danger in private.** Settings, Advanced Security: “Private vulnerability reporting” on, “Dependabot alerts” on. [SECURITY.md](../SECURITY.md) points there.
 - [ ] **Publish release 1.1.0.** Releases, Draft a new release, tag `v1.1.0` on `main`, text from [CHANGELOG.md](../CHANGELOG.md). A workflow then adds the double-click install for Claude Desktop and the registry entry by itself.
 - [ ] **Say what it is on GitHub.** The gear beside “About”: description “929 working UI parts and a design kit for AI coding agents: skill, MCP server, connector”, the website’s address, topics `design-system`, `ui-components`, `mcp-server`, `agent-skills`, `claude-code`, `cursor`, `anti-slop`.
-- [ ] **Give the website and the connector one address.** A subdomain of mrchartist.com, set up in hPanel as a Node.js app from this repository ([four steps](HOSTING.md#hostinger-with-the-connector)). It then takes the place of GitHub Pages, and the address in `package.json` has to change with it.
+- [ ] **Link it from mrchartist.com.** Add On Purpose to the open source page there. A link from a site people already visit does more for search than any domain name.
 - [ ] **Take the name on npm.** `on-purpose` was free on 29 December 2026. With an npm account: `npm login`, then the package under that name. Everybody could then type `npx on-purpose init`.
 - [ ] **Enter it in the MCP registry**, after the release: [two commands](CONNECTOR.md#in-the-mcp-registry).
 - [ ] **Tell Google.** In Search Console add the website’s address and hand in `sitemap.xml`.

@@ -8,9 +8,9 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 
 **A first screen that shows it.** The site’s bar is three pieces of clear glass with a bead of light on the link you mean. The first sentence holds a switch that works: it turns the lights of the whole page off and gives your look back. Every main button is moulded from the look you wear, lit from where the pointer is.
 
-**A last room with a lamp in it.** The website now ends at a wall with its name in raised letters, and the o is the lamp of the whole site: press it and the page goes to night. Below stand a few links, who made it, and all 31 kinds behind one button.
+**A foot worth reaching.** Every page now ends on one light sheet in the colours of the look you wear: where to go, what else Mr. Chartist makes as eight icons on a glass shelf, who to follow, and all 31 kinds behind one button.
 
-**Hosts that start one file.** `server.mjs` runs the website and the connector on Hostinger and hosts like it.
+**Hosts that start one file.** `server.mjs` runs the website and the connector on Hostinger and hosts like it. Short addresses such as `/learn` and `/parts/clocks` find their page, a wrong one gets the page that helps you on, and where the connector runs, the website offers its address to copy.
 
 **A README that answers everything.** What it is, what to say to it, all eleven steps, the 31 kinds of part, the eighteen looks, every way to install, every command, how to remove it, and the questions people ask, with new pictures made from the working guide.
 

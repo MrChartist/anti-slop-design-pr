@@ -10,7 +10,7 @@ if ($('.learn')) learn();
 /* a page for one kind of part: its first part runs at the top */
 { const hold = $('#lead'); if (hold) { const room = mountRoom(hold); room.show({ id: hold.dataset.shows, title: hold.dataset.title, file: `${GUIDE}show/${hold.dataset.kind}.js` }); onWear(() => room.wear()); } }
 
-/* the lamp in the last room is the same light */
+/* the switch in the foot is the same light as the one in the first sentence */
 { const l = $('#light'); if (l) l.onclick = lights; if (l) onWear(() => { l.ariaChecked = String(!night()); }); }
 
 start();

@@ -317,7 +317,7 @@ npx skills add MrChartist/anti-slop-design-pr
 <details>
 <summary><b>Connector</b>: for claude.ai and other hosted clients</summary>
 
-It must live at a public address, so host it once: [put it on Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMrChartist%2Fanti-slop-design-pr) as it is, or run the `Dockerfile` anywhere. The same address then serves the guide at `/` and the connector at `/mcp`. Add `https://your-host/mcp` as a custom connector. The hosted form reads no files, stores nothing and needs no account: [docs/CONNECTOR.md](docs/CONNECTOR.md).
+It must live at a public address, so host it once: on [Hostinger or any host that runs Node.js](docs/HOSTING.md), [on Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMrChartist%2Fanti-slop-design-pr) as it is, or with the `Dockerfile` anywhere. The same address then serves the guide at `/` and the connector at `/mcp`. Add `https://your-host/mcp` as a custom connector. The hosted form reads no files, stores nothing and needs no account: [docs/CONNECTOR.md](docs/CONNECTOR.md).
 
 </details>
 

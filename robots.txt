@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mrchartist.github.io/anti-slop-design-pr/sitemap.xml
+Sitemap: https://onpurpose.mrchartist.com/sitemap.xml

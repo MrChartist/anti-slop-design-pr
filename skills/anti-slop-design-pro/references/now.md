@@ -21,7 +21,7 @@ Test: cover the words. If the shapes left over are rectangles with a line round 
 7. **One huge fact.** Then two or three medium ones. Everything else is one gesture away, not smaller.
 8. **It lives when nobody touches it,** slowly: the figure rolls, the light moves on. Still, at once, when less motion is asked for.
 
-**The last screen is a screen too.** A dark box with five columns of links and a giant flat name is the older format in every trade. End on one thing worth stopping for, made of the same stuff as the page above it, then ten to fifteen links in groups of four, and every other link behind one button. Say who made it in one true sentence.
+**The last screen belongs to the page.** Give it the same light and the same materials as everything above it; a dark slab under a light page looks like another site. It is there to be used: clear groups of links at reading size, what else the maker offers shown as real things and not as a list, who to follow, and the long list behind one button. One showpiece with small print in the corners is worse than a plain footer.
 
 Three of these done superbly make a page new. All eight done halfway make a demo.
 

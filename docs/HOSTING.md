@@ -2,20 +2,22 @@
 
 The site is finished files: `index.html`, `learn.html`, `parts/`, `docs/` and `skills/anti-slop-design-pro/assets/`. There is nothing to build on the host and no key to set. Every link inside is relative, so it runs in a folder, at the root of a domain, or opened from disk.
 
-## GitHub Pages, free, website only
-
-Repository, **Settings**, **Pages**. Source: *Deploy from a branch*. Branch: `main`, folder `/ (root)`. **Save**. A few minutes later it stands at <https://mrchartist.github.io/anti-slop-design-pr/>.
-
 ## Hostinger, with the connector
 
-Its web hosting plans [run Node.js apps](https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/), so the website and the connector can share one address on a plan you already pay for. We have started the entry file the way such hosts do, on our own machine, not on Hostinger itself.
+The website and the connector share one address, on a web or cloud hosting plan you may already have: [Hostinger runs Node.js apps](https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/) on all of them, as many as the plan has websites. Ours is meant to stand at `onpurpose.mrchartist.com`.
 
-1. In hPanel, add the subdomain as a website of its own, not as a folder of another one.
-2. Choose Node.js web app, connect GitHub, pick this repository, branch `main`.
-3. Framework: *Other*. Entry file: `server.mjs`. No build command.
-4. Environment variable: `ALLOWED_HOSTS=design.example.com`, with your own address.
+1. **Websites**, **Add website**, **I need a new site**, **Web app**.
+2. Domain: your subdomain, for example `design.example.com`. It has to be a website of its own, not a folder of another one.
+3. **Import your Git repository**, **Connect with GitHub**, pick this repository, **Next**.
+4. Build settings: Framework preset **Other**, Node version **22.x**, Branch `main`, Package manager **npm**, Build command none, Entry file `server.mjs`. **Continue**, **Deploy**.
 
-The website is at `/`, the [connector](CONNECTOR.md) at `/mcp`.
+No key and no variable is needed. Every push to `main` puts the new version online by itself. If a page does not open, look in **Runtime logs**. We have run the entry file the way such hosts do, on our own machine, not yet on Hostinger.
+
+The website is at `/`, the [connector](CONNECTOR.md) at `/mcp`. `/health` answers `{"ok":true}`.
+
+## GitHub Pages, free, website only
+
+Repository, **Settings**, **Pages**. Source: *Deploy from a branch*. Branch: `main`, folder `/ (root)`. **Save**. A few minutes later it stands at `https://<you>.github.io/<repository>/`. A connector needs a running program, so Pages cannot carry it.
 
 ## Vercel, with the connector
 
@@ -27,7 +29,7 @@ Upload the repository as it is, or run `docker build -t on-purpose . && docker r
 
 ## Your own domain
 
-Search engines and link previews need the full address; everything else finds its own way. It is written in one place, `homepage` in `package.json`:
+Search engines and link previews need the full address; everything else finds its own way. It is written in one place, `homepage` in `package.json`. Ours says `https://onpurpose.mrchartist.com/`; for a copy of your own:
 
 ```bash
 npm pkg set homepage=https://design.example.com/ && npm run build

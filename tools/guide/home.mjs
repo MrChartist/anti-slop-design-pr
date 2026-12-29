@@ -77,5 +77,12 @@ along($('#way'), 'way'); along($('#phones'), 'apps', true);
 }
 
 /* ---- take it */
-for (const b of $$('[data-way-in]')) b.onclick = () => { for (const x of $$('[data-way-in]')) x.ariaPressed = String(x === b); for (const p of $$('[data-in]')) p.hidden = p.dataset.in !== b.dataset.wayIn; };
+const wayIn = (b) => { for (const x of $$('[data-way-in]')) x.ariaPressed = String(x === b); for (const p of $$('[data-in]')) p.hidden = p.dataset.in !== b.dataset.wayIn; };
+for (const b of $$('[data-way-in]')) b.onclick = () => wayIn(b);
+/* Offered only where it runs: mcp/site.mjs marks the page, and the address is the one the page stands at. */
+if (document.documentElement.matches('[data-served]')) {
+  const at = `${location.origin}/mcp`, b = $('[data-way-in=connector]'), [paste, type] = $$('[data-in=connector] [data-take]');
+  b.hidden = false; $('#ways').textContent = 'five'; for (const [e, words] of [[paste, at], [type, `claude mcp add --transport http anti-slop ${at}`]]) { e.dataset.take = words; $('code', e).textContent = words; }
+  const asked = () => { if (location.hash === '#connector') { wayIn(b); $('#get').scrollIntoView(); } }; addEventListener('hashchange', asked); asked();
+}
 }
