@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -9,7 +10,7 @@ import { doorOf } from '../skills/anti-slop-design-pro/scripts/lib/like.mjs';
 import { FORMS, tokensAs } from '../skills/anti-slop-design-pro/scripts/lib/tokens.mjs';
 import { comparePage } from '../skills/anti-slop-design-pro/scripts/lib/compare.mjs';
 
-const CLI = new URL('../skills/anti-slop-design-pro/scripts/cli.mjs', import.meta.url).pathname;
+const CLI = fileURLToPath(new URL('../skills/anti-slop-design-pro/scripts/cli.mjs', import.meta.url));
 
 test('world: every trade is whole', () => {
   const all = trades(), ids = all.map((t) => t.id); assert.equal(new Set(ids).size, ids.length); assert.equal(all.length, 330);

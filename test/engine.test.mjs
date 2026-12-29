@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { readFileSync, mkdtempSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -17,7 +18,7 @@ const lint = (n) => lintSource(readFileSync(fx(n), 'utf8'), `${n}.html`);
 const ids = (f) => f.map((x) => x.id);
 const page = (css, body = '<h1>Hi</h1>') => `<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width"><title>t</title><style>${css}</style></head><body>${body}</body></html>`;
 const has = (src, id, name = 'a.html') => ids(lintSource(src, name)).includes(id);
-const CLI = new URL('../skills/anti-slop-design-pro/scripts/cli.mjs', import.meta.url).pathname;
+const CLI = fileURLToPath(new URL('../skills/anti-slop-design-pro/scripts/cli.mjs', import.meta.url));
 
 test('the generated default is caught as default, not as costume', () => {
   const v = verdict(lint('default')); assert.equal(v.pass, false); assert.ok(v.drift.default >= 14, `default ${v.drift.default}`); assert.ok(v.drift.costume <= 3, `costume ${v.drift.costume}`);
@@ -91,9 +92,9 @@ test('command line: exit codes, init and log', () => {
 });
 
 test('the hook speaks only when needed', () => {
-  const hook = (file) => spawnSync(process.execPath, [new URL('../hooks/after-edit.mjs', import.meta.url).pathname], { input: JSON.stringify({ tool_input: { file_path: file }, cwd: tmpdir() }), encoding: 'utf8' });
+  const hook = (file) => spawnSync(process.execPath, [fileURLToPath(new URL('../hooks/after-edit.mjs', import.meta.url))], { input: JSON.stringify({ tool_input: { file_path: file }, cwd: tmpdir() }), encoding: 'utf8' });
   assert.equal(hook(fx('clean').pathname).stdout, ''); const r = hook(fx('costume').pathname); assert.equal(r.status, 0); assert.match(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, /costume \d+\/7/); assert.equal(hook('/nowhere.html').status, 0);
-  const codex = (command) => spawnSync(process.execPath, [new URL('../hooks/after-edit.mjs', import.meta.url).pathname], { input: JSON.stringify({ tool_name: 'apply_patch', tool_input: { command }, cwd: new URL('./fixtures', import.meta.url).pathname }), encoding: 'utf8' });
+  const codex = (command) => spawnSync(process.execPath, [fileURLToPath(new URL('../hooks/after-edit.mjs', import.meta.url))], { input: JSON.stringify({ tool_name: 'apply_patch', tool_input: { command }, cwd: fileURLToPath(new URL('./fixtures', import.meta.url)) }), encoding: 'utf8' });
   const page = fx('costume').pathname.split('/').pop(); assert.match(JSON.parse(codex(`*** Begin Patch\n*** Update File: ${page}\n@@\n-a\n+b\n*** End Patch`).stdout).hookSpecificOutput.additionalContext, /costume \d+\/7/, 'Codex sends a patch, not a file name'); assert.equal(codex('*** Begin Patch\n*** Delete File: gone.html\n*** End Patch').stdout, '');
 });
 test('a focus ring drawn on a part or a neighbour counts', () => {

@@ -17,7 +17,7 @@ On Purpose gives it a direction, 929 working parts, and a check that uses the si
 
 ## Start in three steps
 
-**1.** With [Node.js](https://nodejs.org) 22 or newer on your Windows, Mac or Linux computer, get the command. It brings every part and picture along, so give it a moment:
+**1.** With [Node.js](https://nodejs.org) 22 or newer on your Windows, Mac or Linux computer, get the command. It brings every part and picture along, so give it a moment, on Windows about two minutes:
 
 ```bash
 npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz

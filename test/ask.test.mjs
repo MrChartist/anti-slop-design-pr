@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -8,7 +9,7 @@ import { LOOKS, parseAnswers, tidy, saveBrief, readBrief, missing, askQuestions,
 import { direct, MODES } from '../skills/anti-slop-design-pro/scripts/lib/direct.mjs';
 import { hueDist, lch } from '../skills/anti-slop-design-pro/scripts/lib/color.mjs';
 
-const CLI = new URL('../skills/anti-slop-design-pro/scripts/cli.mjs', import.meta.url).pathname, site = new URL('./fixtures/site', import.meta.url).pathname, all = ['data', 'photo', 'words', 'product'];
+const CLI = fileURLToPath(new URL('../skills/anti-slop-design-pro/scripts/cli.mjs', import.meta.url)), site = fileURLToPath(new URL('./fixtures/site', import.meta.url)), all = ['data', 'photo', 'words', 'product'];
 
 test('answers are read in their own words, and what is not understood is said', () => {
   const { brief, notes } = tidy(parseAnswers('what: Halden Cycles, repairs; type: a bicycle shop\nwho: people with a broken bike\nlove: frosted, gentle, steampunk; never: purple; have: photos, price list; movement: not much'));
@@ -44,13 +45,13 @@ test('the checkup finds every planted fault and blames nothing that works', { sk
 });
 
 test('a form that is sent must be heard where the person is looking', { skip: !browser && 'no browser here' }, async () => {
-  const { checkup } = await import('../skills/anti-slop-design-pro/scripts/lib/checkup.mjs'), r = await checkup(new URL('./fixtures/forms.html', import.meta.url).pathname, { out: mkdtempSync(join(tmpdir(), 'antislop-forms-')) });
+  const { checkup } = await import('../skills/anti-slop-design-pro/scripts/lib/checkup.mjs'), r = await checkup(fileURLToPath(new URL('./fixtures/forms.html', import.meta.url)), { out: mkdtempSync(join(tmpdir(), 'antislop-forms-')) });
   const said = (part) => r.pages[0].wrong.filter((w) => w.kind === 'form' && w.part === part).map((w) => w.what).join(); assert.match(said('Send it quietly'), /says nothing/); assert.match(said('Send it far'), /off the screen/); assert.equal(said('Send it well'), '');
   assert.ok(r.pages[0].wrong.some((w) => /on the phone it says only “€95”; on a computer it says “New tyre €95”/.test(w.what)), 'a price that lost its name on the phone');
 });
 
 test('a page may not say that something was sent when nothing left it', { skip: !browser && 'no browser here' }, async () => {
-  const { checkup } = await import('../skills/anti-slop-design-pro/scripts/lib/checkup.mjs'), lies = async (f) => (await checkup(new URL(`./fixtures/${f}`, import.meta.url).pathname, { out: mkdtempSync(join(tmpdir(), 'antislop-sent-')) })).pages[0].wrong.filter((w) => /nothing left the page/.test(w.what));
+  const { checkup } = await import('../skills/anti-slop-design-pro/scripts/lib/checkup.mjs'), lies = async (f) => (await checkup(fileURLToPath(new URL(`./fixtures/${f}`, import.meta.url)), { out: mkdtempSync(join(tmpdir(), 'antislop-sent-')) })).pages[0].wrong.filter((w) => /nothing left the page/.test(w.what));
   const [l, h] = await Promise.all([lies('sent.html'), lies('sent-honest.html')]); assert.deepEqual([...new Set(l.map((w) => w.part))].sort(), ['Ask for a cut', 'Ask for a wash']); assert.match(l.find((w) => /wash/.test(w.part)).what, /We have your request/); assert.deepEqual(h, []);
 });
 
@@ -65,11 +66,11 @@ test('photo: finds what matters, where words can stand and how dark it has to be
   assert.deepEqual(readPhoto(grid, 3000, 2000, [0.1, 0.5]).frames.find((f) => f.id === 'phone').pos[0], 0, 'the person’s word counts more than the guess');
 });
 test('links at the top that a phone loses are named, and a menu button answers for them', { skip: !browser && 'no browser here' }, async () => {
-  const { checkup, checkupText } = await import('../skills/anti-slop-design-pro/scripts/lib/checkup.mjs'), run = async (f) => checkupText(await checkup(new URL(`./fixtures/${f}.html`, import.meta.url).pathname, { out: mkdtempSync(join(tmpdir(), 'antislop-top-')) }));
+  const { checkup, checkupText } = await import('../skills/anti-slop-design-pro/scripts/lib/checkup.mjs'), run = async (f) => checkupText(await checkup(fileURLToPath(new URL(`./fixtures/${f}.html`, import.meta.url)), { out: mkdtempSync(join(tmpdir(), 'antislop-top-')) }));
   assert.match(await run('topnav'), /How long it takes[^\n]*gone from the top, and no button opens them/); assert.doesNotMatch(await run('topnav-button'), /gone from the top/);
 });
 
 test('a send button beside its form, two labels for one choice and a small or a large dog are no faults', { skip: !browser && 'no browser here' }, async () => {
-  const { checkup } = await import('../skills/anti-slop-design-pro/scripts/lib/checkup.mjs'), r = await checkup(new URL('./fixtures/beside.html', import.meta.url).pathname, { out: mkdtempSync(join(tmpdir(), 'antislop-beside-')) });
+  const { checkup } = await import('../skills/anti-slop-design-pro/scripts/lib/checkup.mjs'), r = await checkup(fileURLToPath(new URL('./fixtures/beside.html', import.meta.url)), { out: mkdtempSync(join(tmpdir(), 'antislop-beside-')) });
   assert.deepEqual(r.pages[0].wrong.filter((w) => w.level < 3).map((w) => `${w.part}: ${w.what}`), []);
 });

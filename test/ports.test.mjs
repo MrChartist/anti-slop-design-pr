@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -102,7 +103,7 @@ test('files are written once, and one that somebody edited is left alone', () =>
 });
 
 test('from the command line: files where they are wanted, and a hint for a framework that is not in the list', () => {
-  const cli = new URL('../skills/anti-slop-design-pro/scripts/cli.mjs', import.meta.url).pathname, dir = mkdtempSync(join(tmpdir(), 'ports-')), run = (...a) => spawnSync(process.execPath, [cli, 'component', ...a], { encoding: 'utf8' }); try {
+  const cli = fileURLToPath(new URL('../skills/anti-slop-design-pro/scripts/cli.mjs', import.meta.url)), dir = mkdtempSync(join(tmpdir(), 'ports-')), run = (...a) => spawnSync(process.execPath, [cli, 'component', ...a], { encoding: 'utf8' }); try {
     assert.equal(run('tabs', '--as', 'react', '--js', '--out', dir).status, 0); assert.deepEqual(readdirSync(dir).sort(), ['Tabs.jsx', 'antislop-scope.js', 'tabs.css', 'tabs.script.js']);
     const no = run('tabs', '--as', 'Angular'); assert.notEqual(no.status, 0); assert.match(no.stdout + no.stderr, /For Angular take element/);
   } finally { rmSync(dir, { recursive: true }); }

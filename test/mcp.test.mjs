@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
@@ -25,12 +26,12 @@ async function shared(client) {
 }
 
 test('stdio: the bundled server, with no packages of its own', async () => {
-  const client = new Client({ name: 'test', version: '1' }); await client.connect(new StdioClientTransport({ command: process.execPath, args: [new URL('../mcp/stdio.bundle.mjs', import.meta.url).pathname], stderr: 'ignore' }));
+  const client = new Client({ name: 'test', version: '1' }); await client.connect(new StdioClientTransport({ command: process.execPath, args: [fileURLToPath(new URL('../mcp/stdio.bundle.mjs', import.meta.url))], stderr: 'ignore' }));
   try {
     const { tools } = await client.listTools(); assert.deepEqual(tools.map((t) => t.name).sort(), ['antislop_adopt', 'antislop_ask', 'antislop_board', 'antislop_buttons', 'antislop_checkup', 'antislop_component', 'antislop_direct', 'antislop_flow', 'antislop_guide', 'antislop_hero', 'antislop_house', 'antislop_keep', 'antislop_like', 'antislop_lint', 'antislop_live', 'antislop_log', 'antislop_look', 'antislop_match', 'antislop_pictures', 'antislop_rules', 'antislop_sites', 'antislop_stress', 'antislop_use']);
     assert.match(body(await client.callTool({ name: 'antislop_flow', arguments: {} })), /1 Ask[\s\S]*11 Keep/); assert.match(body(await client.callTool({ name: 'antislop_flow', arguments: { do: 'give', name: 'research/sites' } })), /same size/);
     await shared(client);
-    const r = await client.callTool({ name: 'antislop_look', arguments: { target: new URL('./fixtures/clean.html', import.meta.url).pathname } }, { timeout: 60000 });
+    const r = await client.callTool({ name: 'antislop_look', arguments: { target: fileURLToPath(new URL('./fixtures/clean.html', import.meta.url)) } }, { timeout: 60000 });
     if (!/needs Playwright/.test(body(r))) { assert.equal(r.content.filter((c) => c.type === 'image').length, 2); assert.match(body(r), /PASS/); }
   } finally { await client.close(); }
 });
