@@ -74,7 +74,7 @@ test('the files compile', { skip: !esbuild && 'esbuild is not here' }, async () 
 test('what a script looks for is what the markup is called', () => {
   const text = (as, id) => find(as, id).files.filter((f) => !f.name.startsWith('antislop')).map((f) => f.text).join('\n');
   assert.match(text('react', 'nav-buy'), /\[name=nav-buy-\$\{k\}\]/, 'a form keeps its field names'); assert.match(text('react', 'nav-buy'), /name="nav-buy-way"/);
-  assert.match(text('react', 'shop-pick'), /name\.startsWith\(`\$\{id\}-c`\)/); assert.match(text('vue', 'command-palette'), /'aria-activedescendant', `\$\{id\}-cmd-/);
+  assert.match(text('react', 'shop-pick'), /name\.startsWith\(`\$\{id\}-c`\)/); assert.match(text('vue', 'find-live'), /'aria-activedescendant', `\$\{(?:id|copy)\}-o/); assert.match(text('vue', 'command-palette'), /`\$\{id\}-list`/);
   assert.doesNotMatch(text('react', 'shared-element'), /querySelector\('\.c-shelf'\)/, 'the element itself is not inside itself');
 });
 

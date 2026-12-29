@@ -32,8 +32,8 @@ picture: your own tool, open behind the panel
 <div class="c-cmd">
   <img class="view" src="pictures/work-2.webp" alt="A crowded workshop at night, two lamps on over the benches">
   <dialog open aria-label="Find an action">
-    <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="text" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-label="Type an action" placeholder="Move, print, call…" autocomplete="off" spellcheck="false"></label>
-    <ul role="listbox" aria-label="Actions"></ul>
+    <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="text" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-label="Type an action" placeholder="Move, print, call…" autocomplete="off" spellcheck="false"></label>
+    <ul id="cmd-list" role="listbox" aria-label="Actions"></ul>
     <p class="none" role="status" hidden></p>
   </dialog>
   <button class="open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span role="status">Find an action</span><kbd>Ctrl K</kbd></button>
@@ -44,12 +44,12 @@ const mac = /Mac|iPhone|iPad/.test(navigator.platform), esc = (s) => s.replace(/
 // Letters in order, words first: "mjt" finds "Move the Job to Thursday".
 const score = (name, s) => { const n = name.toLowerCase(), i = n.indexOf(s); if (!s) return [0, []]; if (i >= 0) return [i === 0 || n[i - 1] === ' ' ? 100 - i : 60 - i, Array.from(s, (_, k) => i + k)]; let p = -1, sc = 0; const hit = []; for (const c of s) { p = n.indexOf(c, p + 1); if (p < 0) return null; hit.push(p); sc += p === 0 || n[p - 1] === ' ' ? 4 : 1; } return [sc, hit]; };
 document.querySelectorAll('.c-cmd').forEach((s, nth) => {
-  const $ = (q) => s.querySelector(q), d = $('dialog'), q = $('input'), ul = $('ul'), none = $('.none'), open = $('.open'), id = `cmd-${nth}`; let list = [], at = 0, back;
-  ul.id = id; q.setAttribute('aria-controls', id); if (mac) open.querySelector('kbd').textContent = '⌘K';
+  const $ = (q) => s.querySelector(q), d = $('dialog'), q = $('input'), ul = $('ul'), none = $('.none'), open = $('.open'); let list = [], at = 0, back;
+  if (nth) { ul.id += `-${nth}`; q.setAttribute('aria-controls', ul.id); } if (mac) open.querySelector('kbd').textContent = '⌘K';
   const draw = () => {
     const w = q.value.trim().toLowerCase(); list = ACTS.map((a) => [a, score(a.name, w)]).filter(([, r]) => r).sort((a, b) => b[1][0] - a[1][0]); at = Math.min(at, Math.max(0, list.length - 1));
-    ul.innerHTML = list.map(([a, [, hit]], i) => `<li role="option" id="${id}-${i}" aria-selected="${i === at}"><span>${[...a.name].map((c, k) => (hit.includes(k) ? `<mark>${esc(c)}</mark>` : esc(c))).join('').replaceAll('</mark><mark>', '')}</span><kbd>${esc(a.key)}</kbd></li>`).join('');
-    ul.hidden = !list.length; none.hidden = !!list.length; none.textContent = list.length ? '' : `No action matches “${q.value}”.`; q.setAttribute('aria-activedescendant', list.length ? `${id}-${at}` : ''); const li = ul.children[at]; if (li) { if (li.offsetTop < ul.scrollTop) ul.scrollTop = 0; else if (li.offsetTop + li.offsetHeight > ul.scrollTop + ul.offsetTop + ul.clientHeight) ul.scrollTop = ul.scrollHeight; }
+    ul.innerHTML = list.map(([a, [, hit]], i) => `<li role="option" id="${ul.id}-${i}" aria-selected="${i === at}"><span>${[...a.name].map((c, k) => (hit.includes(k) ? `<mark>${esc(c)}</mark>` : esc(c))).join('').replaceAll('</mark><mark>', '')}</span><kbd>${esc(a.key)}</kbd></li>`).join('');
+    ul.hidden = !list.length; none.hidden = !!list.length; none.textContent = list.length ? '' : `No action matches “${q.value}”.`; q.setAttribute('aria-activedescendant', list.length ? `${ul.id}-${at}` : ''); const li = ul.children[at]; if (li) { if (li.offsetTop < ul.scrollTop) ul.scrollTop = 0; else if (li.offsetTop + li.offsetHeight > ul.scrollTop + ul.offsetTop + ul.clientHeight) ul.scrollTop = ul.scrollHeight; }
   };
   /* Here it opens inside its own picture. Over a whole tool, use d.showModal() in place of d.show(). */
   const told = open.querySelector('span'), idle = told.textContent, close = () => { d.close(); open.focus({ preventScroll: true }); };
@@ -63,7 +63,7 @@ document.querySelectorAll('.c-cmd').forEach((s, nth) => {
   s.addEventListener('click', (e) => { if (d.open && !e.target.closest('dialog,.open')) d.close(); });
   q.addEventListener('input', () => { at = 0; draw(); });
   q.addEventListener('keydown', (e) => { const n = list.length, to = { ArrowDown: (at + 1) % n, ArrowUp: (at - 1 + n) % n, Home: 0, End: n - 1 }[e.key]; if (n && to !== undefined) { e.preventDefault(); at = to; draw(); } else if (e.key === 'Enter') { e.preventDefault(); run(at); } });
-  ul.addEventListener('pointermove', (e) => { const i = [...ul.children].indexOf(e.target.closest('li')); if (i >= 0 && i !== at) { ul.children[at]?.setAttribute('aria-selected', 'false'); at = i; ul.children[at].setAttribute('aria-selected', 'true'); q.setAttribute('aria-activedescendant', `${id}-${at}`); } });
+  ul.addEventListener('pointermove', (e) => { const i = [...ul.children].indexOf(e.target.closest('li')); if (i >= 0 && i !== at) { ul.children[at]?.setAttribute('aria-selected', 'false'); at = i; ul.children[at].setAttribute('aria-selected', 'true'); q.setAttribute('aria-activedescendant', `${ul.id}-${at}`); } });
   ul.addEventListener('click', (e) => run([...ul.children].indexOf(e.target.closest('li')))); draw();
 });
 </script>
