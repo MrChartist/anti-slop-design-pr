@@ -258,6 +258,6 @@ What comes next, and what is still missing: [docs/TODO.md](docs/TODO.md).
 
 MIT. Credits in [NOTICE.md](NOTICE.md).
 
-<a href="https://mrchartist.com"><img src="docs/img/brand/mrchartist.svg" width="40" height="40" alt=""></a>
+<a href="https://mrchartist.com"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/brand/mrchartist-on-dark.svg"><img src="docs/img/brand/mrchartist.svg" width="40" height="40" alt=""></picture></a>
 
 Made by [Mr. Chartist](https://mrchartist.com)

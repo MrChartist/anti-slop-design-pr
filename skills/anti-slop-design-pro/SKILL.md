@@ -15,7 +15,7 @@ So the test for every choice is not "is this on a list?" It is: **was this chose
 
 `antislop <command>` below is `node <skill folder>/scripts/cli.mjs <command>`, run from the project root. Node 20 or newer, nothing to install; `look`, `stress` and `checkup` need Playwright. With the MCP server the same things are the `antislop_*` tools; with neither, `references/hand.md`.
 
-Words it uses: a *tell* is a habit that gives a generated page away; *drift* is how many of them there are, *default* and *costume* the two kinds; the *floor* is what nobody may miss (readable, reachable, by keyboard, on a phone); a *deal* is a set of choices drawn for this subject.
+Words it uses: a *tell* is a habit that gives a generated page away; *drift*, how many there are; a *deal*, a set of choices drawn for this subject.
 
 ## What wins when things conflict
 
@@ -31,16 +31,16 @@ Words it uses: a *tell* is a habit that gives a generated page away; *drift* is 
 Reading again costs more than writing: whatever is opened is carried through every later step. So:
 
 - One chapter at a time, when its step comes. Never this page twice.
-- Ask for the few that fit: `component find "compare prices"`, `sites "bakery"`. Not whole lists.
-- Sections in small files of their own. Change lines; do not print a file to see what you just wrote.
+- Ask for the few that fit, not whole lists: `component find "compare prices"`, `sites "bakery"`.
+- Small files, a section each. Change lines; never print what you just wrote.
 - **Pictures cost by their size.** Never photograph the page yourself: `antislop peek page.html desktop "phone > Book this" desktop:320,900,400,200` puts every view on one small sheet, once after a round of repairs.
-- **When the page stands, hand it on.** On three pages of ours the repairs cost twice the first build. Marks go to a fresh middle model: `plan give mend`.
+- **When the page stands, hand it on.** Repairs cost us twice the first build. Marks go to a fresh middle model: `plan give mend`.
 
 ## Which job is this
 
 - **Refine** ("polish", "fix the spacing"), or a vague wish (“make it pop”: `references/feedback.md`): `antislop keep <page>` before the first edit, `antislop kept <page> --asked "#pricing"` after. Change only what was asked, with the colours, type and components already there. What it lists as broken is put right; what nobody asked for is undone. Then step 6. No research, no plan.
 - **Add to a product**: the research, a neighbouring screen, the tokens, `references/product.md`. Skip step 3.
-- **One page for a small business, or a first try**: the short way. Ask, or assume and say so; open five real sites; the idea; `direct` for the tokens; build; `look`; `details` once; `checkup`. No outline, no workers, and `flow` may stay open.
+- **One page for a small business, or a first try**: the short way. Ask, or assume and say so; open five real sites; the idea; `direct`; build; `look`; `details` once; `checkup`. No outline, no workers.
 - **New site or redesign**: every step.
 
 A `DESIGN.md` in the project is law; `antislop design-md <their best page>` writes one, `match <new page>` lists what strayed. **A missing fact never stops the work:** build from what is there, leave room, end by asking. Invent nothing.
@@ -91,7 +91,7 @@ antislop direct "<what it is, who for, what they come to do>" --mode persuade --
 antislop direct … --css 1 > .antislop/tokens.css
 ```
 
-Take the best, or borrow its colours for yours (`--pin hue=…,voice=…`). It has to serve the first use; carry the whole page, not the first screen; on a working screen sit on what they look at all day and leave the controls as people know them; **break if a competitor's name is put on it**; explain (“the bold part shows a stranger that ___”); be made of something; and not be what you would give any subject like this. In doubt: `references/idea.md`. As many colours as the subject needs, each meaning one thing everywhere. For Apple, Google, Microsoft and six more: `antislop house apple`. First screens: `antislop hero`. 
+Take the best, or borrow its colours for yours (`--pin hue=…,voice=…`). It has to serve the first use; carry the whole page, not the first screen; on a working screen sit on what they look at all day and leave the controls as people know them; **break if a competitor's name is put on it**; explain (“the bold part shows a stranger that ___”); be made of something; and not be what you would give any subject like this. In doubt: `references/idea.md`. As many colours as the subject needs, each meaning one thing everywhere. Nine company looks: `antislop house apple`. First screens: `antislop hero`.
 
 ## 4. The outline
 
@@ -154,10 +154,10 @@ Hand over in a few lines: what you chose and the one reason, what the checkup sh
 
 - `references/now.md` the older format, what makes a page new instead, and what must stay
 - `references/idea.md` choosing between ideas, and what to take from a reference
-- `references/look.md` everything that makes a page look unfinished, as a list to go down
-- `references/checkup.md` what the checkup tries, and how to work through its report
-- `references/buttons.md` buttons: ten rules with evidence, eight materials (flat, key, block, lacquer, lit, moulded, glass, metal)
-- `references/heroes.md` first screens: fourteen ideas, how each is built and fails, and how to make your own
+- `references/look.md` what makes a page look unfinished
+- `references/checkup.md` what the checkup tries, and its report
+- `references/buttons.md` buttons: ten rules with evidence, eight materials
+- `references/heroes.md` first screens: fourteen ideas, and how to make your own
 - `references/craft.md` type, colour, space, imagery, other scripts, with numbers
 - `references/motion.md` curves, durations, springs, and the lazy version of each move
 - `references/feedback.md` what “make it pop”, “cleaner”, “more premium” mean, and what to change
@@ -165,9 +165,9 @@ Hand over in a few lines: what you chose and the one reason, what the checkup sh
 - `references/ux.md` flows, errors, waiting, undo, choices, trust
 - `references/copy.md` headlines, buttons, proof, what gives generated copy away
 - `references/product.md` apps, forms, tables, dashboards, AI and agent interfaces
-- `references/charts.md` which form for which question, how to draw it, when people touch it
-- `references/frameworks.md` the parts and tokens in React, Next, Vue, Svelte, Astro, Angular, Solid, server templates, WordPress, React Native, Flutter, Compose
-- `references/apple.md` iOS, macOS, SwiftUI (`lint` reads `.swift`). Working SwiftUI for 106 native parts is in the repository under `ios/Apps/Parts`: look there before drawing one from nothing
+- `references/charts.md` which form for which question, how to draw it
+- `references/frameworks.md` the parts and tokens in React, Vue, Svelte and nine more
+- `references/apple.md` iOS, macOS, SwiftUI (`lint` reads `.swift`); 106 working native parts are in the repository under `ios/Apps/Parts`
 - `references/houses.md` nine company systems and their lazy copies
 - `references/critique.md` judging a page that already passes
 - `references/conflicts.md` where good sources disagree, and what each rule does when overdone

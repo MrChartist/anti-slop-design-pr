@@ -71,6 +71,8 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 - Nearly every photograph in the kit was fetched again from its source in a larger size, so it stays sharp on a 4K screen; the few that exist only small are shown small
 - A line is called too pale only after a second look where a reader meets it: words that had moved, lay under something or were scrolled away were blamed before
 - `component find` understands what people call things: login, faq, weather, delivery tracking
+- A newcomer made a bakery's site with the kit, and everything they stumbled over was mended: the short way for a site of one page, a list of our words in plain language, `init` ends with the sentence to say next, and a long part is written to a file instead of filling the conversation
+- `flow` finds the sites you looked at under either heading, and no longer calls anything kept before a page exists. `checkup` tells what you asked for from what people look for on such a page. A long name that breaks a page is blamed on the place that cannot hold it
 
 ## 27 December 2026
 

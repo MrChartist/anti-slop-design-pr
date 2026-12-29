@@ -43,7 +43,7 @@ The pictures in `skills/anti-slop-design-pro/assets/pictures` are CC0 or in the 
 
 ## The two marks
 
-The On Purpose mark (`docs/img/brand/mark*.svg`, `icon*`, `favicon*`) and the Mr. Chartist mark (`docs/img/brand/mrchartist.svg`) are not covered by the MIT licence. Show them to point at this project or its maker. Do not use them for a product of your own or to suggest that either stands behind it.
+The On Purpose mark (`docs/img/brand/mark*.svg`, `icon*`, `favicon*`) and the Mr. Chartist mark (`docs/img/brand/mrchartist*.svg`) are not covered by the MIT licence. Show them to point at this project or its maker. Do not use them for a product of your own or to suggest that either stands behind it.
 
 ## Lucide icons
 
