@@ -51,7 +51,7 @@ export const LOOKS = new Map([...OWN.map(([name, pins]) => [name, { name, pins }
 $('#d-look').append(...[...LOOKS.keys()].map((n) => el('option', { value: n, textContent: n }))); $('#d-look').onchange = (e) => LOOKS.has(e.target.value) && wear(LOOKS.get(e.target.value));
 
 function paint() {
-  const t = d.ground.tokens; $('#worn').textContent = now.name; $('#worn-chips').replaceChildren(...[t.accent, ...d.colours.set.map((s) => s.fill)].slice(0, 3).map((x) => { const i = el('i'); i.style.background = x; return i; }));
+  const t = d.ground.tokens; $('#worn').textContent = now.name; [t.accent, ...d.colours.set.map((s) => s.fill)].slice(0, 3).forEach((x, i) => $('#marble').style.setProperty(`--c${i + 1}`, x));
   if (!LOOKS.has(now.name)) { $('#d-look [data-own]')?.remove(); const o = el('option', { value: now.name, textContent: now.name }); o.dataset.own = ''; $('#d-look').prepend(o); }
   $('#d-look').value = now.name; $('#cmd').textContent = command(); $('#d-hue').value = d.ground.hue; $('#hue-out').textContent = `${d.ground.hue}°`; $('#d-make').value = d.make.id;
   if (!now.house) for (const k of ['colours', 'ground', 'voice', 'shape']) $(`#d-${k}`).value = now.pins[k] ?? d[k]?.id;
@@ -80,7 +80,7 @@ export function search(q, most = 60) {
 
 /* the finder, from anywhere */
 const LEARN = [['uses', 'Uses'], ['study', 'Who to study'], ['colour', 'Colour'], ['fonts', 'Fonts'], ['materials', 'What a button is made of'], ['invent', 'A first screen nobody has'], ['motion', 'Motion'], ['ux', 'UX'], ['company', 'Company styles']];
-const finder = $('#finder'), fq = $('#fq'), out = $('#f-out'), CHAPTERS = [...$$('.bar nav a').map((a) => [a.getAttribute('href'), a.textContent]), ...LEARN.map(([h, t]) => [packed ? `#${h}` : `${ROOT}learn.html#${h}`, t]), ...LIB.kinds.map((g) => [packed ? `#kind-${g.id}` : `${ROOT}parts/${g.id}.html`, g.name])];
+const finder = $('#finder'), fq = $('#fq'), out = $('#f-out'), CHAPTERS = [...$$('.sheet a').map((a) => [a.getAttribute('href'), a.textContent]), ...LEARN.map(([h, t]) => [packed ? `#${h}` : `${ROOT}learn.html#${h}`, t]), ...LIB.kinds.map((g) => [packed ? `#kind-${g.id}` : `${ROOT}parts/${g.id}.html`, g.name])];
 const card = (i) => { const a = el('a', { href: `#part-${items[i].id}` }, img(items[i].id), el('span', { textContent: items[i].t }), el('small', { textContent: items[i].k })); a.dataset.part = items[i].id; return a; };
 const FIRST = ['hero-peak', 'clock-day-ring', 'btn-jelly', 'nav-lens', 'chat-box', 'page-event', 'dat-week-body', 'card-weather-sky'].filter((id) => at.has(id)).map((id) => at.get(id));
 const look = () => { const q = fq.value.trim(), l = q ? search(q, 36) : FIRST, c = q ? CHAPTERS.filter(([, t]) => t.toLowerCase().includes(q.toLowerCase())) : CHAPTERS.slice(0, 7); out.replaceChildren(); if (c.length) out.append(el('ul', { className: 'f-chapters' }, ...c.map(([h, t]) => el('li', {}, el('a', { href: h, textContent: t }))))); if (l.length) out.append(el('div', { className: 'f-parts' }, ...l.map(card))); if (q && !l.length && !c.length) out.append(el('p', { className: 'f-none', textContent: `Nothing goes by “${q}”. Try what it does: choose, pay, wait, compare.` })); $('#f-say').textContent = q ? `${l.length} parts, ${c.length} chapters` : ''; };
@@ -121,6 +121,18 @@ addEventListener('popstate', route);
   const see = () => { const line = innerHeight * .34, here = all.filter((s) => s.getBoundingClientRect().top <= line).at(-1); if (here === was) return; was = here; links.forEach((a, i) => { if (places[i] && places[i] === here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
   if (links.length) { addEventListener('scroll', see, { passive: true }); addEventListener('resize', see); see(); }
 }
+
+// A bead of light lies on the link that is meant: the one under the pointer or the keys, or else where the reader is.
+{
+  const nav = $('.bar nav'), bead = $('.bead', nav); let put = null;
+  const go = (a) => { if (a === put) return; const first = !put; put = a; bead.classList.toggle('on', Boolean(a)); if (!a) return; if (first) bead.style.transition = 'opacity .2s'; bead.style.width = `${a.offsetWidth}px`; bead.style.translate = `${a.offsetLeft}px 0`; if (first) { bead.offsetWidth; bead.style.transition = ''; } };
+  const rest = () => go($('a:focus-visible', nav) ?? $('a[aria-current]', nav)); nav.addEventListener('pointerover', (e) => { const a = e.target.closest('a'); if (a && e.pointerType === 'mouse') go(a); }); nav.addEventListener('pointerleave', rest); nav.addEventListener('focusin', rest); nav.addEventListener('focusout', () => setTimeout(rest));
+  new MutationObserver(() => { if (!nav.matches(':hover')) rest(); }).observe(nav, { attributes: true, subtree: true, attributeFilter: ['aria-current'] }); const again = () => { put = null; rest(); }; new ResizeObserver(again).observe(nav); rest();
+  // The way to take it comes into the bar when the large one has left the screen.
+  const big = $('.top .ways'), get = $('.get-in'); if (big) { get.inert = true; get.classList.add('away'); new IntersectionObserver((l) => { const on = l.at(-1).isIntersecting; get.inert = on; get.classList.toggle('away', on); }, { rootMargin: '-60px 0px 0px' }).observe(big); }
+}
+// Light on a button comes from where the pointer is.
+document.addEventListener('pointermove', (e) => { const b = e.pointerType === 'mouse' && e.target.closest?.('.go'); if (!b) return; const r = b.getBoundingClientRect(); b.style.setProperty('--mx', `${e.clientX - r.left}px`); }, { passive: true });
 
 export function start() {
   let was; try { was = JSON.parse(localStorage.getItem('look')); } catch { /* first visit */ }

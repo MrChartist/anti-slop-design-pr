@@ -3,23 +3,25 @@ import { readFileSync } from 'node:fs';
 import { mark } from '../brand.mjs';
 
 const ic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-export const ICON = { find: ic('M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 20.500 20.500'), shut: ic('M6 6l12 12M18 6 6 18'), back: ic('M14.500 5.500 8 12l6.500 6.500'), on: ic('M9.500 5.500 16 12l-6.500 6.500'), wide: ic('M14 4.500h5.500V10M10 19.500H4.500V14M19 5l-5.500 5.500M5 19l5.500-5.500') };
+export const ICON = { find: ic('M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 20.500 20.500'), shut: ic('M6 6l12 12M18 6 6 18'), back: ic('M14.500 5.500 8 12l6.500 6.500'), on: ic('M9.500 5.500 16 12l-6.500 6.500'), down: ic('M12 5v13.500M6 12.500l6 6 6-6'), out: ic('M7 17 17 7M8.500 7H17v8.500'), wide: ic('M14 4.500h5.500V10M10 19.500H4.500V14M19 5l-5.500 5.500M5 19l5.500-5.500') };
 export const LOGO = `<svg viewBox="0 0 100 100" class="logo" aria-hidden="true">${mark({ small: true, chosen: 'var(--accent)' })}</svg>`;
 const MAKER = readFileSync(new URL('../../docs/img/brand/mrchartist.svg', import.meta.url), 'utf8').match(/<g.*<\/g>/s)[0], REPO = 'https://github.com/MrChartist/anti-slop-design-pr';
 
 // up: the way to the folder the site stands in. here: which of the links is this page.
-const LINKS = [['Parts', 'index.html#parts'], ['Looks', 'index.html#looks'], ['Compared', 'index.html#why'], ['How it works', 'index.html#how'], ['iPhone', 'index.html#iphone'], ['Learn', 'learn.html'], ['Get it', 'index.html#get']];
-const links = (up, here) => LINKS.map(([t, h]) => `<li><a href="${here === 'home' ? h.replace('index.html', '') : up + h}"${(here === 'learn' && t === 'Learn') || (here === 'kind' && t === 'Parts') ? ' aria-current="true"' : ''}>${t}</a></li>`).join('');
+const LINKS = [['Parts', 'index.html#parts'], ['Looks', 'index.html#looks'], ['Compared', 'index.html#why'], ['How it works', 'index.html#how'], ['iPhone', 'index.html#iphone'], ['Learn', 'learn.html']], GET = ['Get it', 'index.html#get'];
+const links = (up, here, all = LINKS) => all.map(([t, h]) => `<li><a href="${here === 'home' ? h.replace('index.html', '') : up + h}"${(here === 'learn' && t === 'Learn') || (here === 'kind' && t === 'Parts') ? ' aria-current="true"' : ''}>${t}</a></li>`).join('');
 
 export const bar = ({ up = '', here = 'home', skip = '#main' }) => `<a class="g-skip" href="${skip}">Skip to the content</a>
 <header class="bar" id="bar">
-  <a class="mark" href="${here === 'home' ? '#top' : `${up}index.html`}">${LOGO}On Purpose</a>
-  <nav aria-label="The site"><ul>${links(up, here)}</ul></nav>
+  <a class="mark isle" href="${here === 'home' ? '#top' : `${up}index.html`}">${LOGO}On Purpose</a>
+  <nav class="isle" aria-label="The site"><i class="bead" aria-hidden="true"></i><ul>${links(up, here)}</ul></nav>
+  <div class="isle acts">
   <button type="button" class="find" id="find" aria-label="Find anything" aria-keyshortcuts="Meta+K Control+K /">${ICON.find}<span>Find</span></button>
-  <button type="button" class="wearing" id="open-dress" aria-haspopup="dialog"><i id="worn-chips" aria-hidden="true"></i><span id="worn">Look</span></button>
-  <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="sheet" aria-label="Where to">${ic('M4 8.500h16M4 15.500h16')}</button>
+  <button type="button" class="wearing" id="open-dress" aria-haspopup="dialog"><i class="marble" id="marble" aria-hidden="true"></i><span>Look</span><span class="hush" id="worn"></span></button>
+  <span class="get-in"><a class="go" href="${here === 'home' ? '#get' : `${up}${GET[1]}`}">Get it</a></span>
+  <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="sheet" aria-label="Where to">${ic('M4 8.500h16M4 15.500h16')}</button></div>
 </header>
-<div class="sheet" id="sheet" hidden><ul>${links(up, here)}</ul></div>`;
+<div class="sheet" id="sheet" hidden><ul>${links(up, here, [...LINKS, GET])}</ul></div>`;
 
 export const foot = ({ up = '', families, here = '' }) => `<footer class="foot"><p class="big">Was this chosen, or did it just happen?</p>
 <nav aria-label="Every kind of part" class="kinds">${families.map(([n, l]) => `<div><h2>${n}</h2><ul>${l.map((g) => `<li><a href="${up}parts/${g.id}.html"${g.id === here ? ' aria-current="page"' : ''}>${g.name}</a></li>`).join('')}</ul></div>`).join('')}</nav>

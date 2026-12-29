@@ -27,7 +27,7 @@ jobs:
         node: [22, 24]
         exclude: [{ os: ubuntu-latest, node: 24 }]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

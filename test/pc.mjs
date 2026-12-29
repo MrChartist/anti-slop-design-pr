@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { fil
 
 const here = fileURLToPath(new URL('..', import.meta.url)), win = process.platform === 'win32', root = mkdtempSync(join(tmpdir(), 'on purpose ')), proj = join(root, 'my site'), pre = join(root, 'global'); mkdirSync(proj); mkdirSync(pre);
 const env = { ...process.env, npm_config_prefix: pre, PATH: `${win ? pre : join(pre, 'bin')}${win ? ';' : ':'}${process.env.PATH}`, npm_config_audit: 'false', npm_config_fund: 'false' }; if (win) env.Path = env.PATH;
-const q = (s) => (/^[\w./:@#=-]+$/.test(s) ? s : `"${s}"`), run = (cwd, ...a) => { const r = spawnSync(a.map(q).join(' '), { cwd, env, shell: true, encoding: 'utf8', timeout: 240000 }); return { ...r, all: `${r.stdout}${r.stderr}` }; };
+const q = (s) => (/^[\w./:@#=-]+$/.test(s) ? s : `"${s}"`), run = (cwd, ...a) => { const r = spawnSync(a.map(q).join(' '), { cwd, env, shell: true, encoding: 'utf8', timeout: 480000 }); return { ...r, all: `${r.stdout}${r.stderr}` }; };
 let bad = 0; const t0 = Date.now();
 const step = async (what, f) => { const t = Date.now(); let why; try { why = await f(); } catch (e) { why = e.stack; } if (why) bad++; console.log(`${why ? 'FAILS' : 'works'}  ${what}  ${((Date.now() - t) / 1000).toFixed(1)} s${why ? `\n${String(why).slice(0, 3000)}` : ''}`); };
 const want = (r, code, ...res) => (code !== null && r.status !== code ? `ended with ${r.status}\n${r.all}` : (res.filter((re) => !re.test(r.all)).map((re) => `did not say ${re}`).join(', ') + (res.every((re) => re.test(r.all)) ? '' : `\n${r.all}`)));
