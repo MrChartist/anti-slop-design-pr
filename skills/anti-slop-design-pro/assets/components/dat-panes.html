@@ -11,11 +11,11 @@ picture: a small collection worth looking at large
 .c-dat-panes{--a:var(--accent);--b:oklch(from var(--accent) .66 .15 calc(h + 172));--c:color-mix(in oklab,var(--ink) 90%,var(--surface));--t:oklch(from var(--accent) calc(.36 + .61*clamp(0,(.65 - l)*999,1)) calc(.07 - .05*clamp(0,(.65 - l)*999,1)) h);margin:0;container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
 .c-dat-panes :is(h2,h3,h4,p,figure,ul,ol,dl,dd){margin:0;padding:0}.c-dat-panes :is(ul,ol){list-style:none}.c-dat-panes [hidden]{display:none!important}.c-dat-panes .off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .c-dat-panes button{touch-action:manipulation}
-.c-dat-panes .card{--at:36%;display:grid;grid-template-columns:var(--at) 14px minmax(0,1fr);height:38rem;padding:12px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge);overflow:hidden}
+.c-dat-panes .card{--at:36%;display:grid;grid-template-columns:var(--at) 14px minmax(0,1fr);height:clamp(38rem,66cqi,58rem);padding:12px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge);overflow:hidden}
 .c-dat-panes .card.home{transition:grid-template-columns .42s var(--spring),grid-template-rows .42s var(--spring)}
 .c-dat-panes .list{container-type:inline-size;min-width:0;overflow:auto;overscroll-behavior:contain;border-radius:calc(var(--r-l) - 12px) min(var(--r-s),14px) min(var(--r-s),14px) calc(var(--r-l) - 12px);corner-shape:var(--corner);scrollbar-width:thin}
 .c-dat-panes .list h3{font:var(--display-weight) clamp(1.4rem,7cqi,2rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;padding:20px 12px 2px 18px;white-space:nowrap}.c-dat-panes .list>p{padding:0 12px 14px 18px;color:var(--muted);font-weight:500;font-size:var(--text-1);white-space:nowrap}
-.c-dat-panes .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(7.200rem,44%),1fr));gap:6px;padding:4px}
+.c-dat-panes .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(9.400rem,44%),1fr));gap:6px;padding:4px}
 .c-dat-panes .grid button{all:unset;box-sizing:border-box;position:relative;aspect-ratio:1;border-radius:min(var(--r-s),16px);corner-shape:var(--corner);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-dat-panes .grid img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .4s var(--ease-out)}
 .c-dat-panes .grid [aria-pressed=true]{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--accent);margin:5px;border-radius:min(var(--r-s),12px)}.c-dat-panes .grid button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .c-dat-panes .line{position:relative;z-index:2;cursor:col-resize;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}.c-dat-panes .line::before{content:"";position:absolute;inset:0 -15px}
@@ -29,6 +29,7 @@ picture: a small collection worth looking at large
 @media (hover:hover){.c-dat-panes .line:hover i{background:var(--ink)}.c-dat-panes .grid button:hover img{scale:1.05}}
 @media (forced-colors:active){.c-dat-panes .line i{background:ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-dat-panes *{transition:none!important;animation:none!important}}
+.c-dat-panes{--text-1:.9375rem}
 </style>
 <section class="c-dat-panes" aria-label="Pictures from the winter"><div class="card">
   <div class="list"><h3>By the water</h3><p>Nine pictures</p><div class="grid"></div></div>

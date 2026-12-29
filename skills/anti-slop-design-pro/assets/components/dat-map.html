@@ -26,7 +26,7 @@ picture: the water the island lies in
 .c-dat-map .tbl{margin:14px clamp(14px,2.4cqi,26px);padding:14px 20px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-dat-map .tbl caption,.c-dat-map .tbl thead th{color:#fff!important;background:none!important;position:static!important}.c-dat-map .tbl :is(th,td){border-color:rgb(255 255 255/.22)!important}
 .c-dat-map g{--f:color-mix(in oklab,var(--accent) calc(var(--v)*100%),oklch(from var(--accent) .965 .02 h));cursor:pointer;outline:none;transition:translate .3s var(--spring)}
 .c-dat-map polygon{fill:var(--f);stroke:var(--f);stroke-width:14;stroke-linejoin:round;transition:fill .25s,stroke .25s}.c-dat-map .lip{fill:rgb(255 255 255/.24);stroke:rgb(255 255 255/.24)}.c-dat-map .low{translate:0 5px;fill:color-mix(in srgb,var(--f),#000 30%);stroke:color-mix(in srgb,var(--f),#000 30%)}
-.c-dat-map text{text-anchor:middle;font-family:var(--font-body);fill:oklch(from var(--f) clamp(0,(.66 - l)*999,1) 0 0)}.c-dat-map .n{font-size:31px;font-weight:600;letter-spacing:-.03em}.c-dat-map .w{font-size:12.500px;font-weight:600}
+.c-dat-map text{text-anchor:middle;font-family:var(--font-body);fill:oklch(from var(--f) clamp(0,(.66 - l)*999,1) 0 0)}.c-dat-map .n{font-size:31px;font-weight:600;letter-spacing:-.03em}.c-dat-map .w{font-size:15px;font-weight:600;letter-spacing:-.02em}
 .c-dat-map g[aria-checked=true]{translate:0 -11px}.c-dat-map g[aria-checked=true] .lip{fill:none;stroke:#fff;stroke-width:4!important}.c-dat-map g:focus-visible .lip{fill:none;stroke:#fff;stroke-width:9!important}
 .c-dat-map g.none{--v:0;--f:oklch(from var(--accent) .86 .012 h)}
 .c-dat-map .box{display:grid;gap:12px;padding:20px 22px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-dat-map .box b{font:600 1.25rem/1.2 var(--font-body);letter-spacing:-.02em}.c-dat-map .box p{font-weight:500;font-size:var(--text-1);line-height:1.5;min-height:3em}
@@ -42,6 +42,7 @@ picture: the water the island lies in
 .c-dat-map .tbl :is(th,td):nth-child(4){text-align:left;white-space:normal;line-height:1.25;padding-left:18px}@container (max-width:30rem){.c-dat-map .tbl{padding:10px 14px}.c-dat-map .tbl :is(th,td){padding:4px 5px;height:44px}.c-dat-map .tbl :is(th,td):nth-child(4){padding-left:8px}}
 @media (forced-colors:active){.c-dat-map g{forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-dat-map *{transition:none!important}}
+.c-dat-map{--text-1:.9375rem}
 </style>
 <figure class="c-dat-map"><div class="card"><img src="pictures/sea-1.webp" alt="">
   <div class="side"><div class="top"><p class="q">Where on Vessa is there still a bed tonight?</p><button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg><span>Table</span></button><h3></h3></div>

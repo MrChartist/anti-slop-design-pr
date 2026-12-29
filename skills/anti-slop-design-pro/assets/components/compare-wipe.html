@@ -22,7 +22,7 @@ picture: two from the same place in the same light
 .c-wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .c-wipe input:active~.line .grip{scale:.9}
 .c-wipe .frame:has(input:focus-visible) .grip{outline:3px solid #fff;outline-offset:3px}
-.c-wipe .frame::after{content:"";position:absolute;inset:0 0 58%;background:linear-gradient(rgb(0 0 0/.58),#0000);pointer-events:none}
+.c-wipe .frame::after{content:"";position:absolute;inset:0 0 58%;background:linear-gradient(rgb(0 0 0/.66),rgb(0 0 0/.4) 46%,#0000);pointer-events:none}
 .c-wipe figcaption{position:absolute;z-index:1;left:clamp(20px,4cqi,56px);top:clamp(20px,3.8cqi,52px);max-width:min(23em,86cqi);color:#fff;font:var(--display-weight) clamp(1.25rem,2.9cqi,2.5rem)/1.14 var(--font-display);letter-spacing:-.03em;text-wrap:balance;text-shadow:0 1px 14px rgb(0 0 0/.4);pointer-events:none}
 @container (max-width:40rem){.c-wipe .frame{aspect-ratio:4/5.4}.c-wipe .side b{bottom:14px;left:14px;padding:9px 15px;font-size:1rem}.c-wipe .side+.side b{right:14px}}
 @media (prefers-reduced-motion:reduce){.c-wipe .grip{transition:none}}

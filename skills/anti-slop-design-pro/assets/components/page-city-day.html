@@ -28,8 +28,9 @@ picture: city-5, food-5, work-4, food-4, place-21, city-4 and sky-4; the town is
 .c-page-city-day .sun{left:-13rem;top:-13rem;width:26rem;height:26rem;border-radius:50%;will-change:transform}
 .c-page-city-day .sc{position:absolute;inset:0;overflow:hidden auto;scroll-behavior:smooth;scrollbar-width:none;padding:0 clamp(18px,4.4cqi,52px)}
 .c-page-city-day .sc:focus-visible{outline-offset:-6px;border-radius:inherit}
-.c-page-city-day .hi{min-height:41rem;display:grid;align-content:center;gap:20px}
-.c-page-city-day .hi h2{font-size:clamp(3.9rem,15.4cqi,11rem);line-height:.82}
+.c-page-city-day .hi{position:relative;isolation:isolate;min-height:46rem;display:grid;align-content:start;gap:20px;padding-top:clamp(34px,5cqi,60px)}
+.c-page-city-day .hi img{position:absolute;z-index:-1;left:calc(clamp(18px,4.4cqi,52px)*-1);bottom:0;width:calc(100% + clamp(18px,4.4cqi,52px)*2);height:56%;object-fit:cover;object-position:60% 100%;-webkit-mask:linear-gradient(#0000,rgb(0 0 0/.6) 22%,#000 44% 86%,#0000);mask:linear-gradient(#0000,rgb(0 0 0/.6) 22%,#000 44% 86%,#0000)}
+.c-page-city-day .hi h2{font-size:clamp(3.9rem,13.6cqi,10rem);line-height:.84}
 .c-page-city-day .hi p{font-size:1.25rem;max-width:23em}
 .c-page-city-day .s{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px clamp(16px,3cqi,34px);align-items:end;padding:clamp(34px,5cqi,58px) 0}
 .c-page-city-day figure{position:relative;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);box-shadow:0 40px 60px -40px rgb(0 0 0/.6)}
@@ -70,7 +71,7 @@ picture: city-5, food-5, work-4, food-4, place-21, city-4 and sky-4; the town is
 .c-page-city-day .tr button::before{content:"";width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #000}
 .c-page-city-day .tr button.no::before{width:8px;height:8px;background:#000;box-shadow:none;opacity:.4}
 .c-page-city-day .tr b{position:absolute;left:0;top:14px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:oklch(from var(--accent) .82 .17 78);box-shadow:0 0 0 3px #000,0 0 0 9px oklch(from var(--accent) .85 .15 80/.5);pointer-events:none;will-change:transform}
-@container (max-width:39.99rem){.c-page-city-day .hi{align-content:end;padding-bottom:7.5rem}.c-page-city-day .s{grid-template-columns:minmax(0,1fr);gap:18px;padding:30px 0}.c-page-city-day .s>*{grid-column:1!important;grid-row:auto!important}.c-page-city-day .z img{scale:1.55;transform-origin:42% 84%;filter:brightness(1.3)}.c-page-city-day .a figure{aspect-ratio:1/1.1}.c-page-city-day .b figure{aspect-ratio:4/4.6}.c-page-city-day .w figure{aspect-ratio:3/4.6}.c-page-city-day .w>div{bottom:22px}.c-page-city-day .bar{grid-template-columns:auto 1fr;padding:8px 20px 4px}.c-page-city-day .tr{order:3;grid-column:1/-1;margin:0 12px;height:48px}.c-page-city-day .tr::before,.c-page-city-day .tr u{top:22px}.c-page-city-day .tr b{top:10px}.c-page-city-day .tr button{height:48px}.c-page-city-day .now{font-size:1.7rem}.c-page-city-day .sum br{display:none}.c-page-city-day .ft{padding-bottom:10rem}}
+@container (max-width:39.99rem){.c-page-city-day .hi{padding-top:38px}.c-page-city-day .s{grid-template-columns:minmax(0,1fr);gap:18px;padding:30px 0}.c-page-city-day .s>*{grid-column:1!important;grid-row:auto!important}.c-page-city-day .z img{scale:1.55;transform-origin:42% 84%;filter:brightness(1.3)}.c-page-city-day .a figure{aspect-ratio:1/1.1}.c-page-city-day .b figure{aspect-ratio:4/4.6}.c-page-city-day .w figure{aspect-ratio:3/4.6}.c-page-city-day .w>div{bottom:22px}.c-page-city-day .bar{grid-template-columns:auto 1fr;padding:8px 20px 4px}.c-page-city-day .tr{order:3;grid-column:1/-1;margin:0 12px;height:48px}.c-page-city-day .tr::before,.c-page-city-day .tr u{top:22px}.c-page-city-day .tr b{top:10px}.c-page-city-day .tr button{height:48px}.c-page-city-day .now{font-size:1.7rem}.c-page-city-day .sum br{display:none}.c-page-city-day .ft{padding-bottom:10rem}}
 @media (forced-colors:active){.c-page-city-day .tr u,.c-page-city-day .tr b{background:Highlight}}
 @media (prefers-reduced-motion:reduce){.c-page-city-day .sc{scroll-behavior:auto}}
 @media (prefers-reduced-transparency:reduce){.c-page-city-day .bar{background:#fff}}
@@ -78,7 +79,7 @@ picture: city-5, food-5, work-4, food-4, place-21, city-4 and sky-4; the town is
 @container (max-width:39.99rem){.c-page-city-day .sum i::before{content:",";font-style:normal}}
 </style>
 <div class="c-page-city-day"><div class="sky"></div><div class="sun"></div><div class="sc" tabindex="0" role="region" aria-label="A day in Marrowby, a page to scroll">
-  <header class="hi"><h2>A day in Marrowby</h2><p>Seven stops, all of them on foot. Go down at your own speed, and it gets late.</p></header><div class="ss"></div>
+  <header class="hi"><img src="pictures/place-21.webp" alt=""><h2>A day in Marrowby</h2><p>Seven stops, all of them on foot. Go down at your own speed, and it gets late.</p></header><div class="ss"></div>
   <section class="ask"><h3>Go on a Thursday</h3><p>The market is there, the coaches are not. Take the day with you as plain words, for paper or for a friend.</p><button class="go" type="button">Copy my day</button><span role="status"></span></section>
   <footer class="ft"><p>Marrowby is made up, and so are its prices. The photographs were taken elsewhere.</p><button type="button" data-to="-1">Back to the morning</button></footer></div>
 <div class="bar"><span class="now d"></span><div class="tr" role="group" aria-label="Go to an hour"><u></u></div><span class="sum" aria-live="polite"></span></div></div>

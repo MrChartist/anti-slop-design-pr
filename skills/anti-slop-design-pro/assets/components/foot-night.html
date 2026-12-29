@@ -19,10 +19,10 @@ picture: city-1.webp, towers and a wet road late in the evening
 /* Six panes in one frame. The lit one is a lamp, and its light reaches the neighbours. */
 .c-foot-night .row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:32px}
 .c-foot-night .h{position:relative;isolation:isolate;display:grid;align-content:end;min-height:clamp(9.5rem,17cqi,13rem);padding:clamp(14px,1.7cqi,20px);border-radius:var(--r-m);corner-shape:var(--corner);color:inherit;text-decoration:none;-webkit-backdrop-filter:blur(16px) saturate(1.5) brightness(.72);backdrop-filter:blur(16px) saturate(1.5) brightness(.72);background:linear-gradient(rgb(255 255 255/.16),rgb(255 255 255/.05) 60%);box-shadow:inset 0 1px 0 rgb(255 255 255/.34),0 18px 30px -20px #000;-webkit-tap-highlight-color:transparent}
-.c-foot-night .h::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;corner-shape:inherit;background:radial-gradient(120% 90% at 50% 10%,#fff6dc,var(--lamp) 52%,#f0983e);opacity:0}
+.c-foot-night .h::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;corner-shape:inherit;background:linear-gradient(#0000 34%,rgb(74 30 6/.86) 78%),radial-gradient(120% 90% at 50% 6%,#fffaea,var(--lamp) 52%,#f0983e);opacity:0;box-shadow:inset 0 1px 0 rgb(255 255 255/.8)}
 .c-foot-night .h::after{content:"";position:absolute;inset:-70% -80%;z-index:-2;background:radial-gradient(50% 50%,rgb(255 178 84/.5),#0000);opacity:0;transition:opacity .3s;pointer-events:none}
 .c-foot-night .h b{font:var(--display-weight) clamp(1.1875rem,2.15cqi,1.625rem)/1.1 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
-.c-foot-night .h.lit{z-index:1;color:#2a1604}.c-foot-night .h.lit::before,.c-foot-night .h.lit::after{opacity:1}
+.c-foot-night .h.lit{z-index:1}.c-foot-night .h.lit::before,.c-foot-night .h.lit::after{opacity:1}
 .c-foot-night .low{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;padding:clamp(8px,1cqi,12px) clamp(4px,1cqi,12px) 0;font-weight:550}.c-foot-night .low :is(a,p){margin:0;display:grid;align-items:center;min-height:44px;color:inherit}.c-foot-night .low a{text-decoration-color:rgb(255 255 255/.5);text-underline-offset:.3em}.c-foot-night .say{margin-left:auto!important}
 .c-foot-night a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @container (max-width:46rem){.c-foot-night .row{grid-template-columns:1fr 1fr}.c-foot-night .h{min-height:5.6rem}.c-foot-night .bell{width:100%}.c-foot-night .say{margin:0!important}}

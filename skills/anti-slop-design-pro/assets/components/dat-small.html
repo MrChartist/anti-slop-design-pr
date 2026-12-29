@@ -28,7 +28,7 @@ keys: every row is a slider: left and right go through the hours, up and down to
 .c-dat-small .when{margin:18px 0 6px}
 .c-dat-small .rows{position:relative;margin-top:62px}
 .c-dat-small .row{position:relative;display:grid;grid-template-columns:7.2rem minmax(0,1fr) 6.4rem;align-items:end;grid-template-rows:58px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,#0000)}
-.c-dat-small .row small{font-size:.8125rem}.c-dat-small .row>span{padding-bottom:9px;font-weight:600;transition:color .15s}.c-dat-small .row>span:last-of-type{text-align:right;font-size:var(--text-1);font-weight:500;color:var(--muted)}.c-dat-small .row b{font-size:1.125rem;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.c-dat-small .row small{font-size:1rem}.c-dat-small .row>span{padding-bottom:9px;font-weight:600;transition:color .15s}.c-dat-small .row>span:last-of-type{text-align:right;font-size:var(--text-1);font-weight:500;color:var(--muted)}.c-dat-small .row b{font-size:1.125rem;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .c-dat-small .plot{position:relative;height:84px;align-self:end}
 .c-dat-small .plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
 .c-dat-small .hill{fill:color-mix(in oklab,var(--accent) 30%,var(--t));opacity:.9}.c-dat-small .edge{stroke:color-mix(in oklab,var(--accent) 62%,var(--t));stroke-width:1.8;vector-effect:non-scaling-stroke}
@@ -46,6 +46,7 @@ keys: every row is a slider: left and right go through the hours, up and down to
 @media (prefers-reduced-motion:reduce){.c-dat-small *{transition:none!important}}
 /* A very long word breaks and stays in its box */
 .c-dat-small{overflow-wrap:break-word}.c-dat-small :where(*){min-width:0}.c-dat-small :is(button,a,td,th,label,li){overflow-wrap:anywhere}
+.c-dat-small{--text-1:.9375rem}
 </style>
 <figure class="c-dat-small"><div class="card">
   <div class="top"><p class="q">When is the pool quietest?</p><button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg><span>Table</span></button><h3 role="status"></h3></div>

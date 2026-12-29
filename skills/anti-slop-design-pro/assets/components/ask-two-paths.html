@@ -13,7 +13,7 @@ picture: two of your own that can meet in a line; here a cove, and the kelp that
 .c-ask-two-paths .half img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover;will-change:transform}
 .c-ask-two-paths .under img{top:0;height:104%;object-position:50% 0}
 .c-ask-two-paths .half::after{content:"";position:absolute;inset:0;transform:translateY(calc(var(--at,50%)));background:linear-gradient(oklch(from var(--accent) .24 .075 238/.78),oklch(from var(--accent) .3 .08 235/.3) 15rem,#0000 22rem)}
-.c-ask-two-paths .over::after{inset:-100% 0 100%;background:linear-gradient(#0000 calc(100% - 24rem),rgb(0 10 16/.16) calc(100% - 15rem),rgb(0 10 16/.5))}
+.c-ask-two-paths .over::after{inset:-100% 0 100%;background:linear-gradient(#0000 calc(100% - 26rem),rgb(0 10 16/.34) calc(100% - 14rem),rgb(0 10 16/.52))}
 .c-ask-two-paths .line{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;fill:none;overflow:visible}.c-ask-two-paths .line path{stroke:rgb(255 255 255/.9);stroke-width:2.5}.c-ask-two-paths .line path+path{stroke:rgb(255 255 255/.13);stroke-width:14}
 /* Each half hangs on the line: one stands on it, the other hangs under it. */
 .c-ask-two-paths .way{position:absolute;z-index:2;left:clamp(22px,4.4cqi,48px);right:clamp(22px,4.4cqi,48px);top:0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;will-change:transform}
@@ -54,7 +54,7 @@ for (const s of document.querySelectorAll('.c-ask-two-paths')) {
   s.addEventListener('click', (e) => { if (e.target.closest('button') || !e.detail) return; const b = s.getBoundingClientRect(); if (matchMedia('(hover:none)').matches) lean((e.clientY - b.top) / H < y ? (W < 608 ? .59 : .68) : (W < 608 ? .41 : .32)); });
   const take = (i) => { took = took === i ? -1 : i; to = took < 0 ? .5 : took ? .1 : .9; ways.forEach((w, k) => { const off = took >= 0 && k !== took; w.classList.toggle('gone', off); w.inert = off; }); buttons.forEach((b, k) => { b.textContent = took === k ? 'Let it go' : PATHS[k][0]; b.setAttribute('aria-pressed', took === k); notes[k].textContent = took === k ? PATHS[k][1] : first[k]; }); $('[role=status]').textContent = took < 0 ? 'Let go. Over or under?' : `${PATHS[took][2]} ${PATHS[took][1]}`; fit(); wake(); };
   buttons.forEach((b, i) => { b.addEventListener('click', () => take(i)); b.addEventListener('focus', () => { if (b.matches(':focus-visible')) lean(.5 + (i ? -1 : 1) * (W < 608 ? .09 : .18)); }); });
-  const fit = () => { W = s.clientWidth; H = s.clientHeight; tall = ways.map((w) => w.offsetHeight); draw(); }; new ResizeObserver(fit).observe(s); document.fonts?.ready.then(fit); fit();
+  const fit = () => { W = s.clientWidth; H = s.clientHeight; tall = ways.map((w) => w.offsetHeight); draw(); }; const eye = new ResizeObserver(fit); for (const e of [s, ...ways]) eye.observe(e); document.fonts?.ready.then(fit); fit();
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(s);
 }
 </script>

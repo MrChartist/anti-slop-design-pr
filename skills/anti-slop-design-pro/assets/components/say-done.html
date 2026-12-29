@@ -29,6 +29,10 @@ keys: focus lands on the ticket's heading; both its actions are buttons
 .c-say-done [hidden]{display:none}
 @media (forced-colors:active){.c-say-done :is(button,.ticket){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-say-done .ticket.come,.c-say-done .come .tick path{animation:none}.c-say-done button{transition:none}}
+.c-say-done dt{font-size:1rem}.c-say-done dd{font-size:1.3rem}.c-say-done button{font-size:1.0625rem}.c-say-done .ref{font-size:1.0625rem}.c-say-done .slot{background:linear-gradient(rgb(0 0 0/.7),rgb(0 0 0/.35));box-shadow:inset 0 2px 3px #000,0 1px 0 rgb(255 255 255/.4),0 0 0 1px rgb(255 255 255/.16)}
+.c-say-done .out{width:min(100%,46rem)}.c-say-done .ticket{width:min(100% - 20px,26rem)}
+@container (min-width:46rem){.c-say-done .scene{min-height:clamp(41rem,66.7cqi,74rem)}.c-say-done .out{min-height:clamp(33rem,55cqi,62rem)}.c-say-done .before{align-self:center;margin-bottom:11cqi}.c-say-done .before h2{font-size:clamp(3.4rem,7.6cqi,8rem);letter-spacing:-.055em;max-width:9em}.c-say-done .before p{font-size:clamp(1.125rem,1.8cqi,1.8rem);max-width:none}}
+@container (min-width:46rem){.c-say-done .before{width:min(100%,60rem)}.c-say-done .before p{width:100%;text-wrap:balance}}
 </style>
 <section class="c-say-done" aria-label="Ferry crossing"><div class="scene"><img src="pictures/room-5.webp" alt="A wooden shelter with a bench, open to the sea">
   <div class="out">

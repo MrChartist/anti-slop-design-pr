@@ -14,7 +14,7 @@ picture: your own, a single thing cut out
 .c-float-lang .shelf img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 3px rgb(20 20 50/.2)) drop-shadow(0 30px 24px rgb(20 20 50/.3))}
 .c-float-lang .say{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--space-3);padding:clamp(22px,5cqi,48px)}
 .c-float-lang h2{margin:0;font:var(--display-weight) clamp(2.3rem,7.4cqi,4.6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-float-lang .price{font:600 var(--text-4)/1 var(--font-body);font-variant-numeric:tabular-nums}
+.c-float-lang .price{margin:.35rem 0 .5rem;font:600 var(--text-4)/1 var(--font-body);font-variant-numeric:tabular-nums}
 .c-float-lang button{font:600 1.0625rem var(--font-body);min-height:52px;padding:0 1.5rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);cursor:pointer;transition:scale .35s var(--spring)}.c-float-lang button:active{scale:.96;box-shadow:var(--soft-down)}
 .c-float-lang button:focus-visible,.c-float-lang input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
 .c-float-lang .buy{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
@@ -23,7 +23,7 @@ picture: your own, a single thing cut out
 .c-float-lang dialog{box-sizing:border-box;width:min(36rem,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:clamp(18px,4vw,30px);border:0;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--frost-edge);overflow:auto;opacity:0;translate:0 24px;transition:opacity .2s,translate .35s var(--spring),overlay .35s allow-discrete,display .35s allow-discrete}.c-float-lang dialog[open]{opacity:1;translate:0}@starting-style{.c-float-lang dialog[open]{opacity:0;translate:0 24px}}
 .c-float-lang dialog::backdrop{background:rgb(0 0 0/.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .c-float-lang fieldset{margin:0 0 var(--space-4);padding:0;border:0;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:8px}
-.c-float-lang legend{margin-bottom:10px;padding:0;font:var(--display-weight) var(--text-3)/1.1 var(--font-display)}
+.c-float-lang legend{text-wrap:balance;margin-bottom:10px;padding:0;font:var(--display-weight) var(--text-3)/1.1 var(--font-display)}
 .c-float-lang label{position:relative;cursor:pointer}.c-float-lang input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 .c-float-lang label span{display:flex;justify-content:space-between;align-items:center;gap:.6rem;min-height:52px;padding:4px 1rem;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);font-weight:500}.c-float-lang label small{color:var(--muted);font-size:var(--text-1)}
 .c-float-lang :checked+span{background:var(--soft);box-shadow:var(--soft-edge),inset 0 0 0 2px var(--accent);font-weight:600}

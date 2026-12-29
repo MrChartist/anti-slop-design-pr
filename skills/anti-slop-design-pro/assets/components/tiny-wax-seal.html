@@ -26,8 +26,12 @@ scene: oat paper, a silk ribbon, bottle blue wax
 @container (max-width:40rem){.c-tiny-wax-seal .low{right:158px;bottom:22px}.c-tiny-wax-seal .low .k{padding:6px 16px;font-size:.9375rem;line-height:1.15}.c-tiny-wax-seal .seal{bottom:58px;width:128px;right:16px}.c-tiny-wax-seal .band{height:120px;right:42px}.c-tiny-wax-seal .words{margin-right:0;font-size:1.1875rem!important}.c-tiny-wax-seal h2{margin-bottom:.5em}}
 @media (prefers-reduced-motion:reduce){.c-tiny-wax-seal *,.c-tiny-wax-seal ::before,.c-tiny-wax-seal ::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-tiny-wax-seal .seal{border:2px solid ButtonText}}
+.c-tiny-wax-seal{height:auto;min-height:0}.c-tiny-wax-seal::before{content:"";display:block;height:39rem}@container (min-width:46rem){.c-tiny-wax-seal::before{height:clamp(41rem,66.7cqi,74rem)}}.c-tiny-wax-seal .bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-tiny-wax-seal .paper{box-shadow:0 1px 1px rgb(0 0 0/.3),0 34px 60px -20px rgb(0 0 0/.75)}.c-tiny-wax-seal h2{--h:clamp(2rem,5.6cqi,6rem);letter-spacing:-.05em}
+@container (min-width:46rem){.c-tiny-wax-seal .paper{inset:clamp(24px,5cqi,88px) auto clamp(24px,5cqi,88px) clamp(24px,5cqi,88px);translate:none;width:75%;max-width:none}.c-tiny-wax-seal .words{font-size:clamp(1.6rem,3.3cqi,3.6rem)!important;margin-right:0;max-width:21em}.c-tiny-wax-seal .low p{font-size:clamp(1.0625rem,1.55cqi,1.55rem)}}
 </style>
 <section class="c-tiny-wax-seal" aria-labelledby="tiny-wax-seal-h">
+  <img class="bg" src="pictures/green-4.webp" alt="">
   <div class="paper"><h2 id="tiny-wax-seal-h">Between the two gardens</h2>
     <p class="words" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-multiline="true" aria-label="The agreement. You can change it" tabindex="0">The pear tree may stay. Its roots are ours, its shade is yours, and in September you take the half that hangs on your side.</p>
     <div class="low"><p role="status">Press the seal to see who stands behind it. Change a word to see what it does.</p><button class="k" type="button" hidden>Put the words back</button></div>

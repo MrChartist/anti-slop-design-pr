@@ -34,6 +34,7 @@ picture: a sky with room to fly in, sky-1.webp
 .c-say-paper-plane .k{min-width:11.5rem;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.88));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -10px rgb(0 0 0/.6)}
 .c-say-paper-plane .k:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @container (max-width:44rem){.c-say-paper-plane .in{grid-template-columns:1fr;gap:26px;min-height:0;padding:28px 20px 26px}.c-say-paper-plane .say{order:-1;min-height:15.5rem;display:grid;align-content:start}.c-say-paper-plane .sheet{width:min(17.5rem,86%);justify-self:center}.c-say-paper-plane .in::before{background:linear-gradient(rgb(0 0 0/.5),#0000 55%)}.c-say-paper-plane .say p{margin:12px 0 18px}.c-say-paper-plane .k{justify-self:start}}
+@container (min-width:44.01rem){.c-say-paper-plane .in{min-height:clamp(41rem,66.7cqi,74rem);grid-template-columns:minmax(0,clamp(21rem,36cqi,40rem)) minmax(0,1fr)}.c-say-paper-plane .say h2{--h:clamp(3.6rem,8.4cqi,9rem);letter-spacing:-.055em}.c-say-paper-plane .say p{font-size:clamp(1.125rem,1.8cqi,1.8rem)}.c-say-paper-plane .k{min-height:58px;font-size:1.125rem}}
 </style>
 <section class="c-say-paper-plane" aria-labelledby="say-paper-plane-h"><img class="bg" src="pictures/sky-1.webp" alt="">
 <div class="in">

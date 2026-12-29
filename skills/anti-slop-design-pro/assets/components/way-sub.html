@@ -25,6 +25,7 @@ picture: your own, cut out, large enough to be looked into
 .c-way-sub section img{position:absolute;right:clamp(-20px,5cqi,70px);top:4%;height:92%;filter:drop-shadow(0 30px 34px rgb(0 0 0/.34))}
 .c-way-sub .near{margin:0 clamp(8px,1.4cqi,14px);min-height:32rem;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--shine);color:var(--shine-ink)}.c-way-sub .near p{color:color-mix(in oklab,var(--shine-ink) 78%,transparent)}.c-way-sub .near img{height:250%;top:-88%;right:-6%}
 .c-way-sub dl{margin:0;display:grid}.c-way-sub dl div{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid var(--line)}.c-way-sub dt{font-weight:600}.c-way-sub dd{margin:0;color:var(--muted);font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+@container (min-width:40.01rem){.c-way-sub .near::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 20%,color-mix(in oklab,var(--ink) 72%,transparent) 38%,#0000 60%)}}
 @container (max-width:40rem){.c-way-sub .parts{display:none}.c-way-sub section:not(:last-of-type){align-content:end;min-height:30.5rem}.c-way-sub section img{height:62%;top:2%;right:50%;translate:50% 0}.c-way-sub .near img{height:170%;top:-66%;right:-10%;translate:none}.c-way-sub .near::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(#0000,var(--ink) 62%)}.c-way-sub h2{max-width:none}}
 @media (prefers-reduced-motion:reduce){.c-way-sub :is(.bar::before,.buy){transition:none}}
 </style>

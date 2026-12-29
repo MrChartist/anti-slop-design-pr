@@ -5,7 +5,7 @@ use: anything paid for in more than one way, where the right one depends on how 
 not: one price for everybody; then say the price in one line
 motion: the ring glides to where you put it and carries the price, the page takes the colour of the answer, the figure rolls to the new price
 keys: Tab reaches the two numbers in the sentence, arrow keys change them; the map follows
-picture: made-8.webp; it needs a plain wall above the thing for the words
+picture: bicycle-1.webp under the map, made-8.webp further down; that one needs a plain wall above the thing for the words
 -->
 <style>
 .c-page-price{--pad:clamp(18px,5cqi,72px);--c0:color-mix(in oklab,var(--accent) 13%,var(--surface));--c1:color-mix(in oklab,var(--accent) 40%,var(--surface));--c2:var(--accent);--c3:oklch(from var(--accent) .22 calc(c*.5) h);--i0:var(--ink);--i1:var(--ink);--i2:var(--accent-ink);--i3:#fff;container-type:inline-size;position:relative;overflow:clip;background:var(--ground);color:var(--ink);font-family:var(--font-body);font-variant-numeric:tabular-nums}
@@ -14,11 +14,12 @@ picture: made-8.webp; it needs a plain wall above the thing for the words
 .c-page-price a{color:inherit}.c-page-price a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 /* the question */
 .c-page-price .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;padding:clamp(14px,2.4cqi,30px) var(--pad) 0;font-weight:600}.c-page-price .top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-.c-page-price h1{padding:clamp(2.4rem,6cqi,5.5rem) var(--pad) clamp(1.6rem,3.6cqi,3rem);font-size:clamp(2.75rem,8.9cqi,8.4rem);line-height:.96}
+.c-page-price h1{padding:clamp(1.2rem,2.4cqi,3rem) var(--pad) clamp(1.4rem,2.8cqi,2.6rem);font-size:clamp(2.75rem,7.6cqi,7.6rem);line-height:.96}
 .c-page-price h1 label{position:relative;display:inline-block;color:var(--accent);cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:.1em}.c-page-price h1 label::after{content:"";position:absolute;inset:auto 0 -.02em;height:max(3px,.045em);border-radius:9px;background:currentColor}
 .c-page-price h1 input{position:absolute;inset:0;width:100%;margin:0;opacity:0;pointer-events:none}.c-page-price label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
 /* the map of every answer */
-.c-page-price .map{--mh:clamp(25rem,50cqi,54rem);position:relative;overflow:hidden;height:var(--mh);background:linear-gradient(rgb(255 255 255/.09),#0000 60%),var(--c3);touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.c-page-price .map{--mh:clamp(24rem,41cqi,48rem);position:relative;overflow:hidden;height:var(--mh);background:linear-gradient(rgb(255 255 255/.09),#0000 60%),var(--c3);touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.c-page-price .map>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 60%;filter:brightness(.8);pointer-events:none}@container (min-width:140rem){.c-page-price .map>img{left:auto;right:0;width:140rem;-webkit-mask:linear-gradient(90deg,#0000,#000 20%);mask:linear-gradient(90deg,#0000,#000 20%)}}.c-page-price .map .z{fill-opacity:var(--fo,.8)}
 .c-page-price .map svg{position:absolute;inset:0;width:100%;height:100%}.c-page-price .map .sh{fill:none;stroke:#fff;stroke-opacity:.34;stroke-width:1.5}
 .c-page-price .map b{position:absolute;font:var(--display-weight) clamp(1.15rem,3.4cqi,3.6rem)/1.08 var(--font-display);letter-spacing:var(--display-tracking);pointer-events:none}.c-page-price .map b small{display:block;margin-top:.4em;font:500 clamp(.9375rem,1.5cqi,1.25rem)/1.3 var(--font-body);letter-spacing:0}.c-page-price .map .by{left:15.6cqi;bottom:4%;font-size:clamp(.9375rem,2.5cqi,2.8rem);color:var(--i1)}
 /* The ring stands in the middle of its field and is moved, not laid out anew. */
@@ -47,7 +48,7 @@ picture: made-8.webp; it needs a plain wall above the thing for the words
 <div class="c-page-price">
   <header class="top"><a href="#/">Corner Bikes</a><a href="#/where">Where they stand</a></header>
   <h1>I would ride <label><span></span><input type="range" min="1" max="14" value="4" aria-label="Rides a week"></label> a week, <label><span></span><input type="range" min="5" max="60" step="5" value="25" aria-label="Minutes each"></label> each</h1>
-  <div class="map"><svg role="img" aria-label="Which way of paying is cheapest for every number and length of rides"></svg><i aria-hidden="true"><span></span></i></div>
+  <div class="map"><img src="pictures/bicycle-1.webp" alt="" draggable="false"><svg role="img" aria-label="Which way of paying is cheapest for every number and length of rides"></svg><i aria-hidden="true"><span></span></i></div>
   <div class="axis" aria-hidden="true"><span>Right is more often, up is longer</span><span>Drag the ring</span></div>
   <section class="answer" aria-live="polite" aria-atomic="true"><div class="sum"></div><div><h2></h2><p></p><a class="go"></a></div></section>
   <section class="ways"><h2>The same rides, four ways</h2><ol></ol></section>
@@ -73,7 +74,7 @@ for (const s of document.querySelectorAll('.c-page-price')) {
     while (next.size) { let p = next.keys().next().value.split(',').map(Number), l = []; for (let q; (q = next.get(`${p}`)); p = q.pop()) { l.push(p); if (q.length < 2) next.delete(`${p}`); } l = l.filter((q, i) => { const a = l.at(i - 1), b = l[(i + 1) % l.length]; return (a[0] - q[0]) * (b[1] - q[1]) !== (a[1] - q[1]) * (b[0] - q[0]); }).map(([x, y]) => [(x - 1) * w, (13 - y) * h]);
       const R = Math.min(w, h) * 1.3, to = (a, b) => { const n = Math.hypot(b[0] - a[0], b[1] - a[1]), t = Math.min(.5, R / n); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t].map((v) => v.toFixed(1)); }; l.forEach((q, i) => { d += `${i ? 'L' : 'M'}${to(q, l.at(i - 1))}Q${q} ${to(q, l[(i + 1) % l.length])}`; }); d += 'Z'; }
     return d; };
-  const lay = () => { if (!map.clientWidth) return; const w = map.clientWidth, h = map.clientHeight, sv = map.querySelector('svg'); sv.setAttribute('viewBox', `0 0 ${w} ${h}`); sv.innerHTML = `<defs><linearGradient id="page-price-l" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".16"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="page-price-s" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="-2" stdDeviation="${(w / 70).toFixed(1)}" flood-color="#000" flood-opacity=".3"/></filter></defs>${[2, 1, 0].map((k) => { const d = zone(k, w / 14, h / 12); return `<path class="z" data-k="${k}" d="${d}" style="fill:var(--c${k})" filter="url(#page-price-s)"/><path d="${d}" fill="url(#page-price-l)"/><path class="sh" d="${d}"/>`; }).join('')}`; };
+  const lay = () => { if (!map.clientWidth) return; const w = map.clientWidth, h = map.clientHeight, sv = map.querySelector('svg'); sv.setAttribute('viewBox', `0 0 ${w} ${h}`); sv.innerHTML = `<defs><linearGradient id="page-price-l" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".16"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="page-price-s" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="-2" stdDeviation="${(w / 70).toFixed(1)}" flood-color="#000" flood-opacity=".3"/></filter></defs>${[2, 1, 0].map((k) => { const d = zone(k, w / 14, h / 12); return `<path class="z" data-k="${k}" d="${d}" style="fill:var(--c${k});--fo:${[.94, .88, .7][k]}" filter="url(#page-price-s)"/><path d="${d}" fill="url(#page-price-l)"/><path class="sh" d="${d}"/>`; }).join('')}`; };
   new ResizeObserver(lay).observe(map); lay();
   // The names on the map, where their ground is widest.
   map.querySelector('svg').insertAdjacentHTML('afterend', '<b style="left:2.4%;bottom:4%;color:var(--i0)">Free</b><b class="by">By the<br>ride</b><b style="right:4%;bottom:6%;text-align:right;color:var(--i2)">Month card<small>Often, and not far</small></b><b style="right:4%;top:6%;text-align:right;color:var(--i3)">Your own<small>Often, and far</small></b>');

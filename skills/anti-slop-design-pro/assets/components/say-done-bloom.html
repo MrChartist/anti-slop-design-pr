@@ -31,9 +31,11 @@ picture: a dawn. The night is made from the same picture, darkened
 @container (max-width:44rem){.c-say-done-bloom ol{grid-template-columns:1fr;gap:8px}.c-say-done-bloom li{padding:14px 20px}.c-say-done-bloom .ft button{flex:1}.c-say-done-bloom img{object-position:50% 100%}}
 @media (forced-colors:active){.c-say-done-bloom button,.c-say-done-bloom li{border:2px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-say-done-bloom :is(.day,.a,.b,li,button){transition:none!important}.c-say-done-bloom.yes .lit{animation:none}}
+@container (min-width:44.01rem){.c-say-done-bloom .in{min-height:clamp(41rem,66.7cqi,74rem)}.c-say-done-bloom :is(.a,.b){justify-items:start;text-align:left;padding:clamp(40px,6.4cqi,120px) clamp(28px,5.4cqi,104px) clamp(24px,3.6cqi,64px)}.c-say-done-bloom h2{font-size:clamp(4rem,10.4cqi,11.4rem);max-width:8ch}.c-say-done-bloom .d{max-width:none}.c-say-done-bloom .a p{text-wrap:pretty;max-width:27ch;font-size:clamp(1.1875rem,1.9cqi,1.9rem);margin:26px 0 30px}.c-say-done-bloom .ft{justify-self:stretch}}
+@container (min-width:44.01rem){.c-say-done-bloom .ft{justify-content:flex-start}}
 </style>
 <section class="c-say-done-bloom" aria-label="A berth on a night train, a sample booking"><img class="night" src="pictures/city-4.webp" alt=""><div class="veil"></div><div class="day"><img src="pictures/city-4.webp" alt="A long bridge on tall cables over still water at dawn"></div><div class="lit"></div>
-<div class="in"><div class="a"><h2>Sleep over the river</h2><p>Night train, Friday 22:10. Berth 14, lower, with sheets and a reading lamp. €89</p><button class="go" type="button">Book berth 14</button></div>
+<div class="in"><div class="a"><h2>Sleep over the river</h2><p>Night train, Friday 22:10. Berth&nbsp;14, lower, with sheets and a reading lamp. €89</p><button class="go" type="button">Book berth 14</button></div>
 <div class="b" role="group" aria-label="Booked"><h2 class="d" tabindex="-1">Berth 14 is yours</h2><p></p><ol><li style="--i:0"><b>Now</b><span>Your ticket is in your post. It opens without a connection.</span></li><li style="--i:1"><b>Friday 21:40</b><span>Doors open, carriage 6. The kettle is already on.</span></li><li style="--i:2"><b>Saturday 6:50</b><span>We knock before the bridge, so you see it.</span></li></ol><div class="ft"><button class="cal" type="button">Add to calendar</button><button class="no" type="button">Give it back</button></div></div></div></section>
 <script type="module" async>
 for (const s of document.querySelectorAll('.c-say-done-bloom')) {

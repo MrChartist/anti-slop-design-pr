@@ -29,6 +29,9 @@ keys: each person is a button; pressing says in words what the mark shows
 @media (hover:hover){.c-bit-face button:hover{background:var(--well)}}
 @media (forced-colors:active){.c-bit-face .face{border:1px solid CanvasText}.c-bit-face .face i{background:Highlight;forced-color-adjust:none}.c-bit-face .away .face i{background:Canvas;border-color:CanvasText}}
 @media (prefers-reduced-motion:reduce){.c-bit-face :is(button,i){transition:none}}
+.c-bit-face button{font-size:1rem}.c-bit-face .say{font-size:1.0625rem}.c-bit-face h2{letter-spacing:-.05em}
+@container (min-width:46rem){.c-bit-face .scene{min-height:clamp(41rem,66.7cqi,74rem);padding:clamp(20px,3.6cqi,64px);align-content:center}.c-bit-face .card{padding:clamp(24px,3.2cqi,56px)}.c-bit-face .row{padding-block:clamp(14px,1.8cqi,30px)}.c-bit-face h2{font-size:clamp(2.8rem,6cqi,6.4rem)}.c-bit-face .say{font-size:clamp(1.0625rem,1.7cqi,1.7rem)}.c-bit-face ul{flex-wrap:nowrap;justify-content:space-between;margin-top:clamp(20px,2.6cqi,44px)}.c-bit-face ul .face{--d:7.6cqi}.c-bit-face ul .md{--d:9.8cqi}.c-bit-face ul .lg{--d:12.8cqi}.c-bit-face button{font-size:clamp(1.0625rem,1.6cqi,1.6rem)}}
+@container (max-width:33.99rem){.c-bit-face ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;align-items:end;gap:18px 6px}}
 </style>
 <section class="c-bit-face" aria-label="What hangs in the portrait room"><div class="scene">
   <img src="pictures/painting.webp" alt="A painting of a wide waterfall in autumn woods">

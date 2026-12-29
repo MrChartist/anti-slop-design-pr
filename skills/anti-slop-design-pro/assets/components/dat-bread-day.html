@@ -11,7 +11,7 @@ picture: one loaf, photographed
 .c-dat-bread-day{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);font-weight:500;line-height:1.4;color:var(--ink);background:var(--surface);box-shadow:var(--plate-edge)}
 .c-dat-bread-day *{box-sizing:border-box}.c-dat-bread-day [hidden]{display:none!important}.c-dat-bread-day :is(h2,p){margin:0}
 .c-dat-bread-day button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.c-dat-bread-day :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.c-dat-bread-day .in{--crust:oklch(from var(--accent) .74 .115 68);display:flex;flex-direction:column;min-height:max(38rem,62cqi);padding:clamp(24px,3.8cqi,64px) clamp(20px,4cqi,72px) clamp(20px,2.6cqi,44px)}
+.c-dat-bread-day .in{--crust:oklch(from var(--accent) .74 .115 68);display:flex;flex-direction:column;min-height:clamp(40rem,66cqi,62rem);padding:clamp(24px,3.4cqi,60px) clamp(20px,4cqi,72px) clamp(24px,3.4cqi,52px)}
 .c-dat-bread-day .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 32px;align-items:flex-start}.c-dat-bread-day .top>:first-child{flex:1 1 24rem;min-width:0}
 .c-dat-bread-day h2{font:var(--display-weight) clamp(2.2rem,6cqi,6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-dat-bread-day .top p{margin-top:12px;font-size:clamp(1.0625rem,1.6cqi,1.5rem);color:var(--muted);text-wrap:pretty}
@@ -41,6 +41,7 @@ picture: one loaf, photographed
 @container (max-width:40rem){.c-dat-bread-day .in{min-height:43rem;padding:24px 18px 20px}.c-dat-bread-day .wk label{padding:0 14px}.c-dat-bread-day .as{padding:0 16px 0 12px}.c-dat-bread-day .cs{gap:5px}.c-dat-bread-day .hr{gap:5px}.c-dat-bread-day .key b{order:-1;width:100%}.c-dat-bread-day .hr span i{display:none}}
 @media (forced-colors:active){.c-dat-bread-day .st i,.c-dat-bread-day .st u{forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-dat-bread-day *,.c-dat-bread-day ::before,.c-dat-bread-day ::after{transition:none!important;animation:none!important}}
+.c-dat-bread-day{--text-1:.9375rem}
 </style>
 <section class="c-dat-bread-day" aria-labelledby="dat-bread-day-h"><div class="in">
   <div class="top"><div><h2 id="dat-bread-day-h" role="status">Best at eight: 70 loaves</h2><p>320 in the day, 30 more than last Saturday.</p></div><div class="c"><div class="wk" role="radiogroup" aria-label="Which Saturday"><label><input type="radio" name="dat-bread-day-w" value="0" checked>This Saturday</label><label><input type="radio" name="dat-bread-day-w" value="1">Last</label></div><button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg>Table</button></div></div>

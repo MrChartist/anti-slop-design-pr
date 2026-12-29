@@ -37,7 +37,7 @@ picture: sea-3.webp, food-6.webp, food-1.webp, room-5.webp and city-3.webp, one 
 .c-hero-chat-first .up{animation:c-hero-chat-first-up .5s var(--ease-out) both;animation-delay:calc(var(--i)*60ms)}@keyframes c-hero-chat-first-up{from{opacity:0;transform:translateY(18px)}}
 /* At rest the field stands in the flow, so that long chips and notes make the page taller instead of running off it. */
 .c-hero-chat-first:not(.told){display:flex;flex-direction:column;height:auto;min-height:clamp(43rem,100svh,60rem)}.c-hero-chat-first:not(.told) .home{position:static;flex:1;padding:40px 20px 24px}.c-hero-chat-first:not(.told) .dock{position:relative;left:auto;top:auto;translate:none;align-self:center;margin-bottom:6.8rem}
-.c-hero-chat-first .chips li{min-width:0;max-width:100%}.c-hero-chat-first:not(.told) .chips button{max-width:100%;padding-block:8px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.c-hero-chat-first .chips li{min-width:0;max-width:100%}.c-hero-chat-first.told .chips li{flex:none;max-width:none}.c-hero-chat-first:not(.told) .chips button{max-width:100%;padding-block:8px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
 @container (max-width:40rem){.c-hero-chat-first:not(.told) .dock{margin-bottom:24px}.c-hero-chat-first h2{font-size:19cqi}.c-hero-chat-first .told1{inset:4rem 20px 10.8rem;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:16px}.c-hero-chat-first .asked{margin-bottom:6px}.c-hero-chat-first h3{font-size:1.9rem}.c-hero-chat-first dl{margin:12px 0 14px;gap:3px 16px}.c-hero-chat-first .go{align-self:stretch}}
 @media (prefers-reduced-motion:reduce){.c-hero-chat-first,.c-hero-chat-first *{transition:none!important}.c-hero-chat-first .up{animation:none}}
 </style>

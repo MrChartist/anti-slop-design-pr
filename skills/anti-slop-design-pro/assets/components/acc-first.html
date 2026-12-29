@@ -10,11 +10,11 @@ picture: your own, several of one kind to choose from
 <style>
 .c-acc-first{container-type:inline-size;overflow:clip;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(23rem,100%),1fr));border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);color:var(--ink)}
 .c-acc-first [hidden]{display:none!important}
-.c-acc-first form{display:flex;flex-direction:column;gap:var(--space-3);min-height:34rem;padding:clamp(20px,5cqi,44px)}
-.c-acc-first .top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:600;font-size:var(--text-1)}
-.c-acc-first .q{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);animation:c-acc-first-in .4s var(--spring) both}@keyframes c-acc-first-in{from{opacity:0;translate:0 18px}}
-.c-acc-first h2{margin:0;font:var(--display-weight) clamp(2rem,6.5cqi,3rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-acc-first h2:focus{outline:0}
-.c-acc-first p{margin:0;color:var(--muted);line-height:1.5}
+.c-acc-first form{display:flex;flex-direction:column;gap:var(--space-3);min-height:clamp(34rem,66.6cqi,58rem);padding:clamp(20px,3.6cqi,40px)}
+.c-acc-first .top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:600;font-size:1rem}
+.c-acc-first .q{margin-block:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);animation:c-acc-first-in .4s var(--spring) both}@keyframes c-acc-first-in{from{opacity:0;translate:0 18px}}
+.c-acc-first h2{margin:0;font:var(--display-weight) clamp(2.3rem,5.4cqi,4.4rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-acc-first h2:focus{outline:0}
+.c-acc-first p{margin:0;color:var(--muted);line-height:1.5;font-size:1.125rem}
 .c-acc-first input[type=text]{box-sizing:border-box;width:100%;height:60px;padding:0 24px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);color:inherit;font:600 var(--text-3) var(--font-body)}
 .c-acc-first .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;border:0}
 .c-acc-first .pick label{position:relative;display:grid;gap:6px;text-align:center;font-weight:600;font-size:var(--text-1);cursor:pointer}.c-acc-first .pick img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner);box-shadow:var(--plate-edge);transition:scale .35s var(--spring)}.c-acc-first .pick input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
@@ -24,12 +24,12 @@ picture: your own, several of one kind to choose from
 .c-acc-first button:focus-visible,.c-acc-first input[type=text]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .c-acc-first .skip{min-height:44px;background:none;box-shadow:none;color:var(--ink);text-decoration:underline;text-underline-offset:.25em;padding:0 .4rem}
 .c-acc-first .nav{display:flex;justify-content:space-between;gap:12px;margin-top:auto}.c-acc-first .next{margin-left:auto;min-width:9rem;background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
-.c-acc-first .home{display:grid;align-content:center;justify-items:center;padding:clamp(20px,5cqi,44px);background:radial-gradient(100% 80% at 50% 0,color-mix(in oklab,var(--accent) 24%,var(--surface)),color-mix(in oklab,var(--accent) 8%,var(--surface)))}
-.c-acc-first .phone{box-sizing:border-box;width:min(18rem,100%);min-height:28rem;padding:26px 16px 16px;border-radius:44px;corner-shape:var(--corner);overflow:clip;background:var(--ground);box-shadow:var(--frost-edge),0 0 0 7px color-mix(in oklab,#000 88%,var(--accent))}
-.c-acc-first .phone>img{display:block;width:calc(100% + 32px);height:11rem;margin:-26px -16px 16px;object-fit:cover}
-.c-acc-first h3{margin:0 6px 2px;font:var(--display-weight) var(--text-4)/1.1 var(--font-display);letter-spacing:var(--display-tracking);overflow-wrap:anywhere}.c-acc-first .phone p{margin:0 6px 14px;font-size:var(--text-1)}
-.c-acc-first ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}.c-acc-first li{display:flex;align-items:center;gap:12px;padding:8px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);font-weight:600;animation:c-acc-first-in .4s var(--spring) both}.c-acc-first li img{width:52px;height:64px;object-fit:cover;border-radius:10px}.c-acc-first li small{display:block;font-weight:400;color:var(--muted)}
-.c-acc-first li.none{display:block;padding:18px;background:none;box-shadow:none;border:1.5px dashed var(--line);color:var(--muted);font-weight:500;text-align:center}
+.c-acc-first .home{display:grid}
+.c-acc-first .phone{position:relative;isolation:isolate;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;min-height:30rem;padding:clamp(20px,3.6cqi,40px);overflow:clip;color:#fff;background:#0f2a18}
+.c-acc-first .phone>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}.c-acc-first .phone::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(4 26 12/.3),rgb(4 26 12/.12) 30%,rgb(4 26 12/.82) 74%)}
+.c-acc-first h3{margin:0;font:var(--display-weight) clamp(2.2rem,5.4cqi,4.2rem)/1 var(--font-display);letter-spacing:var(--display-tracking);overflow-wrap:anywhere;text-wrap:balance}.c-acc-first .phone p{margin:10px 0 18px;font-size:1.0625rem;color:#fff}
+.c-acc-first ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}.c-acc-first li{display:flex;align-items:center;gap:12px;padding:8px;border-radius:24px;background:rgb(10 40 20/.5);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.4),inset 0 1px 0 rgb(255 255 255/.34);font-weight:600;font-size:1.0625rem;animation:c-acc-first-in .4s var(--spring) both}.c-acc-first li img{width:56px;height:60px;object-fit:cover;border-radius:16px}.c-acc-first li small{display:block;font-size:1rem;font-weight:500}
+.c-acc-first li.none{display:block;padding:20px 24px;font-weight:500}
 @media (prefers-reduced-motion:reduce){.c-acc-first .q,.c-acc-first li{animation:none}.c-acc-first button,.c-acc-first .pick img{transition:none}}
 </style>
 <div class="c-acc-first">

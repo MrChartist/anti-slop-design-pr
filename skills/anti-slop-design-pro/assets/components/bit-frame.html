@@ -31,8 +31,10 @@ keys: everything inside the screens can be reached and pressed
 @media (prefers-reduced-motion:reduce){.c-bit-frame :is(img,button){transition:none}}
 /* A very long word breaks and stays in its box */
 .c-bit-frame .app{overflow:auto}.c-bit-frame .app button{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere;border-radius:22px;flex-shrink:0}
+.c-bit-frame .scene{background:#000}.c-bit-frame .glow{position:absolute;inset:-12%;z-index:-1;width:124%;height:124%;object-fit:cover;filter:blur(46px) brightness(1.5) saturate(1.5)}.c-bit-frame h3 small{font-size:max(1rem,2.4cqi)}.c-bit-frame .phone h3 small,.c-bit-frame button{font-size:1rem}
+@container (min-width:46rem){.c-bit-frame .scene{min-height:clamp(41rem,66.7cqi,74rem);align-items:center;grid-template-columns:minmax(0,1fr) clamp(16rem,25cqi,30rem)}.c-bit-frame .laptop{max-width:none}.c-bit-frame .phone{width:100%;margin:0 0 0 -6cqi}.c-bit-frame .phone h3{font-size:clamp(2.1rem,3.4cqi,3.6rem)}}
 </style>
-<section class="c-bit-frame" aria-label="The cabin app on two machines"><div class="scene">
+<section class="c-bit-frame" aria-label="The cabin app on two machines"><div class="scene"><img class="glow" src="pictures/place-26.webp" alt="">
   <div class="laptop"><div class="lid"><div class="screen" role="group" aria-label="On a laptop"></div></div><div class="base" aria-hidden="true"></div></div>
   <div class="phone"><div class="screen" role="group" aria-label="On a phone"></div></div>
   <span role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>

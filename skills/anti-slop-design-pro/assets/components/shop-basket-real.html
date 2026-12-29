@@ -1,12 +1,12 @@
 <!--
 id: shop-basket-real
-title: A wicker basket you can see into
+title: A glass basket you can see into
 use: a small shop with things worth looking at once more before paying: a gallery, a flea market, a pottery
 not: a weekly shop of forty lines; rows are quicker there
-motion: a thing follows the hand out of the basket and lands on the table with a small bounce; put back, it sinks behind the weave, 450ms
+motion: a thing follows the hand out of the basket and lands on the table with a small bounce; put back, it sinks behind the glass, 450ms
 keys: each thing is a button: Enter takes it out, Enter again puts it back
-scene: a wicker basket, woven by the script, on a table by a pink wall
-picture: four things cut out of their ground
+scene: a basket of clear glass as thick as a finger, on a table by a pink wall
+picture: three things cut out of their ground
 -->
 <style>
 .c-shop-basket-real{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
@@ -16,13 +16,13 @@ picture: four things cut out of their ground
 .c-shop-basket-real .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .c-shop-basket-real .go{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:50px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--on);background:linear-gradient(rgb(255 255 255/.2),#0000 48%,rgb(0 0 0/.1)),var(--go);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),inset 0 -1.5px 2px rgb(0 0 0/.18),0 1px 2px rgb(0 0 0/.3),0 14px 22px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring)}
 .c-shop-basket-real .go:active{scale:.965;box-shadow:var(--dim-down)}.c-shop-basket-real .go:focus-visible{outline:3px solid var(--ring,currentColor);outline-offset:3px}
-.c-shop-basket-real .in{position:relative;height:38rem;--ink:oklch(from var(--accent) .28 .07 15);color:var(--ink);background:radial-gradient(46rem 26rem at 52% 24%,rgb(255 255 255/.6),#0000 70%),linear-gradient(oklch(from var(--accent) .84 .075 14),oklch(from var(--accent) .77 .1 14) 78%)}
+.c-shop-basket-real .in{position:relative;min-height:clamp(42rem,66.6cqi,60rem);--ink:oklch(from var(--accent) .28 .07 15);color:var(--ink);background:radial-gradient(46rem 26rem at 52% 24%,rgb(255 255 255/.6),#0000 70%),linear-gradient(oklch(from var(--accent) .84 .075 14),oklch(from var(--accent) .77 .1 14) 78%)}
 .c-shop-basket-real .in::before{content:"";position:absolute;inset:auto 0 0;height:8.4rem;background:linear-gradient(rgb(255 255 255/.75),#0000 2px),radial-gradient(60% 120% at 50% 0,#0000,rgb(90 20 20/.12)),linear-gradient(oklch(from var(--accent) .97 .012 60),oklch(from var(--accent) .91 .025 50))}
 .c-shop-basket-real .say{position:absolute;left:clamp(20px,4.6cqi,52px);top:clamp(24px,4.2cqi,46px);width:min(17rem,30cqi)}
 .c-shop-basket-real h2{--h:clamp(3rem,7.6cqi,5rem);font-variant-numeric:tabular-nums;letter-spacing:-.05em}
 .c-shop-basket-real .say p{margin:.7rem 0 1.4rem;font-size:1.0625rem;min-height:2.9em}
 .c-shop-basket-real .go{--go:var(--ink);--on:#fff}.c-shop-basket-real .go[aria-disabled=true]{opacity:.55}
-.c-shop-basket-real .bk{position:absolute;left:54%;bottom:1.9rem;width:29rem;height:32rem;translate:-50%;--k:1}
+.c-shop-basket-real .bk{position:absolute;left:54%;bottom:3rem;width:29rem;height:32rem;translate:-50%;--k:1}
 .c-shop-basket-real .bk>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .c-shop-basket-real .front{z-index:3;filter:drop-shadow(0 -3px 3px rgb(50 20 0/.35))}
 .c-shop-basket-real .floor{position:absolute;inset:auto -3% -10px;height:3.4rem;background:radial-gradient(closest-side,rgb(70 20 10/.6),#0000);z-index:-1}
@@ -44,25 +44,21 @@ picture: four things cut out of their ground
 <section class="c-shop-basket-real" aria-labelledby="shop-basket-real-h"><div class="in">
   <div class="say"><h2 id="shop-basket-real-h"></h2><p role="status"></p><button class="go" type="button"></button></div>
   <div class="bk" role="group" aria-label="In the basket"><span class="floor"></span><svg class="back" viewBox="0 0 464 512" aria-hidden="true"></svg>
-    <button class="t" type="button" data-c="42000" data-n="Violin" style="--x:68%;--b:21%;--w:28%;--q:188/560;--r:15deg;--tx:50%;--ty:27%"><img src="pictures/thing-1.webp" alt="" draggable="false"><span class="tag"></span></button>
-    <button class="t" type="button" data-c="3600" data-n="Pink vase" style="--x:29%;--b:31%;--w:29%;--q:682/1200;--r:-11deg;--tx:50%;--ty:17%"><img src="pictures/vase.webp" alt="" draggable="false"><span class="tag"></span></button>
-    <button class="t" type="button" data-c="6450" data-n="Red teapot" style="--x:47%;--b:40%;--w:44%;--q:560/449;--r:-4deg;--tx:43%;--ty:30%"><img src="pictures/thing-9.webp" alt="" draggable="false"><span class="tag"></span></button>
+    <button class="t" type="button" data-c="42000" data-n="Violin" style="--x:70%;--b:10.500%;--w:28%;--q:188/560;--r:15deg;--tx:50%;--ty:27%"><img src="pictures/thing-1.webp" alt="" draggable="false"><span class="tag"></span></button>
+    <button class="t" type="button" data-c="3600" data-n="Pink vase" style="--x:27%;--b:11%;--w:36%;--q:682/1200;--r:-11deg;--tx:50%;--ty:17%"><img src="pictures/vase.webp" alt="" draggable="false"><span class="tag"></span></button>
+    <button class="t" type="button" data-c="6450" data-n="Red teapot" style="--x:47%;--b:9%;--w:47%;--q:560/449;--r:-4deg;--tx:43%;--ty:30%"><img src="pictures/thing-9.webp" alt="" draggable="false"><span class="tag"></span></button>
     <svg class="front" viewBox="0 0 464 512" aria-hidden="true"></svg></div>
 </div></section>
 <script type="module" async>
 let ids = 0;
 for (const s of document.querySelectorAll('.c-shop-basket-real')) {
-  const g = `shop-basket-real-${++ids}`, $ = (q) => s.querySelector(q), box = $('.in'), bk = $('.bk'), T = [...s.querySelectorAll('.t')], say = $('[role=status]'), eur = (c) => `€${(c / 100).toFixed(2)}`.replace('.00', ''), o = (c) => `oklch(from var(--accent) ${c})`;
-  // The weave. Seen from a little above: every row is a ring, and each strand goes over one stake and under the next.
-  const CX = 232, TOP = 262, BOT = 474, R = (v) => 218 - 44 * v ** 1.25, at = (th, v) => [CX + R(v) * Math.sin(th), TOP + (BOT - TOP) * v + Math.cos(th) * (34 - 8 * v)], N = 15, ROWS = 17, f = (n) => n.toFixed(1);
-  const strand = (a, b, v, h, tone) => { const m = (a + b) / 2, [x1, y1] = at(a, v), [x2, y2] = at(b, v), [xm, ym] = at(m, v), l = Math.max(.24, Math.cos(m) * .5 + Math.sin(-m) * .1 + .43) * (1 - v * .2); return `<path d="M${f(x1)} ${f(y1)}Q${f(xm)} ${f(ym + (ym - (y1 + y2) / 2))} ${f(x2)} ${f(y2)}" fill="none" stroke-linecap="round" stroke="${o(`${f(l * 100 * tone * .86) / 100} .1 70`)}" stroke-width="${h}"/><path d="M${f(x1)} ${f(y1 - h * .24)}Q${f(xm)} ${f(ym + (ym - (y1 + y2) / 2) - h * .26)} ${f(x2)} ${f(y2 - h * .24)}" fill="none" stroke-linecap="round" stroke="${o(`${Math.min(.95, l * 1.17 * tone).toFixed(3)} .085 82`)}" stroke-width="${h * .3}"/>`; };
-  let w = `<path d="M14 ${TOP}Q18 380 58 ${BOT}Q232 ${BOT + 52} 406 ${BOT}Q446 380 450 ${TOP}Q232 ${TOP + 66} 14 ${TOP}Z" fill="${o('.27 .06 50')}"/>`; const step = Math.PI / N;
-  for (let r = 0; r < ROWS; r++) { const v = (r + .9) / ROWS; for (let k = -1; k <= N; k++) if ((k + r) % 2) { const a = Math.max(-1.55, -Math.PI / 2 + (k - .42) * step), b = Math.min(1.55, -Math.PI / 2 + (k + 1.42) * step); if (b > a) w += strand(a, b, v, 11, [1, .94, 1.05][(r * 3 + k * 5 + 9) % 3] * (r === 5 || r === 11 ? .66 : 1)); } }
-  // Two strands twisted round the rim, before and behind
-  const ring = (from, to) => { let h = ''; for (let i = 0; i < 26; i++) { const a = from + (to - from) * i / 26, b = from + (to - from) * (i + 1.5) / 26, p = (t, d) => `${f(CX + 223 * Math.cos(t))} ${f(TOP - 3 + d + 36 * Math.sin(t))}`, l = .56 + .16 * -Math.cos(a) * .4 + (to > from ? .12 : 0); h += `<path d="M${p(a, -7)}Q${p((a + b) / 2, -8)} ${p(b, 7)}" fill="none" stroke="${o('.38 .08 55')}" stroke-width="13" stroke-linecap="round"/><path d="M${p(a, -7)}Q${p((a + b) / 2, -8)} ${p(b, 7)}" fill="none" stroke="${o(`${(l + .1).toFixed(3)} .1 72`)}" stroke-width="10" stroke-linecap="round"/><path d="M${p(a, -9)}Q${p((a + b) / 2, -11)} ${p(b, 3)}" fill="none" stroke="${o(`${(l + .24).toFixed(3)} .08 82`)}" stroke-width="2.6" stroke-linecap="round"/>`; } return h; };
-  const arch = (x) => { let h = ''; for (let i = 0; i < 34; i++) { const p = (t) => { const a = Math.PI * (1 - t / 34); return [CX + 208 * Math.cos(a), 258 - 236 * Math.sin(a)]; }, [a, b] = p(i), [c, d] = p(i + 1.7), nx = (d - b) * .3, ny = -(c - a) * .3; h += `<path d="M${f(a - nx)} ${f(b - ny)}L${f(c + nx)} ${f(d + ny)}" stroke="${o('.36 .08 55')}" stroke-width="15" stroke-linecap="round"/><path d="M${f(a - nx)} ${f(b - ny)}L${f(c + nx)} ${f(d + ny)}" stroke="${o(`${(.7 - i * .006).toFixed(3)} .1 70`)}" stroke-width="11" stroke-linecap="round"/><path d="M${f(a - nx - 1)} ${f(b - ny - 3)}L${f(c + nx - 1)} ${f(d + ny - 3)}" stroke="${o(`${(.87 - i * .006).toFixed(3)} .08 80`)}" stroke-width="2.6" stroke-linecap="round"/>`; } return h; };
-  $('.front').innerHTML = `<defs><linearGradient id="${g}a"><stop stop-color="rgb(50 15 0/.5)"/><stop offset=".22" stop-color="rgb(50 15 0/0)"/><stop offset=".7" stop-color="rgb(50 15 0/0)"/><stop offset="1" stop-color="rgb(50 15 0/.6)"/></linearGradient></defs>${w}<path d="M14 ${TOP}Q18 380 58 ${BOT}Q232 ${BOT + 52} 406 ${BOT}Q446 380 450 ${TOP}Q232 ${TOP + 66} 14 ${TOP}Z" fill="url(#${g}a)"/>${ring(Math.PI, 0)}`;
-  $('.back').innerHTML = `${arch()}<ellipse cx="${CX}" cy="${TOP}" rx="219" ry="37" fill="${o('.24 .055 48')}"/><ellipse cx="${CX}" cy="${TOP + 14}" rx="190" ry="26" fill="rgb(0 0 0/.4)"/>${ring(-Math.PI, 0)}`;
+  const g = `shop-basket-real-${++ids}`, $ = (q) => s.querySelector(q), box = $('.in'), bk = $('.bk'), T = [...s.querySelectorAll('.t')], say = $('[role=status]'), eur = (c) => `€${(c / 100).toFixed(2)}`.replace('.00', '');
+  // The vessel: clear glass as thick as a finger. What is seen through it is a shade darker, its edges take the light, its foot is a lens.
+  const W = 'M12 214C16 330 24 424 40 468Q48 500 92 504Q232 516 372 504Q416 500 424 468C440 424 448 330 452 214', L = (id, x2, y2, l) => `<linearGradient id="${g}${id}" x2="${x2}" y2="${y2}">${l.map(([p, c, a]) => `<stop offset="${p}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
+  $('.back').innerHTML = `<defs>${L('b', 1, 0, [[0, '#5b1220', .4], [.12, '#5b1220', .1], [.5, '#fff', .16], [.88, '#5b1220', .12], [1, '#5b1220', .42]])}</defs><path d="${W}Q232 262 12 214Z" fill="url(#${g}b)"/><path d="M12 214A220 34 0 0 1 452 214" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3"/><path d="M22 217A210 27 0 0 1 442 217" fill="none" stroke="#7a1c30" stroke-opacity=".34" stroke-width="2"/>`;
+  $('.front').innerHTML = `<defs>${L('a', 1, 0, [[0, '#fff', .82], [.025, '#fff', .3], [.05, '#fff', .05], [.09, '#fff', .3], [.2, '#fff', .1], [.24, '#fff', 0], [.74, '#fff', 0], [.8, '#fff', .16], [.9, '#fff', .05], [.965, '#7a1c30', .2], [.985, '#fff', .4], [1, '#fff', .8]])}${L('c', 0, 1, [[0, '#fff', 0], [.3, '#fff', .3], [.62, '#c2566c', .34], [1, '#fff', .75]])}${L('d', 0, 1, [[0, '#fff', .5], [.7, '#fff', .16], [1, '#fff', .02]])}</defs>
+    <path d="${W}A220 34 0 0 1 12 214Z" fill="url(#${g}a)"/><path d="M37 458Q232 494 427 458Q420 500 372 504Q232 516 92 504Q48 500 37 458Z" fill="url(#${g}c)"/><path d="M37 458Q232 494 427 458" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M52 262C56 340 62 400 70 438Q78 446 92 448C80 396 74 330 74 266Q62 265 52 262Z" fill="url(#${g}d)"/><path d="M398 262C396 330 392 380 384 428L396 424C404 376 409 330 410 259Z" fill="url(#${g}d)" opacity=".7"/>
+    <path d="M12 214A220 34 0 0 0 452 214" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="5"/><path d="M14 219A218 33 0 0 0 450 219" fill="none" stroke="#7a1c30" stroke-opacity=".3" stroke-width="2"/><path d="M96 503Q232 514 368 503" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linecap="round"/>`;
   const WORD = ['Nothing', 'One find', 'Two finds', 'Three finds'], isOut = (t) => t.classList.contains('out'), inn = () => T.filter((t) => !isOut(t)), sum = () => inn().reduce((n, t) => n + +t.dataset.c, 0);
   // Where a thing stands when it is out: in a row on the table, to the right of the basket, or in front of it on a phone.
   const lay = () => { const W = box.clientWidth, tall = W < 736, k = tall ? .76 : 1, z = tall ? .46 : .56, b = bk.offsetLeft - bk.offsetWidth / 2, outs = T.filter(isOut); for (const t of T) { t.style.setProperty('--z', isOut(t) ? z : 1); if (!isOut(t)) { t.style.setProperty('--dx', '0px'); t.style.removeProperty('--dy'); } }

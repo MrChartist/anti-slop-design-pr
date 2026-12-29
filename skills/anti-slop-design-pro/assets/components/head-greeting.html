@@ -36,7 +36,7 @@ scene: the sky's colours by the hour; they are the sky's own
 .c-head-greeting .line:has(:focus-visible) output{outline:3px solid #fff;outline-offset:3px}
 .c-head-greeting .now{position:absolute;right:var(--pad);bottom:calc(var(--pad)*.5 + 62px)}
 .c-head-greeting ul{list-style:none;margin:0;padding:14px clamp(20px,4.8cqi,56px) 20px;min-height:104px;box-sizing:content-box}
-.c-head-greeting li{display:grid;grid-template-columns:5rem 1fr;height:52px;align-items:baseline;align-content:center;font:var(--display-weight) 1.5rem/1.2 var(--font-display);letter-spacing:-.025em}.c-head-greeting li time{color:var(--muted);font:500 1.125rem/1.2 var(--font-body);letter-spacing:0;font-variant-numeric:tabular-nums}
+.c-head-greeting li{display:grid;grid-template-columns:5rem 1fr;height:52px;align-items:baseline;align-content:center;font:var(--display-weight) 1.5rem/1.2 var(--font-display);letter-spacing:-.025em}.c-head-greeting li:has(time:empty){grid-template-columns:1fr}.c-head-greeting time:empty{display:none}.c-head-greeting li{text-wrap:balance}.c-head-greeting li time{color:var(--muted);font:500 1.125rem/1.2 var(--font-body);letter-spacing:0;font-variant-numeric:tabular-nums}
 @container (max-width:44rem){.c-head-greeting .orb{--rise:36%}.c-head-greeting .hill{translate:-52% 0;bottom:74px}.c-head-greeting .top{height:37rem}.c-head-greeting .top::after{content:"";position:absolute;inset:auto 0 0;height:76px;z-index:-1;background:#000}.c-head-greeting .hill::after{bottom:-78px;background:linear-gradient(#0000,rgb(0 0 0/.8) 70%)}.c-head-greeting .now{bottom:auto;top:calc(var(--pad)*.9 + 9.4rem);right:auto;left:var(--pad)}}
 @media (prefers-reduced-motion:reduce){.c-head-greeting button{transition:none}}
 </style>

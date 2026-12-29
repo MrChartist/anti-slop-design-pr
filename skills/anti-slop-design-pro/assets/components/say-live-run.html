@@ -34,9 +34,11 @@ picture: the place where it happens
 @container (max-width:30rem){.c-say-live-run .l1{padding:22px 22px}.c-say-live-run .l1 .km{--s:5rem}}
 @media (forced-colors:active){.c-say-live-run .a{border:2px solid ButtonText}.c-say-live-run .bar i,.c-say-live-run .hill .y{background:Highlight;fill:Highlight}}
 @media (prefers-reduced-motion:reduce){.c-say-live-run .pg{transition:none}}
+@container (min-width:44rem){.c-say-live-run .in{height:clamp(41rem,66.7cqi,74rem)}.c-say-live-run .l1 .km{--s:7.4rem}.c-say-live-run :is(.top,.end){font-size:1.125rem}.c-say-live-run .pg{font-size:clamp(1.0625rem,1.8cqi,1.8rem)}.c-say-live-run .l2 h2{font-size:clamp(1.25rem,2.1cqi,2.1rem)}.c-say-live-run .say{font-size:1.1875rem}}
+@container (min-width:44rem){.c-say-live-run .l1 .km{--s:112px}.c-say-live-run .l1{padding:20px 30px}.c-say-live-run :is(.top,.end){font-size:1.0625rem}}
 </style>
 <section class="c-say-live-run" aria-label="Following a runner, sample figures"><img src="pictures/place-17.webp" alt="A road winding down through a brown valley to the sea">
-<div class="in"><p class="pg">Pull the line down, as far as you like. Nora shares this until the run is over.</p>
+<div class="in"><p class="pg">Pull it down, as far as you like. Nora shares this until the run is over.</p>
 <div class="a">
 <div class="l l0"><span>Nora is running</span><b></b></div>
 <div class="l l1"><div class="top"><h3 style="font:inherit">Nora</h3><span class="pc"></span></div><div class="km"></div><div class="bar"><i></i></div><div class="end"><span class="go"></span><span class="fin"></span></div></div>
@@ -50,7 +52,7 @@ const kmAt = (t) => { let i = 0; while (i < 42 && SUM[i + 1] < t) i++; return Ma
 for (const s of document.querySelectorAll('.c-say-live-run')) {
   const $ = (q) => s.querySelector(q), box = $('.in'), a = $('.a'), L = [0, 1, 2].map((i) => $(`.l${i}`)), gr = $('.gr'), sm = $('.sm'), inp = $('input'), sr = $('.sr'), calm = matchMedia('(prefers-reduced-motion:reduce)'), t0 = Date.now() - (SUM[29] + 120) * 1000; let g = 0, v = 0, to = 0, raf = 0, last = 0, held = null, look = 0, moved = false;
   const mix = (a, b, t) => a + (b - a) * t;
-  const draw = () => { const W = box.clientWidth, Hh = box.clientHeight, w1 = Math.min(560, W - 24), R = [[Math.min(340, W - 32), 64, 22, 32], [w1, 304, 22, 46], [W, Hh, 0, 0]], q = Math.max(-.12, Math.min(2.06, g)), i = q < 1 ? 0 : 1, t = q - i, [w, h, y, r] = R[0].map((_, k) => mix(R[i][k], R[i + 1][k], t)); Object.assign(a.style, { width: `${w}px`, height: `${h}px`, transform: `translate(${(W - w) / 2}px,${y}px)`, borderRadius: g > 1.97 ? 'inherit' : `${r}px` }); a.style.setProperty('--b', `${q > 1 ? mix(20, 0, Math.min(1, t)) : 20}px`);
+  const draw = () => { const W = box.clientWidth, Hh = box.clientHeight, w1 = Math.min(560, W - 24), z = Math.min(2, parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1), R = [[Math.min(340 * z, W - 32), 64 * z, 22, 32 * z], [w1, 304 * z, 22, 46], [W, Hh, 0, 0]], q = Math.max(-.12, Math.min(2.06, g)), i = q < 1 ? 0 : 1, t = q - i, [w, h, y, r] = R[0].map((_, k) => mix(R[i][k], R[i + 1][k], t)); Object.assign(a.style, { width: `${w}px`, height: q <= 1 ? `${h / z / 16}rem` : `${h}px`, transform: `translate(${(W - w) / 2}px,${y}px)`, borderRadius: g > 1.97 ? 'inherit' : `${r}px` }); a.style.setProperty('--b', `${q > 1 ? mix(20, 0, Math.min(1, t)) : 20}px`);
     L.forEach((e, k) => { const o = Math.max(0, 1 - Math.abs(q - k) * 2.4); e.style.opacity = o; e.classList.toggle('on', o > .02 || k === to); }); s.querySelector('.pg').style.opacity = q > 1.2 ? 0 : 1; };
   const tick = (n) => { let d = Math.min(.2, (n - last) / 1000); last = n; for (; d > 0; d -= .004) { v += ((to - g) * 210 - v * 23) * .004; g += v * .004; } if (Math.abs(to - g) < .001 && Math.abs(v) < .01) { g = to; v = 0; } draw(); raf = g === to ? 0 : requestAnimationFrame(tick); };
   const set = (n, focus) => { const was = to; to = Math.max(0, Math.min(2, n)); gr.hidden = to === 2; gr.style.display = to === 2 ? 'none' : ''; L[2].inert = to !== 2; gr.ariaExpanded = String(to > 0); gr.ariaLabel = to ? 'Nora: show the whole screen' : 'Nora is running: show more'; if (calm.matches) { g = to; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } if (focus) L[to].classList.add('on'), (to === 2 ? inp : gr).focus({ preventScroll: true }); if (was !== to) sr.textContent = ['A line.', `Nora, ${$('.l0 b').textContent}. ${$('.go').textContent}.`, `Whole screen. ${$('h2').textContent}`][to]; };
@@ -60,6 +62,6 @@ for (const s of document.querySelectorAll('.c-say-live-run')) {
   a.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('.hill,.sm')) return; held = { y: e.clientY, g, p: e.clientY, t: e.timeStamp, v: 0 }; moved = false; });
   a.addEventListener('pointermove', (e) => { if (!held) return; const dy = e.clientY - held.y; if (!moved) { if (Math.abs(dy) < 6) return; moved = true; a.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); raf = 0; } held.v = held.v * .5 + (e.clientY - held.p) / Math.max(1, e.timeStamp - held.t) * .5; held.p = e.clientY; held.t = e.timeStamp; g = Math.max(-.1, Math.min(2.05, held.g + dy / (held.g < 1 && g < 1 ? 240 : 330))); v = 0; draw(); });
   const up = () => { if (!held) return; const h = held; held = null; if (!moved) return; v = h.v * 3; set(Math.round(g + h.v * .35), true); setTimeout(() => { moved = false; }, 50); }; a.addEventListener('pointerup', up); a.addEventListener('pointercancel', up);
-  new ResizeObserver(draw).observe(box); live(); setInterval(() => { if (s.isConnected && !document.hidden) live(); }, 1000); set(0); draw();
+  new ResizeObserver(draw).observe(box); live(); setInterval(() => { if (s.isConnected && !document.hidden) live(); }, 1000); if (box.clientWidth > 700) to = g = 1; /* with room, the card is there at once */ set(to); draw();
 }
 </script>

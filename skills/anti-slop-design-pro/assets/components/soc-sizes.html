@@ -35,7 +35,7 @@ picture: one thing on a dark ground, so it can be placed anew in every shape
 .c-soc-sizes .cov input{appearance:none;position:relative;width:54px;height:32px;margin:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);cursor:pointer;transition:background-color .2s}.c-soc-sizes .cov input::before{content:"";position:absolute;inset:3px auto 3px 3px;width:26px;border-radius:min(var(--radius-control),50%);background:var(--soft);box-shadow:var(--soft-edge);transition:translate .35s var(--spring)}
 .c-soc-sizes .cov input:checked{background:var(--good)}.c-soc-sizes .cov input:checked::before{translate:22px 0}
 .c-soc-sizes :is(textarea,input):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-@container (max-width:52rem){.c-soc-sizes .in{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"w w" "t s" "f f"}.c-soc-sizes form{margin-top:10px}}
+@container (max-width:52rem){.c-soc-sizes .in{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"w w" "t s" "f f"}.c-soc-sizes form{margin-top:10px}}@container (max-width:21rem){.c-soc-sizes .s b{--z:calc(10cqw*var(--k,1))}.c-soc-sizes .t b{--z:calc(15cqw*var(--k,1));top:36cqh}}
 @media (forced-colors:active){.c-soc-sizes .cov input{border:1px solid}.c-soc-sizes .cov input:checked{background:Highlight;forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-soc-sizes :is(.card::after,.cov input,.cov input::before){transition:none}}
 .c-soc-sizes .cov>*{min-width:0;overflow-wrap:anywhere}.c-soc-sizes .cov input{min-width:54px}

@@ -26,9 +26,10 @@ picture: place-14, place-11, place-12, place-2 and place-13, with their true pho
 .c-page-studio-dark nav{position:absolute;z-index:2;inset:clamp(12px,2cqi,20px) clamp(12px,2cqi,20px) auto auto;display:flex;padding:4px;border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.16);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.4),inset 0 1.5px 1px rgb(255 255 255/.45);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
 .c-page-studio-dark nav button{min-height:46px;padding:0 18px;border-radius:min(var(--radius-control),99px);font-weight:600}
 .c-page-studio-dark .hi{height:43rem;padding:0 var(--p) 2.4rem;display:grid;align-content:end}
+.c-page-studio-dark .hi{position:relative;isolation:isolate;overflow:hidden}.c-page-studio-dark .hi img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:62% 30%;-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}.c-page-studio-dark .hi::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgb(0 0 0/.72),rgb(0 0 0/.5) 40%,#0000 72%)}
 .c-page-studio-dark .hi h2{font-size:min(29.5cqi,19.6rem);line-height:.76;letter-spacing:-.065em;margin-left:-.05em}
 .c-page-studio-dark .hi h2 span{display:block}
-.c-page-studio-dark .hi p{font-size:1.25rem;max-width:25em;margin:0 0 clamp(26px,3cqi,34px)}
+.c-page-studio-dark .hi p{text-shadow:0 0 14px rgb(0 0 0/.55);font-size:1.25rem;max-width:25em;margin:0 0 clamp(26px,3cqi,34px)}
 .c-page-studio-dark .w{position:relative;display:block;width:100%;height:27rem;overflow:hidden}
 .c-page-studio-dark .w:focus-visible{outline:0}
 .c-page-studio-dark .w:focus-visible::after{content:"";position:absolute;inset:6px;border:3px solid #fff;border-radius:24px}
@@ -69,12 +70,13 @@ picture: place-14, place-11, place-12, place-2 and place-13, with their true pho
 .c-page-studio-dark .rd svg{width:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .c-page-studio-dark .x{position:absolute;z-index:1;right:clamp(16px,3cqi,34px);top:clamp(16px,3cqi,34px);opacity:0;transition:opacity .3s}
 @container (max-width:45.99rem){.c-page-studio-dark .sz{grid-template-columns:minmax(0,1fr)}.c-page-studio-dark .wall{height:16rem}}
-@container (max-width:39.99rem){.c-page-studio-dark .w{height:19rem}.c-page-studio-dark .w b{font-size:clamp(6.4rem,34cqi,9rem)}.c-page-studio-dark .hi h2{font-size:33cqi;line-height:.8}.c-page-studio-dark .hi{height:36rem}.c-page-studio-dark .cap{flex-wrap:wrap}.c-page-studio-dark .wall{height:13rem}}
+@container (max-width:39.99rem){.c-page-studio-dark .w{height:19rem}.c-page-studio-dark .w b{font-size:clamp(6.4rem,34cqi,9rem)}.c-page-studio-dark .hi{position:relative;isolation:isolate;overflow:hidden}.c-page-studio-dark .hi img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:62% 30%;-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}.c-page-studio-dark .hi::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgb(0 0 0/.72),rgb(0 0 0/.5) 40%,#0000 72%)}
+.c-page-studio-dark .hi h2{font-size:33cqi;line-height:.8}.c-page-studio-dark .hi{height:36rem}.c-page-studio-dark .cap{flex-wrap:wrap}.c-page-studio-dark .wall{height:13rem}}
 @media (prefers-reduced-motion:reduce){.c-page-studio-dark .sc{scroll-behavior:auto}}
 @media (prefers-reduced-motion:reduce){.c-page-studio-dark *,.c-page-studio-dark ::before,.c-page-studio-dark ::after{transition:none!important;animation:none!important}}
 </style>
 <div class="c-page-studio-dark"><div class="sc" tabindex="0" role="region" aria-label="Two Metres, a page to scroll">
-  <header class="hi"><p>Two Metres is a print room for four people and one very large machine. We print other people's photographs, wider than a door is high.</p><h2><span>Two</span><span>metres</span></h2></header>
+  <header class="hi"><img src="pictures/place-13.webp" alt=""><p>Two Metres is a print room for four people and one very large machine. We print other people's photographs, wider than a door is high.</p><h2><span>Two</span><span>metres</span></h2></header>
   <div class="ws"></div>
   <section class="sz" aria-labelledby="page-studio-dark-z"><div><h3 id="page-studio-dark-z">How wide is your wall</h3><p>This one is four metres. Pull the print until it looks right, then take one step back and make it larger.</p></div><div><div class="wall"><img src="pictures/place-14.webp" alt="The red desert as a print on a wall"></div><div class="pr"><span></span><strong></strong></div><input type="range" min="60" max="300" step="5" value="200" aria-labelledby="page-studio-dark-z"></div></section>
   <section class="ask"><p>Send the picture as you have it. We say what it can bear before anybody pays.</p><a href="mailto:wall@example.com">wall@<wbr>example.com</a></section>

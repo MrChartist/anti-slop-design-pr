@@ -15,7 +15,7 @@ picture: the place the settings are about, dimmed at the top so the title reads;
 .c-acc-set h2{margin:0;font:var(--display-weight) clamp(2.4rem,9cqi,4.4rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
 .c-acc-set [type=search]{box-sizing:border-box;width:min(20rem,100%);height:48px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:var(--glass-ink);font:500 max(16px,1rem) var(--font-body)}.c-acc-set [type=search]::placeholder{color:inherit;opacity:.85}.c-acc-set [type=search]:focus-visible{outline-color:#fff}
 .c-acc-set :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.c-acc-set .cols{--muted:color-mix(in oklab,var(--ink) 80%,#0000);padding:clamp(8px,1.8cqi,18px);border-radius:min(var(--r-l),44px);corner-shape:var(--corner);background:color-mix(in oklab,var(--ground) 86%,#0000);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
+.c-acc-set .cols{--muted:color-mix(in oklab,var(--ink) 80%,#0000);padding:clamp(8px,1.8cqi,18px);border-radius:min(var(--r-l),44px);corner-shape:var(--corner);background:color-mix(in oklab,var(--ground) 72%,#0000);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
 .c-acc-set .tabs{display:flex;flex-wrap:wrap;gap:2px;align-content:start}
 .c-acc-set .tabs button{display:flex;align-items:center;gap:.7rem;min-height:48px;padding:0 .8rem;border:0;border-radius:min(var(--radius-control),99px);background:none;color:inherit;font:600 1rem var(--font-body);cursor:pointer;text-align:left}
 .c-acc-set .tabs button[aria-selected=true]{background:var(--soft);box-shadow:var(--soft-edge)}
@@ -36,11 +36,12 @@ picture: the place the settings are about, dimmed at the top so the title reads;
 .c-acc-set .toast button{min-height:44px;padding:0 1.1rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--ground);color:var(--ink);font:600 1rem var(--font-body);cursor:pointer}
 .c-acc-set .toast :focus-visible{outline-color:var(--ground);outline-offset:-4px}
 .c-acc-set [hidden]{display:none!important}
-.c-acc-set>small{display:block;margin-top:var(--space-3);color:#fff;text-align:start;padding-inline:clamp(4px,1.6cqi,18px)}@container (min-width:44rem){.c-acc-set header{padding-top:clamp(3rem,9cqi,7rem)}.c-acc-set>small{max-width:50%}}
+.c-acc-set>small{display:block;margin-top:var(--space-3);color:#fff;text-align:start;padding-inline:clamp(4px,1.6cqi,18px)}@container (min-width:44rem){.c-acc-set header{padding-top:clamp(2rem,4.6cqi,5rem)}.c-acc-set .panels{min-height:24rem}.c-acc-set>small{max-width:50%}}
 @container (max-width:30rem){.c-acc-set .tabs button{gap:.4rem;padding:0 .7rem;font-size:var(--text-1)}.c-acc-set .tabs svg{display:none}}
 @container (min-width:44rem){.c-acc-set .cols{grid-template-columns:13rem minmax(0,1fr);gap:var(--space-4)}.c-acc-set .tabs{flex-direction:column}}
 @media (prefers-reduced-motion:reduce){.c-acc-set .toast,.c-acc-set input,.c-acc-set input::before{transition:none}}
 @media (forced-colors:active){.c-acc-set input[type=checkbox]{border:1px solid}.c-acc-set input[type=checkbox]::before{background:CanvasText}.c-acc-set [aria-selected=true]{outline:2px solid}}
+.c-acc-set{--text-1:.9375rem}
 </style>
 <div class="c-acc-set">
   <img class="bg" src="pictures/place-1.webp" alt="A red canoe lying upside down on a wooden jetty, mist on the lake behind">

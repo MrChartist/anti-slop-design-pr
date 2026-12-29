@@ -27,10 +27,10 @@ picture: the things that are sold, cut out
 .c-dash-shop .tbl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:var(--text-1);font-weight:500}.c-dash-shop .tbl caption{text-align:left;color:var(--muted);padding:12px 0 8px}
 .c-dash-shop .tbl :is(th,td){padding:0 10px;height:38px;text-align:right;white-space:nowrap;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,#0000)}.c-dash-shop .tbl :is(th,td):first-child{text-align:left;padding-left:2px}.c-dash-shop .tbl thead th{position:sticky;top:0;background:var(--surface);font-weight:600;color:var(--muted)}.c-dash-shop .tbl tbody th{font-weight:600}
 .c-dash-shop .tbl{margin:18px 6px 20px}
-.c-dash-shop .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.2cqi,14px);height:clamp(20rem,40cqi,25rem);margin-top:-1rem}
+.c-dash-shop .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.2cqi,14px);height:clamp(18.500rem,33cqi,25rem);margin-top:-1rem}
 .c-dash-shop .it{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;justify-content:end;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.c-dash-shop .it img{position:relative;z-index:1;max-width:min(86%,8.500rem);max-height:7.400rem;object-fit:contain;margin-bottom:-7px;filter:drop-shadow(0 8px 7px rgb(0 0 0/.26));transition:scale .4s var(--spring)}
-.c-dash-shop .it i{position:relative;align-self:stretch;height:calc(4.200rem + var(--v)*9rem);border-radius:min(var(--r-s),12px) min(var(--r-s),12px) 0 0;background:linear-gradient(90deg,rgb(255 255 255/.16),#0000 30% 70%,rgb(0 0 0/.1)),linear-gradient(var(--p1),var(--p2));box-shadow:inset 0 1.5px 0 rgb(255 255 255/.7);transition:height .5s var(--spring);--p1:color-mix(in oklab,var(--ink) 15%,var(--surface));--p2:color-mix(in oklab,var(--ink) 24%,var(--surface))}
+.c-dash-shop .it img{position:relative;z-index:1;max-width:min(86%,8.500rem);max-height:7rem;object-fit:contain;margin-bottom:-7px;filter:drop-shadow(0 8px 7px rgb(0 0 0/.26));transition:scale .4s var(--spring)}
+.c-dash-shop .it i{position:relative;align-self:stretch;height:calc(4.200rem + var(--v)*7.200rem);border-radius:min(var(--r-s),20px) min(var(--r-s),20px) 0 0;background:linear-gradient(90deg,rgb(255 255 255/.16),#0000 30% 70%,rgb(0 0 0/.1)),linear-gradient(var(--p1),var(--p2));box-shadow:inset 0 1.5px 0 rgb(255 255 255/.7);transition:height .5s var(--spring);--p1:color-mix(in oklab,var(--ink) 15%,var(--surface));--p2:color-mix(in oklab,var(--ink) 24%,var(--surface))}
 .c-dash-shop .it i::before{content:"";position:absolute;inset:0 0 auto;height:14px;border-radius:inherit;background:linear-gradient(rgb(255 255 255/.5),#0000)}
 .c-dash-shop .it b{position:absolute;inset:auto 0 0;height:4.200rem;padding-top:.6rem;text-align:center;font:600 clamp(1rem,2.2cqi,1.4rem)/1.1 var(--font-body);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.c-dash-shop .it small{display:block;margin-top:3px;font-size:var(--text-1);font-weight:500;letter-spacing:0}
 .c-dash-shop .it[aria-pressed=true] i{--p1:color-mix(in oklab,var(--accent),#fff 12%);--p2:var(--accent)}.c-dash-shop .it[aria-pressed=true] b{color:var(--accent-ink)}.c-dash-shop .it[aria-pressed=true] img{scale:1.08;transform-origin:50% 100%}
@@ -44,13 +44,14 @@ picture: the things that are sold, cut out
 .c-dash-shop .pack label:has(:checked)>span:nth-child(2){opacity:.92}
 .c-dash-shop .van{margin-top:auto;padding:14px 12px 4px}.c-dash-shop .van div{height:10px;border-radius:6px;background:color-mix(in srgb,var(--shine-ink) 20%,#0000);overflow:hidden}.c-dash-shop .van div::before{content:"";display:block;height:100%;width:calc(var(--f)*100%);border-radius:6px;background:var(--shine-ink);transition:width .5s var(--spring)}.c-dash-shop .van p{margin-top:8px;font-size:var(--text-1);font-weight:500}
 @container (min-width:56rem){.c-dash-shop .top{grid-template-columns:minmax(0,1fr) auto}.c-dash-shop .g{grid-template-columns:minmax(0,2fr) minmax(17rem,1fr);grid-template-rows:1fr auto}.c-dash-shop .pack{grid-column:2;grid-row:1/3}}
-@container (max-width:34rem){.c-dash-shop .span{width:100%}.c-dash-shop .pack{order:-1}.c-dash-shop .row{height:19rem;gap:5px}.c-dash-shop .it small{font-size:.75rem}.c-dash-shop .it b{font-size:.9375rem;letter-spacing:-.03em}.c-dash-shop .it img{max-width:96%;max-height:5.500rem}.c-dash-shop .it i{height:calc(4.200rem + var(--v)*7rem)}.c-dash-shop .say button{width:100%}}
+@container (max-width:34rem){.c-dash-shop .span{width:100%}.c-dash-shop .pack{order:-1}.c-dash-shop .row{height:19rem;gap:5px}.c-dash-shop .it small{font-size:.9375rem}.c-dash-shop .it b{font-size:.9375rem;letter-spacing:-.03em}.c-dash-shop .it img{max-width:96%;max-height:5.500rem}.c-dash-shop .it i{height:calc(4.200rem + var(--v)*7rem)}.c-dash-shop .say button{width:100%}}
 @media (hover:hover){.c-dash-shop .it:hover img{scale:1.05;transform-origin:50% 100%}}
 .c-dash-shop .tbl thead th{position:static;background:none}
 @media (forced-colors:active){.c-dash-shop .it i{border:1px solid CanvasText}.c-dash-shop .it[aria-pressed=true] i{background:Highlight}}
 @media (prefers-reduced-motion:reduce){.c-dash-shop *,.c-dash-shop ::before{transition:none!important}}
 .c-dash-shop .span{min-width:0}.c-dash-shop .span label{min-width:0;overflow-wrap:anywhere}
 .c-dash-shop .sum p{color:color-mix(in srgb,var(--ink) 70%,var(--muted))}
+.c-dash-shop{--text-1:.9375rem}
 </style>
 <section class="c-dash-shop" aria-label="The shop today">
   <div class="top"><div><p class="q">What needs me now?</p><h2 role="status"></h2></div><fieldset class="span"><legend class="off">Takings for</legend><label>Today<input type="radio" name="dash-shop-span" value="0"></label><label>This week<input type="radio" name="dash-shop-span" value="1" checked></label><label>March<input type="radio" name="dash-shop-span" value="2"></label></fieldset></div>

@@ -5,10 +5,10 @@ use: a playful way to say something: a guest book, an empty state, a language le
 not: anything that has to be typed exactly
 motion: a word follows the hand and slides on when it is let go; near the end of another it is drawn to it faster and faster and clicks, and the other gives a little. A suggestion pulls its words out of the crowd one after the other
 keys: Tab to a word, arrow keys push it; next to another it snaps. "Suggest one" lays a sentence
-scene: twenty-three white magnets on red enamel
+scene: twenty-three white magnets on red enamel, with the window of the kitchen lying in it
 -->
 <style>
-.c-move-magnet-words{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:35rem;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-move-magnet-words{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:clamp(36rem,66.6cqi,56rem);border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
 .c-move-magnet-words *{box-sizing:border-box}.c-move-magnet-words [hidden]{display:none!important}
 .c-move-magnet-words h2{margin:0;font:var(--display-weight) var(--h,clamp(2.5rem,6cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-move-magnet-words p{margin:0;font-weight:500;font-size:1.0625rem;text-wrap:pretty}
@@ -16,18 +16,18 @@ scene: twenty-three white magnets on red enamel
 .c-move-magnet-words .k:active{scale:.96}
 .c-move-magnet-words{color:#fff;background:radial-gradient(120% 60% at 30% -12%,rgb(255 255 255/.3),#0000 60%),linear-gradient(100deg,rgb(0 0 0/.3),#0000 7%,rgb(255 255 255/.1) 9%,#0000 18% 88%,rgb(0 0 0/.24)),linear-gradient(oklch(from var(--accent) .53 .19 27),oklch(from var(--accent) .46 .18 26));touch-action:pan-y}
 .c-move-magnet-words .bar{position:absolute;left:clamp(12px,2.4cqi,28px);top:15%;bottom:15%;width:clamp(16px,2.4cqi,26px);border-radius:14px;background:linear-gradient(90deg,oklch(from var(--accent) .5 .01 250),#fff 26%,oklch(from var(--accent) .72 .01 250) 50%,oklch(from var(--accent) .4 .01 250) 74%,oklch(from var(--accent) .82 .01 250));box-shadow:9px 12px 14px rgb(0 0 0/.42),inset 0 10px 10px -6px rgb(0 0 0/.4),inset 0 -10px 10px -6px rgb(0 0 0/.4)}
-.c-move-magnet-words .door{position:absolute;inset:0 clamp(14px,3cqi,34px) 0 clamp(48px,8cqi,88px)}
-.c-move-magnet-words .top{position:absolute;left:0;right:0;top:clamp(20px,3.6cqi,36px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;pointer-events:none}.c-move-magnet-words h2{--h:clamp(2rem,5.6cqi,3.75rem)}
+.c-move-magnet-words .re{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(22px) contrast(1.25);mix-blend-mode:soft-light;opacity:.62;pointer-events:none}.c-move-magnet-words .door{position:absolute;inset:0 clamp(20px,4cqi,44px)}
+.c-move-magnet-words .top{position:absolute;left:0;right:0;top:clamp(20px,3.6cqi,36px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;pointer-events:none}.c-move-magnet-words h2{--h:clamp(2rem,6.4cqi,5rem)}
 .c-move-magnet-words .k{pointer-events:auto;color:oklch(from var(--accent) .4 .16 26);background:linear-gradient(#fff,oklch(from var(--accent) .95 .02 60));box-shadow:inset 0 -2px 3px rgb(0 0 0/.08),0 1px 2px rgb(0 0 0/.4),0 10px 18px -8px rgb(0 0 0/.55)}
 .c-move-magnet-words .low{position:absolute;left:0;right:0;bottom:clamp(18px,3cqi,30px);pointer-events:none;font-size:1.1875rem!important;font-weight:600!important;letter-spacing:-.01em}
-.c-move-magnet-words .word{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;height:44px;padding:0 13px;display:grid;place-items:center;white-space:nowrap;font-weight:600;font-size:1.1875rem;letter-spacing:-.012em;color:#000;border-radius:3px;background:linear-gradient(#fff 40%,oklch(from var(--accent) .95 .006 250));box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgb(0 0 0/.14),0 0 0 .5px rgb(0 0 0/.2),0 2.5px 0 oklch(from var(--accent) .3 .02 250),0 var(--s,5px) calc(var(--s,5px)*1.5) rgb(0 0 0/.45);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;will-change:transform}
+.c-move-magnet-words .word{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;height:clamp(46px,5.6cqi,66px);padding:0 clamp(13px,1.7cqi,20px);display:grid;place-items:center;white-space:nowrap;font-weight:600;font-size:clamp(1.25rem,2.6cqi,2rem);letter-spacing:-.018em;color:oklch(from var(--accent) .2 .02 26);border-radius:9px;background:radial-gradient(80% 90% at 24% 0,#fff,#0000),linear-gradient(oklch(from var(--accent) .985 .004 60),oklch(from var(--accent) .92 .012 50));box-shadow:inset 0 1.5px 1px #fff,inset 0 -3px 4px rgb(60 20 10/.16),0 1px 1px rgb(40 0 0/.5),0 3px 5px rgb(40 0 0/.4),0 calc(var(--s,7px)*1.7) calc(var(--s,7px)*2.6) calc(var(--s,7px)*-.3) rgb(40 0 0/.55);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;will-change:transform}
 .c-move-magnet-words .word.held{--s:17px;z-index:3;cursor:grabbing}.c-move-magnet-words :focus-visible{outline:3px solid #fff;outline-offset:4px;z-index:4}
-@container (max-width:40rem){.c-move-magnet-words .word{height:38px;padding:0 9px;font-size:1rem}.c-move-magnet-words .door{inset:0 12px 0 42px}.c-move-magnet-words .bar{left:12px}.c-move-magnet-words h2{--h:8.4cqi}.c-move-magnet-words .k{min-height:46px;padding:4px 18px;font-size:1rem}.c-move-magnet-words .low{font-size:1rem!important;min-height:2.6em}}
+@container (max-width:40rem){.c-move-magnet-words .word{height:44px;padding:0 11px;font-size:1.0625rem}.c-move-magnet-words .door{inset:0 16px}.c-move-magnet-words h2{--h:8.4cqi}.c-move-magnet-words .k{min-height:46px;padding:4px 18px;font-size:1rem}.c-move-magnet-words .low{font-size:1rem!important;min-height:2.6em}}
 @media (prefers-reduced-motion:reduce){.c-move-magnet-words .k{transition:none}}
 @media (forced-colors:active){.c-move-magnet-words .word{border:1px solid}}
 </style>
 <section class="c-move-magnet-words" aria-labelledby="move-magnet-words-h">
-  <i class="bar"></i>
+  <img class="re" src="pictures/room-2.webp" alt="">
   <div class="door"><div class="top"><h2 id="move-magnet-words-h">Say it on the door</h2><button class="k" type="button">Suggest one</button></div><p class="low" role="status"></p></div>
 </section>
 <script type="module">

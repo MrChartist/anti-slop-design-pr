@@ -27,9 +27,12 @@ scene: a cherry wood soroban with boxwood beads
 @container (max-width:40rem){.c-tiny-count-abacus .in{grid-template-columns:auto 1fr;gap:16px;padding:20px 14px}.c-tiny-count-abacus .frame{order:-1;width:182px}.c-tiny-count-abacus .well{inset:20px 12px}.c-tiny-count-abacus .bead{width:50px;margin-left:-25px}.c-tiny-count-abacus .go{display:grid}.c-tiny-count-abacus .k{padding:6px 0;width:100%}.c-tiny-count-abacus h2{--h:1.25rem;line-height:1.12}.c-tiny-count-abacus output{font-size:clamp(2.5rem,18cqi,5.5rem)}}
 @media (prefers-reduced-motion:reduce){.c-tiny-count-abacus .k{transition:none}}
 @media (forced-colors:active){.c-tiny-count-abacus .bead::before{background:ButtonText;forced-color-adjust:none}.c-tiny-count-abacus .rod{border:1px solid}}
+.c-tiny-count-abacus{height:auto;min-height:0}.c-tiny-count-abacus::before{content:"";display:block;height:32rem}@container (min-width:46rem){.c-tiny-count-abacus::before{height:clamp(41rem,66.7cqi,74rem)}}.c-tiny-count-abacus{background:#000}.c-tiny-count-abacus .bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:40% 60%}.c-tiny-count-abacus::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(8 8 14/.62),rgb(8 8 14/.2) 70%),linear-gradient(#0000 60%,rgb(0 0 0/.5))}
+@container (min-width:46rem){.c-tiny-count-abacus h2{--h:clamp(2rem,4cqi,4.2rem);max-width:none}.c-tiny-count-abacus output{font-size:clamp(8rem,20cqi,22rem)}.c-tiny-count-abacus .k{min-height:58px;padding:6px 30px;font-size:1.125rem}}
 </style>
 <section class="c-tiny-count-abacus" aria-labelledby="tiny-count-abacus-h">
-  <div class="in"><div><h2 id="tiny-count-abacus-h">Jars left in the cellar</h2><output aria-live="polite">128</output><div class="go"><button class="k" type="button" data-d="-1">Take one</button><button class="k" type="button" data-d="1">Add one</button></div></div>
+  <img class="bg" src="pictures/food-5.webp" alt="">
+  <div class="in"><div><h2 id="tiny-count-abacus-h">Rolls left for today</h2><output aria-live="polite">128</output><div class="go"><button class="k" type="button" data-d="-1">Take one</button><button class="k" type="button" data-d="1">Add one</button></div></div>
     <div class="frame" role="group" aria-label="Abacus"><div class="well"><div class="rod" tabindex="0" role="slider" aria-label="Hundreds" aria-valuemin="0" aria-valuemax="9"></div><div class="rod" tabindex="0" role="slider" aria-label="Tens" aria-valuemin="0" aria-valuemax="9"></div><div class="rod" tabindex="0" role="slider" aria-label="Ones" aria-valuemin="0" aria-valuemax="9"></div><i class="bar"></i></div></div></div>
 </section>
 <script type="module" async>

@@ -7,12 +7,12 @@ motion: the meter fills once, 500ms; the change and leaving panels open where yo
 keys: Tab through, arrows choose a plan, Enter confirms, Escape closes what you opened
 -->
 <style>
-.c-acc-pay{container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--ground);box-shadow:var(--plate-edge);color:var(--ink);padding:clamp(14px,4cqi,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(21rem,100%),1fr));gap:var(--space-3);align-items:stretch}
+.c-acc-pay{container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--ground);box-shadow:var(--plate-edge);color:var(--ink);padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(25rem,100%),1fr));gap:14px;align-items:stretch}
 .c-acc-pay [hidden]{display:none!important}
-.c-acc-pay .hero{grid-column:1/-1;position:relative;isolation:isolate;overflow:hidden;min-height:17rem;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,5cqi,40px);border-radius:var(--r-m);corner-shape:var(--corner);color:#fff;background:#000}
+.c-acc-pay .hero{grid-column:1/-1;position:relative;isolation:isolate;overflow:hidden;min-height:19rem;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,5cqi,40px);border-radius:var(--r-m);corner-shape:var(--corner);color:#fff;background:#000}
 .c-acc-pay .hero>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}.c-acc-pay .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgb(0 0 0/.78),rgb(0 0 0/.34))}
-.c-acc-pay h2{margin:0;font:var(--display-weight) clamp(2.2rem,8cqi,4rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-acc-pay .hero p{margin:.6rem 0 0;font-weight:500;text-shadow:0 1px 12px rgb(0 0 0/.6)}
+.c-acc-pay h2{margin:0;font:var(--display-weight) clamp(2.4rem,7cqi,5.6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-acc-pay .hero p{margin:.6rem 0 0;font-weight:500;font-size:1.1875rem;text-shadow:0 1px 12px rgb(0 0 0/.6)}
 .c-acc-pay section{padding:clamp(16px,3cqi,26px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
 .c-acc-pay h3{margin:0 0 var(--space-3);font:var(--display-weight) var(--text-3)/1.1 var(--font-display)}
 .c-acc-pay .meter{height:14px;margin:0 0 .5rem;border-radius:7px;background:var(--well);box-shadow:var(--well-edge);overflow:hidden}.c-acc-pay .meter i{display:block;height:100%;width:var(--at);border-radius:7px;background:var(--hot);animation:c-acc-pay-fill .5s var(--ease-out)}@keyframes c-acc-pay-fill{from{clip-path:inset(0 100% 0 0 round 7px)}}

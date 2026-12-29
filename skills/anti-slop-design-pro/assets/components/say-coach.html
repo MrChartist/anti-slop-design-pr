@@ -28,6 +28,8 @@ picture: your own, the thing being worked on
 .c-say-coach [hidden]{display:none}
 @media (forced-colors:active){.c-say-coach :is(.tools,.note,.next,h2,.replay){border:1px solid ButtonText}.c-say-coach .ring{border:3px solid Highlight}.c-say-coach .tools [aria-pressed=true]{background:Highlight}}
 @media (prefers-reduced-motion:reduce){.c-say-coach :is(.photo,.ring,.note,button),.c-say-coach .note::after{transition:none}}
+.c-say-coach .note span{font-size:1rem}.c-say-coach button{font-size:1rem}.c-say-coach h2{font-size:1.0625rem}.c-say-coach .note h3{font-size:1.1875rem}.c-say-coach .note{width:min(22rem,calc(100% - 24px))}
+@container (min-width:46rem){.c-say-coach .scene{min-height:clamp(41rem,66.7cqi,74rem)}.c-say-coach .tools button{min-width:104px;min-height:72px}}
 </style>
 <section class="c-say-coach" aria-label="Photograph editor"><div class="scene">
   <img class="photo" src="pictures/poppy-close.webp" alt="A red poppy against deep green">
