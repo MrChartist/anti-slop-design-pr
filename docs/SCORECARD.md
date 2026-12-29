@@ -28,7 +28,9 @@ Ten points in each column, each for something anybody can check. No points for t
 
 In pages we were behind Impeccable a round ago: 7.4 against 7.7, five pages, everybody's first try. The new figures are kinder to us than that: on two of the three pages ours was a later try, after reading what the judges had written, and on the crypto page frontend-design still came first. On the one page that was new for everyone it was 8.7 against 7.0 and 6.0. What cost us marks each time, and what we changed, is in [COMPARE.md](COMPARE.md).
 
-We wrote the list, so it asks for what we think matters, and that favours us. In Reach two things are still missing: a release on GitHub with its number (1.1.0 is on `main`, not yet released), and a guide to look at without downloading. A full column means that each thing on the list is there. It does not mean that it is perfect, and for the checks we can show how far from perfect:
+We wrote the list, so it asks for what we think matters, and that favours us. In Reach two things are still missing: a release on GitHub with its number (1.1.0 is on `main`, not yet released), and a guide to look at without downloading. A full column means that each thing on the list is there. It does not mean that it is perfect, and for the parts and the checks we can show how far from perfect.
+
+Every one of the 929 parts was looked at again on 28 and 29 December 2026, and 718 were mended; the 218 that still looked weakest or oldest went round a second time. The people who did it were AI workers who marked their own work, 8.28 before and 8.99 after in the first round, so read those figures as “better than it was”, not as a grade. A few are still below nine: a ceramic button, a rope switch, a page of open jobs. What is not a matter of taste is measured: every part is pressed, tabbed and tapped by `npm run test:parts`.
 
 ## How much the checks really find
 

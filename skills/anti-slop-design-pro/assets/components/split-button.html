@@ -95,7 +95,7 @@ for (const s of document.querySelectorAll('.c-split')) {
   // The way chosen last time, by its words, so reordering the list later does no harm.
   let last; try { last = localStorage.getItem(key); } catch { /* storage can be off */ } set(items.find((i) => name(i) === last && usable(i)) || items[0]);
   const place = () => { const r = s.querySelector('.pair').getBoundingClientRect(); menu.style.width = `${Math.max(r.width, Math.min(300, innerWidth - 16))}px`; const h = menu.offsetHeight, w = menu.offsetWidth, up = r.bottom + h + 14 > innerHeight && r.top > innerHeight - r.bottom, x = Math.max(8, Math.min(r.right - w, innerWidth - w - 8)), left = r.left + w <= innerWidth - 8 ? r.left : x;
-    menu.style.left = `${left}px`; menu.style.top = `${up ? Math.max(8, r.top - h - 6) : r.bottom + 6}px`; menu.style.transformOrigin = `${more.getBoundingClientRect().left + 26 - left}px ${up ? '100%' : '0'}`; s.dataset.up = up; };
+    menu.style.left = `${left}px`; menu.style.top = `${up ? Math.max(8, r.top - h - 6) : Math.max(8, Math.min(r.bottom + 6, innerHeight - h - 8))}px`; menu.style.transformOrigin = `${more.getBoundingClientRect().left + 26 - left}px ${up ? '100%' : '0'}`; s.dataset.up = up; };
   const open = () => { if (act.ariaBusy === 'true') return; menu.showPopover(); place(); now.focus(); }, isOpen = () => menu.matches(':popover-open');
   let was = false; more.addEventListener('pointerdown', () => { was = isOpen(); }); // pressing it already dismisses the list
   more.addEventListener('click', () => { if (!was) open(); else if (isOpen()) menu.hidePopover(); was = false; });

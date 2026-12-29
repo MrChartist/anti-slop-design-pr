@@ -54,7 +54,7 @@ Play button with a dial | paused, playing, turned to a place | *btn-play-ring
 Next picture in the corner | forward and back | *btn-corner
 One warm light on the edge | the light follows the pointer | *btn-edge-light
 Words underlined by a marker | underlined, marked over | *btn-marker
-Words break into progress dots | ready, working, done | *btn-dots
+Words break into stars and count | ready, working, done | *btn-dots
 Two answers, one slanted line | open, yes, no, think again | *btn-choose-two
 Button that warms until ready | counting, ready, ordered | *btn-countdown
 Nearest three on a map | whole map, found | *btn-location
@@ -72,7 +72,7 @@ Bottle that fills | empty, filling, full | *btn-liquid
 Two halves that snap together | apart, joined | *btn-magnetic-snap
 Neon sign | off, lit | *btn-neon
 Warm tile in a glazed wall | cold, warming outward, warm | *btn-ceramic
-Soft cushion that leads breathing | rest, in, out | *btn-cushion
+Living button that leads breathing | rest, in, out | *btn-cushion
 Pull cord that lights a room | dark, pulled, lit | *btn-chain
 Rubber stamp | stamped, fresh copy | *btn-stamp
 Three joined glass drops | player: at rest, playing, next place | *btn-glass-row
@@ -108,7 +108,7 @@ Kitchen timer you wind | off, running, ringing | *ctl-hourglass-time
 Counting frame with beads | none to forty | *ctl-beads
 Stones piled one to five | five states, lean and sway | *ctl-scale-stones
 Face on a slider | seven words, awful to wonderful | *ctl-mood
-Price flags on a hill | two handles, true count | *ctl-range-two
+Price flags over a valley | two handles, true count | *ctl-range-two
 List ticked in ink | ticked, rubbed out, all done | *ctl-ink-check
 Water drop in a tray of choices | dry, mist, shower, soak | *ctl-seg-water
 Oak ring thermostat | wanted and now, heating, cooling | *ctl-temp
@@ -233,7 +233,7 @@ Command search | everything from the keyboard | *command-palette
 Lift beside the floors | five floors, riding, arrived | *way-elevator
 Compass to what is unseen | pointing, walking, all seen | *way-compass
 Two books out of the shelf | before, next, first and last | *way-books
-Cards in a tin | standing, half pulled, fallen | *way-peek-tabs
+Cards in a box | standing, half pulled, fallen | *way-peek-tabs
 Letters that swell at the edge | resting, sliding | *way-glass-index
 Pictures in glass bars | running, held, stopped | *way-story-taps
 Table of pictures with a map | dragged, jumped, marked | *way-minimap
@@ -308,7 +308,7 @@ Record shelf that turns | ten sleeves, one out at a time | *hero-spine
 From flower to planet | four pictures, one inside the last | *hero-scale
 One jug, all day | light from morning to evening | *hero-shadowplay
 Thick letters among things | turned by hand | *hero-type-room
-Drawn map, three dives | the map, or one of three photographs | *hero-map-dive
+One valley, three dives | the map, or one of three photographs | *hero-map-dive
 Pull the sun down | noon, dusk, moon | *hero-night-day
 Fruit, taken apart | on the plate, pulled, laid out | *hero-kitchen
 Heavy glass on a word | pushed or thrown | *hero-lens-word
@@ -370,13 +370,13 @@ Letter | | *ask-letter
 Download the app | | *ask-app
 Sticky bar at the bottom | | *ask-sticky
 Two-way choice | | *ask-two
-Knock on a coloured door | shut, opened with one field, sent | *ask-doorbell-row
+Ring at the glass door | shut, opened with one field, sent | *ask-doorbell-row
 Table of promised lights | place yours, lit, taken back | *ask-pledge
-Three spoons, then the jar | three flavours, asked for | *ask-taste
+Three to taste, then the jar | three flavours, asked for | *ask-taste
 Tear-off calendar | next free day, kept, given back | *ask-calendar
 Pay what you can, on a scale | part, exact, more, a second seat | *ask-slider-price
 Sign on the dotted line | drawn or typed, stamped, torn up | *ask-sign
-Balloon up to your offer | three heights, by drag or keys | *ask-ladder
+Pull yourself up to the offer | three heights, by drag or keys | *ask-ladder
 Gift that paints the page | four sums or drag the edge | *ask-half-page
 Radio tuned to your reason | four stations, static, writing | *ask-radio-dial
 Write, stamp and post a card | three pictures, stamped, posted | *ask-postcard
@@ -447,7 +447,7 @@ Wooden box of recipe cards | six cards, tabs, a flick | *card-recipe
 Fan of paint cards | the wall takes the one pulled out | *card-swatch
 Words pressed into thick paper | light follows, corner folds | *card-letterpress
 Bust under a lamp you carry | light from left to right, plate turns | *card-museum
-Parcel unwrapped day by day | posted, on the road, open | *card-parcel
+Parcel, clearer every day | posted, on the road, open | *card-parcel
 Gift card with a dial | amount, signed, in its sleeve | *card-gift
 Paper ridge with a flag | distance, height, four views | *card-trail
 Hello from a new neighbour | face made from the name, two questions | *card-chat-guest
@@ -464,7 +464,7 @@ Messages in piles | piled, fanned out, cleared, brought back | *card-message-sta
 One enormous figure | three figures, one pushes the next | *card-spec
 Invitation that lights the lamps | dark, coming, taken back | *card-invite
 Note that finds its place | writing, four colours, pinned, kept | *card-note
-Place on a deep map | card up, card down, map dragged, open or shut | *card-map-place
+Place seen from the air | card up, card down, map dragged, open or shut | *card-map-place
 Code with numbers you turn | CSS, JS, JSON, dark, light, copied | *card-code
 Raw and finished, one photograph | glass rod, five settings on or off | *card-before-after
 Glass pane that tips up | shut, tipped up, by hand | *card-glass-peel
@@ -488,7 +488,7 @@ Row of logos | still, moving | *ppl-logos
 Awards and press | | *ppl-press
 Case study | | *ppl-case
 Five photographs of working hands | text follows pointer, key or finger | *ppl-hands
-Brass scale, claim against proof | not yet, holds, up in the air, too big a word | *ppl-proof-scale
+Claim that fills as far as it is proved | not yet, holds, up in the air, too big a word | *ppl-proof-scale
 Vincent, as close as you like | far, near, four places with facts | *ppl-portrait-sitting
 Four faces in glass | one pane open, questions | *ppl-glass-row
 Who can answer now | true time zones, sky per person | *ppl-who-now
@@ -519,14 +519,14 @@ Gallery | even, uneven, wall | *sec-gallery
 Carousel | | *sec-carousel
 Moving strip of words | | *sec-strip
 Code with copy | | *sec-code
-Questions in a button cabinet | six drawers, one out on the counter, buttons to push about | *sec-faq-drawers
+Questions on drawer fronts | six drawers, one out on the counter, buttons to push about | *sec-faq-drawers
 Honey jars at true size | three sizes, a month or a year | *sec-price-shelf
 History in the rings of an oak | 1893 to 2025, a pin along the rings, a picture behind each year | *sec-time-tree
 Museum wall after closing time | eight works, a lamp for the one you stand at, true captions | *sec-gallery-wall
 Photographs strewn on a table | strewn, dark to light, red to blue; turn, turn over | *sec-gallery-table
-Felt letter board with the menu | lunch or supper by the clock, chosen dishes, the sum | *sec-menu-board
+Menu as plates on the table | lunch or supper by the clock, chosen dishes, the sum | *sec-menu-board
 One evening, four rooms, one ribbon | fits, clashes with what you miss, taken | *sec-programme
-Sea chart with the ferry | three harbours, boat placed by the timetable, another hour by slider | *sec-map-sea
+Islands from above with the ferry | three harbours, boat placed by the timetable, another hour by slider | *sec-map-sea
 Two breads that keep step | yeast and sourdough, scroll either side, differences in bands, two running clocks | *sec-compare-scroll
 Ten words for one helmet | word, letter or the helmet itself opens it; a glass on the place | *sec-glossary
 Four numbers, four scenes | fills, days, turns, grows | *sec-numbers-glass
@@ -554,16 +554,16 @@ Footer that is uncovered as the page ends | | *foot-under
 Footer with email box | | *foot-post
 App footer, one line | | *foot-app
 Links on the horizon | day, sunset, night with the true moon | *foot-horizon
-Model town with the way here | play or drag the walk, true hours | *foot-map
-Night street with lit windows | a window lights for each link | *foot-night
+The way here, in photographs | play or drag the walk, true hours | *foot-map
+Night city with lit windows | a window lights for each link | *foot-night
 Shelf of things that rock | six things as links | *foot-shelf
 Till receipt with a stub | printing, torn off | *foot-ticket
 Page that sinks to the seabed | depth as you scroll, a light in the hand | *foot-sea
 Hanging letters that swing | pushed, still | *foot-letters
 Business card on a desk | front, back, tilt | *foot-card
-Two doors, lean to open | even, left wide, right wide | *foot-two-doors
-Index of a book | letters, nothing under a letter | *foot-index
-Everything works, ninety days | pick a day, languages, light and dark | *foot-status
+Two glass doors, lean to open | even, left wide, right wide | *foot-two-doors
+Index, the alphabet is the page | letters, nothing under a letter | *foot-index
+Everything works, ninety days in the sky | pick a day, languages, light and dark | *foot-status
 Round window at the end | open now, next day we open | *foot-goodbye
 Evening that goes down as you scroll | good evening, good night, lamps on the bridge | *foot-dusk
 Name filled with a wood | a round hole follows the hand, whole picture | *foot-giant-word
@@ -571,7 +571,7 @@ Dock whose tiles swell | six tiles, links rise out of them | *foot-dock
 Question that dims the room | asks, repeats your words, asks again | *foot-last-question
 Page that folds back like a sheet | flat, folding, footer under it | *foot-shelf-lift
 Large clock of the shop | open is yellow, shut is blue, seven days | *foot-open-now
-Phone with three live screens | tide, path, bag to tick, sample code | *foot-get-app
+Phone in a hand, three live screens | tide, path, bag to tick, sample code | *foot-get-app
 Two colours with a soft seam | buyers, makers, even | *foot-two-tone
 One line that grows into a sheet | folded, open with eight links | *foot-tiny
 ## O. Backgrounds | backgrounds | Backgrounds | A ground should come from what the page is about, and leave the words alone. One to a page.
@@ -585,7 +585,7 @@ Dots and grid | | *ground-dots
 Contour lines | | *ground-contour
 Woven cloth | | *ground-cloth
 Cut paper | | *ground-paper
-Graph paper | | *ground-graph
+Cutting mat that measures | | *ground-graph
 Sky at this hour | | *ground-sky
 Letters | | *ground-letters
 Water and reflection | | *ground-water
@@ -603,7 +603,7 @@ Lamp behind reeded glass | lamp off, ribs | *ground-reeded-light
 Soft colour that leans to the hand | four flavours | *ground-soft-mesh-hand
 Photograph that breathes | depth, hold | *ground-photo-breathe
 Window shadow on white paper | by the hour, night lamp | *ground-paper-light
-Lines that make room | type your own words | *ground-lines-field
+Lit cords that make room | type your own words | *ground-lines-field
 Sky by hour and latitude | places, stars at night | *ground-dusk-gradient
 ## P. Fillers | waiting | Fillers | Nobody minds waiting as much as not knowing. Show the thing that is coming, say how long in round numbers, and offer the next step when it goes wrong.
 Loading placeholder | text, picture, card, table | *loading
@@ -803,8 +803,8 @@ Suggestions | | *chat-ideas
 Sources | | *chat-from
 Chat button in the corner | | *chat-corner
 Glass ball that listens | ready, listening, thinking, speaking, stopped, microphone | *chat-voice-orb
-Pencil notes in the margin | take, leave, undo | *chat-margin
-Plan on a steel rail | reorder, strike, stop, go on, report | *chat-plan
+Thoughts beside your text | take, leave, undo | *chat-margin
+Plan you can rearrange | reorder, strike, stop, go on, report | *chat-plan
 Answer you can take hold of | bars, list, day plan | *chat-live-canvas
 Talking with light that rises | hold to talk, answer, cut in | *chat-voice-wave
 What it is doing, in one line | true steps, stop, answer | *chat-think
@@ -858,9 +858,9 @@ Widgets | small, medium, large | *dash-widgets
 Dashboard on a phone | | *dash-phone
 First day, empty | | *dash-first
 Date range for the page | | *dash-range
-Night watch at the helm | rock ahead or clear water, steer by 1° or 10° | *dash-cockpit-boat
+Course laid on the water | rock ahead or clear water, steer by 1° or 10° | *dash-cockpit-boat
 Three beds under glass | dry or fine, water a bed, vent open or shut | *dash-greenhouse
-Order rail over the pass | late, next, all out; plates still to cook | *dash-kitchen-pass
+The pass, late plate in front | late, next, all out; plates still to cook | *dash-kitchen-pass
 Eight rooms at night | lit where something changed, all dark, notes for seven o'clock | *dash-night-ward
 House energy now | dashboard, flow, day scrub | *dash-home-energy
 Shopkeeper's day | dashboard, stock, one task | *dash-shop-today
@@ -878,13 +878,13 @@ Compare | | *shop-beside
 Size guide | | *shop-fit
 Order on its way | | *shop-way
 Receipt | | *shop-slip
-Wicker basket you see into | full, things out, empty; drag, press or keys | *shop-basket-real
+Glass basket you see into | full, things out, empty; drag, press or keys | *shop-basket-real
 Receipt that prints your order | four questions, one line changed, ready to pay, paid, cash later | *shop-till-roll
 Room photo with buying pins | nothing taken, some, all six, in the basket | *shop-lookbook
 Tailor's tape finds your size | chest, waist, hips; five sizes, made to fit | *shop-size-tape
 Name cut as you type | brass, walnut, leather; empty, up to 14 letters | *shop-engrave
 Jar that knows its refill | offered, on, one left out, stopped; any day looked at | *shop-refill
-Return on the parcel's label | nothing ticked, one to three things, three ways, done | *shop-return
+Return by pressing the thing | nothing ticked, one to three things, three ways, done | *shop-return
 Painted vase turned by hand | five places, drag, keys, in the basket | *shop-gallery-spin
 Bring the one that fits | size help, fit, wash | *shop-size-help
 Bag in glass | colours, amounts, later, bring back | *shop-bag-glass
