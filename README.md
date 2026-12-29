@@ -173,7 +173,7 @@ From a company comes the grammar: its colours, type, corners and motion. Never a
 
 ## Motion that answers
 
-Movement here says something: what you pressed, where a thing went, what belongs together. It follows the hand, can be caught half way, and stops when nobody looks.
+Movement here says something: what you pressed, where a thing went, what belongs together. It follows the hand, can be caught half way, and holds still for people who ask for less of it.
 
 - [30 moving parts](docs/COMPONENTS.md#ab-motion) to take, from a card that opens where it stands to a page that turns under your finger
 - [The motion chapter](skills/anti-slop-design-pro/references/motion.md): how long, how springy, what never to move, and how each works without motion
