@@ -1,10 +1,13 @@
-// The first page: the wall, one part of each kind running, the looks, the comparison, how a page came to be, the apps, and the way to take it.
+// The first page: the room, the wall, one part of each kind running, the looks, the comparison, how a page came to be, the apps, and the way to take it.
 import { $, $$, el, calm, GUIDE, packed, d, now, LOOKS, HOUSE, wear, onWear, LIB, items, at, pic, search, stage } from './core.mjs';
 import { deal } from './looks.mjs';
 import { mountWall } from './wall.mjs';
 import { live, mountRoom } from './stage.mjs';
+import { room } from './room.mjs';
 
 export function home() {
+room();
+
 /* the wall */
 const wallBox = $('#wall'), order = LIB.order, wall = mountWall({ canvas: $('canvas', wallBox), label: $('.lens-name', wallBox), sheet: packed ? `${GUIDE}wall.webp` : `${GUIDE}wall.avif`, across: LIB.across, size: LIB.size, items: order.map((id) => items[at.get(id)] ?? { id, t: id, k: '', g: 0, c: [128, 128, 128] }), pic, open: (id) => { stage.among(); stage.go(id); } }), onWall = new Map(order.map((id, i) => [id, i]));
 for (const b of $$('[data-sort]')) b.onclick = () => { for (const x of $$('[data-sort]')) x.ariaPressed = String(x === b); field.value = ''; field.ariaExpanded = 'false'; wall.sort(b.dataset.sort); };

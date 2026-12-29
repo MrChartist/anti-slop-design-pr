@@ -4,7 +4,7 @@ What is done, what comes next, and what only the owner of the repository can pre
 
 ## Only the owner can press these
 
-- [ ] **Show the website.** Repository, Settings, Pages: source “Deploy from a branch”, branch `main`, folder `/ (root)`, Save. It then stands at `https://mrchartist.github.io/anti-slop-design-pr/`.
+- [ ] **Show the website.** Repository, Settings, Pages: source “Deploy from a branch”, branch `main`, folder `/ (root)`, Save ([every way to host it](HOSTING.md)). It then stands at `https://mrchartist.github.io/anti-slop-design-pr/`.
 - [ ] **Publish release 1.1.0.** Releases, Draft a new release, tag `v1.1.0` on `main`, text from [CHANGELOG.md](../CHANGELOG.md). A workflow then adds the double-click install for Claude Desktop and the registry entry by itself.
 - [ ] **Say what it is on GitHub.** The gear beside “About”: description “929 working UI parts and a design kit for AI coding agents: skill, MCP server, connector”, the website’s address, topics `design-system`, `ui-components`, `mcp-server`, `agent-skills`, `claude-code`, `cursor`, `anti-slop`.
 - [ ] **Give the connector an address.** [Import it into Vercel](CONNECTOR.md#vercel). The guide and the connector then stand at one address.

@@ -1,13 +1,15 @@
 // What a search engine, a link preview or another machine sees of the site: the head of each page, one page for every kind of part,
 // the map of the site and llms.txt. Written by build-guide.mjs, so all of it changes with the parts.
+import { readFileSync } from 'node:fs';
 import { bar, foot, windows } from './guide/shell.mjs';
 
-export const SITE = 'https://mrchartist.github.io/anti-slop-design-pr/', REPO = 'https://github.com/MrChartist/anti-slop-design-pr';
+// The address the site stands at: "homepage" in package.json. Change it there, then npm run build.
+export const SITE = `${JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).homepage.replace(/\/+$/, '')}/`, REPO = 'https://github.com/MrChartist/anti-slop-design-pr';
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replaceAll('</', '<\\/')}</script>`;
 const MAKER = { '@type': 'Organization', '@id': `${SITE}#maker`, name: 'Mr. Chartist', url: 'https://mrchartist.com', logo: `${SITE}docs/img/brand/mrchartist.svg` };
 
 // up: the way from the page to the folder the site stands in.
-export const headOf = ({ path, title, say, up, kind, more = [], picture = 'docs/img/brand/share.jpg', shows = 'A wall of small pictures, one for each part, sorted by colour, with a lens over it' }) => {
+export const headOf = ({ path, title, say, up, kind, more = [], picture = 'docs/img/brand/share.jpg', shows = 'The words Made on purpose in a room with two curved rows of interface parts' }) => {
   const b = `${up}docs/img/brand/`, url = SITE + path, site = { '@type': 'WebSite', '@id': `${SITE}#site`, url: SITE, name: 'On Purpose', alternateName: 'Anti-slop design pro', inLanguage: 'en', publisher: { '@id': MAKER['@id'] } };
   const graph = kind === 'home' ? [site, MAKER, { '@type': 'SoftwareSourceCode', name: 'On Purpose', description: say, codeRepository: REPO, license: 'https://opensource.org/license/mit', programmingLanguage: ['HTML', 'CSS', 'JavaScript', 'Swift'], runtimePlatform: 'Node.js 20', author: { '@id': MAKER['@id'] }, isAccessibleForFree: true, image: SITE + picture }] : [site, MAKER, ...more];
   return `<title>${esc(title)}</title>
@@ -45,6 +47,9 @@ export const sitePages = ({ shelves, families, part, doc, shows, chapters }) => 
   out['404.html'] = doc({ up: SITE, head: `<meta name="robots" content="noindex"><title>Nothing here | On Purpose</title><link rel="icon" href="${SITE}docs/img/brand/favicon.svg" type="image/svg+xml">`, body: `${bar({ up: SITE, here: '404' })}
 <main id="main" class="lost"><img src="${SITE}skills/anti-slop-design-pro/assets/pictures/island-1.webp" width="1600" height="1066" alt="A small island, alone in the sea"><div><h1>Nothing was put here</h1><p>Not on purpose, anyway. All ${count} parts are on the first page.</p><a class="go" href="${SITE}">See them all</a></div></main>
 ${windows()}` });
+  /* It is shown at any address that does not exist, however deep, so it finds the folder the site stands in: the one in "homepage", the first one on GitHub Pages, or the top of any other domain. */
+  const folder = new URL(SITE).pathname, home = `<base href="${folder}"><script>{ const at = location.pathname, own = '${folder}', b = document.querySelector('base'); b.href = own !== '/' && (at.startsWith(own) || /\\.github\\.io$/.test(location.hostname)) ? '/' + at.split('/')[1] + '/' : '/'; addEventListener('DOMContentLoaded', () => { for (const a of document.querySelectorAll('a[href^="#"]')) a.href = at + a.getAttribute('href'); }); }</script>`;
+  out['404.html'] = out['404.html'].replaceAll(`href="${SITE}"`, 'href="./"').replaceAll(SITE, '').replace('<meta charset="utf-8">', (m) => `${m}\n${home}`);
   out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'learn.html', ...shelves.map((g) => `parts/${g.id}.html`)].map((p) => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`;
   out['robots.txt'] = `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`;
   out['site.webmanifest'] = `${JSON.stringify({ name: 'On Purpose', short_name: 'On Purpose', description: 'Interface parts and a design guide', start_url: './index.html', scope: './', display: 'standalone', background_color: '#f2f6f9', theme_color: '#f2f6f9', icons: [{ src: 'docs/img/brand/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'docs/img/brand/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'docs/img/brand/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] })}\n`;

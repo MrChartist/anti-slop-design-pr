@@ -57,6 +57,6 @@ document.querySelectorAll('.c-dash-money').forEach((s, nth) => {
   r.addEventListener('input', () => want(+r.value)); r.addEventListener('keydown', (e) => { const k = { PageUp: 25, PageDown: -25 }[e.key]; if (k) { e.preventDefault(); want(end() + k); } });
   chips.forEach((c, i) => { c.onclick = () => { later.has(i) ? later.delete(i) : later.add(i); paint(); }; });
   sheet(s, () => ['The account, each morning. From the 13th on it is worked out', ['Day', 'In the account'], [...WAS.map((v, i) => [`${A + i} March`, pound(v)]), ...course().slice(1).map((v, i) => [`${TODAY + 1 + i} March`, pound(v)])]]);
-  say(); new ResizeObserver(() => { W = pl.clientWidth; H = pl.clientHeight; if (W) put(shown = course()); }).observe(pl); document.fonts?.ready.then(() => W && put(shown));
+  say(); new ResizeObserver(() => { W = pl.clientWidth; H = pl.clientHeight; if (W) put(shown = course()); }).observe(pl); new ResizeObserver(() => W && put(shown)).observe($('.v'));
 });
 </script>

@@ -42,3 +42,8 @@ test('a part is found by the word people use for it', () => {
   const first = (w) => find(w, 6).map((c) => c.id.split('-')[0]);
   for (const [say, kind] of [['login', 'acc'], ['navigation bar with glass', 'nav'], ['weather', 'card'], ['faq', 'sec'], ['delivery tracking', 'shop'], ['stock chart', 'dat'], ['hero for a hotel', 'hero'], ['upload a photo', 'drop']]) assert.ok(first(say).includes(kind), `${say}: ${first(say)}`);
 });
+
+test('the page for a wrong address finds its files wherever the site stands', () => {
+  const page = readFileSync(new URL('../404.html', import.meta.url), 'utf8'), { homepage } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.ok(page.indexOf('<base ') > 0 && page.indexOf('<base ') < page.indexOf('<link ')); assert.ok(!page.includes(homepage));
+});

@@ -54,6 +54,6 @@ for (const s of document.querySelectorAll('.c-hero-word-window')) {
   s.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' || calm) return; const b = s.getBoundingClientRect(); px = ((e.clientX - b.left) / b.width - .5) * -1.6; py = ((e.clientY - b.top) / b.height - .5) * -1; wake(); });
   hush.addEventListener('click', () => { still = !still; hush.ariaPressed = String(still); hush.ariaLabel = still ? 'Let the picture move' : 'Hold the picture still'; wake(); });
   inp.addEventListener('input', word); $('form').addEventListener('submit', (e) => { e.preventDefault(); const t = inp.value.trim(); if (!t) { inp.focus(); return; } kept = t; word(); });
-  word(); put(); new ResizeObserver(fit).observe(s); document.fonts?.ready.then(fit); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!calm) wake(); }).observe(s);
+  word(); put(); new ResizeObserver(fit).observe(s); document.fonts?.ready.then(fit); document.fonts?.addEventListener('loadingdone', fit); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!calm) wake(); }).observe(s);
 }
 </script>

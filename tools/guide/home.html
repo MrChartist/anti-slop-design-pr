@@ -1,17 +1,24 @@
 <main id="main">
 <section class="top" id="top" aria-label="On Purpose">
+  <div class="room3" id="room3" role="group" aria-label="Some of the parts"><!--ROOM--></div>
   <div class="say"><h1>Made on purpose</h1>
-  <div><p>A design kit for people who build with AI. This is all of it: <!--COUNT--> working parts, sorted by colour. Move over them, or say what you need.</p>
-  <button type="button" class="copy" data-take="npx github:MrChartist/anti-slop-design-pr init"><code>npx github:MrChartist/anti-slop-design-pr init</code><span>Copy</span></button></div></div>
-  <div class="wall" id="wall"><canvas aria-hidden="true"></canvas><p class="lens-name" aria-hidden="true" hidden><b></b><span></span></p>
+  <p><!--COUNT--> working parts and a design kit for people who build with AI. So it looks chosen, not generated.</p>
+  <div class="ways"><button type="button" class="copy" data-take="npx github:MrChartist/anti-slop-design-pr init"><code>npx github:<wbr>MrChartist/<wbr><span>anti-slop-design-pr</span> init</code><span>Copy</span></button><a class="go second" href="https://github.com/MrChartist/anti-slop-design-pr">See it on GitHub</a></div></div>
+  <button type="button" class="ico hold" id="hold" aria-pressed="false" aria-label="Hold the room still"><i></i></button>
+</section>
+
+<section class="band wallband" id="all">
+  <header><h2>All <!--COUNT-->, on one wall.</h2><p>Sorted by colour. Point at one, or say what you need.</p>
     <div class="dock"><form role="search" id="ask-wall"><label for="q" class="hush">Say what you need</label><!--FIND--><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="A clock, a price list, a login" enterkeyhint="go" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list"></form>
     <div class="by" role="group" aria-label="Sort the wall by"><button type="button" aria-pressed="true" data-sort="colour">Colour</button><button type="button" aria-pressed="false" data-sort="kind">Kind</button><button type="button" aria-pressed="false" data-sort="light">Light</button></div></div>
+  </header>
+  <div class="wall" id="wall"><canvas aria-hidden="true"></canvas><p class="lens-name" aria-hidden="true" hidden><b></b><span></span></p>
     <ul id="hits" class="hush" role="listbox" aria-label="Parts that fit"></ul><p id="hits-say" class="hush" role="status"></p>
   </div>
 </section>
 
 <section class="band" id="parts">
-  <header class="mid"><h2><!--COUNT--> parts. Every one works.</h2><p>This one is running. Press it, pull it, fill it in. Then pick another kind.</p></header>
+  <header class="mid"><h2>Press one. It works.</h2><p>This one is running, and so is every other. Pull it, fill it in, then pick another kind.</p></header>
   <div class="room play" id="play" role="region" aria-label="A part, running"></div>
   <div class="p-say"><div><h3 id="p-name" aria-live="polite"><!--SHOWN--></h3><p id="p-text"></p></div><div class="p-do"><a class="go" id="p-all" href="parts/first.html">See them all</a><a class="go second" id="p-wide" href="#parts" data-part="">Open it large</a></div></div>
   <div class="strip-box"><ul class="strip" id="strip" data-first="<!--FIRST-->"><!--STRIP--></ul><div class="turn"><button type="button" class="ico" data-kinds="-1" aria-label="The kind before"><!--BACK--></button><button type="button" class="ico" data-kinds="1" aria-label="The next kind"><!--ON--></button></div></div>
@@ -69,10 +76,10 @@
   <header class="mid"><h2>Take it with you</h2><p>One engine, four ways in. Free, MIT.</p></header>
   <div class="take">
     <div class="by" role="group" aria-label="Where you want it"><button type="button" aria-pressed="true" data-way-in="project">Project</button><button type="button" aria-pressed="false" data-way-in="skill">Skill</button><button type="button" aria-pressed="false" data-way-in="plugin">Claude Code</button><button type="button" aria-pressed="false" data-way-in="mcp">MCP</button></div>
-    <div data-in="project"><button type="button" class="copy huge" data-take="npx github:MrChartist/anti-slop-design-pr init"><code>npx github:MrChartist/anti-slop-design-pr init</code><span>Copy</span></button><p>Looks which assistants you use, of twenty, and sets itself up for those.</p></div>
+    <div data-in="project"><button type="button" class="copy huge" data-take="npx github:MrChartist/anti-slop-design-pr init"><code>npx github:<wbr>MrChartist/<wbr><span>anti-slop-design-pr</span> init</code><span>Copy</span></button><p>Looks which assistants you use, of twenty, and sets itself up for those.</p></div>
     <div data-in="skill" hidden><button type="button" class="copy huge" data-take="npx skills add MrChartist/anti-slop-design-pr"><code>npx skills add MrChartist/anti-slop-design-pr</code><span>Copy</span></button><p>For any agent that reads skills.</p></div>
     <div data-in="plugin" hidden><button type="button" class="copy huge" data-take="claude plugin marketplace add MrChartist/anti-slop-design-pr &amp;&amp; claude plugin install anti-slop-design-pro@anti-slop"><code>claude plugin marketplace add MrChartist/anti-slop-design-pr<br>claude plugin install anti-slop-design-pro@anti-slop</code><span>Copy</span></button><p>Two skills, the tools, four helpers and a check after each edit.</p></div>
-    <div data-in="mcp" hidden><button type="button" class="copy huge" data-take="npx github:MrChartist/anti-slop-design-pr mcp"><code>npx github:MrChartist/anti-slop-design-pr mcp</code><span>Copy</span></button><p>Runs beside your editor, or hosted once as a connector for claude.ai.</p></div>
+    <div data-in="mcp" hidden><button type="button" class="copy huge" data-take="npx github:MrChartist/anti-slop-design-pr mcp"><code>npx github:<wbr>MrChartist/<wbr><span>anti-slop-design-pr</span> mcp</code><span>Copy</span></button><p>Runs beside your editor, or hosted once as a connector for claude.ai.</p></div>
   </div>
 </section>
 </main>

@@ -2,6 +2,7 @@
   "name": "anti-slop-design-pro",
   "version": "1.1.0",
   "description": "Design direction and measurement for coding agents: a skill, an MCP server, a connector and a project kit. Catches generated defaults and the anti-slop costume that replaced them.",
+  "homepage": "https://mrchartist.github.io/anti-slop-design-pr/",
   "type": "module",
   "license": "MIT",
   "author": "MrChartist",

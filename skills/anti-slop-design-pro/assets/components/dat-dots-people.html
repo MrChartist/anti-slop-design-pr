@@ -53,6 +53,6 @@ for (const s of document.querySelectorAll('.c-dat-dots-people')) {
   const see = $('.see'), tb = $('.tb'), table = (t, h, r) => { tb.querySelector('span').textContent = t; tb.querySelector('table').innerHTML = `<thead><tr>${h.map((x) => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${r.map(([a, ...b]) => `<tr><th scope="row">${a}</th>${b.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody>`; }, flip = (on) => { tb.hidden = !on; see.setAttribute('aria-expanded', on); (on ? $('.shut') : see).focus({ preventScroll: true }); };
   see.addEventListener('click', () => flip(true)); $('.shut').addEventListener('click', () => flip(false)); tb.addEventListener('keydown', (e) => e.key === 'Escape' && flip(false));
   table('A hundred people at the library, sample', ['', ...Q[2][1], 'In all'], [...Q[0][1].flatMap((a, i) => Q[1][1].map((b, j) => { const x = X[i * 3 + j].slice(2); return [`${a}, ${b.toLowerCase()}`, ...x, x.reduce((u, v) => u + v)]; })), ['In all', ...Q[2][1].map((_, h) => P.filter((p) => p[2] === h).length), P.length]]);
-  let w0 = 0; new ResizeObserver(() => { if (st.clientWidth !== w0) { w0 = st.clientWidth; lay(); } }).observe(st);
+  let was = ''; new ResizeObserver(() => { const now = `${st.clientWidth} ${st.clientHeight}`; if (now !== was) { was = now; lay(); } }).observe(st);
 }
 </script>

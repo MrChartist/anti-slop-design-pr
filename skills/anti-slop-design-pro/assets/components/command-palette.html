@@ -49,7 +49,9 @@ document.querySelectorAll('.c-cmd').forEach((s, nth) => {
   const draw = () => {
     const w = q.value.trim().toLowerCase(); list = ACTS.map((a) => [a, score(a.name, w)]).filter(([, r]) => r).sort((a, b) => b[1][0] - a[1][0]); at = Math.min(at, Math.max(0, list.length - 1));
     ul.innerHTML = list.map(([a, [, hit]], i) => `<li role="option" id="${ul.id}-${i}" aria-selected="${i === at}"><span>${[...a.name].map((c, k) => (hit.includes(k) ? `<mark>${esc(c)}</mark>` : esc(c))).join('').replaceAll('</mark><mark>', '')}</span><kbd>${esc(a.key)}</kbd></li>`).join('');
-    ul.hidden = !list.length; none.hidden = !!list.length; none.textContent = list.length ? '' : `No action matches “${q.value}”.`; q.setAttribute('aria-activedescendant', list.length ? `${ul.id}-${at}` : ''); const li = ul.children[at]; if (li) { if (li.offsetTop < ul.scrollTop) ul.scrollTop = 0; else if (li.offsetTop + li.offsetHeight > ul.scrollTop + ul.offsetTop + ul.clientHeight) ul.scrollTop = ul.scrollHeight; }
+    ul.hidden = !list.length; none.hidden = !!list.length; none.textContent = list.length ? '' : `No action matches “${q.value}”.`; go(at);
+  };
+  const go = (i) => { ul.children[at]?.setAttribute('aria-selected', 'false'); at = i; const li = ul.children[at]; li?.setAttribute('aria-selected', 'true'); q.setAttribute('aria-activedescendant', li ? li.id : ''); if (li) { if (li.offsetTop < ul.scrollTop) ul.scrollTop = 0; else if (li.offsetTop + li.offsetHeight > ul.scrollTop + ul.offsetTop + ul.clientHeight) ul.scrollTop = ul.scrollHeight; }
   };
   /* Here it opens inside its own picture. Over a whole tool, use d.showModal() in place of d.show(). */
   const told = open.querySelector('span'), idle = told.textContent, close = () => { d.close(); open.focus({ preventScroll: true }); };
@@ -62,8 +64,8 @@ document.querySelectorAll('.c-cmd').forEach((s, nth) => {
   d.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
   s.addEventListener('click', (e) => { if (d.open && !e.target.closest('dialog,.open')) d.close(); });
   q.addEventListener('input', () => { at = 0; draw(); });
-  q.addEventListener('keydown', (e) => { const n = list.length, to = { ArrowDown: (at + 1) % n, ArrowUp: (at - 1 + n) % n, Home: 0, End: n - 1 }[e.key]; if (n && to !== undefined) { e.preventDefault(); at = to; draw(); } else if (e.key === 'Enter') { e.preventDefault(); run(at); } });
-  ul.addEventListener('pointermove', (e) => { const i = [...ul.children].indexOf(e.target.closest('li')); if (i >= 0 && i !== at) { ul.children[at]?.setAttribute('aria-selected', 'false'); at = i; ul.children[at].setAttribute('aria-selected', 'true'); q.setAttribute('aria-activedescendant', `${ul.id}-${at}`); } });
+  q.addEventListener('keydown', (e) => { const n = list.length, to = { ArrowDown: (at + 1) % n, ArrowUp: (at - 1 + n) % n, Home: 0, End: n - 1 }[e.key]; if (n && to !== undefined) { e.preventDefault(); go(to); } else if (e.key === 'Enter') { e.preventDefault(); run(at); } });
+  ul.addEventListener('pointermove', (e) => { const i = [...ul.children].indexOf(e.target.closest('li')); if (i >= 0 && i !== at) go(i); });
   ul.addEventListener('click', (e) => run([...ul.children].indexOf(e.target.closest('li')))); draw();
 });
 </script>

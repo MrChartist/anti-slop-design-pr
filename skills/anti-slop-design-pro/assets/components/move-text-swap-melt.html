@@ -50,6 +50,6 @@ for (const s of document.querySelectorAll('.c-move-text-swap-melt')) (async () =
   word.addEventListener('click', () => { say.setAttribute('role', 'status'); next(); tick(); });
   word.addEventListener('pointerenter', (e) => { over = e.pointerType === 'mouse'; }); word.addEventListener('pointerleave', () => { over = false; }); word.addEventListener('focus', () => { over = word.matches(':focus-visible'); }); word.addEventListener('blur', () => { over = false; });
   hush.addEventListener('click', () => { off = !off; hush.ariaPressed = String(off); hush.ariaLabel = off ? 'Let the words run' : 'Stop the words'; tick(); }); if (calm) hush.hidden = true;
-  const fit = () => { if (m < 1) return; to = w = b.offsetWidth; draw(); }; show(0, true); tick(); new ResizeObserver(fit).observe(s); document.fonts?.ready.then(fit); new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(s);
+  const fit = () => { if (m < 1) return; to = w = b.offsetWidth; draw(); }; show(0, true); tick(); new ResizeObserver(fit).observe(s); new ResizeObserver(fit).observe(b); new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(s);
 })();
 </script>
