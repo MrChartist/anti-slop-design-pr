@@ -4,7 +4,9 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 
 ## 1.1.0, 29 December 2026
 
-**A new guide.** Every part stands on one wall, sorted by colour, and swells under your hand. Say what you need and the wall shows it. Press a part and it runs, large, on any width, in any of the looks. The first page weighs 0.26 MB instead of 3.6, and each of the 31 kinds of part has a page of its own that search engines and assistants can read.
+**A new guide.** One subject a view: say what you need and the wall shows it, press a part and it runs, large, on any width, in any of the looks. Each of the 31 kinds of part has a page of its own that opens with its best one running, and what is worth knowing about colour, type, motion and UX stands on one page, worked and to be touched.
+
+**Every part looked at again.** All 929, one by one, at desktop and phone size, scored, and most of them mended: real things and photographs where there were drawings, large words in place of small grey ones, nothing cut at an edge, no two neighbours with the same picture. The marks are the makers' own; [SCORECARD.md](docs/SCORECARD.md) says what that is worth.
 
 **A mark.** An O whose pieces all lean to one chosen point. It is in `docs/img/brand`, down to 16 pixels.
 

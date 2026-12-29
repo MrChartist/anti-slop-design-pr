@@ -39,7 +39,7 @@ Most advice pushes you from one into the next. This kit starts somewhere else: w
 
 ## See it
 
-**[The guide](index.html)** is the kit in use: all 929 parts on one wall, live, with a search that understands what you need. Download the repository and open `index.html`; it needs no server. Pick a look, ours or Apple, Google, IBM and others, and the whole guide puts it on: colour, fonts, buttons, navbar, forms, blocks, motion and UX, every one working, with the lazy version beside the better one.
+**[The guide](index.html)** is the kit in use. Say what you need and the parts for it stand on the wall; press one and it runs, large, on any width, in any look. Each of the 31 kinds has a page of its own with every part in it, and [Learn](learn.html) shows colour, type, motion, UX and the rest at work, the lazy version beside the better one. Download the repository and open `index.html`; it needs no server.
 
 **[ios/](ios/README.md)** has twelve iPhone apps and 106 native parts in SwiftUI, to open in Xcode or copy from.
 
