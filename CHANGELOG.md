@@ -4,6 +4,10 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 
 ## 1.1.0, 29 December 2026
 
+**Buyers and sellers in their own two colours.** Say trader, stocks or crypto, and the kit deals `--up` and `--down`: one strong pair for order keys, order book, candles and results, checked for contrast and for people who do not see red and green, turned round for China, Japan, Korea and Taiwan. Nothing else on such a page may wear them. `look` says when the two sides cannot be told apart, or when a change is said by colour only. A trading screen is now a kind of page of its own, the 21st.
+
+**The connector speaks for itself.** Reached from claude.ai it no longer sends anybody to a command line or a tool that is not there.
+
 **A new guide.** It opens in a room with two turning rows of parts. Below stands the wall with all 929: say what you need and it shows it, press a part and it runs, large, on any width, in any of the looks. Each of the 31 kinds of part has a page of its own that opens with its best one running, and what is worth knowing about colour, type, motion and UX stands on one page, worked and to be touched.
 
 **A first screen that shows it.** The site’s bar is three pieces of clear glass with a bead of light on the link you mean. The first sentence holds a switch that works: it turns the lights of the whole page off and gives your look back. Every main button is moulded from the look you wear, lit from where the pointer is.

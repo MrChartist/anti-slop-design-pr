@@ -188,8 +188,206 @@ var init_color = __esm({
   }
 });
 
+// skills/anti-slop-design-pro/scripts/lib/scheme.mjs
+function triple(fill, tokens, job = "") {
+  const c = lch(fill);
+  let on = [hex({ l: 0.17, c: Math.min(0.05, c.c * 0.4), h: c.h }), hex({ l: 0.99, c: 0.01, h: c.h })].sort((a, b) => contrast(b, fill) - contrast(a, fill))[0];
+  if (contrast(on, fill) < 4.8) on = contrast("#000000", fill) > contrast("#ffffff", fill) ? "#000000" : "#ffffff";
+  const dark = lch(tokens.ground).l < 0.55;
+  let t2 = { ...c };
+  const ok2 = (x) => contrast(hex(x), tokens.ground) >= 4.55 && contrast(hex(x), tokens.surface) >= 4.55;
+  for (let i = 0; i < 200 && !ok2(t2); i++) t2 = { ...t2, l: t2.l + (dark ? 5e-3 : -5e-3) };
+  if (!ok2(t2)) t2 = lch(tokens.ink);
+  return { fill, ink: on, text: hex(t2), name: hueName(c.h), job };
+}
+function colours(scheme, hue, accent, tokens, rand = () => 0.3) {
+  const list2 = OFFSETS[scheme.id] || [[0, null]], offs = list2[Math.floor(rand() * list2.length)], g = lch(tokens.ground), got = [];
+  offs.forEach((o, i) => {
+    let h = o === null ? accent : (hue + o + 360) % 360;
+    if (scheme.n <= 3 && violet(h) && i) h = h < 294 ? 262 : 330;
+    for (let k2 = 0; k2 < 8 && got.some((x) => hueDist(x.h, h) < (scheme.id === "neighbours" ? 18 : 28)); k2++) h = (h + 23) % 360;
+    const role = !i && g.c > 0.05 ? g.l > 0.55 ? "deep" : "bright" : CAST[scheme.id][i];
+    let c = { ...ROLE[role](h), h };
+    for (let k2 = 0; k2 < 60 && contrast(hex(c), tokens.ground) < (CAST[scheme.id][i] === "pale" ? 1.25 : 1.6) && (hueDist(c.h, g.h) < 45 || g.c < 0.05); k2++) c = { ...c, l: c.l + (g.l > 0.6 ? -0.01 : 0.01) };
+    got.push(c);
+  });
+  return got.map((c, i) => triple(hex(c), tokens, scheme.jobs[i]));
+}
+function states2(tokens) {
+  const dark = lch(tokens.ground).l < 0.55;
+  const s = (h, c) => triple(hex({ l: dark ? 0.8 : 0.5, c, h }), tokens).text;
+  return { good: s(150, 0.13), careful: s(72, 0.12), wrong: s(27, 0.18) };
+}
+var SCHEMES, best, ROLE, OFFSETS, CAST, violet, colourTokens;
+var init_scheme = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/scheme.mjs"() {
+    init_color();
+    SCHEMES = [
+      {
+        id: "one",
+        n: 1,
+        name: "One colour",
+        tags: ["plain", "civic", "news", "read", "publishing", "finance"],
+        say: "One colour, and everything else steps back for it.",
+        jobs: ["whatever matters most"]
+      },
+      {
+        id: "pair",
+        n: 2,
+        name: "Two equals",
+        tags: ["bold", "sport", "product", "retail", "trade", "property", "transport", "tech"],
+        say: "Two colours of the same importance, far apart. They meet at an edge and neither is the garnish.",
+        jobs: ["the place", "the thing in it"]
+      },
+      {
+        id: "neighbours",
+        n: 3,
+        name: "Neighbours",
+        tags: ["fashion", "craft", "home", "food", "warm", "health", "music", "night"],
+        say: "Three colours that sit side by side on the wheel, far apart in lightness. Red on pink on orange: rich, and never a rainbow.",
+        jobs: ["the large area", "the shape on it", "the spark"]
+      },
+      {
+        id: "chord",
+        n: 3,
+        name: "Three with jobs",
+        tags: ["product", "education", "community", "local", "event", "tool", "health", "industrial"],
+        say: "Three unrelated colours, one for each kind of thing on the page: where you are, what you do, what you get.",
+        jobs: ["where you are", "what you do", "what you get"]
+      },
+      {
+        id: "full",
+        n: 5,
+        name: "Full set",
+        tags: ["kids", "play", "india", "culture", "food", "event", "transport", "data", "education", "logistics", "community"],
+        say: "Five colours: one deep, one bright, one pale and two strong. Each belongs to one kind of thing, everywhere it appears.",
+        jobs: ["the first kind", "the second", "the third", "the fourth", "the fifth"]
+      }
+    ];
+    best = (h) => 0.6 + 0.26 * Math.max(0, Math.cos(Math.min(1, hueDist(h, 98) / 70) * (Math.PI / 2))) - 0.07 * Math.max(0, 1 - hueDist(h, 265) / 50);
+    ROLE = { strong: (h) => ({ l: best(h), c: 0.19 }), deep: (h) => ({ l: hueDist(h, 95) < 40 ? 0.42 : 0.35, c: 0.11 }), bright: (h) => ({ l: Math.max(0.76, best(h) + 0.06), c: 0.17 }), pale: () => ({ l: 0.9, c: 0.07 }) };
+    OFFSETS = { one: [[0]], neighbours: [[0, 34, -28], [0, -36, 30], [0, 40, 72]], chord: [[0, null, 85], [0, null, -70], [0, null, 60]], full: [[0, null, 62, -48, 115], [0, null, 48, 100, -80], [0, null, -60, 80, 130]] };
+    CAST = { one: ["strong"], pair: ["strong", "strong"], neighbours: ["strong", "pale", "bright"], chord: ["strong", "strong", "bright"], full: ["strong", "strong", "bright", "pale", "deep"] };
+    violet = (h) => h > 272 && h < 316;
+    colourTokens = (list2, st) => Object.fromEntries([...list2.flatMap((c, i) => [[`color-${i + 1}`, c.fill], [`color-${i + 1}-ink`, c.ink], [`color-${i + 1}-text`, c.text]]), ...Object.entries(st)]);
+  }
+});
+
+// skills/anti-slop-design-pro/scripts/lib/market.mjs
+function marketColours(tokens, { land = null } = {}) {
+  const dark = lch(tokens.ground).l < 0.55, one = (h, c, l) => triple(hex({ l, c, h }), tokens);
+  const go = one(166, dark ? 0.15 : 0.13, dark ? 0.8 : 0.53), stop = one(dark ? 25 : 29, dark ? 0.17 : 0.21, dark ? 0.68 : 0.58), east = !!land;
+  return { up: east ? stop : go, down: east ? go : stop, east };
+}
+function readMarket() {
+  const seen2 = (e) => e.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true }) && e.getBoundingClientRect().width > 4, c2 = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const rgb = (v) => {
+    c2.clearRect(0, 0, 1, 1);
+    c2.fillStyle = "#000";
+    c2.fillStyle = v;
+    c2.fillRect(0, 0, 1, 1);
+    const d = c2.getImageData(0, 0, 1, 1).data;
+    return d[3] < 40 ? null : [d[0] / 255, d[1] / 255, d[2] / 255];
+  };
+  const fill = (e) => {
+    const s = getComputedStyle(e), g = s.backgroundImage.match(/(?:rgba?|oklch|oklab|color)\([^()]*\)/);
+    return rgb(s.backgroundColor) || g && rgb(g[0]);
+  };
+  const word = (e) => (e.getAttribute("aria-label") || e.innerText || "").trim().replace(/\s+/g, " ");
+  const keys = [...document.querySelectorAll("button,a[role=button],[role=tab],[role=radio],label")].filter(seen2).map((e) => ({ w: word(e), bg: fill(e), fg: rgb(getComputedStyle(e).color), y: e.getBoundingClientRect().top, x: e.getBoundingClientRect().left, on: ["true", "page"].includes(e.getAttribute("aria-pressed") || e.getAttribute("aria-selected") || e.getAttribute("aria-checked") || "") || !!e.querySelector("input:checked") })).filter((k2) => k2.w && k2.w.length < 40);
+  const sides = [["buy", "sell"], ["long", "short"], ["bid", "ask"]].map(([a, b]) => {
+    const f3 = (w3) => keys.filter((k2) => new RegExp(`^(?:${w3})(?:ing)?\\b`, "i").test(k2.w));
+    return [f3(a), f3(b)];
+  }).filter(([a, b]) => a.length && b.length).map(([a, b]) => {
+    let best2;
+    for (const p of a) for (const q2 of b) {
+      const d = Math.hypot(p.x - q2.x, p.y - q2.y);
+      if (!best2 || d < best2.d) best2 = { d, a: p, b: q2 };
+    }
+    return best2;
+  });
+  const bare3 = [];
+  const w2 = document.createTreeWalker(document.body, 4);
+  while (w2.nextNode() && bare3.length < 200) {
+    const t2 = w2.currentNode.textContent.trim(), e = w2.currentNode.parentElement;
+    if (!/^[^\w+\-−–▲▼↑↓]*[\d.,]+\s*%$/.test(t2) || !e || !seen2(e)) continue;
+    const c = rgb(getComputedStyle(e).color);
+    if (c) bare3.push({ t: t2, c, near: (e.closest("li,tr,p,div,td,button")?.innerText || "").slice(0, 80) });
+  }
+  return { sides: sides.map(({ a, b }) => ({ a, b })), bare: bare3 };
+}
+function marketFaults({ sides, bare: bare3 }) {
+  const out = [];
+  for (const { a, b } of sides) {
+    const pa = [a.bg, a.fg].filter((c) => c && colourful(c)), pb = [b.bg, b.fg].filter((c) => c && colourful(c)), said = `\u201C${a.w}\u201D and \u201C${b.w}\u201D`;
+    if (!pa.length && !pb.length) out.push(`${said} are both without a colour of their own: buyers and sellers are told apart by reading. Give each side its colour (--up, --down) and keep the word`);
+    else if (pa.length && pb.length) {
+      const d = apart(pa[0], pb[0]);
+      if (d.all < 12) out.push(`${said} wear nearly the same colour (${d.all.toFixed(0)} apart; 25 or more is clear)`);
+      else if (d.least < 9) out.push(`${said} are one colour for somebody who does not see red and green (${d.least.toFixed(0)} apart). Lean the green to blue and make one darker, or take blue and orange`);
+    }
+  }
+  const mute = bare3.filter((x) => {
+    const o = colourful(x.c);
+    return o && (hot(o.h) || cool(o.h)) && !/[+\-−–▲▼↑↓]|\b(?:up|down|gain|loss|lost|rise|fall|from|to|away|left|below|above)\b/i.test(x.near);
+  });
+  if (mute.length) out.push(`${mute.length === 1 ? "a change is" : `${mute.length} changes are`} said by colour only: \u201C${mute[0].t}\u201D has no + or \u2212 and no word beside it`);
+  return out;
+}
+var MARKET, isMarket, RED_UP, SAID, redUp, lab, lin, gam, SIGHT, seen, gap, apart, marketTokens, marketText, colourful, hot, cool;
+var init_market = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/market.mjs"() {
+    init_color();
+    init_scheme();
+    MARKET = /\b(trad(?:e|es|ing) (?:crypto|stocks?|shares|futures|options|forex|currenc\w+)|traders?|trading|crypto\w*|bitcoin|stock (?:market|exchange|broker\w*)|stocks|equit(?:y|ies) (?:desk|market|broker)|brokers?\b(?=.*\b(?:stock|share|trad|market|invest))|forex|order book|candlesticks?|futures|perpetuals?|options chain|mutual funds?|portfolio tracker|watchlist)\b/i;
+    isMarket = (text2) => MARKET.test(text2) && !/\b(trading cards?|fair trade|trade school|tradespeople|laughing stock|rolling stock|(?:used|car|horse|fur|spice|antiques?) (?:\w+ )?traders?)\b/i.test(text2);
+    RED_UP = { CN: "China", JP: "Japan", KR: "Korea", TW: "Taiwan" };
+    SAID = [["CN", /\b(china|chinese|shanghai|shenzhen)\b/i], ["JP", /\b(japan\w*|tokyo)\b/i], ["KR", /\b(korean?|seoul)\b/i], ["TW", /\b(taiwan\w*|taipei)\b/i]];
+    redUp = (text2) => SAID.find(([, re2]) => re2.test(text2))?.[0] || null;
+    lab = ([r, g, b]) => {
+      const { l, c, h } = rgbToOklch([r, g, b]), a = h * Math.PI / 180;
+      return [l, c * Math.cos(a), c * Math.sin(a)];
+    };
+    lin = (v) => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    gam = (v) => {
+      const x = Math.min(1, Math.max(0, v));
+      return x <= 31308e-7 ? x * 12.92 : 1.055 * x ** (1 / 2.4) - 0.055;
+    };
+    SIGHT = { red: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-3882e-6, -0.048116, 1.051998]], green: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]] };
+    seen = (rgb, m) => {
+      const c = rgb.map(lin);
+      return m.map((row) => gam(row[0] * c[0] + row[1] * c[1] + row[2] * c[2]));
+    };
+    gap = (a, b) => {
+      const [p, q2] = [lab(a), lab(b)];
+      return Math.hypot(p[0] - q2[0], p[1] - q2[1], p[2] - q2[2]) * 100;
+    };
+    apart = (a, b) => ({ all: gap(a, b), least: Math.min(gap(a, b), ...Object.values(SIGHT).map((m) => gap(seen(a, m), seen(b, m)))) });
+    marketTokens = (tokens, o) => {
+      const { up, down } = marketColours(tokens, o);
+      return { up: up.fill, "up-ink": up.ink, "up-text": up.text, down: down.fill, "down-ink": down.ink, "down-text": down.text };
+    };
+    marketText = (land) => [
+      `Market colours (this is about buying and selling): ${land ? `red is up and green is down, as people in ${RED_UP[land]} read it` : "green is up and buying, red is down and selling"}. In China, Japan, Korea and Taiwan red is up, so ask where they trade, and offer the switch. The tokens are --up and --down, each with -ink (words on it) and -text (words on the page).`,
+      "  - One pair, one meaning, everywhere: the two order buttons, the two sides of the order book, candles, results. Buyers and sellers can be told apart from two metres away.",
+      "  - Nobody else gets these two. The brand, links, the chosen tab and the chart\u2019s own lines are neutral or a third colour. A warning, such as close to liquidation, is a third colour with a word: a falling price is not an error.",
+      "  - Never the colour alone: + and \u2212 on every figure, the word on the button, sellers above and buyers below, hollow candles for up and solid for down. In grey it still reads.",
+      "  - Full strength for what is pressed or decided, a pale tint of it for areas such as depth. Pale on both sides, or both sides brown and grey, is no difference.",
+      "  - A long that is losing: the word long keeps its side, the result is red. Side and result are two facts, so give them two places.",
+      "  - The button that sends the order wears the side it sends, and says it: \u201CBuy 0.5 BTC\u201D. Changing side changes the whole ticket at once."
+    ];
+    colourful = (c) => {
+      const o = rgbToOklch(c);
+      return o.c > 0.07 ? o : null;
+    };
+    hot = (h) => h < 50 || h > 340;
+    cool = (h) => h > 125 && h < 185;
+  }
+});
+
 // skills/anti-slop-design-pro/scripts/lib/uses.mjs
 function useOf(text2) {
+  if (isMarket(text2) && /\b(dashboard|terminal|screen|desk|app|platform|portfolio|positions|watchlist|tool)\b/i.test(text2) && !/\blanding\b/i.test(text2)) return USES.find((u) => u.id === "market");
   const own3 = /\b(checkout|pricing|dashboard|onboarding|portfolio|documentation|docs|booking|settings|landing)\b/i.exec(text2);
   if (own3) {
     const place = /landing/i.test(own3[0]) && USES.find((u) => ["local", "event"].includes(u.id) && u.re.test(text2) && !/\b(app|software|saas|tool|platform|plugin|api)\b/i.test(text2)), hit = place || USES.find((u) => u.re.test(own3[0]));
@@ -206,6 +404,7 @@ function use(id) {
 var N, B, U, USES, SURE, useText, usesList;
 var init_uses = __esm({
   "skills/anti-slop-design-pro/scripts/lib/uses.mjs"() {
+    init_market();
     N = "https://www.nngroup.com/articles/";
     B = "https://baymard.com/";
     U = (id, name2, re2, o) => ({ id, name: name2, re: re2, ...o });
@@ -305,6 +504,18 @@ var init_uses = __esm({
         states: ["already has an account", "the code never came", "the link ran out", "half finished yesterday"],
         study: ["Duolingo", "Mimo", "YNAB", "Coursera"],
         sure: "tested"
+      }),
+      U("market", "Trading screen", /\b(trad(?:er|ers|ing)|crypto\w*|stocks?|brokers?|exchange|forex|futures|order book|watchlist)\b/i, {
+        asks: ["How am I doing?", "What is in danger?", "What is the price doing?", "Who is stronger, buyers or sellers?", "How do I get in or out, and what can it cost me?"],
+        first: "the price chart of what they hold, large, with their entry, stop and liquidation on it; buy and sell in reach; every open position with result and room left",
+        later: "news, the whole market list, account history",
+        ways: ["The chart is the page: orders are placed and stops are pulled on it.", "The positions lead, the worst first, and the chart follows the one they choose.", "The two sides lead: buyers and sellers face each other on one price axis, the chart grows out of it."],
+        best: "Colour does the work: one pair for buy and sell, up and down, everywhere, and nothing else wears it. The ticket says what it can lose before the button is pressed.",
+        leave: "Black with neon green and a glow, twelve small panels, a coin ticker running along the top.",
+        trips: [["Red and green alone: 5 to 8 in 100 men cannot tell them apart well. Hollow candles for up and solid for down hold without colour", "https://developer.android.com/stories/apps/futu"], ["Red means up in China, Japan and Taiwan", "https://www.benzinga.com/general/education/21/10/23258001/did-you-know-you-dont-want-to-be-in-the-green-if-youre-trading-in-china-japan-or-taiwan"], ["Rings, gauges and areas are read less exactly than lengths", `${N}dashboards-preattentive/`]],
+        states: ["no position yet", "prices have stopped coming", "order partly filled", "refused, and why", "market closed"],
+        study: ["TradingView", "Kraken Pro", "Robinhood", "Groww"],
+        sure: "thin"
       }),
       U("dashboard", "Dashboard", /\b(dashboard|analytics|metrics|kpis?|monitor(?:ing)?|overview screen|positions)\b/i, {
         asks: ["Is anything wrong?", "Compared with what?", "Why?", "What do I do?"],
@@ -772,8 +983,8 @@ ${u.study.length ? `Offer for question 5: ${u.study.join(", ")}.
 
 // skills/anti-slop-design-pro/scripts/lib/voices.mjs
 function fontUrl(voice) {
-  const seen = /* @__PURE__ */ new Set();
-  const q2 = [voice.display, voice.body].filter((x) => !seen.has(x.family) && seen.add(x.family)).map((x) => `family=${x.family.replace(/ /g, "+")}${x.axes ? ":" + x.axes : ""}`);
+  const seen2 = /* @__PURE__ */ new Set();
+  const q2 = [voice.display, voice.body].filter((x) => !seen2.has(x.family) && seen2.add(x.family)).map((x) => `family=${x.family.replace(/ /g, "+")}${x.axes ? ":" + x.axes : ""}`);
   return `https://fonts.googleapis.com/css2?${q2.join("&")}&display=swap`;
 }
 var V, f, HANKEN, PUBLIC, PLEX, ONEST, LITERATA, NEWSREADER, LOOSE_FIGURES, NO_RUPEE, VOICES, REFLEX_FACES, WORN_FACES;
@@ -1750,7 +1961,7 @@ function firstRead(m) {
       u.last = t2.y;
     } else joined.push({ ...t2, last: t2.y });
   }
-  const seen = /* @__PURE__ */ new Set(), list2 = joined.filter((t2) => t2.y >= 0 && t2.y + Math.min(t2.h, t2.size) <= m.H && t2.x < m.W && t2.x + t2.w > 0 && clean(t2.t).length > 1 && !t2.code).map((t2) => ({ t: clean(t2.t), size: Math.round(t2.size), y: Math.round(t2.y), loud: t2.size * (t2.weight >= 600 ? 1.15 : 1) * (1 - 0.15 * (t2.y / m.H)) })).sort((a, b) => b.loud - a.loud).filter((t2) => !seen.has(t2.t) && seen.add(t2.t));
+  const seen2 = /* @__PURE__ */ new Set(), list2 = joined.filter((t2) => t2.y >= 0 && t2.y + Math.min(t2.h, t2.size) <= m.H && t2.x < m.W && t2.x + t2.w > 0 && clean(t2.t).length > 1 && !t2.code).map((t2) => ({ t: clean(t2.t), size: Math.round(t2.size), y: Math.round(t2.y), loud: t2.size * (t2.weight >= 600 ? 1.15 : 1) * (1 - 0.15 * (t2.y / m.H)) })).sort((a, b) => b.loud - a.loud).filter((t2) => !seen2.has(t2.t) && seen2.add(t2.t));
   return { all: m.texts.filter((t2) => t2.y >= 0 && t2.y < m.H).map((t2) => t2.t).join(" \n "), loud: list2.slice(0, 5).map(({ t: t2, size }) => ({ t: t2, size })), acts: (m.actions || []).filter((a) => a.fill && a.y >= 0 && a.y + a.h <= m.H && a.t).map((a) => clean(a.t)).filter((t2, i, all3) => all3.indexOf(t2) === i).slice(0, 3) };
 }
 function stranger(desk, phone, plain3) {
@@ -2665,7 +2876,7 @@ function measure() {
     const s = cs.get(e), b = box2.get(e);
     if (/repeating-linear-gradient\((?:-?45|135|-?60|120)deg/.test(s.backgroundImage)) sheet2.hatch++;
     if (b.y + b.h < 0 || b.y > H2 || b.w < 8 || e.closest("table,[role=row],[role=table],[role=grid],li,dl,select,input")) continue;
-    const seen = (k2) => parseFloat(s[`border${k2}Width`]) > 0 && s[`border${k2}Style`] !== "none" && rgba(s[`border${k2}Color`])[3] > 0.04, [t2, r, d, l] = ["Top", "Right", "Bottom", "Left"].map(seen);
+    const seen2 = (k2) => parseFloat(s[`border${k2}Width`]) > 0 && s[`border${k2}Style`] !== "none" && rgba(s[`border${k2}Color`])[3] > 0.04, [t2, r, d, l] = ["Top", "Right", "Bottom", "Left"].map(seen2);
     if ((t2 || d) && b.w > 160 && !(r && l) || (l || r) && b.h > 120 && !(t2 && d) || b.h <= 1.5 && b.h > 0 && b.w > 160 && rgba(s.backgroundColor)[3] > 0.04) sheet2.rules++;
   }
   const grids = [], pillNav = [], tiers = [];
@@ -2847,9 +3058,9 @@ async function readBehind({ png, boxes, top }) {
   const cx = c.getContext("2d", { willReadFrequently: true });
   cx.drawImage(img, 0, 0);
   const all3 = cx.getImageData(0, 0, c.width, c.height).data, W = c.width;
-  let seen = 0, vivid = 0;
+  let seen2 = 0, vivid = 0;
   for (let i = 0; i < all3.length; i += 4 * 97) {
-    seen++;
+    seen2++;
     const hi2 = Math.max(all3[i], all3[i + 1], all3[i + 2]);
     if (hi2 > 60 && hi2 - Math.min(all3[i], all3[i + 1], all3[i + 2]) > hi2 * 0.22) vivid++;
   }
@@ -2863,7 +3074,7 @@ async function readBehind({ png, boxes, top }) {
     }
     return px4;
   });
-  return { px: px3, seen, vivid };
+  return { px: px3, seen: seen2, vivid };
 }
 async function paint(page, m) {
   const list2 = m.texts.filter((t2) => t2.ink);
@@ -2878,7 +3089,7 @@ async function paint(page, m) {
   }).catch(() => {
   });
   const blank3 = await page.context().newPage();
-  let seen = 0, vivid = 0;
+  let seen2 = 0, vivid = 0;
   const slices = [];
   for (let top = 0; top < Math.min(m.height, SLICE * 3); top += SLICE - 200) slices.push(top);
   for (const top of slices) {
@@ -2889,10 +3100,10 @@ async function paint(page, m) {
     mine.forEach((t2, i) => {
       t2.px = got.px[i];
     });
-    seen += got.seen;
+    seen2 += got.seen;
     vivid += got.vivid;
   }
-  if (seen) m.vivid = vivid / seen;
+  if (seen2) m.vivid = vivid / seen2;
   for (const t2 of list2) {
     if (t2.flat) t2.px = [t2.flat];
     if (!t2.px) continue;
@@ -3068,10 +3279,10 @@ function judge(m, phone, bare3) {
     const near5 = m.actions.filter((a) => a.y > h.y && a.y < h.y + h.h + 260 && a.w > 70 && a.h > 30 && a.x > m.W * 0.2 && a.x < m.W * 0.8);
     if (near5.length >= 2) hit("centred-stack", near5.slice(0, 2).map((a) => a.t).join(" + "));
   }
-  const seen = /* @__PURE__ */ new Set();
+  const seen2 = /* @__PURE__ */ new Set();
   const stock = m.actions.filter((a) => isStockCta(a.t));
-  for (const a of stock) seen.add(a.t.toLowerCase().replace(/\W+$/, ""));
-  if (seen.size >= 2) hit("two-cta", [...seen].slice(0, 4).join(" | "), stock.length);
+  for (const a of stock) seen2.add(a.t.toLowerCase().replace(/\W+$/, ""));
+  if (seen2.size >= 2) hit("two-cta", [...seen2].slice(0, 4).join(" | "), stock.length);
   const arr = m.actions.filter((a) => hasGluedArrow(a.t) && a.t.length > 2);
   if (arr.length >= 2) hit("glued-arrow", list2(arr.map((a) => a.t)), arr.length);
   const lines3 = m.texts;
@@ -3279,12 +3490,12 @@ function finish2() {
   }, ground = lum(getComputedStyle(document.body).backgroundColor) ?? lum(getComputedStyle(document.documentElement).backgroundColor);
   if (ground !== null && ground < 0.2 && /^(?:normal|light)$/.test(getComputedStyle(document.documentElement).colorScheme) && [...document.querySelectorAll("input,select,textarea")].some(on)) out.push("the page is dark but does not say so: add color-scheme: dark, or fields and scrollbars may be drawn light");
   const span = Math.min(rows, Math.floor(H2 * 0.85 / cell));
-  let gap = null;
+  let gap2 = null;
   for (let y = 0; y + span <= rows; y += 2) {
     let n = 0;
     for (let i = y * cols; i < (y + span) * cols; i++) n += grid[i];
     const share = n / (span * cols);
-    if (!gap || share < gap[0]) gap = [share, y * cell];
+    if (!gap2 || share < gap2[0]) gap2 = [share, y * cell];
   }
   const say2 = (a) => [...new Set(a)].slice(0, 3).join(", ");
   if (tight.length) out.push(`lines of a heading touch each other: ${say2(tight)}. Open the line height a little, or re-break the line`);
@@ -3333,7 +3544,7 @@ function finish2() {
   if (ghost.length) out.push(`invisible, but the Tab key still lands on it: ${say2(ghost)}. Use visibility: hidden or inert while it is closed`);
   const torn = els.filter((e) => words3(e).length && parseFloat(getComputedStyle(e).letterSpacing) > 0.2 && /[\u0600-\u06FF\u0750-\u077F\u0900-\u0DFF]{3}/.test(words3(e).map((n) => n.data).join("")));
   if (torn.length) out.push(`letter-spacing pulls a joined script apart: ${say2(torn.map(q2))}. Set it to 0 for this language`);
-  if (gap && gap[0] < 0.05 && full > H2 * 1.3) out.push(`almost nothing on the screen that starts ${gap[1]}px down (${Math.round(gap[0] * 100)}% used). If it is a pause, keep it; if content failed to appear or a heading is stranded, fix it`);
+  if (gap2 && gap2[0] < 0.05 && full > H2 * 1.3) out.push(`almost nothing on the screen that starts ${gap2[1]}px down (${Math.round(gap2[0] * 100)}% used). If it is a pause, keep it; if content failed to appear or a heading is stranded, fix it`);
   return out;
 }
 function crisp() {
@@ -3374,7 +3585,7 @@ async function blindFocus(page, max = 14) {
     document.activeElement?.blur?.();
     scrollTo(0, 0);
   });
-  const bad = [], seen = /* @__PURE__ */ new Set();
+  const bad = [], seen2 = /* @__PURE__ */ new Set();
   for (let i = 0; i < max; i++) {
     await page.keyboard.press("Tab");
     await page.waitForTimeout(25);
@@ -3392,8 +3603,8 @@ async function blindFocus(page, max = 14) {
       return { key: `${e.tagName}${e.id}${e.textContent.slice(0, 40)}${Math.round(b2.x)}${Math.round(b2.y + scrollY)}`, n: `${e.tagName.toLowerCase()} \u201C${(e.getAttribute("aria-label") || e.textContent || e.name || "").replace(/\s+/g, " ").trim().slice(0, 28)}\u201D`, clip: { x, y, width: Math.min(innerWidth - x, Math.min(b2.width, 900) + near5 * 2), height: Math.min(innerHeight - y, Math.min(b2.height, 500) + near5 * 2) }, field: /^(?:INPUT|TEXTAREA|SELECT)$/.test(e.tagName) };
     });
     if (!at6) break;
-    if (seen.has(at6.key)) break;
-    seen.add(at6.key);
+    if (seen2.has(at6.key)) break;
+    seen2.add(at6.key);
     if (at6.clip.width < 8 || at6.clip.height < 8) continue;
     const opts = { clip: at6.clip, animations: "disabled", caret: "hide", scale: "css" };
     const a = await page.screenshot(opts);
@@ -3508,6 +3719,7 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain: plain3, sch
       }
       Object.assign(said, waivers(await page.evaluate(notes)));
       for (const f3 of await page.evaluate(finish2)) faults.push(`${f3} [${label}]`);
+      for (const f3 of marketFaults(await page.evaluate(readMarket).catch(() => ({ sides: [], bare: [] })))) faults.push(`${f3} [${label}]`);
       await snap2(page, `${label}.png`, true);
       await snap2(page, label === "desktop" ? "first-screen.png" : "phone-top.png", false);
       if (label === "desktop") {
@@ -3580,6 +3792,7 @@ var init_look = __esm({
     init_stranger();
     init_grounds();
     init_color();
+    init_market();
     init_lint();
     large = (t2) => t2.size >= 24 || t2.size >= 18.66 && t2.weight >= 700;
     unit = (rgb) => rgb.slice(0, 3).map((v) => v / 255);
@@ -3665,7 +3878,7 @@ function breakage() {
     }
     return o;
   };
-  function seen(e, b) {
+  function seen2(e, b) {
     let q2 = { left: b.left, right: b.right, top: b.top, bottom: b.bottom };
     for (const p of [e, ...ancestors(e)]) {
       const c = window_(p);
@@ -3720,7 +3933,7 @@ function breakage() {
   const rects = leaf.slice(0, 900).flatMap((e) => [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).flatMap((n) => {
     const r = document.createRange();
     r.selectNodeContents(n);
-    return [...r.getClientRects()].slice(0, 3).map((b) => [e, seen(e, ink2(e, n, b))]);
+    return [...r.getClientRects()].slice(0, 3).map((b) => [e, seen2(e, ink2(e, n, b))]);
   })).filter(([, r]) => r.width > 4 && r.height > 4);
   const away = (e) => {
     let back = false;
@@ -3917,7 +4130,7 @@ async function painted(page, ctx) {
 }
 function roles(m) {
   const notes2 = [], L = (c) => lch(c), area = m.fills.reduce((a, [, n]) => a + n, 0) || 1, ground = m.painted || (m.fills[0] && m.fills[0][1] > area * 0.5 ? m.fills[0][0] : m.page), dark = L(ground).l < 0.5;
-  const inks = m.inks.map(([c]) => c).filter(Boolean), seen = inks.filter((c) => contrast(c, ground) >= 7), ink2 = seen.slice(0, 3).sort((p, q2) => contrast(q2, ground) - contrast(p, ground))[0] || (dark ? "#f5f5f5" : "#1a1a1a");
+  const inks = m.inks.map(([c]) => c).filter(Boolean), seen2 = inks.filter((c) => contrast(c, ground) >= 7), ink2 = seen2.slice(0, 3).sort((p, q2) => contrast(q2, ground) - contrast(p, ground))[0] || (dark ? "#f5f5f5" : "#1a1a1a");
   const muted = inks.find((c) => c !== ink2 && contrast(c, ground) < contrast(ink2, ground) * 0.8 && contrast(c, ground) >= 3 && L(c).c < 0.09) || hex({ ...L(ink2), l: L(ink2).l + (dark ? -0.22 : 0.24) });
   const surface = m.fills.map(([c]) => c).find((c) => c !== ground && Math.abs(L(c).l - L(ground).l) < 0.14 && L(c).c < 0.06) || hex({ ...L(ground), l: L(ground).l + (dark ? 0.06 : -0.03) });
   const score = {};
@@ -3976,7 +4189,7 @@ async function adopt(target, { name: name2, timeout = 3e4 } = {}) {
       const v = lch(c);
       return `${v.c < 0.03 ? v.l > 0.92 ? "white" : v.l < 0.25 ? "black" : "grey" : hueName(v.h)} (${c})`;
     };
-    const label = name2 || new URL(url2).hostname.replace(/^www\./, "").split(".")[0] || "page", gap = near4(a.gaps, (n) => n >= 4 && n <= 40) || 16;
+    const label = name2 || new URL(url2).hostname.replace(/^www\./, "").split(".")[0] || "page", gap2 = near4(a.gaps, (n) => n >= 4 && n <= 40) || 16;
     return {
       id: label.toLowerCase().replace(/[^a-z\d]+/g, "-"),
       name: `${label}, as read from its page`,
@@ -3988,7 +4201,7 @@ async function adopt(target, { name: name2, timeout = 3e4 } = {}) {
       body: stack(a.faces[0][0], "sans-serif"),
       set: { weight: head.w, tracking: `${+head.tr.toFixed(3)}em`, leading: +Math.max(0.95, Math.min(1.3, head.lh)).toFixed(2) },
       text: [rem2(Math.max(12, body - 3)), rem2(body), rem2(Math.round(body * 1.35)), `clamp(${rem2(Math.min(big, 28))}, ${(big * 0.6 / 14.4).toFixed(1)}vw, ${rem2(big * 0.6 > 24 ? big * 0.6 : 24)})`, `clamp(${rem2(Math.min(big, 40))}, ${(big / 14.4).toFixed(1)}vw, ${rem2(big)})`],
-      shape: { id: "as measured", r1: `${c1}px`, r2: `${c2}px`, border: a.lines.length > 2 ? "1px" : "0", base: gap % 5 === 0 && gap % 4 ? 5 : 4 },
+      shape: { id: "as measured", r1: `${c1}px`, r2: `${c2}px`, border: a.lines.length > 2 ? "1px" : "0", base: gap2 % 5 === 0 && gap2 % 4 ? 5 : 4 },
       motion: { press: Math.min(130, small), small, panel, out: curve, move: "cubic-bezier(0.4, 0, 0.2, 1)", spring: [450, 1] },
       known: `${head.fam} at ${Math.round(head.size)}px and weight ${head.w}, on ${paint2(one.tokens.ground)}, with ${paint2(one.tokens.accent)} for what can be pressed. Those are only its numbers: look at the picture and add what you would know it by with the logo covered`,
       lazy: "the same colours on a page that could belong to anyone",
@@ -6556,12 +6769,12 @@ function handleCatchall(proms, input, payload, ctx, def, inst, abortEarly) {
   const t2 = _catchall.def.type;
   const optin = _catchall.optin;
   const optout = _catchall.optout;
-  let seen = 0;
+  let seen2 = 0;
   for (const key in input) {
-    if (abortEarly && payload.issues.length !== seen) {
-      if (aborted(payload, seen))
+    if (abortEarly && payload.issues.length !== seen2) {
+      if (aborted(payload, seen2))
         break;
-      seen = payload.issues.length;
+      seen2 = payload.issues.length;
     }
     if (keySet.has(key))
       continue;
@@ -6650,12 +6863,12 @@ var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
     const proms = [];
     const shape = value.shape;
     const abortEarly = ctx?.abortEarly;
-    let seen = payload.issues.length;
+    let seen2 = payload.issues.length;
     for (const key of value.allKeys) {
-      if (abortEarly && payload.issues.length !== seen) {
-        if (aborted(payload, seen))
+      if (abortEarly && payload.issues.length !== seen2) {
+        if (aborted(payload, seen2))
           break;
-        seen = payload.issues.length;
+        seen2 = payload.issues.length;
       }
       if (key === "__proto__")
         continue;
@@ -7125,12 +7338,12 @@ var $ZodTuple = /* @__PURE__ */ $constructor("$ZodTuple", (inst, def) => {
     if (def.rest && !itemAborted) {
       let i = items.length - 1;
       const rest = input.slice(items.length);
-      let seen = payload.issues.length;
+      let seen2 = payload.issues.length;
       for (const el of rest) {
-        if (abortEarly && payload.issues.length !== seen) {
-          if (aborted(payload, seen))
+        if (abortEarly && payload.issues.length !== seen2) {
+          if (aborted(payload, seen2))
             break;
-          seen = payload.issues.length;
+          seen2 = payload.issues.length;
         }
         i++;
         const result = def.rest._zod.run({ value: el, issues: [] }, ctx);
@@ -8680,14 +8893,14 @@ function handleUnrepresentable(schema, ctx, json, params, message) {
 function processSchema(schema, ctx, _params = { path: [], schemaPath: [] }) {
   var _a3;
   const def = schema._zod.def;
-  const seen = ctx.seen.get(schema);
-  if (seen) {
-    seen.count++;
+  const seen2 = ctx.seen.get(schema);
+  if (seen2) {
+    seen2.count++;
     const isCycle = _params.schemaPath.includes(schema);
     if (isCycle) {
-      seen.cycle = _params.path;
+      seen2.cycle = _params.path;
     }
-    return seen.schema;
+    return seen2.schema;
   }
   const result = { schema: {}, count: 1, cycle: void 0, path: _params.path };
   ctx.seen.set(schema, result);
@@ -8777,12 +8990,12 @@ function extractDefs(ctx, schema) {
     if (entry[1].schema.$ref) {
       return;
     }
-    const seen = entry[1];
+    const seen2 = entry[1];
     const { ref, defId } = makeURI(entry);
-    seen.def = { ...seen.schema };
+    seen2.def = { ...seen2.schema };
     if (defId)
-      seen.defId = defId;
-    const schema2 = seen.schema;
+      seen2.defId = defId;
+    const schema2 = seen2.schema;
     for (const key in schema2) {
       delete schema2[key];
     }
@@ -8790,16 +9003,16 @@ function extractDefs(ctx, schema) {
   };
   if (ctx.cycles === "throw") {
     for (const entry of ctx.seen.entries()) {
-      const seen = entry[1];
-      if (seen.cycle) {
-        throw new Error(`Cycle detected: #/${seen.cycle?.join("/")}/<root>
+      const seen2 = entry[1];
+      if (seen2.cycle) {
+        throw new Error(`Cycle detected: #/${seen2.cycle?.join("/")}/<root>
 
 Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.`);
       }
     }
   }
   for (const entry of ctx.seen.entries()) {
-    const seen = entry[1];
+    const seen2 = entry[1];
     if (schema === entry[0]) {
       extractToDef(entry);
       continue;
@@ -8816,11 +9029,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       extractToDef(entry);
       continue;
     }
-    if (seen.cycle) {
+    if (seen2.cycle) {
       extractToDef(entry);
       continue;
     }
-    if (seen.count > 1) {
+    if (seen2.count > 1) {
       if (ctx.reused === "ref") {
         extractToDef(entry);
       }
@@ -8882,7 +9095,7 @@ function foldObjects(members2) {
         const part = other.properties?.[key] ?? undeclaredConstraint(other);
         if (part === null || part === void 0)
           continue;
-        if (!parts3.some((seen) => JSON.stringify(seen) === JSON.stringify(part)))
+        if (!parts3.some((seen2) => JSON.stringify(seen2) === JSON.stringify(part)))
           parts3.push(part);
       }
       const merged = parts3.length === 1 ? parts3[0] : foldObjects(parts3) ?? { allOf: parts3 };
@@ -8900,7 +9113,7 @@ function foldObjects(members2) {
     const constraints = [];
     for (const object2 of objects) {
       const constraint = undeclaredConstraint(object2);
-      if (constraint && !constraints.some((seen) => JSON.stringify(seen) === JSON.stringify(constraint)))
+      if (constraint && !constraints.some((seen2) => JSON.stringify(seen2) === JSON.stringify(constraint)))
         constraints.push(constraint);
     }
     if (constraints.length === 1)
@@ -8942,13 +9155,13 @@ function finalize(ctx, schema) {
   if (!root)
     throw new Error("Unprocessed schema. This is a bug in Zod.");
   const flattenRef = (zodSchema) => {
-    const seen = ctx.seen.get(zodSchema);
-    if (seen.ref === null)
+    const seen2 = ctx.seen.get(zodSchema);
+    if (seen2.ref === null)
       return;
-    const schema2 = seen.def ?? seen.schema;
+    const schema2 = seen2.def ?? seen2.schema;
     const _cached = { ...schema2 };
-    const ref = seen.ref;
-    seen.ref = null;
+    const ref = seen2.ref;
+    seen2.ref = null;
     if (ref) {
       flattenRef(ref);
       const refSeen = ctx.seen.get(ref);
@@ -9000,7 +9213,7 @@ function finalize(ctx, schema) {
     ctx.override({
       zodSchema,
       jsonSchema: schema2,
-      path: seen.path ?? []
+      path: seen2.path ?? []
     });
   };
   if (!ctx.external || ctx.sharedEmitDoneFor !== ctx.external) {
@@ -9016,8 +9229,8 @@ function finalize(ctx, schema) {
       rewrite();
     if (ctx.intersections.length) {
       const carriers = /* @__PURE__ */ new Map();
-      for (const seen of ctx.seen.values()) {
-        for (const json of [seen.schema, seen.def]) {
+      for (const seen2 of ctx.seen.values()) {
+        for (const json of [seen2.schema, seen2.def]) {
           const allOf = json?.allOf;
           if (!Array.isArray(allOf))
             continue;
@@ -9057,11 +9270,11 @@ function finalize(ctx, schema) {
   const defs = ctx.external?.defs ?? {};
   if (!ctx.external || ctx.sharedEmitDoneFor !== ctx.external) {
     for (const entry of ctx.seen.entries()) {
-      const seen = entry[1];
-      if (seen.def && seen.defId) {
-        if (seen.def.id === seen.defId)
-          delete seen.def.id;
-        assignProp(defs, seen.defId, seen.def);
+      const seen2 = entry[1];
+      if (seen2.def && seen2.defId) {
+        if (seen2.def.id === seen2.defId)
+          delete seen2.def.id;
+        assignProp(defs, seen2.defId, seen2.def);
       }
     }
   }
@@ -9675,8 +9888,8 @@ function rewriteKeyNames(ctx) {
   }
   const rewrites = /* @__PURE__ */ new Map();
   for (const record2 of pendingRecords.get(ctx) ?? []) {
-    const seen = ctx.seen.get(record2);
-    const names2 = (seen?.def ?? seen?.schema)?.propertyNames;
+    const seen2 = ctx.seen.get(record2);
+    const names2 = (seen2?.def ?? seen2?.schema)?.propertyNames;
     if (!names2 || names2 === true || rewrites.has(names2))
       continue;
     const rewritten = stringifyKeyNames(bySchema, names2, /* @__PURE__ */ new Set());
@@ -9739,9 +9952,9 @@ var recordProcessor = (schema, ctx, _json, params) => {
 var nullableProcessor = (schema, ctx, json, params) => {
   const def = schema._zod.def;
   const inner = processSchema(def.innerType, ctx, params);
-  const seen = ctx.seen.get(schema);
+  const seen2 = ctx.seen.get(schema);
   if (ctx.target === "openapi-3.0") {
-    seen.ref = def.innerType;
+    seen2.ref = def.innerType;
     json.nullable = true;
   } else {
     json.anyOf = [inner, { type: "null" }];
@@ -9750,8 +9963,8 @@ var nullableProcessor = (schema, ctx, json, params) => {
 var nonoptionalProcessor = (schema, ctx, _json, params) => {
   const def = schema._zod.def;
   processSchema(def.innerType, ctx, params);
-  const seen = ctx.seen.get(schema);
-  seen.ref = def.innerType;
+  const seen2 = ctx.seen.get(schema);
+  seen2.ref = def.innerType;
 };
 var UNREPRESENTABLE_DEFAULT = /* @__PURE__ */ Symbol();
 function serializeDefaultValue(value, schema, ctx, json, params) {
@@ -9770,8 +9983,8 @@ function serializeDefaultValue(value, schema, ctx, json, params) {
 var defaultProcessor = (schema, ctx, json, params) => {
   const def = schema._zod.def;
   processSchema(def.innerType, ctx, params);
-  const seen = ctx.seen.get(schema);
-  seen.ref = def.innerType;
+  const seen2 = ctx.seen.get(schema);
+  seen2.ref = def.innerType;
   const value = serializeDefaultValue(def.defaultValue, schema, ctx, json, params);
   if (value !== UNREPRESENTABLE_DEFAULT)
     json.default = value;
@@ -9779,8 +9992,8 @@ var defaultProcessor = (schema, ctx, json, params) => {
 var prefaultProcessor = (schema, ctx, json, params) => {
   const def = schema._zod.def;
   processSchema(def.innerType, ctx, params);
-  const seen = ctx.seen.get(schema);
-  seen.ref = def.innerType;
+  const seen2 = ctx.seen.get(schema);
+  seen2.ref = def.innerType;
   if (ctx.io !== "input")
     return;
   const value = serializeDefaultValue(def.defaultValue, schema, ctx, json, params);
@@ -9790,8 +10003,8 @@ var prefaultProcessor = (schema, ctx, json, params) => {
 var catchProcessor = (schema, ctx, json, params) => {
   const def = schema._zod.def;
   processSchema(def.innerType, ctx, params);
-  const seen = ctx.seen.get(schema);
-  seen.ref = def.innerType;
+  const seen2 = ctx.seen.get(schema);
+  seen2.ref = def.innerType;
   let catchValue;
   try {
     catchValue = def.catchValue(void 0);
@@ -9806,33 +10019,33 @@ var pipeProcessor = (schema, ctx, _json, params) => {
   const inIsTransform = def.in._zod.traits.has("$ZodTransform");
   const innerType = ctx.io === "input" ? inIsTransform ? def.out : def.in : def.out;
   processSchema(innerType, ctx, params);
-  const seen = ctx.seen.get(schema);
-  seen.ref = innerType;
+  const seen2 = ctx.seen.get(schema);
+  seen2.ref = innerType;
 };
 var readonlyProcessor = (schema, ctx, json, params) => {
   const def = schema._zod.def;
   processSchema(def.innerType, ctx, params);
-  const seen = ctx.seen.get(schema);
-  seen.ref = def.innerType;
+  const seen2 = ctx.seen.get(schema);
+  seen2.ref = def.innerType;
   json.readOnly = true;
 };
 var promiseProcessor = (schema, ctx, _json, params) => {
   const def = schema._zod.def;
   processSchema(def.innerType, ctx, params);
-  const seen = ctx.seen.get(schema);
-  seen.ref = def.innerType;
+  const seen2 = ctx.seen.get(schema);
+  seen2.ref = def.innerType;
 };
 var optionalProcessor = (schema, ctx, _json, params) => {
   const def = schema._zod.def;
   processSchema(def.innerType, ctx, params);
-  const seen = ctx.seen.get(schema);
-  seen.ref = def.innerType;
+  const seen2 = ctx.seen.get(schema);
+  seen2.ref = def.innerType;
 };
 var lazyProcessor = (schema, ctx, _json, params) => {
   const innerType = schema._zod.innerType;
   processSchema(innerType, ctx, params);
-  const seen = ctx.seen.get(schema);
-  seen.ref = innerType;
+  const seen2 = ctx.seen.get(schema);
+  seen2.ref = innerType;
 };
 var allProcessors = {
   string: stringProcessor,
@@ -28146,88 +28359,8 @@ var compositionById = (id) => COMPOSITIONS.find((c) => c.id === id);
 
 // skills/anti-slop-design-pro/scripts/lib/direct.mjs
 init_color();
-
-// skills/anti-slop-design-pro/scripts/lib/scheme.mjs
-init_color();
-var SCHEMES = [
-  {
-    id: "one",
-    n: 1,
-    name: "One colour",
-    tags: ["plain", "civic", "news", "read", "publishing", "finance"],
-    say: "One colour, and everything else steps back for it.",
-    jobs: ["whatever matters most"]
-  },
-  {
-    id: "pair",
-    n: 2,
-    name: "Two equals",
-    tags: ["bold", "sport", "product", "retail", "trade", "property", "transport", "tech"],
-    say: "Two colours of the same importance, far apart. They meet at an edge and neither is the garnish.",
-    jobs: ["the place", "the thing in it"]
-  },
-  {
-    id: "neighbours",
-    n: 3,
-    name: "Neighbours",
-    tags: ["fashion", "craft", "home", "food", "warm", "health", "music", "night"],
-    say: "Three colours that sit side by side on the wheel, far apart in lightness. Red on pink on orange: rich, and never a rainbow.",
-    jobs: ["the large area", "the shape on it", "the spark"]
-  },
-  {
-    id: "chord",
-    n: 3,
-    name: "Three with jobs",
-    tags: ["product", "education", "community", "local", "event", "tool", "health", "industrial"],
-    say: "Three unrelated colours, one for each kind of thing on the page: where you are, what you do, what you get.",
-    jobs: ["where you are", "what you do", "what you get"]
-  },
-  {
-    id: "full",
-    n: 5,
-    name: "Full set",
-    tags: ["kids", "play", "india", "culture", "food", "event", "transport", "data", "education", "logistics", "community"],
-    say: "Five colours: one deep, one bright, one pale and two strong. Each belongs to one kind of thing, everywhere it appears.",
-    jobs: ["the first kind", "the second", "the third", "the fourth", "the fifth"]
-  }
-];
-var best = (h) => 0.6 + 0.26 * Math.max(0, Math.cos(Math.min(1, hueDist(h, 98) / 70) * (Math.PI / 2))) - 0.07 * Math.max(0, 1 - hueDist(h, 265) / 50);
-var ROLE = { strong: (h) => ({ l: best(h), c: 0.19 }), deep: (h) => ({ l: hueDist(h, 95) < 40 ? 0.42 : 0.35, c: 0.11 }), bright: (h) => ({ l: Math.max(0.76, best(h) + 0.06), c: 0.17 }), pale: () => ({ l: 0.9, c: 0.07 }) };
-var OFFSETS = { one: [[0]], neighbours: [[0, 34, -28], [0, -36, 30], [0, 40, 72]], chord: [[0, null, 85], [0, null, -70], [0, null, 60]], full: [[0, null, 62, -48, 115], [0, null, 48, 100, -80], [0, null, -60, 80, 130]] };
-var CAST = { one: ["strong"], pair: ["strong", "strong"], neighbours: ["strong", "pale", "bright"], chord: ["strong", "strong", "bright"], full: ["strong", "strong", "bright", "pale", "deep"] };
-var violet = (h) => h > 272 && h < 316;
-function triple(fill, tokens, job = "") {
-  const c = lch(fill);
-  let on = [hex({ l: 0.17, c: Math.min(0.05, c.c * 0.4), h: c.h }), hex({ l: 0.99, c: 0.01, h: c.h })].sort((a, b) => contrast(b, fill) - contrast(a, fill))[0];
-  if (contrast(on, fill) < 4.8) on = contrast("#000000", fill) > contrast("#ffffff", fill) ? "#000000" : "#ffffff";
-  const dark = lch(tokens.ground).l < 0.55;
-  let t2 = { ...c };
-  const ok2 = (x) => contrast(hex(x), tokens.ground) >= 4.55 && contrast(hex(x), tokens.surface) >= 4.55;
-  for (let i = 0; i < 200 && !ok2(t2); i++) t2 = { ...t2, l: t2.l + (dark ? 5e-3 : -5e-3) };
-  if (!ok2(t2)) t2 = lch(tokens.ink);
-  return { fill, ink: on, text: hex(t2), name: hueName(c.h), job };
-}
-function colours(scheme, hue, accent, tokens, rand = () => 0.3) {
-  const list2 = OFFSETS[scheme.id] || [[0, null]], offs = list2[Math.floor(rand() * list2.length)], g = lch(tokens.ground), got = [];
-  offs.forEach((o, i) => {
-    let h = o === null ? accent : (hue + o + 360) % 360;
-    if (scheme.n <= 3 && violet(h) && i) h = h < 294 ? 262 : 330;
-    for (let k2 = 0; k2 < 8 && got.some((x) => hueDist(x.h, h) < (scheme.id === "neighbours" ? 18 : 28)); k2++) h = (h + 23) % 360;
-    const role = !i && g.c > 0.05 ? g.l > 0.55 ? "deep" : "bright" : CAST[scheme.id][i];
-    let c = { ...ROLE[role](h), h };
-    for (let k2 = 0; k2 < 60 && contrast(hex(c), tokens.ground) < (CAST[scheme.id][i] === "pale" ? 1.25 : 1.6) && (hueDist(c.h, g.h) < 45 || g.c < 0.05); k2++) c = { ...c, l: c.l + (g.l > 0.6 ? -0.01 : 0.01) };
-    got.push(c);
-  });
-  return got.map((c, i) => triple(hex(c), tokens, scheme.jobs[i]));
-}
-function states2(tokens) {
-  const dark = lch(tokens.ground).l < 0.55;
-  const s = (h, c) => triple(hex({ l: dark ? 0.8 : 0.5, c, h }), tokens).text;
-  return { good: s(150, 0.13), careful: s(72, 0.12), wrong: s(27, 0.18) };
-}
-var colourTokens = (list2, st) => Object.fromEntries([...list2.flatMap((c, i) => [[`color-${i + 1}`, c.fill], [`color-${i + 1}-ink`, c.ink], [`color-${i + 1}-text`, c.text]]), ...Object.entries(st)]);
-
-// skills/anti-slop-design-pro/scripts/lib/direct.mjs
+init_scheme();
+init_market();
 init_uses();
 init_houses();
 var MODES = {
@@ -28307,10 +28440,12 @@ var TAG_HINTS = [
   [/\b(lab|research|science|physics|biology)/i, ["science"]]
 ];
 var inRut = (h, ruts) => ruts.some((r) => r.hues.some(([a, b]) => h >= a && h <= b));
+var SIDES = { hues: [[0, 52], [118, 195], [335, 360]] };
 function direct(b, log = [], habits = null) {
   const subject = String(b.subject || "").trim();
   if (subject.length < 12) throw new Error('Describe the subject in a sentence: what it is, who it is for, what they come to do. A dealer fed "a website" deals a website.');
   const mode = b.mode || "persuade";
+  const market = isMarket(subject) ? { land: redUp(subject) } : null;
   if (!MODES[mode]) throw new Error(`Unknown mode "${mode}". Use one of: ${Object.keys(MODES).join(", ")}.`);
   const material = b.material?.length ? b.material : COMPOSITIONS.find((c) => c.id === b.pins?.composition)?.needs || ["words"];
   const badMat = material.filter((m) => !MATERIALS.includes(m));
@@ -28379,7 +28514,7 @@ function direct(b, log = [], habits = null) {
     if (hue === void 0 && own3 !== void 0 && i % 2 === 0) hue = own3;
     if (hue === void 0) {
       const cand = Array.from({ length: 40 }, () => Math.floor(rand() * 360));
-      const val = (h) => (inRut(h, ruts) ? -200 : 0) + (hueName(h) === rutHue ? -120 : 0) + (h >= 268 && h <= 322 ? -150 : 0) + (w2.not?.some((x) => hueDist(x, h) < 28) ? -260 : 0) + Math.min(...[...hues, ...recent.slice(0, 3).map((e) => e.hue).filter((x) => x !== void 0)].map((x) => hueDist(x, h)), 90) + (h > 55 && h < 125 && ["deep", "white-ink"].includes(ground.id) ? -120 : 0) + (h > 40 && h < 112 && ["pale", "mid", "two-ground"].includes(ground.id) ? -120 : 0);
+      const val = (h) => (inRut(h, ruts) ? -200 : 0) + (hueName(h) === rutHue ? -120 : 0) + (h >= 268 && h <= 322 ? -150 : 0) + (w2.not?.some((x) => hueDist(x, h) < 28) ? -260 : 0) + (market && inRut(h, [SIDES]) ? -400 : 0) + Math.min(...[...hues, ...recent.slice(0, 3).map((e) => e.hue).filter((x) => x !== void 0)].map((x) => hueDist(x, h)), 90) + (h > 55 && h < 125 && ["deep", "white-ink"].includes(ground.id) ? -120 : 0) + (h > 40 && h < 112 && ["pale", "mid", "two-ground"].includes(ground.id) ? -120 : 0);
       hue = cand.map((h) => [val(h) + rand() * 25, h]).sort((p, q2) => q2[0] - p[0])[0][1];
     }
     roll(`accent${i}`);
@@ -28387,7 +28522,7 @@ function direct(b, log = [], habits = null) {
     if (accent === void 0) {
       const turn = [150, 180, 210, 95, 265][Math.floor(rand() * 5)];
       accent = (hue + turn) % 360;
-      for (let k2 = 0; k2 < 14 && (inRut(accent, ruts) || accent >= 268 && accent <= 322 || w2.not?.some((x) => hueDist(x, accent) < 28)); k2++) accent = (accent + 25) % 360;
+      for (let k2 = 0; k2 < 14 && (inRut(accent, ruts) || market && inRut(accent, [SIDES]) || accent >= 268 && accent <= 322 || w2.not?.some((x) => hueDist(x, accent) < 28)); k2++) accent = (accent + 25) % 360;
     }
     hues.push(hue);
     taken2.voice.add(voice.id);
@@ -28452,10 +28587,12 @@ function direct(b, log = [], habits = null) {
       d.colours = { ...d.colours, set: d.colours.dark, dark: void 0 };
     }
   }
+  if (market) for (const d of out) d.market = market;
   return {
     subject,
     mode,
     material,
+    ...market && { market },
     round,
     tags: [...tags2],
     use: useOf(subject),
@@ -28488,7 +28625,7 @@ function tokensCss(d) {
   const step = (min, vw, max) => `clamp(${(min * k2).toFixed(3)}rem, ${(vw * k2).toFixed(2)}vw + 0.5rem, ${(max * k2).toFixed(3)}rem)`;
   return `/* anti-slop-design-pro: direction ${d.voice.id} / ${ground.id} / ${d.composition.id} / ${d.move.id} */
 ${voice.face ? "/* antislop-allow: reflex-face \u2014 this house was asked for, and this is the face it speaks in */\n" : ""}:root {
-${Object.entries({ ...ground.tokens, ...colourTokens(d.colours.set, states2(ground.tokens)) }).map(([n, v]) => `  --${n}: ${v};`).join("\n")}
+${Object.entries({ ...ground.tokens, ...colourTokens(d.colours.set, states2(ground.tokens)), ...d.market ? marketTokens(ground.tokens, d.market) : {} }).map(([n, v]) => `  --${n}: ${v};`).join("\n")}
   --font-display: ${fam(fallback.display)};
   --font-body: ${fam(fallback.body)};
   --display-weight: ${s.weight};
@@ -28524,7 +28661,7 @@ ${corners(shape).smooth}@media (prefers-reduced-transparency: reduce) { :root { 
 ${ground.dark ? `:root { color-scheme: light dark; }
 @media (prefers-color-scheme: dark) {
   :root {
-${Object.entries({ ...ground.dark, ...colourTokens(d.colours.dark || [], states2(ground.dark)) }).map(([n, v]) => `    --${n}: ${v};`).join("\n")}
+${Object.entries({ ...ground.dark, ...colourTokens(d.colours.dark || [], states2(ground.dark)), ...d.market ? marketTokens(ground.dark, d.market) : {} }).map(([n, v]) => `    --${n}: ${v};`).join("\n")}
 ${finishCss(true)}
   }
 }
@@ -28598,11 +28735,11 @@ var component = (id) => {
   if (!c) throw new Error(`No part called "${id}". ${near3(id)}`);
   return c;
 };
-var SAID = [[/\bnav(?:igation|bar)?s?\b|\bmenu bar|\btop bar|\bsite menu/, "nav"], [/\bhero\b|first screen|landing/, "hero"], [/\bfooters?\b/, "foot"], [/\bheaders?\b/, "head"], [/\bbuttons?\b|\bcta\b/, "btn"], [/\bforms?\b|sign.?up|check.?out|address|password|\bfields?\b/, "form"], [/\blog.?in\b|sign.?in\b|\bsettings?\b|\baccount\b|\bprofile/, "acc"], [/\bcharts?\b|\bgraphs?\b|\bplots?\b|\bdata\b|\bstatistics/, "dat"], [/\bdashboards?\b|\boverview\b|\banalytics|\bwidgets?\b/, "dash"], [/\bfilters?\b/, "filter"], [/\bsearch/, "find"], [/\bclocks?\b|\btimers?\b|\bcountdown/, "clock"], [/\bcalendars?\b/, "cal"], [/\bchat|\bassistant|\bmessag/, "chat"], [/\bteam\b|\bpeople\b|\bstaff\b/, "ppl"], [/\bvideo|\bplayer\b|\bmusic|\baudio|\bpodcast|\bgallery/, "media"], [/\bdrop.?downs?\b|\bselect\b/, "drop"], [/\bbackgrounds?\b/, "ground"], [/\bcards?\b/, "card"], [/\bshop|\bbasket|\bcart\b|\bproduct|\bdelivery|\btracking/, "shop"], [/\bempty\b|no results?/, "empty"], [/\bsliders?\b|\bswitch(?:es)?\b|\btoggles?\b|\bstepper/, "ctl"], [/\bdialogs?\b|\bmodals?\b|\bpop.?ups?\b/, "ask"], [/\bnotif|\btoasts?\b|\balerts?\b/, "say"], [/\bshare\b|\bsocial\b/, "soc"], [/\btabs?\b/, "nav"], [/\bfeatures?\b/, "feature"], [/\bloading|\bskeleton|\bprogress/, "wait"], [/\bsection|\bfaq\b|\bquestions\b|\bpricing\b|\bprices?\b|\btimeline/, "sec"]];
+var SAID2 = [[/\bnav(?:igation|bar)?s?\b|\bmenu bar|\btop bar|\bsite menu/, "nav"], [/\bhero\b|first screen|landing/, "hero"], [/\bfooters?\b/, "foot"], [/\bheaders?\b/, "head"], [/\bbuttons?\b|\bcta\b/, "btn"], [/\bforms?\b|sign.?up|check.?out|address|password|\bfields?\b/, "form"], [/\blog.?in\b|sign.?in\b|\bsettings?\b|\baccount\b|\bprofile/, "acc"], [/\bcharts?\b|\bgraphs?\b|\bplots?\b|\bdata\b|\bstatistics/, "dat"], [/\bdashboards?\b|\boverview\b|\banalytics|\bwidgets?\b/, "dash"], [/\bfilters?\b/, "filter"], [/\bsearch/, "find"], [/\bclocks?\b|\btimers?\b|\bcountdown/, "clock"], [/\bcalendars?\b/, "cal"], [/\bchat|\bassistant|\bmessag/, "chat"], [/\bteam\b|\bpeople\b|\bstaff\b/, "ppl"], [/\bvideo|\bplayer\b|\bmusic|\baudio|\bpodcast|\bgallery/, "media"], [/\bdrop.?downs?\b|\bselect\b/, "drop"], [/\bbackgrounds?\b/, "ground"], [/\bcards?\b/, "card"], [/\bshop|\bbasket|\bcart\b|\bproduct|\bdelivery|\btracking/, "shop"], [/\bempty\b|no results?/, "empty"], [/\bsliders?\b|\bswitch(?:es)?\b|\btoggles?\b|\bstepper/, "ctl"], [/\bdialogs?\b|\bmodals?\b|\bpop.?ups?\b/, "ask"], [/\bnotif|\btoasts?\b|\balerts?\b/, "say"], [/\bshare\b|\bsocial\b/, "soc"], [/\btabs?\b/, "nav"], [/\bfeatures?\b/, "feature"], [/\bloading|\bskeleton|\bprogress/, "wait"], [/\bsection|\bfaq\b|\bquestions\b|\bpricing\b|\bprices?\b|\btimeline/, "sec"]];
 var LIKE = [["timetable", "schedule departure train bus programme times leave"], ["schedule", "timetable programme week plan"], ["login", "sign code password back account"], ["signin", "sign code password account"], ["signup", "join account email"], ["stock", "price shares market"], ["share", "price market"], ["crypto", "price market money"], ["trading", "price market money"], ["review", "say customers stars praise"], ["testimonial", "quote said voices"], ["pricing", "price plans pay"], ["price", "cost plans"], ["plan", "price compare"], ["video", "film play chapters"], ["music", "song play listen"], ["opening", "open hours today shut"], ["booking", "pick day hour reserve seats"], ["book", "pick day hour reserve"], ["reserve", "pick day hour seats"], ["table", "seats evening"], ["map", "place walk route near"], ["location", "map place walk"], ["faq", "questions answers"], ["question", "answer"], ["checkout", "pay card address basket"], ["cart", "basket bag"], ["payment", "pay card"], ["tracking", "parcel way delivery"], ["delivery", "parcel way day"], ["weather", "sun rain hours"], ["upload", "drop picture file"], ["photo", "picture"], ["image", "picture"], ["gallery", "pictures wall"], ["team", "people who work"], ["staff", "people who work"], ["newsletter", "email letter"], ["subscribe", "email letter"], ["contact", "write call reach"], ["notification", "notice bell"], ["health", "body sleep steps"], ["fitness", "body run steps"], ["energy", "house battery kwh"], ["menu", "dishes courses"], ["recipe", "steps cook"], ["donate", "give money"], ["calculator", "slide costs save"]];
 function find(words3, most = 8) {
   const said = String(words3).toLowerCase(), root = (w2) => w2.replace(/(?:ies)$/, "y").replace(/(?<=[a-z]{3})s$/, ""), split2 = (s) => s.split(/[^a-z0-9€]+/).filter((w2) => w2.length > 2 && !/^(?:the|and|for|with|that|this|from|some|part|section)$/.test(w2)).map(root);
-  const ask2 = split2(said.replace(/\blog in\b/g, "login").replace(/\bbook(?:ing)?\b(?= (?:a|an|in|the|time|day)\b)/, "book")), kinds = new Set(SAID.filter(([re2]) => re2.test(said)).map(([, k2]) => k2)), also = [...new Set(LIKE.filter(([w2]) => ask2.includes(root(w2))).flatMap(([, l]) => split2(l)))].filter((w2) => !ask2.includes(w2));
+  const ask2 = split2(said.replace(/\blog in\b/g, "login").replace(/\bbook(?:ing)?\b(?= (?:a|an|in|the|time|day)\b)/, "book")), kinds = new Set(SAID2.filter(([re2]) => re2.test(said)).map(([, k2]) => k2)), also = [...new Set(LIKE.filter(([w2]) => ask2.includes(root(w2))).flatMap(([, l]) => split2(l)))].filter((w2) => !ask2.includes(w2));
   const all3 = components(), fit2 = (text2, w2) => new RegExp(`\\b${w2}s?\\b`, "i").test(text2) ? 1 : new RegExp(`\\b${w2}`, "i").test(text2) ? 0.4 : 0, worth = Object.fromEntries([...ask2, ...also].map((w2) => [w2, Math.log((all3.length + 1) / (1 + all3.filter((c) => fit2(`${c.id} ${c.title} ${c.use}`, w2)).length))]));
   const mark = (c, l) => l.reduce((n, w2) => n + worth[w2] * (3 * fit2(c.id.replaceAll("-", " "), w2) + 3 * fit2(c.title, w2) + 2 * fit2(c.use, w2) - fit2(c.not, w2)), 0);
   const score = (c) => {
@@ -28826,9 +28963,10 @@ var makeText2 = () => [`A first screen nobody else has`, "", ...MAKE.map(([a, b]
    ${b}`), "", DEFAULT_HERO].join("\n");
 
 // skills/anti-slop-design-pro/scripts/lib/text.mjs
+init_market();
 function directText(r) {
   const h = r.house, house2 = h ? [`House: ${h.name} (${h.how}${h.recoloured ? ", in your colour" : ""})`, `  known for: ${h.known}`, `  motion: ${h.moves}`, "  do instead of copying:", ...h.better.map((x) => `    - ${x}`), `  never take: ${h.never}`, ""] : [];
-  const out = [`Mode: ${r.mode}. ${MODES[r.mode]}`, "", ...r.use ? [`This is a ${r.use.name.toLowerCase()} (antislop use ${r.use.id}). The first screen owes them: ${r.use.first}.`, `Any of these must fit inside that. The look to leave: ${r.use.leave}`, ...r.mode !== "operate" && heroesFor(r.use.id).length ? [`First screens that suit it: ${heroesFor(r.use.id).map((x) => `${x.name.toLowerCase()} (${x.id})`).join("; ")}. antislop hero <id>; a real picture: antislop pictures "\u2026"`] : [], ""] : [], ...Object.keys(r.lent || {}).length ? [`From your references: ${Object.entries(r.lent).map(([p, id]) => `${p} from ${id}`).join(", ")}. Take the idea, never the page.`, ""] : [], ...house2, "The page this subject always gets (do not build it, and do not build its mirror image):", ...r.rut.map((x) => `  - ${x}`)];
+  const out = [`Mode: ${r.mode}. ${MODES[r.mode]}`, "", ...r.use ? [`This is a ${r.use.name.toLowerCase()} (antislop use ${r.use.id}). The first screen owes them: ${r.use.first}.`, `Any of these must fit inside that. The look to leave: ${r.use.leave}`, ...r.mode !== "operate" && heroesFor(r.use.id).length ? [`First screens that suit it: ${heroesFor(r.use.id).map((x) => `${x.name.toLowerCase()} (${x.id})`).join("; ")}. antislop hero <id>; a real picture: antislop pictures "\u2026"`] : [], ""] : [], ...Object.keys(r.lent || {}).length ? [`From your references: ${Object.entries(r.lent).map(([p, id]) => `${p} from ${id}`).join(", ")}. Take the idea, never the page.`, ""] : [], ...r.market ? [...marketText(r.market.land), ""] : [], ...house2, "The page this subject always gets (do not build it, and do not build its mirror image):", ...r.rut.map((x) => `  - ${x}`)];
   for (const d of r.directions) out.push(
     "",
     h ? `${d.n}. ${d.composition.name}` : `${d.n}. ${d.voice.display} on ${d.ground.name}, ${d.composition.name}`,
@@ -28873,6 +29011,7 @@ var stressText = (r) => r.map((c) => `${c.broken.length ? "BROKEN" : "holds "}  
           ${b}`).join("")}`).join("\n");
 
 // mcp/server.mjs
+init_scheme();
 init_world();
 init_uses();
 
@@ -29399,11 +29538,11 @@ var RAW = /* @__PURE__ */ new Set(["pre", "textarea"]);
 function tidy2(kids, parent, strict, cuts) {
   const loose = (n) => n.comment != null || n.tag && !(cuts && n.tag === "br") && (BLOCK.has(n.tag) || n.svg && n.tag !== "svg" && !TEXTS.has(parent?.tag)), edge = parent && (BLOCK.has(parent.tag) || parent.tag === "button" || parent.svg && !TEXTS.has(parent.tag));
   const out = [];
-  let gap = false;
+  let gap2 = false;
   kids.forEach((n, i) => {
     if (n.text == null) {
-      out.push(n.kids && !RAW.has(n.tag) ? { ...n, kids: tidy2(n.kids, n, strict, cuts), gap, end: /^\s*$/.test(n.kids.at(-1)?.text ?? "x") } : { ...n, gap });
-      gap = false;
+      out.push(n.kids && !RAW.has(n.tag) ? { ...n, kids: tidy2(n.kids, n, strict, cuts), gap: gap2, end: /^\s*$/.test(n.kids.at(-1)?.text ?? "x") } : { ...n, gap: gap2 });
+      gap2 = false;
       return;
     }
     let t2 = n.text.replace(/[ \t\n\r\f]+/g, " ");
@@ -29418,8 +29557,8 @@ function tidy2(kids, parent, strict, cuts) {
         if (r) t2 = t2.replace(/ $/, "");
       }
     }
-    if (t2) out.push({ text: t2, gap });
-    gap = !t2 || / $/.test(n.text.replace(/\n/g, " ")) && !/ $/.test(t2);
+    if (t2) out.push({ text: t2, gap: gap2 });
+    gap2 = !t2 || / $/.test(n.text.replace(/\n/g, " ")) && !/ $/.test(t2);
   });
   return out;
 }
@@ -29663,7 +29802,7 @@ var WRITE = {
     if (owned) root.kids = [{ text: "" }];
     let m = jsx([root], { react: { ts }, n: 2, root }).replace("", "{inside}");
     const styled = !!root.style, inner = owned ? jsx(inside, { react: { ts }, n: 3, root: null }) : "";
-    m = m.replace(/( |\n +)STYLE/, (_, gap) => styled ? `${gap}style={{ ${root.style.slice(2, -2)}, ...style }${ts && root.style.includes("'--") ? " as CSSProperties" : ""}}` : "");
+    m = m.replace(/( |\n +)STYLE/, (_, gap2) => styled ? `${gap2}style={{ ${root.style.slice(2, -2)}, ...style }${ts && root.style.includes("'--") ? " as CSSProperties" : ""}}` : "");
     const types = ts ? ["type ComponentPropsWithoutRef", .../as CSSProperties/.test(m + inner) ? ["type CSSProperties"] : []] : [], got = [...hooks, ...types];
     const el = ts ? `<HTMLElementTagNameMap['${tag}']>` : "";
     const waits = !!code && /\bawait\b|\.then\(/.test(r.js);
@@ -29696,7 +29835,7 @@ ${start(r, { ts, exported: true })}
     const { part, code, usesId, name: name2, tag, cls, root } = r, ts = !js, got = [...usesId ? ["createUniqueId"] : [], ...code ? ["onCleanup"] : []];
     root.extra = ["{...props}", ...code ? ["ref={begin}"] : [], `class={${cls ? `\`${cls}\${props.class ? \` \${props.class}\` : ''}\`` : "props.class"}}`, "STYLE"];
     let m = jsx([root], { react: null, n: 2, root });
-    m = m.replace(/( |\n +)STYLE/, (_, gap) => root.style ? `${gap}style={{ ${root.style}, ...props.style }}` : "");
+    m = m.replace(/( |\n +)STYLE/, (_, gap2) => root.style ? `${gap2}style={{ ${root.style}, ...props.style }}` : "");
     const text2 = [
       ...got.length ? [`import { ${got.join(", ")} } from 'solid-js';`] : [],
       ...code ? [`import { start } from './${part.id}.script${js ? ".js" : ""}';`] : [],
@@ -29872,6 +30011,7 @@ ${notes2}`;
 }
 
 // skills/anti-slop-design-pro/scripts/lib/board.mjs
+init_scheme();
 var esc3 = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 function content(c = {}, subject) {
   return {
@@ -30009,7 +30149,7 @@ var GUIDES = {
   motion: ["references/motion.md", "Motion: when, how fast, springs, choreography, recipes with code, and the lazy version of each."],
   ux: ["references/ux.md", "UX: flows, forms, feedback, errors, navigation, trust, and a ten-minute test."],
   feedback: ["references/feedback.md", "What people mean by \u201Cmake it pop\u201D, \u201Ccleaner\u201D, \u201Cmore premium\u201D: what to change first and what not to."],
-  uses: ["references/uses.md", "Twenty kinds of page and screen: the visitor\u2019s questions, what the first screen owes them, good solutions that differ, what goes wrong, with sources."],
+  uses: ["references/uses.md", "21 kinds of page and screen: the visitor\u2019s questions, what the first screen owes them, good solutions that differ, what goes wrong, with sources."],
   charts: ["references/charts.md", "Charts: which form answers which question, how to draw it, what happens when people touch it."],
   frameworks: ["references/frameworks.md", "Taking the parts and tokens into React, Next, Vue, Svelte, Astro, React Native and Flutter."],
   heroes: ["references/heroes.md", "First screens: fourteen ideas, what each needs, how it is built, how it fails, and the steps to make one nobody has."],
@@ -30429,7 +30569,7 @@ var LOCAL = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?:[:/]|$)/;
 var urlOf = (t2) => /^(?:https?|file):/.test(t2) ? t2 : existsSync12(resolve6(t2)) ? pathToFileURL5(resolve6(t2)).href : null;
 var slug = (t2) => t2.replace(/^\w+:\/+/, "").replace(/[?#].*$/, "").replace(/\.html?$/, "").split("/").filter(Boolean).slice(-2).join("-").replace(/[^\w-]+/g, "-").toLowerCase() || "page";
 function read3(asked) {
-  const clean2 = (s) => (s || "").trim().replace(/\s+/g, " ").slice(0, 90), out = [], seen = {}, sections = /* @__PURE__ */ new Map();
+  const clean2 = (s) => (s || "").trim().replace(/\s+/g, " ").slice(0, 90), out = [], seen2 = {}, sections = /* @__PURE__ */ new Map();
   const CONTROL = "a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab],[role=switch],[role=menuitem]";
   const home = (e) => {
     for (let n2 = e; n2 && n2 !== document.body; n2 = n2.parentElement) if (/^(?:SECTION|HEADER|FOOTER|NAV|ASIDE|ARTICLE|FORM|DIALOG)$/.test(n2.tagName) && n2.parentElement?.closest("section,article,aside,dialog") == null) return n2;
@@ -30455,13 +30595,13 @@ function read3(asked) {
     const kind = control ? "control" : pic3 ? "picture" : "words", text2 = control ? name2(e) : pic3 ? clean2(e.alt || e.getAttribute("aria-label") || (e.currentSrc || e.src || "").split("/").pop() || e.tagName) : clean2(e.innerText);
     if (!text2) continue;
     const s = home(e), a = s.getBoundingClientRect(), b = e.getBoundingClientRect(), c = getComputedStyle(e), k2 = `${kind}|${text2}`;
-    seen[k2] = (seen[k2] || 0) + 1;
+    seen2[k2] = (seen2[k2] || 0) + 1;
     n++;
     if (control) e.dataset.kept = out.length;
     out.push({
       kind,
       text: text2,
-      nth: seen[k2],
+      nth: seen2[k2],
       path: path(e, s),
       in: called(s),
       asked: Boolean(asked && e.closest(asked)),
@@ -31207,7 +31347,7 @@ function coverage(p, r) {
   return [...list2("Questions, in order", "Q"), ...list2("Must do", "M")].map((c) => ({ ...c, where: said.filter(([, has]) => has.has(c.id)).map(([n]) => n) }));
 }
 function planFaults(p, r = null) {
-  const out = [], seen = /* @__PURE__ */ new Set(), files = /* @__PURE__ */ new Set(), ids2 = new Set(components().map((c) => c.id));
+  const out = [], seen2 = /* @__PURE__ */ new Set(), files = /* @__PURE__ */ new Set(), ids2 = new Set(components().map((c) => c.id));
   if (!p.idea) out.push("There is no idea yet: one line under the title, \u201Cidea: \u2026\u201D.");
   if (p.everyone === "") out.push("\u201Ceveryone:\u201D is empty: which picture would every other maker of this page draw first? Write it down, so that ours is another one.");
   else if (p.everyone && p.idea && sameIdea(p.idea, p.everyone)) out.push(`The idea is the picture everyone draws (${sameIdea(p.idea, p.everyone)}). Of five makers who got one brief, four drew that; the one who did not came first. Take another thing out of this world.`);
@@ -31220,8 +31360,8 @@ function planFaults(p, r = null) {
   if (first && asked.length && asked[0].where.length && !asked[0].where.includes(first.name)) out.push(`Most people come to ask \u201C${asked[0].text.slice(0, 80)}\u201D, and ${first.name} does not answer it.`);
   for (const s of p.parts) {
     if (!NAME.test(s.name)) out.push(`\u201C${s.name}\u201D is not a name. Page and place, like home/prices.`);
-    if (seen.has(s.name)) out.push(`${s.name} is there twice.`);
-    seen.add(s.name);
+    if (seen2.has(s.name)) out.push(`${s.name} is there twice.`);
+    seen2.add(s.name);
     if (files.has(s.file)) out.push(`${s.file} belongs to two sections.`);
     files.add(s.file);
     if (!s.says) out.push(`${s.name} does not say what it says.`);
@@ -31545,7 +31685,7 @@ function giveWays(n, files, names2 = [], cwd = process.cwd()) {
   return list2.length;
 }
 async function startLive(at6 = ".", { cwd = process.cwd(), port: port2 = 4747 } = {}) {
-  const key = randomBytes(18).toString("base64url"), seen = /* @__PURE__ */ new Set(), far = /^https?:/.test(at6) && new URL(at6);
+  const key = randomBytes(18).toString("base64url"), seen2 = /* @__PURE__ */ new Set(), far = /^https?:/.test(at6) && new URL(at6);
   let root, first = "/";
   if (far) {
     if (!own2(far.hostname)) throw new Error("Live mode is for a page on this computer. Start your dev server and give its address, such as http://localhost:3000.");
@@ -31564,7 +31704,7 @@ async function startLive(at6 = ".", { cwd = process.cwd(), port: port2 = 4747 } 
   };
   const stamp = () => {
     let m = 0;
-    for (const f3 of seen) try {
+    for (const f3 of seen2) try {
       m = Math.max(m, statSync2(f3).mtimeMs);
     } catch {
     }
@@ -31630,7 +31770,7 @@ async function startLive(at6 = ".", { cwd = process.cwd(), port: port2 = 4747 } 
     if (!existsSync17(f3) || !statSync2(f3).isFile()) return send(res, 404, "text/plain; charset=utf-8", `Nothing at ${p}`);
     const real = realpathSync(f3);
     if (!real.startsWith(root + sep)) return send(res, 404, "text/plain", "not here");
-    seen.add(real);
+    seen2.add(real);
     const type = MIME[extname2(f3).toLowerCase()] || "application/octet-stream", body = readFileSync16(real);
     if (type.startsWith("text/html")) return send(res, 200, type, withTag(body.toString("utf8")));
     const r = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || "");
@@ -31834,7 +31974,7 @@ async function chores({ p, part: whole, say: say2, phone, tap, wait, senses: sen
       return T3.mark(n);
     });
     if (!x) return;
-    const seen = [];
+    const seen2 = [];
     let of = null, first = null;
     for (let k2 = 0; k2 < 14; k2++) {
       const r = await p.evaluate((i) => {
@@ -31851,34 +31991,34 @@ async function chores({ p, part: whole, say: say2, phone, tap, wait, senses: sen
         await say2(1, x, `it says ${r.of[0]} to ${r.of[1]}, and shows ${r.rows.length}`, "Count what is really shown.");
         return;
       }
-      const same = k2 && r.rows.join() === seen.slice(-r.rows.length).join();
+      const same = k2 && r.rows.join() === seen2.slice(-r.rows.length).join();
       if (same) {
         await say2(1, x, `pressed, and the same page stays${k2 > 1 ? `, after page ${k2}` : ""}`, "Switch it off on the last page, or turn the page.");
         return;
       }
-      const twice = r.rows.find((t2) => t2.length > 12 && seen.includes(t2));
+      const twice = r.rows.find((t2) => t2.length > 12 && seen2.includes(t2));
       if (twice) {
         await say2(1, x, `\u201C${twice.slice(0, 40)}\u201D stands on two pages`, "Begin each page where the last one ended.");
         return;
       }
-      seen.push(...r.rows);
+      seen2.push(...r.rows);
       if (r.off) break;
       if (!await press2(x)) break;
     }
-    if (of && seen.length !== of[2] && seen.length < 200) {
-      await say2(1, x, `it says there are ${of[2]}, and all pages together show ${seen.length}`, "Look at where each page begins and ends.");
+    if (of && seen2.length !== of[2] && seen2.length < 200) {
+      await say2(1, x, `it says there are ${of[2]}, and all pages together show ${seen2.length}`, "Look at where each page begins and ends.");
       return;
     }
     const b = await p.evaluate(() => {
       const T3 = window.__t, e = T3.controls(document.querySelector("main") || document).find((q2) => /^(?:previous|prev|newer|back|‹|«|←)(?:\s+(?:page|‹|«|←))?$|previous page/i.test(T3.name(q2)) && !q2.closest("dialog"));
       return e ? T3.mark(e) : null;
     });
-    if (!b || seen.length <= first.rows.length) return;
+    if (!b || seen2.length <= first.rows.length) return;
     const last = await p.evaluate(() => window.__t.rows().join());
     await press2(b);
     const now = await p.evaluate(() => window.__t.rows());
     if (now.join() === last) await say2(1, b, "pressed, and the same page stays", "Turn the page back.");
-    else if (!now.every((t2) => seen.includes(t2))) await say2(1, b, "it goes to a page that was not there before", "Take exactly one page away.");
+    else if (!now.every((t2) => seen2.includes(t2))) await say2(1, b, "it goes to a page that was not there before", "Take exactly one page away.");
   });
   await part(async () => {
     const find2 = () => p.evaluate(() => {
@@ -32913,14 +33053,14 @@ function senses() {
   const W = names2("weekday", 7), M2 = names2("month", 12), any2 = (m) => [...m.keys()].sort((a, b) => b.length - a.length).join("|"), DATE = new RegExp(String.raw`(?<!\p{L})(?:(${any2(W)})\.?,?\s+(?:the\s+)?)?(?:(\d{1,2})(?:st|nd|rd|th|\.)?\s+(?:of\s+)?(${any2(M2)})\b|(${any2(M2)})\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b)\.?(?:,?\s+(20\d\d))?`, "giu");
   T3.dates = (t2) => [...t2.matchAll(DATE)].map((x) => ({ said: x[0].trim(), w: x[1] ? W.get(x[1].toLowerCase()) : null, d: Number(x[2] || x[5]), m: M2.get((x[3] || x[4]).toLowerCase()), y: x[6] ? Number(x[6]) : null })).filter((x) => x.d > 0 && x.d < 32);
   T3.days = () => {
-    const now = (/* @__PURE__ */ new Date()).getFullYear(), seen = /* @__PURE__ */ new Map();
+    const now = (/* @__PURE__ */ new Date()).getFullYear(), seen2 = /* @__PURE__ */ new Map();
     for (const [e, t2] of T3.lines()) for (const x of T3.dates(t2)) {
       if (x.w === null || x.w === void 0) continue;
       const day = (y) => new Date(Date.UTC(y, x.m, x.d)).getUTCDay(), may = x.y ? [x.y] : [now - 1, now, now + 1];
       if (!may.some((y) => day(y) === x.w)) return [e, x.said, x.y ? new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: "UTC" }).format(Date.UTC(x.y, x.m, x.d)) : null];
-      const k2 = `${x.d}|${x.m}`, was = seen.get(k2);
+      const k2 = `${x.d}|${x.m}`, was = seen2.get(k2);
       if (was && was[1].w !== x.w && (!was[1].y || !x.y || was[1].y === x.y)) return [e, x.said, null, was[1].said];
-      if (!was) seen.set(k2, [e, x]);
+      if (!was) seen2.set(k2, [e, x]);
     }
     return null;
   };
@@ -34676,13 +34816,13 @@ function parts2() {
     if (t2 === "A" && e.hasAttribute("href")) return "link";
     return null;
   };
-  const out = [], seen = {};
+  const out = [], seen2 = {};
   let i = 0;
   const add = (e, kind) => {
     const b = e.getBoundingClientRect(), s = getComputedStyle(e), sig = `${kind}|${e.tagName}|${typeof e.className === "string" ? e.className.split(/\s+/).filter((c) => !/active|open|selected|current|\d/.test(c)).join(".") : ""}|${e.getAttribute("role") || ""}`;
     e.dataset.tried = i;
-    seen[sig] = (seen[sig] || 0) + 1;
-    const vis = shown(e), o = { i: i++, kind, tag: e.tagName.toLowerCase(), role: e.getAttribute("role") || "", type: (e.type || "").toLowerCase?.() || "", name: text2(e), sig, nth: seen[sig], shown: vis, off: Boolean(e.disabled) || e.ariaDisabled === "true" || Boolean(e.closest("[inert]")), w: Math.round(b.width), h: Math.round(b.height), y: Math.round(b.top + scrollY), look: `${s.backgroundColor}|${s.borderTopLeftRadius}|${s.fontFamily.split(",")[0]}|${s.fontWeight}` };
+    seen2[sig] = (seen2[sig] || 0) + 1;
+    const vis = shown(e), o = { i: i++, kind, tag: e.tagName.toLowerCase(), role: e.getAttribute("role") || "", type: (e.type || "").toLowerCase?.() || "", name: text2(e), sig, nth: seen2[sig], shown: vis, off: Boolean(e.disabled) || e.ariaDisabled === "true" || Boolean(e.closest("[inert]")), w: Math.round(b.width), h: Math.round(b.height), y: Math.round(b.top + scrollY), look: `${s.backgroundColor}|${s.borderTopLeftRadius}|${s.fontFamily.split(",")[0]}|${s.fontWeight}` };
     if (kind === "link") {
       o.to = e.getAttribute("href");
       o.full = e.href;
@@ -34859,12 +34999,12 @@ async function openPage(browser, url2, size, { scheme = "light", yours, as }) {
   return { p, c, said, load, press: yours || LOCAL2.test(url2) };
 }
 var sendIt = (e) => {
-  const seen = (q2) => q2.checkVisibility(), day = new Date(Date.now() + 864e5).toISOString(), put2 = (q2, v) => {
+  const seen2 = (q2) => q2.checkVisibility(), day = new Date(Date.now() + 864e5).toISOString(), put2 = (q2, v) => {
     Object.getOwnPropertyDescriptor(Object.getPrototypeOf(q2), "value").set.call(q2, v);
   };
   const kinds = { email: "sample@example.com", tel: "07700900123", url: "https://example.com", date: day.slice(0, 10), month: day.slice(0, 7), time: "10:30", "datetime-local": day.slice(0, 16), password: "Sample-pass-42" }, radios = /* @__PURE__ */ new Set();
   for (const q2 of e.querySelectorAll("input:not([type=hidden]),select,textarea")) {
-    if (!seen(q2) && !/radio|checkbox/.test(q2.type) || q2.disabled || q2.readOnly) continue;
+    if (!seen2(q2) && !/radio|checkbox/.test(q2.type) || q2.disabled || q2.readOnly) continue;
     if (q2.type === "radio") {
       if (radios.has(q2.name) || e.querySelector(`input[type=radio][name="${CSS.escape(q2.name)}"]:checked`)) continue;
       radios.add(q2.name);
@@ -34884,7 +35024,7 @@ var sendIt = (e) => {
   if (!e.checkValidity()) return null;
   if (e.getAttribute("role") === "search" || e.closest("[role=search],search") || e.querySelector("input[type=search]")) return null;
   const b = e.querySelector("button:not([type=button]):not([type=reset]),input[type=submit]");
-  if (!b || b.disabled || b.ariaDisabled === "true" || b.closest("[inert]") || !seen(b)) return null;
+  if (!b || b.disabled || b.ariaDisabled === "true" || b.closest("[inert]") || !seen2(b)) return null;
   b.scrollIntoView({ block: "end", behavior: "instant" });
   scrollBy({ top: 48, behavior: "instant" });
   const words3 = [...document.querySelectorAll("body *")].filter((q2) => [...q2.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && q2.checkVisibility({ opacityProperty: true, visibilityProperty: true })).map((q2) => q2.textContent.trim());
@@ -35324,7 +35464,7 @@ var OWES = {
   dashboard: [["when the figures were last updated", (s) => /updated|as of|live|ago|\d{1,2}:\d\d/i.test(s.words)]],
   video: [["something to play", (s) => s.kinds.media || s.kinds.frame || act(/play/i)(s)]]
 };
-var SAID2 = { "script-crash": /script fails/, "sideways-scroll": /scrolls sideways/, "focus-removed": /keyboard is on it/, "missing-alt": /no description$/, "unlabelled-field": /no label|only label/, "unnamed-button": /nothing says what it does/, "fake-control": /only a mouse/, "page-basics": /no title|which language|viewport/ };
+var SAID3 = { "script-crash": /script fails/, "sideways-scroll": /scrolls sideways/, "focus-removed": /keyboard is on it/, "missing-alt": /no description$/, "unlabelled-field": /no label|only label/, "unnamed-button": /nothing says what it does/, "fake-control": /only a mouse/, "page-basics": /no title|which language|viewport/ };
 var name = (url2) => url2.startsWith("file:") ? decodeURIComponent(url2.split("/").pop()) : new URL(url2).pathname || "/";
 var plain2 = (u) => u.split("#")[0].replace(/\/index\.html?$/, "/").replace(/(\w)\/$/, "$1");
 function start2(target) {
@@ -35352,7 +35492,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
 } } = {}) {
   let known2 = false;
   const press2 = mine || LOCAL2.test(start2(target)[0]);
-  const queue = start2(target).map((url2) => ({ url: url2 })), seen = /* @__PURE__ */ new Set(), sites = [], left = [], same = /* @__PURE__ */ new Set(), shots = join11(resolve10(out), "pictures");
+  const queue = start2(target).map((url2) => ({ url: url2 })), seen2 = /* @__PURE__ */ new Set(), sites = [], left = [], same = /* @__PURE__ */ new Set(), shots = join11(resolve10(out), "pictures");
   mkdirSync10(shots, { recursive: true });
   const origin = queue[0].url.startsWith("file:") ? null : new URL(queue[0].url).origin, base = origin ? null : dirname7(fileURLToPath4(queue[0].url));
   const { chromium } = await findPlaywright(), began = Date.now();
@@ -35368,8 +35508,8 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
       const pair = [];
       while (queue.length && pair.length < 2) {
         const { url: url2, as: way } = queue.shift(), k2 = plain2(url2) + (way ? " in" : "");
-        if (seen.has(k2)) continue;
-        seen.add(k2);
+        if (seen2.has(k2)) continue;
+        seen2.add(k2);
         if (sites.length >= limit) {
           left.push(name(url2));
           continue;
@@ -35439,7 +35579,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
       for (const l of d.page.list) if (l.kind === "link" && l.full && /^(?:https?|file):/.test(l.full)) {
         const f3 = l.full.split("#")[0];
         const same2 = origin ? f3.startsWith(origin) : f3.startsWith("file:") && fileURLToPath4(f3.split("?")[0]).startsWith(base);
-        if (same2 && (!/\.\w{2,5}(?:\?|$)/.test(f3.split("/").pop()) || /\.(?:html?|php|aspx?)(?:\?|$)/.test(f3)) && !seen.has(plain2(f3)) && (origin || existsSync18(fileURLToPath4(f3.split("?")[0])) && statSync3(fileURLToPath4(f3.split("?")[0])).isFile())) queue.push({ url: f3 });
+        if (same2 && (!/\.\w{2,5}(?:\?|$)/.test(f3.split("/").pop()) || /\.(?:html?|php|aspx?)(?:\?|$)/.test(f3)) && !seen2.has(plain2(f3)) && (origin || existsSync18(fileURLToPath4(f3.split("?")[0])) && statSync3(fileURLToPath4(f3.split("?")[0])).isFile())) queue.push({ url: f3 });
       }
     }
   } finally {
@@ -35516,7 +35656,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
     }
     const heard = (re2) => all3.some((w2) => re2.test(w2.what));
     for (const [r2, when2] of [[s.eyes, ""], [s.night, " in the dark version"]]) if (r2) for (const f3 of r2.findings.filter((q2) => !q2.waived && RULE[q2.id].family === "floor" && !(when2 && s.eyes.findings.some((z) => z.id === q2.id)))) {
-      if (SAID2[f3.id] && heard(SAID2[f3.id])) continue;
+      if (SAID3[f3.id] && heard(SAID3[f3.id])) continue;
       const twin2 = all3.find((w2) => w2.rule === f3.id && w2.when === when2);
       if (twin2) {
         if (f3.view && f3.view !== "source" && !twin2.sizes.includes(f3.view)) twin2.sizes.push(f3.view);
@@ -35590,11 +35730,11 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
     }
     if (no.length) asked.push([`none of the colours they dislike (${brief.hate.join(", ")})`, !whole.some((w2) => /never want to see/.test(w2.what))]);
   }
-  const gap = (what) => {
+  const gap2 = (what) => {
     const k2 = /hours/.test(what) ? "open|hours" : /phone/.test(what) ? "phone|call|number" : /where it is/.test(what) ? "street|address" : /price|cost/.test(what) ? "price|cost" : /reach/.test(what) ? "mail|phone|contact" : null, g2 = "(?:to be added|to come|to follow|not (?:yet )?known|tbc)";
     return Boolean(k2) && new RegExp(`\\b(?:${k2})\\b[^.]{0,60}${g2}|${g2}[^.]{0,60}\\b(?:${k2})\\b`, "i").test(sum.words);
   };
-  const owes = (OWES[kind?.id] || []).map(([what, test]) => [what, test(sum) ? true : gap(what) ? "gap" : false]);
+  const owes = (OWES[kind?.id] || []).map(([what, test]) => [what, test(sum) ? true : gap2(what) ? "gap" : false]);
   for (const [what, hit] of owes) if (!hit) add(2, `${kind.name.toLowerCase()}: I could not find ${what}`, "Visitors look for this. Add it, or make it easier to find.");
   whole.sort((a, b) => a.level - b.level);
   const count2 = {};
@@ -35927,7 +36067,7 @@ function collectFaults(r, cwd = process.cwd()) {
   for (const k2 of ["Users", "Uses", "Questions, in order", "What good ones do"]) if (!s(k2).length) out.push(`\u201C${k2}\u201D is empty.`);
   const words3 = s("In their words").filter((l) => link.test(l)).length;
   if (words3 < 5) out.push(`${words3 ? `Only ${count(words3, "line")}` : "Nothing"} in the words of real people. What the client told is known already; five lines or more from reviews, forums and questions say what it leaves out. Under \u201CIn their words\u201D, each with its link.`);
-  const seen = [...s("Looked at"), ...s("What good ones do")].filter((l) => link.test(l)), hosts = new Set(seen.map((l) => link.exec(l)[1].replace(/^www\./, ""))), same = seen.filter((l) => /same size/i.test(l)).length;
+  const seen2 = [...s("Looked at"), ...s("What good ones do")].filter((l) => link.test(l)), hosts = new Set(seen2.map((l) => link.exec(l)[1].replace(/^www\./, ""))), same = seen2.filter((l) => /same size/i.test(l)).length;
   if (hosts.size < 5) out.push(`${count(hosts.size, "site")} looked at. Five, so that a habit can be told from an accident. Under \u201CLooked at\u201D, each with its link.`);
   if (same < 2) out.push(`${same ? "Only one of them is" : "None of them is"} of the same kind and size. A cruise line teaches little about a company with one boat. Write \u201Csame size\u201D on the line.`);
   const ways = s("The way through").filter((l) => link.test(l)).length;

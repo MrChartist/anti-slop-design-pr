@@ -1,6 +1,8 @@
 // What each common kind of screen is for: the visitor's questions, what the first screen owes them, good solutions that differ,
 // what goes wrong, and whose work to study. From published usability research and a read of about 200 shipped screens (December 2026).
 // `sure` says how good the evidence is. The order of the questions is this kit's own judgement everywhere: nobody has tested it.
+import { isMarket } from './market.mjs';
+
 const N = 'https://www.nngroup.com/articles/', B = 'https://baymard.com/';
 const U = (id, name, re, o) => ({ id, name, re, ...o });
 
@@ -56,6 +58,12 @@ export const USES = [
     best: 'Password rules show while typing. The code screen says where the code went and when they can ask again.', leave: 'A mascot, confetti and twenty questions before any use.',
     trips: [['App tutorials did not help: 91% finished after reading, 94% after skipping', `${N}mobile-tutorials/`], ['Rules shown only after the mistake', `${N}checklist-registration-login/`]],
     states: ['already has an account', 'the code never came', 'the link ran out', 'half finished yesterday'], study: ['Duolingo', 'Mimo', 'YNAB', 'Coursera'], sure: 'tested' }),
+  U('market', 'Trading screen', /\b(trad(?:er|ers|ing)|crypto\w*|stocks?|brokers?|exchange|forex|futures|order book|watchlist)\b/i, {
+    asks: ['How am I doing?', 'What is in danger?', 'What is the price doing?', 'Who is stronger, buyers or sellers?', 'How do I get in or out, and what can it cost me?'], first: 'the price chart of what they hold, large, with their entry, stop and liquidation on it; buy and sell in reach; every open position with result and room left', later: 'news, the whole market list, account history',
+    ways: ['The chart is the page: orders are placed and stops are pulled on it.', 'The positions lead, the worst first, and the chart follows the one they choose.', 'The two sides lead: buyers and sellers face each other on one price axis, the chart grows out of it.'],
+    best: 'Colour does the work: one pair for buy and sell, up and down, everywhere, and nothing else wears it. The ticket says what it can lose before the button is pressed.', leave: 'Black with neon green and a glow, twelve small panels, a coin ticker running along the top.',
+    trips: [['Red and green alone: 5 to 8 in 100 men cannot tell them apart well. Hollow candles for up and solid for down hold without colour', 'https://developer.android.com/stories/apps/futu'], ['Red means up in China, Japan and Taiwan', 'https://www.benzinga.com/general/education/21/10/23258001/did-you-know-you-dont-want-to-be-in-the-green-if-youre-trading-in-china-japan-or-taiwan'], ['Rings, gauges and areas are read less exactly than lengths', `${N}dashboards-preattentive/`]],
+    states: ['no position yet', 'prices have stopped coming', 'order partly filled', 'refused, and why', 'market closed'], study: ['TradingView', 'Kraken Pro', 'Robinhood', 'Groww'], sure: 'thin' }),
   U('dashboard', 'Dashboard', /\b(dashboard|analytics|metrics|kpis?|monitor(?:ing)?|overview screen|positions)\b/i, {
     asks: ['Is anything wrong?', 'Compared with what?', 'Why?', 'What do I do?'], first: 'what needs them, the few numbers that matter each with its comparison, and how fresh it is', later: 'exploring',
     ways: ['The numbers are tabs over one large chart.', 'No cards: hairlines, one row of figures, one chart, ranked lists.', 'A list of what needs doing, worst first, each with its evidence and its button.'],
@@ -132,6 +140,7 @@ export const USES = [
 
 /** The kind a sentence describes, the most telling word first. null when none does. */
 export function useOf(text) {
+  if (isMarket(text) && /\b(dashboard|terminal|screen|desk|app|platform|portfolio|positions|watchlist|tool)\b/i.test(text) && !/\blanding\b/i.test(text)) return USES.find((u) => u.id === 'market');
   const own = /\b(checkout|pricing|dashboard|onboarding|portfolio|documentation|docs|booking|settings|landing)\b/i.exec(text); if (own) { const place = /landing/i.test(own[0]) && USES.find((u) => ['local', 'event'].includes(u.id) && u.re.test(text) && !/\b(app|software|saas|tool|platform|plugin|api)\b/i.test(text)), hit = place || USES.find((u) => u.re.test(own[0])); if (hit) return hit; } // “a landing page for a bakery” is about the bakery
   if (/\b(?:repair|mend|restor)(?:s|er|ers|ing)?\b/i.test(text) && !/\b(?:app|software|saas|manual|spare parts)\b/i.test(text)) return USES.find((u) => u.id === 'local'); // a shop that mends things sells no product
   return USES.map((u) => [text.match(new RegExp(u.re, 'gi'))?.length || 0, u]).filter(([n]) => n).sort((a, b) => b[0] - a[0])[0]?.[1] || null;

@@ -405,7 +405,7 @@ Your assistant runs these by itself. By hand they work in any folder, and `on-pu
 | `ask --out ask.html` | The questions as a page, with every look to click on |
 | `sites "farm shop"` | Who to study in your trade |
 | `research` | Who uses this, for what, and what good ones do, each with its source |
-| `use booking` | What a kind of page owes its visitor, three good ways, what goes wrong. 20 kinds |
+| `use booking` | What a kind of page owes its visitor, three good ways, what goes wrong. 21 kinds |
 | `flow` | Where you are on the way, and what comes next |
 | `plan` | The outline with every section named, and a short brief for each helper |
 
@@ -605,7 +605,7 @@ It was the project’s first name, and the skill, the plugin and the package sti
 
 ## Help it get better
 
-A part you wish existed, a page that came out wrong, a site we should study: [tell us](https://github.com/MrChartist/anti-slop-design-pr/issues). Something dangerous: [in private, please](SECURITY.md). If it helped you, a star helps the next person find it. What comes next is in [docs/TODO.md](docs/TODO.md).
+A part you wish existed, a page that came out wrong, a site we should study: [tell us](https://github.com/MrChartist/anti-slop-design-pr/issues). Want to send a change: [how to](CONTRIBUTING.md). Something dangerous: [in private, please](SECURITY.md). If it helped you, a star helps the next person find it. What comes next is in [docs/TODO.md](docs/TODO.md).
 
 To change something, from a clone:
 

@@ -37,7 +37,7 @@ const GUIDES = {
   motion: ['references/motion.md', 'Motion: when, how fast, springs, choreography, recipes with code, and the lazy version of each.'],
   ux: ['references/ux.md', 'UX: flows, forms, feedback, errors, navigation, trust, and a ten-minute test.'],
   feedback: ['references/feedback.md', 'What people mean by “make it pop”, “cleaner”, “more premium”: what to change first and what not to.'],
-  uses: ['references/uses.md', 'Twenty kinds of page and screen: the visitor’s questions, what the first screen owes them, good solutions that differ, what goes wrong, with sources.'],
+  uses: ['references/uses.md', '21 kinds of page and screen: the visitor’s questions, what the first screen owes them, good solutions that differ, what goes wrong, with sources.'],
   charts: ['references/charts.md', 'Charts: which form answers which question, how to draw it, what happens when people touch it.'],
   frameworks: ['references/frameworks.md', 'Taking the parts and tokens into React, Next, Vue, Svelte, Astro, React Native and Flutter.'],
   heroes: ['references/heroes.md', 'First screens: fourteen ideas, what each needs, how it is built, how it fails, and the steps to make one nobody has.'],

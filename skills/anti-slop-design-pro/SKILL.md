@@ -113,6 +113,7 @@ You build the first screen, or look at it hardest: the rest takes its tone from 
 - **The picture is the idea.** Real photograph, real product, real data, or a drawing of the specific thing, in that order. `antislop pictures "lighthouse"` finds free ones: `take`, then `cut` out so words can pass behind.
 - **Invent the picture, not the control.** Choosing a day, paying, sorting: the form people know. `component slot-picker`: keep its behaviour, change its content. `--as react|vue|svelte|solid|astro|element` in a framework.
 - **No loose colours, sizes or spaces**: tokens only.
+- **Buying and selling**: `--up` and `--down`, worn by nothing else, each with a sign or word.
 - **Words are material**: `references/copy.md`. **Motion is an answer**, otherwise still: `references/motion.md`.
 - **Compose the phone separately**, and build every state: hover, focus, pressed, loading, empty, error, long text.
 
@@ -132,7 +133,7 @@ No browser? Run `lint`, and say so.
 
 ## 7. Checkup, then a stranger
 
-**When the site is complete, use all of it once:** `antislop checkup <address or folder>` tries every component on every page at both sizes. `plan give check` sends a small model through the report. Mend until nothing is left. More: `references/checkup.md`.
+**The site is complete? Use all of it once:** `antislop checkup <address or folder>` tries every component on every page at both sizes. `plan give check` sends a small model through the report. Mend until nothing is left. More: `references/checkup.md`.
 
 **Then the small things, three times.** Blind judges chose the better finished page over the more original one. `antislop details <page>` numbers every small fault on the picture; eyes add theirs (`details mark`), then all are mended, and again. 1 edges and gaps, 2 words, pictures, colour, 3 everything that changes.
 
@@ -146,26 +147,26 @@ No browser? Run `lint`, and say so.
 
 **While they look at it, let them point.** `antislop live <page or http://localhost:3000>` puts one key on their running page: they click a part and write what should change, or ask for three versions to flip through in place. `live next` waits for it and names the file, `live done 3 "…"` tells them on the page.
 
-Hand over in a few lines: what you chose and the one reason, what the checkup showed, what is still open, what you need from them.
+Hand over in a few lines: the choice and its reason, what the checkup showed, what is open, what you need.
 
 ## Read when you need it
 
-- `references/now.md` the older format, what makes a page new instead, and what must stay
-- `references/idea.md` choosing between ideas, and what to take from a reference
+- `references/now.md` the older format, what is new instead, what must stay
+- `references/idea.md` choosing an idea, using a reference
 - `references/look.md` what makes a page look unfinished
 - `references/checkup.md` what the checkup tries, and its report
 - `references/buttons.md` buttons: ten rules with evidence, eight materials
 - `references/heroes.md` first screens: fourteen ideas, and how to make your own
-- `references/craft.md` type, colour, space, imagery, other scripts, with numbers
+- `references/craft.md` type, colour, space, pictures, other scripts
 - `references/motion.md` curves, durations, springs, and the lazy version of each move
 - `references/feedback.md` what “make it pop”, “cleaner”, “more premium” mean, and what to change
-- `references/uses.md` twenty kinds of page: what each owes its visitor, three good ways, what goes wrong
+- `references/uses.md` 21 kinds of page: what each owes its visitor, three good ways, what goes wrong
 - `references/ux.md` flows, errors, waiting, undo, choices, trust
 - `references/copy.md` headlines, buttons, proof, what gives generated copy away
 - `references/product.md` apps, forms, tables, dashboards, AI and agent interfaces
-- `references/charts.md` which form for which question, how to draw it
+- `references/charts.md` which form for which question; buying and selling
 - `references/frameworks.md` the parts and tokens in React, Vue, Svelte and nine more
-- `references/apple.md` iOS, macOS, SwiftUI (`lint` reads `.swift`); 106 working native parts are in the repository under `ios/Apps/Parts`
+- `references/apple.md` iOS, macOS, SwiftUI (`lint` reads `.swift`); 106 native parts: `ios/Apps/Parts` in the repository
 - `references/houses.md` nine company systems and their lazy copies
 - `references/critique.md` judging a page that already passes
 - `references/conflicts.md` where good sources disagree, and what each rule does when overdone

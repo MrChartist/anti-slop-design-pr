@@ -102,6 +102,18 @@ From published usability research and about 200 shipped screens, read in Decembe
 - **Study:** Duolingo, Mimo, YNAB, Coursera.
 - *Tested: studies with numbers.*
 
+## Trading screen (`market`)
+
+- **They ask:** How am I doing? What is in danger? What is the price doing? Who is stronger, buyers or sellers? How do I get in or out, and what can it cost me?
+- **First screen:** the price chart of what they hold, large, with their entry, stop and liquidation on it; buy and sell in reach; every open position with result and room left. *Can wait:* news, the whole market list, account history.
+- **Three good ways:** (1) The chart is the page: orders are placed and stops are pulled on it. (2) The positions lead, the worst first, and the chart follows the one they choose. (3) The two sides lead: buyers and sellers face each other on one price axis, the chart grows out of it.
+- **The best:** Colour does the work: one pair for buy and sell, up and down, everywhere, and nothing else wears it. The ticket says what it can lose before the button is pressed.
+- **The look to leave:** Black with neon green and a glow, twelve small panels, a coin ticker running along the top.
+- **Goes wrong:** Red and green alone: 5 to 8 in 100 men cannot tell them apart well. Hollow candles for up and solid for down hold without colour ([source](https://developer.android.com/stories/apps/futu)). Red means up in China, Japan and Taiwan ([source](https://www.benzinga.com/general/education/21/10/23258001/did-you-know-you-dont-want-to-be-in-the-green-if-youre-trading-in-china-japan-or-taiwan)). Rings, gauges and areas are read less exactly than lengths ([source](https://www.nngroup.com/articles/dashboards-preattentive/)).
+- **Forgotten states:** no position yet; prices have stopped coming; order partly filled; refused, and why; market closed.
+- **Study:** TradingView, Kraken Pro, Robinhood, Groww.
+- *Thin: little proper research exists. Your own look at real examples counts for more.*
+
 ## Dashboard (`dashboard`)
 
 - **They ask:** Is anything wrong? Compared with what? Why? What do I do?

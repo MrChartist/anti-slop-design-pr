@@ -5,7 +5,9 @@ What is done, what comes next, and what only the owner of the repository can pre
 ## Only the owner can press these
 
 - [x] **Put the website and the connector online.** Done on 29 December 2026: [onpurpose.mrchartist.com](https://onpurpose.mrchartist.com/), on Hostinger. Every push to `main` goes there by itself.
-- [ ] **Let people report a danger in private.** Settings, Advanced Security: “Private vulnerability reporting” on, “Dependabot alerts” on. [SECURITY.md](../SECURITY.md) points there.
+- [ ] **Let people report a danger in private.** Settings, Advanced Security: “Private vulnerability reporting” on, “Dependabot alerts” on, “Dependabot security updates” on. [SECURITY.md](../SECURITY.md) points there.
+- [ ] **Guard the main branch.** Settings, Rules, Rulesets, New branch ruleset. Name `main`, Enforcement “Active”, Target branches: “Include default branch”. Tick only “Restrict deletions” and “Block force pushes”, then Create. Nobody can wipe the history any more. Do not tick “Require a pull request”: it would stop the updates that go straight to the website.
+- [ ] **Let no stranger's code run by itself.** Settings, Actions, General, “Approval for running fork pull request workflows”: “Require approval for all external contributors”.
 - [ ] **Publish release 1.1.0.** Releases, Draft a new release, tag `v1.1.0` on `main`, text from [CHANGELOG.md](../CHANGELOG.md). A workflow then adds the double-click install for Claude Desktop and the registry entry by itself.
 - [ ] **Say what it is on GitHub.** The gear beside “About”: description “929 working UI parts and a design kit for AI coding agents: skill, MCP server, connector”, website `https://onpurpose.mrchartist.com`, topics `design-system`, `ui-components`, `mcp-server`, `agent-skills`, `claude-code`, `cursor`, `anti-slop`.
 - [ ] **Link it from mrchartist.com.** Add On Purpose to the open source page there. A link from a site people already visit does more for search than any domain name.

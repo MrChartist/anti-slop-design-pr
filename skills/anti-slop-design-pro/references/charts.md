@@ -35,6 +35,20 @@ More than four lines: small copies of the same chart, same scale, one each.
 - Colour: one hue from pale to dark for more and less; two hues from a grey middle for above and below; separate hues only for separate things, in the same order everywhere. A thing keeps its colour when others are filtered away. Red and green always come with a sign or a word.
 - Dark version: the same hues chosen again for the dark ground, not turned around.
 
+## Buying and selling
+
+Here colour is the message, so it comes before the brand. Say “trader”, “stocks” or “crypto” in the brief and `direct` deals the two colours as `--up` and `--down`, checked for contrast and for people who do not see red and green.
+
+- **One pair, one meaning, on the whole screen:** the two order buttons, the two sides of the order book, candles, results. Squint from two metres away: buyers and sellers are still two camps.
+- **Which is which depends on where.** Green rises in Europe, India and America. Red rises in [China, Japan and Taiwan](https://www.benzinga.com/general/education/21/10/23258001/did-you-know-you-dont-want-to-be-in-the-green-if-youre-trading-in-china-japan-or-taiwan) and in [Korea](https://view.asiae.co.kr/en/article/2026071309151503447). Ask, and offer the switch.
+- **Nobody else wears them.** Brand, links and the chosen tab stay neutral or take a third colour. Danger (close to liquidation, no stop) is a third colour with a word: a falling price is not an error.
+- **Never the colour alone.** 5 to 8 in 100 men cannot tell red from green well. A sign on every figure, the word on the button, sellers above and buyers below, [hollow candles for up and solid for down](https://developer.android.com/stories/apps/futu). In grey it still reads.
+- **Full strength for what is pressed, a tint for areas.** Two pale or muddy sides are no difference: a page of ours had a brown and a grey order book, and people could not say who was who.
+- **Side and result are two facts.** A long that loses keeps the word long in its side's place and shows its result in the colour of down.
+- **The button that sends the order wears the side it sends**, and says it: “Buy 0.5 BTC”. Switching sides turns the whole ticket at once.
+
+`look` says when the two sides wear one colour, when they are one for a colour-blind eye, and when a change is said by colour only.
+
 ## When people touch it
 
 - Pointing anywhere finds the nearest moment, not only the 6px dot. One line, one card with every series in it, on the side where there is room.

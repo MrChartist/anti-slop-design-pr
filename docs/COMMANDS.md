@@ -11,7 +11,7 @@ Your assistant uses these by itself. You can too: `on-purpose <command>` after `
 | Research | `research` | in the workflow | A rule in every project that uses the kit: who uses this, for what, and what five real examples do, each line with its source, before any design. Kept in one file, so later pages start from it |
 | Keep what works | `keep page.html`, then `kept page.html --asked "#pricing"` | `antislop_keep` | Remembers a working page and what each button does. After the edit: what broke, and what changed that nobody asked for |
 | DESIGN.md | `design-md page.html` | `direct` reads it | The open format other tools use. One in your project settles the look; from any page, writes one so the next page matches. `match new.html` (`antislop_match`) lists what strayed |
-| Uses | `use booking` | `antislop_use` | Twenty kinds of page: the visitor's questions, what the first screen owes them, three good ways, what goes wrong, with sources |
+| Uses | `use booking` | `antislop_use` | 21 kinds of page: the visitor's questions, what the first screen owes them, three good ways, what goes wrong, with sources |
 | References | `like youtube --for "colour, layout"` | `antislop_like` | Name Apple, Google, YouTube, any address or a picture, and which part you like. Several can each lend one: colours from one, motion from another |
 | The whole way | `flow` | `antislop_flow` | Eleven steps from the first wish to a finished site: where you are, what is missing before the next one, who does it |
 | Validate a part | `component try`, `component keep` | `antislop_flow` | Whether a part is whole, wears the tokens, holds from 320px to 4K in light and dark, and is not a copy of one we have |

@@ -7,6 +7,7 @@ import { GROUNDS, palette, hueDist, unmud } from './grounds.mjs';
 import { COMPOSITIONS } from './compositions.mjs';
 import { hueName, lch } from './color.mjs';
 import { SCHEMES, colours, colourTokens, states, triple } from './scheme.mjs';
+import { isMarket, redUp, marketTokens } from './market.mjs';
 import { useOf } from './uses.mjs';
 import { house, houseIn, asDirection, recolour, pairsOf, spring } from './houses.mjs';
 
@@ -95,6 +96,7 @@ const TAG_HINTS = [
 ];
 
 const inRut = (h, ruts) => ruts.some((r) => r.hues.some(([a, b]) => h >= a && h <= b));
+const SIDES = { hues: [[0, 52], [118, 195], [335, 360]] }; // on a trading screen green and red already mean something
 
 /**
  * @param {object} b brief: { subject, mode, material[], tags[], pins:{voice,ground,composition,move,hue,accent,face}, round, count }
@@ -103,7 +105,7 @@ const inRut = (h, ruts) => ruts.some((r) => r.hues.some(([a, b]) => h >= a && h 
 export function direct(b, log = [], habits = null) {
   const subject = String(b.subject || '').trim();
   if (subject.length < 12) throw new Error('Describe the subject in a sentence: what it is, who it is for, what they come to do. A dealer fed "a website" deals a website.');
-  const mode = b.mode || 'persuade';
+  const mode = b.mode || 'persuade'; const market = isMarket(subject) ? { land: redUp(subject) } : null;
   if (!MODES[mode]) throw new Error(`Unknown mode "${mode}". Use one of: ${Object.keys(MODES).join(', ')}.`);
   const material = b.material?.length ? b.material : COMPOSITIONS.find((c) => c.id === (b.pins?.composition))?.needs || ['words'];
   const badMat = material.filter((m) => !MATERIALS.includes(m));
@@ -181,7 +183,7 @@ export function direct(b, log = [], habits = null) {
     if (hue === undefined && own !== undefined && i % 2 === 0) hue = own;
     if (hue === undefined) {
       const cand = Array.from({ length: 40 }, () => Math.floor(rand() * 360));
-      const val = (h) => (inRut(h, ruts) ? -200 : 0) + (hueName(h) === rutHue ? -120 : 0) + (h >= 268 && h <= 322 ? -150 : 0) + (w.not?.some((x) => hueDist(x, h) < 28) ? -260 : 0) // violet is never dealt, only pinned
+      const val = (h) => (inRut(h, ruts) ? -200 : 0) + (hueName(h) === rutHue ? -120 : 0) + (h >= 268 && h <= 322 ? -150 : 0) + (w.not?.some((x) => hueDist(x, h) < 28) ? -260 : 0) + (market && inRut(h, [SIDES]) ? -400 : 0) // violet is never dealt, only pinned
         + Math.min(...[...hues, ...recent.slice(0, 3).map((e) => e.hue).filter((x) => x !== undefined)].map((x) => hueDist(x, h)), 90)
         + (h > 55 && h < 125 && ['deep', 'white-ink'].includes(ground.id) ? -120 : 0) // dark yellow is mud
         // A pale or mid ground in the yellow-to-clay band is the cream reflex whatever we call it.
@@ -193,7 +195,7 @@ export function direct(b, log = [], habits = null) {
     if (accent === undefined) {
       const turn = [150, 180, 210, 95, 265][Math.floor(rand() * 5)];
       accent = (hue + turn) % 360;
-      for (let k = 0; k < 14 && (inRut(accent, ruts) || (accent >= 268 && accent <= 322) || w.not?.some((x) => hueDist(x, accent) < 28)); k++) accent = (accent + 25) % 360;
+      for (let k = 0; k < 14 && (inRut(accent, ruts) || (market && inRut(accent, [SIDES])) || (accent >= 268 && accent <= 322) || w.not?.some((x) => hueDist(x, accent) < 28)); k++) accent = (accent + 25) % 360;
     }
     hues.push(hue);
     taken.voice.add(voice.id); taken.cls.add(voice.class); taken.ground.add(ground.id); taken.surface.add(ground.surface);
@@ -227,8 +229,9 @@ export function direct(b, log = [], habits = null) {
     d.voice = lived.voice; d.ground = lived.ground; d.motion = lived.motion; d.shape = lived.shape; d.text = lived.text; if (!pins.make) { const m = MAKES.find((x) => x.id === (HOUSE_MAKE[home.id] || 'flat')); d.make = { id: m.id, name: m.name, says: m.says }; }
     if (home.dark && pins.theme === 'dark') { d.ground = { ...lived.ground, tokens: home.dark, dark: undefined, pairs: pairsOf(home.dark) }; d.colours = { ...d.colours, set: d.colours.dark, dark: undefined }; }
   }
+  if (market) for (const d of out) d.market = market;
   return {
-    subject, mode, material, round, tags: [...tags], use: useOf(subject), lent: Object.fromEntries(Object.entries(lent).map(([p, v]) => [p, v.id])),
+    subject, mode, material, ...(market && { market }), round, tags: [...tags], use: useOf(subject), lent: Object.fromEntries(Object.entries(lent).map(([p, v]) => [p, v.id])),
     ...(home && { house: { id: home.id, name: home.name, how: b.house || pins.house ? 'asked for' : 'named in the brief', recoloured: theirs !== lch(home.light.accent).h, known: home.known, lazy: home.lazy, better: home.better, moves: home.moves, never: home.never, ours: home.ours, from: home.from } }),
     rut: home ? [`the lazy ${home.name.split(',')[0]}: ${home.lazy}`] : ruts.length ? ruts.map((r) => r.say) : ['no category reflex on file: name the page this subject always gets, and its predictable opposite, before choosing'],
     directions: out,
@@ -259,7 +262,7 @@ export function tokensCss(d) {
   const step = (min, vw, max) => `clamp(${(min * k).toFixed(3)}rem, ${(vw * k).toFixed(2)}vw + 0.5rem, ${(max * k).toFixed(3)}rem)`;
   return `/* anti-slop-design-pro: direction ${d.voice.id} / ${ground.id} / ${d.composition.id} / ${d.move.id} */
 ${voice.face ? '/* antislop-allow: reflex-face — this house was asked for, and this is the face it speaks in */\n' : ''}:root {
-${Object.entries({ ...ground.tokens, ...colourTokens(d.colours.set, states(ground.tokens)) }).map(([n, v]) => `  --${n}: ${v};`).join('\n')}
+${Object.entries({ ...ground.tokens, ...colourTokens(d.colours.set, states(ground.tokens)), ...(d.market ? marketTokens(ground.tokens, d.market) : {}) }).map(([n, v]) => `  --${n}: ${v};`).join('\n')}
   --font-display: ${fam(fallback.display)};
   --font-body: ${fam(fallback.body)};
   --display-weight: ${s.weight};
@@ -293,7 +296,7 @@ ${corners(shape).smooth}@media (prefers-reduced-transparency: reduce) { :root { 
 ${ground.dark ? `:root { color-scheme: light dark; }
 @media (prefers-color-scheme: dark) {
   :root {
-${Object.entries({ ...ground.dark, ...colourTokens(d.colours.dark || [], states(ground.dark)) }).map(([n, v]) => `    --${n}: ${v};`).join('\n')}
+${Object.entries({ ...ground.dark, ...colourTokens(d.colours.dark || [], states(ground.dark)), ...(d.market ? marketTokens(ground.dark, d.market) : {}) }).map(([n, v]) => `    --${n}: ${v};`).join('\n')}
 ${finishCss(true)}
   }
 }
