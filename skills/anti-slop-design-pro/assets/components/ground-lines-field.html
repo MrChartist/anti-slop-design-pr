@@ -19,7 +19,7 @@ keys: Tab into the words and type; the lines follow. A button holds them still, 
 @media (prefers-reduced-motion:reduce){.c-ground-lines-field button{display:none}}
 </style>
 <section class="c-ground-lines-field" aria-label="A line of your own"><canvas aria-hidden="true"></canvas><div class="in"><h2 contenteditable="plaintext-only" role="textbox" aria-label="Your words" spellcheck="false">Make room</h2><div class="ft"><p>Type your own words.</p><button type="button" aria-pressed="false" aria-label="Hold the lines still"><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5l10 6.5-10 6.5z"/></svg></button></div></div></section>
-<script type="module" async>
+<script type="module">
 for (const s of document.querySelectorAll('.c-ground-lines-field')) {
   const cv = s.querySelector('canvas'), c = cv.getContext('2d'), h = s.querySelector('h2'), hold = s.querySelector('button'), calm = matchMedia('(prefers-reduced-motion:reduce)'), GAP = 15, DX = 7; let W = 0, H = 0, N = 0, d = 1, t = 0, last = 0, raf = 0, seen = true, stop = false, cy = 0, T = [], B = [], Tw = [], Bw = [], line = '#fff'; const P = { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, tx: 0, ty: 0, tr: 0 };
   /* How far the words reach up and down from their middle, at each step across: measured from the letters' own lines, then softened. */

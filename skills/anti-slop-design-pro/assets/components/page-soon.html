@@ -32,7 +32,7 @@ picture: sea-4.webp, anything lively with strong colour; the words are drawn int
   <section class="tank"><img src="pictures/sea-4.webp" alt="A great school of small silver fish turning in a kelp forest, light falling from above"><canvas tabindex="0" role="img" aria-label="Steamed glass in front of the tank. Arrow keys wipe it."></canvas><h1><span>Please wipe</span> <span>the glass</span></h1><div class="hand"></div><div class="own">The Sea Rooms</div><p class="seen"></p><button class="all" type="button">Wipe it all</button></section>
   <section class="floor" aria-labelledby="page-soon-day"><img src="pictures/sea-4.webp" alt=""><h2 id="page-soon-day"></h2><p></p><form novalidate><label for="page-soon-mail">We write once, the day before</label><div class="put"><input id="page-soon-mail" type="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="page-soon-said"><button>Write to me</button></div><p id="page-soon-said" role="status"></p></form><small>A made-up aquarium, to show the page.</small></section>
 </div>
-<script type="module" async>
+<script type="module">
 // The day it opens: data-opens="2027-03-06T10:00" on the root. Without it the sample takes the next sixth of March.
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-page-soon')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));

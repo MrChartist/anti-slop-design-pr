@@ -16,7 +16,7 @@ keys: one button; the pattern is hidden from readers
 @media (prefers-reduced-motion:reduce){.c-gletters *{animation:none!important;transition:none!important}}
 </style>
 <section class="c-gletters" data-word="HEY" aria-label="Radio Hey"><div class="all" aria-hidden="true"></div><div class="say"><h2>We are listening</h2><p>Radio Hey, every night from ten</p><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6"/><path d="M9.500 5v14"/><path d="M15 8v8"/><path d="M20 10.500v3"/></svg><span>Wake me at ten</span></button></div></section>
-<script type="module" async>
+<script type="module">
 for (const r of document.querySelectorAll('.c-gletters')) {
   const all = r.querySelector('.all'), say = r.querySelector('.say'), word = [...r.dataset.word], calm = matchMedia('(prefers-reduced-motion:reduce)'); let L = [], px, py, on = false, gone = 0, was = 0;
   const put = (o) => { o.e.style.transform = `translate(${o.x}px,${o.y}px) rotate(${o.a.toFixed(2)}deg)`; const g = o.g.toFixed(2); if (g !== o.was) o.e.style.setProperty('--o', o.was = g); };

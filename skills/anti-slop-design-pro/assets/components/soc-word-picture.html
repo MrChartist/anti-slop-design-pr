@@ -34,7 +34,7 @@ picture: any; the part reads its light and its restlessness from the pixels
   <h2 class="w" tabindex="0" role="slider" aria-label="The words, move them with the arrows" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0">Gone walking, back by dark</h2>
   <div class="dock"><p role="status"></p><div class="row"><input aria-label="Your words" value="Gone walking, back by dark" maxlength="48" autocomplete="off"><button class="s calm" type="button" aria-label="Back to the calmest place">Calmest</button><button class="s see" type="button" aria-pressed="false" aria-label="Show why">Why</button></div></div>
 </div></section>
-<script type="module" async>
+<script type="module">
 const SHOTS = [['pictures/place-6.webp', 'someone walking up a dune under a pale sky'], ['pictures/place-21.webp', 'roofs and fields under a red evening sky'], ['pictures/sea-4.webp', 'small fish among tall weed']], GW = 96;
 for (const s of document.querySelectorAll('.c-soc-word-picture')) {
   const $ = (q) => s.querySelector(q), inn = $('.in'), w = $('.w'), map = $('canvas'), say = $('[role=status]'), field = $('input'), see = $('.see'), row = $('.row'), quiet = matchMedia('(prefers-reduced-motion:reduce)');

@@ -52,7 +52,7 @@ picture: from the story, behind the words
   <div class="side"><div class="room"><figure class="card" style="margin:0"><img src="pictures/place-25.webp" alt="Ripe wheat against a low sun"><blockquote></blockquote><small>From “The field before rain”</small></figure></div>
     <div class="act"><fieldset><legend>Shape of the card</legend><label style="--w:24px;--h:14px"><input type="radio" name="soc-pull-quote" value="1.6" aria-label="Wide"><i></i></label><label style="--w:18px;--h:18px"><input type="radio" name="soc-pull-quote" value="1" aria-label="Square"><i></i></label><label style="--w:14px;--h:22px"><input type="radio" name="soc-pull-quote" value=".68" aria-label="Tall" checked><i></i></label></fieldset><button class="save" type="button">Save the picture</button><p role="status">Choose any words in the text.</p></div></div>
 </div></section>
-<script type="module" async>
+<script type="module">
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-soc-pull-quote')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), inn = $('.in'), text = $('.text'), t = $('.t'), node = t.firstChild, chip = $('.chip'), card = $('.card'), room = $('.room'), q = $('blockquote'), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)'), all = node.data; let from = 0, to = 0, pick = null, wasAt = -1, busy = false;

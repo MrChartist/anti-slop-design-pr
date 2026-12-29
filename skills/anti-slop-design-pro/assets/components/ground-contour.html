@@ -18,7 +18,7 @@ keys: one button; the map itself is decoration and is not read out
 @container (max-width:34rem){.c-gcontour h2{font-size:15cqi}.c-gcontour .say{max-width:100%;align-self:start}.c-gcontour p{font-size:var(--text-2)}}
 </style>
 <section class="c-gcontour" aria-label="Walks above the tree line"><svg aria-hidden="true"></svg><div class="say"><h2>Go up before noon</h2><p>Every step is ten metres. Where they stand close it is steep; where there are none, sit down.</p><button type="button">Another valley</button></div></section>
-<script type="module" async>
+<script type="module">
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const r of document.querySelectorAll('.c-gcontour')) (async () => { if (!r.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (r.clientWidth) { o.disconnect(); go(); } }).observe(r));
   const svg = r.querySelector('svg'), say = r.querySelector('.say'); let seed = 11;

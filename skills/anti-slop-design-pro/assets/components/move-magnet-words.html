@@ -30,7 +30,7 @@ scene: twenty-three white magnets on red enamel
   <i class="bar"></i>
   <div class="door"><div class="top"><h2 id="move-magnet-words-h">Say it on the door</h2><button class="k" type="button">Suggest one</button></div><p class="low" role="status"></p></div>
 </section>
-<script type="module" async>
+<script type="module">
 const WORDS = 'the milk quiet we again moon dance sorry please in ate more love the kitchen I dog out you is buy tonight and'.split(' '), SAY = ['please buy more milk', 'the dog ate the moon again', 'we dance in the kitchen tonight', 'sorry the milk is out', 'you and I love the quiet kitchen', 'the moon is out again'];
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-move-magnet-words')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));

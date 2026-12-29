@@ -27,7 +27,7 @@ picture: shelf-1.webp, the top and the front of a board, and thing-2.webp standi
 @media (prefers-reduced-motion:reduce){.c-ggraph *{transition:none!important;animation:none!important}}
 </style>
 <section class="c-ggraph" aria-label="Cut to size"><div class="in"><h2 contenteditable="plaintext-only" role="textbox" aria-label="Words to measure" spellcheck="false">Shelf, oak</h2><p>One small square is a centimetre. Pull the end of the shelf, or type over the words.</p><div class="bench"><div class="plank"></div><div class="pot"><img src="pictures/thing-2.webp" width="560" height="380" alt="A yellow teapot with a painted bay, standing on the shelf"></div><span class="long" aria-hidden="true"><b></b></span><button type="button" class="grip" role="slider" aria-label="Length of the shelf" aria-valuemin="24" aria-valuenow="112"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></button></div></div><span class="w" aria-hidden="true"><b></b></span><span role="status" class="say"></span></section>
-<script type="module" async>
+<script type="module">
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const r of document.querySelectorAll('.c-ggraph')) (async () => { if (!r.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (r.clientWidth) { o.disconnect(); go(); } }).observe(r));
   const h = r.querySelector('h2'), [w, say] = r.querySelectorAll(':scope>span'), grip = r.querySelector('.grip'), long = r.querySelector('.long b'), bench = r.querySelector('.bench'); let t, raf, cm = 112, held; if (h.contentEditable !== 'plaintext-only') h.contentEditable = 'true';

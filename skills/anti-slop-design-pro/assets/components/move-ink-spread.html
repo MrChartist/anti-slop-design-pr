@@ -35,7 +35,7 @@ scene: a sheet printed in one ink, a tide that runs off its edges, and five porc
   <canvas aria-hidden="true"></canvas>
   <div class="in"><h2 id="move-ink-spread-h">Which ink for the tide tables?</h2><div class="low"><p role="status">Printed in harbour blue. Press the paper to try the next one.</p><div class="set" role="group" aria-label="Inks"></div></div></div>
 </section>
-<script type="module" async>
+<script type="module">
 // name, the sheet covered with it, what is printed on it: lightness, chroma, hue
 const INKS = [['Bare paper', [.945, .02, 92], [.3, .08, 258]], ['Madder', [.5, .175, 27], [.95, .035, 82]], ['Indigo', [.31, .115, 266], [.92, .055, 205]], ['Moss', [.43, .085, 148], [.94, .075, 112]], ['Marigold', [.82, .15, 78], [.29, .075, 38]]];
 const FRAG = `precision highp float;uniform vec2 z;uniform float q;uniform sampler2D m;uniform vec3 bg,bi,g[4],k[4];uniform vec3 a[4];

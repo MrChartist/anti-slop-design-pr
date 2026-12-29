@@ -35,7 +35,7 @@ picture: place-11.webp, or any picture full of small colours
   <div class="glass" role="application" tabindex="0" aria-label="A magnifying glass on the picture. Arrow keys push it."><canvas aria-hidden="true"></canvas></div>
   <div class="foot"><p>From up here it is a grey hill. Push the glass about, then come and stand in it.</p><a class="go" href="#/walk">Walk it this Sunday</a></div>
 </section>
-<script type="module" async>
+<script type="module">
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-hero-lens-word')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const glass = s.querySelector('.glass'), cv = s.querySelector('canvas'), g = cv.getContext('2d'), pic = s.querySelector('img'), h = s.querySelector('h2'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let W, H, R, D, scene, x, y, vx = 0, vy = 0, held, goal, due = 0, last = 0, seen;

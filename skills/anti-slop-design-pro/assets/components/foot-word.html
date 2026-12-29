@@ -33,7 +33,7 @@ keys: the links in reading order; the name is text, not a button
     <ul aria-label="Also"><li><a href="#/paper">Which paper?</a></li><li><a href="#/privacy">Privacy</a></li></ul></div>
   <i class="moon" aria-hidden="true"></i><p class="word" aria-label="Halfmoon">Halfmoon</p>
 </footer>
-<script type="module" async>
+<script type="module">
 for (const r of document.querySelectorAll('.c-fword')) {
   const w = r.querySelector('.word'), name = w.textContent.trim(); w.setAttribute('role', 'img'); w.style.setProperty('--n', name.length); w.innerHTML = [...name].map((ch, i) => `<span aria-hidden="true" style="--i:${i}">${ch}</span>`).join('');
   /* Any name, any typeface: as large as the page is wide. */

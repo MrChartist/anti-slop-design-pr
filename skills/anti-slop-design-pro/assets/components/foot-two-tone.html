@@ -32,7 +32,7 @@ scene: two flat fields of colour with one soft edge between them
   <div class="foot"><a href="tel:01632960134">01632 960 134</a><a href="#/people">Who we are</a><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a><span></span></div>
   <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
 </footer>
-<script type="module" async>
+<script type="module">
 for (const s of document.querySelectorAll('.c-foot-two-tone')) {
   const $ = (q) => s.querySelector(q), field = $('.field'), sides = [$('.buyers'), $('.makers')], rooms = sides.map((e) => e.firstElementChild), words = rooms.map((e) => e.querySelector('.word')), doors = rooms.map((e) => e.querySelector('.doors')), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   let W = 0, H = 0, tall = false, at = 1, x = null, v = 0, d = 0, dv = 0, lean = 0, m = 0, raf = 0, last = 0, wide = [0, 0], high = 0;

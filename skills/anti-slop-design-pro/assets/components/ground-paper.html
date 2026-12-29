@@ -19,7 +19,7 @@ scene: a box of cut paper lit from inside; the sheets take their hue from the pa
 @media (prefers-reduced-motion:reduce){.c-gpaper *{transition:none!important}}
 </style>
 <section class="c-gpaper" aria-label="Lantern evening"><div class="say"><h2>Come when it gets dark</h2><p>Lanterns from six, by the pond</p><button type="button" aria-pressed="false"><i></i><span>Keep one for me</span></button></div></section>
-<script type="module" async>
+<script type="module">
 for (const r of document.querySelectorAll('.c-gpaper')) {
   const say = r.querySelector('.say'), b = r.querySelector('button'), N = 5; r.insertAdjacentHTML('afterbegin', Array.from({ length: N }, () => '<svg aria-hidden="true"><path fill-rule="evenodd"/></svg>').join('')); const svgs = [...r.querySelectorAll(':scope>svg')];
   b.onclick = () => { const on = b.ariaPressed !== 'true'; b.ariaPressed = String(on); b.querySelector('span').textContent = on ? 'One is yours' : 'Keep one for me'; };

@@ -483,7 +483,7 @@ main{padding:0 clamp(1.25rem,3.4vw,3.5rem)}
   <header><span>West Walks</span><span>Six people at most</span></header>
   <div class="foot"><p>Six days on foot around the peninsula, sleeping in farmhouses. Kirkjufell on the second morning, if the wind is kind.</p><a href="#/walks">See the walks</a></div>
 </div></section>
-<script type="module" async>
+<script type="module">
 // The word is a layer between the photograph and a copy of it with the sky taken out. Both layers are placed from the same two numbers.
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 // A headline this size depends on the typeface, so it is measured, not guessed.
@@ -1406,7 +1406,7 @@ for (const s of document.querySelectorAll('.c-book')) {
   <h4>Vincent</h4><div class="who"><img src="../skills/anti-slop-design-pro/assets/pictures/vincent.webp" alt="Van Gogh's self-portrait of 1887: red beard, green eyes, a coat made of small strokes" width="1220" height="1500"></div>
   <div class="foot"><p>He had no money for a model, so he sat for himself. Paris, 1887, oil on board.</p><ul aria-label="Evenings with places left"><li><a href="#/thu"><b>14</b>Thu 19:00</a></li><li><a href="#/fri"><b>15</b>Fri 19:00</a></li><li><a href="#/sun"><b>17</b>Sun 11:00</a></li></ul></div>
 </section>
-<script type="module" async>
+<script type="module">
 for (const s of document.querySelectorAll('.c-name')) {
   const h = s.querySelector('h4'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   /* As wide as the wall, whatever the typeface, measured once */
@@ -1961,7 +1961,7 @@ for (const s of document.querySelectorAll('.c-hero-kitchen')) {
   <div class="glass" role="application" tabindex="0" aria-label="A magnifying glass on the picture. Arrow keys push it."><canvas aria-hidden="true"></canvas></div>
   <div class="foot"><p>From up here it is a grey hill. Push the glass about, then come and stand in it.</p><a class="go" href="#/walk">Walk it this Sunday</a></div>
 </section>
-<script type="module" async>
+<script type="module">
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-hero-lens-word')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const glass = s.querySelector('.glass'), cv = s.querySelector('canvas'), g = cv.getContext('2d'), pic = s.querySelector('img'), h = s.querySelector('h2'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let W, H, R, D, scene, x, y, vx = 0, vy = 0, held, goal, due = 0, last = 0, seen;
@@ -2050,7 +2050,7 @@ for (const s of document.querySelectorAll('.c-hero-ticker-depth')) {
   <h2>Clear</h2>
   <div class="foot"><p>Glass so clean you only find it by its edges. Ground here, to your own two eyes.</p><button type="button" class="hush" aria-pressed="false" aria-label="Hold the picture still"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M8.6 5.4v13.2M15.4 5.4v13.2" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path class="b" d="M8.4 5.9v12.2c0 .8.8 1.3 1.5.9l9.8-6.1c.7-.4.7-1.4 0-1.8L9.900 5c-.7-.4-1.500.1-1.500.9z"/></svg></button><a class="go" href="#/test">Have your eyes tested</a></div>
 </section>
-<script type="module" async>
+<script type="module">
 /* The letters as a surface: how far each point is from the edge gives a rounded shoulder, its slope bends the picture. */
 const FRAG = `precision highp float;uniform sampler2D i,m,s;uniform vec2 R,P,O,Z,F,L;uniform float t,b;varying vec2 v;
 vec3 pic(vec2 p){float k=max(R.x/P.x,R.y/P.y)*1.12;vec2 s=P*k,q=p+(s-R)*(F+vec2(sin(t*.16)*.12,sin(t*.21+1.)*.09));return texture2D(i,clamp(q/s,.002,.998)).rgb;}
@@ -2635,7 +2635,7 @@ for (const s of document.querySelectorAll('.c-hero-bubbles')) (async () => { if 
   <div class="line" role="slider" tabindex="0" aria-label="Along the ridge" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 1180 860" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><radialGradient id="hero-horizon-line-glow"><stop stop-color="#fff"/><stop offset=".16" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><path id="hero-horizon-line-ridge" d="M-160 360S-93 361 -60 361S7 361 40 362S107 363 140 362S207 361 240 355S307 338 340 333S407 327 440 316S507 287 540 275S607 262 640 271S707 296 740 306S807 322 840 329S907 340 940 346S1007 356 1040 358S1107 358 1140 357S1207 355 1240 354S1307 354 1340 354"/></defs><text><textPath href="#hero-horizon-line-ridge">Up one side, down the other, and home by Thursday</textPath></text><circle class="lamp" r="46" fill="url(#hero-horizon-line-glow)"/></svg></div>
   <div class="foot"><ol aria-label="Days"></ol><p role="status"></p><a class="go" href="#/walk">Walk it in June</a></div>
 </section>
-<script type="module" async>
+<script type="module">
 const DAYS = [['Mon', 'Up through the wood, slowly. The hut is where the trees give up, and there is soup.'], ['Tue', 'Boots on snow by six, and the top before the sun makes it soft.'], ['Wed', 'Down the long shoulder with the view on your left the whole way.'], ['Thu', 'Meadow, road, bus. You are home for supper and your legs know it.']];
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-hero-horizon-line')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
@@ -3859,7 +3859,7 @@ for (const s of document.querySelectorAll('.c-glass-thick-set')) {
 </style>
 <section class="c-skin-press-set" aria-labelledby="skin-press-set-h"><h2 class="sr" id="skin-press-set-h">How soft it should be</h2><div class="word d" aria-hidden="true"></div><canvas aria-hidden="true"></canvas>
   <fieldset aria-label="What it is made of"><label><input type="radio" name="skin-press-set-m" value="0"><span>Rubber</span></label><label><input type="radio" name="skin-press-set-m" value="1" checked><span>Foam</span></label><label><input type="radio" name="skin-press-set-m" value="2"><span>Dough</span></label></fieldset><p role="status"></p></section>
-<script type="module" async>
+<script type="module">
 /* word, seconds until a dent is gone, how far it gives, what is said */
 const STUFF = [['Quick', .5, .75, 'Rubber is flat again in half a second. Press anywhere.'], ['Soft', 2, 1, 'Foam lets you in and needs two seconds to forget. Press anywhere.'], ['Slow', 8, 1.25, 'Dough keeps your finger for eight seconds. Write something in it.']];
 let own = 0;
@@ -3928,7 +3928,7 @@ for (const s of document.querySelectorAll('.c-skin-press-set')) (async () => { i
 <section class="c-frost-far-set" aria-labelledby="frost-far-set-h"><div class="set real"><img class="th pic hold" tabindex="0" src="../skills/anti-slop-design-pro/assets/pictures/plate-2.webp" alt="A botanical print of an orange lily"><div class="th wo d hold" tabindex="0">New</div><div class="th bu hold" tabindex="0">Take it</div></div><div class="pane" aria-hidden="true"></div>
   <h2 class="say" id="frost-far-set-h" role="status"></h2>
   <div class="far"><label><span>The print <b></b></span><input type="range" min="0" max="40" value="22" aria-label="The print, distance from the glass"></label><label><span>The word <b></b></span><input type="range" min="0" max="40" value="3" aria-label="The word, distance from the glass"></label><label><span>The button <b></b></span><input type="range" min="0" max="40" value="11" aria-label="The button, distance from the glass"></label></div></section>
-<script type="module" async>
+<script type="module">
 const NAME = ['print', 'word', 'button'];
 for (const s of document.querySelectorAll('.c-frost-far-set')) {
   const real = s.querySelector('.real'), pane = s.querySelector('.pane'), say = s.querySelector('.say'), R = [...s.querySelectorAll('input')], T = [...real.children], ghost = real.cloneNode(true); ghost.classList.remove('real'); for (const e of ghost.children) { e.removeAttribute('tabindex'); e.classList.remove('hold'); } pane.append(ghost); const G = [...ghost.children], P = T.map(() => [0, 0]); let W = 0, H = 0;
@@ -3977,7 +3977,7 @@ for (const s of document.querySelectorAll('.c-frost-far-set')) {
 <section class="c-glass-tint-set" aria-labelledby="glass-tint-set-h">
   <div class="glass pan" tabindex="0" role="group" aria-label="Glass panel, arrows move it"><h2 id="glass-tint-set-h">Two hours of sea</h2><p>No words, no music.</p><div class="row"><button class="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.200v13.600a.8.8 0 0 0 1.200.7l11-6.800a.8.8 0 0 0 0-1.400l-11-6.800A.8.8 0 0 0 8 5.200Z"/></svg></button><div class="bar"></div><b>0:00</b></div><p class="told" role="status"></p></div>
   <fieldset class="glass pick" aria-label="What is behind the glass"></fieldset></section>
-<script type="module" async>
+<script type="module">
 /* picture, its name, and nine by six average colours, three figures each */
 const V = [['../skills/anti-slop-design-pro/assets/pictures/place-8.webp', 'A white mountain under a pink sky', 'b8cb8cb8cb8cb9cb9cb9cb9cb9c87b97b97b97b98c98b97b98b98b57a57a67a68b68b78b68b67b67b246246246246246246247247247246245245135135245245235134224123123234234344345234233'], ['../skills/anti-slop-design-pro/assets/pictures/sea-2.webp', 'A pale beach with small surf', '7ab7ab7ab8ab8ab8ab8bb9bb9bb9bb9bb9bb9bb9bbabbabcaccacc8aa8aa9bb9bb9bb8bb8ba8aa8aa9aabbbbbbbbbcbbcccdcccccddddbadbadbadbacbacbbbbbaaa9a9dbadbadbadbadbadbadbadbacbb'], ['../skills/anti-slop-design-pro/assets/pictures/place-3.webp', 'A turquoise lake in a forest', '7779a86776766766664554555557766765668978877765654554455554555897bb7ab7995665555554454567ab79a7aa7ab6aa589566455678455566455565576687565565675565565675665564554554565'], ['../skills/anti-slop-design-pro/assets/pictures/city-1.webp', 'A city road at dusk', '222223345467467468367234367223233455678678678566233233222223334555766555655333233222223233333433333443333233222233333553a85963653433443122222222654332443754853853']];
 const two = (n) => String(n).padStart(2, '0'), lin = (v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, lum = (c) => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]), con = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05), mix = (a, b, k) => a.map((v, i) => v * k + b[i] * (1 - k)), hex = (c) => `rgb(${c.map(Math.round)})`;
@@ -5996,7 +5996,7 @@ for (const s of document.querySelectorAll('.c-btn-location')) {
   <button class="word" type="button" aria-expanded="false" aria-label="Swim: open the hours of the sea pool"></button><p class="hint"><span>Penny Sands sea pool</span><span>15° today</span></p>
   <div class="next" inert><img src="../skills/anti-slop-design-pro/assets/pictures/sea-1.webp" alt="Surf running up a beach, seen from straight above"><div><span><h3>In from sunrise to eight</h3><p>Free, all year. Someone watches from ten to six. Sample hours.</p></span><button class="back" type="button">Back to the sand</button></div></div>
 </div></section>
-<script type="module" async>
+<script type="module">
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-btn-big-type')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), page = $('.page'), word = $('.word'), next = $('.next'), img = next.querySelector('img'), back = $('.back'), calm = matchMedia('(prefers-reduced-motion:reduce)'); word.innerHTML = [...'Swim'].map((c) => `<b aria-hidden="true">${c}</b>`).join(''); const L = [...word.children].map((el) => ({ el, a: 0, v: 0, to: 0, q: 1, w: 0, qt: 1 })); let raf = 0, last = 0;
@@ -11674,7 +11674,7 @@ for (const s of document.querySelectorAll('.c-nav-peek')) {
   <section class="leaf" id="nav-name-2"><div><h2>Throw it, then leave it</h2><p>In September or in March, on bare ground. Do not cover it. Walk over it once.</p></div><img src="../skills/anti-slop-design-pro/assets/pictures/green-4.webp" alt="A pink coneflower against soft green"></section>
   <section class="leaf" id="nav-name-3"><div><h2>Come when it is out</h2><p>The gate is open from the last week of May until we cut it, which is up to the weather.</p></div><img src="../skills/anti-slop-design-pro/assets/pictures/green-3.webp" alt="A track through a green field to a tree in the mist"></section>
 </div></div>
-<script type="module" async>
+<script type="module">
 for (const s of document.querySelectorAll('.c-nav-name')) {
   const run = s.querySelector('.run'), nav = s.querySelector('nav'), name = s.querySelector('.name'), links = [...s.querySelectorAll('.to a')], leaves = [...s.querySelectorAll('.leaf')], calm = matchMedia('(prefers-reduced-motion:reduce)'), LONG = 320; let big = 200, w = 1, W = 0;
   const draw = () => {
@@ -18952,7 +18952,7 @@ for (const s of document.querySelectorAll('.c-head-article-glass')) {
   <div class="do"><button class="whole" type="button">Whole photograph</button><button class="keep" type="button" aria-pressed="false">Keep it</button></div>
   <div class="more"><h3>Also at work, 1942 and 1943</h3><ul><li><a href="#/duke"><img src="../skills/anti-slop-design-pro/assets/pictures/person-duke.webp" alt="A woman holds a spark plug up to the light"><span>Doris Duke<small>Spark plugs, Corpus Christi</small></span></a></li><li><a href="#/kwint"><img src="../skills/anti-slop-design-pro/assets/pictures/person-kwint.webp" alt="A woman in overalls kneels by a large tyre"><span>Angeline Kwint<small>Tires, Milwaukee</small></span></a></li><li><a href="#/lynch"><img src="../skills/anti-slop-design-pro/assets/pictures/person-lynch.webp" alt="A man with round glasses and a cap, close"><span>James Lynch<small>The roundhouse, Proviso yard</small></span></a></li></ul></div>
 </div><button class="back" type="button">Back to her page</button><span role="status" style="position:absolute;opacity:0;pointer-events:none"></span></div>
-<script type="module" async>
+<script type="module">
 for (const s of document.querySelectorAll('.c-head-person')) {
   const $ = (q) => s.querySelector(q), run = $('.run'), face = $('.face'), h = $('h2'), say = $('[role=status]'), keep = $('.keep'); let from = null;
   /* Everything the scroll does comes from one number; the name and the round piece are laid from measures, not from guesses. */
@@ -19158,7 +19158,7 @@ for (const s of document.querySelectorAll('.c-head-event')) {
   <header class="top"><div class="bar"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i></div><div class="fan" role="group" aria-label="The five"></div><h2>Five roads</h2><p class="sub">None of them the quick one</p></header>
   <ol></ol>
 </div><span role="status" style="position:absolute;opacity:0;pointer-events:none"></span></div>
-<script type="module" async>
+<script type="module">
 const ROADS = [
   ['The one that bends', '../skills/anti-slop-design-pro/assets/pictures/place-17.webp', 'A pale road winding through a brown mountain valley', 'It goes the way water would, and takes as long.'], ['The straight one', '../skills/anti-slop-design-pro/assets/pictures/place-27.webp', 'An empty road with a yellow line, straight to far mountains', 'The mountains stay the same size for an hour.'], ['The quiet one', '../skills/anti-slop-design-pro/assets/pictures/green-1.webp', 'A path of needles between tall pines in mist', 'Needles underfoot. You hear yourself stop.'], ['The white one', '../skills/anti-slop-design-pro/assets/pictures/place-18.webp', 'A snowed-over road between frosted trees', 'Somebody went first, this morning. Follow them.'], ['The short one', '../skills/anti-slop-design-pro/assets/pictures/city-5.webp', 'A cobbled lane between red brick houses', 'Forty doors long, and every stone a different height.'],
 ];
@@ -19698,7 +19698,7 @@ for (const r of document.querySelectorAll('.c-minutes')) {
   <a class="num" href="tel:01632960114" aria-label="Call 01632 960 114"><span>01632</span><span>960</span><span>114</span></a>
   <div class="foot"><div><h3></h3><p></p></div><button class="copy">Copy the number</button><form hidden><label>Your number<input type="tel" autocomplete="tel" required minlength="6"></label><button class="go">Ring me first</button></form></div>
 </div>
-<script type="module" async>
+<script type="module">
 for (const r of document.querySelectorAll('.c-phone')) {
   const $ = (s) => r.querySelector(s), hours = r.dataset.open.split('|').map((x) => x && x.split('-').map(Number)), who = r.dataset.who.split('|'), h = $('h3'), p = $('p'), copy = $('.copy'), lang = document.documentElement.lang || undefined, at = (n) => `${n}:00`;
   let asked = false;
@@ -25111,7 +25111,7 @@ for (const s of document.querySelectorAll('.c-card-invite')) {
 <section class="c-card-note" aria-label="Notes for the cabin"><div class="s"><div class="b">
   <div class="n w"><textarea rows="1" maxlength="240" aria-label="A new note" placeholder="Write it down before the boat leaves"></textarea><div class="r"><fieldset><legend>Colour</legend></fieldset><button class="pin" type="button" aria-pressed="false" aria-label="Pin it"></button><button class="keep" type="button" disabled>Keep it</button></div></div>
 </div><span class="sr" role="status"></span></div></section>
-<script type="module" async>
+<script type="module">
 const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4h7M9.5 4v6L7 13.5h10L14.5 10V4M12 13.5V20"/></svg>', HUES = [[88, 'Butter'], [155, 'Mint'], [232, 'Sky'], [12, 'Rose']];
 for (const s of document.querySelectorAll('.c-card-note')) {
   const $ = (q) => s.querySelector(q), b = $('.b'), w = $('.w'), t = $('textarea'), keep = $('.keep'), wp = $('.w .pin'), sr = $('.sr'); wp.innerHTML = PIN; let hue = 88;
@@ -29342,7 +29342,7 @@ for (const r of document.querySelectorAll('.c-foot .reach')) {
     <ul aria-label="Also"><li><a href="#/paper">Which paper?</a></li><li><a href="#/privacy">Privacy</a></li></ul></div>
   <i class="moon" aria-hidden="true"></i><p class="word" aria-label="Halfmoon">Halfmoon</p>
 </footer>
-<script type="module" async>
+<script type="module">
 for (const r of document.querySelectorAll('.c-fword')) {
   const w = r.querySelector('.word'), name = w.textContent.trim(); w.setAttribute('role', 'img'); w.style.setProperty('--n', name.length); w.innerHTML = [...name].map((ch, i) => `<span aria-hidden="true" style="--i:${i}">${ch}</span>`).join('');
   /* Any name, any typeface: as large as the page is wide. */
@@ -30685,7 +30685,7 @@ for (const s of document.querySelectorAll('.c-foot-get-app')) {
   <div class="foot"><a href="tel:01632960134">01632 960 134</a><a href="#/people">Who we are</a><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a><span></span></div>
   <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
 </footer>
-<script type="module" async>
+<script type="module">
 for (const s of document.querySelectorAll('.c-foot-two-tone')) {
   const $ = (q) => s.querySelector(q), field = $('.field'), sides = [$('.buyers'), $('.makers')], rooms = sides.map((e) => e.firstElementChild), words = rooms.map((e) => e.querySelector('.word')), doors = rooms.map((e) => e.querySelector('.doors')), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   let W = 0, H = 0, tall = false, at = 1, x = null, v = 0, d = 0, dv = 0, lean = 0, m = 0, raf = 0, last = 0, wide = [0, 0], high = 0;
@@ -31064,7 +31064,7 @@ for (const r of document.querySelectorAll('.c-gdots')) {
 @container (max-width:34rem){.c-gcontour h2{font-size:15cqi}.c-gcontour .say{max-width:100%;align-self:start}.c-gcontour p{font-size:var(--text-2)}}
 </style>
 <section class="c-gcontour" aria-label="Walks above the tree line"><svg aria-hidden="true"></svg><div class="say"><h2>Go up before noon</h2><p>Every step is ten metres. Where they stand close it is steep; where there are none, sit down.</p><button type="button">Another valley</button></div></section>
-<script type="module" async>
+<script type="module">
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const r of document.querySelectorAll('.c-gcontour')) (async () => { if (!r.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (r.clientWidth) { o.disconnect(); go(); } }).observe(r));
   const svg = r.querySelector('svg'), say = r.querySelector('.say'); let seed = 11;
@@ -31128,7 +31128,7 @@ for (const r of document.querySelectorAll('.c-gcloth')) r.addEventListener('chan
 @media (prefers-reduced-motion:reduce){.c-gpaper *{transition:none!important}}
 </style>
 <section class="c-gpaper" aria-label="Lantern evening"><div class="say"><h2>Come when it gets dark</h2><p>Lanterns from six, by the pond</p><button type="button" aria-pressed="false"><i></i><span>Keep one for me</span></button></div></section>
-<script type="module" async>
+<script type="module">
 for (const r of document.querySelectorAll('.c-gpaper')) {
   const say = r.querySelector('.say'), b = r.querySelector('button'), N = 5; r.insertAdjacentHTML('afterbegin', Array.from({ length: N }, () => '<svg aria-hidden="true"><path fill-rule="evenodd"/></svg>').join('')); const svgs = [...r.querySelectorAll(':scope>svg')];
   b.onclick = () => { const on = b.ariaPressed !== 'true'; b.ariaPressed = String(on); b.querySelector('span').textContent = on ? 'One is yours' : 'Keep one for me'; };
@@ -31171,7 +31171,7 @@ for (const r of document.querySelectorAll('.c-gpaper')) {
 @media (prefers-reduced-motion:reduce){.c-ggraph *{transition:none!important;animation:none!important}}
 </style>
 <section class="c-ggraph" aria-label="Cut to size"><div class="in"><h2 contenteditable="plaintext-only" role="textbox" aria-label="Words to measure" spellcheck="false">Shelf, oak</h2><p>One small square is a centimetre. Pull the end of the shelf, or type over the words.</p><div class="bench"><div class="plank"></div><div class="pot"><img src="../skills/anti-slop-design-pro/assets/pictures/thing-2.webp" width="560" height="380" alt="A yellow teapot with a painted bay, standing on the shelf"></div><span class="long" aria-hidden="true"><b></b></span><button type="button" class="grip" role="slider" aria-label="Length of the shelf" aria-valuemin="24" aria-valuenow="112"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></button></div></div><span class="w" aria-hidden="true"><b></b></span><span role="status" class="say"></span></section>
-<script type="module" async>
+<script type="module">
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const r of document.querySelectorAll('.c-ggraph')) (async () => { if (!r.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (r.clientWidth) { o.disconnect(); go(); } }).observe(r));
   const h = r.querySelector('h2'), [w, say] = r.querySelectorAll(':scope>span'), grip = r.querySelector('.grip'), long = r.querySelector('.long b'), bench = r.querySelector('.bench'); let t, raf, cm = 112, held; if (h.contentEditable !== 'plaintext-only') h.contentEditable = 'true';
@@ -31239,7 +31239,7 @@ for (const r of document.querySelectorAll('.c-gsky')) {
 @media (prefers-reduced-motion:reduce){.c-gletters *{animation:none!important;transition:none!important}}
 </style>
 <section class="c-gletters" data-word="HEY" aria-label="Radio Hey"><div class="all" aria-hidden="true"></div><div class="say"><h2>We are listening</h2><p>Radio Hey, every night from ten</p><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6"/><path d="M9.500 5v14"/><path d="M15 8v8"/><path d="M20 10.500v3"/></svg><span>Wake me at ten</span></button></div></section>
-<script type="module" async>
+<script type="module">
 for (const r of document.querySelectorAll('.c-gletters')) {
   const all = r.querySelector('.all'), say = r.querySelector('.say'), word = [...r.dataset.word], calm = matchMedia('(prefers-reduced-motion:reduce)'); let L = [], px, py, on = false, gone = 0, was = 0;
   const put = (o) => { o.e.style.transform = `translate(${o.x}px,${o.y}px) rotate(${o.a.toFixed(2)}deg)`; const g = o.g.toFixed(2); if (g !== o.was) o.e.style.setProperty('--o', o.was = g); };
@@ -32027,7 +32027,7 @@ for (const s of document.querySelectorAll('.c-ground-paper-light')) {
 @media (prefers-reduced-motion:reduce){.c-ground-lines-field button{display:none}}
 </style>
 <section class="c-ground-lines-field" aria-label="A line of your own"><canvas aria-hidden="true"></canvas><div class="in"><h2 contenteditable="plaintext-only" role="textbox" aria-label="Your words" spellcheck="false">Make room</h2><div class="ft"><p>Type your own words.</p><button type="button" aria-pressed="false" aria-label="Hold the lines still"><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5l10 6.5-10 6.5z"/></svg></button></div></div></section>
-<script type="module" async>
+<script type="module">
 for (const s of document.querySelectorAll('.c-ground-lines-field')) {
   const cv = s.querySelector('canvas'), c = cv.getContext('2d'), h = s.querySelector('h2'), hold = s.querySelector('button'), calm = matchMedia('(prefers-reduced-motion:reduce)'), GAP = 15, DX = 7; let W = 0, H = 0, N = 0, d = 1, t = 0, last = 0, raf = 0, seen = true, stop = false, cy = 0, T = [], B = [], Tw = [], Bw = [], line = '#fff'; const P = { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, tx: 0, ty: 0, tr: 0 };
   /* How far the words reach up and down from their middle, at each step across: measured from the letters' own lines, then softened. */
@@ -38739,7 +38739,7 @@ for (const r of document.querySelectorAll('.c-clock-sand')) {
 @media (prefers-reduced-motion:reduce){.c-clock-shadow button{transition:none}}
 </style>
 <section class="c-clock-shadow" data-lat="48" aria-label="Clock with a real shadow"><svg aria-hidden="true"><path/></svg><time role="timer"><span class="n"><i class="soft"></i><i class="core"></i><b></b><s></s></span><span class="n dots"><i class="soft"></i><i class="core"></i><b></b><s></s></span><span class="n"><i class="soft"></i><i class="core"></i><b></b><s></s></span></time><p></p><div class="sun" role="slider" tabindex="0" aria-label="Sun" aria-valuemin="0" aria-valuemax="1439"></div><button type="button" hidden>Now</button></section>
-<script type="module" async>
+<script type="module">
 // You look south, so the sun stands before you: mornings on the left. Set data-lat to where the page is; the clock hour stands in for solar time.
 const D = Math.PI / 180, two = (n) => String(n).padStart(2, '0'), name = (m) => `${two(Math.floor(m / 60))}:${two(Math.floor(m % 60))}`, WAYS = ['south', 'south-west', 'west', 'north-west', 'north', 'north-east', 'east', 'south-east'], calm = matchMedia('(prefers-reduced-motion:reduce)');
 /* It waits until it has a size, so it may start in a closed tab or window. */
@@ -40268,7 +40268,7 @@ for (const [n, s] of [...document.querySelectorAll('.c-soc-og')].entries()) {
   <form><label>Message<textarea rows="2" maxlength="60">Come and see the rings</textarea></label><label class="x">When and where<textarea rows="2" maxlength="70">Friday, from half past nine
 The dome on Kerk hill</textarea></label><label class="cov"><input type="checkbox" role="switch">What apps lay over the tall one</label></form>
 </div></section>
-<script type="module" async>
+<script type="module">
 for (const s of document.querySelectorAll('.c-soc-sizes')) {
   const [head, line] = s.querySelectorAll('textarea'), cards = [...s.querySelectorAll('.card')];
   // Long words get smaller in each card by themselves, until they fit in the room that card has for them.
@@ -40981,7 +40981,7 @@ for (const s of document.querySelectorAll('.c-soc-grid')) {
   <h2 class="w" tabindex="0" role="slider" aria-label="The words, move them with the arrows" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0">Gone walking, back by dark</h2>
   <div class="dock"><p role="status"></p><div class="row"><input aria-label="Your words" value="Gone walking, back by dark" maxlength="48" autocomplete="off"><button class="s calm" type="button" aria-label="Back to the calmest place">Calmest</button><button class="s see" type="button" aria-pressed="false" aria-label="Show why">Why</button></div></div>
 </div></section>
-<script type="module" async>
+<script type="module">
 const SHOTS = [['../skills/anti-slop-design-pro/assets/pictures/place-6.webp', 'someone walking up a dune under a pale sky'], ['../skills/anti-slop-design-pro/assets/pictures/place-21.webp', 'roofs and fields under a red evening sky'], ['../skills/anti-slop-design-pro/assets/pictures/sea-4.webp', 'small fish among tall weed']], GW = 96;
 for (const s of document.querySelectorAll('.c-soc-word-picture')) {
   const $ = (q) => s.querySelector(q), inn = $('.in'), w = $('.w'), map = $('canvas'), say = $('[role=status]'), field = $('input'), see = $('.see'), row = $('.row'), quiet = matchMedia('(prefers-reduced-motion:reduce)');
@@ -41051,7 +41051,7 @@ for (const s of document.querySelectorAll('.c-soc-word-picture')) {
     <div class="row"><button class="me" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.100A4.200 4.200 0 0 1 12 7.300a4.200 4.200 0 0 1 7.500 2.600C19.500 15.400 12 20 12 20Z"/></svg><span>So do I</span></button><button class="re" type="button">See it turn again</button></div></div>
   <p class="sr" role="status"></p>
 </div></section>
-<script type="module" async>
+<script type="module">
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-soc-milestone')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), inn = $('.in'), cv = $('canvas'), c = cv.getContext('2d'), big = $('h2'), me = $('.me'), sum = $('small'), num = $('.n'), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)'), COUNT = 1000, TOP = 10000;
@@ -41130,7 +41130,7 @@ for (const s of document.querySelectorAll('.c-soc-milestone')) (async () => { if
   <div class="side"><div class="room"><figure class="card" style="margin:0"><img src="../skills/anti-slop-design-pro/assets/pictures/place-25.webp" alt="Ripe wheat against a low sun"><blockquote></blockquote><small>From “The field before rain”</small></figure></div>
     <div class="act"><fieldset><legend>Shape of the card</legend><label style="--w:24px;--h:14px"><input type="radio" name="soc-pull-quote" value="1.6" aria-label="Wide"><i></i></label><label style="--w:18px;--h:18px"><input type="radio" name="soc-pull-quote" value="1" aria-label="Square"><i></i></label><label style="--w:14px;--h:22px"><input type="radio" name="soc-pull-quote" value=".68" aria-label="Tall" checked><i></i></label></fieldset><button class="save" type="button">Save the picture</button><p role="status">Choose any words in the text.</p></div></div>
 </div></section>
-<script type="module" async>
+<script type="module">
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-soc-pull-quote')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), inn = $('.in'), text = $('.text'), t = $('.t'), node = t.firstChild, chip = $('.chip'), card = $('.card'), room = $('.room'), q = $('blockquote'), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)'), all = node.data; let from = 0, to = 0, pick = null, wasAt = -1, busy = false;
@@ -43509,7 +43509,7 @@ float c=exp(-r*r*(6.-v*3.4))*(.24+v*.72),f=m(q*2.4+vec2(t*.3,-t*.21));vec3 col=a
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="chat-margin-lead" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.7"/></filter></svg>
   <div class="sheet"><div class="text"><h2 id="chat-margin-h">Note for the stairs</h2><p class="body"></p></div><ol class="notes" aria-label="Notes in the margin"></ol><svg class="lines" aria-hidden="true"></svg><i class="pencil"></i><p class="foot" role="status"></p></div>
 </section>
-<script type="module" async>
+<script type="module">
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-chat-margin')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   // A string is left alone; a list is [what stands there, what the pencil suggests, why]
@@ -50664,7 +50664,7 @@ for (const s of document.querySelectorAll('.c-move-stack-deck')) {
   <canvas aria-hidden="true"></canvas>
   <div class="in"><h2 id="move-ink-spread-h">Which ink for the tide tables?</h2><div class="low"><p role="status">Printed in harbour blue. Press the paper to try the next one.</p><div class="set" role="group" aria-label="Inks"></div></div></div>
 </section>
-<script type="module" async>
+<script type="module">
 // name, the sheet covered with it, what is printed on it: lightness, chroma, hue
 const INKS = [['Bare paper', [.945, .02, 92], [.3, .08, 258]], ['Madder', [.5, .175, 27], [.95, .035, 82]], ['Indigo', [.31, .115, 266], [.92, .055, 205]], ['Moss', [.43, .085, 148], [.94, .075, 112]], ['Marigold', [.82, .15, 78], [.29, .075, 38]]];
 const FRAG = `precision highp float;uniform vec2 z;uniform float q;uniform sampler2D m;uniform vec3 bg,bi,g[4],k[4];uniform vec3 a[4];
@@ -50862,7 +50862,7 @@ for (const s of document.querySelectorAll('.c-move-assemble-scroll')) {
   <button class="str" type="button" aria-label="Pluck the A string"></button><button class="str" type="button" aria-label="Pluck the D string"></button><button class="str" type="button" aria-label="Pluck the G string"></button>
   <div class="low"><p role="status">Room 4, the instrument makers. Hands are welcome.</p><button class="k" type="button" aria-pressed="false">Sound</button></div>
 </section>
-<script type="module" async>
+<script type="module">
 const NS = 'http://www.w3.org/2000/svg', N = 72, NOTE = [['A', 440, 2.4], ['D', 293.66, 3.4], ['G', 196, 4.6]];
 for (const s of document.querySelectorAll('.c-move-elastic-line')) {
   const $ = (q) => s.querySelector(q), wire = $('.wire'), say = $('p'), key = $('.k'), calm = matchMedia('(prefers-reduced-motion:reduce)'), cl = (x, a, b) => Math.max(a, Math.min(b, x)); let W = 0, H = 0, held = null, air, last0;
@@ -50980,7 +50980,7 @@ for (const s of document.querySelectorAll('.c-move-shadow-day')) {
   <i class="bar"></i>
   <div class="door"><div class="top"><h2 id="move-magnet-words-h">Say it on the door</h2><button class="k" type="button">Suggest one</button></div><p class="low" role="status"></p></div>
 </section>
-<script type="module" async>
+<script type="module">
 const WORDS = 'the milk quiet we again moon dance sorry please in ate more love the kitchen I dog out you is buy tonight and'.split(' '), SAY = ['please buy more milk', 'the dog ate the moon again', 'we dance in the kitchen tonight', 'sorry the milk is out', 'you and I love the quiet kitchen', 'the moon is out again'];
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-move-magnet-words')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
@@ -51048,7 +51048,7 @@ for (const s of document.querySelectorAll('.c-move-magnet-words')) (async () => 
   <div class="then" role="group" aria-label="The walk"><h3 tabindex="-1">Bring a coat.</h3><p>The spray reaches the path long before you do. Go in the evening: the buses have left and the sun comes in from the side.</p></div>
   <button type="button" class="orb" aria-label="Back into the letter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
 </section>
-<script type="module" async>
+<script type="module">
 const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
 const AT = .787, SIZE = [1280, 860]; // where the water stands across the picture, and the picture's own size
 for (const s of document.querySelectorAll('.c-move-word-to-picture')) {
@@ -52352,7 +52352,7 @@ for (const s of document.querySelectorAll('.c-tiny-copy-code')) {
   <article data-n="bus"><button type="button" class="face" aria-expanded="false"><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="13.500"/><path class="hand" d="M19 19V9.500"/><path d="M19 19h5.500"/></svg><span></span></button><div class="in"><p></p><button type="button"></button></div></article>
   <article data-n="door"><button type="button" class="face" aria-expanded="false"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M5.500 32.500h27M10.500 32.500V7.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v25"/><path class="leaf" d="M11.500 6h15.500v26.500H11.500z"/></svg><span></span></button><div class="in"><p></p><button type="button"></button></div></article>
 </section>
-<script type="module" async>
+<script type="module">
 const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
 for (const s of document.querySelectorAll('.c-tiny-living-chips')) {
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, start = Date.now(), chips = [...s.querySelectorAll('article')].map((e) => ({ e, n: e.dataset.n, face: e.querySelector('.face'), tag: e.querySelector('.face span'), p: e.querySelector('.in p'), b: e.querySelector('.in button'), at: null, v: [0, 0, 0, 0], to: [0, 0, 0, 0] })), it = Object.fromEntries(chips.map((c) => [c.n, c])); let open = null, save = false, told = false, call = false, shut = false;
@@ -53361,7 +53361,7 @@ for (const s of document.querySelectorAll('.c-page-back')) {
   <section class="tank"><img src="../skills/anti-slop-design-pro/assets/pictures/sea-4.webp" alt="A great school of small silver fish turning in a kelp forest, light falling from above"><canvas tabindex="0" role="img" aria-label="Steamed glass in front of the tank. Arrow keys wipe it."></canvas><h1><span>Please wipe</span> <span>the glass</span></h1><div class="hand"></div><div class="own">The Sea Rooms</div><p class="seen"></p><button class="all" type="button">Wipe it all</button></section>
   <section class="floor" aria-labelledby="page-soon-day"><img src="../skills/anti-slop-design-pro/assets/pictures/sea-4.webp" alt=""><h2 id="page-soon-day"></h2><p></p><form novalidate><label for="page-soon-mail">We write once, the day before</label><div class="put"><input id="page-soon-mail" type="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="page-soon-said"><button>Write to me</button></div><p id="page-soon-said" role="status"></p></form><small>A made-up aquarium, to show the page.</small></section>
 </div>
-<script type="module" async>
+<script type="module">
 // The day it opens: data-opens="2027-03-06T10:00" on the root. Without it the sample takes the next sixth of March.
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-page-soon')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));

@@ -46,7 +46,7 @@ scene: a photograph, a word and a button behind one pane; blur grows evenly with
 <section class="c-frost-far-set" aria-labelledby="frost-far-set-h"><div class="set real"><img class="th pic hold" tabindex="0" src="pictures/plate-2.webp" alt="A botanical print of an orange lily"><div class="th wo d hold" tabindex="0">New</div><div class="th bu hold" tabindex="0">Take it</div></div><div class="pane" aria-hidden="true"></div>
   <h2 class="say" id="frost-far-set-h" role="status"></h2>
   <div class="far"><label><span>The print <b></b></span><input type="range" min="0" max="40" value="22" aria-label="The print, distance from the glass"></label><label><span>The word <b></b></span><input type="range" min="0" max="40" value="3" aria-label="The word, distance from the glass"></label><label><span>The button <b></b></span><input type="range" min="0" max="40" value="11" aria-label="The button, distance from the glass"></label></div></section>
-<script type="module" async>
+<script type="module">
 const NAME = ['print', 'word', 'button'];
 for (const s of document.querySelectorAll('.c-frost-far-set')) {
   const real = s.querySelector('.real'), pane = s.querySelector('.pane'), say = s.querySelector('.say'), R = [...s.querySelectorAll('input')], T = [...real.children], ghost = real.cloneNode(true); ghost.classList.remove('real'); for (const e of ghost.children) { e.removeAttribute('tabindex'); e.classList.remove('hold'); } pane.append(ghost); const G = [...ghost.children], P = T.map(() => [0, 0]); let W = 0, H = 0;

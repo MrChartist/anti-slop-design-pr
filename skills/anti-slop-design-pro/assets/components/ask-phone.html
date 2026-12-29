@@ -32,7 +32,7 @@ keys: the number is one link that calls; the next button copies it; after hours 
   <a class="num" href="tel:01632960114" aria-label="Call 01632 960 114"><span>01632</span><span>960</span><span>114</span></a>
   <div class="foot"><div><h3></h3><p></p></div><button class="copy">Copy the number</button><form hidden><label>Your number<input type="tel" autocomplete="tel" required minlength="6"></label><button class="go">Ring me first</button></form></div>
 </div>
-<script type="module" async>
+<script type="module">
 for (const r of document.querySelectorAll('.c-phone')) {
   const $ = (s) => r.querySelector(s), hours = r.dataset.open.split('|').map((x) => x && x.split('-').map(Number)), who = r.dataset.who.split('|'), h = $('h3'), p = $('p'), copy = $('.copy'), lang = document.documentElement.lang || undefined, at = (n) => `${n}:00`;
   let asked = false;
