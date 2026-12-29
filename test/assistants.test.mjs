@@ -14,7 +14,7 @@ const CLI = fileURLToPath(new URL('../skills/anti-slop-design-pro/scripts/cli.mj
 const HOOKED = ASSISTANTS.filter((a) => a.hook), made = []; test.afterEach(() => { for (const d of made.splice(0)) rmSync(d, { recursive: true, force: true }); });
 const folder = (files = {}) => { const d = mkdtempSync(join(tmpdir(), 'antislop-for-')); made.push(d); for (const [f, t] of Object.entries(files)) { mkdirSync(dirname(join(d, f)), { recursive: true }); writeFileSync(join(d, f), typeof t === 'string' ? t : JSON.stringify(t, null, 2)); } return d; };
 const read = (d, f) => readFileSync(join(d, f), 'utf8'), json = (d, f) => JSON.parse(read(d, f)), dig = (v, at) => at.reduce((o, k) => o?.[k], v);
-const all = (d, at = '') => readdirSync(join(d, at)).flatMap((n) => { const p = join(at, n); return statSync(join(d, p)).isDirectory() ? all(d, p) : [p]; }).sort();
+const all = (d, at = '') => readdirSync(join(d, at)).flatMap((n) => { const p = join(at, n); return statSync(join(d, p)).isDirectory() ? all(d, p) : [p.replaceAll('\\', '/')]; }).sort();
 const snapshot = (d) => Object.fromEntries(all(d).filter((f) => !f.includes(`${NAME}/assets/`)).map((f) => [f, read(d, f)]));
 const cli = (cwd, ...args) => spawnSync(process.execPath, [CLI, ...args], { cwd, encoding: 'utf8' });
 

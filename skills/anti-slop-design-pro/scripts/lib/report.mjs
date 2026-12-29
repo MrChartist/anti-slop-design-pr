@@ -10,9 +10,8 @@ import { verdict } from './verdict.mjs';
 export function onlyNew(r, base, config, cwd = process.cwd()) {
   const git = (...a) => execFileSync('git', a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64e6 });
   let from; try { from = git('merge-base', 'HEAD', base).trim(); } catch { try { from = git('rev-parse', '--verify', `${base}^{commit}`).trim(); } catch { throw new Error(`git does not know "${base}" here. In a workflow, check out with fetch-depth: 0.`); } }
-  const root = git('rev-parse', '--show-toplevel').trim();
   const results = r.results.map((x) => {
-    let was = ''; try { was = git('show', `${from}:${relative(root, resolve(cwd, x.file)).replaceAll('\\', '/')}`); } catch { return x; } // a new file: all of it is new
+    let was = ''; try { was = git('show', `${from}:./${relative(cwd, resolve(cwd, x.file)).replaceAll('\\', '/')}`); } catch { return x; } // a new file: all of it is new
     const old = Object.fromEntries(lintSource(was, x.file, { config }).map((f) => [f.id, f.count || 1]));
     // The finding names the first place it occurs; the reader wants the place this change made.
     const now = readFileSync(resolve(cwd, x.file), 'utf8').split('\n'), added = []; try { for (const m of git('diff', '-U0', from, '--', resolve(cwd, x.file)).matchAll(/^@@ -\S+ \+(\d+)(?:,(\d+))? @@/gm)) for (let i = 0; i < Number(m[2] ?? 1); i++) added.push(Number(m[1]) + i); } catch { /* the first place will do */ }

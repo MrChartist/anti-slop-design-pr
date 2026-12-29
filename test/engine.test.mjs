@@ -81,7 +81,7 @@ test('pins are obeyed and bad input explains itself', () => {
 
 test('command line: exit codes, init and log', () => {
   const run = (args, cwd) => spawnSync(process.execPath, [CLI, ...args], { cwd, encoding: 'utf8' }); const dir = mkdtempSync(join(tmpdir(), 'antislop-test-'));
-  assert.equal(run(['lint', fx('clean').pathname], dir).status, 0); assert.equal(run(['lint', fx('default').pathname], dir).status, 1); assert.equal(run(['lint', 'nothing-here'], dir).status, 2); assert.equal(run(['wat'], dir).status, 2); assert.equal(run([], dir).status, 0);
+  assert.equal(run(['lint', fileURLToPath(fx('clean'))], dir).status, 0); assert.equal(run(['lint', fileURLToPath(fx('default'))], dir).status, 1); assert.equal(run(['lint', 'nothing-here'], dir).status, 2); assert.equal(run(['wat'], dir).status, 2); assert.equal(run([], dir).status, 0);
   writeFileSync(join(dir, 'AGENTS.md'), '# Ours\n\nKeep this line.\n'); assert.equal(run(['init', '--parts', 'skill,agents,cursor,ci,config'], dir).status, 0); run(['init'], dir);
   const agents = readFileSync(join(dir, 'AGENTS.md'), 'utf8'); assert.match(agents, /Keep this line/); assert.equal(agents.split('anti-slop-design-pro:start').length, 2, 'added once');
   for (const f of ['.claude/skills/anti-slop-design-pro/SKILL.md', '.cursor/rules/anti-slop-design-pro.mdc', '.github/workflows/anti-slop.yml', 'antislop.json']) assert.ok(existsSync(join(dir, f)), f);
@@ -93,9 +93,9 @@ test('command line: exit codes, init and log', () => {
 
 test('the hook speaks only when needed', () => {
   const hook = (file) => spawnSync(process.execPath, [fileURLToPath(new URL('../hooks/after-edit.mjs', import.meta.url))], { input: JSON.stringify({ tool_input: { file_path: file }, cwd: tmpdir() }), encoding: 'utf8' });
-  assert.equal(hook(fx('clean').pathname).stdout, ''); const r = hook(fx('costume').pathname); assert.equal(r.status, 0); assert.match(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, /costume \d+\/7/); assert.equal(hook('/nowhere.html').status, 0);
+  assert.equal(hook(fileURLToPath(fx('clean'))).stdout, ''); const r = hook(fileURLToPath(fx('costume'))); assert.equal(r.status, 0); assert.match(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, /costume \d+\/7/); assert.equal(hook('/nowhere.html').status, 0);
   const codex = (command) => spawnSync(process.execPath, [fileURLToPath(new URL('../hooks/after-edit.mjs', import.meta.url))], { input: JSON.stringify({ tool_name: 'apply_patch', tool_input: { command }, cwd: fileURLToPath(new URL('./fixtures', import.meta.url)) }), encoding: 'utf8' });
-  const page = fx('costume').pathname.split('/').pop(); assert.match(JSON.parse(codex(`*** Begin Patch\n*** Update File: ${page}\n@@\n-a\n+b\n*** End Patch`).stdout).hookSpecificOutput.additionalContext, /costume \d+\/7/, 'Codex sends a patch, not a file name'); assert.equal(codex('*** Begin Patch\n*** Delete File: gone.html\n*** End Patch').stdout, '');
+  const page = fileURLToPath(fx('costume')).split('/').pop(); assert.match(JSON.parse(codex(`*** Begin Patch\n*** Update File: ${page}\n@@\n-a\n+b\n*** End Patch`).stdout).hookSpecificOutput.additionalContext, /costume \d+\/7/, 'Codex sends a patch, not a file name'); assert.equal(codex('*** Begin Patch\n*** Delete File: gone.html\n*** End Patch').stdout, '');
 });
 test('a focus ring drawn on a part or a neighbour counts', () => {
   const ids = (css) => lintSource(`<!doctype html><html lang="en"><title>t</title><style>${css}</style><h1>Orders</h1>`, 'x.html').map((f) => f.id);

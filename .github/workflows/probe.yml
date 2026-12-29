@@ -14,6 +14,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: npm ci
-      - run: npm i --no-save playwright && npx playwright install chromium
+      - run: npm i -D playwright && npx playwright install chromium
       - run: node --test --test-force-exit --test-reporter=spec --test-timeout=60000 ${{ matrix.files }}
         shell: bash

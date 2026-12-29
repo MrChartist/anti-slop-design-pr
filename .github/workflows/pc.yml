@@ -22,9 +22,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os: [windows-latest, ubuntu-latest, macos-latest]
         node: [22, 24]
+        exclude: [{ os: ubuntu-latest, node: 24 }, { os: macos-latest, node: 22 }]
     runs-on: ${{ matrix.os }}
+    # GitHub often has no Mac free, so a Mac reports what it finds but nobody waits for it to say yes.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -38,6 +41,7 @@ jobs:
           ON_PURPOSE_TAR: https://github.com/${{ github.repository }}/archive/kit-next.tar.gz
   out:
     needs: pc
+    if: ${{ !cancelled() && needs.pc.result != 'failure' }}
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
