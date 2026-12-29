@@ -10,7 +10,8 @@ scene: a sky and a field, worked out from the place and the minute
 <style>
 .c-foot-horizon{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;display:grid;grid-template-rows:auto 1fr auto auto;min-height:36rem;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:#fff;background:#0a1020;font-family:var(--font-body)}
 .c-foot-horizon canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
-.c-foot-horizon .top{padding:clamp(26px,4.6cqi,52px) clamp(20px,4.6cqi,52px) 0;pointer-events:none}
+.c-foot-horizon .top::before{content:"";position:absolute;z-index:-1;inset:0 0 -60px;background:linear-gradient(rgb(8 30 78/.54),rgb(8 30 78/.56) 66%,#0000)}
+.c-foot-horizon .top{position:relative;padding:clamp(26px,4.6cqi,52px) clamp(20px,4.6cqi,52px) 0;pointer-events:none}
 .c-foot-horizon h2{margin:0;font:var(--display-weight) clamp(2.5rem,6.6cqi,4.5rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-foot-horizon .top p{margin:14px 0 0;font-size:1.0625rem;font-weight:550;text-shadow:0 1px 12px rgb(0 0 0/.3)}
 .c-foot-horizon .top button{all:unset;pointer-events:auto;cursor:pointer;display:inline-grid;align-items:center;min-height:44px;margin:-10px 0 -10px 12px;text-decoration:underline;text-underline-offset:.3em}.c-foot-horizon [hidden]{display:none!important}
@@ -46,6 +47,7 @@ for (const s of document.querySelectorAll('.c-foot-horizon')) (async () => { if 
   for (const a of words) { const w = a.textContent; a.innerHTML = `<b>${w}</b><i aria-hidden="true">${w}</i>`; }
   const seed = (n) => { let a = n; return () => (a = (a * 16807) % 2147483647) / 2147483647; };
   const draw = () => {
+    if (!s.clientWidth) return; // hidden for the moment: there is nothing to paint on
     const now = new Date(), part = (o) => new Intl.DateTimeFormat('en-GB', { ...o, timeZone: zone }).format(now), [h, m] = part({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).split(':').map(Number);
     if (!own) hour.value = h * 60 + m; const t = hour.value / 60;
     const day = (now - Date.UTC(now.getUTCFullYear(), 0, 1)) / 864e5, tilt = -.4093 * Math.cos(2 * Math.PI * (day + 10) / 365), mid = +noon + (/\+1|BST/.test(part({ timeZoneName: 'short' })) ? 1 : 0), half = Math.acos(Math.max(-1, Math.min(1, -Math.tan(lat * R) * Math.tan(tilt)))) / R / 15, up = mid - half, down = mid + half;

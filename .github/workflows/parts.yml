@@ -31,3 +31,15 @@ jobs:
         with: { node-version: 22 }
       - run: npm i --no-save playwright && npx playwright install --with-deps chromium
       - run: npm run test:${{ matrix.how }}
+  # What reads the clock is tried at other hours too: a sky that is right at noon can hide its words at dusk
+  hours:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { TZ: Europe/Lisbon }
+    strategy: { fail-fast: false, matrix: { hour: ['03:12', '06:20', '12:47', '18:05', '20:38'] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: node tools/check-parts.mjs --hour ${{ matrix.hour }} --at 3

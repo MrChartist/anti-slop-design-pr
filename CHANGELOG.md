@@ -57,7 +57,7 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 
 **iPhone apps.** Twelve apps and 106 native parts in SwiftUI for iOS 26, in [ios/](ios/README.md).
 
-**Parts.** From 387 to 1,006, group by group, and then every one looked at again. 77 were taken out: drawn toys, ideas that another part does better, parts that did not hold. 929 stayed. `npm run test:fit` tries each on a phone, a desk and a 4K screen, light and dark, with long words and with large text. In the last run 792 passed without a remark; what is left is mostly a word of 34 letters in a small box, or a photograph stretched over a whole 4K screen. Those remarks were looked at one by one and are written down in `test/parts/known.json`; anything new turns the check red.
+**Parts.** From 387 to 1,006, group by group, and then every one looked at again. 77 were taken out: drawn toys, ideas that another part does better, parts that did not hold. 929 stayed. `npm run test:fit` tries each on a phone, a desk and a 4K screen, light and dark, with long words and with large text. In the last run 792 passed without a remark; what is left is mostly a word of 34 letters in a small box, or a photograph stretched over a whole 4K screen. Those remarks were looked at one by one and are written down in `test/parts/known.json`; anything new turns the check red. The 215 parts that read the clock are also tried at five hours of the day; thirteen that hid their words at noon or at dusk were mended.
 
 - Small grey words are readable on raised cards too, in every direction and every hue
 - Nearly every photograph in the kit was fetched again from its source in a larger size, so it stays sharp on a 4K screen; the few that exist only small are shown small
