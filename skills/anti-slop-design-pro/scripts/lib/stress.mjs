@@ -9,7 +9,10 @@ function breakage() {
   const name = (e) => `${e.tagName.toLowerCase()}${typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : ''} “${(e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 32)}”`;
   const de = document.documentElement, out = []; let hidden = false;
   if (de.scrollWidth > innerWidth + 1 && !/hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX)) {
-    const w = [...document.body.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && ![...ancestors(e)].some((p) => /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX))).sort((a, b) => a.getBoundingClientRect().right - b.getBoundingClientRect().right || b.querySelectorAll('*').length - a.querySelectorAll('*').length).pop();
+    const all = [...document.body.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && ![...ancestors(e)].some((p) => /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX))).sort((a, b) => a.getBoundingClientRect().right - b.getBoundingClientRect().right || b.querySelectorAll('*').length - a.querySelectorAll('*').length);
+    // A neighbour in the same row is stretched along: blame the longest word that cannot break, if there is one.
+    const word = (e) => { let m = 0; for (const n of e.childNodes) if (n.nodeType === 3) for (const x of n.data.matchAll(/\S+/g)) { const r = document.createRange(); r.setStart(n, x.index); r.setEnd(n, x.index + x[0].length); const b = r.getClientRects(); if (b.length === 1) m = Math.max(m, b[0].width); } return m; };
+    const long = all.map((e) => [word(e), e]).sort((a, b) => b[0] - a[0])[0], w = long && long[0] > innerWidth * 0.6 ? long[1] : all.pop();
     out.push(`page scrolls sideways by ${de.scrollWidth - innerWidth}px${w ? `, from ${name(w)}` : ''}`);
   }
   // A page that hides its overflow does not scroll sideways: it cuts the words off instead, which is worse and harder to notice.

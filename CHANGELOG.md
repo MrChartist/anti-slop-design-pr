@@ -2,7 +2,15 @@
 
 Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop-design-pr/releases): the last one grows when something is mended, the middle one when something is added, the first one only if something you use would break. Commands, the plugin and the repository kept their old names throughout, so nothing you installed breaks.
 
-## 1.1.0, 28 December 2026
+## 1.1.0, 29 December 2026
+
+**A new guide.** Every part stands on one wall, sorted by colour, and swells under your hand. Say what you need and the wall shows it. Press a part and it runs, large, on any width, in any of the looks. The first page weighs 0.26 MB instead of 3.6, and each of the 31 kinds of part has a page of its own that search engines and assistants can read.
+
+**A mark.** An O whose pieces all lean to one chosen point. It is in `docs/img/brand`, down to 16 pixels.
+
+**Easier to start.** One command and one sentence, at the top of the README. The package carries only what runs. The MCP server starts from one line in any client, installs in VS Code with one click and in Claude Desktop with a file you open, and the connector's address now shows the guide as well.
+
+**Fixed.** A badly written address could stop the hosted connector. `details` measured pages that draw their lower parts late in the wrong place.
 
 **You are asked first.** `ask` puts the questions that matter before anything is drawn: what kind of website, which trade, who comes, which looks you love and which you hate, how much it moves. `ask --out ask.html` is a page with every look drawn, to click on. `direct` deals only inside your answers.
 

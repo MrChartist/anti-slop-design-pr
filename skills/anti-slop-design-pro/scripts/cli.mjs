@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { existsSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
-import { join, resolve, dirname } from 'node:path';
+import { join, resolve, dirname, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { VERSION } from './lib/version.mjs';
@@ -136,7 +136,9 @@ const { values: o, positionals: [cmd, ...rest] } = parseArgs({
 for (const k of Object.keys(o)) if (![...FLAGS, 'json', 'js', 'briefs', 'http', 'help', 'mine', 'write', 'no-outside', 'quick', 'version'].includes(k)) console.error(`There is no --${k}. It was ignored.`);
 if (cmd === 'stress' && o.out) console.error('stress saves no pictures. Use look --out for those.');
 const csv = (s) => (s ? s.split(',').map((x) => x.trim()).filter(Boolean) : []);
-const print = (x) => console.log(typeof x === 'string' ? x : JSON.stringify(x, null, 2));
+const print = (x) => { console.log(typeof x === 'string' ? x : JSON.stringify(x, null, 2)); if (typeof x === 'string' && /\bantislop [a-z]/.test(x) && !/antislop$/.test(process.argv[1]) && !o.json && !o.as) short = true; };
+// What it prints says “antislop look”; run as a file inside a project there is no such command, so say once what it stands for.
+let short = false; process.on('exit', () => { if (short) console.error(`\n(antislop = node ${((f) => (relative(process.cwd(), f).startsWith('..') ? f : relative(process.cwd(), f)))(fileURLToPath(import.meta.url))})`); });
 
 const pins = () => Object.fromEntries([...(o.colours ? [`colours=${o.colours}`] : []), ...csv(o.pin)].map((p) => { const [k, v] = p.split('='); return [k, ['hue', 'accent'].includes(k) ? Number(v) : v]; }));
 
@@ -223,6 +225,8 @@ const commands = {
     if (rest[0] === 'find') { if (!rest[1]) throw new Error('Say what people do with it: component find "compare prices"'); return print(findText(rest.slice(1).join(' '))); }
     if (o.as) { const made = rest.map((id) => port(id, o.as, { js: !!o.js })); return print(o.json ? made : o.out ? savePorts(made, o.out) : portText(made)); }
     const list = rest.map(component);
+    // A whole page printed is read again at every later step. Large ones go to a file, unless --print.
+    if (!o.out && !o.json && !o.print) for (const c of list.filter((c) => c.src.length > 14000)) { const f = `.antislop/parts/${c.id}.html`; mkdirSync('.antislop/parts', { recursive: true }); writeFileSync(f, c.src); c.src = `${c.title}. ${Math.round(c.src.length / 1024)} KB, so it is in ${f} and not here (--print shows it).\nFor: ${c.use}\n`; }
     if (!o.out) return print(o.json ? list : list.map((c) => c.src + picturesNote(c)).join('\n'));
     mkdirSync(dirname(resolve(o.out)), { recursive: true }); writeFileSync(o.out, componentsPage(rest, { house: o.house, pins: pins(), ...(o.mode && { mode: o.mode }) })); print(`Wrote ${resolve(o.out)}`);
   },
@@ -304,6 +308,7 @@ const commands = {
   async init() {
     const { init, initHere, serve } = await import('./lib/kit.mjs'); if (o.for !== undefined && o.parts !== undefined) throw new Error('Use --for or --parts, not both.');
     print((o.for !== undefined ? serve(process.cwd(), csv(String(o.for))) : o.parts ? init(process.cwd(), csv(o.parts)) : initHere()).join('\n'));
+    if (o.parts === undefined) print(`\nReady. Start your assistant again in this folder, then tell it what you want, for example:\n\n  Use the anti-slop-design-pro skill. Make a site for my bakery, people order bread for the next morning.\n\nIt will ask you a few things first. Three of its checks open a browser: npm i -D playwright && npx playwright install chromium\nTo see everything there is: https://github.com/MrChartist/anti-slop-design-pr`);
   },
   async mcp() {
     const here = dirname(fileURLToPath(import.meta.url)); const entry = join(here, '../../../mcp', o.http ? 'http.mjs' : 'stdio.bundle.mjs');

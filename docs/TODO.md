@@ -1,0 +1,32 @@
+# To do
+
+What is done, what comes next, and what only the owner of the repository can press. Kept true with every change; how good each part is stands in [SCORECARD.md](SCORECARD.md).
+
+## Only the owner can press these
+
+- [ ] **Show the website.** Repository, Settings, Pages: source “Deploy from a branch”, branch `main`, folder `/ (root)`, Save. It then stands at `https://mrchartist.github.io/anti-slop-design-pr/`.
+- [ ] **Publish release 1.1.0.** Releases, Draft a new release, tag `v1.1.0` on `main`, text from [CHANGELOG.md](../CHANGELOG.md). A workflow then adds the double-click install for Claude Desktop and the registry entry by itself.
+- [ ] **Say what it is on GitHub.** The gear beside “About”: description “929 working UI parts and a design kit for AI coding agents: skill, MCP server, connector”, the website’s address, topics `design-system`, `ui-components`, `mcp-server`, `agent-skills`, `claude-code`, `cursor`, `anti-slop`.
+- [ ] **Give the connector an address.** [Import it into Vercel](CONNECTOR.md#vercel). The guide and the connector then stand at one address.
+- [ ] **Enter it in the MCP registry**, after the release: [two commands](CONNECTOR.md#in-the-mcp-registry).
+- [ ] **Tell Google.** In Search Console add the website’s address and hand in `sitemap.xml`.
+- [ ] **Open the iPhone apps in Xcode** and try them on a real iPhone ([ios/](../ios/README.md)).
+
+## Next
+
+- [ ] Make a page for less. Ours are the best marked and the dearest: $12 to $35 a page against $3 to $7 for the others. Goal: half, with the marks held.
+- [ ] Win the dashboard. On the crypto page frontend-design is still first, 7.7 to our 7.3.
+- [ ] “Works” and “keeps to the brief”: 8.3 and 8.0, while others reach 8.8 and 9.0.
+- [ ] A blind round judged by people, not only by AI agents.
+- [ ] Our own pictures for the parts, made to order, beside the free ones from museums and archives.
+- [ ] Run the assistants themselves. Their settings files are written from their documentation and tested, but only Claude Code was really used.
+
+## Done
+
+- [x] 929 working parts, each opened, pressed and tabbed through, dressed by your colours, in seven frameworks
+- [x] The guide: every part on one wall, a search that knows what a part does, a page for each of 31 kinds
+- [x] Twelve iPhone apps and 106 native parts in SwiftUI, built and photographed on a simulated iPhone
+- [x] Asked first, 330 trades to study, eleven steps from the wish to the finished site
+- [x] A checkup of the whole site, three rounds of small things, repairs by a fresh small worker
+- [x] Skill, MCP server, connector and kit for 20 assistants, from one command
+- [x] The mark of On Purpose, from 16 pixels to a poster

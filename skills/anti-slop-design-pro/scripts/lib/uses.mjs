@@ -133,6 +133,7 @@ export const USES = [
 /** The kind a sentence describes, the most telling word first. null when none does. */
 export function useOf(text) {
   const own = /\b(checkout|pricing|dashboard|onboarding|portfolio|documentation|docs|booking|settings|landing)\b/i.exec(text); if (own) { const place = /landing/i.test(own[0]) && USES.find((u) => ['local', 'event'].includes(u.id) && u.re.test(text) && !/\b(app|software|saas|tool|platform|plugin|api)\b/i.test(text)), hit = place || USES.find((u) => u.re.test(own[0])); if (hit) return hit; } // “a landing page for a bakery” is about the bakery
+  if (/\b(?:repair|mend|restor)(?:s|er|ers|ing)?\b/i.test(text) && !/\b(?:app|software|saas|manual|spare parts)\b/i.test(text)) return USES.find((u) => u.id === 'local'); // a shop that mends things sells no product
   return USES.map((u) => [text.match(new RegExp(u.re, 'gi'))?.length || 0, u]).filter(([n]) => n).sort((a, b) => b[0] - a[0])[0]?.[1] || null;
 }
 export function use(id) {

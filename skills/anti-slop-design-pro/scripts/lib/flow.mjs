@@ -17,12 +17,12 @@ export function collectFaults(r, cwd = process.cwd()) {
   if (away.length && away.length < RESEARCHERS.length) out.push(`Not back yet: ${away.join(', ')}.`);
   for (const k of ['Users', 'Uses', 'Questions, in order', 'What good ones do']) if (!s(k).length) out.push(`“${k}” is empty.`);
   const words = s('In their words').filter((l) => link.test(l)).length;
-  if (words < 5) out.push(`${words ? `Only ${count(words, 'line')}` : 'Nothing'} in the words of real people. What the client told is known already; five lines or more from reviews, forums and questions say what it leaves out.`);
-  const seen = s('Looked at').filter((l) => link.test(l)), hosts = new Set(seen.map((l) => link.exec(l)[1].replace(/^www\./, ''))), same = seen.filter((l) => /same size/i.test(l)).length;
-  if (hosts.size < 5) out.push(`${count(hosts.size, 'site')} looked at. Five, so that a habit can be told from an accident.`);
-  if (same < 2) out.push(`${same ? 'Only one of them is' : 'None of them is'} of the same kind and size. A cruise line teaches little about a company with one boat.`);
+  if (words < 5) out.push(`${words ? `Only ${count(words, 'line')}` : 'Nothing'} in the words of real people. What the client told is known already; five lines or more from reviews, forums and questions say what it leaves out. Under “In their words”, each with its link.`);
+  const seen = [...s('Looked at'), ...s('What good ones do')].filter((l) => link.test(l)), hosts = new Set(seen.map((l) => link.exec(l)[1].replace(/^www\./, ''))), same = seen.filter((l) => /same size/i.test(l)).length;
+  if (hosts.size < 5) out.push(`${count(hosts.size, 'site')} looked at. Five, so that a habit can be told from an accident. Under “Looked at”, each with its link.`);
+  if (same < 2) out.push(`${same ? 'Only one of them is' : 'None of them is'} of the same kind and size. A cruise line teaches little about a company with one boat. Write “same size” on the line.`);
   const ways = s('The way through').filter((l) => link.test(l)).length;
-  if (ways < 3) out.push(`The main task was walked through on ${count(ways, 'site')}. Three: how a thing is used is seen by doing it, not by its picture.`);
+  if (ways < 3) out.push(`The main task was walked through on ${count(ways, 'site')}. Three: how a thing is used is seen by doing it, not by its picture. Under “The way through”, each with its link.`);
   return out;
 }
 
@@ -54,7 +54,7 @@ export function readFlow(cwd = process.cwd()) {
     step('check', 'Check', 'the tools, then a small model', !text(cwd, '.antislop/checked.md') ? ['Nobody has gone through the finished site.'] : late('.antislop/checked.md') ? ['It was changed after it was checked.'] : [], 'antislop plan give check'),
     step('details', 'Details', 'a strong model marks, a middle one mends', open.length || !own.length ? ['Nothing is made yet.'] : detailFaults(cwd), 'antislop plan give details   then   antislop plan give mend   (three times)'),
     step('read', 'Read', 'a strong model that knows nothing of it', !read ? ['Nobody has seen it for the first time yet.'] : low.length ? [`Marked ${low.map(([k, n]) => `${k} ${n}`).join(', ')}. Mend the cause, then the same reader scores the repairs.`] : [], 'antislop plan give read'),
-    step('keep', 'Keep', 'a middle model', p ? own.filter((s) => s.built && startOf(s).how === 'new' && !s.kept).map((s) => `${s.name} was made new. Good enough for next time? Make it a part, try it, keep it. Or say “kept: no, because …”.`) : ['Nothing is made yet.'], 'antislop component try <file>   then   antislop component keep <file>'),
+    step('keep', 'Keep', 'a middle model', own.some((s) => s.built) ? own.filter((s) => s.built && startOf(s).how === 'new' && !s.kept).map((s) => `${s.name} was made new. Good enough for next time? Make it a part, try it, keep it. Or say “kept: no, because …”.`) : ['Nothing is made yet.'], 'antislop component try <file>   then   antislop component keep <file>'),
   ];
 }
 const will = (r) => r?.sections['So we will']?.length;

@@ -15,6 +15,8 @@ So the test for every choice is not "is this on a list?" It is: **was this chose
 
 `antislop <command>` below is `node <skill folder>/scripts/cli.mjs <command>`, run from the project root. Node 20 or newer, nothing to install; `look`, `stress` and `checkup` need Playwright. With the MCP server the same things are the `antislop_*` tools; with neither, `references/hand.md`.
 
+Words it uses: a *tell* is a habit that gives a generated page away; *drift* is how many of them there are, *default* and *costume* the two kinds; the *floor* is what nobody may miss (readable, reachable, by keyboard, on a phone); a *deal* is a set of choices drawn for this subject.
+
 ## What wins when things conflict
 
 1. What the person asked for, even if a rule here dislikes it. If they want cream and serif, do it superbly.
@@ -38,7 +40,8 @@ Reading again costs more than writing: whatever is opened is carried through eve
 
 - **Refine** ("polish", "fix the spacing"), or a vague wish (“make it pop”: `references/feedback.md`): `antislop keep <page>` before the first edit, `antislop kept <page> --asked "#pricing"` after. Change only what was asked, with the colours, type and components already there. What it lists as broken is put right; what nobody asked for is undone. Then step 6. No research, no plan.
 - **Add to a product**: the research, a neighbouring screen, the tokens, `references/product.md`. Skip step 3.
-- **New or redesign**: every step.
+- **One page for a small business, or a first try**: the short way. Ask, or assume and say so; open five real sites; the idea; `direct` for the tokens; build; `look`; `details` once; `checkup`. No outline, no workers, and `flow` may stay open.
+- **New site or redesign**: every step.
 
 A `DESIGN.md` in the project is law; `antislop design-md <their best page>` writes one, `match <new page>` lists what strayed. **A missing fact never stops the work:** build from what is there, leave room, end by asking. Invent nothing.
 
@@ -102,7 +105,7 @@ It starts `.antislop/outline.md`: **every section named by its place**, `home/fi
 - Form follows content: a price list is a list, a comparison a table, a place a map. Result before process.
 - `antislop use <kind>` says what this kind of page owes its visitor.
 
-**Then our library before your own hand:** `antislop plan parts` holds a thousand tested parts against every section. Take one as it is, change it, or `new, because …`. The picture of the idea is nearly always new; dates, forms, menus, dialogs, tables nearly never.
+**Then our library before your own hand:** `antislop plan parts` holds every tested part we have against every section. Take one as it is, change it, or `new, because …`. The picture of the idea is nearly always new; dates, forms, menus, dialogs, tables nearly never.
 
 ## 5. Build
 

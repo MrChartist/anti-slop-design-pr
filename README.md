@@ -14,7 +14,7 @@ npx github:MrChartist/anti-slop-design-pr init
 
 Then tell your assistant what you want, in your own words:
 
-> Use the design kit. Make a site for my bakery, people order bread for the next morning.
+> Use the anti-slop-design-pro skill. Make a site for my bakery, people order bread for the next morning.
 
 That is all. It serves the assistant you already use (Claude Code, Cursor, Codex, Gemini, Copilot and [15 others](#install)). It asks you a few things first, and a look you love is a good answer.
 
@@ -254,4 +254,10 @@ npm run test:late
 
 `node tools/build-pictures.mjs` retakes the pictures above. `test:parts` uses every part with mouse, keyboard and touch in a real browser. `test:late` shows every part at once and again after it was hidden, as in a closed tab, and fails if the two do not end the same. Rules live in `skills/anti-slop-design-pro/scripts/lib/rules.mjs`, parts in `skills/anti-slop-design-pro/assets/components`. The reference pages, the guide and the MCP bundle are built from them; the tests fail if a page is out of date.
 
+What comes next, and what is still missing: [docs/TODO.md](docs/TODO.md).
+
 MIT. Credits in [NOTICE.md](NOTICE.md).
+
+<a href="https://mrchartist.com"><img src="docs/img/brand/mrchartist.svg" width="40" height="40" alt=""></a>
+
+Made by [Mr. Chartist](https://mrchartist.com)

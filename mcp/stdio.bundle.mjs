@@ -195,6 +195,7 @@ function useOf(text3) {
     const place = /landing/i.test(own3[0]) && USES.find((u) => ["local", "event"].includes(u.id) && u.re.test(text3) && !/\b(app|software|saas|tool|platform|plugin|api)\b/i.test(text3)), hit = place || USES.find((u) => u.re.test(own3[0]));
     if (hit) return hit;
   }
+  if (/\b(?:repair|mend|restor)(?:s|er|ers|ing)?\b/i.test(text3) && !/\b(?:app|software|saas|manual|spare parts)\b/i.test(text3)) return USES.find((u) => u.id === "local");
   return USES.map((u) => [text3.match(new RegExp(u.re, "gi"))?.length || 0, u]).filter(([n]) => n).sort((a, b) => b[0] - a[0])[0]?.[1] || null;
 }
 function use(id) {
@@ -3621,7 +3622,19 @@ function breakage() {
   const de = document.documentElement, out = [];
   let hidden = false;
   if (de.scrollWidth > innerWidth + 1 && !/hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX)) {
-    const w2 = [...document.body.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && ![...ancestors(e)].some((p) => /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX))).sort((a, b) => a.getBoundingClientRect().right - b.getBoundingClientRect().right || b.querySelectorAll("*").length - a.querySelectorAll("*").length).pop();
+    const all3 = [...document.body.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && ![...ancestors(e)].some((p) => /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX))).sort((a, b) => a.getBoundingClientRect().right - b.getBoundingClientRect().right || b.querySelectorAll("*").length - a.querySelectorAll("*").length);
+    const word = (e) => {
+      let m = 0;
+      for (const n of e.childNodes) if (n.nodeType === 3) for (const x of n.data.matchAll(/\S+/g)) {
+        const r = document.createRange();
+        r.setStart(n, x.index);
+        r.setEnd(n, x.index + x[0].length);
+        const b = r.getClientRects();
+        if (b.length === 1) m = Math.max(m, b[0].width);
+      }
+      return m;
+    };
+    const long = all3.map((e) => [word(e), e]).sort((a, b) => b[0] - a[0])[0], w2 = long && long[0] > innerWidth * 0.6 ? long[1] : all3.pop();
     out.push(`page scrolls sideways by ${de.scrollWidth - innerWidth}px${w2 ? `, from ${name2(w2)}` : ""}`);
   } else if (de.scrollWidth > innerWidth + 1 || /hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX)) hidden = true;
   function* ancestors(e) {
@@ -32241,6 +32254,21 @@ function lie(phone) {
     const b = e.getBoundingClientRect();
     return T3.seen(e) && b.width > 120 && b.height > 90;
   });
+  const seenOf = (q2) => {
+    const r = q2.getBoundingClientRect(), o = { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+    for (let x = q2.parentElement; x && x !== document.body; x = x.parentElement) {
+      const s = css(x), b = x.getBoundingClientRect();
+      if (s.overflowX !== "visible") {
+        o.left = Math.max(o.left, b.left);
+        o.right = Math.min(o.right, b.right);
+      }
+      if (s.overflowY !== "visible") {
+        o.top = Math.max(o.top, b.top);
+        o.bottom = Math.min(o.bottom, b.bottom);
+      }
+    }
+    return o;
+  };
   for (const [e, t2] of T3.lines(T3.main())) {
     if (t2.length < 4 || e.closest("svg,figcaption")) continue;
     const hit = pics.find((q2) => {
@@ -32256,7 +32284,7 @@ function lie(phone) {
         if (/absolute|fixed|sticky/.test(css(x).position)) return false;
         b = x;
       }
-      const A = a.getBoundingClientRect(), B3 = b.getBoundingClientRect(), P2 = q2.getBoundingClientRect();
+      const A = a.getBoundingClientRect(), B3 = b.getBoundingClientRect(), P2 = seenOf(q2);
       if (Math.min(A.right, B3.right) - Math.max(A.left, B3.left) > 12 && Math.min(A.bottom, B3.bottom) - Math.max(A.top, B3.top) > 12) return false;
       return T3.ranges(e).some((r) => Math.min(r.right, P2.right) - Math.max(r.left, P2.left) > 20 && Math.min(r.bottom, P2.bottom) - Math.max(r.top, P2.top) > 8);
     });
@@ -35508,7 +35536,11 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
     }
     if (no.length) asked.push([`none of the colours they dislike (${brief.hate.join(", ")})`, !whole.some((w2) => /never want to see/.test(w2.what))]);
   }
-  const owes = (OWES[kind?.id] || []).map(([what, test]) => [what, Boolean(test(sum))]);
+  const gap = (what) => {
+    const k2 = /hours/.test(what) ? "open|hours" : /phone/.test(what) ? "phone|call|number" : /where it is/.test(what) ? "street|address" : /price|cost/.test(what) ? "price|cost" : /reach/.test(what) ? "mail|phone|contact" : null, g2 = "(?:to be added|to come|to follow|not (?:yet )?known|tbc)";
+    return Boolean(k2) && new RegExp(`\\b(?:${k2})\\b[^.]{0,60}${g2}|${g2}[^.]{0,60}\\b(?:${k2})\\b`, "i").test(sum.words);
+  };
+  const owes = (OWES[kind?.id] || []).map(([what, test]) => [what, test(sum) ? true : gap(what) ? "gap" : false]);
   for (const [what, hit] of owes) if (!hit) add(2, `${kind.name.toLowerCase()}: I could not find ${what}`, "Visitors look for this. Add it, or make it easier to find.");
   whole.sort((a, b) => a.level - b.level);
   const count2 = {};
@@ -35538,7 +35570,7 @@ function checkupText(r) {
     `${r.pages.length} page${r.pages.length > 1 ? "s" : ""}, ${r.parts.reduce((n, p) => n + p.found, 0)} parts, in ${r.took}s. ${r.must ? `${r.must} thing${r.must > 1 ? "s" : ""} to mend before it goes out.` : "Nothing is broken."}`,
     "",
     ...r.parts.map((p) => `  ${p.name.padEnd(28)} ${String(p.found).padStart(4)} found${p.tried ? `, ${p.tried} tried, ${p.ok} right` : ""}`),
-    ...r.asked.length || r.owes.length ? ["", "What they asked for", ...[...r.asked, ...r.owes].map(([w2, y]) => `  ${y ? "yes" : "NO "}  ${w2}`)] : ["", "Nobody asked them what kind of site this is, so nothing could be held against it: antislop ask"],
+    ...r.asked.length || r.owes.length ? [...r.asked.length ? ["", "What they asked for", ...r.asked.map(([w2, y]) => `  ${y ? "yes" : "NO "}  ${w2}`)] : [], ...r.owes.length ? ["", `What people look for on such a page${r.kind ? ` (${r.kind.toLowerCase()})` : ""}`, ...r.owes.map(([w2, y]) => `  ${y === "gap" ? "gap" : y ? "yes" : "NO "}  ${w2}${y === "gap" ? ": marked as missing, ask them for it" : ""}`)] : []] : ["", "Nobody asked them what kind of site this is, so nothing could be held against it: antislop ask"],
     ...show(1, "MEND THESE"),
     ...show(2, "Then these"),
     ...show(3, "Small things", 12),
@@ -35840,12 +35872,12 @@ function collectFaults(r, cwd = process.cwd()) {
   if (away.length && away.length < RESEARCHERS.length) out.push(`Not back yet: ${away.join(", ")}.`);
   for (const k2 of ["Users", "Uses", "Questions, in order", "What good ones do"]) if (!s(k2).length) out.push(`\u201C${k2}\u201D is empty.`);
   const words3 = s("In their words").filter((l) => link.test(l)).length;
-  if (words3 < 5) out.push(`${words3 ? `Only ${count(words3, "line")}` : "Nothing"} in the words of real people. What the client told is known already; five lines or more from reviews, forums and questions say what it leaves out.`);
-  const seen = s("Looked at").filter((l) => link.test(l)), hosts = new Set(seen.map((l) => link.exec(l)[1].replace(/^www\./, ""))), same = seen.filter((l) => /same size/i.test(l)).length;
-  if (hosts.size < 5) out.push(`${count(hosts.size, "site")} looked at. Five, so that a habit can be told from an accident.`);
-  if (same < 2) out.push(`${same ? "Only one of them is" : "None of them is"} of the same kind and size. A cruise line teaches little about a company with one boat.`);
+  if (words3 < 5) out.push(`${words3 ? `Only ${count(words3, "line")}` : "Nothing"} in the words of real people. What the client told is known already; five lines or more from reviews, forums and questions say what it leaves out. Under \u201CIn their words\u201D, each with its link.`);
+  const seen = [...s("Looked at"), ...s("What good ones do")].filter((l) => link.test(l)), hosts = new Set(seen.map((l) => link.exec(l)[1].replace(/^www\./, ""))), same = seen.filter((l) => /same size/i.test(l)).length;
+  if (hosts.size < 5) out.push(`${count(hosts.size, "site")} looked at. Five, so that a habit can be told from an accident. Under \u201CLooked at\u201D, each with its link.`);
+  if (same < 2) out.push(`${same ? "Only one of them is" : "None of them is"} of the same kind and size. A cruise line teaches little about a company with one boat. Write \u201Csame size\u201D on the line.`);
   const ways = s("The way through").filter((l) => link.test(l)).length;
-  if (ways < 3) out.push(`The main task was walked through on ${count(ways, "site")}. Three: how a thing is used is seen by doing it, not by its picture.`);
+  if (ways < 3) out.push(`The main task was walked through on ${count(ways, "site")}. Three: how a thing is used is seen by doing it, not by its picture. Under \u201CThe way through\u201D, each with its link.`);
   return out;
 }
 function decideFaults(r, p, cwd = process.cwd()) {
@@ -35877,7 +35909,7 @@ function readFlow2(cwd = process.cwd()) {
     step("check", "Check", "the tools, then a small model", !text2(cwd, ".antislop/checked.md") ? ["Nobody has gone through the finished site."] : late(".antislop/checked.md") ? ["It was changed after it was checked."] : [], "antislop plan give check"),
     step("details", "Details", "a strong model marks, a middle one mends", open2.length || !own3.length ? ["Nothing is made yet."] : detailFaults(cwd), "antislop plan give details   then   antislop plan give mend   (three times)"),
     step("read", "Read", "a strong model that knows nothing of it", !read5 ? ["Nobody has seen it for the first time yet."] : low3.length ? [`Marked ${low3.map(([k2, n]) => `${k2} ${n}`).join(", ")}. Mend the cause, then the same reader scores the repairs.`] : [], "antislop plan give read"),
-    step("keep", "Keep", "a middle model", p ? own3.filter((s) => s.built && startOf(s).how === "new" && !s.kept).map((s) => `${s.name} was made new. Good enough for next time? Make it a part, try it, keep it. Or say \u201Ckept: no, because \u2026\u201D.`) : ["Nothing is made yet."], "antislop component try <file>   then   antislop component keep <file>")
+    step("keep", "Keep", "a middle model", own3.some((s) => s.built) ? own3.filter((s) => s.built && startOf(s).how === "new" && !s.kept).map((s) => `${s.name} was made new. Good enough for next time? Make it a part, try it, keep it. Or say \u201Ckept: no, because \u2026\u201D.`) : ["Nothing is made yet."], "antislop component try <file>   then   antislop component keep <file>")
   ];
 }
 var will = (r) => r?.sections["So we will"]?.length;
