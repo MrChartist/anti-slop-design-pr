@@ -1,13 +1,14 @@
 # What people install, tried on the computers people have before it reaches them.
 # pack: what the command needs, a quarter of the repository, on the branch `kit-next`. pc: every line the README tells you to type.
 # out: only if all of that worked, the same thing on the branch `kit`, which `npm install -g …/archive/kit.tar.gz` fetches.
+# A Mac tries it afterwards, in mac.yml: GitHub often has none free for hours, and nobody should wait for that.
 name: pc
 on:
   push: { branches: [main] }
   workflow_dispatch:
 permissions:
   contents: read
-concurrency: { group: pc }
+concurrency: { group: pc, cancel-in-progress: true }
 jobs:
   pack:
     runs-on: ubuntu-latest
@@ -22,12 +23,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        os: [windows-latest, ubuntu-latest]
         node: [22, 24]
-        exclude: [{ os: ubuntu-latest, node: 24 }, { os: macos-latest, node: 22 }]
+        exclude: [{ os: ubuntu-latest, node: 24 }]
     runs-on: ${{ matrix.os }}
-    # GitHub often has no Mac free, so a Mac reports what it finds but nobody waits for it to say yes.
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -41,7 +40,6 @@ jobs:
           ON_PURPOSE_TAR: https://github.com/${{ github.repository }}/archive/kit-next.tar.gz
   out:
     needs: pc
-    if: ${{ !cancelled() && needs.pc.result != 'failure' }}
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
