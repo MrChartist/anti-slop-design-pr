@@ -14,3 +14,14 @@ jobs:
       - run: npm ci
       - run: npm i --no-save playwright && npx playwright install --with-deps chromium
       - run: npm test
+  # The same promises on Windows, where paths, line ends and folders are written another way.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm i -D playwright && npx playwright install chromium
+      - run: node --test --test-timeout=170000 test/assistants.test.mjs test/engine.test.mjs test/ports.test.mjs test/world.test.mjs test/live.test.mjs test/newcomer.test.mjs test/ask.test.mjs test/mcp.test.mjs
