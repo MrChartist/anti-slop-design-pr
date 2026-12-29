@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
+import { hosted, INSTRUCTIONS, chapterNote } from './hosted.mjs';
 import { VERSION } from '../skills/anti-slop-design-pro/scripts/lib/version.mjs';
 import { lch } from '../skills/anti-slop-design-pro/scripts/lib/color.mjs';
 import { LOOKS, askQuestions, parseAnswers, tidy, missing, briefText, wantsOf } from '../skills/anti-slop-design-pro/scripts/lib/ask.mjs';
@@ -52,7 +53,8 @@ const GUIDES = {
 };
 const cache = {};
 const guide = (k) => (cache[k] ??= readFileSync(new URL(GUIDES[k][0], SKILL), 'utf8').replace(/^---\n[\s\S]*?\n---\n+/, ''));
-const text = (t, structuredContent) => ({ content: [{ type: 'text', text: t }], ...(structuredContent ? { structuredContent } : {}) });
+const say = (t, structuredContent) => ({ content: [{ type: 'text', text: t }], ...(structuredContent ? { structuredContent } : {}) });
+const TOOLS = ['ask', 'direct', 'use', 'sites', 'hero', 'buttons', 'house', 'component', 'board', 'lint', 'rules', 'guide'].map((t) => `antislop_${t}`); // what a connector has
 const ids = (l) => l.map((x) => x.id).join(', ');
 
 const Brief = {
@@ -72,9 +74,11 @@ const Brief = {
 
 const ICON = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGl0bGU+T24gUHVycG9zZTwvdGl0bGU+PHN0eWxlPnBhdGh7ZmlsbDojMTIxNzFkfUBtZWRpYShwcmVmZXJzLWNvbG9yLXNjaGVtZTpkYXJrKXtwYXRoe2ZpbGw6I2ZmZn19PC9zdHlsZT48cGF0aCBmaWxsPSIjMTIxNzFkIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yIDUwYTQ4IDQ4IDAgMSAwIDk2IDBhNDggNDggMCAxIDAgLTk2IDB6TTI2LjM2IDQzLjY0YTMwIDMwIDAgMSAwIDYwIDBhMzAgMzAgMCAxIDAgLTYwIDB6Ii8+PGNpcmNsZSBmaWxsPSIjZjA1MDNmIiBjeD0iNTYuMzYiIGN5PSI0My42NCIgcj0iMjEiLz48L3N2Zz4='; // docs/img/brand/favicon.svg
 export function createServer({ local = false, project } = {}) {
-  const server = new McpServer({ name: 'anti-slop-design-pro', title: 'On Purpose', version: VERSION, websiteUrl: 'https://github.com/MrChartist/anti-slop-design-pr', icons: [{ src: ICON, mimeType: 'image/svg+xml', sizes: ['any'] }] }, {
-    instructions: 'Design direction and checks for anything a person will look at. For a new website, first ask (antislop_ask): what kind of site, for whom, which looks they love; when it is finished, last of all, antislop_checkup on the whole of it. Who to study in their trade: antislop_sites. Before designing, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. Ask the person for one to three references (Apple, Google, YouTube, any site or picture) and which part of each they like; keep each with antislop_like. antislop_use says what each kind of page owes its visitor. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject\'s world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. “Like Apple” or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person\'s own wishes beat every rule here except the floor.',
+  const text = (t, more) => say(local ? t : hosted(t), more); // what is handed over as code goes through say, untouched
+  const server = new McpServer({ name: 'anti-slop-design-pro', title: 'On Purpose', version: VERSION, websiteUrl: 'https://onpurpose.mrchartist.com', icons: [{ src: ICON, mimeType: 'image/svg+xml', sizes: ['any'] }] }, {
+    instructions: !local ? INSTRUCTIONS : 'Design direction and checks for anything a person will look at. For a new website, first ask (antislop_ask): what kind of site, for whom, which looks they love; when it is finished, last of all, antislop_checkup on the whole of it. Who to study in their trade: antislop_sites. Before designing, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. Ask the person for one to three references (Apple, Google, YouTube, any site or picture) and which part of each they like; keep each with antislop_like. antislop_use says what each kind of page owes its visitor. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject\'s world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. “Like Apple” or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person\'s own wishes beat every rule here except the floor.',
   });
+  if (!local) { const add = server.registerTool.bind(server); server.registerTool = (name, about, run) => add(name, about, async (...a) => { try { return await run(...a); } catch (e) { throw new Error(hosted(e.message)); } }); }
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
 
   server.registerTool('antislop_ask', {
@@ -90,7 +94,7 @@ export function createServer({ local = false, project } = {}) {
   }, async ({ css, used, answers, ...b }) => {
     const told = answers ? tidy(parseAnswers(answers)).brief : project?.brief() ?? null;
     const r = direct({ ...b, wants: wantsOf(told, (hex) => lch(hex).h), house: b.house ?? project?.design(), likes: project?.worn() }, used ?? project?.readLog() ?? []);
-    if (css) { const d = r.directions[css - 1]; if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`); return text(tokensFile(d)); }
+    if (css) { const d = r.directions[css - 1]; if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`); return say(tokensFile(d)); }
     return text((told ? `${briefText(told)}\n\n` : 'Nobody has asked yet what kind of website this is and which looks they love: antislop_ask.\n\n') + (project ? project.researchBrief() : '') + directText(r));
   });
 
@@ -118,7 +122,7 @@ export function createServer({ local = false, project } = {}) {
   server.registerTool('antislop_component', {
     title: 'Get a finished part', description: `Working parts with all their states, keyboard use, motion and reduced motion, dressed only by the tokens antislop_direct prints. ${components().length} of them: first find (“compare prices”, “choose a size”), then take one by id before writing your own; replace its sample content.`,
     inputSchema: z.object({ find: z.string().max(120).optional().describe('What people do with it, in a few words. Gives the parts that fit, with their ids'), id: z.string().max(60).optional().describe('The part itself. Leave out both for the kinds there are'), as: z.enum(FORMS).optional().describe('The framework of the project: the part comes as component files for it, with ids of its own per copy and a clean stop. Leave out for plain HTML'), js: z.boolean().optional().describe('With react or solid: plain JavaScript, no types') }), annotations: readOnly,
-  }, async ({ find, id, as, js }) => text(!id && find ? findText(find) : id && as ? portText([port(id, as, { js })]) : id ? component(id).src + picturesNote(component(id)) : kindsText()));
+  }, async ({ find, id, as, js }) => (id && !as ? say : text)(!id && find ? findText(find) : id && as ? portText([port(id, as, { js })]) : id ? component(id).src + picturesNote(component(id)) : kindsText()));
 
   server.registerTool('antislop_board', {
     title: 'Draw the directions',
@@ -128,7 +132,7 @@ export function createServer({ local = false, project } = {}) {
   }, async ({ content, ...b }) => {
     const r = direct(b, project?.readLog() ?? []); const html = boardHtml(r, content);
     if (project) { const png = await project.picture(html).catch(() => null); if (png) return { content: [{ type: 'text', text: r.directions.map((d) => `${d.n}. ${d.voice.display}, ${d.ground.name}, ${d.composition.name}`).join('\n') }, { type: 'image', data: png, mimeType: 'image/png' }] }; }
-    return text(html);
+    return say(html);
   });
 
   server.registerTool('antislop_lint', {
@@ -157,7 +161,7 @@ export function createServer({ local = false, project } = {}) {
     title: 'Read the guide',
     description: `Returns one chapter of the method. ${Object.entries(GUIDES).map(([k, [, d]]) => `${k}: ${d}`).join(' ')}`,
     inputSchema: z.object({ chapter: z.enum(Object.keys(GUIDES)) }), annotations: readOnly,
-  }, async ({ chapter }) => text(guide(chapter)));
+  }, async ({ chapter }) => say((local ? '' : chapterNote(TOOLS)) + guide(chapter)));
 
   if (project) {
     server.registerTool('antislop_look', {
@@ -207,10 +211,10 @@ export function createServer({ local = false, project } = {}) {
     }, async (e) => { if (e.page) { project.addLog(e); return text(`Logged ${e.page}.`); } const l = project.readLog(); return text(l.length ? JSON.stringify(l, null, 2) : 'Nothing logged in this project yet.'); });
   }
 
-  for (const [k, [, description]] of Object.entries(GUIDES)) server.registerResource(`guide-${k}`, `antislop://guide/${k}`, { title: `Anti-slop: ${k}`, description, mimeType: 'text/markdown' }, async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: guide(k) }] }));
+  for (const [k, [, description]] of Object.entries(GUIDES)) server.registerResource(`guide-${k}`, `antislop://guide/${k}`, { title: `Anti-slop: ${k}`, description, mimeType: 'text/markdown' }, async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: (local ? '' : chapterNote(TOOLS)) + guide(k) }] }));
 
   server.registerPrompt('design', { title: 'Design something new', description: 'Direction first, then build, then check by eye and by measurement.', argsSchema: z.object({ what: z.string().describe('What to design, for whom, and what they come to do') }) },
-    async ({ what }) => ({ messages: [{ role: 'user', content: { type: 'text', text: `Design this: ${what}\n\nRead antislop_guide chapter "workflow" and follow it. Research the users and uses first, or start from .antislop/research.md if it is there. Then list the real material and ask me for the one missing thing that would help most, if any. Deal with antislop_direct, choose one direction and tell me why in a sentence, build it, then check it${local ? ' with antislop_look and antislop_stress' : ' with antislop_lint'} and fix what you find.` } }] }));
+    async ({ what }) => ({ messages: [{ role: 'user', content: { type: 'text', text: `Design this: ${what}\n\nRead antislop_guide chapter "workflow" and follow it. Research the users and uses first${local ? ', or start from .antislop/research.md if it is there' : ''}. Then list the real material and ask me for the one missing thing that would help most, if any. Deal with antislop_direct, choose one direction and tell me why in a sentence, build it, then check it${local ? ' with antislop_look and antislop_stress' : ' with antislop_lint'} and fix what you find.` } }] }));
   server.registerPrompt('critique', { title: 'Critique a page', description: 'What is wrong, deepest problem first.', argsSchema: z.object({ target: z.string().describe(local ? 'File path or address' : 'The page: paste its code, or describe the attached screenshot') }) },
     async ({ target }) => ({ messages: [{ role: 'user', content: { type: 'text', text: `Critique this: ${target}\n\nRead antislop_guide chapter "critique". ${local ? 'Open it with antislop_look and judge the pictures before the report.' : 'Check any code with antislop_lint.'} Name the deepest problem first (idea, structure, surface or finish), then at most five changes in the order you would make them. Do not change anything yet.` } }] }));
   server.registerPrompt('improve', { title: 'Improve the kit for this model', description: 'Measure this model’s habits, change one thing, keep it only if it wins blind.', argsSchema: z.object({ problem: z.string().optional().describe('What has been going wrong, if you know') }) },

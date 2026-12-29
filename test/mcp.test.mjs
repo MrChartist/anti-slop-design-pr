@@ -16,9 +16,9 @@ async function shared(client) {
   const css = await client.callTool({ name: 'antislop_direct', arguments: { ...brief, css: 2 } }); assert.match(body(css), /--ground: #/);
   assert.match(body(await client.callTool({ name: 'antislop_lint', arguments: { code, filename: 'a.html' } })), /costume drift 1\d\/7/i);
   assert.match(body(await client.callTool({ name: 'antislop_ask', arguments: { about: 'a bakery' } })), /Which looks do you love/);
-  const told = body(await client.callTool({ name: 'antislop_direct', arguments: { ...brief, answers: 'kind: local; love: glass; theme: dark; hate: purple' } })); assert.match(told, /they love glass/); assert.equal(told.match(/make=glass/g).length, 3);
+  const told = body(await client.callTool({ name: 'antislop_direct', arguments: { ...brief, answers: 'kind: local; love: glass; theme: dark; hate: purple' } })); assert.match(told, /they love glass/); assert.equal(told.match(/make=glass|antislop_buttons name: "glass"/g).length, 3);
   assert.match(body(await client.callTool({ name: 'antislop_rules', arguments: { query: 'eyebrow' } })), /Fine if/);
-  assert.match(body(await client.callTool({ name: 'antislop_guide', arguments: { chapter: 'workflow' } })), /^# On Purpose/);
+  assert.match(body(await client.callTool({ name: 'antislop_guide', arguments: { chapter: 'workflow' } })), /^# On Purpose/m);
   const { resources } = await client.listResources(); assert.equal(resources.length, 22); assert.match((await client.readResource({ uri: 'antislop://guide/copy' })).contents[0].text, /# Words/);
   const { prompts } = await client.listPrompts(); assert.deepEqual(prompts.map((p) => p.name).sort(), ['critique', 'design', 'improve']); assert.ok((await client.getPrompt({ name: 'design', arguments: { what: 'a menu' } })).messages.length);
   const made = body(await client.callTool({ name: 'antislop_component', arguments: { id: 'tabs', as: 'react' } })); for (const f of [/===== Tabs\.tsx/, /===== tabs\.css/, /===== antislop-scope\.ts/, /useId/]) assert.match(made, f);
@@ -68,4 +68,20 @@ test('one version number everywhere, and the changelog knows it', () => {
   assert.match(read('mcp/stdio.bundle.mjs'), new RegExp(`VERSION\\d* = ["']${version.replaceAll('.', '\\.')}["']`), 'run npm run build');
   for (const a of [['--version'], ['-v'], ['version']]) { const r = spawnSync('node', ['skills/anti-slop-design-pro/scripts/cli.mjs', ...a], { encoding: 'utf8', cwd: new URL('..', import.meta.url) }); assert.equal(r.stdout.trim(), version); assert.equal(r.stderr, ''); }
   assert.match(read('CHANGELOG.md'), new RegExp(`^## ${version.replaceAll('.', '\\.')}, `, 'm'));
+});
+
+// Reached from claude.ai there is no command line, no browser and no project: nothing may be said that sends someone there.
+test('http: the connector names only tools it has', async () => {
+  const http = start(0, '127.0.0.1'); await new Promise((r) => http.on('listening', r));
+  try {
+    const client = new Client({ name: 'test', version: '1' }); await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${http.address().port}/mcp`)));
+    const have = new Set((await client.listTools()).tools.map((t) => t.name)), wrong = [], ask = async (name, args) => body(await client.callTool({ name, arguments: args }));
+    const hold = (from, t) => { for (const m of t.matchAll(/antislop_[a-z]+/g)) if (!have.has(m[0])) wrong.push(`${from}: ${m[0]}`); for (const m of t.matchAll(/antislop [a-z<"].{0,40}|\.antislop\/\S*|--(?:pin|in|for|css|house)\b/g)) wrong.push(`${from}: ${m[0]}`); };
+    hold('instructions', client.getInstructions()); for (const t of (await client.listTools()).tools) hold(t.name, JSON.stringify(t));
+    const { heroes, houses, makes } = { heroes: ['new', 'behind', 'stare'], houses: ['apple', 'google'], makes: ['key', 'glass', 'sheet'] };
+    for (const [n, a] of [['ask', {}], ['ask', { about: 'a bakery' }], ['ask', { answers: 'kind: local; love: glass' }], ['direct', brief], ['direct', { ...brief, answers: 'kind: local; love: glass; have: photos' }], ['direct', { ...brief, house: 'apple' }], ['use', {}], ['use', { kind: 'booking' }], ['sites', {}], ['sites', { trade: 'bakery', country: 'IN' }], ['sites', { trade: 'zzqx' }], ['hero', {}], ['buttons', {}], ['component', {}], ['component', { find: 'compare prices' }], ['component', { id: 'btn-price-roll', as: 'react' }], ['lint', { code: '<h1>Hi</h1>' }], ['rules', { query: 'floor' }], ...heroes.map((name) => ['hero', { name }]), ...makes.map((name) => ['buttons', { name }]), ...houses.map((id) => ['house', { id }])]) hold(`${n} ${JSON.stringify(a)}`, await ask(`antislop_${n}`, a));
+    assert.deepEqual(wrong, []); assert.match(await ask('antislop_guide', { chapter: 'workflow' }), /^Read through the connector\./);
+    const pins = [...(await ask('antislop_direct', brief)).matchAll(/pins: \{ (.+?) \}/g)].map((m) => m[1]).join(' '); assert.match(pins, /voice: "/); assert.doesNotMatch(pins, /make/); // what it says to send back is what the tool takes
+    await client.close();
+  } finally { http.close(); }
 });

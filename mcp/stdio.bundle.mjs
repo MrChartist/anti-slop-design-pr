@@ -189,14 +189,14 @@ var init_color = __esm({
 });
 
 // skills/anti-slop-design-pro/scripts/lib/uses.mjs
-function useOf(text3) {
-  const own3 = /\b(checkout|pricing|dashboard|onboarding|portfolio|documentation|docs|booking|settings|landing)\b/i.exec(text3);
+function useOf(text2) {
+  const own3 = /\b(checkout|pricing|dashboard|onboarding|portfolio|documentation|docs|booking|settings|landing)\b/i.exec(text2);
   if (own3) {
-    const place = /landing/i.test(own3[0]) && USES.find((u) => ["local", "event"].includes(u.id) && u.re.test(text3) && !/\b(app|software|saas|tool|platform|plugin|api)\b/i.test(text3)), hit = place || USES.find((u) => u.re.test(own3[0]));
+    const place = /landing/i.test(own3[0]) && USES.find((u) => ["local", "event"].includes(u.id) && u.re.test(text2) && !/\b(app|software|saas|tool|platform|plugin|api)\b/i.test(text2)), hit = place || USES.find((u) => u.re.test(own3[0]));
     if (hit) return hit;
   }
-  if (/\b(?:repair|mend|restor)(?:s|er|ers|ing)?\b/i.test(text3) && !/\b(?:app|software|saas|manual|spare parts)\b/i.test(text3)) return USES.find((u) => u.id === "local");
-  return USES.map((u) => [text3.match(new RegExp(u.re, "gi"))?.length || 0, u]).filter(([n]) => n).sort((a, b) => b[0] - a[0])[0]?.[1] || null;
+  if (/\b(?:repair|mend|restor)(?:s|er|ers|ing)?\b/i.test(text2) && !/\b(?:app|software|saas|manual|spare parts)\b/i.test(text2)) return USES.find((u) => u.id === "local");
+  return USES.map((u) => [text2.match(new RegExp(u.re, "gi"))?.length || 0, u]).filter(([n]) => n).sort((a, b) => b[0] - a[0])[0]?.[1] || null;
 }
 function use(id) {
   const q2 = String(id).toLowerCase().trim(), hit = USES.find((u) => u.id === q2) || useOf(q2);
@@ -463,10 +463,10 @@ One in full: antislop use booking`;
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-function tradesOf(text3, most = 3) {
-  const q2 = plain(text3), have2 = new Set(words(text3));
+function tradesOf(text2, most = 3) {
+  const q2 = plain(text2), have2 = new Set(words(text2));
   if (!q2) return [];
-  const exact = trades().find((t2) => t2.id === String(text3).trim().toLowerCase());
+  const exact = trades().find((t2) => t2.id === String(text2).trim().toLowerCase());
   if (exact) return [exact];
   const named = q2.split(" ").map(partOf).filter(Boolean), got = indexed().map((x) => {
     let s = named.includes(x.t.id) ? 1.6 : 0;
@@ -483,15 +483,15 @@ function tradesOf(text3, most = 3) {
   }).filter(([s]) => s > 1.05).sort((a, b) => b[0] - a[0]);
   const out = got.filter(([s]) => s > got[0][0] * 0.55).slice(0, most).map(([, t2]) => t2);
   if (out.length && got[0][0] > 2.2) return out;
-  for (const [say, ids2] of SAYS) if (say.test(q2)) for (const id of ids2) {
+  for (const [say2, ids2] of SAYS) if (say2.test(q2)) for (const id of ids2) {
     const t2 = trades().find((x) => x.id === id);
     if (t2 && !out.includes(t2)) out.push(t2);
   }
   return out.slice(0, most);
 }
-function trade(text3) {
-  const t2 = tradesOf(text3, 1)[0];
-  if (!t2) throw new Error(`No trade here sounds like "${text3}". Say it another way, or see them all: antislop sites`);
+function trade(text2) {
+  const t2 = tradesOf(text2, 1)[0];
+  if (!t2) throw new Error(`No trade here sounds like "${text2}". Say it another way, or see them all: antislop sites`);
   return t2;
 }
 function siteOf(name2) {
@@ -563,10 +563,10 @@ ${trades().length} trades, ${new Set(trades().flatMap((t2) => t2.sites.map((s) =
 // skills/anti-slop-design-pro/scripts/lib/ask.mjs
 import { existsSync as existsSync2, mkdirSync, readFileSync as readFileSync2, writeFileSync } from "node:fs";
 import { dirname as dirname2, join as join2 } from "node:path";
-function parseAnswers(text3) {
+function parseAnswers(text2) {
   const out = {};
   let key = null;
-  for (const part of String(text3).split(/\r?\n|;\s*/)) {
+  for (const part of String(text2).split(/\r?\n|;\s*/)) {
     const m = /^\s*(?:[-*\d.]+\s*)?([a-z]+)\s*[:=]\s*(.*)$/i.exec(part), k2 = m && (ALIAS[m[1].toLowerCase()] || m[1].toLowerCase());
     if (m && KEYS.includes(k2)) {
       key = k2;
@@ -1292,9 +1292,9 @@ var init_grounds = __esm({
 
 // skills/anti-slop-design-pro/scripts/lib/designmd.mjs
 import { existsSync as existsSync3, readFileSync as readFileSync3 } from "node:fs";
-function yaml(text3, odd2 = []) {
+function yaml(text2, odd2 = []) {
   const root = {}, stack2 = [[-1, root]];
-  for (const raw of text3.split(/\r?\n/)) {
+  for (const raw of text2.split(/\r?\n/)) {
     if (!raw.trim() || /^\s*#/.test(raw)) continue;
     const at6 = raw.search(/\S/), line2 = raw.trim();
     while (stack2.at(-1)[0] >= at6) stack2.pop();
@@ -1320,8 +1320,8 @@ function yaml(text3, odd2 = []) {
   }
   return root;
 }
-function parseDesign(text3) {
-  const odd2 = [], front = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(text3), t2 = front ? yaml(front[1], odd2) : {}, body = front ? text3.slice(front[0].length) : text3;
+function parseDesign(text2) {
+  const odd2 = [], front = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(text2), t2 = front ? yaml(front[1], odd2) : {}, body = front ? text2.slice(front[0].length) : text2;
   for (const m of body.matchAll(/^```ya?ml[ \t]*\r?\n([\s\S]*?)^```/gm)) for (const [k2, v] of Object.entries(yaml(m[1], odd2))) t2[k2] ??= v;
   const sections = {};
   for (const m of body.replace(/^```[\s\S]*?^```/gm, "").matchAll(/^##[ \t]+(.+?)[ \t]*$\n([\s\S]*?)(?=^##[ \t]|(?![\s\S]))/gm)) sections[m[1]] = m[2].trim();
@@ -1341,8 +1341,8 @@ function parseDesign(text3) {
     }
   }) };
 }
-function fromDesign(text3, from = "DESIGN.md") {
-  const { tokens: t2, colours: colours3, real, odd: odd2 } = parseDesign(text3), notes2 = [];
+function fromDesign(text2, from = "DESIGN.md") {
+  const { tokens: t2, colours: colours3, real, odd: odd2 } = parseDesign(text2), notes2 = [];
   if (!colours3.length) return null;
   const solid = (c) => hex(lch(c)), pick2 = (list2, ...names2) => {
     for (const n of names2) {
@@ -1439,10 +1439,10 @@ function spring(k2, z, n = 22) {
   const pts = Array.from({ length: n + 1 }, (_, i) => i === n ? 1 : +at6(end * i / n).toFixed(3));
   return { curve: `linear(${pts.join(", ")})`, ms: Math.round(end * 1e3 / 10) * 10 };
 }
-function houseIn(text3) {
+function houseIn(text2) {
   for (const h of [...HOUSES].sort((a, b) => (a.id === "apple") - (b.id === "apple"))) {
-    if (PLAIN[h.id]?.test(text3)) return h.id;
-    if (new RegExp(`\\b(?:${h.aka})(?:['\u2019]s)?[ -](?:inspired|style|styled|like|theme|themed|look|feel|design|aesthetic)\\b|\\b(?:like|inspired by|in the (?:style|manner|look) of|(?:look|feel|theme|style)s? (?:of|like|from))\\s+(?:the\\s+)?(?:${h.aka})\\b(?!\\s+(?:orchard|pie|juice|tree|farm|cider))`, "i").test(text3)) return h.id;
+    if (PLAIN[h.id]?.test(text2)) return h.id;
+    if (new RegExp(`\\b(?:${h.aka})(?:['\u2019]s)?[ -](?:inspired|style|styled|like|theme|themed|look|feel|design|aesthetic)\\b|\\b(?:like|inspired by|in the (?:style|manner|look) of|(?:look|feel|theme|style)s? (?:of|like|from))\\s+(?:the\\s+)?(?:${h.aka})\\b(?!\\s+(?:orchard|pie|juice|tree|farm|cider))`, "i").test(text2)) return h.id;
   }
   return null;
 }
@@ -1732,10 +1732,10 @@ var init_houses = __esm({
 });
 
 // skills/anti-slop-design-pro/scripts/lib/stranger.mjs
-function says(text3, fact) {
-  const have2 = new Set(figures(text3)), need = figures(fact);
+function says(text2, fact) {
+  const have2 = new Set(figures(text2)), need = figures(fact);
   if (need.some((n) => !have2.has(n))) return false;
-  const body = wordsOf(text3).map(stem2), want = wordsOf(fact).map(stem2);
+  const body = wordsOf(text2).map(stem2), want = wordsOf(fact).map(stem2);
   if (!want.length) return need.length > 0;
   const hit = want.filter((w2) => body.some((b) => b.startsWith(w2) || w2.startsWith(b))).length;
   return hit / want.length >= (need.length ? 0.4 : 0.6);
@@ -1902,20 +1902,20 @@ var init_rules = __esm({
 });
 
 // skills/anti-slop-design-pro/scripts/lib/copy.mjs
-function proseFindings(text3) {
+function proseFindings(text2) {
   const out = [];
-  const scale = Math.max(1, text3.split(/\s+/).length / 1500);
+  const scale = Math.max(1, text2.split(/\s+/).length / 1500);
   const add = (id, hits, min = 1) => {
     if (hits.length >= (id === "residue" ? 1 : min * scale)) out.push({ id, count: hits.length, sample: [...new Set(hits)].slice(0, 4).join(" | ") });
   };
-  add("hype-copy", all2(HYPE, text3));
-  add("proof-figure", all2(PROOF, text3));
-  add("stock-cast", all2(CAST2, text3));
-  add("residue", all2(RESIDUE, text3));
-  add("invented-trivia", all2(TRIVIA, text3));
-  add("virtue-copy", all2(VIRTUE, text3), 2);
-  add("contrast-frame", all2(CONTRAST, text3), 2);
-  const s = SIGNOFF.exec(text3);
+  add("hype-copy", all2(HYPE, text2));
+  add("proof-figure", all2(PROOF, text2));
+  add("stock-cast", all2(CAST2, text2));
+  add("residue", all2(RESIDUE, text2));
+  add("invented-trivia", all2(TRIVIA, text2));
+  add("virtue-copy", all2(VIRTUE, text2), 2);
+  add("contrast-frame", all2(CONTRAST, text2), 2);
+  const s = SIGNOFF.exec(text2);
   if (s) out.push({ id: "footer-signoff", count: 1, sample: s[0].trim() });
   return out;
 }
@@ -2487,7 +2487,7 @@ function measure() {
     }
     return false;
   };
-  const say = (e) => (e.innerText || e.textContent || "").replace(/\s+/g, " ").trim();
+  const say2 = (e) => (e.innerText || e.textContent || "").replace(/\s+/g, " ").trim();
   const own3 = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" ").replace(/\s+/g, " ").trim();
   const name2 = (e) => `${e.tagName.toLowerCase()}${e.id ? "#" + e.id : ""}${typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : ""}`;
   const rootBg = (() => {
@@ -2614,7 +2614,7 @@ function measure() {
     let p = h.previousElementSibling;
     for (let n = h; !p && n.parentElement && box2.has(n.parentElement) && box2.get(n.parentElement).h < H2; n = n.parentElement) p = n.previousElementSibling;
     if (p && cs.has(p) && shown(p) && !srOnly(p) && !/^(?:nav|header|img|svg|picture|figure|video|button|time)$/i.test(p.tagName) && !p.querySelector("img,video,input,h1,h2,h3")) {
-      const t2 = say(p), pb = box2.get(p);
+      const t2 = say2(p), pb = box2.get(p);
       const leafish = p.querySelector("*") ? [...p.querySelectorAll("*")].find((k2) => own3(k2)) || p : p;
       const s = cs.get(leafish) || cs.get(p);
       if (t2 && t2.length <= 60 && parseFloat(s.fontSize) <= Math.min(18, hs * 0.6) && b.y - (pb.y + pb.h) < 48 && b.y >= pb.y + pb.h - 4 && Math.abs(pb.x - b.x) < b.w) {
@@ -2622,7 +2622,7 @@ function measure() {
           const q2 = cs.get(k2);
           return q2 && parseFloat(q2.borderTopLeftRadius) >= box2.get(k2).h / 2 - 1 && (rgba(q2.backgroundColor)[3] > 0.02 || parseFloat(q2.borderTopWidth) > 0) && box2.get(k2).h > 16 && box2.get(k2).w < 480;
         });
-        c = { t: t2, pill, h: say(h).slice(0, 60), link: !!p.closest("a") || !!p.querySelector("a,time") };
+        c = { t: t2, pill, h: say2(h).slice(0, 60), link: !!p.closest("a") || !!p.querySelector("a,time") };
       }
     }
     return c && { ...c, first: h === heads[0] };
@@ -2633,7 +2633,7 @@ function measure() {
     if (!e) return false;
     const b = box2.get(e);
     if (!b || b.w > 72 || b.h > 72 || b.w < 12) return false;
-    return /^(?:svg|img|i)$/i.test(e.tagName) || !!e.querySelector("svg,img,i") || new RegExp("^\\p{Extended_Pictographic}", "u").test(say(e)) && say(e).length <= 4;
+    return /^(?:svg|img|i)$/i.test(e.tagName) || !!e.querySelector("svg,img,i") || new RegExp("^\\p{Extended_Pictographic}", "u").test(say2(e)) && say2(e).length <= 4;
   };
   for (const p of boxes) {
     const k2 = [...p.children].filter((e) => box2.has(e) && shown(e));
@@ -2644,11 +2644,11 @@ function measure() {
     const kin = k2.slice(0, row.length);
     if (kin.every((e) => {
       const h = e.querySelector("h2,h3,h4,h5,strong,b");
-      return h && iconish([...e.querySelectorAll("*")].find((x) => box2.has(x) && (x.tagName === "svg" || iconish(x)))) && e.querySelector("p") && say(e).length < 240 && !e.querySelector("img[width],video,input,table");
-    })) trios.push(kin.map((e) => say(e.querySelector("h2,h3,h4,h5,strong,b")).slice(0, 30)));
-    if (kin.length === 3 && kin.every((e) => /[$€£₹]\s?\d|\bfree\b/i.test(say(e)) && e.querySelectorAll("li").length >= 3 && e.querySelector("a,button")) && kin.some((e) => /most popular|recommended|best value/i.test(say(e)))) tiers.push(kin.map((e) => say(e).slice(0, 24)));
+      return h && iconish([...e.querySelectorAll("*")].find((x) => box2.has(x) && (x.tagName === "svg" || iconish(x)))) && e.querySelector("p") && say2(e).length < 240 && !e.querySelector("img[width],video,input,table");
+    })) trios.push(kin.map((e) => say2(e.querySelector("h2,h3,h4,h5,strong,b")).slice(0, 30)));
+    if (kin.length === 3 && kin.every((e) => /[$€£₹]\s?\d|\bfree\b/i.test(say2(e)) && e.querySelectorAll("li").length >= 3 && e.querySelector("a,button")) && kin.some((e) => /most popular|recommended|best value/i.test(say2(e)))) tiers.push(kin.map((e) => say2(e).slice(0, 24)));
     const figure = (e) => [...e.querySelectorAll("*")].concat(e).some((x) => cs.has(x) && parseFloat(cs.get(x).fontSize) >= 20 && /^[^\w]{0,3}[\d,.]+[^\s]{0,3}(\s\w{1,6})?$/.test(own3(x)));
-    if (row.length >= 3 && kin.filter(figure).length >= Math.max(3, kin.length * 0.75) && kin.every((e) => say(e).length < 110 && box2.get(e).h < 260)) kpis.push({ y: b[0].y, n: row.length, t: kin.map((e) => say(e).slice(0, 26)) });
+    if (row.length >= 3 && kin.filter(figure).length >= Math.max(3, kin.length * 0.75) && kin.every((e) => say2(e).length < 110 && box2.get(e).h < 260)) kpis.push({ y: b[0].y, n: row.length, t: kin.map((e) => say2(e).slice(0, 26)) });
   }
   for (const e of boxes) {
     const b = box2.get(e), s = cs.get(e);
@@ -2657,7 +2657,7 @@ function measure() {
         const q2 = box2.get(h);
         return q2.y >= b.y + b.h - 2 && q2.y - (b.y + b.h) < 40 && Math.abs(q2.x - b.x) < 60;
       });
-      if (next) tiles.push(say(next).slice(0, 30));
+      if (next) tiles.push(say2(next).slice(0, 30));
     }
   }
   const sheet2 = { rules: 0, hatch: 0 };
@@ -2682,7 +2682,7 @@ function measure() {
       if (c[3] > 0.8 && Math.abs(px3[0]) >= 3 && Math.abs(px3[1]) >= 3 && px3[2] === 0 && !/inset/.test(part)) surf.hard.push(name2(e));
     }
     const bl = /blur\((\d+(?:\.\d+)?)px\)/.exec(s.filter);
-    if (bl && +bl[1] >= 40 && b.w > 100 && !say(e)) surf.orbs.push(name2(e));
+    if (bl && +bl[1] >= 40 && b.w > 100 && !say2(e)) surf.orbs.push(name2(e));
     if (/blur/.test(s.backdropFilter || "") && !/fixed|sticky/.test(s.position) && !e.closest("nav,header,dialog") && b.w > 160 && b.h > 80) surf.glass++;
     const lw = parseFloat(s.borderLeftWidth);
     if (lw >= 3 && lw <= 12 && parseFloat(s.borderRightWidth) < lw && b.h > 40 && b.w > 160 && !/^(?:blockquote|td|th|tr)$/i.test(e.tagName) && !e.closest('blockquote,[role="alert"],[role="status"]')) surf.stripes.push({ n: name2(e), c: rgba(s.borderLeftColor) });
@@ -2695,7 +2695,7 @@ function measure() {
       const top = parseFloat(s.borderTopWidth), bot = parseFloat(s.borderBottomWidth), l = parseFloat(s.borderLeftWidth);
       if (l === 0 && (top > 0 && top <= 2 || bot > 0 && bot <= 2 || e.tagName === "HR")) surf.hairlines++;
     }
-    if (b.w >= 4 && b.w <= 12 && Math.abs(b.w - b.h) < 1 && parseFloat(s.borderTopLeftRadius) >= b.w / 2 - 0.5 && rgba(s.backgroundColor)[3] > 0.5 && !say(e) && e.parentElement && say(e.parentElement).length > 2 && say(e.parentElement).length < 60) surf.dots++;
+    if (b.w >= 4 && b.w <= 12 && Math.abs(b.w - b.h) < 1 && parseFloat(s.borderTopLeftRadius) >= b.w / 2 - 0.5 && rgba(s.backgroundColor)[3] > 0.5 && !say2(e) && e.parentElement && say2(e.parentElement).length > 2 && say2(e.parentElement).length < 60) surf.dots++;
   }
   const soft = (s, w2, h) => {
     if (!/radial-gradient\(/.test(s.backgroundImage) || w2 * h < 4e4) return false;
@@ -2718,7 +2718,7 @@ function measure() {
     if (k2.length !== 3) return false;
     return k2.every((x) => {
       const b = box2.get(x), s = cs.get(x);
-      return b.w >= 6 && b.w <= 16 && Math.abs(b.w - b.h) < 1 && parseFloat(s.borderTopLeftRadius) >= b.w / 2 - 0.5 && !say(x);
+      return b.w >= 6 && b.w <= 16 && Math.abs(b.w - b.h) < 1 && parseFloat(s.borderTopLeftRadius) >= b.w / 2 - 0.5 && !say2(x);
     }) && box2.get(k2[2]).x - box2.get(k2[0]).x < 60;
   });
   const act2 = [...document.querySelectorAll('a[href],button,[role="button"],input,select,textarea,summary')].filter((e) => cs.has(e) && shown(e) && !srOnly(e));
@@ -2794,7 +2794,7 @@ function measure() {
     title: document.title,
     page: rootBg.slice(0, 3),
     texts,
-    heads: heads.map((h) => ({ tag: h.tagName, t: say(h).slice(0, 200), y: box2.get(h).y, x: box2.get(h).x, s: parseFloat(cs.get(h).fontSize), pic: h.tagName === "H2" ? beside(h) : void 0 })),
+    heads: heads.map((h) => ({ tag: h.tagName, t: say2(h).slice(0, 200), y: box2.get(h).y, x: box2.get(h).x, s: parseFloat(cs.get(h).fontSize), pic: h.tagName === "H2" ? beside(h) : void 0 })),
     above,
     trios,
     kpis,
@@ -2809,7 +2809,7 @@ function measure() {
     wide,
     wideBy: de.scrollWidth - W,
     h1: h1 && {
-      t: say(h1),
+      t: say2(h1),
       x: h1b.x,
       y: h1b.y,
       w: h1b.w,
@@ -2820,7 +2820,7 @@ function measure() {
       serif: /(?<!sans-)\bserif\b/.test(cs.get(h1).fontFamily),
       stack: cs.get(h1).fontFamily,
       color: rgba(cs.get(h1).color).slice(0, 3),
-      odd: [...h1.querySelectorAll("*")].filter((k2) => cs.has(k2) && say(k2) && say(k2).length < say(h1).length * 0.7 && (cs.get(k2).color !== cs.get(h1).color || cs.get(k2).fontStyle !== cs.get(h1).fontStyle || face(cs.get(k2)) !== face(cs.get(h1)) || cs.get(k2).backgroundImage !== "none" || rgba(cs.get(k2).backgroundColor)[3] > 0.1)).map(say)
+      odd: [...h1.querySelectorAll("*")].filter((k2) => cs.has(k2) && say2(k2) && say2(k2).length < say2(h1).length * 0.7 && (cs.get(k2).color !== cs.get(h1).color || cs.get(k2).fontStyle !== cs.get(h1).fontStyle || face(cs.get(k2)) !== face(cs.get(h1)) || cs.get(k2).backgroundImage !== "none" || rgba(cs.get(k2).backgroundColor)[3] > 0.1)).map(say2)
     },
     bodyFace: (() => {
       const n = {};
@@ -2830,9 +2830,9 @@ function measure() {
     fills: Object.entries(fills).map(([k2, a]) => ({ c: k2.split(",").map(Number), a })),
     picture: vis / (W * H2),
     pictureAll: shown2 / (W * H2),
-    h1words: h1 ? say(h1).split(" ").length : 0,
-    actions: act2.filter((e) => /^(?:a|button)$/i.test(e.tagName)).map((e) => ({ t: say(e), y: box2.get(e).y, x: box2.get(e).x, w: box2.get(e).w, h: box2.get(e).h, fill: [e, ...e.children].some((k2) => cs.has(k2) && rgba(cs.get(k2).backgroundColor)[3] > 0.3) })),
-    words: say(document.body),
+    h1words: h1 ? say2(h1).split(" ").length : 0,
+    actions: act2.filter((e) => /^(?:a|button)$/i.test(e.tagName)).map((e) => ({ t: say2(e), y: box2.get(e).y, x: box2.get(e).x, w: box2.get(e).w, h: box2.get(e).h, fill: [e, ...e.children].some((k2) => cs.has(k2) && rgba(cs.get(k2).backgroundColor)[3] > 0.3) })),
+    words: say2(document.body),
     cardLinks: boxes.length,
     transAll: boxes.filter((e) => cs.get(e).transitionProperty === "all" && parseFloat(cs.get(e).transitionDuration) > 0).length,
     sample: boxes.length,
@@ -3286,11 +3286,11 @@ function finish2() {
     const share = n / (span * cols);
     if (!gap || share < gap[0]) gap = [share, y * cell];
   }
-  const say = (a) => [...new Set(a)].slice(0, 3).join(", ");
-  if (tight.length) out.push(`lines of a heading touch each other: ${say(tight)}. Open the line height a little, or re-break the line`);
-  if (clash.length) out.push(`letters run into each other: ${say(clash)}. Loosen the tracking`);
-  if (jam.length) out.push(`text is jammed against the edge of its box: ${say(jam)}. Give it 8px or more`);
-  if (cut2.length) out.push(`a control is cut off by the edge of the screen: ${say(cut2)}`);
+  const say2 = (a) => [...new Set(a)].slice(0, 3).join(", ");
+  if (tight.length) out.push(`lines of a heading touch each other: ${say2(tight)}. Open the line height a little, or re-break the line`);
+  if (clash.length) out.push(`letters run into each other: ${say2(clash)}. Loosen the tracking`);
+  if (jam.length) out.push(`text is jammed against the edge of its box: ${say2(jam)}. Give it 8px or more`);
+  if (cut2.length) out.push(`a control is cut off by the edge of the screen: ${say2(cut2)}`);
   const label = (e) => `\u201C${(e.getAttribute("aria-label") || e.textContent || e.name || e.tagName).replace(/\s+/g, " ").trim().slice(0, 28)}\u201D`, faint = (e) => {
     for (let n = e; n && n !== document.body; n = n.parentElement) if (parseFloat(getComputedStyle(n).opacity) < 0.05) return n;
     return null;
@@ -3329,10 +3329,10 @@ function finish2() {
     if (kin.some((x) => reach(x, /:focus/))) continue;
     (kin.some((x) => reach(x, /:hover/)) ? hover : ghost).push(label(e));
   }
-  if (hover.length) out.push(`shown only while the pointer is over it, so touch and keyboard never see it: ${say(hover)}. Show it always, or at least with :focus-within and @media (hover: none)`);
-  if (ghost.length) out.push(`invisible, but the Tab key still lands on it: ${say(ghost)}. Use visibility: hidden or inert while it is closed`);
+  if (hover.length) out.push(`shown only while the pointer is over it, so touch and keyboard never see it: ${say2(hover)}. Show it always, or at least with :focus-within and @media (hover: none)`);
+  if (ghost.length) out.push(`invisible, but the Tab key still lands on it: ${say2(ghost)}. Use visibility: hidden or inert while it is closed`);
   const torn = els.filter((e) => words3(e).length && parseFloat(getComputedStyle(e).letterSpacing) > 0.2 && /[\u0600-\u06FF\u0750-\u077F\u0900-\u0DFF]{3}/.test(words3(e).map((n) => n.data).join("")));
-  if (torn.length) out.push(`letter-spacing pulls a joined script apart: ${say(torn.map(q2))}. Set it to 0 for this language`);
+  if (torn.length) out.push(`letter-spacing pulls a joined script apart: ${say2(torn.map(q2))}. Set it to 0 for this language`);
   if (gap && gap[0] < 0.05 && full > H2 * 1.3) out.push(`almost nothing on the screen that starts ${gap[1]}px down (${Math.round(gap[0] * 100)}% used). If it is a pause, keep it; if content failed to appear or a heading is stranded, fix it`);
   return out;
 }
@@ -4078,7 +4078,7 @@ var init_askpage = __esm({
     });
     DOTS = [["red", "#d9292b"], ["orange", "#f2701d"], ["yellow", "#f7cf2e"], ["green", "#1f8a4c"], ["teal", "#0e8c8c"], ["blue", "#1f5fe0"], ["navy", "#152a5e"], ["purple", "#7a3bd1"], ["pink", "#ee5fa0"], ["brown", "#7a4a2b"], ["black", "#111"], ["white", "#fff"]];
     TICK = '<span class="tick" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 9.5 3.6 3.6 7.4-8"/></svg></span>';
-    card = (type, name2, value, cls, inside, title, say) => `<label class="look"><input class="hide" type="${type}" name="${name2}" value="${value}"><span class="${cls}" aria-hidden="true">${inside}</span>${TICK}<b class="n">${title}</b>${say ? `<span class="d">${say}</span>` : ""}</label>`;
+    card = (type, name2, value, cls, inside, title, say2) => `<label class="look"><input class="hide" type="${type}" name="${name2}" value="${value}"><span class="${cls}" aria-hidden="true">${inside}</span>${TICK}<b class="n">${title}</b>${say2 ? `<span class="d">${say2}</span>` : ""}</label>`;
     chip = (type, name2, value, t2) => `<label><input class="hide" type="${type}" name="${name2}" value="${value}"><span>${t2}</span></label>`;
     cap = (s) => s[0].toUpperCase() + s.slice(1);
     dots = (k2, never2) => DOTS.map(([n, c]) => `<label title="${cap(n)}"><input class="hide" type="checkbox" name="${k2}" value="${n}" aria-label="${never2 ? "Never " : ""}${n}"><span class="dot" style="background:${c}"></span></label>`).join("");
@@ -14021,9 +14021,9 @@ function appendTextFallbackForNonObject(result) {
 }
 var MAX_LENGTH = 8192;
 function validationMessage(error2) {
-  const text3 = String(error2);
-  if (text3.length <= MAX_LENGTH) return text3;
-  return text3.slice(0, MAX_LENGTH).replace(/[\uD800-\uDBFF]$/, "") + "... (truncated)";
+  const text2 = String(error2);
+  if (text2.length <= MAX_LENGTH) return text2;
+  return text2.slice(0, MAX_LENGTH).replace(/[\uD800-\uDBFF]$/, "") + "... (truncated)";
 }
 function isNonObjectJsonSchemaRoot(json) {
   return json["type"] !== "object";
@@ -22059,7 +22059,7 @@ var require_core$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
     }
     errorsText(errors = this.errors, { separator = ", ", dataVar = "data" } = {}) {
       if (!errors || errors.length === 0) return "No errors";
-      return errors.map((e) => `${dataVar}${e.instancePath} ${e.message}`).reduce((text3, msg) => text3 + separator + msg);
+      return errors.map((e) => `${dataVar}${e.instancePath} ${e.message}`).reduce((text2, msg) => text2 + separator + msg);
     }
     $dataMetaSchema(metaSchema, keywordsJsonPointers) {
       const rules = this.RULES.all;
@@ -27637,6 +27637,42 @@ import { readFileSync as readFileSync7 } from "node:fs";
 // node_modules/@modelcontextprotocol/server/dist/index.mjs
 var DEFAULT_MAX_REQUEST_BODY_SIZE = 4 * 1024 * 1024;
 
+// mcp/hosted.mjs
+var FREE = "Wikimedia Commons, The Met or NASA (free to use, CC0 or public domain)";
+var pins = (s) => `{ ${s.split(",").map((p) => p.split("=")).filter(([k2]) => k2 !== "make").map(([k2, v]) => `${k2}: ${/^[\d.]+$/.test(v) ? v : `"${v}"`}`).join(", ")} }`;
+var TURN = [
+  [/^.*antislop component all.*\n?/gm, ""],
+  [/^.*antislop direct "…" --pin.*\n?/gm, ""],
+  [/A site they like also goes into: antislop like.*/g, "Remember the sites they like, and what they like in each: it goes into the brief as well."],
+  [/antislop like "([^"]+)" --for (\w+)/g, "write down what to take from each and what to leave, such as the $2 of $1"],
+  [/They told you \(\.antislop\/brief\.json\);/g, "They told you;"],
+  [/--house (\S+) --pin (\S+)/g, (_, h, p) => `house: "${h}", pins: ${pins(p)}`],
+  [/--pin (\S+)/g, (_, p) => `pins: ${pins(p)}`],
+  [/antislop sites (?:"([^"]+)"|([\w-]+))/g, (_, a, b) => `antislop_sites trade: "${a ?? b}"`],
+  [/--in ([A-Z]{2})/g, 'country: "$1"'],
+  [/antislop use ([\w-]+)/g, 'antislop_use kind: "$1"'],
+  [/antislop hero (<id>|[\w-]+)/g, 'antislop_hero name: "$1"'],
+  [/`antislop hero`/g, "antislop_hero"],
+  [/antislop buttons ([\w-]+)/g, 'antislop_buttons name: "$1"'],
+  [/antislop component find "([^"]+)"/g, 'antislop_component find: "$1"'],
+  [/antislop component ([\w-]+)/g, 'antislop_component id: "$1"'],
+  [/`antislop component`/g, "antislop_component"],
+  [/`antislop buttons`/g, "antislop_buttons"],
+  [/antislop sites\b/g, "antislop_sites"],
+  [/read its site: antislop adopt.*/g, "open its site and take the colours, type, corners and motion from there."],
+  [/`antislop direct … --css 1 > tokens\.css`/g, "antislop_direct with css: 1, saved as tokens.css"],
+  [/`antislop pictures "<the thing>"` looks through collections that give their pictures away\./g, `Search ${FREE} for the thing itself.`],
+  [/ \(`antislop pictures cut`\)/g, ""],
+  [/a real picture: antislop pictures "…"/g, `a real picture: ${FREE}`],
+  [/antislop pictures ("[^"]+")/g, "search $1 in a free collection"],
+  [/`antislop look`/g, "Look at it at desktop and phone size"]
+];
+var hosted = (t2) => TURN.reduce((s, [a, b]) => s.replace(a, b), t2);
+var INSTRUCTIONS = "Design direction, working parts and checks for anything a person will look at. For a new website, first ask (antislop_ask): what kind of site, for whom, which looks they love, and one to three sites or pictures they like (Apple, Google, YouTube, any) with the part of each they like. Then find out who uses this, for what, and what five real examples do: antislop_sites names who to study in their trade, antislop_use says what each kind of page owes its visitor. No design before that. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject's world, then antislop_direct as a challenger with their answers, take working parts from antislop_component, build, look at it at desktop and phone size, and check the code with antislop_lint. Existing page: start with the check. \u201CLike Apple\u201D or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person's own wishes beat every rule here except the floor. Opening pages in a browser, the full checkup and keeping notes in a project need the kit itself: https://github.com/MrChartist/anti-slop-design-pr";
+var chapterNote = (tools) => `Read through the connector. The tools here are ${tools.join(", ")}. The chapter also names commands (antislop \u2026), files in .antislop/ and tools that open a browser; those come with the kit installed in a project (https://github.com/MrChartist/anti-slop-design-pr). Without it: use the tool of the same name if there is one, keep notes in the conversation, and look at the page yourself at desktop and phone size.
+
+`;
+
 // skills/anti-slop-design-pro/scripts/lib/version.mjs
 var VERSION2 = "1.1.0";
 
@@ -28279,13 +28315,13 @@ function direct(b, log = [], habits = null) {
   const material = b.material?.length ? b.material : COMPOSITIONS.find((c) => c.id === b.pins?.composition)?.needs || ["words"];
   const badMat = material.filter((m) => !MATERIALS.includes(m));
   if (badMat.length) throw new Error(`Unknown material "${badMat.join(", ")}". Use: ${MATERIALS.join(", ")}. List only what really exists.`);
-  const pins = b.pins || {}, w2 = b.wants || {};
-  const asked = b.house || pins.house || (pins.voice || pins.ground ? null : houseIn(subject));
+  const pins2 = b.pins || {}, w2 = b.wants || {};
+  const asked = b.house || pins2.house || (pins2.voice || pins2.ground ? null : houseIn(subject));
   let home = asked ? typeof asked === "object" ? asked : house(asked) : null;
   const theirs = home && lch(home.light.accent).h;
-  if (home && (pins.accent ?? pins.hue) !== void 0) home = recolour(home, pins.accent ?? pins.hue);
+  if (home && (pins2.accent ?? pins2.hue) !== void 0) home = recolour(home, pins2.accent ?? pins2.hue);
   const lived = home && asDirection(home);
-  const settled = (home || pins.voice && pins.ground) && pins.composition;
+  const settled = (home || pins2.voice && pins2.ground) && pins2.composition;
   const count2 = settled ? 1 : Math.min(5, Math.max(1, b.count ?? 3));
   const round = b.round ?? 0;
   const tags2 = /* @__PURE__ */ new Set([...b.tags || [], ...w2.tags || [], ...TAG_HINTS.filter(([re2]) => re2.test(subject)).flatMap(([, t2]) => t2)]);
@@ -28327,19 +28363,19 @@ function direct(b, log = [], habits = null) {
   const out = [];
   for (let i = 0; i < count2; i++) {
     roll(`voice${i}`);
-    const voice = pins.voice ? pinned(VOICES, pins.voice, "voice") : pick2(voices.filter(fits), "voice", taken2.voice, (v) => (w2.classes?.includes(v.class) ? 3 : 0) + (taken2.cls.has(v.class) ? -4 : 0) + (rutFaces.has(v.display.family) || rutFaces.has(v.body.family) ? -8 : 0));
+    const voice = pins2.voice ? pinned(VOICES, pins2.voice, "voice") : pick2(voices.filter(fits), "voice", taken2.voice, (v) => (w2.classes?.includes(v.class) ? 3 : 0) + (taken2.cls.has(v.class) ? -4 : 0) + (rutFaces.has(v.display.family) || rutFaces.has(v.body.family) ? -8 : 0));
     roll(`ground${i}`);
-    const ground = pins.ground ? pinned(GROUNDS, pins.ground, "ground") : pick2(hand, "ground", taken2.ground, (g) => taken2.surface.has(g.surface) ? -3 : 0);
+    const ground = pins2.ground ? pinned(GROUNDS, pins2.ground, "ground") : pick2(hand, "ground", taken2.ground, (g) => taken2.surface.has(g.surface) ? -3 : 0);
     roll(`composition${i}`);
-    const comp = pins.composition ? pinned(COMPOSITIONS, pins.composition, "composition") : pick2(comps, "composition", taken2.comp, (c) => c.needs[0] === material[0] ? 0.15 : 0);
+    const comp = pins2.composition ? pinned(COMPOSITIONS, pins2.composition, "composition") : pick2(comps, "composition", taken2.comp, (c) => c.needs[0] === material[0] ? 0.15 : 0);
     roll(`move${i}`);
-    const move = pins.move ? pinned(MOVES, pins.move, "move") : pick2(moves, "move", taken2.move, (m) => m.axis && !/wdth|slnt/.test(voice.display.axes) ? -9 : 0);
+    const move = pins2.move ? pinned(MOVES, pins2.move, "move") : pick2(moves, "move", taken2.move, (m) => m.axis && !/wdth|slnt/.test(voice.display.axes) ? -9 : 0);
     roll(`finish${i}`);
     const motion = pick2(loved(MOTION.filter((m) => m.modes.includes(mode)), w2.motions), "motion", taken2.motion, (m) => m.id === "scrubbed" && move.id !== "same-object" && move.id !== "type-acts" ? -9 : 0);
-    const shape = pins.shape ? pinned(SHAPES, pins.shape, "shape") : pick2(loved(SHAPES, w2.shapes), "shape", taken2.shape, (s) => mode === "operate" && ["tool", "eased"].includes(s.id) ? 2 : 0);
+    const shape = pins2.shape ? pinned(SHAPES, pins2.shape, "shape") : pick2(loved(SHAPES, w2.shapes), "shape", taken2.shape, (s) => mode === "operate" && ["tool", "eased"].includes(s.id) ? 2 : 0);
     roll(`hue${i}`);
-    let hue = pins.hue;
-    const own3 = w2.hues?.length && pins.accent === void 0 ? w2.hues[i % w2.hues.length] : void 0;
+    let hue = pins2.hue;
+    const own3 = w2.hues?.length && pins2.accent === void 0 ? w2.hues[i % w2.hues.length] : void 0;
     if (hue === void 0 && own3 !== void 0 && i % 2 === 0) hue = own3;
     if (hue === void 0) {
       const cand = Array.from({ length: 40 }, () => Math.floor(rand() * 360));
@@ -28347,7 +28383,7 @@ function direct(b, log = [], habits = null) {
       hue = cand.map((h) => [val(h) + rand() * 25, h]).sort((p, q2) => q2[0] - p[0])[0][1];
     }
     roll(`accent${i}`);
-    let accent = pins.accent ?? (own3 !== void 0 && hue !== own3 ? own3 : void 0);
+    let accent = pins2.accent ?? (own3 !== void 0 && hue !== own3 ? own3 : void 0);
     if (accent === void 0) {
       const turn = [150, 180, 210, 95, 265][Math.floor(rand() * 5)];
       accent = (hue + turn) % 360;
@@ -28364,9 +28400,9 @@ function direct(b, log = [], habits = null) {
     taken2.motion.add(motion.id);
     const { tokens, pairs: pairs2 } = palette(ground, hue, accent);
     roll(`scheme${i}`);
-    const scheme = pins.colours ? pinned(SCHEMES, String({ 1: "one", 2: "pair", 3: "chord", 5: "full" }[pins.colours] ?? pins.colours), "colours") : pick2(loved(SCHEMES, w2.schemes), "colours", taken2.scheme);
+    const scheme = pins2.colours ? pinned(SCHEMES, String({ 1: "one", 2: "pair", 3: "chord", 5: "full" }[pins2.colours] ?? pins2.colours), "colours") : pick2(loved(SCHEMES, w2.schemes), "colours", taken2.scheme);
     roll(`make${i}`);
-    const made = pins.make ? pinned(MAKES, pins.make, "make") : pick2(w2.makes?.length ? loved(MAKES, w2.makes) : MAKES.filter((m) => m.deal), "make", taken2.make, (m) => m.id === "lit" ? lch(tokens.ground).l < 0.5 ? 1.5 : -9 : 0);
+    const made = pins2.make ? pinned(MAKES, pins2.make, "make") : pick2(w2.makes?.length ? loved(MAKES, w2.makes) : MAKES.filter((m) => m.deal), "make", taken2.make, (m) => m.id === "lit" ? lch(tokens.ground).l < 0.5 ? 1.5 : -9 : 0);
     taken2.make.add(made.id);
     taken2.scheme.add(scheme.id);
     const set = colours(scheme, hue, accent, tokens, rand);
@@ -28383,9 +28419,9 @@ function direct(b, log = [], habits = null) {
       make: { id: made.id, name: made.name, says: made.says }
     });
   }
-  const lent = !asked && b.likes ? Object.fromEntries(Object.entries(b.likes).filter(([p]) => !{ colour: pins.ground || pins.colours, type: pins.voice, shape: pins.shape }[p])) : {};
+  const lent = !asked && b.likes ? Object.fromEntries(Object.entries(b.likes).filter(([p]) => !{ colour: pins2.ground || pins2.colours, type: pins2.voice, shape: pins2.shape }[p])) : {};
   for (const [part, { house: g }] of Object.entries(lent)) {
-    const h = part === "colour" && (pins.accent ?? pins.hue) !== void 0 ? recolour(g, pins.accent ?? pins.hue) : g, w3 = asDirection(h);
+    const h = part === "colour" && (pins2.accent ?? pins2.hue) !== void 0 ? recolour(g, pins2.accent ?? pins2.hue) : g, w3 = asDirection(h);
     for (const d of out) {
       if (part === "colour") {
         d.ground = w3.ground;
@@ -28400,18 +28436,18 @@ function direct(b, log = [], habits = null) {
     }
   }
   if (home) for (const d of out) {
-    const own3 = home.colours || [], n = pins.colours ? { one: 1, pair: 2, neighbours: 3, chord: 3, full: 5 }[pins.colours] ?? Number(pins.colours) : own3.length;
+    const own3 = home.colours || [], n = pins2.colours ? { one: 1, pair: 2, neighbours: 3, chord: 3, full: 5 }[pins2.colours] ?? Number(pins2.colours) : own3.length;
     d.colours = { id: "house", name: "Their set", says: home.colourUse || "Their colours, one kind of thing each.", set: own3.slice(0, n).map((c) => triple(c[0], home.light)), dark: home.dark && own3.slice(0, n).map((c) => triple(c[1] ?? c[0], home.dark)) };
     d.voice = lived.voice;
     d.ground = lived.ground;
     d.motion = lived.motion;
     d.shape = lived.shape;
     d.text = lived.text;
-    if (!pins.make) {
+    if (!pins2.make) {
       const m = MAKES.find((x) => x.id === (HOUSE_MAKE[home.id] || "flat"));
       d.make = { id: m.id, name: m.name, says: m.says };
     }
-    if (home.dark && pins.theme === "dark") {
+    if (home.dark && pins2.theme === "dark") {
       d.ground = { ...lived.ground, tokens: home.dark, dark: void 0, pairs: pairsOf(home.dark) };
       d.colours = { ...d.colours, set: d.colours.dark, dark: void 0 };
     }
@@ -28424,7 +28460,7 @@ function direct(b, log = [], habits = null) {
     tags: [...tags2],
     use: useOf(subject),
     lent: Object.fromEntries(Object.entries(lent).map(([p, v]) => [p, v.id])),
-    ...home && { house: { id: home.id, name: home.name, how: b.house || pins.house ? "asked for" : "named in the brief", recoloured: theirs !== lch(home.light.accent).h, known: home.known, lazy: home.lazy, better: home.better, moves: home.moves, never: home.never, ours: home.ours, from: home.from } },
+    ...home && { house: { id: home.id, name: home.name, how: b.house || pins2.house ? "asked for" : "named in the brief", recoloured: theirs !== lch(home.light.accent).h, known: home.known, lazy: home.lazy, better: home.better, moves: home.moves, never: home.never, ours: home.ours, from: home.from } },
     rut: home ? [`the lazy ${home.name.split(",")[0]}: ${home.lazy}`] : ruts.length ? ruts.map((r) => r.say) : ["no category reflex on file: name the page this subject always gets, and its predictable opposite, before choosing"],
     directions: out,
     makeItTheirs: [
@@ -28567,7 +28603,7 @@ var LIKE = [["timetable", "schedule departure train bus programme times leave"],
 function find(words3, most = 8) {
   const said = String(words3).toLowerCase(), root = (w2) => w2.replace(/(?:ies)$/, "y").replace(/(?<=[a-z]{3})s$/, ""), split2 = (s) => s.split(/[^a-z0-9€]+/).filter((w2) => w2.length > 2 && !/^(?:the|and|for|with|that|this|from|some|part|section)$/.test(w2)).map(root);
   const ask2 = split2(said.replace(/\blog in\b/g, "login").replace(/\bbook(?:ing)?\b(?= (?:a|an|in|the|time|day)\b)/, "book")), kinds = new Set(SAID.filter(([re2]) => re2.test(said)).map(([, k2]) => k2)), also = [...new Set(LIKE.filter(([w2]) => ask2.includes(root(w2))).flatMap(([, l]) => split2(l)))].filter((w2) => !ask2.includes(w2));
-  const all3 = components(), fit2 = (text3, w2) => new RegExp(`\\b${w2}s?\\b`, "i").test(text3) ? 1 : new RegExp(`\\b${w2}`, "i").test(text3) ? 0.4 : 0, worth = Object.fromEntries([...ask2, ...also].map((w2) => [w2, Math.log((all3.length + 1) / (1 + all3.filter((c) => fit2(`${c.id} ${c.title} ${c.use}`, w2)).length))]));
+  const all3 = components(), fit2 = (text2, w2) => new RegExp(`\\b${w2}s?\\b`, "i").test(text2) ? 1 : new RegExp(`\\b${w2}`, "i").test(text2) ? 0.4 : 0, worth = Object.fromEntries([...ask2, ...also].map((w2) => [w2, Math.log((all3.length + 1) / (1 + all3.filter((c) => fit2(`${c.id} ${c.title} ${c.use}`, w2)).length))]));
   const mark = (c, l) => l.reduce((n, w2) => n + worth[w2] * (3 * fit2(c.id.replaceAll("-", " "), w2) + 3 * fit2(c.title, w2) + 2 * fit2(c.use, w2) - fit2(c.not, w2)), 0);
   const score = (c) => {
     const n = mark(c, ask2) + 0.45 * mark(c, also), k2 = kinds.has(c.id.split("-")[0]) || kinds.has("media") && /^med-/.test(c.id);
@@ -28892,7 +28928,7 @@ var NUM2 = /0[xXbBoO][\da-fA-F_]+n?|(?:\d[\d_]*\.?[\d_]*|\.\d[\d_]*)(?:[eE][+-]?
 function readHtml(src) {
   const top = { tag: "#top", attrs: [], kids: [] }, stack2 = [top];
   let i = 0;
-  const at6 = () => stack2[stack2.length - 1], text3 = (t2) => {
+  const at6 = () => stack2[stack2.length - 1], text2 = (t2) => {
     const l = at6().kids.at(-1);
     if (l?.text != null) l.text += t2;
     else if (t2) at6().kids.push({ text: t2 });
@@ -28907,10 +28943,10 @@ function readHtml(src) {
   while (i < src.length) {
     const lt = src.indexOf("<", i);
     if (lt < 0) {
-      text3(decode2(src.slice(i)));
+      text2(decode2(src.slice(i)));
       break;
     }
-    if (lt > i) text3(decode2(src.slice(i, lt)));
+    if (lt > i) text2(decode2(src.slice(i, lt)));
     if (src.startsWith("<!--", lt)) {
       const e = src.indexOf("-->", lt);
       at6().kids.push({ comment: src.slice(lt + 4, e) });
@@ -28919,7 +28955,7 @@ function readHtml(src) {
     }
     const m = sticky(TAG, src, lt);
     if (!m) {
-      text3("<");
+      text2("<");
       i = lt + 1;
       continue;
     }
@@ -29185,7 +29221,7 @@ function script(part, src, { prefixes, rootClass, wrapped, names: names2 }) {
     while (p[i] && (p[i].t === "sp" || p[i].t === "com"));
     return i;
   };
-  const swap = (i, v) => edits.push([p[i].at, p[i].at + p[i].v.length, v]), text3 = (a, b) => src.slice(p[a].at, p[b].at + p[b].v.length);
+  const swap = (i, v) => edits.push([p[i].at, p[i].at + p[i].v.length, v]), text2 = (a, b) => src.slice(p[a].at, p[b].at + p[b].v.length);
   const over = (i) => {
     let e = pair.get(i);
     while (p[e].t === "tpl" && p[e].v.endsWith("${")) e = pair.get(e);
@@ -29253,7 +29289,7 @@ function script(part, src, { prefixes, rootClass, wrapped, names: names2 }) {
         if (p[a].v === "{" && pair.get(a) === b) {
           const last = real(b, -1), at7 = p[last].at + p[last].v.length;
           edits.push([at7, at7, `, ${give}`]);
-        } else edits.push([p[a].at, p[b].at + p[b].v.length, `{ capture: ${text3(a, b)}, ${give} }`]);
+        } else edits.push([p[a].at, p[b].at + p[b].v.length, `{ capture: ${text2(a, b)}, ${give} }`]);
       }
     } else if (FROM_SCOPE.includes(x.v)) {
       if (!member) {
@@ -29491,14 +29527,14 @@ function jsx(kids, { react, n, root, strict }) {
     if (react && el.tag === "textarea" && el.kids.length) out.push(`defaultValue=${/["\\\n]/.test(el.kids[0].text) ? `{${lit(el.kids[0].text)}}` : val(el.kids[0].text)}`);
     return el === root ? [...out, ...root.extra] : out;
   };
-  const text3 = (t2, alone) => /[{}]|^ | $|  |\n/.test(t2) && !(alone && !/[{}\n]|  /.test(t2)) ? `{${lit(t2)}}` : odd(t2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&apos;").replace(/"/g, "&quot;"));
+  const text2 = (t2, alone) => /[{}]|^ | $|  |\n/.test(t2) && !(alone && !/[{}\n]|  /.test(t2)) ? `{${lit(t2)}}` : odd(t2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&apos;").replace(/"/g, "&quot;"));
   const kidsOf = (el) => react && el.tag === "textarea" ? [] : el.kids;
-  const inline = (k2) => k2.comment != null ? `{/*${k2.comment}*/}` : k2.text != null ? text3(k2.text, true) : (() => {
+  const inline = (k2) => k2.comment != null ? `{/*${k2.comment}*/}` : k2.text != null ? text2(k2.text, true) : (() => {
     const a = own3(k2), o = `<${k2.tag}${a.length ? ` ${a.join(" ")}` : ""}`, l = kidsOf(k2);
     return l.length ? `${o}>${l.map(inline).join("")}</${k2.tag}>` : isVoid(k2.tag) || k2.svg || react ? `${o} />` : `${o}></${k2.tag}>`;
   })();
   const put2 = (k2, d) => {
-    if (k2.text != null || k2.comment != null) return lines2(d) + (k2.comment != null ? inline(k2) : text3(k2.text, false));
+    if (k2.text != null || k2.comment != null) return lines2(d) + (k2.comment != null ? inline(k2) : text2(k2.text, false));
     const l = kidsOf(k2), one = inline(k2);
     if (k2 !== root && (!l.some((x) => x.tag && BLOCK.has(x.tag)) || l.length < 2) && one.length + d * 2 <= 130) return lines2(d) + one;
     const a = own3(k2), long = a.join(" ").length + d * 2 > 130 && a.length > 2, o = `${lines2(d)}<${k2.tag}${long ? a.map((x) => `
@@ -29517,9 +29553,9 @@ function html(kids, { hold, hide: hide2 = (t2) => t2, n, root, attr = () => null
     const l = el.attrs.filter(([k2]) => el !== root || !root.skip?.includes(k2)).map(([k2, v]) => attr(el, k2, v) ?? (v === true ? k2 : typeof v === "string" ? `${k2}="${hide2(attrText(v))}"` : hold(k2, v)));
     return el === root ? [...l, ...root.extra] : l;
   };
-  const text3 = (t2) => hide2(odd(t2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")));
+  const text2 = (t2) => hide2(odd(t2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")));
   const shut = (k2) => isVoid(k2.tag) ? "" : `</${k2.tag}>`;
-  const inline = (k2) => k2.comment != null ? `<!--${k2.comment}-->` : k2.text != null ? text3(k2.text) : (() => {
+  const inline = (k2) => k2.comment != null ? `<!--${k2.comment}-->` : k2.text != null ? text2(k2.text) : (() => {
     const a = attrs(k2), o = `<${k2.tag}${a.length ? ` ${a.join(" ")}` : ""}`;
     return k2.svg && !k2.kids.length ? `${o} />` : `${o}>${k2.kids.map(inline).join("")}${shut(k2)}`;
   })();
@@ -29631,7 +29667,7 @@ var WRITE = {
     const types = ts ? ["type ComponentPropsWithoutRef", .../as CSSProperties/.test(m + inner) ? ["type CSSProperties"] : []] : [], got = [...hooks, ...types];
     const el = ts ? `<HTMLElementTagNameMap['${tag}']>` : "";
     const waits = !!code && /\bawait\b|\.then\(/.test(r.js);
-    const text3 = [
+    const text2 = [
       ...code ? ["'use client';", ""] : [],
       ...got.length ? [`import { ${got.join(", ")} } from 'react';`] : [],
       ...code ? [`import { start } from './${part.id}.script${js ? ".js" : ""}';`] : [],
@@ -29649,7 +29685,7 @@ var WRITE = {
       "}",
       ""
     ].join("\n");
-    return [{ name: `${name2}.${js ? "jsx" : "tsx"}`, text: text3 }, { name: `${part.id}.css`, text: `${r.css}
+    return [{ name: `${name2}.${js ? "jsx" : "tsx"}`, text: text2 }, { name: `${part.id}.css`, text: `${r.css}
 ` }, ...code ? [{ name: `${part.id}.script.${js ? "js" : "ts"}`, text: `${js ? "" : LOOSE}import { scope } from './${SHARED}${js ? ".js" : ""}';
 
 /** What ${part.id} does, for the one element it is given. Gives back the function that stops it. */
@@ -29661,7 +29697,7 @@ ${start(r, { ts, exported: true })}
     root.extra = ["{...props}", ...code ? ["ref={begin}"] : [], `class={${cls ? `\`${cls}\${props.class ? \` \${props.class}\` : ''}\`` : "props.class"}}`, "STYLE"];
     let m = jsx([root], { react: null, n: 2, root });
     m = m.replace(/( |\n +)STYLE/, (_, gap) => root.style ? `${gap}style={{ ${root.style}, ...props.style }}` : "");
-    const text3 = [
+    const text2 = [
       ...got.length ? [`import { ${got.join(", ")} } from 'solid-js';`] : [],
       ...code ? [`import { start } from './${part.id}.script${js ? ".js" : ""}';`] : [],
       `import './${part.id}.css';`,
@@ -29682,7 +29718,7 @@ ${start(r, { ts, exported: true })}
       "}",
       ""
     ].join("\n");
-    return [{ name: `${name2}.${js ? "jsx" : "tsx"}`, text: text3 }, { name: `${part.id}.css`, text: `${r.css}
+    return [{ name: `${name2}.${js ? "jsx" : "tsx"}`, text: text2 }, { name: `${part.id}.css`, text: `${r.css}
 ` }, ...code ? [{ name: `${part.id}.script.${js ? "js" : "ts"}`, text: `${js ? "" : LOOSE}import { scope } from './${SHARED}${js ? ".js" : ""}';
 
 /** What ${part.id} does, for the one element it is given. Gives back the function that stops it. */
@@ -29701,8 +29737,8 @@ ${start(r, { ts, exported: true })}
       ...usesId ? [`const id = \`${part.id}-\${useId()}\`; // its own for every copy, the same on the server`] : [],
       ...code ? ["const root = ref(null);", "let stop;", `onMounted(() => { stop = start(root.value${code.id ? ", id" : ""}); });`, "onBeforeUnmount(() => stop?.());", "", "// What it does, for the one element it is given. Gives back the function that stops it.", start(r)] : []
     ];
-    const text3 = [`<!-- ${about(part).join("\n     ").replace(/--/g, "- -")} -->`, ...got.length ? ["<script setup>", ...setup, "</script>", ""] : [], "<template>", m, "</template>", "", "<style>", r.css, "</style>", ""].join("\n");
-    return [{ name: `${r.name}.vue`, text: text3 }, ...code ? [shared2()] : []];
+    const text2 = [`<!-- ${about(part).join("\n     ").replace(/--/g, "- -")} -->`, ...got.length ? ["<script setup>", ...setup, "</script>", ""] : [], "<template>", m, "</template>", "", "<style>", r.css, "</style>", ""].join("\n");
+    return [{ name: `${r.name}.vue`, text: text2 }, ...code ? [shared2()] : []];
   },
   svelte(r) {
     const { part, code, usesId, root, cls } = r, hush = hushed(root), dollar = { $: "one", $$: "all" };
@@ -29734,15 +29770,15 @@ ${start(r, { ts, exported: true })}
       ...usesId ? ["const uid = $props.id();", `const id = \`${part.id}-\${uid}\`; // its own for every copy, the same on the server`] : [],
       ...code ? ["let root;", `onMount(() => start(root${code.id ? ", id" : ""}));`, "", "// What it does, for the one element it is given. Gives back the function that stops it.", start(r)] : []
     ];
-    const text3 = [`<!-- ${about(part).join("\n     ").replace(/--/g, "- -")} -->`, "<script>", indent(setup.join("\n"), 1), "</script>", "", ...hush.length ? [`<!-- svelte-ignore ${hush.join(", ")} -->`] : [], m, "", "<style>", ":global {", r.css, "}", "</style>", ""].join("\n");
-    return [{ name: `${r.name}.svelte`, text: text3 }, ...code ? [shared2()] : []];
+    const text2 = [`<!-- ${about(part).join("\n     ").replace(/--/g, "- -")} -->`, "<script>", indent(setup.join("\n"), 1), "</script>", "", ...hush.length ? [`<!-- svelte-ignore ${hush.join(", ")} -->`] : [], m, "", "<style>", ":global {", r.css, "}", "</style>", ""].join("\n");
+    return [{ name: `${r.name}.svelte`, text: text2 }, ...code ? [shared2()] : []];
   },
   astro(r) {
     const { part, code, usesId, root, cls } = r;
     root.skip = ["class"];
     root.extra = ["{...rest}", `class:list={[${cls ? `'${cls}', ` : ""}className]}`, `data-part="${part.id}"`, ...code?.id ? ["data-copy={id}"] : []];
     const m = html([root], { n: 0, root, glued: r.glued, hold: (k2, v) => `${k2}={\`${tplText(v)}\`}`, hide: (t2) => t2.replace(/[{}]/g, (c) => c === "{" ? "&#123;" : "&#125;") });
-    const text3 = [
+    const text2 = [
       "---",
       ...about(part).map((l) => `// ${l}`),
       `const { class: className, ${usesId ? `copy = Math.random().toString(36).slice(2, 7), ` : ""}...rest } = Astro.props;`,
@@ -29771,11 +29807,11 @@ ${start(r, { ts, exported: true })}
       ] : [],
       ""
     ].join("\n");
-    return [{ name: `${r.name}.astro`, text: text3 }, ...code ? [shared2()] : []];
+    return [{ name: `${r.name}.astro`, text: text2 }, ...code ? [shared2()] : []];
   },
   element(r) {
     const { part, code, usesId, root } = r, tag = `part-${part.id}`, m = html([root], { n: 1, root, glued: r.glued, hold: (k2, v) => `${k2}="${v.map((x) => typeof x === "string" ? attrText(x) : `${x.id}`).join("")}"` }).replace(/[\\`]/g, "\\$&").replace(/\$\{/g, "\\${").replaceAll("", "${id}");
-    const text3 = [
+    const text2 = [
       ...code ? [`import { scope } from './${SHARED}.js';`, ""] : [],
       block(part),
       `// <script type="module" src="${tag}.js"></script> once, then <${tag}></${tag}> wherever it is wanted.`,
@@ -29803,7 +29839,7 @@ ${m}
       `customElements.get('${tag}') || customElements.define('${tag}', ${r.name});`,
       ""
     ].join("\n");
-    return [{ name: `${tag}.js`, text: text3 }, ...code ? [shared2()] : []];
+    return [{ name: `${tag}.js`, text: text2 }, ...code ? [shared2()] : []];
   }
 };
 var PUBLIC2 = { react: "public/pictures/", vue: "public/pictures/", svelte: "static/pictures/", solid: "public/pictures/", astro: "public/pictures/", element: "the folder your site serves as /pictures/" };
@@ -29829,8 +29865,8 @@ function together(made) {
 }
 function portText(made) {
   const { files, notes: notes2 } = together(made);
-  return `${[...files].map(([name2, text3]) => `===== ${name2}
-${text3.trimEnd()}`).join("\n\n")}
+  return `${[...files].map(([name2, text2]) => `===== ${name2}
+${text2.trimEnd()}`).join("\n\n")}
 
 ${notes2}`;
 }
@@ -29989,7 +30025,8 @@ var GUIDES = {
 };
 var cache = {};
 var guide = (k2) => cache[k2] ??= readFileSync7(new URL(GUIDES[k2][0], SKILL), "utf8").replace(/^---\n[\s\S]*?\n---\n+/, "");
-var text = (t2, structuredContent) => ({ content: [{ type: "text", text: t2 }], ...structuredContent ? { structuredContent } : {} });
+var say = (t2, structuredContent) => ({ content: [{ type: "text", text: t2 }], ...structuredContent ? { structuredContent } : {} });
+var TOOLS = ["ask", "direct", "use", "sites", "hero", "buttons", "house", "component", "board", "lint", "rules", "guide"].map((t2) => `antislop_${t2}`);
 var ids = (l) => l.map((x) => x.id).join(", ");
 var Brief = {
   subject: string2().min(12).max(2e3).describe("One or two sentences: what it is, who it is for, what they come to do"),
@@ -30011,9 +30048,20 @@ var Brief = {
 };
 var ICON = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGl0bGU+T24gUHVycG9zZTwvdGl0bGU+PHN0eWxlPnBhdGh7ZmlsbDojMTIxNzFkfUBtZWRpYShwcmVmZXJzLWNvbG9yLXNjaGVtZTpkYXJrKXtwYXRoe2ZpbGw6I2ZmZn19PC9zdHlsZT48cGF0aCBmaWxsPSIjMTIxNzFkIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yIDUwYTQ4IDQ4IDAgMSAwIDk2IDBhNDggNDggMCAxIDAgLTk2IDB6TTI2LjM2IDQzLjY0YTMwIDMwIDAgMSAwIDYwIDBhMzAgMzAgMCAxIDAgLTYwIDB6Ii8+PGNpcmNsZSBmaWxsPSIjZjA1MDNmIiBjeD0iNTYuMzYiIGN5PSI0My42NCIgcj0iMjEiLz48L3N2Zz4=";
 function createServer({ local = false, project: project2 } = {}) {
-  const server = new McpServer({ name: "anti-slop-design-pro", title: "On Purpose", version: VERSION2, websiteUrl: "https://github.com/MrChartist/anti-slop-design-pr", icons: [{ src: ICON, mimeType: "image/svg+xml", sizes: ["any"] }] }, {
-    instructions: "Design direction and checks for anything a person will look at. For a new website, first ask (antislop_ask): what kind of site, for whom, which looks they love; when it is finished, last of all, antislop_checkup on the whole of it. Who to study in their trade: antislop_sites. Before designing, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. Ask the person for one to three references (Apple, Google, YouTube, any site or picture) and which part of each they like; keep each with antislop_like. antislop_use says what each kind of page owes its visitor. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject's world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. \u201CLike Apple\u201D or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person's own wishes beat every rule here except the floor."
+  const text2 = (t2, more) => say(local ? t2 : hosted(t2), more);
+  const server = new McpServer({ name: "anti-slop-design-pro", title: "On Purpose", version: VERSION2, websiteUrl: "https://onpurpose.mrchartist.com", icons: [{ src: ICON, mimeType: "image/svg+xml", sizes: ["any"] }] }, {
+    instructions: !local ? INSTRUCTIONS : "Design direction and checks for anything a person will look at. For a new website, first ask (antislop_ask): what kind of site, for whom, which looks they love; when it is finished, last of all, antislop_checkup on the whole of it. Who to study in their trade: antislop_sites. Before designing, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. Ask the person for one to three references (Apple, Google, YouTube, any site or picture) and which part of each they like; keep each with antislop_like. antislop_use says what each kind of page owes its visitor. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject's world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. \u201CLike Apple\u201D or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person's own wishes beat every rule here except the floor."
   });
+  if (!local) {
+    const add = server.registerTool.bind(server);
+    server.registerTool = (name2, about2, run) => add(name2, about2, async (...a) => {
+      try {
+        return await run(...a);
+      } catch (e) {
+        throw new Error(hosted(e.message));
+      }
+    });
+  }
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
   server.registerTool("antislop_ask", {
     title: "Ask before designing",
@@ -30021,10 +30069,10 @@ function createServer({ local = false, project: project2 } = {}) {
     inputSchema: object({ answers: string2().max(4e3).optional().describe("Their answers, as \u201Ckind: local; who: \u2026; love: glass, soft; motion: small; theme: light; colours: green; hate: purple; pages: home, prices; have: photos, data\u201D. The text the picker page copies works as it is"), about: string2().max(400).optional().describe("What is already known, to guess the kind and offer fitting references") }),
     annotations: { readOnlyHint: !local, destructiveHint: false, openWorldHint: false }
   }, async ({ answers, about: about2 }) => {
-    if (project2) return text(project2.ask(answers, about2));
-    if (!answers) return text(askQuestions(null, about2).replace(/ Easier for them:.*$/m, "").replaceAll("antislop ask save", "antislop_direct with answers:"));
+    if (project2) return text2(project2.ask(answers, about2));
+    if (!answers) return text2(askQuestions(null, about2).replace(/ Easier for them:.*$/m, "").replaceAll("antislop ask save", "antislop_direct with answers:"));
     const { brief, notes: notes2 } = tidy(parseAnswers(answers)), left = missing(brief);
-    return text([briefText(brief), ...notes2, left.length ? `Still to ask: ${left.map((q2) => q2.ask).join(" ")}` : ""].filter(Boolean).join("\n\n"));
+    return text2([briefText(brief), ...notes2, left.length ? `Still to ask: ${left.map((q2) => q2.ask).join(" ")}` : ""].filter(Boolean).join("\n\n"));
   });
   server.registerTool("antislop_direct", {
     title: "Deal design directions",
@@ -30037,9 +30085,9 @@ function createServer({ local = false, project: project2 } = {}) {
     if (css) {
       const d = r.directions[css - 1];
       if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`);
-      return text(tokensFile(d));
+      return say(tokensFile(d));
     }
-    return text((told ? `${briefText(told)}
+    return text2((told ? `${briefText(told)}
 
 ` : "Nobody has asked yet what kind of website this is and which looks they love: antislop_ask.\n\n") + (project2 ? project2.researchBrief() : "") + directText(r));
   });
@@ -30048,16 +30096,16 @@ function createServer({ local = false, project: project2 } = {}) {
     description: `For ${USES.map((u) => u.name.toLowerCase()).join(", ")}: the visitor\u2019s questions, what the first screen owes them, three good ways to do it, what goes wrong with evidence, states people forget, and whose work to study. Use before designing any of these.`,
     inputSchema: object({ kind: string2().max(200).optional().describe("An id such as booking, or a sentence about the page. Leave out for the list") }),
     annotations: readOnly
-  }, async ({ kind }) => text(kind ? useText(use(kind)) : usesList()));
+  }, async ({ kind }) => text2(kind ? useText(use(kind)) : usesList()));
   server.registerTool("antislop_sites", {
     title: "Who to study in a trade",
     description: "The leading sites of 330 trades across the world, with India and other regions, from charting (TradingView), brokers (Groww, Robinhood), quick commerce (Instamart, Blinkit) and phones (Apple, Samsung) to hospitals, farms and city halls: what to look at in each, what everybody in the trade does, what only the best do. Use before researching or designing anything for a business, and to offer the person sites they might like.",
     inputSchema: object({ trade: string2().max(200).optional().describe("In any words: \u201Ccharting platform\u201D, \u201Csell old phones\u201D, or a sentence about the project. Leave out for the whole list"), country: string2().length(2).optional().describe("Two letters, such as IN: that country\u2019s sites come first") }),
     annotations: readOnly
   }, async ({ trade: q2, country }) => {
-    if (!q2) return text(tradesList());
+    if (!q2) return text2(tradesList());
     const t2 = trade(q2), more = tradesOf(q2, 4).filter((x) => x.id !== t2.id);
-    return text(`${tradeText(t2, { land: country?.toUpperCase() })}${more.length ? `
+    return text2(`${tradeText(t2, { land: country?.toUpperCase() })}${more.length ? `
 
 Close to it: ${more.map((x) => `${x.name} (${x.id})`).join(", ")}` : ""}`);
   });
@@ -30066,25 +30114,25 @@ Close to it: ${more.map((x) => `${x.name} (${x.id})`).join(", ")}` : ""}`);
     description: "Ideas for a first screen that is not the centred headline with two buttons: why each works, what it needs, how to build it, how it fails, and a working one to take apart. Use before drawing any landing page or hero. \u201Cnew\u201D gives the steps for making one nobody has.",
     inputSchema: object({ name: _enum(["new", ...HEROES.map((h) => h.id)]).optional().describe("Leave out for the list") }),
     annotations: readOnly
-  }, async ({ name: name2 }) => text(!name2 ? heroesList() : name2 === "new" ? makeText2() : heroText(hero(name2))));
+  }, async ({ name: name2 }) => text2(!name2 ? heroesList() : name2 === "new" ? makeText2() : heroText(hero(name2))));
   server.registerTool("antislop_buttons", {
     title: "What a button is made of",
     description: `Eight makes for buttons, switches and thumbs (${MAKES.map((m) => m.id).join(", ")}), each as CSS worked out from the project\u2019s own tokens: when it suits, how it goes wrong, and the code. \u201Csheet\u201D gives every level in every state as HTML, to put on a page and check. Use when buttons look plain, unfinished or unclear, or when someone asks for glass, soft, 3D or glossy buttons.`,
     inputSchema: object({ name: _enum(["sheet", ...MAKES.map((m) => m.id)]).optional().describe("Leave out for the list") }),
     annotations: readOnly
-  }, async ({ name: name2 }) => text(!name2 ? makesList() : name2 === "sheet" ? sheet() : makeText(make(name2))));
+  }, async ({ name: name2 }) => text2(!name2 ? makesList() : name2 === "sheet" ? sheet() : makeText(make(name2))));
   server.registerTool("antislop_house", {
     title: "Look up a company\u2019s design language",
     description: `The design systems of ${HOUSES.map((h) => h.name.split(",")[0]).join(", ")}: colours light and dark, type, corners, motion, what each is known for, its lazy copy, and what to do instead. Use when someone asks for \u201CApple style\u201D, \u201Clike Google\u201D and so on, then pass the id as house to antislop_direct.`,
     inputSchema: object({ id: _enum(HOUSES.map((h) => h.id)).optional().describe("Leave out to list them") }),
     annotations: readOnly
-  }, async ({ id }) => text(id ? houseText(house(id)) : HOUSES.map((h) => `${h.id}: ${h.name}. ${h.says}`).join("\n")));
+  }, async ({ id }) => text2(id ? houseText(house(id)) : HOUSES.map((h) => `${h.id}: ${h.name}. ${h.says}`).join("\n")));
   server.registerTool("antislop_component", {
     title: "Get a finished part",
     description: `Working parts with all their states, keyboard use, motion and reduced motion, dressed only by the tokens antislop_direct prints. ${components().length} of them: first find (\u201Ccompare prices\u201D, \u201Cchoose a size\u201D), then take one by id before writing your own; replace its sample content.`,
     inputSchema: object({ find: string2().max(120).optional().describe("What people do with it, in a few words. Gives the parts that fit, with their ids"), id: string2().max(60).optional().describe("The part itself. Leave out both for the kinds there are"), as: _enum(FORMS).optional().describe("The framework of the project: the part comes as component files for it, with ids of its own per copy and a clean stop. Leave out for plain HTML"), js: boolean2().optional().describe("With react or solid: plain JavaScript, no types") }),
     annotations: readOnly
-  }, async ({ find: find2, id, as, js }) => text(!id && find2 ? findText(find2) : id && as ? portText([port(id, as, { js })]) : id ? component(id).src + picturesNote(component(id)) : kindsText()));
+  }, async ({ find: find2, id, as, js }) => (id && !as ? say : text2)(!id && find2 ? findText(find2) : id && as ? portText([port(id, as, { js })]) : id ? component(id).src + picturesNote(component(id)) : kindsText()));
   server.registerTool("antislop_board", {
     title: "Draw the directions",
     description: `Draws the same dealt directions as real first screens with your real words, so they can be compared by eye. Send the same brief as antislop_direct. ${local ? "Returns a picture when a browser is available, otherwise HTML." : "Returns one HTML document to save or show."}`,
@@ -30097,7 +30145,7 @@ Close to it: ${more.map((x) => `${x.name} (${x.id})`).join(", ")}` : ""}`);
       const png = await project2.picture(html2).catch(() => null);
       if (png) return { content: [{ type: "text", text: r.directions.map((d) => `${d.n}. ${d.voice.display}, ${d.ground.name}, ${d.composition.name}`).join("\n") }, { type: "image", data: png, mimeType: "image/png" }] };
     }
-    return text(html2);
+    return say(html2);
   });
   server.registerTool("antislop_lint", {
     title: "Check source code",
@@ -30105,10 +30153,10 @@ Close to it: ${more.map((x) => `${x.name} (${x.id})`).join(", ")}` : ""}`);
     inputSchema: object({ code: string2().max(6e5).optional(), filename: string2().max(200).default("page.html").describe("Sets the language by its extension"), ...local ? { paths: array(string2()).max(50).optional().describe("Files or folders to read instead of code") } : {} }),
     annotations: readOnly
   }, async ({ code, filename, paths }) => {
-    if (paths?.length && project2) return text(project2.lint(paths));
+    if (paths?.length && project2) return text2(project2.lint(paths));
     if (!code) throw new Error(local ? "Give code or paths." : "Give the code to check.");
     const f3 = lintSource(code, filename);
-    return text(report(f3, filename, verdict(f3)));
+    return text2(report(f3, filename, verdict(f3)));
   });
   server.registerTool("antislop_rules", {
     title: "Look up a rule",
@@ -30119,8 +30167,8 @@ Close to it: ${more.map((x) => `${x.name} (${x.id})`).join(", ")}` : ""}`);
     const q2 = query.toLowerCase().trim();
     const exact = RULES.filter((r) => r.id === q2 || r.family === q2 || r.layer === q2);
     const hit = exact.length ? exact : RULES.filter((r) => q2.split(/\s+/).every((w2) => `${r.id} ${r.tell} ${r.why} ${r.fix}`.toLowerCase().includes(w2)));
-    if (!hit.length) return text(`No rule mentions "${query}". Rules: ${ids(RULES)}`);
-    return text(hit.map((r) => `${r.id} (${FAMILY[r.family]}${r.weight ? `, weight ${r.weight}` : ""})
+    if (!hit.length) return text2(`No rule mentions "${query}". Rules: ${ids(RULES)}`);
+    return text2(hit.map((r) => `${r.id} (${FAMILY[r.family]}${r.weight ? `, weight ${r.weight}` : ""})
 ${r.tell}
 Why: ${r.why}
 Fix: ${r.fix}${r.earned ? `
@@ -30131,7 +30179,7 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
     description: `Returns one chapter of the method. ${Object.entries(GUIDES).map(([k2, [, d]]) => `${k2}: ${d}`).join(" ")}`,
     inputSchema: object({ chapter: _enum(Object.keys(GUIDES)) }),
     annotations: readOnly
-  }, async ({ chapter }) => text(guide(chapter)));
+  }, async ({ chapter }) => say((local ? "" : chapterNote(TOOLS)) + guide(chapter)));
   if (project2) {
     server.registerTool("antislop_look", {
       title: "Look at the built page",
@@ -30144,19 +30192,19 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
       description: "Eleven steps with a gate each: ask, collect, decide, idea, outline, parts, build, check, details, read, keep. Without arguments: where this project is, what is missing before the next step, and which question of real people is answered in which section. do: plan starts the outline (subject, pages) or shows it; parts holds the library against every section; give prints the brief for one worker (name: research, research/users, parts, home/prices, home, check, read); ok marks a section as looked at; try and keep test a part (name: a file or an id) and add it to the project\u2019s library.",
       inputSchema: object({ do: _enum(["where", "plan", "parts", "give", "ok", "try", "keep"]).optional(), name: string2().max(300).optional(), subject: string2().max(400).optional(), pages: array(string2().max(40)).max(20).optional() }),
       annotations: { readOnlyHint: false, openWorldHint: false }
-    }, async (e) => text(await project2.flow(e)));
+    }, async (e) => text2(await project2.flow(e)));
     server.registerTool("antislop_keep", {
       title: "Keep what works",
       description: "For editing a page that already works. Call before the edit: it remembers every word, look and place, and presses each button to see what it does. Call again with after: true: it says what is broken now, and what changed that nobody asked for. Needs Playwright; buttons are pressed only on local pages, and nothing is sent.",
       inputSchema: object({ page: string2().max(400).describe("Address or path of the page"), after: boolean2().optional().describe("True after the edit"), asked: string2().max(200).optional().describe("CSS selector of the part that was meant to change; several with commas"), words: string2().max(400).optional().describe("Words that were meant to change wherever they are, such as an old price; several with |") }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
-    }, async ({ page, after, asked, words: words3 }) => text(await (after ? project2.kept(page, asked, words3) : project2.keep(page))));
+    }, async ({ page, after, asked, words: words3 }) => text2(await (after ? project2.kept(page, asked, words3) : project2.keep(page))));
     server.registerTool("antislop_match", {
       title: "Same product?",
       description: "Lists every colour, typeface and corner on a page that is not in the project\u2019s DESIGN.md, with where it is used and the nearest one that is. Use after adding a page to an existing product. Needs Playwright.",
       inputSchema: object({ page: string2().max(400), file: string2().max(200).optional().describe("Default DESIGN.md") }),
       annotations: { readOnlyHint: true, openWorldHint: true }
-    }, async ({ page, file }) => text(await project2.match(page, file)));
+    }, async ({ page, file }) => text2(await project2.match(page, file)));
     server.registerTool("antislop_like", {
       title: "Keep a reference",
       description: "Keeps a site, company or picture the person likes: photographs it at desktop and phone size, reads its colours, type, corners and motion, and remembers which part to take. antislop_direct then uses it. With no name, lists what is kept, or what to ask the person. Needs Playwright.",
@@ -30174,13 +30222,13 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
       description: "Opens any site or file and returns its theme by role: colours light and dark (repaired to be readable), type, corners, spacing and motion. Give save to keep it in the project, then use the name as house on the command line. Take the system, never the name, logo, words or pictures. Needs Playwright.",
       inputSchema: object({ target: string2(), save: string2().max(40).optional() }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
-    }, async ({ target, save: save2 }) => text(await project2.adopt(target, save2)));
+    }, async ({ target, save: save2 }) => text2(await project2.adopt(target, save2)));
     server.registerTool("antislop_stress", {
       title: "Stress the page",
       description: "Opens the page from 320 to 1920px, with long words, and with text at 200%, and lists what overflows, is cut off or collides. Run before calling a page done. Needs Playwright.",
       inputSchema: object({ target: string2() }),
       annotations: { readOnlyHint: true, openWorldHint: true }
-    }, async ({ target }) => text(await project2.stress(target)));
+    }, async ({ target }) => text2(await project2.stress(target)));
     server.registerTool("antislop_checkup", {
       title: "Check the finished website",
       description: "The last step, once the website is complete. Opens every page of it at desktop and phone size and really uses every component: points, taps, tabs, opens and closes menus and dialogs, sends forms empty, moves sliders, follows links, loads pictures; then looks, stresses, and holds the site against what the person answered. Returns what to mend, worst first, and writes a report with pictures. Fix, then run again until nothing is left to mend. Needs Playwright; takes from ten seconds to a few minutes. Nothing is sent, and buttons on a live site are pressed only with mine: true.",
@@ -30192,7 +30240,7 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
       description: "The person points at a part of their own running page, writes what should change, and sees the answer in the same place. \u201Copen\u201D gives the address to hand them. \u201Cnext\u201D waits for what they ask and says what, which part, and in which file. \u201Cdone\u201D with one line tells them it is finished; \u201Cways\u201D puts two to five versions of the part on the page to flip through. Go round: next, change it, done, next. Only pages on this computer.",
       inputSchema: object({ do: _enum(["open", "next", "done", "ways"]), target: string2().max(400).optional().describe("open: a page, a folder, or the dev server, such as http://localhost:3000"), n: number2().int().min(1).optional().describe("done, ways: the number of the request"), note: string2().max(300).optional().describe("done: what is different now, one line"), files: array(string2().max(400)).max(5).optional().describe("ways: files that hold only the part\u2019s markup"), names: array(string2().max(60)).max(5).optional().describe("ways: a short name for each") }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false }
-    }, async (e) => text(await project2.live(e)));
+    }, async (e) => text2(await project2.live(e)));
     server.registerTool("antislop_log", {
       title: "Remember a choice",
       description: "Records which voice, ground, composition, move and hue a finished page used (.antislop/log.json in the project), so the next deal avoids them. With no page, lists what is recorded.",
@@ -30201,19 +30249,19 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
     }, async (e) => {
       if (e.page) {
         project2.addLog(e);
-        return text(`Logged ${e.page}.`);
+        return text2(`Logged ${e.page}.`);
       }
       const l = project2.readLog();
-      return text(l.length ? JSON.stringify(l, null, 2) : "Nothing logged in this project yet.");
+      return text2(l.length ? JSON.stringify(l, null, 2) : "Nothing logged in this project yet.");
     });
   }
-  for (const [k2, [, description]] of Object.entries(GUIDES)) server.registerResource(`guide-${k2}`, `antislop://guide/${k2}`, { title: `Anti-slop: ${k2}`, description, mimeType: "text/markdown" }, async (uri) => ({ contents: [{ uri: uri.href, mimeType: "text/markdown", text: guide(k2) }] }));
+  for (const [k2, [, description]] of Object.entries(GUIDES)) server.registerResource(`guide-${k2}`, `antislop://guide/${k2}`, { title: `Anti-slop: ${k2}`, description, mimeType: "text/markdown" }, async (uri) => ({ contents: [{ uri: uri.href, mimeType: "text/markdown", text: (local ? "" : chapterNote(TOOLS)) + guide(k2) }] }));
   server.registerPrompt(
     "design",
     { title: "Design something new", description: "Direction first, then build, then check by eye and by measurement.", argsSchema: object({ what: string2().describe("What to design, for whom, and what they come to do") }) },
     async ({ what }) => ({ messages: [{ role: "user", content: { type: "text", text: `Design this: ${what}
 
-Read antislop_guide chapter "workflow" and follow it. Research the users and uses first, or start from .antislop/research.md if it is there. Then list the real material and ask me for the one missing thing that would help most, if any. Deal with antislop_direct, choose one direction and tell me why in a sentence, build it, then check it${local ? " with antislop_look and antislop_stress" : " with antislop_lint"} and fix what you find.` } }] })
+Read antislop_guide chapter "workflow" and follow it. Research the users and uses first${local ? ", or start from .antislop/research.md if it is there" : ""}. Then list the real material and ask me for the one missing thing that would help most, if any. Deal with antislop_direct, choose one direction and tell me why in a sentence, build it, then check it${local ? " with antislop_look and antislop_stress" : " with antislop_lint"} and fix what you find.` } }] })
   );
   server.registerPrompt(
     "critique",
@@ -30404,15 +30452,15 @@ function read3(asked) {
     const control = e.matches(CONTROL), pic3 = !control && (e.matches("img,video,canvas,iframe") || e.tagName === "svg" && !e.parentElement.closest("svg") && e.matches("[role=img],[aria-label]"));
     const words3 = !control && !pic3 && !e.closest("svg") && [...e.childNodes].some((k3) => k3.nodeType === 3 && k3.data.trim());
     if (!control && !pic3 && !words3) continue;
-    const kind = control ? "control" : pic3 ? "picture" : "words", text3 = control ? name2(e) : pic3 ? clean2(e.alt || e.getAttribute("aria-label") || (e.currentSrc || e.src || "").split("/").pop() || e.tagName) : clean2(e.innerText);
-    if (!text3) continue;
-    const s = home(e), a = s.getBoundingClientRect(), b = e.getBoundingClientRect(), c = getComputedStyle(e), k2 = `${kind}|${text3}`;
+    const kind = control ? "control" : pic3 ? "picture" : "words", text2 = control ? name2(e) : pic3 ? clean2(e.alt || e.getAttribute("aria-label") || (e.currentSrc || e.src || "").split("/").pop() || e.tagName) : clean2(e.innerText);
+    if (!text2) continue;
+    const s = home(e), a = s.getBoundingClientRect(), b = e.getBoundingClientRect(), c = getComputedStyle(e), k2 = `${kind}|${text2}`;
     seen[k2] = (seen[k2] || 0) + 1;
     n++;
     if (control) e.dataset.kept = out.length;
     out.push({
       kind,
-      text: text3,
+      text: text2,
       nth: seen[k2],
       path: path(e, s),
       in: called(s),
@@ -30507,14 +30555,14 @@ function compare(before, after, wanted = []) {
     }
     const hers = (x) => wanted.some((w2) => x.text.toLowerCase().includes(w2));
     const areas = new Set(b.items.filter((x) => x.asked).map((x) => x.in)), ok2 = (x) => hers(x) || x.asked || areas.has(x.in) && !b.items.some((y) => y.in === x.in && !y.asked);
-    const add = (list2, where2, text3, mine) => {
+    const add = (list2, where2, text2, mine) => {
       if (mine) {
         meant.add(where2);
         return;
       }
-      const hit = list2.find((l) => l.text === text3 && l.where === where2);
+      const hit = list2.find((l) => l.text === text2 && l.where === where2);
       if (hit) hit.sizes.add(size);
-      else list2.push({ where: where2, text: text3, sizes: /* @__PURE__ */ new Set([size]) });
+      else list2.push({ where: where2, text: text2, sizes: /* @__PURE__ */ new Set([size]) });
     };
     for (const x of lost) add(x.kind === "control" ? broken : said, x.in, x.kind === "control" ? `\u201C${x.text}\u201D cannot be used any more: it is gone or hidden` : x.kind === "picture" ? `the picture \u201C${x.text}\u201D is gone` : `gone: \u201C${x.text}\u201D`, ok2(x));
     for (const x of left) add(said, x.in, `new ${x.kind === "words" ? "words" : x.kind}: \u201C${x.text}\u201D`, x.asked || hers(x));
@@ -30608,9 +30656,9 @@ var save = (l, cwd) => {
   writeFileSync5(at(cwd), `${JSON.stringify(l, null, 2)}
 `);
 };
-function partsIn(text3) {
-  if (!text3 || /^(?:all|everything|the look)$/i.test(text3.trim())) return Object.keys(PARTS);
-  const want = text3.toLowerCase().split(/[\s,+&]+|\band\b/).filter(Boolean).map((w2) => ({ color: "colour", colors: "colour", colours: "colour", font: "type", fonts: "type", typography: "type", corners: "shape", spacing: "shape", animation: "motion", animations: "motion", movement: "motion", composition: "layout", structure: "layout", mood: "feel", vibe: "feel", tone: "feel" })[w2] || w2), bad = want.filter((w2) => !PARTS[w2]);
+function partsIn(text2) {
+  if (!text2 || /^(?:all|everything|the look)$/i.test(text2.trim())) return Object.keys(PARTS);
+  const want = text2.toLowerCase().split(/[\s,+&]+|\band\b/).filter(Boolean).map((w2) => ({ color: "colour", colors: "colour", colours: "colour", font: "type", fonts: "type", typography: "type", corners: "shape", spacing: "shape", animation: "motion", animations: "motion", movement: "motion", composition: "layout", structure: "layout", mood: "feel", vibe: "feel", tone: "feel" })[w2] || w2), bad = want.filter((w2) => !PARTS[w2]);
   if (bad.length) throw new Error(`"${bad.join(", ")}" is not something to take. Use: ${Object.keys(PARTS).join(", ")}, or all.`);
   return [...new Set(want)];
 }
@@ -31698,8 +31746,8 @@ function tidy3() {
   for (const svg of [...document.querySelectorAll("svg")].filter((s) => T3.seen(s) && s.getBoundingClientRect().width > 160)) {
     const bars = [...svg.querySelectorAll("rect")].map((r) => [r, r.getBoundingClientRect()]).filter(([, b]) => b.width > 5 && b.height > 1), w2 = bars.map(([, b]) => b.width).sort((a, b) => a - b)[Math.floor(bars.length / 2)], foot = bars.map(([, b]) => b.bottom).sort((a, b) => a - b)[Math.floor(bars.length / 2)], up = bars.filter(([, b]) => Math.abs(b.width - w2) < 2 && Math.abs(b.bottom - foot) < 2);
     if (up.length < 3) continue;
-    const text3 = [...svg.querySelectorAll("text")].filter(T3.seen).map((t2) => [t2.getBoundingClientRect(), num2(T3.clean(t2.textContent)), t2]), got = up.map(([, b]) => {
-      const t2 = text3.filter(([q2, v]) => v > 0 && Math.abs(q2.left + q2.width / 2 - b.left - b.width / 2) < b.width * 0.5 && q2.bottom < b.bottom - 1 && q2.bottom > b.top - 26);
+    const text2 = [...svg.querySelectorAll("text")].filter(T3.seen).map((t2) => [t2.getBoundingClientRect(), num2(T3.clean(t2.textContent)), t2]), got = up.map(([, b]) => {
+      const t2 = text2.filter(([q2, v]) => v > 0 && Math.abs(q2.left + q2.width / 2 - b.left - b.width / 2) < b.width * 0.5 && q2.bottom < b.bottom - 1 && q2.bottom > b.top - 26);
       return t2.length === 1 ? [b.height, t2[0][1], t2[0][2]] : null;
     });
     if (got.some((g) => !g)) continue;
@@ -31752,9 +31800,9 @@ function steps() {
     return l.find((q2) => T3.zone().contains(q2)) || l.find((q2) => !/^previous$/i.test(T3.name(q2)));
   };
 }
-async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }) {
+async function chores({ p, part: whole, say: say2, phone, tap, wait, senses: senses2 }) {
   const all3 = async (l) => {
-    for (const [level, x, what, fix] of l) await say(level, x, what, fix);
+    for (const [level, x, what, fix] of l) await say2(level, x, what, fix);
   }, part = (f3) => whole(async () => {
     await p.evaluate(senses2);
     await f3();
@@ -31794,23 +31842,23 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
         return { rows: T3.rows(), of: T3.of(), off: !e || e.disabled || e.ariaDisabled === "true" || !T3.seen(e) };
       }, x.i);
       if (!r.rows.length) {
-        await say(1, x, `after ${k2} times \u201C${x.name}\u201D the page is empty`, "Switch it off on the last page.");
+        await say2(1, x, `after ${k2} times \u201C${x.name}\u201D the page is empty`, "Switch it off on the last page.");
         return;
       }
       first ||= r;
       of ||= r.of;
       if (r.of && r.of[1] - r.of[0] + 1 !== r.rows.length) {
-        await say(1, x, `it says ${r.of[0]} to ${r.of[1]}, and shows ${r.rows.length}`, "Count what is really shown.");
+        await say2(1, x, `it says ${r.of[0]} to ${r.of[1]}, and shows ${r.rows.length}`, "Count what is really shown.");
         return;
       }
       const same = k2 && r.rows.join() === seen.slice(-r.rows.length).join();
       if (same) {
-        await say(1, x, `pressed, and the same page stays${k2 > 1 ? `, after page ${k2}` : ""}`, "Switch it off on the last page, or turn the page.");
+        await say2(1, x, `pressed, and the same page stays${k2 > 1 ? `, after page ${k2}` : ""}`, "Switch it off on the last page, or turn the page.");
         return;
       }
       const twice = r.rows.find((t2) => t2.length > 12 && seen.includes(t2));
       if (twice) {
-        await say(1, x, `\u201C${twice.slice(0, 40)}\u201D stands on two pages`, "Begin each page where the last one ended.");
+        await say2(1, x, `\u201C${twice.slice(0, 40)}\u201D stands on two pages`, "Begin each page where the last one ended.");
         return;
       }
       seen.push(...r.rows);
@@ -31818,7 +31866,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
       if (!await press2(x)) break;
     }
     if (of && seen.length !== of[2] && seen.length < 200) {
-      await say(1, x, `it says there are ${of[2]}, and all pages together show ${seen.length}`, "Look at where each page begins and ends.");
+      await say2(1, x, `it says there are ${of[2]}, and all pages together show ${seen.length}`, "Look at where each page begins and ends.");
       return;
     }
     const b = await p.evaluate(() => {
@@ -31829,8 +31877,8 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
     const last = await p.evaluate(() => window.__t.rows().join());
     await press2(b);
     const now = await p.evaluate(() => window.__t.rows());
-    if (now.join() === last) await say(1, b, "pressed, and the same page stays", "Turn the page back.");
-    else if (!now.every((t2) => seen.includes(t2))) await say(1, b, "it goes to a page that was not there before", "Take exactly one page away.");
+    if (now.join() === last) await say2(1, b, "pressed, and the same page stays", "Turn the page back.");
+    else if (!now.every((t2) => seen.includes(t2))) await say2(1, b, "it goes to a page that was not there before", "Take exactly one page away.");
   });
   await part(async () => {
     const find2 = () => p.evaluate(() => {
@@ -31852,7 +31900,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
       await press2(no, 450);
       const r2 = await p.evaluate(() => window.__t.held());
       if (r2.join("|") !== a.rows.join("|")) {
-        await say(1, no, `pressed \u201C${no.name}\u201D, and it happens all the same: \u201C${(a.rows.find((t2) => !r2.includes(t2)) || "").slice(0, 40)}\u201D is changed`, "Only the other button may do it.");
+        await say2(1, no, `pressed \u201C${no.name}\u201D, and it happens all the same: \u201C${(a.rows.find((t2) => !r2.includes(t2)) || "").slice(0, 40)}\u201D is changed`, "Only the other button may do it.");
         return;
       }
       if (!await press2(a.x, 400)) return;
@@ -31871,7 +31919,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
     const r = await p.evaluate(() => window.__t.held());
     if (r.join("|") === a.rows.join("|")) return;
     const gone = a.rows.find((t2) => !r.includes(t2));
-    await say(gone ? 1 : 2, undo.x, gone ? `it does not bring back what was there: \u201C${gone.slice(0, 44)}\u201D` : "it comes back in another place than before", "Keep the whole record and its place, and put exactly that back.");
+    await say2(gone ? 1 : 2, undo.x, gone ? `it does not bring back what was there: \u201C${gone.slice(0, 44)}\u201D` : "it comes back in another place than before", "Keep the whole record and its place, and put exactly that back.");
   });
   await part(async () => {
     const q2 = await p.evaluate(() => {
@@ -31905,7 +31953,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
       const n = await ask2(v);
       if (n === void 0) return;
       if (n < own3) {
-        await say(1, q2.x, `it finds ${own3} for \u201C${q2.word}\u201D and ${n} for the same word ${how}`, "Compare both in small letters, without spaces round them.");
+        await say2(1, q2.x, `it finds ${own3} for \u201C${q2.word}\u201D and ${n} for the same word ${how}`, "Compare both in small letters, without spaces round them.");
         return;
       }
     }
@@ -31928,7 +31976,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
         return T3.beside(e).some((n) => Math.abs(n - Number(e.value)) < 1e-6) ? null : [e.value, T3.beside(e).join(", ")];
       }, [x.i, k2]);
       if (r) {
-        await say(1, x, `it stands at ${r[0]}, and the number beside it does not say so`, "Write the number from the slider\u2019s value on every input.");
+        await say2(1, x, `it stands at ${r[0]}, and the number beside it does not say so`, "Write the number from the slider\u2019s value on every input.");
         break;
       }
     }
@@ -31942,7 +31990,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
       }
       return null;
     });
-    if (pay) await say(2, pay[0], `\u201C${pay[1]}\u201D makes ${pay[2]}, and that sum stands nowhere on the page`, "Work both out from one figure, or say what else is in it, such as interest or a deposit.");
+    if (pay) await say2(2, pay[0], `\u201C${pay[1]}\u201D makes ${pay[2]}, and that sum stands nowhere on the page`, "Work both out from one figure, or say what else is in it, such as interest or a deposit.");
   });
   await part(async () => {
     const a = await p.evaluate(() => {
@@ -31959,11 +32007,11 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
       if (!b) return;
       if (b.y * 12 + b.m === a.y * 12 + a.m + k2 - 1) return;
       if (b.y * 12 + b.m !== a.y * 12 + a.m + k2) {
-        await say(1, a.x, `from ${a.m + k2 > 12 ? a.m + k2 - 12 : a.m + k2}/${a.y} it goes to ${b.m + 1}/${b.y}`, "One month further, also in December.");
+        await say2(1, a.x, `from ${a.m + k2 > 12 ? a.m + k2 - 12 : a.m + k2}/${a.y} it goes to ${b.m + 1}/${b.y}`, "One month further, also in December.");
         return;
       }
       if (b.wrong) {
-        await say(1, b.x, b.wrong, "Begin the row at getDay() of the first, counted from the day the week starts on here.");
+        await say2(1, b.x, b.wrong, "Begin the row at getDay() of the first, counted from the day the week starts on here.");
         return;
       }
     }
@@ -31983,7 +32031,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
       if (s === void 0) return;
       if (s !== a.s) {
         if (a.open && !await p.evaluate(() => window.__t.wrong(document.body).length)) {
-          await say(1, a.x, "it goes on although nothing was chosen or filled in on this step", "Say what is missing, and stay.");
+          await say2(1, a.x, "it goes on although nothing was chosen or filled in on this step", "Say what is missing, and stay.");
           return;
         }
         gone++;
@@ -32047,7 +32095,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
       }
       return r.length ? [T3.mark([...main.querySelectorAll("h1,h2,h3")].filter(T3.seen)[0] || main, "form"), r[0]] : null;
     }, kept5);
-    if (end) await say(1, end[0], end[1], "Write the last step from the same answers that are sent.");
+    if (end) await say2(1, end[0], end[1], "Write the last step from the same answers that are sent.");
     const back = await p.evaluate(() => {
       const T3 = window.__t, e = T3.back();
       return e ? T3.mark(e) : null;
@@ -32064,7 +32112,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
       const now = await p.evaluate(() => window.__t?.stage());
       if (now === void 0) return;
       if (now === s) {
-        await say(1, b, "it does not go back", "Show the step before, with its answers.");
+        await say2(1, b, "it does not go back", "Show the step before, with its answers.");
         return;
       }
       const lost = await p.evaluate((vals) => {
@@ -32076,7 +32124,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
         return T3.groups().some((g) => !g.some((e) => e.checked)) && T3.groups().length ? [T3.mark(T3.groups()[0][0].labels[0], "choice"), null] : null;
       }, kept5.flatMap((x) => x.vals));
       if (lost) {
-        await say(1, lost[0], lost[1] ? "going back a step, what they typed here is gone" : "going back a step, what they chose here is gone", "Keep the answers of every step until it is sent.");
+        await say2(1, lost[0], lost[1] ? "going back a step, what they typed here is gone" : "going back a step, what they chose here is gone", "Keep the answers of every step until it is sent.");
         return;
       }
     }
@@ -32155,7 +32203,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
           b = await p.evaluate(() => window.__t?.air());
           if (!b) return;
         }
-        if (same()) await say(1, x, x.k === "text" ? `\u201C${x.said || x.name}\u201D is chosen, and the words stay as small as they were` : `\u201C${x.said || x.name}\u201D is chosen, and the page stays as it was`, "Let the choice reach the page: a class or data attribute on html.");
+        if (same()) await say2(1, x, x.k === "text" ? `\u201C${x.said || x.name}\u201D is chosen, and the words stay as small as they were` : `\u201C${x.said || x.name}\u201D is chosen, and the page stays as it was`, "Let the choice reach the page: a class or data attribute on html.");
       }
     }
   });
@@ -32339,9 +32387,9 @@ function lie(phone) {
   }
   return out;
 }
-async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses: senses2, steps: steps2, kit: kit2 }) {
+async function deep({ p, part: whole, say: say2, phone, tap, sel, wait, inside, senses: senses2, steps: steps2, kit: kit2 }) {
   const all3 = async (l) => {
-    for (const [level, x, what, fix] of l) await say(level, x, what, fix);
+    for (const [level, x, what, fix] of l) await say2(level, x, what, fix);
   }, part = (f3) => whole(async () => {
     await p.evaluate(senses2);
     await p.evaluate(steps2);
@@ -32358,7 +32406,7 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
       const T3 = window.__t;
       return T3.faint(document.body).slice(0, 1).map(([e, r]) => [T3.mark(e, "reading"), r]);
     });
-    for (const [x, r] of l) await say(1, x, `it can hardly be read against what is behind it (${r.toFixed(1)}:1)`, "At least 4.5 to 1.");
+    for (const [x, r] of l) await say2(1, x, `it can hardly be read against what is behind it (${r.toFixed(1)}:1)`, "At least 4.5 to 1.");
   });
   if (!phone) await part(async () => {
     const l = await p.evaluate(() => {
@@ -32392,7 +32440,7 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
           const e = window.__t.at(i), g = e.parentElement;
           return e.ariaPressed === "true" && g.querySelectorAll("[aria-pressed]").length > 1;
         }, x.i)) continue;
-        await say(1, x, "it changes to the eye, and a screen reader still hears the old state", "Set aria-checked or aria-pressed in the same line that changes the look.");
+        await say2(1, x, "it changes to the eye, and a screen reader still hears the old state", "Set aria-checked or aria-pressed in the same line that changes the look.");
         return;
       }
     }
@@ -32418,7 +32466,7 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
         }
         return null;
       }, x.i);
-      if (r) await say(1, x, `while they scroll, its top slides ${r[1]}: \u201C${r[0].slice(0, 40)}\u201D is hidden`, "Set top to the height of the bar and a little more.");
+      if (r) await say2(1, x, `while they scroll, its top slides ${r[1]}: \u201C${r[0].slice(0, 40)}\u201D is hidden`, "Set top to the height of the bar and a little more.");
     }
   });
   if (!phone) await part(async () => {
@@ -32455,7 +32503,7 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
         return k2 > 0 ? [v2[k2 - 1], v2[k2]] : null;
       }, [by, down]);
       if (r) {
-        await say(1, x, `in the order \u201C${t2}\u201D, ${r[0]} comes before ${r[1]}`, by === "coin" ? "Compare the prices as numbers, not as text." : "Sort by the value that is shown.");
+        await say2(1, x, `in the order \u201C${t2}\u201D, ${r[0]} comes before ${r[1]}`, by === "coin" ? "Compare the prices as numbers, not as text." : "Sort by the value that is shown.");
         return;
       }
     }
@@ -32482,7 +32530,7 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
     });
     if (!c || !await press2(c)) return;
     const r = await p.evaluate((i) => [window.__t.many(), window.__t.at(i)?.value], q2.i);
-    if (r[0] < q2.n && !r[1]) await say(1, c, `it empties the search field, and the list still shows only ${r[0]} of ${q2.n}`, "Forget the word as well, then draw the list again.");
+    if (r[0] < q2.n && !r[1]) await say2(1, c, `it empties the search field, and the list still shows only ${r[0]} of ${q2.n}`, "Forget the word as well, then draw the list again.");
   });
   if (!phone) await part(async () => {
     const l = await p.evaluate(() => {
@@ -32511,11 +32559,11 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
             const on = g.find(([, o]) => o), best2 = g.filter(([, o]) => !o).sort((a, b) => hits(b[2]) - hits(a[2]) || a[2].length - b[2].length)[0];
             if (best2 && hits(best2[2]) > 0 && !hits(on[2]) && !/^(?:all|any|every)/i.test(on[2])) return [on[2].slice(0, 40), best2[2].slice(0, 40)];
           }
-          const text3 = T3.main().innerText;
-          for (const n of name2) if (!text3.includes(n)) return [null, n];
+          const text2 = T3.main().innerText;
+          for (const n of name2) if (!text2.includes(n)) return [null, n];
           return null;
         }, [x.t, x.who]).catch(() => null);
-        if (r) await say(1, x, r[0] ? `it opens a page where \u201C${r[0]}\u201D is chosen, not \u201C${r[1]}\u201D` : `it says ${r[1]}, and the page it opens does not know ${r[1]}`, "Correct what stands behind the ? in the address.");
+        if (r) await say2(1, x, r[0] ? `it opens a page where \u201C${r[0]}\u201D is chosen, not \u201C${r[1]}\u201D` : `it says ${r[1]}, and the page it opens does not know ${r[1]}`, "Correct what stands behind the ? in the address.");
       }
     } finally {
       await q2.close();
@@ -32673,7 +32721,7 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
             return document.activeElement === q2;
           }, i);
           await p.evaluate(() => document.activeElement?.blur?.());
-          if (a2 && b && on && a2.equals(b)) await say(1, { i, kind: "choice", name: name2, sig: `deep|${k2}` }, "nothing shows when a keyboard is on it", "Give :focus-visible an outline of its own, at least 2px and easy to see.");
+          if (a2 && b && on && a2.equals(b)) await say2(1, { i, kind: "choice", name: name2, sig: `deep|${k2}` }, "nothing shows when a keyboard is on it", "Give :focus-visible an outline of its own, at least 2px and easy to see.");
         }
       }
     };
@@ -32758,7 +32806,7 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
           }
           return "same";
         }, !days);
-        if (Array.isArray(r)) await say(1, r[0], `after choosing another day it still says ${r[1]}, a time that day does not have`, "When the day changes, let go of a time that is not free on it.");
+        if (Array.isArray(r)) await say2(1, r[0], `after choosing another day it still says ${r[1]}, a time that day does not have`, "When the day changes, let go of a time that is not free on it.");
         if (r) days = true;
         await state();
         await p.evaluate(async () => {
@@ -32795,7 +32843,7 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
           if (!q2 || !T3.seen(q2) || q2.value !== e2 || !T3.bad(q2)) return false;
           T3.set(q2, e2.replace(/[^\d+]/g, ""));
           return true;
-        }, [x.i, e])) await say(1, x, `it refuses \u201C${e}\u201D, the example it gives itself`, "Take spaces, brackets and dashes out before you check it.");
+        }, [x.i, e])) await say2(1, x, `it refuses \u201C${e}\u201D, the example it gives itself`, "Take spaces, brackets and dashes out before you check it.");
         await press2(g.x, 420);
         b = await at6();
         if (b.s === g.s || b.s === void 0) break;
@@ -32822,7 +32870,7 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
       }, kept5);
       if (lost === "kept") return;
       if (lost) {
-        await say(1, ch, `after changing one answer, everything they had typed is gone (\u201C${lost[0].name.slice(0, 40)}\u201D and the rest)`, "Change only that answer, and keep the others.");
+        await say2(1, ch, `after changing one answer, everything they had typed is gone (\u201C${lost[0].name.slice(0, 40)}\u201D and the rest)`, "Change only that answer, and keep the others.");
         return;
       }
       const g = await at6();
@@ -32927,18 +32975,18 @@ function senses() {
   T3.away = () => [...document.querySelectorAll("[aria-hidden=true],[inert]")].filter((e) => e.matches("main,body") || e.querySelector("main") || e.innerText?.length > 400 && T3.seen(e));
 }
 async function sober(phone) {
-  const T3 = window.__t, out = [], tell = (level, e, kind, what, fix) => out.push([level, T3.mark(e, kind), what, fix]), text3 = T3.clean(document.body.innerText), css = getComputedStyle;
+  const T3 = window.__t, out = [], tell = (level, e, kind, what, fix) => out.push([level, T3.mark(e, kind), what, fix]), text2 = T3.clean(document.body.innerText), css = getComputedStyle;
   const d = T3.days();
   if (d) tell(1, d[0], "reading", d[3] ? `\u201C${d[1]}\u201D here, \u201C${d[3]}\u201D elsewhere on the page: one weekday is wrong` : `\u201C${d[1]}\u201D: ${d[2] ? `that day is a ${d[2]}` : "the weekday does not belong to that date"}`, "Work the weekday out from the date, in one place.");
-  const COMMON2 = { en: "the and of to is that with for was are this from have you", de: "und der die das nicht ist mit ein eine auf f\xFCr von dem den", fr: "le les des et est une dans pour que qui pas sur avec vous", es: "el los las que y en una por con para del es su m\xE1s", it: "il che di e la per non una con sono del della pi\xF9 gli", nl: "de het een en van niet dat is op voor met zijn aan ook", pt: "que n\xE3o uma com para os as do da em por mais seu voc\xEA", sv: "och att det som en p\xE5 \xE4r av f\xF6r med den till inte har" }, words3 = text3.toLowerCase().match(new RegExp("\\p{L}+", "gu")) || [], said = (document.documentElement.lang || "").toLowerCase().split("-")[0];
+  const COMMON2 = { en: "the and of to is that with for was are this from have you", de: "und der die das nicht ist mit ein eine auf f\xFCr von dem den", fr: "le les des et est une dans pour que qui pas sur avec vous", es: "el los las que y en una por con para del es su m\xE1s", it: "il che di e la per non una con sono del della pi\xF9 gli", nl: "de het een en van niet dat is op voor met zijn aan ook", pt: "que n\xE3o uma com para os as do da em por mais seu voc\xEA", sv: "och att det som en p\xE5 \xE4r av f\xF6r med den till inte har" }, words3 = text2.toLowerCase().match(new RegExp("\\p{L}+", "gu")) || [], said = (document.documentElement.lang || "").toLowerCase().split("-")[0];
   if (words3.length > 80 && COMMON2[said]) {
     const n = Object.entries(COMMON2).map(([k2, l]) => {
       const s = new Set(l.split(" "));
       return [k2, words3.filter((w2) => s.has(w2)).length];
     }).sort((a, b) => b[1] - a[1]), own3 = n.find(([k2]) => k2 === said)[1];
     if (n[0][0] !== said && n[0][1] > words3.length * 0.08 && n[0][1] > own3 * 3) {
-      const say = new Intl.DisplayNames("en", { type: "language" });
-      tell(1, document.querySelector("h1") || document.body, "page", `the page says it is written in ${say.of(said)}, and it is ${say.of(n[0][0])}: a screen reader reads it with the wrong voice, and browsers offer to translate it`, `<html lang="${n[0][0]}">.`);
+      const say2 = new Intl.DisplayNames("en", { type: "language" });
+      tell(1, document.querySelector("h1") || document.body, "page", `the page says it is written in ${say2.of(said)}, and it is ${say2.of(n[0][0])}: a screen reader reads it with the wrong voice, and browsers offer to translate it`, `<html lang="${n[0][0]}">.`);
     }
   }
   for (const a of document.querySelectorAll("a[href]")) {
@@ -33069,9 +33117,9 @@ async function sober(phone) {
   if (slid) tell(1, slid[0], "nav", `while they scroll, it slides over the bar at the top and covers \u201C${slid[1]}\u201D`, "Give the bar the higher z-index, and let this one stop below it (top: the height of the bar).");
   return out;
 }
-async function sense({ p, part: whole, say, phone, tap, wait }) {
+async function sense({ p, part: whole, say: say2, phone, tap, wait }) {
   const all3 = async (l) => {
-    for (const [level, x, what, fix] of l) await say(level, x, what, fix);
+    for (const [level, x, what, fix] of l) await say2(level, x, what, fix);
   }, part = (f3) => whole(async () => {
     await p.evaluate(senses);
     await f3();
@@ -33097,7 +33145,7 @@ async function sense({ p, part: whole, say, phone, tap, wait }) {
         return T3 && T3.at(i)?.ariaExpanded !== "true" && !document.querySelector("dialog[open]") && T3.away().length > T3.a0;
       }, x.i);
       if (r) {
-        await say(1, x, "opened and closed again, it leaves the page hidden from screen readers", "Take aria-hidden or inert off the page again on every way of closing.");
+        await say2(1, x, "opened and closed again, it leaves the page hidden from screen readers", "Take aria-hidden or inert off the page again on every way of closing.");
         break;
       }
     }
@@ -33122,7 +33170,7 @@ async function sense({ p, part: whole, say, phone, tap, wait }) {
     if (!c || !await tap(c.i)) return;
     await wait(350);
     const left = await p.evaluate(() => window.__t && window.__t.on() !== window.__t.o0 ? window.__t.on() : null);
-    if (left) await say(1, c, `everything is shown again, and \u201C${left.split("|").find((n) => n) || x.name}\u201D still looks chosen`, "Draw the buttons and the list from the same state.");
+    if (left) await say2(1, c, `everything is shown again, and \u201C${left.split("|").find((n) => n) || x.name}\u201D still looks chosen`, "Draw the buttons and the list from the same state.");
   });
   await part(async () => {
     const l = await p.evaluate(() => {
@@ -33153,7 +33201,7 @@ async function sense({ p, part: whole, say, phone, tap, wait }) {
     if (!await tap(l[1].i)) return;
     await wait(400);
     const c = await see();
-    if (c && c.src === b.src && c.words !== b.words) await say(1, l[0], `the picture changes and its words stay: \u201C${a.words.slice(0, 50)}\u201D now stands under another picture`, "Change picture, words and description in the same step.");
+    if (c && c.src === b.src && c.words !== b.words) await say2(1, l[0], `the picture changes and its words stay: \u201C${a.words.slice(0, 50)}\u201D now stands under another picture`, "Change picture, words and description in the same step.");
   });
   await part(async () => {
     const q2 = await p.evaluate(() => {
@@ -33184,11 +33232,11 @@ async function sense({ p, part: whole, say, phone, tap, wait }) {
       if (!r) return null;
       if (r.d && !told) {
         told = true;
-        await say(1, r.d[0], r.d[3] ? `\u201C${r.d[1]}\u201D here, \u201C${r.d[3]}\u201D where it was chosen: one weekday is wrong` : `\u201C${r.d[1]}\u201D: ${r.d[2] ? `that day is a ${r.d[2]}` : "the weekday does not belong to that date"}`, "Work the weekday out from the date, in one place.");
+        await say2(1, r.d[0], r.d[3] ? `\u201C${r.d[1]}\u201D here, \u201C${r.d[3]}\u201D where it was chosen: one weekday is wrong` : `\u201C${r.d[1]}\u201D: ${r.d[2] ? `that day is a ${r.d[2]}` : "the weekday does not belong to that date"}`, "Work the weekday out from the date, in one place.");
       }
       if (r.b?.ok && r.b.total) held = true;
       if (r.b && !r.b.ok && r.b.n && (r.b.lost || held && r.b.n > 1)) {
-        await say(1, r.b.x, r.b.lost ? `\u201C${r.b.lost.slice(0, 40)}\u201D is on the bill and not in the total: the lines make ${sum(r.b.whole)}, it says ${sum(r.b.total)}` : `the lines of the bill make ${sum(r.b.whole)}, and the total says ${sum(r.b.total)}`, "Add up the same list that is printed.");
+        await say2(1, r.b.x, r.b.lost ? `\u201C${r.b.lost.slice(0, 40)}\u201D is on the bill and not in the total: the lines make ${sum(r.b.whole)}, it says ${sum(r.b.total)}` : `the lines of the bill make ${sum(r.b.whole)}, and the total says ${sum(r.b.total)}`, "Add up the same list that is printed.");
         return "wrong";
       }
       return r.b;
@@ -33230,7 +33278,7 @@ async function sense({ p, part: whole, say, phone, tap, wait }) {
     }
     if (q2.rule) {
       const N2 = q2.rule.from, unit2 = sums[zero + 2] - sums[zero + 1];
-      if (unit2 > 0 && sums[N2] !== void 0 && sums[N2 - 1] !== void 0 && Math.abs(sums[N2] - sums[N2 - 1] - unit2) < 0.011) await say(1, x, sums[N2 + 1] !== void 0 && sums[N2 + 1] - sums[N2] < unit2 - 0.011 ? `the page promises \u201C${q2.rule.said}\u201D, and with exactly ${N2} nothing comes off: it starts at ${N2 + 1}` : `the page promises \u201C${q2.rule.said}\u201D, and with ${N2} nothing comes off`, "\u201COr more\u201D counts the number itself: >=, not >.");
+      if (unit2 > 0 && sums[N2] !== void 0 && sums[N2 - 1] !== void 0 && Math.abs(sums[N2] - sums[N2 - 1] - unit2) < 0.011) await say2(1, x, sums[N2 + 1] !== void 0 && sums[N2 + 1] - sums[N2] < unit2 - 0.011 ? `the page promises \u201C${q2.rule.said}\u201D, and with exactly ${N2} nothing comes off: it starts at ${N2 + 1}` : `the page promises \u201C${q2.rule.said}\u201D, and with ${N2} nothing comes off`, "\u201COr more\u201D counts the number itself: >=, not >.");
     }
     for (const w2 of q2.ways) {
       await tap(w2.i);
@@ -33263,7 +33311,7 @@ async function sense({ p, part: whole, say, phone, tap, wait }) {
       const l = T3.lines().filter(([, t2]) => !T3.n.has(t2)).map(([, t2]) => t2);
       return l.find((t2) => /thank|ready|booked|sent|received|order|request|confirmed|on its way/i.test(t2)) || null;
     });
-    if (said) await say(1, r.x, `sent with none chosen, it says \u201C${said.slice(0, 60)}\u201D`, "Ask for at least one before it goes on.");
+    if (said) await say2(1, r.x, `sent with none chosen, it says \u201C${said.slice(0, 60)}\u201D`, "Ask for at least one before it goes on.");
   });
 }
 
@@ -33387,9 +33435,9 @@ function plainly(phone) {
   }
   return out;
 }
-async function truth({ p, part, say, phone, tap, sel, wait }) {
+async function truth({ p, part, say: say2, phone, tap, sel, wait }) {
   const all3 = async (l) => {
-    for (const [level, x, what, fix] of l) await say(level, x, what, fix);
+    for (const [level, x, what, fix] of l) await say2(level, x, what, fix);
   };
   await part(async () => all3(await p.evaluate(plainly, phone)));
   await part(async () => {
@@ -33417,9 +33465,9 @@ async function truth({ p, part, say, phone, tap, sel, wait }) {
         }
         return { open: open2, came: now.length > 0 || T3.controls().length !== T3.m || Boolean(box2 && T3.seen(box2) && box2.querySelector("img,svg")), cut: cut2 };
       }, [x.i]);
-      if (r.open && !r.came) await say(1, x, "it says it is open, and nothing has opened", "Show what it stands for, or take the button away.");
-      else if (r.came && !r.open && !await p.evaluate((i) => window.__t.at(i).matches("summary"), x.i)) await say(2, x, "it opens, and tells a screen reader that it is still closed", "Set aria-expanded together with what is shown.");
-      else if (r.cut) await say(1, x, `what it opens is cut off: ${r.cut}px of it cannot be seen`, "Let the opened part be as high as its content.");
+      if (r.open && !r.came) await say2(1, x, "it says it is open, and nothing has opened", "Show what it stands for, or take the button away.");
+      else if (r.came && !r.open && !await p.evaluate((i) => window.__t.at(i).matches("summary"), x.i)) await say2(2, x, "it opens, and tells a screen reader that it is still closed", "Set aria-expanded together with what is shown.");
+      else if (r.cut) await say2(1, x, `what it opens is cut off: ${r.cut}px of it cannot be seen`, "Let the opened part be as high as its content.");
       if (r.came) {
         await tap(x.i);
         await wait(300);
@@ -33478,15 +33526,15 @@ async function truth({ p, part, say, phone, tap, sel, wait }) {
       }
       const x = { i: o.i || o.s, kind: "choice", name: o.t, sig: `filter|${o.t}` };
       if (r.other.length) {
-        await say(1, x, `asked for \u201C${o.t}\u201D, the list also shows \u201C${r.other[0].slice(0, 40)}\u201D`, "Compare the same field the list prints.");
+        await say2(1, x, `asked for \u201C${o.t}\u201D, the list also shows \u201C${r.other[0].slice(0, 40)}\u201D`, "Compare the same field the list prints.");
         return;
       }
       if (r.n < o.n && !await p.evaluate(() => document.querySelectorAll("nav[aria-label*=pag i],[class*=pagin i],[class*=pager i]").length)) {
-        await say(1, x, `asked for \u201C${o.t}\u201D, the list shows ${r.n} of the ${o.n} it has`, "Compare the same field the list prints.");
+        await say2(1, x, `asked for \u201C${o.t}\u201D, the list shows ${r.n} of the ${o.n} it has`, "Compare the same field the list prints.");
         return;
       }
     }
-    if (tried > 1 && same === tried) await say(1, { i: g.o[0].i || g.o[0].s, kind: "choice", name: g.o[0].t, sig: "filter|dead" }, "it is marked as chosen, but the list stays as it was", "Filter the list by the chosen word.");
+    if (tried > 1 && same === tried) await say2(1, { i: g.o[0].i || g.o[0].s, kind: "choice", name: g.o[0].t, sig: "filter|dead" }, "it is marked as chosen, but the list stays as it was", "Filter the list by the chosen word.");
   });
   await part(async () => {
     const q2 = await p.evaluate((re2) => {
@@ -33539,13 +33587,13 @@ async function truth({ p, part, say, phone, tap, sel, wait }) {
         const e = window.__t.at(i), f3 = e.closest("form,section,main");
         return /total/i.test(f3?.innerText || "");
       }, q2.x.i);
-      if (near5) await say(1, q2.x, `one more, and the total stays at ${c.s}`, "Work the total out again whenever a number changes.");
+      if (near5) await say2(1, q2.x, `one more, and the total stays at ${c.s}`, "Work the total out again whenever a number changes.");
       return;
     }
     const d1 = b.s - a.s, d2 = c.s - b.s, known2 = (d) => c.m.some((m) => Math.abs(m - Math.abs(d)) < 0.011) || b.m.some((m) => Math.abs(m - Math.abs(d)) < 0.011);
     if (d2 < 0 || Math.abs(d1 - d2) > 0.011 && !known2(d1) && !known2(d2)) {
-      if (!await p.evaluate(() => /\b(?:limit|capped|at most|maximum|up to)\b/i.test((document.querySelector("main") || document.body).textContent))) await say(1, q2.x, `one more each time, and the total goes ${a.s}, ${b.s}, ${c.s}`, "Work it out from the numbers and prices on the page each time, not from the last total.");
-    } else if (!known2(d2) && Math.abs(d1 - d2) < 0.011) await say(2, q2.x, `one more adds ${Math.round(d2 * 100) / 100} to the total, and that price stands nowhere on the page`, "Use the price that is shown, or show the one that is used.");
+      if (!await p.evaluate(() => /\b(?:limit|capped|at most|maximum|up to)\b/i.test((document.querySelector("main") || document.body).textContent))) await say2(1, q2.x, `one more each time, and the total goes ${a.s}, ${b.s}, ${c.s}`, "Work it out from the numbers and prices on the page each time, not from the last total.");
+    } else if (!known2(d2) && Math.abs(d1 - d2) < 0.011) await say2(2, q2.x, `one more adds ${Math.round(d2 * 100) / 100} to the total, and that price stands nowhere on the page`, "Use the price that is shown, or show the one that is used.");
   });
   await part(async () => {
     const l = await p.evaluate(() => {
@@ -33569,7 +33617,7 @@ async function truth({ p, part, say, phone, tap, sel, wait }) {
       function T_off(q2) {
         return q2.disabled || q2.ariaDisabled === "true";
       }
-    }, x.f.i)) await say(2, x.f, "everything is filled in, and the button still cannot be pressed: nobody says what is missing", "Leave it pressable, and let the form say what it needs.");
+    }, x.f.i)) await say2(2, x.f, "everything is filled in, and the button still cannot be pressed: nobody says what is missing", "Leave it pressable, and let the form say what it needs.");
   });
   await part(async () => {
     const d = await p.evaluate(() => {
@@ -33589,7 +33637,7 @@ async function truth({ p, part, say, phone, tap, sel, wait }) {
     if (await p.evaluate((i) => {
       const T3 = window.__t, q2 = T3?.at(i);
       return Boolean(T3) && T3.wrong(document.body).length <= T3.n && !q2?.matches("[aria-invalid=true]");
-    }, d.x.i)) await say(1, d.x, "a day that is already over is taken without a word", "Set min to today, and say so when an earlier day is typed.");
+    }, d.x.i)) await say2(1, d.x, "a day that is already over is taken without a word", "Set min to today, and say so when an earlier day is typed.");
   });
   await part(async () => {
     const l = await p.evaluate(() => {
@@ -33608,7 +33656,7 @@ async function truth({ p, part, say, phone, tap, sel, wait }) {
         return null;
       }, x.i);
       if (r) {
-        await say(2, x, `it lands with \u201C${r}\u201D hidden under the bar at the top`, "scroll-margin-top on the target, as high as the bar.");
+        await say2(2, x, `it lands with \u201C${r}\u201D hidden under the bar at the top`, "scroll-margin-top on the target, as high as the bar.");
         return;
       }
     }
@@ -33633,7 +33681,7 @@ async function truth({ p, part, say, phone, tap, sel, wait }) {
         return b.length ? b[0][1] : 0;
       }, x.i);
       if (r) {
-        await say(1, x, `with the pointer on it, it can hardly be read (${r.toFixed(1)}:1)`, "Check the pair of colours of :hover too.");
+        await say2(1, x, `with the pointer on it, it can hardly be read (${r.toFixed(1)}:1)`, "Check the pair of colours of :hover too.");
         return;
       }
     }
@@ -33661,13 +33709,13 @@ async function truth({ p, part, say, phone, tap, sel, wait }) {
           const e = window.__t.at(i), b = e.getBoundingClientRect();
           return e === document.activeElement && (b.width < 2 || b.right < 0 || b.left > innerWidth || !e.checkVisibility({ opacityProperty: true }));
         }, r.i)) {
-          await say(1, r, "Tab stops on it, and it cannot be seen", "Take it out with hidden or inert until it is shown.");
+          await say2(1, r, "Tab stops on it, and it cannot be seen", "Take it out with hidden or inert until it is shown.");
           break;
         }
         continue;
       }
       if (r) {
-        await say(2, r, "when the keyboard gets here, a bar that stays lies over it", "scroll-padding on html, as high as the bar.");
+        await say2(2, r, "when the keyboard gets here, a bar that stays lies over it", "scroll-padding on html, as high as the bar.");
         break;
       }
     }
@@ -33867,8 +33915,8 @@ function still(phone) {
   for (const t2 of [...document.querySelectorAll("table")].filter((q2) => q2.querySelectorAll("tbody tr").length > 2)) {
     const rows = [...t2.querySelectorAll("tbody tr")], heads = [...(t2.querySelector("thead tr") || t2.querySelector("tr")).children];
     heads.forEach((h, c) => {
-      const cells = rows.map((r) => r.children[c]).filter(Boolean), say = cells.map((e) => T3.clean(e.textContent)), nums = say.filter((v) => /^[^\p{L}\d]{0,2}[\d.,\s]*\d[\d.,\s]*(?:\s?[\p{L}%/²³]{1,8})?$/u.test(v) && !/^\d{1,2}[:.]\d\d$|\d{4}-\d\d|^0\d{4,}/.test(v)), name2 = T3.clean(h.innerText || h.textContent) || `column ${c + 1}`;
-      if (!phone && nums.length > say.length * 0.8 && nums.length > 2 && new Set(nums.map((v) => v.replace(/\D/g, "").length)).size > 1) {
+      const cells = rows.map((r) => r.children[c]).filter(Boolean), say2 = cells.map((e) => T3.clean(e.textContent)), nums = say2.filter((v) => /^[^\p{L}\d]{0,2}[\d.,\s]*\d[\d.,\s]*(?:\s?[\p{L}%/²³]{1,8})?$/u.test(v) && !/^\d{1,2}[:.]\d\d$|\d{4}-\d\d|^0\d{4,}/.test(v)), name2 = T3.clean(h.innerText || h.textContent) || `column ${c + 1}`;
+      if (!phone && nums.length > say2.length * 0.8 && nums.length > 2 && new Set(nums.map((v) => v.replace(/\D/g, "").length)).size > 1) {
         const ends = cells.filter(T3.seen).map((e) => {
           const r = document.createRange();
           r.selectNodeContents(e);
@@ -33965,7 +34013,7 @@ var columns = () => [...document.querySelectorAll("table")].filter((q2) => q2.qu
     return { k: `${k2}.${c}`, name: T3.clean(h?.textContent) || words3[0] || "", shown: cells.some(T3.seen) || !cells.length || words3.every((w2) => rows.some((r) => T3.lines(r).some(([, x]) => x.includes(w2)))) };
   });
 });
-async function trial({ p, load, say, phone, press: press2, left, inside, half }) {
+async function trial({ p, load, say: say2, phone, press: press2, left, inside, half }) {
   const start4 = async () => {
     await p.evaluate(() => {
       try {
@@ -33979,7 +34027,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
     await p.evaluate(kit);
   }, wait = (ms) => p.waitForTimeout(ms), sel = (i) => p.locator(`[data-tried="${i}"]`).first(), tap = (i) => (phone ? sel(i).tap({ timeout: 1200 }) : sel(i).click({ timeout: 1200 })).then(() => true, () => false);
   const all3 = async (l) => {
-    for (const [level, x, what, fix] of l) await say(level, x, what, fix);
+    for (const [level, x, what, fix] of l) await say2(level, x, what, fix);
   };
   let missed = 0;
   const broke2 = (e) => {
@@ -34048,10 +34096,10 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
       }, x.i);
       if (!got) return;
       const why = (r) => r.how === "under" ? `behind \u201C${r.by}\u201D` : r.how === "cut" ? "cut off by the box around it" : "beyond the edge of the screen, and nothing scrolls to it";
-      for (const [e, r] of got.out.slice(0, 2)) await say(1, e, `after pressing \u201C${o.name}\u201D it opens where nobody can reach it: ${why(r)}`, "Keep what opens inside the screen, above the rest, and let it scroll when it is tall.");
-      for (const [e, r, n] of got.faint) await say(1, e, `in what \u201C${o.name}\u201D opens it can hardly be read (${r.toFixed(1)}:1)${n > 1 ? `, and ${n - 1} more` : ""}`, "Give the opened part its own checked pair of colours.");
+      for (const [e, r] of got.out.slice(0, 2)) await say2(1, e, `after pressing \u201C${o.name}\u201D it opens where nobody can reach it: ${why(r)}`, "Keep what opens inside the screen, above the rest, and let it scroll when it is tall.");
+      for (const [e, r, n] of got.faint) await say2(1, e, `in what \u201C${o.name}\u201D opens it can hardly be read (${r.toFixed(1)}:1)${n > 1 ? `, and ${n - 1} more` : ""}`, "Give the opened part its own checked pair of colours.");
       if (got.form) forms.push(o);
-      if (got.mess) await say(1, got.mess[0], `what \u201C${o.name}\u201D opens has no ground of its own: its words lie on \u201C${got.mess[1]}\u201D`, "Give the opened part an opaque background.");
+      if (got.mess) await say2(1, got.mess[0], `what \u201C${o.name}\u201D opens has no ground of its own: its words lie on \u201C${got.mess[1]}\u201D`, "Give the opened part an opaque background.");
       if (got.modal && !phone) {
         let out = null;
         for (let k2 = 0; k2 < 24 && out === null; k2++) {
@@ -34061,7 +34109,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
             return !b || !a || a === document.body || a === document.documentElement || b.contains(a) ? null : window.__t.name(a) || a.tagName;
           }, got.box.i);
         }
-        if (out !== null) await say(2, { ...x, name: o.name }, `Tab walks out of the open window and on through the page behind it (\u201C${out.slice(0, 40)}\u201D)`, "dialog.showModal() keeps it inside; otherwise make the rest inert.");
+        if (out !== null) await say2(2, { ...x, name: o.name }, `Tab walks out of the open window and on through the page behind it (\u201C${out.slice(0, 40)}\u201D)`, "dialog.showModal() keeps it inside; otherwise make the rest inert.");
       }
       if (got.box) {
         const shut = await p.evaluate((i) => {
@@ -34074,8 +34122,8 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
             const T3 = window.__t, a = document.activeElement;
             return { open: T3.seen(T3.at(i)), lost: !a || a === document.body, back: a === T3.at(j) };
           }, [got.box.i, x.i]);
-          if (s.open) await say(1, { ...shut }, `pressed, but what \u201C${o.name}\u201D opened stays open`, "Close it, and give the focus back.");
-          else if (s.lost && !phone) await say(2, { ...x, name: o.name }, `closed with \u201C${shut.name}\u201D, the keyboard has lost its place: the next Tab starts at the top of the page`, "Give the focus back to the button that opened it.");
+          if (s.open) await say2(1, { ...shut }, `pressed, but what \u201C${o.name}\u201D opened stays open`, "Close it, and give the focus back.");
+          else if (s.lost && !phone) await say2(2, { ...x, name: o.name }, `closed with \u201C${shut.name}\u201D, the keyboard has lost its place: the next Tab starts at the top of the page`, "Give the focus back to the button that opened it.");
         }
       }
     });
@@ -34091,7 +34139,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
           const T3 = window.__t, e = T3.at(i), b = document.getElementById(e?.getAttribute("aria-controls")) || [...document.querySelectorAll("[role=tabpanel]")].find((q2) => q2.getAttribute("aria-labelledby") === e?.id);
           return b && e.ariaSelected === "true" ? !T3.seen(b) || !T3.clean(b.innerText) && !b.querySelector("img,svg,canvas,video,iframe,input") : false;
         }, x.i);
-        if (empty) await say(1, x, "it opens an empty space", "Show what belongs to it, or take the tab away.");
+        if (empty) await say2(1, x, "it opens an empty space", "Show what belongs to it, or take the tab away.");
       }
     });
     await part(async () => {
@@ -34118,7 +34166,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
           const T3 = window.__t, was = new Map(T3.before), ch = T3.lines().filter(([e, t2]) => !T3.box.contains(e) && /\d/.test(t2) && t2.length < 90 && was.get(e) !== t2 && !e.closest("label,button,option"));
           return ch.length && !ch.some(([e]) => e.closest("[aria-live]:not([aria-live=off]),[role=status],[role=alert],output")) && ![...document.querySelectorAll("[aria-live]:not([aria-live=off]),[role=status],output")].some((l) => T3.clean(l.textContent) && ![...was.values()].includes(T3.clean(l.textContent))) ? [T3.mark(ch[0][0], "table"), ch[0][1]] : null;
         });
-        if (quiet2 && !phone) await say(3, quiet2[0], `the count changes (\u201C${quiet2[1].slice(0, 50)}\u201D) and a screen reader hears nothing of it`, 'Put role="status" on the line that says how many there are.');
+        if (quiet2 && !phone) await say2(3, quiet2[0], `the count changes (\u201C${quiet2[1].slice(0, 50)}\u201D) and a screen reader hears nothing of it`, 'Put role="status" on the line that says how many there are.');
       }
       await sel(q2.i).fill("zzqxv");
       await sel(q2.i).press("Enter").catch(() => {
@@ -34128,7 +34176,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
         const T3 = window.__t, was = new Set(T3.before.map(([, t2]) => t2)), n = T3.count(), fresh = T3.lines().map(([, t2]) => t2).filter((t2) => !was.has(t2));
         return { n: T3.seen(T3.box) ? n : 0, told: fresh.some((t2) => t2.length > 28 || /\b(?:no|none|nothing|not found|try|couldn.t|sorry)\b/i.test(t2) || !/^[\x00-\x7f]*$/.test(t2) && t2.length > 6) };
       });
-      if (none.n === 0 && !none.told) await say(1, q2, "a search that finds nothing leaves an empty space: no word that nothing was found, and no way on", "Say what was looked for, and offer to clear it.");
+      if (none.n === 0 && !none.told) await say2(1, q2, "a search that finds nothing leaves an empty space: no word that nothing was found, and no way on", "Say what was looked for, and offer to clear it.");
     });
     await part(async () => {
       const r = await p.evaluate(() => {
@@ -34163,7 +34211,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
         return T3.f.map((q2, k2) => [q2, /radio|checkbox/.test(q2.type) ? q2.checked : q2.value, T3.start[k2]]).filter(([q2, a, b]) => q2.isConnected && a !== b && !/\b(?:sort|order|per page|view|show as)\b/i.test(`${T3.name(q2)} ${q2.name} ${q2.id}`)).map(([q2]) => T3.name(q2));
       });
       const n = await p.evaluate(() => window.__t.f.length);
-      if (kept5.length && kept5.length < n) await say(1, r, `it does not clear everything: \u201C${kept5[0]}\u201D stays set${kept5.length > 1 ? `, and ${kept5.length - 1} more` : ""}`, "Put every filter back, and show the whole list.");
+      if (kept5.length && kept5.length < n) await say2(1, r, `it does not clear everything: \u201C${kept5[0]}\u201D stays set${kept5.length > 1 ? `, and ${kept5.length - 1} more` : ""}`, "Put every filter back, and show the whole list.");
     });
     await part(async () => {
       const heads = await p.evaluate(() => {
@@ -34188,7 +34236,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
           }
           return null;
         }, h);
-        if (r) await say(1, h, `sorted by it, \u201C${r.a}\u201D comes before \u201C${r.b}\u201D: ${r.as ? "the figures are sorted like words" : "the order is not that of the figures"}`, "Compare the values as numbers, not as the text in the cell.");
+        if (r) await say2(1, h, `sorted by it, \u201C${r.a}\u201D comes before \u201C${r.b}\u201D: ${r.as ? "the figures are sorted like words" : "the order is not that of the figures"}`, "Compare the values as numbers, not as the text in the cell.");
       }
     });
     await part(async () => {
@@ -34215,7 +34263,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
         await wait(800);
         if (await p.evaluate(() => window.__t.pic()) !== a) moved++;
       }
-      if (!moved) await say(1, g[0], "it is marked as chosen, but the chart stays as it was", "Draw the chart again from the chosen days.");
+      if (!moved) await say2(1, g[0], "it is marked as chosen, but the chart stays as it was", "Draw the chart again from the chosen days.");
     });
     await part(async () => {
       for (const x of await p.evaluate(() => {
@@ -34238,7 +34286,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
           const s = (t2) => T3.clean(t2).replace(/\s/g, "");
           return s(near5).includes(s(T3.copied).slice(0, 60)) ? null : [T3.copied.slice(0, 40), near5.slice(0, 60)];
         }, x.i);
-        if (r) await say(1, x, `it copies \u201C${r[0]}\u201D, which is not what it stands beside (\u201C${r[1]}\u201D)`, "Copy the value that is shown next to the button.");
+        if (r) await say2(1, x, `it copies \u201C${r[0]}\u201D, which is not what it stands beside (\u201C${r[1]}\u201D)`, "Copy the value that is shown next to the button.");
       }
     });
     await part(async () => {
@@ -34249,9 +34297,9 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
           return b;
         };
         if (l.length < 2) return null;
-        const rows = l.map(row), say2 = (b) => T3.clean(b.innerText).slice(0, 80);
-        if (new Set(rows.map(say2)).size < rows.length) return null;
-        T3.rows = rows.map(say2);
+        const rows = l.map(row), say3 = (b) => T3.clean(b.innerText).slice(0, 80);
+        if (new Set(rows.map(say3)).size < rows.length) return null;
+        T3.rows = rows.map(say3);
         T3.home = rows[0].parentElement;
         return { ...T3.mark(l[1]), k: 1, rows: T3.rows };
       });
@@ -34272,7 +34320,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
       }, r.rows);
       const gone = now.map((x, k2) => x ? -1 : k2).filter((k2) => k2 >= 0);
       const short2 = (t2) => t2.replace(/\b(?:remove|delete|move up|move down|edit)\b.*/i, "").trim().slice(0, 40);
-      if (gone.length && !gone.includes(r.k)) await say(1, r, `it takes away \u201C${short2(r.rows[gone[0]])}\u201D and leaves \u201C${short2(r.rows[r.k])}\u201D`, "Remove by the id of the thing, not by its place in the list.");
+      if (gone.length && !gone.includes(r.k)) await say2(1, r, `it takes away \u201C${short2(r.rows[gone[0]])}\u201D and leaves \u201C${short2(r.rows[r.k])}\u201D`, "Remove by the id of the thing, not by its place in the list.");
     });
     const openForm = async (o) => {
       await start4();
@@ -34321,11 +34369,11 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
             const errs = T3.wrong(f4.closest("dialog,main") || f4).map(([, t2]) => t2).filter(Boolean), o2 = T3.typed.map(([q2, id, n, v, t2]) => [q2.isConnected ? q2 : id && document.getElementById(id) || n && f4.querySelector(`[name="${CSS.escape(n)}"]`), v, t2]).find(([q2, v]) => q2 && q2.value !== v && q2.value.replace(/\s/g, "").toLowerCase() !== v.replace(/\s/g, "").toLowerCase()), thanks = T3.words().find((t2) => !T3.before.has(t2) && t2.length < 200 && /\b(?:thank|thanks|sent|received|subscribed|on (?:the|our) list|booked|confirmed|done|saved)\b/i.test(t2));
             return { errs, bad: errs.length > 0 || Boolean(document.querySelector("[aria-invalid=true]")), lost: o2 ? o2[2] : null, thanks, reset: x?.isConnected && x.value !== put2 };
           }, [f3.i, bad.put, bad.i]);
-          if (!r.bad && !r.gone && r.thanks) await say(1, bad, `it takes \u201C${bad.put}\u201D for an answer and says \u201C${r.thanks.slice(0, 60)}\u201D`, "Look at what was typed before thanking for it.");
+          if (!r.bad && !r.gone && r.thanks) await say2(1, bad, `it takes \u201C${bad.put}\u201D for an answer and says \u201C${r.thanks.slice(0, 60)}\u201D`, "Look at what was typed before thanking for it.");
           if (r.bad) {
             const bare3 = r.errs.find((t2) => /^(?:error[:.]?\s*)?(?:invalid|wrong|incorrect|bad|not valid|error|required field|please (?:check|try))(?:\s+(?:value|input|entry|data|format|field|entered|again))*[.!]?$/i.test(t2));
-            if (bare3) await say(2, bad, `the answer to a mistake is only \u201C${bare3}\u201D: not what is wrong, nor what is wanted`, "Say what to write, with an example: \u201CUse a full number, such as 020 7946 0123.\u201D");
-            if (r.lost) await say(1, { ...f3, name: f3.name }, `one wrong field, and what they typed in the others is thrown away (\u201C${r.lost}\u201D)`, "Keep everything they typed; mark only what is wrong.");
+            if (bare3) await say2(2, bad, `the answer to a mistake is only \u201C${bare3}\u201D: not what is wrong, nor what is wanted`, "Say what to write, with an example: \u201CUse a full number, such as 020 7946 0123.\u201D");
+            if (r.lost) await say2(1, { ...f3, name: f3.name }, `one wrong field, and what they typed in the others is thrown away (\u201C${r.lost}\u201D)`, "Keep everything they typed; mark only what is wrong.");
           }
         }
       } catch (e) {
@@ -34345,7 +34393,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
           await tap(f3.send);
           await wait(700);
           const t2 = await p.evaluate(() => window.__t?.before ? window.__t.words().find((t3) => !window.__t.before.has(t3) && t3.length < 200 && /\b(?:thank|thanks|sent|received|subscribed|on (?:the|our) list|booked|confirmed|saved|added)\b/i.test(t3) && !/\b(?:not|no|nothing|please|enter|write|choose|could)\b/i.test(t3)) : null);
-          if (t2) await say(1, { ...f3, i: f3.send, name: f3.name }, `sent with nothing in it, it says \u201C${t2.slice(0, 60)}\u201D`, "Say what is missing instead.");
+          if (t2) await say2(1, { ...f3, i: f3.send, name: f3.name }, `sent with nothing in it, it says \u201C${t2.slice(0, 60)}\u201D`, "Say what is missing instead.");
         }
       } catch (e) {
         broke2(e);
@@ -34389,7 +34437,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
           }
           if (!first2) continue;
           for (const v of first2.slice(1)) if (await judge2(x, v)) {
-            await say(1, x, `it takes \u201C${first2[0]}\u201D and refuses \u201C${v}\u201D, which is ${x.k === "mail" ? "an address too" : "the same"}`, x.k === "mail" ? "Ask only for something, an @ and a dot; endings can be long, and a plus is allowed." : "Take out spaces and make the letters large yourself before you judge it.");
+            await say2(1, x, `it takes \u201C${first2[0]}\u201D and refuses \u201C${v}\u201D, which is ${x.k === "mail" ? "an address too" : "the same"}`, x.k === "mail" ? "Ask only for something, an @ and a dot; endings can be long, and a plus is allowed." : "Take out spaces and make the letters large yourself before you judge it.");
             break;
           }
         }
@@ -34419,7 +34467,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
           await wait(150);
           await tap(f3.send);
           await wait(900);
-          if (await p.evaluate(() => window.__t.wrong(document.body).length <= window.__t.n && !document.querySelector("[aria-invalid=true]"))) await say(1, d, `a date or time before \u201C${d.first}\u201D is taken without a word`, "Say that it cannot be earlier, and leave both to be corrected.");
+          if (await p.evaluate(() => window.__t.wrong(document.body).length <= window.__t.n && !document.querySelector("[aria-invalid=true]"))) await say2(1, d, `a date or time before \u201C${d.first}\u201D is taken without a word`, "Say that it cannot be earlier, and leave both to be corrected.");
         }
       } catch (e) {
         broke2(e);
@@ -34456,9 +34504,9 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
           const out = T3.burst().find(([, t2]) => !T3.before.has(t2));
           return { out: out ? [T3.mark(out[0], "reading"), out[1].slice(0, 44), out[2]] : null, twice: twins.length, claim: claim2, old: had && !hits.length && l.some(([, t2]) => t2.includes(was)) };
         }, [mark, e.was, e.had, f3.i]);
-        if (r.out) await say(2, r.out[0], `after sending, a long name or address runs ${r.out[2]}px out of its box: \u201C${r.out[1]}\u201D`, "overflow-wrap: anywhere on what repeats their words.");
-        if (r.twice > 1) await say(1, { ...f3, i: f3.send, name: f3.name }, "pressed twice in a hurry, it does the same thing twice", "Shut the button while it works, and take each sending once.");
-        if (r.claim && r.old) await say(1, { ...f3, i: f3.send, name: f3.name }, `it says \u201C${r.claim.slice(0, 50)}\u201D, and the page still shows the old words (\u201C${e.was.slice(0, 40)}\u201D)`, "Draw the page again from what was saved.");
+        if (r.out) await say2(2, r.out[0], `after sending, a long name or address runs ${r.out[2]}px out of its box: \u201C${r.out[1]}\u201D`, "overflow-wrap: anywhere on what repeats their words.");
+        if (r.twice > 1) await say2(1, { ...f3, i: f3.send, name: f3.name }, "pressed twice in a hurry, it does the same thing twice", "Shut the button while it works, and take each sending once.");
+        if (r.claim && r.old) await say2(1, { ...f3, i: f3.send, name: f3.name }, `it says \u201C${r.claim.slice(0, 50)}\u201D, and the page still shows the old words (\u201C${e.was.slice(0, 40)}\u201D)`, "Draw the page again from what was saved.");
       } catch (e) {
         broke2(e);
       }
@@ -34486,7 +34534,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
           const said = T3.words().find((t2) => !T3.before.has(t2) && /\b(?:at least|minimum|must|cannot|can.t|enter|choose|between|from 1|one or more|more than)\b/i.test(t2));
           return Number(own3) < 0 && Number(q2.value) < 0 && q2.validity.valid && !q2.matches("[aria-invalid=true]") && !said;
         }, x.i);
-        if (r) await say(1, x, "it takes a minus number: \u22123 of something", 'Set min="1", and hold to it when the figure is read.');
+        if (r) await say2(1, x, "it takes a minus number: \u22123 of something", 'Set min="1", and hold to it when the figure is read.');
       }
     });
     await part(async () => {
@@ -34520,27 +34568,27 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
         const back = await p.evaluate((l) => l.map(([n]) => window.__t.val(n)), c.done.map((d) => [d[0]])), lost = c.done.filter(([, v], k2) => back[k2] !== v), kept5 = c.done.length - lost.length;
         for (const [n, v, name2] of lost) if (typeof v === "string" ? s1.includes(`"${v}`) || s1.includes(`:${v}`) || s1.includes(v) && v.length > 2 : kept5 > 0) {
           const x = await p.evaluate((n2) => window.__t.mark(document.querySelector(`[name="${CSS.escape(n2)}"],#${CSS.escape(n2)}`), "choice"), n);
-          await say(1, { ...x, name: name2 }, `\u201C${v}\u201D was chosen and saved, but when they come back it shows something else`, "Set the control from what was saved when the page opens.");
+          await say2(1, { ...x, name: name2 }, `\u201C${v}\u201D was chosen and saved, but when they come back it shows something else`, "Set the control from what was saved when the page opens.");
         }
         return;
       }
     });
-    await truth({ p, part, say, phone, tap, sel, wait });
+    await truth({ p, part, say: say2, phone, tap, sel, wait });
   }
   async function second() {
-    await deep({ p, part, say, phone, tap, sel, wait, inside, senses, steps, kit });
-    await sense({ p, part, say, phone, tap, wait });
-    await chores({ p, part, say, phone, tap, wait, senses });
+    await deep({ p, part, say: say2, phone, tap, sel, wait, inside, senses, steps, kit });
+    await sense({ p, part, say: say2, phone, tap, wait });
+    await chores({ p, part, say: say2, phone, tap, wait, senses });
   }
 }
-async function atNight({ p, load, say, left }) {
+async function atNight({ p, load, say: say2, left }) {
   await load();
   await p.evaluate(kit);
   const f3 = await p.evaluate(() => {
     const T3 = window.__t, l2 = T3.faint(document.body, true);
     return l2.length ? [T3.mark(l2[0][0].closest("svg"), "picture"), T3.clean(l2[0][0].textContent), l2[0][1], l2.length] : null;
   }).catch(() => null);
-  if (f3) await say(1, { ...f3[0], name: "" }, `in the dark version the words in the chart can hardly be read: \u201C${f3[1]}\u201D ${f3[2].toFixed(1)}:1${f3[3] > 1 ? `, and ${f3[3] - 1} more` : ""}`, "Give them the text colour: fill: currentColor.");
+  if (f3) await say2(1, { ...f3[0], name: "" }, `in the dark version the words in the chart can hardly be read: \u201C${f3[1]}\u201D ${f3[2].toFixed(1)}:1${f3[3] > 1 ? `, and ${f3[3] - 1} more` : ""}`, "Give them the text colour: fill: currentColor.");
   const typed = await p.evaluate(() => {
     const T3 = window.__t;
     for (const q2 of T3.fields(document)) if (!q2.value && /^(?:text|email|tel|search|url|textarea|number|)$/.test(q2.type)) {
@@ -34550,7 +34598,7 @@ async function atNight({ p, load, say, left }) {
     const l2 = T3.faint(document.body).filter(([e]) => e.matches("input,select,textarea"));
     return l2.length ? [T3.mark(l2[0][0], "field"), l2[0][1], l2.length] : null;
   }).catch(() => null);
-  if (typed) await say(1, typed[0], `in the dark version what is typed here can hardly be read (${typed[1].toFixed(1)}:1)${typed[2] > 1 ? `, and in ${typed[2] - 1} more` : ""}`, "Set the letters and the ground of fields together, for both versions.");
+  if (typed) await say2(1, typed[0], `in the dark version what is typed here can hardly be read (${typed[1].toFixed(1)}:1)${typed[2] > 1 ? `, and in ${typed[2] - 1} more` : ""}`, "Set the letters and the ground of fields together, for both versions.");
   const cross = await p.evaluate(async () => {
     const T3 = window.__t;
     for (const f4 of [...document.querySelectorAll("form")].filter(T3.seen).slice(0, 3)) {
@@ -34566,7 +34614,7 @@ async function atNight({ p, load, say, left }) {
     }
     return null;
   }).catch(() => null);
-  if (cross) await say(1, { ...cross[0], name: "" }, `in the dark version what the form complains about can hardly be read: \u201C${cross[1].slice(0, 50)}\u201D ${cross[2].toFixed(1)}:1`, "Give errors a lighter red for the dark version.");
+  if (cross) await say2(1, { ...cross[0], name: "" }, `in the dark version what the form complains about can hardly be read: \u201C${cross[1].slice(0, 50)}\u201D ${cross[2].toFixed(1)}:1`, "Give errors a lighter red for the dark version.");
   const l = await p.evaluate(() => {
     const T3 = window.__t, once = /* @__PURE__ */ new Set();
     return T3.controls().filter((e) => e.matches("button,[role=button],summary") && !(e.type === "submit" && e.form) && !/copy|export|download|print/i.test(T3.name(e)) && !once.has(e.className + T3.name(e).split(" ")[0]) && once.add(e.className + T3.name(e).split(" ")[0])).slice(0, 12).map((e) => [[...document.querySelectorAll("*")].indexOf(e), T3.name(e)]);
@@ -34589,7 +34637,7 @@ async function atNight({ p, load, say, left }) {
         const box2 = [...document.querySelectorAll("dialog[open],[role=dialog]")].filter(T3.seen).pop() || n[0].closest("[role=menu],ul,nav,div"), bad = T3.faint(box2);
         return bad.length ? [T3.mark(bad[0][0], "dialog"), bad[0][1], bad.length] : null;
       });
-      if (r) await say(1, r[0], `in the dark version, what \u201C${name2}\u201D opens can hardly be read (${r[1].toFixed(1)}:1)${r[2] > 1 ? `, and ${r[2] - 1} more` : ""}`, "Set the ground and the letters of its fields together, for both versions.");
+      if (r) await say2(1, r[0], `in the dark version, what \u201C${name2}\u201D opens can hardly be read (${r[1].toFixed(1)}:1)${r[2] > 1 ? `, and ${r[2] - 1} more` : ""}`, "Set the ground and the letters of its fields together, for both versions.");
     } catch {
     }
   }
@@ -34605,7 +34653,7 @@ var SIZES2 = { desktop: { viewport: { width: 1440, height: 900 } }, phone: { vie
 var KINDS = { nav: "Navigation bars", menu: "Menus and drop-downs", button: "Buttons", link: "Links", tabs: "Tabs", fold: "Folding parts", dialog: "Dialogs and sheets", form: "Forms", field: "Fields", choice: "Ticks, radios and switches", slider: "Sliders", scroller: "Side-scrolling rows", table: "Tables", picture: "Pictures", media: "Video and sound", frame: "Embedded pages", footer: "Footers" };
 function parts2() {
   const clean2 = (t2) => String(t2 || "").replace(/\s+/g, " ").trim().slice(0, 60), shown = (e) => e.checkVisibility?.({ visibilityProperty: true, opacityProperty: true }) !== false && e.getBoundingClientRect().width > 0;
-  const text3 = (e) => {
+  const text2 = (e) => {
     const by = e.getAttribute("aria-labelledby");
     return clean2(e.getAttribute("aria-label") || by && by.split(/\s+/).map((i2) => document.getElementById(i2)?.textContent).join(" ") || e.labels?.[0]?.innerText || e.innerText || e.alt || e.querySelector?.("img[alt]")?.alt || e.querySelector?.("[aria-label]")?.getAttribute("aria-label") || e.querySelector?.("svg title")?.textContent || e.checkVisibility?.({ contentVisibilityAuto: true }) === false && e.textContent || e.title || /^(?:submit|button|reset)$/.test(e.type) && e.value || "");
   };
@@ -34634,13 +34682,13 @@ function parts2() {
     const b = e.getBoundingClientRect(), s = getComputedStyle(e), sig = `${kind}|${e.tagName}|${typeof e.className === "string" ? e.className.split(/\s+/).filter((c) => !/active|open|selected|current|\d/.test(c)).join(".") : ""}|${e.getAttribute("role") || ""}`;
     e.dataset.tried = i;
     seen[sig] = (seen[sig] || 0) + 1;
-    const vis = shown(e), o = { i: i++, kind, tag: e.tagName.toLowerCase(), role: e.getAttribute("role") || "", type: (e.type || "").toLowerCase?.() || "", name: text3(e), sig, nth: seen[sig], shown: vis, off: Boolean(e.disabled) || e.ariaDisabled === "true" || Boolean(e.closest("[inert]")), w: Math.round(b.width), h: Math.round(b.height), y: Math.round(b.top + scrollY), look: `${s.backgroundColor}|${s.borderTopLeftRadius}|${s.fontFamily.split(",")[0]}|${s.fontWeight}` };
+    const vis = shown(e), o = { i: i++, kind, tag: e.tagName.toLowerCase(), role: e.getAttribute("role") || "", type: (e.type || "").toLowerCase?.() || "", name: text2(e), sig, nth: seen[sig], shown: vis, off: Boolean(e.disabled) || e.ariaDisabled === "true" || Boolean(e.closest("[inert]")), w: Math.round(b.width), h: Math.round(b.height), y: Math.round(b.top + scrollY), look: `${s.backgroundColor}|${s.borderTopLeftRadius}|${s.fontFamily.split(",")[0]}|${s.fontWeight}` };
     if (kind === "link") {
       o.to = e.getAttribute("href");
       o.full = e.href;
       o.fresh = e.target === "_blank";
     }
-    if (kind === "picture") Object.assign(o, { src: e.currentSrc || e.src || "", bad: e.complete && e.naturalWidth === 0 && Boolean(e.currentSrc || e.src), nw: e.naturalWidth, alt: e.getAttribute("alt"), hush: Boolean(e.closest("[aria-hidden=true]")) || e.getAttribute("role") === "presentation", lone: Boolean(e.closest("a,button")) && !text3(e.closest("a,button")) });
+    if (kind === "picture") Object.assign(o, { src: e.currentSrc || e.src || "", bad: e.complete && e.naturalWidth === 0 && Boolean(e.currentSrc || e.src), nw: e.naturalWidth, alt: e.getAttribute("alt"), hush: Boolean(e.closest("[aria-hidden=true]")) || e.getAttribute("role") === "presentation", lone: Boolean(e.closest("a,button")) && !text2(e.closest("a,button")) });
     if (kind === "field" || kind === "choice" || kind === "slider") Object.assign(o, { label: clean2(e.getAttribute("aria-label") || e.getAttribute("aria-labelledby") || e.labels?.[0]?.innerText || e.labels?.[0]?.textContent || e.labels?.[0]?.querySelector("[aria-label],img")?.outerHTML || e.getAttribute("role") && e.tagName !== "INPUT" && e.innerText || e.title), hint: e.placeholder || "", need: Boolean(e.required || e.ariaRequired === "true"), fill: e.autocomplete || "", id: `${e.name || ""} ${e.id || ""}` });
     if (kind === "table") Object.assign(o, { heads: e.querySelectorAll("th,[role=columnheader]").length, rows: e.querySelectorAll("tr,[role=row]").length, layout: e.getAttribute("role") === "presentation", wide: b.right > innerWidth + 2 && !(() => {
       for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX)) return true;
@@ -34671,7 +34719,7 @@ function parts2() {
   }
   const mouse = [...document.body.querySelectorAll("div,span,li,p,h2,h3,td,tr,img,article,section")].filter((e) => shown(e) && (e.hasAttribute("onclick") || getComputedStyle(e).cursor === "pointer" && getComputedStyle(e.parentElement).cursor !== "pointer") && !e.matches("[tabindex],[role]") && !e.closest('a[href],button,label,summary,[role=button],[role=tab],[role=option],[role=menuitem],[role=slider],[tabindex="0"]') && !e.querySelector('a[href],button,input,label,summary,[tabindex="0"]')).slice(0, 8).map((e) => {
     e.dataset.tried = i;
-    return { i: i++, name: text3(e) || e.tagName.toLowerCase() };
+    return { i: i++, name: text2(e) || e.tagName.toLowerCase() };
   });
   const h = [...document.querySelectorAll("h1")].filter(shown).length, ids2 = {};
   for (const e of document.querySelectorAll("[id]")) ids2[e.id] = (ids2[e.id] || 0) + 1;
@@ -34919,7 +34967,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
         }
       }
     };
-    const say = sayOn(p), good = (k2) => {
+    const say2 = sayOn(p), good = (k2) => {
       ok2[k2] = (ok2[k2] || 0) + 1;
     }, did = (k2) => {
       tried[k2] = (tried[k2] || 0) + 1;
@@ -34927,43 +34975,43 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
     for (const x of page.list) {
       if (x.kind === "picture") {
         did("picture");
-        if (x.bad) await say(1, x, "the picture does not load", `Put the file back, or correct its address: ${x.src.split("/").pop().slice(0, 60)}`);
-        else if (x.alt === null && !x.hush) await say(2, x, "the picture has no description", 'Write what it shows in alt, or alt="" if it only decorates.');
-        else if (x.shown && x.nw && x.w > 160 && x.w < x.nw * 6 && x.nw < x.w * 0.9 && !/svg/.test(x.src)) await say(2, x, `the picture is stretched: ${x.nw}px wide, shown at ${x.w}px`, "Use a larger file.");
+        if (x.bad) await say2(1, x, "the picture does not load", `Put the file back, or correct its address: ${x.src.split("/").pop().slice(0, 60)}`);
+        else if (x.alt === null && !x.hush) await say2(2, x, "the picture has no description", 'Write what it shows in alt, or alt="" if it only decorates.');
+        else if (x.shown && x.nw && x.w > 160 && x.w < x.nw * 6 && x.nw < x.w * 0.9 && !/svg/.test(x.src)) await say2(2, x, `the picture is stretched: ${x.nw}px wide, shown at ${x.w}px`, "Use a larger file.");
         else good("picture");
       }
       if (x.kind === "media") {
         did("media");
         x.name ||= x.clip;
-        if (x.dead) await say(1, x, "it does not play", "Check the address and format of the file.");
-        else if (x.auto && x.loud) await say(1, x, "it starts by itself with sound", "Start silent, or wait to be asked.");
-        else if (!x.keys && !x.auto) await say(2, x, "there is no way to play or stop it", "Add controls.");
+        if (x.dead) await say2(1, x, "it does not play", "Check the address and format of the file.");
+        else if (x.auto && x.loud) await say2(1, x, "it starts by itself with sound", "Start silent, or wait to be asked.");
+        else if (!x.keys && !x.auto) await say2(2, x, "there is no way to play or stop it", "Add controls.");
         else good("media");
       }
       if (x.kind === "frame") {
         did("frame");
-        if (!x.name) await say(2, x, "the embedded page has no title", "Give the iframe a title that says what it is.");
+        if (!x.name) await say2(2, x, "the embedded page has no title", "Give the iframe a title that says what it is.");
         else good("frame");
       }
       if (x.kind === "table" && !x.layout && x.shown) {
         did("table");
-        if (!x.heads && x.rows > 1) await say(2, x, "the table has no headings", "Use th for the headings, with scope.");
-        else if (x.wide) await say(1, x, "the table runs off the side of the screen", "Let it scroll inside its own box, or show each row as a small card on a phone.");
+        if (!x.heads && x.rows > 1) await say2(2, x, "the table has no headings", "Use th for the headings, with scope.");
+        else if (x.wide) await say2(1, x, "the table runs off the side of the screen", "Let it scroll inside its own box, or show each row as a small card on a phone.");
         else good("table");
       }
       if (x.kind === "scroller") {
         did("scroller");
-        if (!x.keys) await say(2, x, "the row scrolls sideways, and a keyboard cannot reach it", 'Add tabindex="0", a role and a name to the scrolling box.');
+        if (!x.keys) await say2(2, x, "the row scrolls sideways, and a keyboard cannot reach it", 'Add tabindex="0", a role and a name to the scrolling box.');
         else good("scroller");
       }
       if (["field", "choice", "slider"].includes(x.kind) && x.shown) {
-        if (!x.label) await say(x.hint ? 2 : 1, { ...x, name: x.name || x.hint || x.type }, x.hint ? "its only label is the grey text inside, which goes when they type" : "the field has no label", "Put a visible label above it, tied to it with for.");
-        if (x.kind === "field" && !x.fill && /\b(?:e-?mail|phone|tel|name|address|post ?code|zip|city|cc|card)/i.test(`${x.id} ${x.label} ${x.type}`) && x.tag === "input" && !phone) await say(3, x, "the browser is not told what this is, so it cannot fill it in", "Add autocomplete, such as email, tel or name.");
-        if (/phone|\btel\b|mobile/i.test(`${x.id} ${x.label}`) && x.type === "text" && phone) await say(3, x, "a phone shows letters here, not numbers", 'Use type="tel".');
+        if (!x.label) await say2(x.hint ? 2 : 1, { ...x, name: x.name || x.hint || x.type }, x.hint ? "its only label is the grey text inside, which goes when they type" : "the field has no label", "Put a visible label above it, tied to it with for.");
+        if (x.kind === "field" && !x.fill && /\b(?:e-?mail|phone|tel|name|address|post ?code|zip|city|cc|card)/i.test(`${x.id} ${x.label} ${x.type}`) && x.tag === "input" && !phone) await say2(3, x, "the browser is not told what this is, so it cannot fill it in", "Add autocomplete, such as email, tel or name.");
+        if (/phone|\btel\b|mobile/i.test(`${x.id} ${x.label}`) && x.type === "text" && phone) await say2(3, x, "a phone shows letters here, not numbers", 'Use type="tel".');
       }
-      if (["button", "menu", "link"].includes(x.kind) && x.shown && !x.name) await say(1, x, "nothing says what it does: a screen reader reads only its kind", "Give it words, or an aria-label.");
+      if (["button", "menu", "link"].includes(x.kind) && x.shown && !x.name) await say2(1, x, "nothing says what it does: a screen reader reads only its kind", "Give it words, or an aria-label.");
     }
-    for (const m of page.mouse) await say(1, { ...m, kind: "button", sig: "mouse" }, "it looks pressable, but only a mouse can press it", "Make it a button or a link.");
+    for (const m of page.mouse) await say2(1, { ...m, kind: "button", sig: "mouse" }, "it looks pressable, but only a mouse can press it", "Make it a button or a link.");
     const nav = page.list.filter((x) => x.kind === "nav" && x.shown && x.links?.length > 1);
     for (const x of page.list.filter((y) => y.kind === "footer")) {
       did("footer");
@@ -34999,8 +35047,8 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
         await p.waitForTimeout(40);
         const has = await at6(x).evaluate((e) => document.activeElement === e).catch(() => false), b = await clip(x);
         if (!has) {
-          if (x.role && !/^(?:button|input|a|select|textarea|summary)$/.test(x.tag)) await say(1, x, "a keyboard cannot reach it", 'Use a real button, or give it tabindex="0" and answer Enter and Space.');
-        } else if (b && a.equals(b) && x.kind !== "field") await say(1, x, "nothing shows when a keyboard is on it", "Give :focus-visible an outline of its own, at least 2px and easy to see.");
+          if (x.role && !/^(?:button|input|a|select|textarea|summary)$/.test(x.tag)) await say2(1, x, "a keyboard cannot reach it", 'Use a real button, or give it tabindex="0" and answer Enter and Space.');
+        } else if (b && a.equals(b) && x.kind !== "field") await say2(1, x, "nothing shows when a keyboard is on it", "Give :focus-visible an outline of its own, at least 2px and easy to see.");
         await at6(x).evaluate((e) => e.blur()).catch(() => {
         });
         if (["button", "menu"].includes(x.kind)) {
@@ -35009,7 +35057,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
             await p.mouse.move(q2.x + q2.width / 2, q2.y + q2.height / 2);
             await p.waitForTimeout(180);
             const h = await clip(x);
-            if (h && a.equals(h) && !await at6(x).evaluate((e) => e.matches("[aria-current],[aria-selected=true],[aria-pressed=true],[aria-checked=true]")).catch(() => true)) await say(3, x, "it does not answer the pointer", "A small change of tone is enough.");
+            if (h && a.equals(h) && !await at6(x).evaluate((e) => e.matches("[aria-current],[aria-selected=true],[aria-pressed=true],[aria-checked=true]")).catch(() => true)) await say2(3, x, "it does not answer the pointer", "A small change of tone is enough.");
           }
         }
       }
@@ -35026,7 +35074,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
         });
         stuck = now !== null && now === last ? stuck + 1 : 0;
         if (stuck > 2) {
-          await say(1, null, "the keyboard gets stuck: Tab does not move on", "Let Tab leave the part it is in.");
+          await say2(1, null, "the keyboard gets stuck: Tab does not move on", "Let Tab leave the part it is in.");
           break;
         }
         last = now;
@@ -35061,7 +35109,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
           const b = await v().catch(() => 0);
           await p.keyboard.press("ArrowLeft");
           await p.keyboard.press("ArrowLeft");
-          if (String(a) === String(b) && String(await v().catch(() => 0)) === String(a)) await say(1, x, "the arrow keys do not move it", 'Use input type="range", or answer the arrow keys.');
+          if (String(a) === String(b) && String(await v().catch(() => 0)) === String(a)) await say2(1, x, "the arrow keys do not move it", 'Use input type="range", or answer the arrow keys.');
           else good("slider");
           continue;
         }
@@ -35082,8 +35130,8 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
             if (l) good(x.kind);
             continue;
           }
-          if (over) await say(1, x, `it cannot be pressed: something lies over it (${`${over[1]}${/class="([^"\s]+)/.exec(over[2])?.[1] ? `.${/class="([^"\s]+)/.exec(over[2])[1]}` : ""}`})`, "Move the covering part, or give it pointer-events: none.");
-          else if (/moving|stable/.test(hit)) await say(2, x, "it never stands still long enough to be pressed", "Stop the movement while someone is on it.");
+          if (over) await say2(1, x, `it cannot be pressed: something lies over it (${`${over[1]}${/class="([^"\s]+)/.exec(over[2])?.[1] ? `.${/class="([^"\s]+)/.exec(over[2])[1]}` : ""}`})`, "Move the covering part, or give it pointer-events: none.");
+          else if (/moving|stable/.test(hit)) await say2(2, x, "it never stands still long enough to be pressed", "Stop the movement while someone is on it.");
           await p.evaluate(() => window.__try.done());
           continue;
         }
@@ -35094,7 +35142,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
           continue;
         }
         if (!answered && !pressed && !here) {
-          await say(1, x, "nothing happens when it is pressed", x.type === "submit" ? "Let the form answer: say what is missing, or that it went." : "Make it do what it says, or take it away.");
+          await say2(1, x, "nothing happens when it is pressed", x.type === "submit" ? "Let the form answer: say what is missing, or that it went." : "Make it do what it says, or take it away.");
           continue;
         }
         good(x.kind);
@@ -35110,23 +35158,23 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
             let fine = true;
             if (d.off) {
               fine = false;
-              await say(1, it, `what it opens runs off the ${size} screen`, "Keep it inside the screen and let its content scroll.");
+              await say2(1, it, `what it opens runs off the ${size} screen`, "Keep it inside the screen and let its content scroll.");
             }
             if (d.modal && !d.inside) {
               fine = false;
-              await say(2, it, "a dialog opens, but the keyboard stays behind it", "Move focus into it; dialog.showModal() does this.");
+              await say2(2, it, "a dialog opens, but the keyboard stays behind it", "Move focus into it; dialog.showModal() does this.");
             }
             if (d.modal && !d.name) {
               fine = false;
-              await say(3, it, "the dialog has no name", "Point aria-labelledby at its heading.");
+              await say2(3, it, "the dialog has no name", "Point aria-labelledby at its heading.");
             }
             await p.keyboard.press("Escape");
             await p.waitForTimeout(260);
             if (await openNow() >= now) {
               fine = false;
-              await say(d.modal ? 1 : 2, it, "Escape does not close what it opened", "Close on Escape and give the focus back to the button.");
+              await say2(d.modal ? 1 : 2, it, "Escape does not close what it opened", "Close on Escape and give the focus back to the button.");
               await fresh();
-            } else if (!await at6(x).evaluate((e) => document.activeElement === e || e.contains(document.activeElement)).catch(() => true) && !phone) await say(3, it, "after closing, the keyboard has lost its place", "Give focus back to the button that opened it.");
+            } else if (!await at6(x).evaluate((e) => document.activeElement === e || e.contains(document.activeElement)).catch(() => true) && !phone) await say2(3, it, "after closing, the keyboard has lost its place", "Give focus back to the button that opened it.");
             if (fine) good("dialog");
           }
         } else if (x.kind === "menu") {
@@ -35160,7 +35208,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
           const t2 = [...e.querySelectorAll("[role=tab]")];
           return t2.indexOf(document.activeElement) !== was || t2.findIndex((q2) => q2.ariaSelected === "true") !== was;
         }, r).catch(() => true);
-        if (!m) await say(2, x, "the arrow keys do not move between the tabs", "Left and right move; only the open tab is in the Tab order.");
+        if (!m) await say2(2, x, "the arrow keys do not move between the tabs", "Left and right move; only the open tab is in the Tab order.");
         else good("tabs");
       }
       for (const x of page.list.filter((y) => y.kind === "fold" && y.shown).slice(0, 12)) {
@@ -35174,7 +35222,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
           return now !== was;
         }).catch(() => true);
         if (r === true) good("fold");
-        else await say(1, x, "it does not open", "Give details a summary, and do not stop its click.");
+        else await say2(1, x, "it does not open", "Give details a summary, and do not stop its click.");
       }
       if (page.list.some((y) => y.kind === "form" && y.shown)) await fresh();
       for (const x of page.list.filter((y) => y.kind === "form" && y.shown).slice(0, 6)) {
@@ -35191,7 +35239,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
           continue;
         }
         if (!r.button && r.fields > 1 && !r.sifts) {
-          await say(2, x, "the form has no button to send it", "Add one that says what happens, such as \u201CBook the 14:15\u201D.");
+          await say2(2, x, "the form has no button to send it", "Add one that says what happens, such as \u201CBook the 14:15\u201D.");
           continue;
         }
         if (r.must && !r.native) {
@@ -35200,7 +35248,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
           await p.waitForTimeout(250);
           const told = await at6(x).evaluate((e, w2) => e.innerText.length !== w2.words || e.querySelectorAll("[aria-invalid=true]").length > w2.wasBad || Boolean(e.querySelector("[role=alert]")?.textContent.trim()), r).catch(() => true);
           if (!told) {
-            await say(1, x, "sent empty, it says nothing", "Say which answer is missing, beside that field, and move there.");
+            await say2(1, x, "sent empty, it says nothing", "Say which answer is missing, beside that field, and move there.");
             continue;
           }
         }
@@ -35228,13 +35276,13 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
           const told = await lie2();
           if (told) {
             ok2.form = Math.max(0, (ok2.form || 0) - 1);
-            await say(1, { ...now, name: sent.button || x.name }, `it says \u201C${told}\u201D, but nothing left the page`, "Connect the form. Until then say plainly that it is not connected, keep what they wrote, and offer what works today: a number to ring, an address to write to, their words to copy.");
+            await say2(1, { ...now, name: sent.button || x.name }, `it says \u201C${told}\u201D, but nothing left the page`, "Connect the form. Until then say plainly that it is not connected, keep what they wrote, and offer what works today: a number to ring, an address to write to, their words to copy.");
             continue;
           }
           if (heard === "here") continue;
           ok2.form = Math.max(0, (ok2.form || 0) - 1);
-          if (heard === "nothing") await say(2, { ...now, name: sent.button || x.name }, "filled in and sent, it says nothing", "Say that it arrived and what happens next, in place of the button.");
-          else await say(2, { ...now, name: sent.button || x.name }, "filled in and sent, the answer appears off the screen, so it looks as if nothing happened", "Put the answer where the button was, or bring it into view and move there.");
+          if (heard === "nothing") await say2(2, { ...now, name: sent.button || x.name }, "filled in and sent, it says nothing", "Say that it arrived and what happens next, in place of the button.");
+          else await say2(2, { ...now, name: sent.button || x.name }, "filled in and sent, the answer appears off the screen, so it looks as if nothing happened", "Put the answer where the button was, or bring it into view and move there.");
         }
       }
     }
@@ -35254,8 +35302,8 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
       cols = a.cols;
       late += a.missed + (b?.missed || 0);
     }
-    for (const t2 of said.threw) await say(1, null, `a script fails: ${t2}`, "Open the console on this page and follow the first error.");
-    for (const g of said.gone) await say(/favicon/.test(g) ? 3 : 1, null, `a file is not there: ${g}`, "Put it back or take the request out.");
+    for (const t2 of said.threw) await say2(1, null, `a script fails: ${t2}`, "Open the console on this page and follow the first error.");
+    for (const g of said.gone) await say2(/favicon/.test(g) ? 3 : 1, null, `a file is not there: ${g}`, "Put it back or take the request out.");
     return { size, page, cols, door, acts, wrong, tried, ok: ok2, skipped: skipped + late, pressed: press2, nav: nav[0] || null, controls: all3.length };
   } finally {
     await c.close();
@@ -35834,12 +35882,12 @@ async function fit(c, { all: all3 = components(), browser = true, out, window: g
   if (browser && c.html) {
     const { look: look2, findPlaywright: findPlaywright2 } = await Promise.resolve().then(() => (init_look(), look_exports)), { stress: stress2 } = await Promise.resolve().then(() => (init_stress(), stress_exports)), window2 = given || await (await findPlaywright2()).chromium.launch(), dir = mkdtempSync(join14(tmpdir(), "fit-"));
     try {
-      for (const [say, brief] of Object.entries(LOOKS3)) {
-        const f3 = join14(dir, `${say}.html`);
+      for (const [say2, brief] of Object.entries(LOOKS3)) {
+        const f3 = join14(dir, `${say2}.html`);
         writeFileSync12(f3, componentsPage([c], brief));
-        const r = await look2(f3, { browser: window2, fonts: false, ...out && { out: join14(out, c.id, say) } });
-        for (const x of r.findings.filter((k2) => RULE[k2.id]?.family === "floor" && !k2.waived && !(k2.id === "layout-animation" && !/@keyframes/.test(k2.sample)))) faults.push(`${x.id}, ${say}: ${String(x.sample || x.count).slice(0, 140)}`);
-        for (const x of r.faults) faults.push(`${say}: ${x.slice(0, 180)}`);
+        const r = await look2(f3, { browser: window2, fonts: false, ...out && { out: join14(out, c.id, say2) } });
+        for (const x of r.findings.filter((k2) => RULE[k2.id]?.family === "floor" && !k2.waived && !(k2.id === "layout-animation" && !/@keyframes/.test(k2.sample)))) faults.push(`${x.id}, ${say2}: ${String(x.sample || x.count).slice(0, 140)}`);
+        for (const x of r.faults) faults.push(`${say2}: ${x.slice(0, 180)}`);
       }
       for (const x of await stress2(join14(dir, "light.html"), { browser: window2 })) for (const b of x.broken) faults.push(`${x.name}: ${b.slice(0, 180)}`);
     } finally {
@@ -35870,7 +35918,7 @@ import { existsSync as existsSync22, readFileSync as readFileSync21, statSync as
 import { join as join15 } from "node:path";
 var link = /https?:\/\/([^/\s),]+)/i;
 var count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-var text2 = (cwd, f3) => existsSync22(join15(cwd, f3)) ? readFileSync21(join15(cwd, f3), "utf8").trim() : "";
+var text = (cwd, f3) => existsSync22(join15(cwd, f3)) ? readFileSync21(join15(cwd, f3), "utf8").trim() : "";
 var when = (cwd, f3) => existsSync22(join15(cwd, f3)) ? statSync4(join15(cwd, f3)).mtimeMs : 0;
 function collectFaults(r, cwd = process.cwd()) {
   if (!r) return ["Nothing is collected yet."];
@@ -35896,13 +35944,13 @@ function decideFaults(r, p, cwd = process.cwd()) {
     const at6 = [...l.matchAll(/\b[a-z0-9][\w-]*\/[a-z0-9][\w-]*\b/g)].map((m) => m[0]).filter((n) => !/https?:/.test(l.slice(Math.max(0, l.indexOf(n) - 40), l.indexOf(n))));
     if (!at6.some((n) => p.parts.some((x) => x.name === n))) out.push(`Decision ${i + 1} names no section that is in the outline: where will it be seen?`);
   });
-  if (!text2(cwd, ".antislop/plain.txt")) out.push(".antislop/plain.txt is missing: the first screen as five to ten plain facts, one a line, in the order a stranger needs them.");
+  if (!text(cwd, ".antislop/plain.txt")) out.push(".antislop/plain.txt is missing: the first screen as five to ten plain facts, one a line, in the order a stranger needs them.");
   return out;
 }
 var marks = (t2) => [...t2.matchAll(/\b(clear|own|now|made|works|brief|live|ship)\b[^\d\n]{0,12}(10|[1-9])\b/gi)].map((m) => [m[1].toLowerCase(), Number(m[2])]);
 function readFlow2(cwd = process.cwd()) {
   const b = readBrief(cwd), r = readResearch(cwd), p = readPlan(cwd), own3 = p?.parts || [], open2 = own3.filter((s) => !s.built), made = Math.max(0, ...own3.filter((s) => s.built).map((s) => when(cwd, s.file)));
-  const read5 = text2(cwd, ".antislop/read.md"), low3 = marks(read5).filter(([, n]) => n <= 7), late = (f3) => when(cwd, f3) && made > when(cwd, f3) + 1e3, all3 = p ? planFaults(p, r) : [], idea = all3.filter((f3) => /idea|everyone:|must:/i.test(f3)), rest = all3.filter((f3) => !idea.includes(f3));
+  const read5 = text(cwd, ".antislop/read.md"), low3 = marks(read5).filter(([, n]) => n <= 7), late = (f3) => when(cwd, f3) && made > when(cwd, f3) + 1e3, all3 = p ? planFaults(p, r) : [], idea = all3.filter((f3) => /idea|everyone:|must:/i.test(f3)), rest = all3.filter((f3) => !idea.includes(f3));
   const step = (id, name2, who, faults, run) => ({ id, name: name2, who, faults, done: !faults.length, run });
   return [
     step("ask", "Ask", "you, one message", b ? missing(b).filter((q2) => q2.key !== "what" || !p?.subject).map((q2) => q2.ask) : ["Nobody has asked yet what it is, who comes and which looks they love."], 'antislop ask "<what they said>"'),
@@ -35912,7 +35960,7 @@ function readFlow2(cwd = process.cwd()) {
     step("outline", "Outline", "you", p ? [...rest, ...will(r) ? decideFaults(r, p, cwd).filter((f3) => /names no section/.test(f3)) : [], ...p.tokens && !existsSync22(join15(cwd, p.tokens)) ? [`${p.tokens} is missing: antislop direct \u2026 --css 1 > ${p.tokens}`] : []] : ["There is no outline."], "antislop plan"),
     step("parts", "Parts", "a small model looks, you choose", p ? partFaults(p) : ["There is no outline."], "antislop plan parts   (or hand it out: antislop plan give parts)"),
     step("build", "Build", "first screen you, the rest a middle model", !p ? ["Nothing to build from."] : open2.length ? [`${open2.length} of ${own3.length} sections open: ${open2.slice(0, 6).map((s) => s.name).join(", ")}${open2.length > 6 ? " \u2026" : ""}.`] : [], p ? "antislop plan give home" : "antislop plan"),
-    step("check", "Check", "the tools, then a small model", !text2(cwd, ".antislop/checked.md") ? ["Nobody has gone through the finished site."] : late(".antislop/checked.md") ? ["It was changed after it was checked."] : [], "antislop plan give check"),
+    step("check", "Check", "the tools, then a small model", !text(cwd, ".antislop/checked.md") ? ["Nobody has gone through the finished site."] : late(".antislop/checked.md") ? ["It was changed after it was checked."] : [], "antislop plan give check"),
     step("details", "Details", "a strong model marks, a middle one mends", open2.length || !own3.length ? ["Nothing is made yet."] : detailFaults(cwd), "antislop plan give details   then   antislop plan give mend   (three times)"),
     step("read", "Read", "a strong model that knows nothing of it", !read5 ? ["Nobody has seen it for the first time yet."] : low3.length ? [`Marked ${low3.map(([k2, n]) => `${k2} ${n}`).join(", ")}. Mend the cause, then the same reader scores the repairs.`] : [], "antislop plan give read"),
     step("keep", "Keep", "a middle model", own3.some((s) => s.built) ? own3.filter((s) => s.built && startOf(s).how === "new" && !s.kept).map((s) => `${s.name} was made new. Good enough for next time? Make it a part, try it, keep it. Or say \u201Ckept: no, because \u2026\u201D.`) : ["Nothing is made yet."], "antislop component try <file>   then   antislop component keep <file>")
@@ -35975,15 +36023,15 @@ Hand them this address. They press \u201CPoint at a part\u201D, click something 
     return { content: [...pics.slice(0, 4).map((f3) => ({ type: "image", data: readFileSync22(join16(dir, f3)).toString("base64"), mimeType: "image/jpeg" })), { type: "text", text: checkupText(r) }] };
   },
   async flow({ do: what = "where", name: name2, subject, pages }) {
-    const p = readPlan(), r = readResearch(), b = readBrief(), say = (t2) => t2.replaceAll("antislop flow", "antislop_flow").replace(/antislop plan give ([\w/<>-]+)/g, "antislop_flow with do: give, name: $1").replaceAll("antislop plan parts", "antislop_flow with do: parts");
-    if (what === "where") return say(flowText(readFlow2()));
+    const p = readPlan(), r = readResearch(), b = readBrief(), say2 = (t2) => t2.replaceAll("antislop flow", "antislop_flow").replace(/antislop plan give ([\w/<>-]+)/g, "antislop_flow with do: give, name: $1").replaceAll("antislop plan parts", "antislop_flow with do: parts");
+    if (what === "where") return say2(flowText(readFlow2()));
     if (what === "plan") {
       if (!p) {
         const s = subject || subjectOf(b);
         if (!s) throw new Error("Of what? Give a subject.");
         startPlan(s, pages?.length ? pages : ["home"], useOf(s), process.cwd(), r);
       }
-      return say(planText(readPlan(), r));
+      return say2(planText(readPlan(), r));
     }
     if (what === "give") return giveText(p, name2, { subject: p?.subject || subjectOf(b), brief: b ? briefText(b) : "" });
     if (what === "try" || what === "keep") {
@@ -35996,9 +36044,9 @@ Hand them this address. They press \u201CPoint at a part\u201D, click something 
     if (what === "ok") {
       if (!name2) throw new Error("Which section?");
       markPart(name2);
-      return say(planText(readPlan(), r));
+      return say2(planText(readPlan(), r));
     }
-    return say(partsText(p));
+    return say2(partsText(p));
   },
   researchBrief: () => researchBrief(readResearch()),
   readLog: () => readLog(),
@@ -36038,13 +36086,13 @@ Hand them this address. They press \u201CPoint at a part\u201D, click something 
     return { content: [...pics, { type: "text", text: [likeText([e]), ...e.notes].join("\n\n") }] };
   },
   async pictures({ words: words3, from, take: take2, as, cut: cut2 }) {
-    const say = (t2, pics = []) => ({ content: [...pics.map((d) => ({ type: "image", data: d, mimeType: "image/png" })), { type: "text", text: t2 }] });
+    const say2 = (t2, pics = []) => ({ content: [...pics.map((d) => ({ type: "image", data: d, mimeType: "image/png" })), { type: "text", text: t2 }] });
     if (take2) {
       const r2 = await takePicture(take2, { as });
-      return say(`Saved ${r2.file}, with its credit in credits.json beside it: \u201C${r2.title}\u201D, ${r2.by}, ${r2.licence}.`);
+      return say2(`Saved ${r2.file}, with its credit in credits.json beside it: \u201C${r2.title}\u201D, ${r2.by}, ${r2.licence}.`);
     }
-    if (cut2) return say(`Cut: ${await cutPicture(cut2)}. Look at its edge over the colour it will stand on.`);
-    if (!words3) return say("Give one to three plain words for what to find.");
+    if (cut2) return say2(`Cut: ${await cutPicture(cut2)}. Look at its edge over the colour it will stand on.`);
+    if (!words3) return say2("Give one to three plain words for what to find.");
     const r = await searchPictures(words3, { from });
     let pic3 = [];
     if (r.found.length) try {
@@ -36058,7 +36106,7 @@ Hand them this address. They press \u201CPoint at a part\u201D, click something 
       }
     } catch {
     }
-    return say(picturesText(r, words3).replace(/antislop pictures take (\S+) --as <name>/g, "take: $1"), pic3);
+    return say2(picturesText(r, words3).replace(/antislop pictures take (\S+) --as <name>/g, "take: $1"), pic3);
   },
   async adopt(target, save2) {
     const h = await adopt(target, { name: save2 });
