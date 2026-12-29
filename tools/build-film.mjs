@@ -38,7 +38,7 @@ if (named.length) for (const s of list) ff('-framerate', String(FPS), '-i', join
 else {
   // One after the other, each sliding into the next in a third of a second.
   const X = .34, args = list.flatMap((s) => ['-framerate', String(FPS), '-i', join(dir, s.id, '%04d.jpg')]); let at = 0, chain = '', last = '0:v'; list.forEach((s, i) => { if (i) { chain += `[${last}][${i}:v]xfade=transition=smoothleft:duration=${X}:offset=${(at - X).toFixed(3)}[v${i}];`; last = `v${i}`; at -= X; } at += s.n / FPS; });
-  ff(...args, '-filter_complex', `${chain}[${last}]scale=${W}:-1:flags=lanczos,format=yuv420p[o]`, '-map', '[o]', '-c:v', 'libwebp_anim', '-loop', '0', '-quality', '66', '-compression_level', '5', join(out, 'film.webp'));
+  ff(...args, '-filter_complex', `${chain}[${last}]scale=${W}:-1:flags=lanczos,format=yuv420p[o]`, '-map', '[o]', '-c:v', 'libwebp_anim', '-loop', '0', '-quality', '82', '-compression_level', '6', join(out, 'film.webp'));
   ff('-i', join(dir, 'clock-glass', '0008.jpg'), '-c:v', 'libwebp', '-quality', '86', join(out, 'film-still.webp')); console.log(`film.webp, ${at.toFixed(1)} s`);
 }
 rmSync(dir, { recursive: true });
