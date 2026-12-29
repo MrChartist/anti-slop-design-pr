@@ -536,7 +536,7 @@ Nothing. It is free under the MIT licence, for paid work too. Your assistant cos
 <details>
 <summary><b>What does it send, and where?</b></summary>
 
-No account, no tracking, nothing about you. It goes online only for what you ask of it: `pictures` searches the open collections, `like`, `adopt`, `look` and `checkup` open the address you name, and `checkup` tries the links on your pages (`--no-outside` leaves other people’s sites alone). Pages use Google Fonts unless you give them your own font files. The hosted connector reads no files and stores nothing.
+No account, no tracking, nothing about you. It goes online only for what you ask of it: `pictures` searches the open collections, `like`, `adopt`, `look` and `checkup` open the address you name, and `checkup` tries the links on your pages (`--no-outside` leaves other people’s sites alone). Pages, the guide too, fetch their fonts from Google Fonts unless you give them your own font files. The hosted connector reads no files and stores nothing.
 
 </details>
 
@@ -591,7 +591,7 @@ It was the project’s first name, and the skill, the plugin and the package sti
 
 ## Help it get better
 
-A part you wish existed, a page that came out wrong, a site we should study: [tell us](https://github.com/MrChartist/anti-slop-design-pr/issues). If it helped you, a star helps the next person find it. What comes next is in [docs/TODO.md](docs/TODO.md).
+A part you wish existed, a page that came out wrong, a site we should study: [tell us](https://github.com/MrChartist/anti-slop-design-pr/issues). Something dangerous: [in private, please](SECURITY.md). If it helped you, a star helps the next person find it. What comes next is in [docs/TODO.md](docs/TODO.md).
 
 To change something, from a clone:
 

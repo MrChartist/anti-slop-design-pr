@@ -1,0 +1,10 @@
+name: A part or a site you wish for
+description: Something the library should have, or a site we should study
+body:
+  - type: textarea
+    id: wish
+    attributes: { label: "What should it do?", description: "Say what a visitor does with it, for example: choose a delivery day" }
+    validations: { required: true }
+  - type: input
+    id: seen
+    attributes: { label: "Seen somewhere?", description: An address, if there is one }

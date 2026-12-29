@@ -1,0 +1,14 @@
+name: Something does not work
+description: A command, a part or the guide did not do what it should
+body:
+  - type: textarea
+    id: did
+    attributes: { label: "What did you do?", description: "The line you typed or what you pressed" }
+    validations: { required: true }
+  - type: textarea
+    id: saw
+    attributes: { label: "What did you see?", description: "The whole message. Take out keys and private addresses first" }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: "Where?", description: "Windows, Mac or Linux, which assistant, and what on-purpose --version says" }
