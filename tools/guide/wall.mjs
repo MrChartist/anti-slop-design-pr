@@ -32,7 +32,9 @@ export function mountWall({ canvas, label, sheet, across, size: [tw, th], items,
     // Nobody here yet: the lens wanders by itself for a while, then rests in place.
     const since = now - idle, alone = !lens.held && !want; if (alone && !calm() && since < 26000) { const s = since / 1000; lens.tx = W * (.5 + .34 * Math.sin(s * .27 + .5)); { const free = W < 700 ? H - 140 : H; lens.ty = free * (.5 + .2 * Math.sin(s * .41)); } lens.M = W < 700 ? 7 : 6.6; busy = true; }
     const near = calm() ? 1 : 1 - Math.exp(-dt / 55), slow = calm() ? 1 : 1 - Math.exp(-dt / 120);
-    lens.x += (lens.tx - lens.x) * near; lens.y += (lens.ty - lens.y) * near; lens.m += (lens.M - lens.m) * slow; if (Math.abs(lens.tx - lens.x) + Math.abs(lens.ty - lens.y) > .2 || Math.abs(lens.M - lens.m) > .01) busy = true;
+    // It settles on the nearest part, not between two: one picture in the middle, its name right under it, no holes round it.
+    let gx = lens.tx, gy = lens.ty; if (!want && lens.M) { let nearest = null, least = 1e9; for (const t of tiles) { const e = Math.hypot((t.X - gx) / t.W, (t.Y - gy) / t.H); if (e < least) { least = e; nearest = t; } } if (least < 1.5) { gx += (nearest.X - gx) * .86; gy += (nearest.Y - gy) * .86; } }
+    const pull = alone && !calm() ? 1 - Math.exp(-dt / 190) : near; lens.x += (gx - lens.x) * pull; lens.y += (gy - lens.y) * pull; lens.m += (lens.M - lens.m) * slow; if (Math.abs(gx - lens.x) + Math.abs(gy - lens.y) > .2 || Math.abs(lens.M - lens.m) > .01) busy = true;
     x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H); const front = []; let mid = null, best = 1e9, moving = !small;
     // Once every tile lies in its place the wall is one picture, and only what is under the lens is drawn again.
     if (still) { x.drawImage(rest, 0, 0, W, H); for (const t of stirred) t.r = t.lies; stirred = lens.m < .02 ? [] : tiles.filter((t) => Math.hypot((t.x - lens.x) / t.w, (t.y - lens.y) / t.h) < 8.7); for (const t of stirred) x.clearRect(t.x - t.w / 2, t.y - t.h / 2, t.w, t.h); }

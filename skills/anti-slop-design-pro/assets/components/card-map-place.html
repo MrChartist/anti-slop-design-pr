@@ -15,7 +15,8 @@ picture: place-12.webp, the coast from above with its path in it. For another pi
 .c-card-map-place svg{overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;cursor:grab}.c-card-map-place svg:active{cursor:grabbing}
 .c-card-map-place svg *{vector-effect:non-scaling-stroke}
 .c-card-map-place .hit{stroke:#0000;stroke-width:56;pointer-events:stroke}
-.c-card-map-place .under{stroke:rgb(0 0 0/.42);stroke-width:13;filter:blur(3px);translate:0 3px}
+/* The blur is on the whole drawing: Safari ignores it on a shape inside one. */
+.c-card-map-place .sh{filter:blur(3px);translate:0 3px;pointer-events:none}.c-card-map-place .under{stroke:rgb(0 0 0/.42);stroke-width:13}
 .c-card-map-place .all{stroke:rgb(255 255 255/.75);stroke-width:4;stroke-dasharray:.1 11}
 .c-card-map-place .left{stroke:#fff;stroke-width:8}
 .c-card-map-place .pin,.c-card-map-place .me{position:absolute;left:0;top:0;z-index:0}
@@ -43,7 +44,8 @@ picture: place-12.webp, the coast from above with its path in it. For another pi
 </style>
 <section class="c-card-map-place" aria-label="The way to the cove kiosk, a sample place"><div class="s">
   <div class="w"><img src="pictures/place-12.webp" alt="A bay with a rock arch from the air, and a pale path that comes over the hill and down to the beach" draggable="false">
-    <svg viewBox="0 0 1920 1290" aria-hidden="true"><path class="under"/><path class="all"/><path class="left"/><path class="hit"/></svg></div>
+    <svg class="sh" viewBox="0 0 1920 1290" aria-hidden="true"><path class="under"/></svg>
+    <svg viewBox="0 0 1920 1290" aria-hidden="true"><path class="all"/><path class="left"/><path class="hit"/></svg></div>
   <div class="pin" aria-hidden="true"><i></i><span><svg viewBox="0 0 24 24"><path d="M4.500 8.500h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM16.500 10h1.300a2.400 2.400 0 0 1 0 4.800h-1.500M8 5.500v-2M12.500 5.500v-2"/></svg></span></div>
   <div class="me" tabindex="0" role="slider" aria-label="You, on the path" aria-valuemin="0"></div>
   <div class="g"><div><h2>The cove kiosk</h2><p class="d"></p></div><div class="row"><div class="t"></div><button class="go" type="button">Walk me there</button></div><p class="o" style="margin:0"></p></div>

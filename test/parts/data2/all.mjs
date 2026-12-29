@@ -18,8 +18,8 @@ export default ({ PH }) => [
   mouse('dat-bread-day', 'two Saturdays', {}, async (o) => { const { p, ok, s } = o; ok('this one', await says(p, `${s} h2`, 'Best at eight: 70')); await p.click(`${s} label >> nth=1`); ok('the last one', await says(p, `${s} h2`, '60 loaves')); await table(o, '320'); }),
   phone(PH, 'dat-bread-day', async ({ p, ok, k, s }) => { const a = await text(p, `${s} .in`); await p.focus(`${s} [type=range]`); await k('ArrowRight'); ok('another hour', await till(p, ([s, a]) => document.querySelector(`${s} .in`).textContent.trim().replace(/\s+/g, ' ') !== a, [s, a])); }),
 
-  mouse('dat-thread-spools', 'pull another thread', {}, async (o) => { const { p, ok, k, s } = o; ok('the coat', await says(p, `${s} h2`, '42%')); await p.focus(`${s} input >> nth=0`); await k('ArrowRight'); ok('the curtain', await says(p, `${s} h2`, '23%')); await table(o, '1,008'); }),
-  phone(PH, 'dat-thread-spools', async ({ p, ok, s }) => { await p.tap(`${s} label >> nth=2`); ok('the dress', await says(p, `${s} h2`, 'dress took 16%')); }),
+  mouse('dat-thread-spools', 'pull another thread', {}, async (o) => { const { p, ok, k, s } = o; ok('the coat', await says(p, `${s} h2`, 'coat took 1,008') && await says(p, `${s} .say b`, '42%')); await p.focus(`${s} input >> nth=0`); await k('ArrowRight'); ok('the curtain', await says(p, `${s} h2`, 'curtain took 552') && await says(p, `${s} .say b`, '23%')); await table(o, '1,008'); }),
+  phone(PH, 'dat-thread-spools', async ({ p, ok, s }) => { await p.tap(`${s} label >> nth=2`); ok('the dress', await says(p, `${s} h2`, 'dress took 384')); }),
 
   mouse('dat-rain-gauges', 'month by month', {}, async (o) => { const { p, ok, k, s } = o; ok('April', await says(p, `${s} h2`, 'April')); await p.focus(`${s} [type=range]`); await k('End'); ok('December', await says(p, `${s} .in`, 'December: 48 mm')); await table(o, 'The year ?672 ?603'); }),
   phone(PH, 'dat-rain-gauges', async ({ p, ok, k, s }) => { await p.focus(`${s} [type=range]`); await k('Home'); ok('January', await says(p, `${s} .in`, 'January: 71 mm')); }),
@@ -40,14 +40,14 @@ export default ({ PH }) => [
   mouse('dat-guess-line', 'draw, then look', {}, async (o) => { const { p, ok, s } = o, r = await p.locator(`${s} .pl`).boundingBox(); await p.mouse.move(r.x + 8, r.y + 50); await p.mouse.down(); await p.mouse.move(r.x + r.width / 2, r.y + 120, { steps: 6 }); await p.mouse.move(r.x + r.width, r.y + 180, { steps: 6 }); await p.mouse.up(); await p.click(`${s} .go`); ok('how far off', await says(p, `${s} h2`, 'You were \\d+° off')); await table(o, '88'); }),
   phone(PH, 'dat-guess-line', async ({ p, ok, k, s }) => { for (let i = 0; i < 6; i++) { await p.focus(`${s} .sl input >> nth=${i}`); await k('ArrowDown'); } await p.tap(`${s} .go`); ok('by keys too', await says(p, `${s} h2`, 'You were')); }),
 
-  mouse('dash-cockpit-boat', 'turn away from the rock', {}, async (o) => { const { p, ok, k, s } = o; ok('shoal ahead', await says(p, `${s} h2`, 'Under 3 m')); await p.click(`${s} .go`); ok('clear', await says(p, `${s} h2`, 'Clear water')); await p.focus(`${s} [data-d="1"]`); await k('Enter'); ok('a degree', await says(p, `${s} .say p`, '086')); await table(o, 'm'); }),
-  phone(PH, 'dash-cockpit-boat', async ({ p, ok, s }) => { await p.tap(`${s} [data-d="10"]`); await p.tap(`${s} [data-d="10"]`); ok('clear', await says(p, `${s} h2`, 'Clear water')); }),
+  mouse('dash-cockpit-boat', 'turn away from the rock', {}, async (o) => { const { p, ok, k, s } = o; ok('shoal ahead', await says(p, `${s} h2`, 'Under 3 m')); await p.click(`${s} .go`); ok('clear', await says(p, `${s} h2`, 'Clear for ten minutes')); await p.focus(`${s} [data-d="1"]`); await k('Enter'); ok('a degree', await says(p, `${s} .t p`, '055')); await table(o, 'm'); }),
+  phone(PH, 'dash-cockpit-boat', async ({ p, ok, s }) => { for (let i = 0; i < 4; i++) await p.tap(`${s} [data-d="-10"]`); ok('clear', await says(p, `${s} h2`, 'Clear for ten minutes')); }),
 
   mouse('dash-greenhouse', 'water and air', {}, async (o) => { const { p, ok, k, s } = o; ok('tomatoes', await says(p, `${s} h2`, 'Water the tomatoes')); await p.click(`${s} .go`); ok('watered', await says(p, `${s} h2`, 'Nothing to do')); await p.focus(`${s} .vt`); await k('Enter'); ok('the vent', await says(p, `${s} .vt`, 'open')); await table(o, 'Tomatoes ?52'); }),
   phone(PH, 'dash-greenhouse', async ({ p, ok, s }) => { await p.tap(`${s} .bd >> nth=0`); ok('by the bed', await says(p, `${s} h2`, 'Nothing to do')); }),
 
-  mouse('dash-kitchen-pass', 'tables go out', {}, async (o) => { const { p, ok, s } = o; ok('one is late', await says(p, `${s} h2`, 'Table 7 is')); await p.click(`${s} .tk button >> nth=0`); ok('nothing late', await says(p, `${s} h2`, 'Nothing late, table 3 next')); ok('on the spike', await says(p, `${s} .ps`, '19 out')); await table(o, 'Table 12'); }),
-  phone(PH, 'dash-kitchen-pass', async ({ p, ok, s }) => { for (let i = 6; i; i--) { await p.tap(`${s} .tk button >> nth=0`); await till(p, ([s, n]) => document.querySelectorAll(`${s} .tk button`).length < n, [s, i]); } ok('all out', await says(p, `${s} h2`, 'The rail is empty')); }),
+  mouse('dash-kitchen-pass', 'tables go out', {}, async (o) => { const { p, ok, s } = o; ok('one is late', await says(p, `${s} h2`, 'Table 7 is')); await p.click(`${s} ol button >> nth=0`); ok('nothing late', await says(p, `${s} h2`, 'Nothing is late, table 3 next')); ok('counted out', await says(p, `${s} .cnt`, '19 ?out tonight')); await table(o, 'Table 12'); }),
+  phone(PH, 'dash-kitchen-pass', async ({ p, ok, s }) => { for (let i = 6; i; i--) { await p.tap(`${s} ol button >> nth=0`); await till(p, ([s, n]) => document.querySelectorAll(`${s} ol button`).length < n, [s, i]); } ok('all out', await says(p, `${s} h2`, 'Every table has eaten')); }),
 
 
 

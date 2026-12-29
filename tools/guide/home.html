@@ -21,12 +21,10 @@
 <section class="band" id="looks">
   <header class="mid"><h2>Eighteen looks. Pick a finish.</h2><p>The whole site puts it on, the running parts too.</p></header>
   <div class="room worn">
-    <div class="w-word"><small id="w-kind"></small><p id="w-name">Still water</p></div>
-    <div class="w-things">
-      <figure class="w-pic"><img src="<!--PICS-->poppies.webp" width="1600" height="1066" loading="lazy" alt="A field of red poppies under an open sky"><figcaption><b>The poppy field</b><span>Open until the light goes</span></figcaption></figure>
-      <div class="w-act"><div class="w-seg" role="group" aria-label="When"><button type="button" aria-pressed="false" data-fare="£4">Morning</button><button type="button" aria-pressed="true" data-fare="£6">Evening</button></div><p class="w-fare"><b id="w-fare">£6</b> <span>for one, sample data</span></p><button type="button" class="d-btn" data-step-look="1">Wear the next look</button></div>
-      <dl class="w-of"><div><dt>Type</dt><dd id="w-type"></dd></div><div><dt>Buttons</dt><dd id="w-make"></dd></div></dl>
-    </div>
+    <p class="w-name" id="w-name">Still water</p>
+    <img class="w-thing" id="w-thing" src="<!--PICS-->thing-9.webp" width="1200" height="962" loading="lazy" alt="">
+    <div class="w-of"><p id="w-kind"></p><dl><div><dt>Type</dt><dd id="w-type"></dd></div><div><dt>Buttons</dt><dd id="w-make"></dd></div></dl></div>
+    <div class="w-act"><div class="w-seg" role="group" aria-label="How many"><button type="button" aria-pressed="true" data-fare="£140">One</button><button type="button" aria-pressed="false" data-fare="£265">A pair</button></div><p class="w-fare"><b id="w-fare">£140</b> <span>sample data</span></p><button type="button" class="d-btn" data-step-look="1">Wear the next look</button></div>
   </div>
   <ul class="finishes" id="finishes"></ul>
 </section>
@@ -36,11 +34,11 @@
   <div class="by pick" role="group" aria-label="Which brief"><button type="button" aria-pressed="true" data-brief="ferry">Ferry</button><button type="button" aria-pressed="false" data-brief="dogs">Groomer</button><button type="button" aria-pressed="false" data-brief="crypto">Crypto</button></div></header>
   <div class="race" id="race-kits" aria-live="polite"></div>
   <p class="after" id="brief-say"></p>
-  <ul class="facts">
-    <li class="lead"><b>7 of 9</b><p>judges put ours first. They were AI agents, saw letters instead of names, and marked three pages from every kit.</p></li>
-    <li><b>36 of 80</b><p>hidden faults found on two sites it had never seen. Impeccable found five; the other two have no such check, or we did not measure it.</p></li>
-    <li><b>$12 to $35</b><p>is what one page cost us to make. Theirs cost $3 to $7, and one of theirs worked a little better: 8.8 against 8.3. That is where we lose.</p></li>
-  </ul>
+  <div class="counted">
+    <div class="c-judges"><i aria-hidden="true"><i></i></i><p><b>7 of 9</b> judges put ours first. They were AI agents, saw letters instead of names, and marked three pages from every kit.</p></div>
+    <div class="c-faults"><i aria-hidden="true"><i></i></i><p><b>36 of 80</b> hidden faults found on two sites it had never seen. Impeccable found five; the other two have no such check, or we did not measure it.</p></div>
+    <div class="c-cost"><dl><div style="--from:12;--to:35"><dt>Ours</dt><dd>$12 to $35</dd></div><div style="--from:3;--to:7"><dt>Theirs</dt><dd>$3 to $7</dd></div></dl><p><b>What a page cost</b> to make. One of theirs also worked a little better: 8.8 against 8.3. That is where we lose.</p></div>
+  </div>
   <p class="small">28 December 2026. On the ferry everybody made their first page; on the other two ours was a later try and theirs was not. We wrote the briefs. <a href="https://github.com/MrChartist/anti-slop-design-pr/blob/main/docs/COMPARE.md">Every round, the ones we lost included</a></p>
 </section>
 

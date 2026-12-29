@@ -2,12 +2,12 @@ const wide = (p) => p.evaluate(() => document.documentElement.scrollWidth <= inn
 const mid = async (l) => { const b = await l.boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
 /* A finger that goes down, moves and comes up, or slides off */
 const finger = async (p, from, to, steps = 8, hold = 0) => { const c = await p.context().newCDPSession(p), t = (x, y) => [{ x, y, id: 1 }]; await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: t(...from) }); for (let i = 1; i <= steps; i++) { await c.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: t(from[0] + (to[0] - from[0]) * i / steps, from[1] + (to[1] - from[1]) * i / steps) }); await p.waitForTimeout(16); } await p.waitForTimeout(hold); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); };
-/* A button that goes from one state to the other and back: by mouse, by key, twice fast, with the key held down, by finger */
-const both = (PH, id, sel, on, off, cls, ms = 900) => {
-  const root = `.c-${id}`, is = (p) => p.locator(root).evaluate((e, c) => e.classList.contains(c), cls), said = async (p) => (await p.locator(`${root} [role=status]`).allInnerTexts()).join(' ');
+/* A button that goes from one state to the other and back: by mouse, by key, twice fast, with the key held down, by finger. rest: the class is there before anything is pressed */
+const both = (PH, id, sel, on, off, cls, ms = 900, rest = false) => {
+  const root = `.c-${id}`, is = (p) => p.locator(root).evaluate((e, [c, r]) => e.classList.contains(c) !== r, [cls, rest]), said = async (p) => (await p.locator(`${root} [role=status]`).allInnerTexts()).join(' ');
   return [
     [id, {}, async ({ p, ok, w }) => {
-      const b = p.locator(`${root} ${sel}`); ok('fits', await wide(p)); ok('starts off', !await is(p)); await b.click(); await w(ms); ok('a press puts it on', await is(p)); ok(`says so: ${await said(p)}`, on.test(await said(p)));
+      const b = p.locator(`${root} ${sel}`); ok('fits', await wide(p)); ok('starts as it rests', !await is(p)); await b.click(); await w(ms); ok('a press puts it on', await is(p)); ok(`says so: ${await said(p)}`, on.test(await said(p)));
       await b.focus(); await p.keyboard.press('Space'); await w(ms); ok('a key puts it off', !await is(p)); ok(`says that too: ${await said(p)}`, off.test(await said(p)));
       if (id !== 'btn-chain') { await b.dblclick(); await w(ms); ok('twice fast is back where it was', !await is(p)); } /* a cord swings away from the second press */ await p.keyboard.down('Enter'); await p.keyboard.down('Enter'); await p.keyboard.down('Enter'); await p.keyboard.up('Enter'); await w(200); ok('a key held down counts once', await is(p));
     }],
@@ -44,18 +44,18 @@ export default ({ PH }) => [
   ...both(PH, 'btn-ice', '.pane', /freezes over/, /Wipe/, 'clear'),
   ...both(PH, 'btn-switchboard', '.key', /microphone is open/, /^Off air after \d second/, 'live'),
   ...both(PH, 'btn-magnetic-snap', '.pair', /Joined/, /Apart/, 'one'),
-  ...both(PH, 'btn-neon', '.sign', /^Open/, /^Shut/, 'lit'),
+  ...both(PH, 'btn-neon', '.sign', /^Shut/, /^Open/, 'lit', 900, true),
   ...both(PH, 'btn-ceramic', '.go', /Twenty-three/, /cold/, 'warm', 2300),
-  ...both(PH, 'btn-chain', '.pull', /There/, /Dark again/, 'on').slice(0, 1),
+  ...both(PH, 'btn-chain', '.pull', /^Dark/, /^There/, 'on', 900, true).slice(0, 1),
 
   ['btn-ice: under the hand', {}, async ({ p, ok, w }) => { const s = p.locator('.c-btn-ice'), r = () => s.locator('.frost').evaluate((e) => +e.style.getPropertyValue('--r0') || 0), [x, y] = await mid(s); await p.mouse.move(x, y); await p.mouse.move(x + 20, y); await w(900); ok('clears round the pointer', await r() > .8); await p.mouse.move(2, 2); await w(1500); ok('and closes again', await r() < .2); }],
   ['btn-switchboard: the clock', {}, async ({ p, ok, w }) => { await w(1100); const [t, n, h] = await p.evaluate(() => { const c = document.querySelector('.c-btn-switchboard'), d = new Date(); return [c.querySelector('.time b').textContent, c.querySelectorAll('.lit').length - 1, [d.getHours(), d.getMinutes(), d.getSeconds()]]; }); ok('the hour is right', t === `${String(h[0]).padStart(2, '0')}:${String(h[1]).padStart(2, '0')}`); ok('and the seconds', Math.abs(n - h[2]) <= 1); }],
-  ['btn-chain: by hand', { ...PH }, async ({ p, ok, w }) => { const s = p.locator('.c-btn-chain'), b = s.locator('.pull'), on = () => s.evaluate((e) => e.classList.contains('on')), at = await mid(b); ok('fits a phone', await wide(p)); await finger(p, at, [at[0] + 40, at[1] - 10], 6, 150); await w(300); ok('to the side is no pull', !await on()); await w(4500); const from = await mid(b); await finger(p, from, [from[0], from[1] + 110], 10, 300); ok('a pull clicks once', await on()); await w(300); ok('and stays so', await on()); }],
+  ['btn-chain: by hand', { ...PH }, async ({ p, ok, w }) => { const s = p.locator('.c-btn-chain'), b = s.locator('.pull'), on = () => s.evaluate((e) => !e.classList.contains('on')) /* it starts lit: a pull changes that */, at = await mid(b); ok('fits a phone', await wide(p)); await finger(p, at, [at[0] + 40, at[1] - 10], 6, 150); await w(300); ok('to the side is no pull', !await on()); await w(4500); const from = await mid(b); await finger(p, from, [from[0], from[1] + 110], 10, 300); ok('a pull clicks once', await on()); await w(300); ok('and stays so', await on()); }],
 
 
   ['btn-shutter', {}, async ({ p, ok, w }) => {
     const s = p.locator('.c-btn-shutter'), b = s.locator('.shoot'), n = () => s.locator('.prints a').count(), half = () => s.evaluate((e) => e.classList.contains('half')), [x, y] = await mid(b); ok('fits', await wide(p)); await p.mouse.move(x, y); await p.mouse.down(); await w(300); ok('half down it is sharp', await half() && await n() === 0); await p.mouse.move(x - 300, y); await w(100); await p.mouse.up(); ok('slid off, nothing is taken', !await half() && await n() === 0);
-    await b.click({ delay: 250 }); await w(100); ok('let go, one print', await n() === 1); await b.focus(); await p.keyboard.press('Space', { delay: 250 }); await w(100); ok('and by key', await n() === 2); ok('a print can be kept', await s.locator('.prints a').first().getAttribute('download') === 'flower-1.webp'); for (let i = 0; i < 6; i++) await b.click(); await w(900); ok('five lie there at most', await n() === 5); ok('it goes soft again', !await half());
+    await b.click({ delay: 250 }); await w(100); ok('let go, one print', await n() === 1); await b.focus(); await p.keyboard.press('Space', { delay: 250 }); await w(100); ok('and by key', await n() === 2); ok('a print can be kept', await s.locator('.prints a').first().getAttribute('download') === 'tomatoes-1.webp'); for (let i = 0; i < 6; i++) await b.click(); await w(900); ok('five lie there at most', await n() === 5); ok('it goes soft again', !await half());
   }],
   ['btn-shutter: finger, calm', { ...PH, reducedMotion: 'reduce' }, async ({ p, ok, w }) => { await p.locator('.c-btn-shutter .shoot').tap(); await w(600); ok('works by touch', await p.locator('.c-btn-shutter .prints a').count() === 1); ok('fits a phone', await wide(p)); }],
 
@@ -65,7 +65,7 @@ export default ({ PH }) => [
   }],
   ['btn-liquid: finger, calm', { ...PH, reducedMotion: 'reduce' }, async ({ p, ok, w }) => { ok('fits a phone', await wide(p)); await p.locator('.c-btn-liquid .fill').tap(); await w(900); ok('fills', +await p.locator('.c-btn-liquid .t b').innerText() > 0); }],
 
-  ['btn-cushion', {}, async ({ p, ok, w }) => { const s = p.locator('.c-btn-cushion'), h = () => s.locator('h2').innerText(); ok('fits', await wide(p)); await s.locator('.puff').click(); await w(300); ok('in, six to go', await h() === 'In' && /Six/.test(await s.locator('p').innerText())); await w(4100); ok('then out', await h() === 'Out'); await p.keyboard.press('Space'); await w(200); ok('a press ends it', /Lie back/.test(await h())); await p.keyboard.press('Enter'); await p.keyboard.press('Enter'); await w(300); ok('twice is nothing', /Lie back/.test(await h())); }],
+  ['btn-cushion', {}, async ({ p, ok, w }) => { const s = p.locator('.c-btn-cushion'), h = () => s.locator('h2').innerText(); ok('fits', await wide(p)); await s.locator('.puff').click(); await w(300); ok('in, six to go', await h() === 'In' && /Six/.test(await s.locator('p').innerText())); await w(4100); ok('then out', await h() === 'Out'); await p.keyboard.press('Space'); await w(200); ok('a press ends it', /Drift a minute/.test(await h())); await p.keyboard.press('Enter'); await p.keyboard.press('Enter'); await w(300); ok('twice is nothing', /Drift a minute/.test(await h())); }],
   ['btn-cushion: finger, calm', { ...PH, reducedMotion: 'reduce' }, async ({ p, ok, w }) => { ok('fits a phone', await wide(p)); await p.locator('.c-btn-cushion .puff').tap(); await w(300); ok('the words lead without movement', await p.locator('.c-btn-cushion h2').innerText() === 'In'); }],
 
   ['btn-stamp', {}, async ({ p, ok, w }) => {
