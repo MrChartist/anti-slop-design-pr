@@ -17,7 +17,7 @@ picture: Vincent van Gogh by himself, 1887, vincent.webp
 .c-ppl-portrait-sitting .k:active{scale:.96}
 @media (prefers-reduced-motion:reduce){.c-ppl-portrait-sitting *,.c-ppl-portrait-sitting ::before,.c-ppl-portrait-sitting ::after{transition:none!important;animation:none!important}}
 .c-ppl-portrait-sitting{color:oklch(from var(--accent) .28 .07 300);background:radial-gradient(60% 80% at 70% 18%,rgb(255 255 255/.7),#0000),linear-gradient(oklch(from var(--accent) .86 .045 300),oklch(from var(--accent) .76 .065 298))}
-.c-ppl-portrait-sitting .in{position:relative;height:38rem}
+.c-ppl-portrait-sitting .in{position:relative;height:clamp(38rem,66.7cqi,52rem)}
 .c-ppl-portrait-sitting .view{position:absolute;inset:0;overflow:hidden}
 .c-ppl-portrait-sitting .man{position:absolute;left:0;top:0;width:1220px;height:1500px;transform-origin:0 0;will-change:transform;filter:drop-shadow(30px 26px 40px rgb(50 20 80/.35))}
 .c-ppl-portrait-sitting .man img{display:block;width:100%;height:100%}
@@ -33,7 +33,7 @@ picture: Vincent van Gogh by himself, 1887, vincent.webp
 .c-ppl-portrait-sitting input{appearance:none;-webkit-appearance:none;display:block;width:100%;max-width:20rem;height:44px;margin:0;background:none;cursor:pointer}
 .c-ppl-portrait-sitting input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:rgb(50 10 90/.2);box-shadow:inset 0 1px 3px rgb(40 0 80/.4),0 1px 0 rgb(255 255 255/.6)}.c-ppl-portrait-sitting input::-moz-range-track{height:8px;border-radius:4px;background:rgb(50 10 90/.24)}
 .c-ppl-portrait-sitting input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:linear-gradient(#fff,oklch(from var(--accent) .93 .02 300));box-shadow:0 0 0 .5px rgb(40 0 80/.3),0 6px 12px -2px rgb(40 0 80/.5)}.c-ppl-portrait-sitting input::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:#fff;box-shadow:0 6px 12px -2px rgb(40 0 80/.5)}
-.c-ppl-portrait-sitting .src{font-size:.875rem;max-width:27em}.c-ppl-portrait-sitting .src a{color:inherit;text-underline-offset:3px}
+.c-ppl-portrait-sitting .src{font-size:.9375rem;max-width:27em}.c-ppl-portrait-sitting .src a{color:inherit;text-underline-offset:3px}
 .c-ppl-portrait-sitting :is(.pt,input):focus-visible{outline:3px solid oklch(from var(--accent) .36 .15 300);outline-offset:2px;border-radius:99px}.c-ppl-portrait-sitting a:focus-visible{outline:3px solid oklch(from var(--accent) .36 .15 300);outline-offset:3px}
 @container (max-width:44rem){.c-ppl-portrait-sitting .in{height:auto;display:flex;flex-direction:column}.c-ppl-portrait-sitting .view{position:relative;inset:auto;order:-1;height:27rem;flex:none}.c-ppl-portrait-sitting .side{position:static;width:auto;padding:20px;gap:14px;background:oklch(from var(--accent) .8 .057 299);grid-template-rows:none}.c-ppl-portrait-sitting .side::before{display:none}.c-ppl-portrait-sitting .fact{min-height:10.5em;align-self:start;font-size:1.0625rem}.c-ppl-portrait-sitting .fact b{font-size:1.4375rem}.c-ppl-portrait-sitting .walk label,.c-ppl-portrait-sitting input{max-width:none}.c-ppl-portrait-sitting h2{--h:2.6rem}}
 </style>

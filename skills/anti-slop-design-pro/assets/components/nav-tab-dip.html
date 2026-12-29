@@ -28,8 +28,10 @@ picture: one a place, filling the screen
 .c-nav-tab-dip nav a:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
 @media (forced-colors:active){.c-nav-tab-dip .ball{background:Highlight}.c-nav-tab-dip .bar{fill:Canvas;stroke:CanvasText}}
 @media (prefers-reduced-motion:reduce){.c-nav-tab-dip img{transition:none}}
+.c-nav-tab-dip .air{position:absolute;inset:-6%;z-index:-1;width:112%;height:112%;object-fit:cover;object-position:50% 50%;filter:blur(3px)}
+@container (max-width:34rem){.c-nav-tab-dip .air{display:none}}
 </style>
-<div class="c-nav-tab-dip"><div class="phone">
+<div class="c-nav-tab-dip"><img class="air" src="pictures/sea-2.webp" alt=""><div class="phone">
   <div class="pics"><img src="pictures/sea-1.webp" alt=""><img src="pictures/sky-3.webp" alt=""><img src="pictures/sea-3.webp" alt=""><img src="pictures/city-4.webp" alt=""></div>
   <div class="say" aria-live="polite"><h2></h2><p></p></div>
   <nav aria-label="Harbour"><svg class="bar" aria-hidden="true"><path/></svg><div class="ball"></div><ul>
@@ -40,7 +42,7 @@ picture: one a place, filling the screen
 <script type="module" async>
 const PAGES = [['2.4<small>m</small>', 'And rising. High water at ten past two.'], ['6', 'From the west. Down to four by the evening.'], ['14°', 'In at the jetty, out by the ladder.'], ['16:31', 'The sun goes behind the bridge.']];
 for (const s of document.querySelectorAll('.c-nav-tab-dip')) {
-  const $ = (q) => s.querySelector(q), nav = $('nav'), ball = $('.ball'), path = $('.bar path'), links = [...s.querySelectorAll('nav a')], pics = s.querySelectorAll('img'); let at = -1, x = 0, v = 0, to = 0, W = 0, raf = 0, last = 0, held = null;
+  const $ = (q) => s.querySelector(q), nav = $('nav'), ball = $('.ball'), path = $('.bar path'), links = [...s.querySelectorAll('nav a')], pics = s.querySelectorAll('.pics img'); let at = -1, x = 0, v = 0, to = 0, W = 0, raf = 0, last = 0, held = null;
   const mid = (i) => 22 + (W - 44) / 4 * (i + .5), near = (px) => Math.max(0, Math.min(3, Math.floor((px - 22) / ((W - 44) / 4))));
   const draw = () => {
     const f = 1 - Math.min(.4, Math.abs(v) / 3600), a = Math.max(8, x - 58), b = Math.min(W - 8, x + 58), r = Math.min(28, a), q = Math.min(28, W - b); // f: how deep the dip is, less when it runs

@@ -48,8 +48,10 @@ picture: your own; one a sound, calm in its lower half
 @media (prefers-reduced-motion:reduce){.c-nav-tab-dock :is(.rows img,.round){transition:none}}
 /* A very long word breaks and stays in its box */
 .c-nav-tab-dock{overflow-wrap:break-word}
+.c-nav-tab-dock .air{position:absolute;inset:-6%;z-index:-1;width:112%;height:112%;object-fit:cover;object-position:50% 50%;}
+@container (max-width:34rem){.c-nav-tab-dock .air{display:none}}
 </style>
-<div class="c-nav-tab-dock"><div class="phone">
+<div class="c-nav-tab-dock"><img class="air" src="pictures/sea-3.webp" alt=""><div class="phone">
   <div class="page"><h2></h2><div class="rows"></div></div>
   <nav aria-label="Kinds of sound"><ul>
     <li><a href="#/water"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>Water</a></li>

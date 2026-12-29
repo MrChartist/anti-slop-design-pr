@@ -8,8 +8,8 @@ keys: Tab to Play, then Space holds and plays, the arrows step two seconds, Esca
 picture: your own film and one still from it, very wide
 -->
 <style>
-.c-head-film{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:38rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
-.c-head-film .in{--pad:clamp(16px,3.4cqi,38px);--t:4.4rem;--b:12.4rem;position:absolute;inset:0;container-type:inline-size}
+.c-head-film{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:45rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-head-film .in{--pad:clamp(16px,3.4cqi,38px);--t:4.4rem;--b:13.6rem;position:absolute;inset:0;container-type:inline-size}
 .c-head-film .frame{position:absolute;inset:var(--t) var(--pad) var(--b);overflow:hidden;border-radius:var(--r-m);corner-shape:var(--corner);transition:inset .48s var(--ease-move),border-radius .48s}
 .c-head-film .frame :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
 .c-head-film .frame img{scale:1.16;animation:c-head-film-drift 36s ease-in-out infinite alternate}
@@ -20,7 +20,7 @@ picture: your own film and one still from it, very wide
 /* The word is as wide as the page, whatever the page: its letters stand at equal distances and lean over the edge of the still */
 .c-head-film h2{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--b) - .3em);margin:0;display:flex;justify-content:space-between;padding:0 .06em;font:var(--display-weight) min(24.6cqi,17rem)/.76 var(--font-display);letter-spacing:0;font-stretch:var(--display-stretch);pointer-events:none}
 .c-head-film h2 span{transition:translate .48s var(--ease-move),opacity .3s}
-.c-head-film .about{position:absolute;left:var(--pad);bottom:var(--pad);right:calc(var(--pad) + 190px);margin:0;max-width:27rem;font-weight:500;line-height:1.5;font-size:1.0625rem;color:rgb(255 255 255/.8);text-wrap:pretty;transition:opacity .25s}.c-head-film .about b{color:#fff;font-weight:600}
+.c-head-film .about{position:absolute;left:var(--pad);bottom:var(--pad);right:calc(var(--pad) + 190px);margin:0;max-width:27rem;font-weight:500;line-height:1.5;font-size:1.125rem;color:rgb(255 255 255/.84);text-wrap:balance;transition:opacity .25s}.c-head-film .about b{color:#fff;font-weight:600}
 .c-head-film button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .38s var(--spring),opacity .25s}
 .c-head-film button:active{scale:.95}.c-head-film :is(button,a):focus-visible{outline:3px solid #fff;outline-offset:3px}
 .c-head-film .play{position:absolute;right:var(--pad);bottom:var(--pad);display:flex;align-items:center;gap:10px;height:60px;padding:0 28px 0 22px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.84))}.c-head-film .play svg,.c-head-film .hold svg{fill:currentColor}

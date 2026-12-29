@@ -8,7 +8,7 @@ keys: Tab along the words and each print comes out; Enter drops it on the page
 picture: your own, one for each word, and something calm behind
 -->
 <style>
-.c-nav-peek{--dark:rgb(0 0 0/.88);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--dark);background:#fff;font-family:var(--font-body)}
+.c-nav-peek{--dark:rgb(0 0 0/.88);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);color:var(--dark);background:#fff;font-family:var(--font-body)}
 .c-nav-peek .sky{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;filter:brightness(1.3) saturate(.85)}
 .c-nav-peek nav{position:absolute;z-index:4;inset:clamp(12px,2.2cqi,22px) clamp(12px,2.2cqi,22px) auto;height:80px;color:var(--ink)}
 .c-nav-peek .pane{position:absolute;inset:0;z-index:2;border-radius:min(var(--radius-control),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}
@@ -27,7 +27,7 @@ picture: your own, one for each word, and something calm behind
 .c-nav-peek .pile .print{inset:0;padding:clamp(9px,1.3cqi,14px)}
 .c-nav-peek .text{position:absolute;z-index:1;left:58cqi;right:clamp(20px,4cqi,44px);bottom:clamp(28px,5.4cqi,58px)}
 .c-nav-peek h2{margin:0;font:var(--display-weight) clamp(2.6rem,7.6cqi,5.25rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-nav-peek .text p{margin:16px 0 0;font-size:1.0625rem;font-weight:500;text-wrap:pretty}
+.c-nav-peek .text p{margin:16px 0 0;font-size:1.0625rem;font-weight:500;text-wrap:balance}
 @container (max-width:44rem){.c-nav-peek nav{inset:auto 12px 12px;height:72px}.c-nav-peek .name{display:none}.c-nav-peek .to{width:100%}.c-nav-peek a{flex:1;height:56px;padding:0 4px;font-size:1.3125rem}.c-nav-peek a::after{bottom:6px}
 .c-nav-peek .out{top:auto;bottom:52px;transform-origin:50% 100%;width:172px;height:136px;translate:0 105%}.c-nav-peek .pile{left:50%;bottom:auto;top:30px;translate:-50% 0;width:min(84cqi,26rem)}.c-nav-peek .text{left:24px;right:20px;bottom:112px}}
 @media (forced-colors:active){.c-nav-peek .pane{border:1px solid ButtonText}}

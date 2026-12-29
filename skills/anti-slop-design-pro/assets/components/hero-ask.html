@@ -8,9 +8,9 @@ keys: Enter answers; each example fills the field
 picture: poppy-close.webp
 -->
 <style>
-.c-ask{position:relative;isolation:isolate;display:grid;grid-template:auto 1fr auto/minmax(0,1fr);min-height:clamp(40rem,100svh,62rem);padding:var(--space-4);overflow:clip;background:#04332f;color:#fff;container-type:inline-size}
+.c-ask{position:relative;isolation:isolate;display:grid;grid-template:auto 1fr auto/minmax(0,1fr);min-height:clamp(40rem,100svh,62rem);padding:clamp(18px,2.4cqi,32px);overflow:clip;background:#04332f;color:#fff;container-type:inline-size}
 .c-ask>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
-.c-ask::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(2 34 34/.72),transparent 56%)}
+.c-ask::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70cqi 40rem at 12% 52%,rgb(2 30 30/.72),transparent),linear-gradient(90deg,rgb(2 34 34/.5),transparent 50%)}
 .c-ask header{display:flex;justify-content:space-between;gap:var(--space-3);font-weight:700}
 .c-ask .in{align-self:center;max-width:min(100%,35rem)}
 .c-ask h1{margin:0 0 var(--space-4);font:var(--display-weight) min(13.5cqi,15svh,7rem)/.92 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
@@ -21,7 +21,7 @@ picture: poppy-close.webp
 .c-ask input::placeholder{color:#6a5b56}
 .c-ask .line button{min-height:54px;padding:0 1.5em;border:0;border-radius:var(--radius-control);background:linear-gradient(#e0303c,#b80f1b);box-shadow:inset 0 1px .5px rgb(255 255 255/.55),0 8px 16px -8px #7a0610;color:#fff;font:600 var(--text-2)/1 var(--font-body);cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
 .c-ask .eg{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-2)}
-.c-ask .eg button{min-height:46px;padding:0 1.1em;border:0;border-radius:var(--radius-control);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
+.c-ask .eg button{background-color:rgb(2 30 30/.34)!important;min-height:46px;padding:0 1.1em;border:0;border-radius:var(--radius-control);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
 .c-ask button:active{scale:.97}
 .c-ask .line:has(input:focus-visible){outline:3px solid #fff;outline-offset:3px}.c-ask input:focus-visible{outline:0}
 .c-ask button:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-ask .line button:focus-visible{outline-color:#1d1513;outline-offset:-6px}
@@ -35,7 +35,7 @@ picture: poppy-close.webp
   <img src="pictures/poppy-close.webp" alt="A red poppy, open, close enough to see the pollen">
   <header><span>Stem</span><span>Cut this morning</span></header>
   <div class="in"><h1>Who are they for?</h1>
-    <form><label for="ask-who">Say it as you would to a friend</label><div class="line"><input id="ask-who" name="who" autocomplete="off" placeholder="my neighbour, she fed the cat"><button>Choose</button></div></form>
+    <form><label for="ask-who">Say it as you would to a friend</label><div class="line"><input id="ask-who" name="who" autocomplete="off" placeholder="my old teacher"><button>Choose</button></div></form>
     <div class="eg" role="group" aria-label="Examples"><button type="button">sorry I forgot</button><button type="button">a first flat</button><button type="button">someone in hospital</button></div>
     <p class="said" aria-live="polite">You get one answer, a price, and a time it can be there.</p></div>
 </section>

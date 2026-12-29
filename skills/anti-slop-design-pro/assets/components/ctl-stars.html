@@ -15,10 +15,10 @@ picture: the thing being asked about, cut out
 .c-ctl-stars .ask{display:grid;gap:clamp(14px,2cqi,22px);padding:clamp(22px,4.4cqi,48px)}
 @container (min-width:46rem){.c-ctl-stars .all{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}.c-ctl-stars .ask{align-self:center}}
 .c-ctl-stars h2{margin:0;font:var(--display-weight) clamp(1.9rem,4.6cqi,2.9rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-ctl-stars .row{position:relative;width:min(24rem,100%);margin-left:-3px;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-stars .row{position:relative;width:min(30rem,100%);margin-left:-3px;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .c-ctl-stars .row div{display:grid;grid-template-columns:repeat(5,1fr)}
 .c-ctl-stars .row svg{display:block;width:100%;padding:3px;overflow:visible;stroke-width:2.2;stroke-linejoin:round}
-.c-ctl-stars .off svg{fill:var(--well);stroke:color-mix(in oklab,var(--ink) 40%,var(--surface));stroke-width:1.1;filter:drop-shadow(0 1px 0 #fff0)}
+.c-ctl-stars .off svg{fill:color-mix(in oklab,var(--gold) 20%,var(--surface));stroke:color-mix(in oklab,var(--gold) 50%,var(--ink));stroke-width:1.1;filter:drop-shadow(0 1px 0 #fff0)}
 /* The gold lies over the empty ones and is cut where the finger is. */
 .c-ctl-stars .on{position:absolute;inset:0;clip-path:inset(-10px calc(100% - var(--v)*20%) -10px -10px);transition:clip-path .26s var(--ease-out)}
 .c-ctl-stars .on svg{fill:url(#ctl-stars-gold);stroke:url(#ctl-stars-gold);filter:drop-shadow(0 3px 4px rgb(0 0 0/.24))}

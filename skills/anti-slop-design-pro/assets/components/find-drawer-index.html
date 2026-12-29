@@ -4,6 +4,7 @@ title: Type a name and its drawer slides open
 use: a list people know by name: plants, people, parts, words, songs
 not: a list searched by what a thing means, or one with thousands under each letter
 motion: the drawer with the first match comes out of the cabinet to the front and its cards stand up; the others with a match stand proud
+picture: the grain is a photograph of dark boards
 keys: type to search, down arrow goes to the cards; every drawer is a button
 scene: an oak card cabinet with brass label holders, against a painted wall
 -->
@@ -36,6 +37,16 @@ scene: an oak card cabinet with brass label holders, against a painted wall
 .c-find-drawer-index .year{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:1.35rem;font-weight:600;font-size:.875rem;text-align:center}.c-find-drawer-index .year i{font-style:normal;padding:5px 0;border-radius:6px;background:oklch(from var(--accent) .9 .025 90)}.c-find-drawer-index .year i.on{background:oklch(from var(--accent) .52 .14 145);color:#fff}.c-find-drawer-index .cards small{display:block;margin-top:.6rem;font-weight:550;font-size:1rem}
 @container (max-width:48rem){.c-find-drawer-index .in{height:46rem}.c-find-drawer-index .find{right:20px;width:auto}.c-find-drawer-index .find label{margin-top:.7rem}.c-find-drawer-index .find p{margin-top:.6rem;min-height:1.4em;font-size:1rem}.c-find-drawer-index .case{left:0;right:0;top:13.6rem;width:100%;height:auto;bottom:0}.c-find-drawer-index .rows{grid-template-columns:repeat(4,1fr);gap:5px;padding:10px 0}.c-find-drawer-index .tag{height:1.8rem;min-width:3rem;font-size:1.0625rem;margin-top:-.9rem}.c-find-drawer-index .pull{width:2rem;height:.75rem;margin-left:-1rem;bottom:12%}.c-find-drawer-index .out{left:6px;right:6px;width:auto;height:24rem}.c-find-drawer-index .front{height:6.6rem}.c-find-drawer-index .well{bottom:6rem;height:11rem}.c-find-drawer-index .cards li{bottom:3.4rem}.c-find-drawer-index .cards button{padding:12px 14px}.c-find-drawer-index .cards span{right:14px;font-size:.9375rem}.c-find-drawer-index .year{gap:2px}}
 @media (prefers-reduced-motion:reduce){.c-find-drawer-index *,.c-find-drawer-index ::before,.c-find-drawer-index ::after{transition:none!important;animation:none!important}}
+.c-find-drawer-index .in{height:clamp(41rem,66.7cqi,74rem);background:radial-gradient(70% 80% at 14% 0,rgb(255 255 255/.55),#0000),oklch(from var(--accent) .88 .03 100)}.c-find-drawer-index .oak{--oak:url(pictures/made-2.webp) var(--gx,-90px) var(--gy,-150px)/1400px auto}
+.c-find-drawer-index .case{right:0;width:62%;background:linear-gradient(90deg,rgb(0 0 0/.5),#0000 18px),linear-gradient(oklch(from var(--accent) .3 .05 45),oklch(from var(--accent) .19 .035 42))}
+.c-find-drawer-index .rows button,.c-find-drawer-index .front{background:linear-gradient(rgb(255 236 214/.26),rgb(255 236 214/.05) 34%,rgb(0 0 0/.24)),var(--oak),oklch(from var(--accent) .4 .08 50);box-shadow:inset 0 1px 0 rgb(255 232 205/.55),inset 0 0 0 1px rgb(30 10 0/.5),0 3px 3px rgb(0 0 0/.5)}
+.c-find-drawer-index .rows li:nth-child(2n) button{--gx:-420px;--gy:-200px}.c-find-drawer-index .rows li:nth-child(3n) button{--gx:-760px;--gy:-164px}.c-find-drawer-index .rows li:nth-child(5n) button{--gx:-1050px;--gy:-226px}.c-find-drawer-index .rows li:nth-child(7n) button{--gx:-250px;--gy:-176px}.c-find-drawer-index .rows li:nth-child(4n) button{--gx:-910px;--gy:-214px}
+.c-find-drawer-index .rows button.hit{box-shadow:inset 0 1px 0 rgb(255 232 205/.8),inset 0 0 0 1px rgb(30 10 0/.4),0 18px 18px -4px rgb(0 0 0/.8)}
+.c-find-drawer-index .front{box-shadow:inset 0 2px 0 rgb(255 232 205/.6),inset 0 0 0 1px rgb(30 10 0/.5),0 -8px 16px -4px rgb(0 0 0/.5)}
+.c-find-drawer-index .well{background:linear-gradient(90deg,oklch(from var(--accent) .36 .06 50),#0000 9% 91%,oklch(from var(--accent) .3 .06 48)),linear-gradient(oklch(from var(--accent) .14 .02 50),oklch(from var(--accent) .24 .04 50))}
+.c-find-drawer-index h2{color:var(--n);font-size:clamp(2.6rem,6.2cqi,6.4rem);letter-spacing:-.05em}.c-find-drawer-index .find :is(label,p){color:var(--n)}.c-find-drawer-index .find{width:min(30rem,31cqi)}.c-find-drawer-index .find input{height:3.9rem}.c-find-drawer-index .find input:focus{outline-color:var(--n)}
+.c-find-drawer-index .year{font-size:.9375rem}
+@container (max-width:48rem){.c-find-drawer-index .in{height:46rem}.c-find-drawer-index .find{width:auto}.c-find-drawer-index .case{width:100%}.c-find-drawer-index h2{font-size:2.3rem}.c-find-drawer-index .find input{height:3.5rem}}
 </style>
 <section class="c-find-drawer-index" aria-labelledby="find-drawer-index-h"><form class="in oak" role="search">
   <div class="find"><h2 id="find-drawer-index-h">The seed cabinet</h2><label for="find-drawer-index-q">Name of a plant</label><input id="find-drawer-index-q" type="search" placeholder="Kale, bean, marigold" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"><p role="status"></p></div>

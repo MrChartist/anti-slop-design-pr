@@ -10,11 +10,11 @@ picture: the thing inside, cut out
 -->
 <style>
 .c-card-parcel{--p:oklch(from var(--accent) .7 .085 66);--ink:oklch(from var(--accent) .22 .07 262);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:#fff;background:radial-gradient(60% 70% at 68% 0,oklch(from var(--accent) .57 .14 262),#0000),oklch(from var(--accent) .47 .16 264)}
-.c-card-parcel::before{content:"";display:block;height:37rem}
-.c-card-parcel .say{position:absolute;left:clamp(22px,4.6cqi,52px);top:2.8rem;width:min(21rem,34cqi)}
-.c-card-parcel h2{margin:0;font:var(--display-weight) clamp(2.5rem,6.2cqi,4.3rem)/.97 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-card-parcel p{margin:1rem 0 0;font-weight:500;font-size:1.0625rem;line-height:1.42;max-width:27ch}
-.c-card-parcel .box{all:unset;position:absolute;right:clamp(2.5rem,8.5cqi,6.4rem);top:5.6rem;width:27rem;height:20rem;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:rotate(-3deg);perspective:80rem;transition:transform .5s var(--spring)}
+.c-card-parcel::before{content:"";display:block;height:clamp(37rem,66.8cqi,60rem)}
+.c-card-parcel .say{position:absolute;left:clamp(22px,4.6cqi,64px);top:clamp(2.4rem,4.4cqi,4rem);width:min(30rem,31cqi)}
+.c-card-parcel h2{margin:0;font:var(--display-weight) clamp(2.5rem,7cqi,6.4rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-card-parcel p{margin:1rem 0 0;font-weight:500;font-size:clamp(1.0625rem,1.7cqi,1.375rem);line-height:1.42;max-width:27ch;text-wrap:balance}
+.c-card-parcel .box{all:unset;position:absolute;right:6.4cqi;top:calc(50% - 3rem);width:27rem;height:20rem;margin-top:-10rem;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:100% 50%;transform:rotate(-3deg) scale(var(--z,1.3));perspective:80rem;transition:transform .5s var(--spring)}
 .c-card-parcel .box>*{position:absolute;transition:transform .5s var(--spring),opacity .3s,visibility .3s}
 .c-card-parcel .floor{inset:9% 1% -7%;border-radius:20px;background:oklch(from var(--accent) .26 .12 266/.75);filter:blur(24px)}
 .c-card-parcel .base{inset:0;background:linear-gradient(rgb(0 0 0/.16),#0000 30%),oklch(from var(--p) .6 c h);box-shadow:0 2px 4px rgb(0 0 0/.25)}
@@ -46,12 +46,12 @@ picture: the thing inside, cut out
 .c-card-parcel[data-d="3"] .thing{transform:scale(1.2) translateY(-7%) rotate(3deg);filter:drop-shadow(0 26px 16px rgb(0 0 0/.42))}
 .c-card-parcel .days{position:absolute;left:clamp(16px,4cqi,44px);right:clamp(16px,4cqi,44px);bottom:1.7rem;display:grid;grid-template-columns:repeat(4,1fr);padding:5px;border-radius:min(var(--radius-control),99px);background:oklch(from var(--accent) .34 .13 265);box-shadow:inset 0 2px 5px rgb(0 0 0/.34),0 1px 0 rgb(255 255 255/.18)}
 .c-card-parcel .days::before{content:"";position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/4);translate:calc(var(--d,0)*100%);border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,oklch(from var(--accent) .93 .025 262));box-shadow:0 1px 2px rgb(0 0 0/.3),0 8px 14px -6px rgb(0 0 0/.5);transition:translate .45s var(--spring)}
-.c-card-parcel .days button{all:unset;box-sizing:border-box;position:relative;display:grid;place-content:center;min-height:52px;text-align:center;font-weight:600;font-size:.9375rem;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s;border-radius:min(var(--radius-control),99px)}
+.c-card-parcel .days button{all:unset;box-sizing:border-box;position:relative;display:grid;place-content:center;min-height:52px;text-align:center;font-weight:600;font-size:1.0625rem;line-height:1.25;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s;border-radius:min(var(--radius-control),99px)}
 .c-card-parcel .days button[aria-pressed=true]{color:var(--ink)}
-.c-card-parcel .days small{font-size:.75rem;font-weight:500}
+.c-card-parcel .days small{font-size:.9375rem;font-weight:500}
 .c-card-parcel :is(.box,.days button):focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:14px}.c-card-parcel .days button:focus-visible{outline-offset:-3px;outline-color:var(--ink);box-shadow:0 0 0 2px #fff}
-@container (max-width:62rem){.c-card-parcel .box{right:-1rem;transform:rotate(-3deg) scale(.86);transform-origin:100% 40%}}
-@container (max-width:46rem){.c-card-parcel::before{height:43rem}.c-card-parcel .say{width:auto;right:22px;top:1.7rem}.c-card-parcel h2{font-size:2.5rem}.c-card-parcel p{margin-top:.5rem;max-width:none;min-height:2.9em}.c-card-parcel .box{right:auto;left:50%;top:15.4rem;margin-left:-13.5rem;transform-origin:50% 0;transform:rotate(-3deg) scale(.74)}.c-card-parcel .days button{font-size:.8125rem}.c-card-parcel .days small{font-size:.6875rem}}
+@container (min-width:84rem){.c-card-parcel .box{--z:1.7}}@container (max-width:62rem){.c-card-parcel .box{--z:.95;right:4cqi}}
+@container (max-width:46rem){.c-card-parcel::before{height:43rem}.c-card-parcel .say{width:auto;right:22px;top:1.7rem}.c-card-parcel h2{font-size:2.5rem}.c-card-parcel p{margin-top:.5rem;max-width:none;min-height:2.9em}.c-card-parcel .box{--z:.76;right:auto;left:50%;top:14.6rem;margin:0 0 0 -13.5rem;transform-origin:50% 0}.c-card-parcel .days button{font-size:.8125rem}.c-card-parcel .days small{font-size:.8125rem}}
 @media (forced-colors:active){.c-card-parcel .days::before{background:Highlight}.c-card-parcel .days button{forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-card-parcel *,.c-card-parcel ::before{transition:none!important}}
 </style>

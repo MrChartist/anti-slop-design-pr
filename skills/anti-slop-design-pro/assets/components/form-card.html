@@ -62,8 +62,11 @@ picture: sea-1.webp, the whole ground, with the form on frosted glass over it
 @media (forced-colors:active){.c-form-card .side{border:1px solid ButtonText}}
 /* A very long word breaks and stays in its box */
 .c-form-card{overflow-wrap:break-word}
+.c-form-card .do{display:grid;gap:12px}.c-form-card .note{font-size:1rem}.c-form-card .err{font-size:1rem}.c-form-card .side small{opacity:1}
+@container (min-width:52rem){.c-form-card .card{width:31rem;gap:14px;padding:28px}.c-form-card .flip{width:18.5rem}.c-form-card .err{min-height:0;margin-block:-7px}.c-form-card .do{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.c-form-card .fill{justify-self:stretch;min-height:54px}.c-form-card .do button{padding:0 10px}}
+@container (min-width:52rem){.c-form-card .card{gap:12px;padding:22px 26px 20px}.c-form-card .flip{width:16.5rem}.c-form-card .l{margin-bottom:6px}}
 </style>
-<form class="c-form-card" novalidate><img class="bg" src="pictures/sea-1.webp" alt="Surf from above, white on green water">
+<form class="c-form-card" novalidate><img class="bg" src="pictures/place-24.webp" alt="A turquoise cove between dark rocks">
   <div class="card">
     <div class="flip" aria-hidden="true"><div class="plastic">
       <div class="side front"><span class="word">Harbour</span><span class="sample">Sample card</span><span class="chip"></span><span class="num"><i></i><i></i><i></i><i></i></span><span class="name"><small>Name</small><b></b></span><span class="date"><small>Good to</small><b></b></span></div>
@@ -73,8 +76,7 @@ picture: sea-1.webp, the whole ground, with the form on frosted glass over it
     <div><label class="l" for="form-card-w">Name on the card</label><div class="well"><input id="form-card-w" autocomplete="cc-name" spellcheck="false"></div></div>
     <div class="two"><div><label class="l" for="form-card-d">Month / year</label><div class="well"><input id="form-card-d" autocomplete="cc-exp" inputmode="numeric" placeholder="MM / YY"></div></div><div><label class="l" for="form-card-c">Code on the back</label><div class="well"><input id="form-card-c" autocomplete="cc-csc" inputmode="numeric" maxlength="4" placeholder="123"></div></div></div>
     <p class="err" role="status"></p>
-    <button class="go">Pay €48 for the ferry</button>
-    <button type="button" class="soft fill">Fill in the sample</button>
+    <div class="do"><button class="go">Pay €48 for the ferry</button><button type="button" class="soft fill">Fill in the sample</button></div>
     <p class="note">This is a sample. It sends nothing and takes no money.</p>
   </div>
 </form>

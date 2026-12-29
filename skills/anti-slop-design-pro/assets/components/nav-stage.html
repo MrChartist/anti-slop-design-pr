@@ -8,10 +8,10 @@ keys: Tab goes along the places and wipes them in, Enter stays there
 picture: your own, wide, one for each place, with room for one word low down
 -->
 <style>
-.c-nav-stage{container-type:inline-size;position:relative;isolation:isolate;height:41rem;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;font-family:var(--font-body)}
+.c-nav-stage{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:41rem;aspect-ratio:3/2;max-height:max(41rem,min(100svh,64rem));overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;font-family:var(--font-body)}
 .c-nav-stage .leaf{position:absolute;inset:0;overflow:hidden;color:#fff}.c-nav-stage .leaf:not(.show){visibility:hidden}
 .c-nav-stage .leaf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c-nav-stage .leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,rgb(0 0 0/.5))}
-.c-nav-stage .leaf.day{color:oklch(from var(--ink) .2 .01 h)}.c-nav-stage .leaf.day::after{background:linear-gradient(#0000 45%,rgb(255 255 255/.72))}
+.c-nav-stage .leaf.day{color:oklch(from var(--ink) .2 .01 h)}.c-nav-stage .leaf.day::after{background:linear-gradient(#0000 62%,rgb(255 255 255/.7))}
 /* One word, one size, one place: at the edge it is cut into the next word. */
 .c-nav-stage .leaf b{position:absolute;z-index:1;left:0;right:0;bottom:clamp(74px,8.6cqi,92px);text-align:center;font:var(--display-weight) 37cqi/.8 var(--font-display);letter-spacing:-.065em;font-stretch:var(--display-stretch)}
 .c-nav-stage .leaf p{position:absolute;z-index:1;left:20px;right:20px;bottom:26px;margin:0;text-align:center;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em}
@@ -27,13 +27,13 @@ picture: your own, wide, one for each place, with room for one word low down
 </style>
 <div class="c-nav-stage">
   <div class="view">
-    <div class="leaf day show"><img src="pictures/room-1.webp" alt="A white bedroom with tall curtains, a lamp and an iron bed"><b>Rest</b><p>The front room, second floor. The curtains really do close.</p></div>
+    <div class="leaf show"><img src="pictures/room-5.webp" alt="A bench in a dark wooden shelter, open to the sea and the evening sky"><b>Look</b><p>The boat house. No light switch, because there is no light.</p></div>
+    <div class="leaf day"><img src="pictures/room-1.webp" alt="A white bedroom with tall curtains, a lamp and an iron bed"><b>Rest</b><p>The front room, second floor. The curtains really do close.</p></div>
     <div class="leaf day"><img src="pictures/room-4.webp" alt="A white kitchen with the sink under a wide bay window"><b>Cook</b><p>Two ovens, one good knife, and the sink has the view.</p></div>
-    <div class="leaf"><img src="pictures/room-5.webp" alt="A bench in a dark wooden shelter, open to the sea and the evening sky"><b>Look</b><p>The boat house. No light switch, because there is no light.</p></div>
     <div class="leaf"><img src="pictures/room-6.webp" alt="A desk with two screens at corner windows above a city in low sun"><b>Work</b><p>Nineteenth floor, by the day. The sun leaves at five and so do most.</p></div>
   </div>
   <div class="seam" aria-hidden="true"></div>
-  <nav aria-label="Main"><span class="name">Rooms to borrow</span><ul><li><a href="#/rest" aria-current="page">Rest</a></li><li><a href="#/cook">Cook</a></li><li><a href="#/look">Look</a></li><li><a href="#/work">Work</a></li></ul></nav>
+  <nav aria-label="Main"><span class="name">Rooms to borrow</span><ul><li><a href="#/look" aria-current="page">Look</a></li><li><a href="#/rest">Rest</a></li><li><a href="#/cook">Cook</a></li><li><a href="#/work">Work</a></li></ul></nav>
   <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
 </div>
 <script type="module" async>

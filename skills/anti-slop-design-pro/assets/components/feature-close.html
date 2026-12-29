@@ -9,12 +9,12 @@ picture: one with enough in it to go close, at least 1200 wide
 -->
 <style>
 .c-close{container-type:inline-size;font-family:var(--font-body)}
-.c-close .w{display:grid;padding:12px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge)}
-.c-close .see{position:relative;isolation:isolate;aspect-ratio:1/1;overflow:hidden;background:#000;border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner)}
+.c-close .w{display:grid;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-close .see{position:relative;isolation:isolate;aspect-ratio:1/1;overflow:hidden;background:#000}
 .c-close .see img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0;transform:translate(calc(50% - var(--x,50%)*var(--z,1)),calc(50% - var(--y,50%)*var(--z,1))) scale(var(--z,1));transition:transform .52s var(--ease-move)}
 .c-close .see::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;background:radial-gradient(80% 80% at 50% 45%,#0000 60%,rgb(0 0 0/.3));box-shadow:inset 0 0 0 1px rgb(0 0 0/.12);pointer-events:none}
-.c-close .side{padding:clamp(24px,4cqi,40px) clamp(8px,3cqi,34px) clamp(10px,3cqi,30px);display:grid;gap:22px;align-content:center}
-.c-close h3{margin:0;font:var(--display-weight) clamp(1.85rem,4.4cqi,2.75rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:14ch;padding-inline:clamp(8px,1.4cqi,18px)}
+.c-close .side{padding:clamp(24px,4cqi,56px) clamp(12px,3cqi,44px);display:grid;gap:22px;align-content:center}
+.c-close h3{margin:0;font:var(--display-weight) clamp(1.95rem,4.8cqi,4rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:14ch;padding-inline:clamp(8px,1.4cqi,18px)}
 .c-close fieldset{margin:0;padding:0;border:0;display:grid;gap:4px;min-width:0}
 .c-close label{position:relative;display:grid;grid-template-rows:auto 0fr;padding:15px clamp(14px,2cqi,20px);border-radius:var(--r-s);corner-shape:var(--corner);cursor:pointer;color:var(--muted);transition:grid-template-rows .24s var(--ease-move),background-color .2s;-webkit-tap-highlight-color:transparent}
 .c-close label:has(:checked){grid-template-rows:auto 1fr;color:var(--ink);background:var(--soft);box-shadow:var(--soft-edge)}
@@ -22,7 +22,7 @@ picture: one with enough in it to go close, at least 1200 wide
 .c-close label b{font-size:1.125rem;font-weight:600;line-height:1.25}
 .c-close label span{min-height:0;overflow:clip;max-width:40ch;visibility:hidden;font-weight:500;line-height:1.45}.c-close label:has(:checked) span{visibility:visible}.c-close label span::before{content:"";display:block;height:5px}
 .c-close input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-close label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
-@container (min-width:36rem){.c-close .w{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.c-close .see{aspect-ratio:auto;min-height:37rem}}
+@container (min-width:36rem){.c-close .w{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.c-close .see{aspect-ratio:auto;min-height:clamp(37rem,66.8cqi,60rem)}.c-close label{font-size:clamp(1rem,1.55cqi,1.1875rem)}.c-close label b{font-size:clamp(1.125rem,1.85cqi,1.5rem)}}
 @media (forced-colors:active){.c-close label:has(:checked){outline:2px solid}}
 @container (min-width:36rem) and (max-width:46rem){.c-close .w{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.c-close .see{min-height:26rem}}
 @media (prefers-reduced-motion:reduce){.c-close .see img,.c-close label{transition:none}}

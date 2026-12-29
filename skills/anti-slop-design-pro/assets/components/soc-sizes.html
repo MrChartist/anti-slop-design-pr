@@ -9,7 +9,7 @@ picture: one thing on a dark ground, so it can be placed anew in every shape
 -->
 <style>
 .c-soc-sizes{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
-.c-soc-sizes .in{display:grid;grid-template-columns:minmax(0,1.066fr) minmax(0,1fr) minmax(0,.55fr);grid-template-areas:"t w w" "t s f";gap:clamp(12px,2cqi,20px);align-items:end}
+.c-soc-sizes .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.975fr);grid-template-areas:"t w w" "t s f";gap:clamp(12px,1.85cqi,20px);align-items:end;padding:clamp(14px,2.96cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
 .c-soc-sizes .t{grid-area:t}.c-soc-sizes .s{grid-area:s}.c-soc-sizes .w{grid-area:w}.c-soc-sizes form{grid-area:f}
 .c-soc-sizes .card{container-type:size;position:relative;isolation:isolate;overflow:hidden;margin:0;border-radius:min(var(--r-m),30px);corner-shape:var(--corner);background:#000;color:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 40px 60px -40px rgb(0 0 0/.8)}
 .c-soc-sizes .t{aspect-ratio:9/16}.c-soc-sizes .s{aspect-ratio:1}.c-soc-sizes .w{aspect-ratio:1200/630}
@@ -30,8 +30,8 @@ picture: one thing on a dark ground, so it can be placed anew in every shape
 .c-soc-sizes .t::after{content:"";background:linear-gradient(rgb(255 255 255/.3) 14%,#0000 14% 86%,rgb(255 255 255/.3) 86%)}.c-soc-sizes.cover .t::after{opacity:1}
 .c-soc-sizes form{display:grid;gap:14px;min-width:0}
 .c-soc-sizes label{display:grid;gap:7px;font-weight:600}
-.c-soc-sizes :is(textarea,.x input){box-sizing:border-box;width:100%;min-height:50px;padding:13px 16px;border:0;resize:none;border-radius:min(var(--r-s),22px);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:500 1rem/1.4 var(--font-body);field-sizing:content}
-.c-soc-sizes .cov{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-height:44px;line-height:1.25;cursor:pointer}
+.c-soc-sizes :is(textarea,.x input){box-sizing:border-box;width:100%;min-height:50px;padding:13px 16px;border:0;resize:none;border-radius:min(var(--r-s),22px);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:500 1.0625rem/1.4 var(--font-body);field-sizing:content}
+.c-soc-sizes .cov{text-wrap:balance;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-height:44px;line-height:1.25;cursor:pointer}
 .c-soc-sizes .cov input{appearance:none;position:relative;width:54px;height:32px;margin:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);cursor:pointer;transition:background-color .2s}.c-soc-sizes .cov input::before{content:"";position:absolute;inset:3px auto 3px 3px;width:26px;border-radius:min(var(--radius-control),50%);background:var(--soft);box-shadow:var(--soft-edge);transition:translate .35s var(--spring)}
 .c-soc-sizes .cov input:checked{background:var(--good)}.c-soc-sizes .cov input:checked::before{translate:22px 0}
 .c-soc-sizes :is(textarea,input):focus-visible{outline:3px solid var(--ink);outline-offset:3px}

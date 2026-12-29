@@ -16,20 +16,21 @@ picture: whatever people bring; nothing is cropped, the wall is worked out from 
 .c-soc-album .t p{margin:0;max-width:30ch;font-weight:500;color:color-mix(in oklab,currentColor 82%,#0000)}
 .c-soc-album .p{overflow:hidden;border-radius:clamp(14px,2cqi,22px);corner-shape:var(--corner);background:var(--well);box-shadow:0 0 0 .5px rgb(0 0 0/.16),0 18px 34px -22px rgb(0 0 0/.55)}
 .c-soc-album .p img{display:block;width:100%;height:100%;object-fit:cover}
-.c-soc-album .by{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:7px;padding:4px 12px 4px 4px;border-radius:99px;background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600;font-size:var(--text-1);line-height:1.2}
+.c-soc-album .by{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:7px;padding:4px 12px 4px 4px;border-radius:99px;background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600;font-size:.9375rem;line-height:1.2}
 .c-soc-album .by i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgb(255 255 255/.92);color:#000;font-style:normal;font-size:.75rem}
 .c-soc-album button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .c-soc-album .x{position:absolute;right:2px;top:2px;display:grid;place-items:center;width:48px;height:48px;color:var(--glass-ink)}
 .c-soc-album .x svg{box-sizing:border-box;width:32px;height:32px;padding:8px;border-radius:50%;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .3s var(--spring)}
 .c-soc-album svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .c-soc-album .x:active svg{scale:.86}
-.c-soc-album .tray{display:flex;align-items:center;gap:clamp(12px,2cqi,20px);width:fit-content;max-width:100%;box-sizing:border-box;margin:clamp(18px,2.6cqi,28px) auto 0;padding:10px 10px 10px 24px;min-height:84px;border-radius:min(var(--r-m),42px);background:var(--well);box-shadow:var(--well-edge)}
+.c-soc-album .tray{display:flex;align-items:center;gap:clamp(12px,2cqi,20px);width:fit-content;max-width:100%;box-sizing:border-box;margin:clamp(18px,2.6cqi,28px) auto 0;padding:10px 18px 10px 26px;min-height:84px;border-radius:min(var(--r-m),42px);background:var(--well);box-shadow:var(--well-edge)}
+@container (max-width:34rem){.c-soc-album .tray{flex-direction:column;align-items:flex-start;width:100%;padding:16px 18px 18px}}
 .c-soc-album .tray p{margin:0;font-weight:600;line-height:1.3}
 .c-soc-album .tray small{display:block;font-weight:500;font-size:var(--text-1);color:var(--muted)}
-.c-soc-album .tray div{display:flex;gap:10px}
-.c-soc-album .add{position:relative;width:64px;height:64px;border-radius:18px;corner-shape:var(--corner);overflow:hidden;color:#fff;box-shadow:var(--soft-edge);transition:scale .35s var(--spring)}
+.c-soc-album .tray div{display:flex;flex-wrap:wrap;gap:10px}
+.c-soc-album .add{position:relative;width:clamp(52px,14cqi,64px);height:clamp(52px,14cqi,64px);border-radius:18px;corner-shape:var(--corner);overflow:hidden;color:#fff;box-shadow:var(--soft-edge);transition:scale .35s var(--spring)}
 .c-soc-album .add:active{scale:.93}.c-soc-album .add img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
-.c-soc-album .add svg{position:absolute;inset:20px;width:24px;height:24px}
+.c-soc-album .add svg{position:absolute;inset:0;margin:auto;width:24px;height:24px}
 .c-soc-album :focus-visible{outline:3px solid var(--accent);outline-offset:3px}.c-soc-album .x:focus-visible{outline:0}.c-soc-album .x:focus-visible svg{outline:3px solid #fff;outline-offset:2px}
 @media (hover:hover) and (pointer:fine){.c-soc-album .x{opacity:0;transition:opacity .16s}.c-soc-album .p:hover .x,.c-soc-album .x:focus-visible{opacity:1}.c-soc-album .add:hover{scale:1.05}}
 @media (forced-colors:active){.c-soc-album :is(.by,.x svg,.tray){border:1px solid CanvasText}}
@@ -48,7 +49,7 @@ const ALBUM = [['pictures/place-18.webp', 1.489, 'A snowed-over road through fir
 const WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'], CROSS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 3.500 9 9m0-9-9 9"/></svg>';
 for (const s of document.querySelectorAll('.c-soc-album')) {
   const $ = (q) => s.querySelector(q), wall = $('.wall'), title = $('.t'), say = $('[role=status]'), tray = $('.tray div'), left = $('.tray span'), calm = matchMedia('(prefers-reduced-motion:reduce)');
-  const inn = [0, 1, 2, 3, 4, 5, 6], out = [7, 8, 9], tile = {};
+  const inn = [0, 1, 2, 3, 4], out = [5, 6, 7, 8, 9], tile = {};
   const make = (i) => { const [src, , alt, by] = ALBUM[i], e = document.createElement('li'); e.className = 'p'; e.innerHTML = `<img src="${src}" alt="${alt}"><span class="by"><i aria-hidden="true">${by[0]}</i>${by}</span><button class="x" type="button" aria-label="Take away: ${alt}">${CROSS}</button>`; e.lastChild.onclick = () => take(i); return (tile[i] = e); };
   /* Break the pictures into rows so that every row comes out as near as it can to one height, and every row is full. */
   const plan = (W) => {

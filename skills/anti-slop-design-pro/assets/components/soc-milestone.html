@@ -9,7 +9,7 @@ keys: Tab to the two buttons, Enter; the number itself is plain text for a scree
 <style>
 .c-soc-milestone{container-type:inline-size;font-family:var(--font-body)}
 .c-soc-milestone .in{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;height:clamp(40rem,66cqi,45rem);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:radial-gradient(100% 80% at 50% -10%,oklch(from var(--wrong) .7 .19 32),#0000 72%),oklch(from var(--wrong) .55 .205 23)}
-.c-soc-milestone canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;touch-action:pan-y}
+.c-soc-milestone canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;touch-action:pan-y;-webkit-mask:radial-gradient(min(17rem,46cqi) 9.5rem at 50% calc(100% - 9.6rem),#0000 72%,#000);mask:radial-gradient(min(17rem,46cqi) 9.5rem at 50% calc(100% - 9.6rem),#0000 72%,#000)}
 .c-soc-milestone h2{position:relative;z-index:1;align-self:center;justify-self:center;margin:0;display:flex;align-items:center;pointer-events:none;font:var(--display-weight) clamp(6rem,31cqi,22rem)/1 var(--font-display);letter-spacing:-.05em;font-variant-numeric:tabular-nums lining-nums;transition:opacity .45s}
 .c-soc-milestone .gone{opacity:0}
 .c-soc-milestone h2 span{display:block;height:1em;overflow:hidden;overflow:clip;-webkit-mask:linear-gradient(#0000,#000 14% 86%,#0000);mask:linear-gradient(#0000,#000 14% 86%,#0000);padding:0 .03em;margin:0 -.03em}
@@ -26,7 +26,7 @@ keys: Tab to the two buttons, Enter; the number itself is plain text for a scree
 .c-soc-milestone .re{background:rgb(0 0 0/.16);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.5),inset 0 1px 1px rgb(255 255 255/.36)}
 .c-soc-milestone :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .c-soc-milestone .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@container (max-width:34rem){.c-soc-milestone h2{font-size:52cqi}.c-soc-milestone h2{flex-wrap:wrap;width:3ch;justify-content:center;line-height:.9;align-self:end;margin-bottom:34px}.c-soc-milestone h2 em{flex-basis:100%;height:0;font-size:0}.c-soc-milestone .in{height:43rem}}
+@container (max-width:34rem){.c-soc-milestone h2{font-size:32cqi}.c-soc-milestone .in{height:38rem}}
 @media (hover:hover){.c-soc-milestone .re:hover{background:rgb(0 0 0/.24)}}
 @media (forced-colors:active){.c-soc-milestone button{border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-soc-milestone *{transition:none!important}}

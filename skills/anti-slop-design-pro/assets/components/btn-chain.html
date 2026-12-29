@@ -8,7 +8,7 @@ keys: Tab to the cord, Enter or Space pulls it
 picture: a room; it is shown as it is when lit, and darkened by the part when not
 -->
 <style>
-.c-btn-chain{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:inline-size;--px:31%;height:28rem;color:#fff;background:#000;touch-action:pan-y}
+.c-btn-chain{position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:inline-size;--px:31%;height:28rem;color:#fff;background:#000;touch-action:pan-y}
 .c-btn-chain .room{position:absolute;left:50%;top:50%;width:max(100cqi,54rem);aspect-ratio:3/2;translate:-50% -61%}
 .c-btn-chain .room>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* Dark, but not black: night comes in from the window side. The candle on the table burns either way. */
@@ -33,12 +33,12 @@ picture: a room; it is shown as it is when lit, and darkened by the part when no
 @media (forced-colors:active){.c-btn-chain .pull{border:2px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-btn-chain *,.c-btn-chain ::before,.c-btn-chain ::after{transition:none!important;animation:none!important}}
 </style>
-<section class="c-btn-chain" aria-labelledby="btn-chain-h">
+<section class="c-btn-chain on" aria-labelledby="btn-chain-h">
   <div class="room"><img class="dim" src="pictures/red-chair.webp" alt="A red armchair by a full bookcase, tulips and a candle on the table"><i class="blue"></i><img class="wick" src="pictures/red-chair.webp" alt=""><img class="lit" src="pictures/red-chair.webp" alt=""></div><div class="veil"></div><div class="pool"></div>
   <svg class="cord" aria-hidden="true"><path/><path class="twist"/></svg>
   <svg class="shade" viewBox="0 0 240 104" aria-hidden="true"><defs><linearGradient id="btn-chain-s"><stop stop-color="#fff" stop-opacity=".05"/><stop offset=".3" stop-color="#fff" stop-opacity=".5"/><stop offset=".46" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient></defs><path d="M100 0H140V16C194 24 232 52 235 90C232 100 208 98 120 98S8 100 5 90C8 52 46 24 100 16Z" fill="oklch(from var(--accent) .36 .07 160)"/><path d="M100 0H140V16C194 24 232 52 235 90C232 100 208 98 120 98S8 100 5 90C8 52 46 24 100 16Z" fill="url(#btn-chain-s)"/><ellipse cx="120" cy="90" rx="115" ry="11.5" fill="oklch(from var(--accent) .17 .02 160)"/><ellipse class="glow" cx="120" cy="90.5" rx="112" ry="9.5" fill="oklch(from var(--accent) .97 .07 90)"/></svg>
-  <button class="pull" type="button" aria-pressed="false" aria-label="The light"><svg viewBox="0 0 76 104" aria-hidden="true"><defs><linearGradient id="btn-chain-w"><stop stop-color="#000" stop-opacity=".3"/><stop offset=".34" stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient></defs><g><path d="M33 10H43Q45 22 47 26C60 32 62 48 58 64C54 80 46 90 38 90S22 80 18 64C14 48 16 32 29 26Q31 22 33 10Z" fill="oklch(from var(--accent) .72 .11 68)"/><path d="M33 10H43Q45 22 47 26C60 32 62 48 58 64C54 80 46 90 38 90S22 80 18 64C14 48 16 32 29 26Q31 22 33 10Z" fill="url(#btn-chain-w)"/><path d="M16.5 46Q38 53 59.5 46M17 52Q38 59 59 52" fill="none" stroke="rgb(0 0 0/.3)" stroke-width="1.5"/></g></svg></button>
-  <div class="say"><h2 id="btn-chain-h">One more chapter</h2><p role="status">Pull the cord. The candle will not do.</p></div>
+  <button class="pull" type="button" aria-pressed="true" aria-label="The light"><svg viewBox="0 0 76 104" aria-hidden="true"><defs><linearGradient id="btn-chain-w"><stop stop-color="#000" stop-opacity=".3"/><stop offset=".34" stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient></defs><g><path d="M33 10H43Q45 22 47 26C60 32 62 48 58 64C54 80 46 90 38 90S22 80 18 64C14 48 16 32 29 26Q31 22 33 10Z" fill="oklch(from var(--accent) .72 .11 68)"/><path d="M33 10H43Q45 22 47 26C60 32 62 48 58 64C54 80 46 90 38 90S22 80 18 64C14 48 16 32 29 26Q31 22 33 10Z" fill="url(#btn-chain-w)"/><path d="M16.5 46Q38 53 59.5 46M17 52Q38 59 59 52" fill="none" stroke="rgb(0 0 0/.3)" stroke-width="1.5"/></g></svg></button>
+  <div class="say"><h2 id="btn-chain-h">One more chapter</h2><p role="status">Pull the cord and it is night.</p></div>
 </section>
 <script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-chain')) {

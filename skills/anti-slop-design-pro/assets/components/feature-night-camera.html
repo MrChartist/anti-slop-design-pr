@@ -12,7 +12,7 @@ picture: place-26, northern lights over a still lake
 .c-feature-night-camera *{box-sizing:border-box}.c-feature-night-camera [hidden]{display:none!important}
 .c-feature-night-camera h2{margin:0;font:var(--display-weight) var(--h,clamp(2rem,5.6cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-feature-night-camera p{margin:0;font-weight:500;text-wrap:pretty}
-.c-feature-night-camera .in{--g:.3;--n:.6;position:relative;height:38rem;color:#fff;background:#000}
+.c-feature-night-camera .in{--g:.46;--n:.42;position:relative;height:clamp(38rem,66.8cqi,60rem);color:#fff;background:#000}
 .c-feature-night-camera .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;filter:brightness(var(--g)) saturate(calc(.55 + min(var(--g),1)*.55))}
 .c-feature-night-camera .gr{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;opacity:var(--n);object-fit:cover}
 .c-feature-night-camera .bl i{position:absolute;left:0;right:0;height:51%;background:linear-gradient(oklch(from var(--accent) .2 .01 250),oklch(from var(--accent) .13 .01 250));z-index:1}.c-feature-night-camera .bl i:first-child{top:0;translate:0 -101%}.c-feature-night-camera .bl i:last-child{bottom:0;translate:0 101%}
@@ -53,6 +53,6 @@ for (const s of document.querySelectorAll('.c-feature-night-camera')) {
     const li = document.createElement('li'); li.innerHTML = `<img src="pictures/place-26.webp" alt="" style="filter:brightness(${lit(t).toFixed(2)})">${f(t)} s`; roll.prepend(li); while (roll.children.length > 3) roll.lastChild.remove(); if (calm) return; const e = { duration: 340, easing: 'ease-in-out' }; s.querySelectorAll('.bl i').forEach((b, i) => b.animate([{}, { translate: '0 0', offset: .4 }, { translate: '0 0', offset: .55 }, {}], e)); li.animate([{ opacity: 0, translate: '0 30px', rotate: '4deg' }, {}], { duration: 420, delay: 200, fill: 'backwards', easing: 'cubic-bezier(.2,.9,.3,1)' }); };
   go.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); go.focus({ preventScroll: true }); go.setPointerCapture(e.pointerId); start(); }; go.onpointerup = go.onpointercancel = go.onblur = end; go.oncontextmenu = (e) => e.preventDefault();
   go.onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) start(); } }; go.onkeyup = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); end(); } };
-  grain(); show(.5); out.innerHTML = `0${f(.1)[1]}0<small>s</small>`; go.style.setProperty('--a', '0%');
+  grain(); show(.5); box.style.setProperty('--g', .5); box.style.setProperty('--n', .4); out.innerHTML = `0${f(.1)[1]}0<small>s</small>`; go.style.setProperty('--a', '0%');
 }
 </script>

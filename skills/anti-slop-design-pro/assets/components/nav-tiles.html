@@ -18,7 +18,7 @@ picture: one a place, filling both the tile and the page
 .c-nav-tiles .name{position:absolute;inset:28px 28px auto;margin:0;font-weight:600}
 .c-nav-tiles .say{position:absolute;inset:auto 28px 112px}
 .c-nav-tiles h2{margin:0 0 10px;max-width:9ch;font:var(--display-weight) 3.6rem/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-nav-tiles .say p{margin:0;max-width:26ch;font-size:1.0625rem;font-weight:550}
+.c-nav-tiles .say p{margin:0;max-width:26ch;text-wrap:balance;font-size:1.0625rem;font-weight:550}
 .c-nav-tiles .veil{position:absolute;inset:0;background:rgb(0 0 0/.5);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .c-nav-tiles .open .veil{opacity:1;visibility:visible;transition-delay:0s}
 .c-nav-tiles ul{position:absolute;inset:12px 12px 102px;display:grid;grid-template:"a a b" 1fr "a a b" 1fr "c d d" 1fr "c d d" 1fr "e f f" 1fr/1fr 1fr 1fr;gap:9px;margin:0;padding:0;list-style:none}
@@ -42,8 +42,10 @@ picture: one a place, filling both the tile and the page
 .c-nav-tiles a:focus-visible{outline:3px solid #fff;outline-offset:2px}.c-nav-tiles .key:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media (forced-colors:active){.c-nav-tiles .key,.c-nav-tiles li a{border:1px solid}}
 @media (prefers-reduced-motion:reduce){.c-nav-tiles :is(.veil,li,.open li,.gone li,li a,li img,.key,.key span,.key rect){transition:none}}
+.c-nav-tiles .air{position:absolute;inset:-6%;z-index:-1;width:112%;height:112%;object-fit:cover;object-position:50% 50%;filter:blur(8px) brightness(.62)}
+@container (max-width:34rem){.c-nav-tiles .air{display:none}}
 </style>
-<div class="c-nav-tiles"><div class="phone">
+<div class="c-nav-tiles"><img class="air" src="pictures/green-2.webp" alt=""><div class="phone">
   <div class="pics"><img src="pictures/green-2.webp" alt=""></div>
   <p class="name">Fern Court</p><div class="say" aria-live="polite"><h2></h2><p></p></div>
   <div class="veil"></div>

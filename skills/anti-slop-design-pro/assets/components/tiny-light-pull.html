@@ -5,7 +5,8 @@ use: the light and dark switch of a page people read in the evening
 not: a switch that is needed often or in a hurry; keep the system setting as the start
 motion: the chain is a string of beads that swings; two centimetres down there is a click, felt as a stop and heard, and the light opens or closes from the lamp over the page
 keys: Tab to the chain, Enter or Space pulls it. It is a real switch and says on or off
-scene: a pleated lamp over a page
+picture: a reading chair by a window, once dark and once lit
+scene: a pleated lamp over the chair
 -->
 <style>
 .c-tiny-light-pull{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:30rem;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
@@ -24,10 +25,17 @@ scene: a pleated lamp over a page
 @container (max-width:40rem){.c-tiny-light-pull .face>*{max-width:100%}.c-tiny-light-pull .face p{font-size:1.0625rem}.c-tiny-light-pull .lamp{scale:.86;transform-origin:50% 0}.c-tiny-light-pull .day{clip-path:circle(var(--r,0px) at var(--x,72%) 153px)}}
 @media (prefers-reduced-motion:reduce){.c-tiny-light-pull .day{transition:none}}
 @media (forced-colors:active){.c-tiny-light-pull .grip{border:2px solid ButtonText}}
+.c-tiny-light-pull{height:auto;min-height:0}.c-tiny-light-pull::before{content:"";display:block;height:40rem}@container (min-width:46rem){.c-tiny-light-pull::before{height:clamp(41rem,66.7cqi,74rem)}}.c-tiny-light-pull{color:#fff;background:#000}
+.c-tiny-light-pull .face{align-content:start}.c-tiny-light-pull .face>*{max-width:min(48cqi,46rem)}.c-tiny-light-pull .face>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;max-width:none;object-fit:cover;filter:brightness(.26) contrast(1.15)}.c-tiny-light-pull .face:not(.day){isolation:isolate;background:oklch(from var(--accent) .5 .09 265)}.c-tiny-light-pull .face:not(.day)>img{mix-blend-mode:luminosity}
+.c-tiny-light-pull .day{isolation:isolate;background:linear-gradient(oklch(from var(--accent) .95 .055 84),oklch(from var(--accent) .84 .085 70))}.c-tiny-light-pull .day>img{mix-blend-mode:multiply;filter:none}
+.c-tiny-light-pull :is(h2,.t){--h:clamp(2.7rem,7cqi,7.6rem);letter-spacing:-.055em}.c-tiny-light-pull .face p{font-size:clamp(1.125rem,1.8cqi,1.9rem);line-height:1.45}
+.c-tiny-light-pull .lamp{scale:var(--z,1);transform-origin:50% 0}.c-tiny-light-pull .day{clip-path:circle(var(--r,0px) at var(--x,76%) calc(178px*var(--z,1)))}
+@container (max-width:40rem){.c-tiny-light-pull .face{align-content:end}.c-tiny-light-pull .face>*{max-width:100%}.c-tiny-light-pull .face>img{object-position:80% 50%}.c-tiny-light-pull .day::after{content:"";position:absolute;inset:50% 0 0;z-index:-1;background:linear-gradient(#0000,oklch(from var(--accent) .9 .07 78) 45%)}}
+.c-tiny-light-pull .face:not(.day){background:oklch(from var(--accent) .5 .03 265)}.c-tiny-light-pull .face:not(.day)>img{filter:brightness(.3) contrast(1.2)}
 </style>
 <section class="c-tiny-light-pull" aria-labelledby="tiny-light-pull-h">
-  <div class="face"><h2 id="tiny-light-pull-h">Another ten pages</h2><p>The rain has not stopped and nobody will ring now. Pull the chain when your eyes ask for it.</p></div>
-  <div class="face day" aria-hidden="true"><div class="t">Another ten pages</div><p>The rain has not stopped and nobody will ring now. Pull the chain when your eyes ask for it.</p></div>
+  <div class="face"><img src="pictures/room-2.webp" alt="A reading chair by a curtain, at night"><h2 id="tiny-light-pull-h">Another ten pages</h2><p>The rain has not stopped and nobody will ring now. Pull the chain when your eyes ask for it.</p></div>
+  <div class="face day" aria-hidden="true"><img src="pictures/room-2.webp" alt=""><div class="t">Another ten pages</div><p>The rain has not stopped and nobody will ring now. Pull the chain when your eyes ask for it.</p></div>
   <svg class="lamp" viewBox="0 0 220 270" aria-hidden="true"><defs><linearGradient id="tiny-light-pull-b"><stop offset="0" style="stop-color:oklch(from var(--accent) .4 .07 70)"/><stop offset=".35" style="stop-color:oklch(from var(--accent) .86 .1 86)"/><stop offset="1" style="stop-color:oklch(from var(--accent) .42 .08 66)"/></linearGradient><linearGradient id="tiny-light-pull-s"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".3" stop-color="#fff" stop-opacity=".14"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".46"/></linearGradient><radialGradient id="tiny-light-pull-l" cx=".5" cy=".8" r=".75"><stop offset="0" style="stop-color:oklch(from var(--accent) .98 .07 92)"/><stop offset=".55" style="stop-color:oklch(from var(--accent) .9 .12 78)"/><stop offset="1" style="stop-color:oklch(from var(--accent) .76 .14 58)"/></radialGradient></defs>
     <path d="M107 0h6v62h-6z" fill="url(#tiny-light-pull-b)"/><path d="M96 56h28l5 14H91z" fill="url(#tiny-light-pull-b)"/><ellipse cx="110" cy="182" rx="17" ry="13" class="bulb" style="fill:oklch(from var(--accent) .5 .02 262)"/><ellipse class="lit" cx="110" cy="182" rx="18" ry="14" fill="#fff"/>
     <path class="sh" style="fill:oklch(from var(--accent) .43 .055 285)"/><path class="sh lit" fill="url(#tiny-light-pull-l)"/><path class="fold" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="1.3"/><path class="sh" fill="url(#tiny-light-pull-s)"/><path d="M62 70Q110 77 158 70v5Q110 82 62 75z" fill="url(#tiny-light-pull-b)"/><path d="M20 172Q110 190 200 172v6Q110 197 20 178z" fill="url(#tiny-light-pull-b)"/></svg>
@@ -54,6 +62,6 @@ for (const s of document.querySelectorAll('.c-tiny-light-pull')) {
   grip.addEventListener('pointermove', (e) => { if (!hold) return; const b = s.getBoundingClientRect(); hold.x = e.clientX - b.left + hold.ox; hold.y = e.clientY - b.top + hold.oy; if (Math.hypot(e.clientX - hold.x0, e.clientY - hold.y0) > 6) hold.far = true; });
   const drop = (e) => { if (!hold) return; const h = hold; hold = null; if (!h.far && e.type === 'pointerup') auto = .16; run(); }; grip.addEventListener('pointerup', drop); grip.addEventListener('pointercancel', drop);
   grip.addEventListener('click', (e) => { if (e.detail) return; auto = .16; run(); });
-  const size = () => { W = s.clientWidth; const phone = W < 640, z = phone ? .86 : 1; ax = Math.round(W * (phone ? .72 : .76)) + 34 * z; ay = 132 * z; s.style.setProperty('--x', `${ax - 34 * z}px`); R = Math.hypot(Math.max(ax, W - ax) + 40, s.clientHeight) + 20; if (on) r = R; draw(); }; new ResizeObserver(size).observe(s); size(); 
+  const size = () => { W = s.clientWidth; const phone = W < 640, z = phone ? .86 : Math.max(1, Math.min(2, W / 1080)); s.style.setProperty('--z', z); SEG = 9.4 * z; ax = Math.round(W * (phone ? .72 : .76)) + 34 * z; ay = 132 * z; s.style.setProperty('--x', `${ax - 34 * z}px`); R = Math.hypot(Math.max(ax, W - ax) + 40, s.clientHeight) + 20; if (on) r = R; draw(); }; new ResizeObserver(size).observe(s); size(); 
 }
 </script>

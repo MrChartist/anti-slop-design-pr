@@ -3,7 +3,7 @@ id: sec-compare-scroll
 title: Two ways to bake one bread, side by side, that keep step while you read
 use: two methods, two contracts, two versions of the same steps, where some steps are longer on one side
 not: three or more things, or a list of features with ticks
-motion: read one side and the other keeps to the same step; one white plate lies under the step you are at, on both sides at once, and bends from one to the other as you go. Nothing moves by itself
+motion: read one side and the other keeps to the same step; one pane of light lies under the step you are at, on both sides at once, and bends from one to the other as you go. Nothing moves by itself
 keys: each side is a stop that scrolls with the arrows and Page keys, and takes the other along
 picture: loaves on a floured board, behind the title
 -->
@@ -14,23 +14,22 @@ picture: loaves on a floured board, behind the title
 .c-sec-compare-scroll p{margin:0;font-weight:500;text-wrap:pretty}
 .c-sec-compare-scroll .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.c-sec-compare-scroll *,.c-sec-compare-scroll ::before,.c-sec-compare-scroll ::after{transition:none!important;animation:none!important}}
-.c-sec-compare-scroll .in{--mid:clamp(1.5rem,7cqi,6rem);--side:clamp(14px,4cqi,56px);position:relative;height:clamp(47rem,64cqi,66rem);display:grid;grid-template-rows:auto minmax(0,1fr);color:var(--ink);background:var(--well)}
-.c-sec-compare-scroll .top{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:end;align-content:space-between;min-height:clamp(17rem,27cqi,28rem);padding:clamp(24px,3.6cqi,48px) calc(var(--side) + clamp(8px,2cqi,26px)) clamp(18px,2.4cqi,32px);color:#fff;overflow:hidden}
-.c-sec-compare-scroll .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}.c-sec-compare-scroll .top::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(12 8 6/.5),rgb(12 8 6/.3) 45%,rgb(12 8 6/.74))}.c-sec-compare-scroll .top>*:not(img){position:relative;z-index:1}
+.c-sec-compare-scroll .in{--mid:clamp(1.5rem,7cqi,6rem);--side:clamp(14px,4cqi,56px);position:relative;height:clamp(45rem,66.7cqi,66rem);display:grid;grid-template-rows:auto minmax(0,1fr);--ink:#fff;color:#fff;background:#140d09}
+.c-sec-compare-scroll .in>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}.c-sec-compare-scroll .in::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(12 8 6/.42),rgb(12 8 6/.5) 26%,rgb(12 8 6/.84) 44%)}.c-sec-compare-scroll .in>*{z-index:1}.c-sec-compare-scroll .in>img{z-index:0}
+.c-sec-compare-scroll .top{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:end;align-content:space-between;min-height:clamp(16.500rem,26cqi,28rem);padding:clamp(24px,3.6cqi,48px) calc(var(--side) + clamp(8px,2cqi,26px)) clamp(18px,2.4cqi,32px);color:#fff;overflow:hidden}
 .c-sec-compare-scroll h2{--h:clamp(2.5rem,6.6cqi,5.75rem);grid-column:1/-1;margin-bottom:24px}
 .c-sec-compare-scroll .hd{display:grid;gap:4px}.c-sec-compare-scroll .hd+.hd{padding-left:calc(var(--mid)/2 + 6px)}.c-sec-compare-scroll .hd span{font-weight:600;font-size:1.125rem}.c-sec-compare-scroll .hd b{font:var(--display-weight) clamp(1.75rem,4.6cqi,4rem)/1 var(--font-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.c-sec-compare-scroll .two{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:var(--mid);min-height:0;padding:0 var(--side)}
+.c-sec-compare-scroll .two{-webkit-mask:linear-gradient(#0000,#000 22px,#000 calc(100% - 72px),#0000);mask:linear-gradient(#0000,#000 22px,#000 calc(100% - 72px),#0000);position:relative;display:grid;grid-template-columns:1fr 1fr;gap:var(--mid);min-height:0;padding:0 var(--side)}
 .c-sec-compare-scroll .col{position:relative;z-index:1;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;outline:none;padding:34px 0}.c-sec-compare-scroll .col::-webkit-scrollbar{display:none}
 .c-sec-compare-scroll .col:focus-visible{outline:3px solid var(--ink);outline-offset:-6px;border-radius:var(--r-m)}
 .c-sec-compare-scroll .st{padding:clamp(18px,2.2cqi,28px) clamp(8px,2cqi,26px) clamp(20px,2.4cqi,30px);opacity:calc(.68 + var(--on,0)*.32)}.c-sec-compare-scroll .st h3{margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 16px;font:var(--display-weight) clamp(1.375rem,2.7cqi,2.375rem)/1.12 var(--font-display);letter-spacing:-.03em}.c-sec-compare-scroll .st h3 small{font:inherit;font-size:.72em;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.c-sec-compare-scroll .st p{max-width:27em;font-size:clamp(1.0625rem,1.5cqi,1.3125rem);line-height:1.42}
 /* One plate under one step, across both sides: long where the step takes more words, short where there is nothing to do. */
-.c-sec-compare-scroll svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}.c-sec-compare-scroll svg path{fill:var(--plate)}.c-sec-compare-scroll feDropShadow{flood-color:color-mix(in oklab,var(--ink) 50%,#000)}
-.c-sec-compare-scroll .two::before,.c-sec-compare-scroll .two::after{content:"";position:absolute;z-index:2;left:0;right:0;height:34px;pointer-events:none;background:var(--well)}.c-sec-compare-scroll .two::before{top:0;height:22px;-webkit-mask:linear-gradient(#000,#0000);mask:linear-gradient(#000,#0000)}.c-sec-compare-scroll .two::after{bottom:0;height:64px;-webkit-mask:linear-gradient(#0000,#000);mask:linear-gradient(#0000,#000)}
+.c-sec-compare-scroll svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}.c-sec-compare-scroll svg path{fill:rgb(255 244 230/.2)}.c-sec-compare-scroll feDropShadow{flood-color:#000}
 @container (max-width:44rem){.c-sec-compare-scroll .in{height:50rem;--mid:.75rem;--side:10px}.c-sec-compare-scroll .top{min-height:16rem}.c-sec-compare-scroll h2{--h:11.4cqi}.c-sec-compare-scroll .hd span{font-size:1rem}.c-sec-compare-scroll .hd+.hd{padding-left:10px}.c-sec-compare-scroll .st{padding:16px 10px 18px}.c-sec-compare-scroll .st h3{display:block;hyphens:auto;overflow-wrap:break-word}.c-sec-compare-scroll .st h3 small{display:block;font-size:1rem;letter-spacing:0;margin-top:5px}.c-sec-compare-scroll .st p{font-size:1rem;line-height:1.4}}
 @media (forced-colors:active){.c-sec-compare-scroll svg path{fill:Canvas;stroke:Highlight;stroke-width:3}}
 </style>
 <section class="c-sec-compare-scroll" aria-labelledby="sec-compare-scroll-h"><div class="in">
-  <div class="top"><img src="pictures/food-2.webp" alt=""><h2 id="sec-compare-scroll-h">Same flour, two clocks</h2><div class="hd"><span>With yeast</span><b></b></div><div class="hd"><span>With sourdough</span><b></b></div></div>
+  <img src="pictures/food-2.webp" alt=""><div class="top"><h2 id="sec-compare-scroll-h">Same flour, two clocks</h2><div class="hd"><span>With yeast</span><b></b></div><div class="hd"><span>With sourdough</span><b></b></div></div>
   <div class="two"><svg aria-hidden="true"></svg><div class="col" tabindex="0" role="region" aria-label="With yeast"></div><div class="col" tabindex="0" role="region" aria-label="With sourdough"></div></div>
 </div></section>
 <script type="module" async>

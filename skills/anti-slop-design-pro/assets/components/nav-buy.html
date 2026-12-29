@@ -36,8 +36,12 @@ picture: the thing being bought, wide, calm above it
 .c-nav-buy :is(button):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media (forced-colors:active){.c-nav-buy label:has(:checked){outline:3px solid Highlight}.c-nav-buy .where .did{background:Highlight;forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-nav-buy :is(.line,section,label,.back,.where b)::after,.c-nav-buy :is(.line,section,label,.back){transition:none}}
+.c-nav-buy .air{position:absolute;inset:-6%;z-index:-1;width:112%;height:112%;object-fit:cover;object-position:50% 50%;filter:blur(5px)}
+@container (max-width:34rem){.c-nav-buy .air{display:none}}
+.c-nav-buy .air{position:absolute;inset:-6%;z-index:-1;width:112%;height:112%;object-fit:cover;filter:blur(5px)}
+@container (max-width:34rem){.c-nav-buy .air{display:none}}
 </style>
-<div class="c-nav-buy"><form class="phone"><img class="shot" src="pictures/made-4.webp" alt="White canvas shoes on a table">
+<div class="c-nav-buy"><img class="air" src="pictures/room-2.webp" alt=""><form class="phone"><img class="shot" src="pictures/made-4.webp" alt="White canvas shoes on a table">
   <div class="steps"><div class="line">
     <section><h2 tabindex="-1">Which size?</h2><fieldset class="sizes"><legend hidden>Size</legend></fieldset><div class="many"><span>Pairs, €84 each</span><button type="button" aria-label="One pair fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output>1</output><button type="button" aria-label="One pair more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></section>
     <section><h2 tabindex="-1">How does it come?</h2><fieldset class="ways"><label><span>By post<small>Three days</small></span>€4<input type="radio" name="nav-buy-way" value="4" checked></label><label><span>By bicycle<small>Tomorrow before ten</small></span>€9<input type="radio" name="nav-buy-way" value="9"></label><label><span>You fetch it<small>Mill Street, until six</small></span>Free<input type="radio" name="nav-buy-way" value="0"></label></fieldset></section>

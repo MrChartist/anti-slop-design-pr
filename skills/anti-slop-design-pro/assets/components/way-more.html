@@ -5,28 +5,28 @@ use: anything that scrolls inside a page: a programme, a list, a long note in a 
 not: the page itself; leave that its own scrollbar
 motion: the edge fades only where there is more; the arrow nods twice when the list comes into view, then keeps still
 keys: Tab into the list, then arrows, Page Down and End as everywhere; the button goes on by one page
-picture: your own, tall or wide, beside the list
+picture: your own, tall or wide, behind the list
 -->
 <style>
-.c-way-more{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
-.c-way-more .two{display:grid;gap:0;padding:clamp(8px,1.2cqi,14px)}
-.c-way-more .pic{position:relative;display:grid;align-content:end;min-height:15rem;padding:clamp(18px,2.8cqi,32px);overflow:hidden;border-radius:var(--r-m);corner-shape:var(--corner);color:#fff}.c-way-more .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c-way-more .pic::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.66))}
-.c-way-more h2{position:relative;z-index:1;margin:0;max-width:9ch;font:var(--display-weight) clamp(2.3rem,6cqi,4rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-way-more .box{position:relative;height:27rem;min-width:0}
-.c-way-more .list{height:100%;overflow:hidden auto;scrollbar-width:none;overscroll-behavior:contain;padding:14px clamp(34px,4cqi,48px) 14px clamp(12px,2.6cqi,30px);mask:linear-gradient(#0000,#000 var(--a,0px) calc(100% - var(--b,0px)),#0000)}
-.c-way-more .list:focus-visible{outline:3px solid var(--ink);outline-offset:-4px;border-radius:var(--r-m)}
-.c-way-more ul{list-style:none;margin:0;padding:0}.c-way-more li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 14px;padding:14px 0;border-bottom:1px solid var(--line)}.c-way-more li:last-child{border:0}
-.c-way-more time{grid-row:1/3;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}.c-way-more li b{font-weight:600;letter-spacing:-.01em}.c-way-more li small{color:var(--muted);font-size:.9375rem;font-weight:500}
+.c-way-more{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);background:#17100b;color:var(--ink)}
+.c-way-more .two{height:100%;box-sizing:border-box;display:grid;grid-template-rows:minmax(8.5rem,.5fr) minmax(0,1fr);padding:clamp(10px,1.9cqi,20px)}
+.c-way-more .pic{display:grid;align-content:end;padding:clamp(14px,1.8cqi,20px);color:#fff}.c-way-more .pic img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}.c-way-more .pic::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(80deg,rgb(14 7 2/.6),#0000 52%)}
+.c-way-more h2{margin:0;font:var(--display-weight) clamp(2.7rem,8.2cqi,5.8rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 30px rgb(0 0 0/.4)}
+.c-way-more .box{position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:min(var(--radius-plate),34px);corner-shape:var(--corner);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge),0 40px 70px -30px rgb(0 0 0/.6)}
+.c-way-more .list{height:100%;box-sizing:border-box;overflow:hidden auto;scrollbar-width:none;overscroll-behavior:contain;padding:16px 44px 16px clamp(18px,2.4cqi,28px);mask:linear-gradient(#0000,#000 var(--a,0px) calc(100% - var(--b,0px)),#0000)}
+.c-way-more .list:focus-visible{outline:3px solid var(--ink);outline-offset:-5px;border-radius:min(var(--radius-plate),34px)}
+.c-way-more ul{list-style:none;margin:0;padding:0}.c-way-more li{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:3px 14px;padding:13px 0;line-height:1.3}
+.c-way-more time{grid-row:1/3;font-weight:600;font-variant-numeric:tabular-nums}.c-way-more li b{font-weight:650;font-size:1.125rem;letter-spacing:-.015em}.c-way-more li small{color:color-mix(in oklab,var(--ink) 78%,transparent);font-size:.9375rem;font-weight:500}
 /* The bar: thin until you come near it, and as wide as a finger to hold. */
-.c-way-more .bar{position:absolute;inset:16px 0 16px auto;width:44px;touch-action:none;cursor:default}
-.c-way-more .bar i{position:absolute;right:12px;top:calc(var(--y,0)*(100% - var(--h,40)*1px));width:6px;height:calc(var(--h,40)*1px);border-radius:9px;background:color-mix(in oklab,var(--ink) 46%,var(--surface));transition:width .2s var(--ease-out),background-color .2s}
+.c-way-more .bar{position:absolute;inset:20px 0 20px auto;width:44px;touch-action:none;cursor:default}
+.c-way-more .bar i{position:absolute;right:11px;top:calc(var(--y,0)*(100% - var(--h,40)*1px));width:6px;height:calc(var(--h,40)*1px);border-radius:9px;background:color-mix(in oklab,var(--ink) 50%,transparent);transition:width .2s var(--ease-out),background-color .2s}
 .c-way-more .bar.held i{width:12px;background:var(--ink)}
-.c-way-more .on{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 20px 0 15px;border:0;border-radius:min(var(--radius-control),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);color:inherit;font:600 1rem/1 var(--font-body);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;transition:opacity .2s,scale .35s var(--spring),visibility .2s}.c-way-more .on:active{scale:.95}
+.c-way-more .on{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 20px 0 15px;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge),0 12px 26px -10px rgb(0 0 0/.5);color:inherit;font:600 1rem/1 var(--font-body);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;transition:opacity .2s,scale .35s var(--spring),visibility .2s}.c-way-more .on:active{scale:.95}
 .c-way-more .on svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.c-way-more .nod .on svg{animation:c-way-more-nod .8s var(--ease-move) .3s 2}@keyframes c-way-more-nod{50%{translate:0 5px}}
 .c-way-more .on.none{opacity:0;visibility:hidden;scale:.9}
-@media (hover:hover){.c-way-more .bar:hover i{width:12px;background:color-mix(in oklab,var(--ink) 66%,var(--surface))}}
+@media (hover:hover){.c-way-more .bar:hover i{width:12px;background:color-mix(in oklab,var(--ink) 70%,transparent)}}
 .c-way-more .on:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-@container (min-width:44rem){.c-way-more .two{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.c-way-more .box{height:33rem}}
+@container (min-width:44rem){.c-way-more .two{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,27rem);gap:20px}}
 @media (forced-colors:active){.c-way-more .bar i{background:CanvasText}}
 @media (prefers-reduced-motion:reduce){.c-way-more :is(.bar i,.on){transition:none}.c-way-more .nod .on svg{animation:none}}
 </style>

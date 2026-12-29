@@ -8,7 +8,7 @@ keys: Tab into the bar brings it back at once and it stays while the focus is in
 picture: your own, wide, at the top of the piece
 -->
 <style>
-.c-nav-hide{container-type:inline-size;position:relative;isolation:isolate;height:36rem;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-nav-hide{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:36rem;aspect-ratio:3/2;max-height:max(36rem,min(100svh,64rem));overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
 .c-nav-hide .hold{position:sticky;top:0;height:0;z-index:2}
 .c-nav-hide header{display:flex;align-items:center;gap:4px;width:min(100% - 24px,46rem);margin:0 auto;translate:0 clamp(12px,2.2cqi,20px);padding:6px 6px 6px 22px;border-radius:min(var(--radius-control),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);transition:translate var(--t-spring) var(--spring),visibility .3s}
 .c-nav-hide .away{translate:0 calc(-100% - 30px);visibility:hidden;transition:translate .3s var(--ease-move),visibility .3s}

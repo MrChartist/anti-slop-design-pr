@@ -9,7 +9,7 @@ picture: your own room by day, with its window in it; the other hours are light 
 -->
 <style>
 .c-card-room-pick{container-type:inline-size;font-family:var(--font-body)}
-.c-card-room-pick .k{--f:oklch(from var(--accent) .9 .045 150);--e:oklch(from var(--accent) .25 .05 160);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);grid-template-rows:27rem auto;gap:clamp(16px,2.2cqi,24px);padding:clamp(14px,2cqi,22px);border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(oklch(from var(--f) calc(l + .03) c h),var(--f));color:var(--e)}
+.c-card-room-pick .k{--f:oklch(from var(--accent) .9 .045 150);--e:oklch(from var(--accent) .25 .05 160);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);grid-template-rows:clamp(30rem,49cqi,46rem) auto;gap:clamp(16px,2.2cqi,24px);padding:clamp(14px,2cqi,22px);border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(oklch(from var(--f) calc(l + .03) c h),var(--f));color:var(--e)}
 .c-card-room-pick .pic{position:relative;overflow:hidden;border-radius:calc(var(--r-l)*.72);corner-shape:var(--corner);isolation:isolate;background:#000}
 .c-card-room-pick .pic>*{position:absolute;inset:0}.c-card-room-pick img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;filter:brightness(.98) saturate(1.05);transition:filter .7s var(--ease-move)}
 .c-card-room-pick .pic i{opacity:0;transition:opacity .7s var(--ease-move)}
@@ -19,19 +19,19 @@ picture: your own room by day, with its window in it; the other hours are light 
 .c-card-room-pick .l3{mix-blend-mode:screen;background:radial-gradient(34% 64% at 7% 10%,oklch(from var(--accent) .74 .13 70/.8),#0000),radial-gradient(34% 64% at 95% 10%,oklch(from var(--accent) .74 .13 70/.7),#0000)}
 .c-card-room-pick [data-l="0"] .l0,.c-card-room-pick [data-l="1"] .l1,.c-card-room-pick [data-l="2"] :is(.l2,.l3){opacity:1}.c-card-room-pick [data-l="0"] img{filter:brightness(.86) saturate(1.15) contrast(1.04)}.c-card-room-pick [data-l="2"] img{filter:brightness(.92) contrast(1.08)}
 .c-card-room-pick .pic p{inset:auto auto 16px 16px;margin:0;padding:12px 20px;min-height:44px;box-sizing:border-box;border-radius:min(var(--radius-control),99px);color:#fff;font-weight:600;line-height:20px;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
-.c-card-room-pick .sum{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(8px,1.4cqi,16px) clamp(6px,1.4cqi,16px) 0}
+.c-card-room-pick .sum{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:14px;padding:clamp(8px,1.4cqi,16px) clamp(6px,1.4cqi,16px) 0}
 .c-card-room-pick h2{margin:0 0 0 -.04em;font:var(--display-weight) clamp(4.4rem,11cqi,7.6rem)/.9 var(--font-display);letter-spacing:-.06em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
 .c-card-room-pick dl{margin:18px 0 0;display:grid;align-content:start}.c-card-room-pick dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-weight:500;font-size:1.0625rem;font-variant-numeric:tabular-nums}.c-card-room-pick dl .new{animation:c-card-room-pick-in .4s var(--ease-out)}@keyframes c-card-room-pick-in{from{opacity:0;translate:0 -10px}}
 .c-card-room-pick dd{margin:0;font-weight:600}
 .c-card-room-pick button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .c-card-room-pick .go{min-height:58px;padding:0 24px;display:grid;place-items:center;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;text-align:center;color:oklch(from var(--f) .97 .02 h);background:linear-gradient(rgb(255 255 255/.18),#0000),var(--e);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 14px 24px -12px rgb(0 0 0/.6);transition:scale .3s var(--spring)}.c-card-room-pick .go:active{scale:.97}
-.c-card-room-pick .pick{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:inherit}
+.c-card-room-pick .pick{grid-column:1/-1;display:grid}
 .c-card-room-pick .day{display:grid;grid-template-columns:4fr 5fr 6fr;gap:8px;padding:8px;border-radius:calc(var(--r-l)*.66);corner-shape:var(--corner);background:oklch(from var(--f) calc(l - .07) c h);box-shadow:inset 0 2px 5px rgb(0 0 0/.16),inset 0 8px 16px -8px rgb(0 0 0/.14),0 1px 0 rgb(255 255 255/.6)}
-.c-card-room-pick .day button{display:grid;align-content:end;min-height:104px;padding:14px 18px;border-radius:calc(var(--r-l)*.54);corner-shape:var(--corner);font-weight:600;font-size:1.1875rem;letter-spacing:-.01em;transition:scale .3s var(--spring),box-shadow .25s,background-color .25s}.c-card-room-pick .day small{font-size:var(--text-1);font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+.c-card-room-pick .day button{display:grid;align-content:end;min-height:clamp(88px,9.4cqi,132px);padding:14px 18px;border-radius:calc(var(--r-l)*.54);corner-shape:var(--corner);font-weight:600;font-size:1.1875rem;letter-spacing:-.01em;transition:scale .3s var(--spring),box-shadow .25s,background-color .25s}.c-card-room-pick .day small{font-size:var(--text-1);font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
 .c-card-room-pick .day [aria-pressed=true]{color:#000;box-shadow:inset 0 1px 1px rgb(255 255 255/.8),inset 0 -2px 5px rgb(0 0 0/.08),0 1px 2px rgb(0 0 0/.2),0 12px 22px -12px rgb(0 0 0/.55)}
 .c-card-room-pick .d0[aria-pressed=true]{background:linear-gradient(105deg,oklch(from var(--accent) .9 .1 75),oklch(from var(--accent) .95 .03 220))}.c-card-room-pick .d1[aria-pressed=true]{background:linear-gradient(#fff,oklch(from var(--accent) .96 .04 220))}.c-card-room-pick .day .d2[aria-pressed=true]{color:#fff;background:linear-gradient(100deg,oklch(from var(--accent) .62 .15 45),oklch(from var(--accent) .34 .1 300))}
 .c-card-room-pick .day button:active{scale:.975}
-.c-card-room-pick .ex{display:grid;align-content:space-between;gap:6px}.c-card-room-pick .ex button{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 clamp(6px,1.4cqi,16px);font-weight:500;font-size:1.0625rem}
+.c-card-room-pick .ex{display:grid;margin-inline:calc(-1*clamp(6px,1.4cqi,16px));gap:2px}.c-card-room-pick .ex button{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 clamp(6px,1.4cqi,16px);font-weight:500;font-size:1.0625rem}
 .c-card-room-pick .ex svg{flex:none;width:26px;height:26px;padding:4px;box-sizing:border-box;border-radius:50%;fill:none;stroke:#0000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;background:oklch(from var(--f) calc(l - .08) c h);box-shadow:inset 0 1px 3px rgb(0 0 0/.3);transition:background-color .2s}.c-card-room-pick .ex [aria-pressed=true] svg{stroke:oklch(from var(--f) .97 .02 h);background:var(--e)}
 .c-card-room-pick button:focus-visible{outline:3px solid var(--e);outline-offset:2px;border-radius:20px}
 .c-card-room-pick .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -42,9 +42,8 @@ picture: your own room by day, with its window in it; the other hours are light 
 </style>
 <section class="c-card-room-pick" aria-label="The bay kitchen, a sample let"><div class="k" data-l="0">
   <div class="pic"><img src="pictures/room-4.webp" alt="A white kitchen with the sink under a wide bay window"><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><p></p></div>
-  <div class="sum"><h2></h2><dl></dl><button type="button" class="go">Hold it for Saturday</button><p class="vh" role="status"></p></div>
-  <div class="pick"><div class="day" role="group" aria-label="Part of the day"><button type="button" class="d0">Morning<small>8 to 12</small></button><button type="button" class="d1">Afternoon<small>12 to 17</small></button><button type="button" class="d2">Evening<small>17 to 23</small></button></div>
-    <div class="ex" role="group" aria-label="With it"></div></div>
+  <div class="sum"><h2></h2><dl></dl><div class="ex" role="group" aria-label="With it"></div><button type="button" class="go">Hold it for Saturday</button><p class="vh" role="status"></p></div>
+  <div class="pick"><div class="day" role="group" aria-label="Part of the day"><button type="button" class="d0">Morning<small>8 to 12</small></button><button type="button" class="d1">Afternoon<small>12 to 17</small></button><button type="button" class="d2">Evening<small>17 to 23</small></button></div></div>
 </div></section>
 <script type="module" async>
 // A sample let: each part of the day has its price, the whole day costs a fifth less.

@@ -22,6 +22,13 @@ keys: if one fails, its place says so and holds a button to try again
 @media (hover:hover){.c-nearly button:hover{box-shadow:var(--soft-over)}}
 @media (forced-colors:active){.c-nearly :is(button,figcaption){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-nearly .is img.in,.c-nearly button{transition:none}}
+.c-nearly .page{padding:clamp(12px,2.2cqi,40px)}.c-nearly h2{max-width:none;font-size:clamp(2.3rem,5.4cqi,5.6rem);letter-spacing:-.045em}.c-nearly header{margin:clamp(8px,1cqi,20px) 4px clamp(16px,2.2cqi,36px)}.c-nearly ul{gap:clamp(8px,1cqi,18px)}.c-nearly button{font-size:1rem;min-height:50px}
+@container (min-width:40rem){.c-nearly .is{aspect-ratio:16/8.9}.c-nearly li:nth-child(n+3) .is{aspect-ratio:3/2.05}}
+@container (min-width:40rem){.c-nearly .is{aspect-ratio:16/9.3}.c-nearly li:nth-child(n+3) .is{aspect-ratio:3/2.1}.c-nearly header{flex-wrap:nowrap}}
+.c-nearly h2{flex:1 1 auto}.c-nearly header button{flex:none}@container (min-width:40rem){.c-nearly h2{text-wrap:nowrap}}
+.c-nearly h2{min-width:0;overflow-wrap:anywhere}.c-nearly header button{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}
+@container (min-width:40rem){.c-nearly h2{text-wrap:balance;font-size:clamp(2.3rem,4.9cqi,5.6rem)}}
+@container (min-width:40rem){.c-nearly h2{font-size:clamp(2.3rem,5.2cqi,5.6rem)}.c-nearly .is{aspect-ratio:16/9.9}.c-nearly li:nth-child(n+3) .is{aspect-ratio:3/2.24}}
 </style>
 <!-- The first sight is the same picture, 16 dots wide, about 90 bytes, written into the page. Make it with: sharp(file).resize(16).webp({quality:30}) -->
 <div class="c-nearly"><div class="page">

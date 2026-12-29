@@ -8,8 +8,8 @@ keys: Tab to the turn button and to the places; it turns by itself when the phon
 picture: your own; wide ones that can also be cut tall
 -->
 <style>
-.c-nav-tab-rail{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;height:48rem;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(70% 60% at 50% 100%,oklch(from var(--accent) .62 .15 45/.55),#0000),oklch(from var(--accent) .42 .1 30);font-family:var(--font-body)}
-.c-nav-tab-rail .phone{position:relative;isolation:isolate;overflow:hidden;width:23rem;height:42rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.4),0 2px 6px rgb(0 0 0/.2),0 50px 80px -30px rgb(0 0 0/.75);transition:width .6s var(--spring),height .6s var(--spring)}
+.c-nav-tab-rail{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;width:100%;min-height:44rem;aspect-ratio:3/2;max-height:max(48rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(70% 60% at 50% 100%,oklch(from var(--accent) .62 .15 45/.55),#0000),oklch(from var(--accent) .42 .1 30);font-family:var(--font-body)}
+.c-nav-tab-rail .phone{position:relative;isolation:isolate;overflow:hidden;width:23rem;height:42rem;max-height:calc(100% - 52px);border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.4),0 2px 6px rgb(0 0 0/.2),0 50px 80px -30px rgb(0 0 0/.75);transition:width .6s var(--spring),height .6s var(--spring)}
 .c-nav-tab-rail.wide .phone{width:min(100cqi - 24px,56rem);height:clamp(19.500rem,50cqi,30rem)}
 @container (max-width:26rem){.c-nav-tab-rail .phone{width:calc(100% - 24px)}}
 .c-nav-tab-rail svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -17,7 +17,7 @@ picture: your own; wide ones that can also be cut tall
 .c-nav-tab-rail .view::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(rgb(0 0 0/.62),rgb(0 0 0/.3) 30%,#0000 55%)}
 .c-nav-tab-rail .is{position:absolute;left:28px;top:34px;width:min(19rem,100% - 120px);transition:left .6s var(--spring),top .6s var(--spring)}.c-nav-tab-rail.wide .is{left:122px;top:30px;width:calc(100% - 210px)}
 .c-nav-tab-rail h2{margin:0;font-size:3.6rem;line-height:.94;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 30px rgb(0 0 0/.35)}.c-nav-tab-rail.wide h2{font-size:clamp(2.75rem,8cqi,5.5rem)}
-.c-nav-tab-rail .is p{margin:12px 0 0;max-width:20rem;font-weight:550;font-size:1.0625rem;line-height:1.4;text-shadow:0 1px 12px rgb(0 0 0/.6)}
+.c-nav-tab-rail .is p{margin:12px 0 0;max-width:20rem;text-wrap:balance;font-weight:550;font-size:1.0625rem;line-height:1.4;text-shadow:0 1px 12px rgb(0 0 0/.6)}
 .c-nav-tab-rail .turn{position:absolute;z-index:1;right:18px;top:18px;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);cursor:pointer}
 .c-nav-tab-rail .turn svg{transition:rotate .6s var(--spring)}.c-nav-tab-rail.wide .turn svg{rotate:-90deg}
 .c-nav-tab-rail nav{--n:4;position:absolute;left:14px;bottom:16px;width:calc(100% - 28px);height:70px;border-radius:min(var(--radius-control),35px);color:var(--glass-ink);background:linear-gradient(rgb(0 0 0/.14),rgb(0 0 0/.14)),var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);transition:width .6s var(--spring),height .6s var(--spring),bottom .6s var(--spring)}
@@ -32,8 +32,9 @@ picture: your own; wide ones that can also be cut tall
 @container (max-width:34rem){.c-nav-tab-rail.wide .is{left:108px;top:24px;width:calc(100% - 128px)}.c-nav-tab-rail.wide h2{font-size:2.1rem}.c-nav-tab-rail.wide .is p{font-size:1rem}.c-nav-tab-rail.wide .turn{top:auto;bottom:18px}}
 @media (forced-colors:active){.c-nav-tab-rail nav{border:1px solid}.c-nav-tab-rail .mark{border:2px solid Highlight}}
 @media (prefers-reduced-motion:reduce){.c-nav-tab-rail *{transition:none!important}}
+.c-nav-tab-rail .air{position:absolute;inset:-6%;z-index:-1;width:112%;height:112%;object-fit:cover;object-position:50% 50%;}
 </style>
-<div class="c-nav-tab-rail"><div class="phone">
+<div class="c-nav-tab-rail"><img class="air" src="pictures/place-17.webp" alt=""><div class="phone">
   <div class="view"></div><div class="is" role="status"><h2></h2><p></p></div>
   <button class="turn" type="button" aria-pressed="false" aria-label="Turn the phone on its side"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.500" y="8" width="8" height="13" rx="2"/><path d="M12 4.500h4a4 4 0 0 1 4 4V11M18 9.200l2 2 2-2" transform="translate(-1 -1)"/></svg></button>
   <nav aria-label="Autumn drives"><ul><li class="mark" aria-hidden="true" role="presentation"></li>

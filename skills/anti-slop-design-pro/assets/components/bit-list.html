@@ -5,38 +5,44 @@ use: steps in order, things to tick, words and their meanings, and lists inside 
 not: two items, which are a sentence; or anything with more than one column of facts, which is a table
 motion: a tick draws itself in 250ms and its line is struck through; the count follows
 keys: the ticks are real checkboxes; Space sets them
-picture: something quiet and pale; the lists lie on frosted sheets over it
+picture: the hut the lists belong to, one whole side; the lists lie on the open page, without boxes
 -->
 <style>
-.c-bit-list{container-type:inline-size;position:relative;isolation:isolate;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:var(--ink)}
-.c-bit-list>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 60%;border-radius:inherit;corner-shape:var(--corner)}
-.c-bit-list .set{display:grid;gap:clamp(8px,1.4cqi,14px);padding:clamp(8px,2cqi,22px)}
-@container (min-width:46rem){.c-bit-list .set{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.c-bit-list section{--muted:color-mix(in oklab,var(--ink) 92%,#0000);padding:clamp(18px,3.6cqi,32px);border-radius:min(var(--r-l),40px);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
-.c-bit-list h3{margin:0 0 18px;font:var(--display-weight) 1.7rem/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
-.c-bit-list :is(ol,ul,dl){margin:0;padding:0;list-style:none;line-height:1.45}
+.c-bit-list{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow-wrap:break-word;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--surface);font-family:var(--font-body);line-height:1.45}
+.c-bit-list *{box-sizing:border-box;min-width:0}.c-bit-list [hidden]{display:none!important}
+.c-bit-list :is(button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-bit-list svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-bit-list button{font:inherit;font-weight:600;letter-spacing:-.01em;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-bit-list .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-bit-list h2{margin:0;font:var(--display-weight) var(--h)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-bit-list .in{display:grid;grid-template-columns:minmax(0,1fr)}
+.c-bit-list .art{position:relative;min-height:15rem;background:#000}.c-bit-list .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+.c-bit-list .set{display:grid;gap:clamp(34px,4cqi,64px) clamp(30px,4.4cqi,80px);padding:clamp(28px,4cqi,68px) clamp(18px,4.4cqi,76px)}
+.c-bit-list h3{margin:0 0 clamp(12px,1.4cqi,20px);font:var(--display-weight) clamp(1.75rem,2.7cqi,2.6rem)/1.05 var(--font-display);letter-spacing:-.04em;font-stretch:var(--display-stretch);text-wrap:balance}
+.c-bit-list :is(ol,ul,dl){margin:0;padding:0;list-style:none;line-height:1.4;font-size:clamp(1.0625rem,1.35cqi,1.25rem)}
 /* Numbered: the figure is large enough to find again with a wet finger. */
-.c-bit-list .steps{counter-reset:step}.c-bit-list .steps li{counter-increment:step;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;font-weight:500}.c-bit-list .steps li+li{margin-top:16px}
-.c-bit-list .steps li::before{content:counter(step);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge);font:600 1.15rem var(--font-display);font-variant-numeric:tabular-nums}
-.c-bit-list .ticks label{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:center;min-height:48px;font-weight:600;cursor:pointer;position:relative}
-.c-bit-list input{appearance:none;width:30px;height:30px;margin:0;border-radius:10px;corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);cursor:pointer;transition:background-color .2s}.c-bit-list input:checked{background:var(--accent)}.c-bit-list input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.c-bit-list .ticks svg{position:absolute;left:0;top:50%;translate:0 -50%;width:30px;height:30px;pointer-events:none;fill:none;stroke:var(--accent-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.c-bit-list .ticks path{stroke-dasharray:1 1.1;stroke-dashoffset:1.05;transition:stroke-dashoffset .25s var(--ease-out)}.c-bit-list :checked~svg path{stroke-dashoffset:0}
+.c-bit-list .steps{counter-reset:step}.c-bit-list .steps li{counter-increment:step;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;font-weight:500}.c-bit-list .steps li+li{margin-top:12px}
+.c-bit-list .steps li::before{content:counter(step);min-width:.62em;text-align:center;font:var(--display-weight) 3rem/1 var(--font-display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.c-bit-list .ticks label{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;align-items:center;min-height:46px;font-weight:500;cursor:pointer;position:relative}
+.c-bit-list input{appearance:none;width:32px;height:32px;margin:0;border-radius:11px;corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);cursor:pointer;transition:background-color .2s}.c-bit-list input:checked{background:linear-gradient(rgb(255 255 255/.24),#0000 60%),var(--accent);box-shadow:0 8px 12px -7px var(--accent)}
+.c-bit-list .ticks svg{position:absolute;left:1px;top:50%;translate:0 -50%;width:30px;height:30px;pointer-events:none;stroke:var(--accent-ink);stroke-width:2.6}.c-bit-list .ticks path{stroke-dasharray:1 1.1;stroke-dashoffset:1.05;transition:stroke-dashoffset .25s var(--ease-out)}.c-bit-list :checked~svg path{stroke-dashoffset:0}
 .c-bit-list .ticks span{text-decoration:line-through;text-decoration-color:#0000;transition:color .25s,text-decoration-color .25s}.c-bit-list :checked~span{color:var(--muted);text-decoration-color:currentColor}
-.c-bit-list .left{margin:14px 0 0;font-size:.875rem;font-weight:600;color:var(--muted)}
-.c-bit-list dt{font-weight:700;font-size:1.0625rem}.c-bit-list dd{margin:2px 0 0;color:var(--muted);font-weight:500}.c-bit-list dd+dt{margin-top:14px;padding-top:14px;border-top:1px solid color-mix(in oklab,var(--ink) 9%,#0000)}
-.c-bit-list .nest>li{font-weight:700}.c-bit-list .nest>li+li{margin-top:16px}
-.c-bit-list .nest ul{margin:8px 0 0 5px;padding-left:20px;border-left:2px solid color-mix(in oklab,var(--ink) 14%,#0000);font-weight:500}.c-bit-list .nest ul li{position:relative;padding:4px 0}
-.c-bit-list .nest ul li::before{content:"";position:absolute;left:-20px;top:1em;width:10px;height:2px;background:color-mix(in oklab,var(--ink) 14%,#0000)}
+.c-bit-list .left{margin:8px 0 0;font-size:1.0625rem;font-weight:600}
+.c-bit-list dt{font-weight:700}.c-bit-list dd{margin:0;color:var(--muted);font-weight:500}.c-bit-list dd+dt{margin-top:12px}
+.c-bit-list .nest>li{font-weight:700}.c-bit-list .nest>li+li{margin-top:10px}
+.c-bit-list .nest ul{margin:2px 0 0;padding-left:20px;font-weight:500}.c-bit-list .nest ul li{position:relative;padding:2px 0}
+.c-bit-list .nest ul li::before{content:"";position:absolute;left:-17px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--accent)}.c-bit-list .nest ul ul li::before{background:none;box-shadow:inset 0 0 0 1.5px var(--accent)}
+@container (min-width:34rem){.c-bit-list .set{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:58rem){.c-bit-list .in{grid-template-columns:minmax(0,.5fr) minmax(0,1fr);min-height:clamp(41rem,66.7cqi,74rem)}.c-bit-list .set{align-content:center}}
 @media (forced-colors:active){.c-bit-list input{appearance:auto}.c-bit-list .ticks svg{display:none}}
-@media (prefers-reduced-motion:reduce){.c-bit-list :is(input,path,span){transition:none}}
-.c-bit-list section{background:linear-gradient(color-mix(in oklab,var(--ground) 40%,#0000),color-mix(in oklab,var(--ground) 40%,#0000)),var(--frost)}
+@media (prefers-reduced-motion:reduce){.c-bit-list *,.c-bit-list ::before,.c-bit-list ::after{transition:none!important;animation:none!important}}
 </style>
-<div class="c-bit-list"><img class="bg" src="pictures/place-18.webp" alt="A snow-covered road through a white forest"><div class="set">
+<div class="c-bit-list"><div class="in"><div class="art"><img src="pictures/room-5.webp" alt="The sea at evening, seen from a bench inside a wooden hut"></div><div class="set">
   <section><h3>Lighting the stove</h3><ol class="steps"><li>Open the damper, the small lever on the pipe.</li><li>Two sticks of kindling and one twist of paper.</li><li>Light it low, and leave the door ajar a minute.</li><li>Close the door once the sticks have caught.</li></ol></section>
   <section><h3>Before the boat</h3><ul class="ticks"></ul><p class="left" role="status"></p></section>
   <section><h3>Words used here</h3><dl><dt>Bothy</dt><dd>A plain hut, left open, with no charge.</dd><dt>Painter</dt><dd>The rope at the front of a small boat.</dd><dt>Damper</dt><dd>The plate that lets the stove breathe.</dd></dl></section>
   <section><h3>In the shed</h3><ul class="nest"><li>By the door<ul><li>Two paraffin lamps</li><li>Matches, in the tin</li></ul></li><li>On the back wall<ul><li>Oars, four</li><li>Life jackets<ul><li>Adult, three</li><li>Child, two</li></ul></li></ul></li></ul></section>
-</div></div>
+</div></div></div>
 <script type="module" async>
 for (const r of document.querySelectorAll('.c-bit-list')) {
   const ul = r.querySelector('.ticks'), left = r.querySelector('.left');

@@ -8,7 +8,7 @@ keys: Enter opens it, Tab walks the pictures and then the list, Escape shuts it 
 picture: your own: one for each large tile, and it becomes the page
 -->
 <style>
-.c-nav-bottom{--row:72px;--full:min(57rem,100cqi - 24px);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-bottom{--row:72px;--full:min(57rem,100cqi - 24px);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
 .c-nav-bottom .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .c-nav-bottom::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(100deg,rgb(0 0 0/.72),rgb(0 0 0/.4) 34%,#0000 66%),linear-gradient(#0000 60%,rgb(0 0 0/.34));pointer-events:none}
 .c-nav-bottom .text{position:absolute;z-index:1;inset:clamp(26px,5cqi,54px) clamp(22px,5cqi,56px) auto;transition:opacity .25s,translate .5s var(--ease-out)}
@@ -46,11 +46,11 @@ picture: your own: one for each large tile, and it becomes the page
 @media (prefers-reduced-motion:reduce){.c-nav-bottom *{transition:none!important}}
 </style>
 <div class="c-nav-bottom">
-  <div class="view"><img src="pictures/room-3.webp" alt="A timber bedroom with both lamps lit and a woven cloth over the bed"></div>
-  <div class="text"><h2>Nine beds and a stove</h2><p>The lamps are lit before you come up the stairs.</p></div>
+  <div class="view"><img src="pictures/place-21.webp" alt="Tiled roofs above green hills in the last sun"></div>
+  <div class="text"><h2>Nine beds and a stove</h2><p>The last house before the vineyards. Supper is at seven.</p></div>
   <nav class="bar" aria-label="Main">
     <div class="more" id="nav-bottom-more">
-      <button class="tile" type="button" aria-current="page" data-h="Nine beds and a stove" data-p="The lamps are lit before you come up the stairs."><img src="pictures/room-3.webp" alt=""><b>Sleep</b><small>Three rooms upstairs</small></button>
+      <button class="tile" type="button" data-h="Timber, lamps, thick covers" data-p="The lamps are lit before you come up the stairs."><img src="pictures/room-3.webp" alt=""><b>Sleep</b><small>Three rooms upstairs</small></button>
       <button class="tile" type="button" data-h="Soup is at seven" data-p="One long table, one pot, and bread from the same oven."><img src="pictures/food-6.webp" alt=""><b>Eat</b><small>Every night but Monday</small></button>
       <button class="tile" type="button" data-h="A bench facing out" data-p="Two minutes down the path. Take the blanket by the door."><img src="pictures/room-5.webp" alt=""><b>Look</b><small>The hut on the shore</small></button>
       <div class="list"><button type="button" data-h="Last bus at 16:40" data-p="Ring from the stop and we come down with the lamp."><span>Getting here</span><small>Last bus 16:40</small></button><button type="button" data-h="The path in winter" data-p="It is swept by eight. Boots are in the porch, all sizes."><span>In winter</span><small>Open, with boots</small></button><button type="button" data-h="Dogs sleep downstairs" data-p="By the stove, which none of them has minded so far."><span>Bringing a dog</span><small>€8 a night</small></button><button type="button" data-h="Ring before nine" data-p="01632 960 118. After nine we are asleep as well."><span>Ask us</span><small>01632 960 118</small></button></div>

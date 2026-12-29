@@ -8,7 +8,7 @@ keys: Tab goes left to right; on a phone Enter opens the menu, Escape shuts it a
 picture: your own, with a calm top; here an animal cut out on a deep ground
 -->
 <style>
-.c-nav-middle{--deep:oklch(from var(--accent) .2 calc(c*.5) h);container-type:inline-size;position:relative;isolation:isolate;height:38rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(80% 70% at 62% 34%,oklch(from var(--accent) .5 calc(c*.8) h),#0000),radial-gradient(90% 60% at 20% 110%,oklch(from var(--accent) .34 calc(c*.7) h),#0000),var(--deep);color:#fff}
+.c-nav-middle{--deep:oklch(from var(--accent) .2 calc(c*.5) h);container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(80% 70% at 62% 34%,oklch(from var(--accent) .5 calc(c*.8) h),#0000),radial-gradient(90% 60% at 20% 110%,oklch(from var(--accent) .34 calc(c*.7) h),#0000),var(--deep);color:#fff}
 .c-nav-middle header{position:absolute;inset:clamp(10px,2cqi,20px) clamp(10px,2cqi,20px) auto;z-index:2;padding:6px;border-radius:35px;corner-shape:round;color:var(--glass-ink)}
 .c-nav-middle header::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:min(var(--radius-control),35px);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
 .c-nav-middle .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}

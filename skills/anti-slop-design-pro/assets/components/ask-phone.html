@@ -24,7 +24,7 @@ keys: the number is one link that calls; the next button copies it; after hours 
 .c-phone .copy:active{scale:.965;box-shadow:var(--soft-down)}.c-phone .copy:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-phone .copy:hover:not(:active){box-shadow:var(--soft-over)}}
 .c-phone .copy{justify-self:start}.c-phone input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-phone [hidden]{display:none}
 @container (max-width:30rem){.c-phone .go,.c-phone .copy{width:100%}.c-phone form{width:100%}}
-@container (min-width:44rem){.c-phone .num{grid-template-columns:5.3fr 3.3fr 3.3fr;font-size:13.4cqi}.c-phone .num span,.c-phone .num span:first-child{grid-column:auto;padding-block:.5em .44em}.c-phone .foot{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+@container (min-width:44rem){.c-phone .num{grid-template-columns:5.3fr 3.3fr 3.3fr;font-size:13.4cqi}.c-phone .num{height:clamp(20rem,52cqi,46rem)}.c-phone .num span,.c-phone .num span:first-child{grid-column:auto;padding-block:0}.c-phone h3{font-size:clamp(2rem,4.4cqi,3.6rem)}.c-phone p{font-size:1.125rem}.c-phone .foot{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
 @media (prefers-reduced-motion:reduce){.c-phone :is(.num span,.go,.copy){transition:none}}
 </style>
 <!-- data-open: the hours somebody is really there, by day, Sunday first. The sample number is one set aside for examples. -->

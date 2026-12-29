@@ -8,7 +8,7 @@ keys: one slider from 05:00 to 24:00 in steps of ten minutes, then the action
 picture: place-22.webp, with an empty sky and a clear edge between sky and land
 -->
 <style>
-.c-hero-slider-time{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-slider-time{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:clamp(43rem,100svh,60rem);font:550 1.0625rem/1.42 var(--font-body)}
 .c-hero-slider-time :is(h2,h3){margin:0;font:var(--display-weight) 1em/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-hero-slider-time p{margin:0}.c-hero-slider-time [hidden]{display:none!important}
 .c-hero-slider-time :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .c-hero-slider-time header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}

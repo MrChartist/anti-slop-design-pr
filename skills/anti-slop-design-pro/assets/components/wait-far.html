@@ -22,8 +22,12 @@ keys: hold and go on is one button; stopping keeps what is done and offers it ba
 @media (hover:hover){.c-far .stop:hover{background:rgb(255 255 255/.28)}}
 @media (forced-colors:active){.c-far :is(button,.bar){border:1px solid ButtonText}.c-far .bar i{background:Highlight}}
 @media (prefers-reduced-motion:reduce){.c-far .bar i,.c-far button{transition:none}}
+.c-far .scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(40 18 4/.4),#0000 70%)}
+.c-far .in{max-width:none;width:100%;background:linear-gradient(rgb(38 18 6/.46) 0 0),var(--glass)}.c-far .bar{height:22px}.c-far .bar i{inset:4px}.c-far .bar b{top:4px;bottom:4px}
+.c-far .now{font-size:1.0625rem}.c-far .now span:last-child{opacity:1}.c-far li{border:0;color:#fff;min-height:50px;font-size:1.0625rem}.c-far li small{font-size:1rem}
+@container (min-width:46rem){.c-far .scene{min-height:clamp(41rem,66.7cqi,74rem)}.c-far .in{width:min(48rem,56cqi);padding:clamp(28px,3.6cqi,56px)}.c-far h2{font-size:clamp(3.4rem,6.4cqi,6.8rem);letter-spacing:-.05em}.c-far button{min-height:54px}}
 </style>
-<section class="c-far" aria-label="Sending the film"><div class="scene"><img src="pictures/place-4.webp" alt="Low fog lying between wooded hills"><div class="in"><h2></h2><div class="bar" role="progressbar" aria-label="Sent" aria-valuemin="0" aria-valuemax="100"><i></i></div><p class="now"><span class="done"></span><span class="rate"></span></p><ul></ul><div class="do"><button type="button" class="hold">Hold</button><button type="button" class="stop">Stop</button></div><p class="say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p></div></div></section>
+<section class="c-far" aria-label="Sending the film"><div class="scene"><img src="pictures/place-25.webp" alt="Ripe wheat with the evening sun behind it"><div class="in"><h2></h2><div class="bar" role="progressbar" aria-label="Sent" aria-valuemin="0" aria-valuemax="100"><i></i></div><p class="now"><span class="done"></span><span class="rate"></span></p><ul></ul><div class="do"><button type="button" class="hold">Hold</button><button type="button" class="stop">Stop</button></div><p class="say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p></div></div></section>
 <script type="module" async>
 const FILES = [['Wedding, the speeches.mov', 412], ['Wedding, the dance.mov', 655], ['The dog and the cake.mov', 48]];
 for (const r of document.querySelectorAll('.c-far')) {

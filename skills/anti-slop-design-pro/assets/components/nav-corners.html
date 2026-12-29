@@ -8,7 +8,7 @@ keys: Tab walks the corners, the arrows go to the corner that lies that way, Ent
 picture: your own, wide, one for each corner
 -->
 <style>
-.c-nav-corners{--pad:clamp(14px,3.4cqi,40px);--k:7;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-corners{--pad:clamp(14px,3.4cqi,40px);--k:7;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
 .c-nav-corners .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .c-nav-corners .view::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.6),rgb(0 0 0/.3) 30%,#0000 46%,#0000 62%,rgb(0 0 0/.56))}
 .c-nav-corners button{all:unset;position:absolute;z-index:2;display:grid;align-items:center;min-width:44px;height:44px;font:var(--display-weight) 1.25rem/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -20,18 +20,14 @@ picture: your own, wide, one for each corner
 .c-nav-corners .say{position:absolute;z-index:1;margin:0;max-width:17rem;font-weight:500;font-size:1.0625rem;text-wrap:pretty;inset:auto}
 .c-nav-corners .say.tl,.c-nav-corners .say.tr{top:calc(var(--pad) + 14px + 1.25rem*var(--k)*.86 + 24px)}.c-nav-corners .say.bl,.c-nav-corners .say.br{bottom:calc(var(--pad) + 14px + 1.25rem*var(--k)*.86 + 18px)}
 .c-nav-corners .say.tl{left:calc(var(--pad) + 4px)}.c-nav-corners .say.bl{left:calc(var(--pad) + 4px)}.c-nav-corners .say:is(.tr,.br){right:calc(var(--pad) + 4px);text-align:right}
-.c-nav-corners .by{position:absolute;z-index:1;inset:50% auto auto 50%;translate:-50% -50%;margin:0;padding:15px 22px;font-weight:600;letter-spacing:-.01em;text-align:center;white-space:nowrap;text-shadow:0 1px 16px rgb(0 0 0/.6)}
-/* the marks of a viewfinder: the one thing in the middle, and it only frames */
-.c-nav-corners .by::before{content:"";position:absolute;inset:0;--l:linear-gradient(#fff,#fff);background:var(--l) 0 0/12px 1.5px,var(--l) 0 0/1.5px 12px,var(--l) 100% 0/12px 1.5px,var(--l) 100% 0/1.5px 12px,var(--l) 0 100%/12px 1.5px,var(--l) 0 100%/1.5px 12px,var(--l) 100% 100%/12px 1.5px,var(--l) 100% 100%/1.5px 12px;background-repeat:no-repeat}
 @media (hover:hover){.c-nav-corners button:not([aria-current]):hover span{scale:1.3}}
 @container (max-width:56rem){.c-nav-corners{--k:1}.c-nav-corners>*{--k:5.2}}
 @container (max-width:36rem){.c-nav-corners>*{--k:3.5}.c-nav-corners .say{font-size:1rem;max-width:15rem}}
 @container (max-width:22rem){.c-nav-corners>*{--k:2.5}}
 @media (prefers-reduced-motion:reduce){.c-nav-corners button span{transition:none}}
 </style>
-<nav class="c-nav-corners" aria-label="Main">
+<nav class="c-nav-corners" aria-label="Four boxes of pictures">
   <div class="view"><img src="pictures/sky-3.webp" alt="A black storm sky over breaking sea and a headland"></div>
-  <p class="by">Four boxes of pictures</p>
   <button class="tl" type="button" aria-current="page"><span>Weather</span></button>
   <button class="tr" type="button"><span>Water</span></button>
   <button class="bl" type="button"><span>Roads</span></button>

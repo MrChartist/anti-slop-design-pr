@@ -23,7 +23,7 @@ picture: one for each piece, full of movement; the sound is made by the page its
 .c-btn-glass-row .play .b{display:none}.c-btn-glass-row.on .play .a{display:none}.c-btn-glass-row.on .play .b{display:block}
 .c-btn-glass-row .foot{position:absolute;inset:auto clamp(24px,5cqi,56px) clamp(22px,4cqi,44px);display:flex;align-items:end;justify-content:space-between;gap:20px}
 .c-btn-glass-row h2{margin:0 0 0 -.05em;font:var(--display-weight) clamp(5rem,17cqi,11.5rem)/.8 var(--font-display);letter-spacing:-.06em;font-stretch:var(--display-stretch)}
-.c-btn-glass-row p{margin:0;text-align:right;font-weight:600;font-size:1.0625rem;line-height:1.4;font-variant-numeric:tabular-nums;text-shadow:0 1px 12px rgb(0 0 0/.7)}
+.c-btn-glass-row p{margin:0;text-align:right;font-weight:600;font-size:clamp(1.0625rem,2cqi,1.25rem);line-height:1.4;font-variant-numeric:tabular-nums;text-shadow:0 1px 12px rgb(0 0 0/.7)}
 .c-btn-glass-row time{display:block;font:var(--display-weight) 2rem/1.1 var(--font-display);letter-spacing:-.03em}
 @container (max-width:36rem){.c-btn-glass-row .foot{display:block}.c-btn-glass-row h2{font-size:27cqi;margin-bottom:18px}.c-btn-glass-row p{text-align:left;display:flex;justify-content:space-between;align-items:end}.c-btn-glass-row time{order:1}}
 @media (forced-colors:active){.c-btn-glass-row button{border:2px solid ButtonText;background:ButtonFace}}
@@ -65,6 +65,6 @@ for (const s of document.querySelectorAll('.c-btn-glass-row')) {
   const show = (n) => { i = (n + 3) % 3; sec = 0; T.textContent = '0:00'; imgs.forEach((m, k) => m.classList.toggle('on', k % 3 === i)); $('h2').textContent = PLACES[i][0]; say.textContent = `${PLACES[i][0]}${on ? ', playing' : ''}`; sound(); go(); };
   B[0].onclick = () => show(i - 1); B[2].onclick = () => show(i + 1); B[1].onclick = () => { on = !on; s.classList.toggle('on', on); B[1].ariaLabel = on ? 'Pause' : 'Play'; say.textContent = on ? `${PLACES[i][0]}, playing` : 'Paused'; sound(); go(); };
   B.forEach((b, k) => { b.addEventListener('pointerdown', () => { down = k; go(); }); b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { down = k; go(); } }); for (const t of ['pointerup', 'pointerleave', 'pointercancel', 'keyup', 'blur']) b.addEventListener(t, () => { down = -1; go(); }); });
-  new ResizeObserver(() => { W = row.clientWidth; H = row.clientHeight; const a = s.getBoundingClientRect(), q = row.getBoundingClientRect(); X = q.left - a.left; Y = q.top - a.top; R = W < 340 ? 52 : W < 420 ? 56 : 74; r = W < 340 ? 40 : W < 420 ? 43 : 54; aim(); at.splice(0, 6, ...to); draw(); }).observe(row); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }).observe(s);
+  const size = new ResizeObserver(() => { W = row.clientWidth; H = row.clientHeight; const a = s.getBoundingClientRect(), q = row.getBoundingClientRect(); X = q.left - a.left; Y = q.top - a.top; R = W < 340 ? 52 : W < 420 ? 56 : 74; r = W < 340 ? 40 : W < 420 ? 43 : 54; aim(); at.splice(0, 6, ...to); draw(); }); size.observe(row); size.observe(s); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }).observe(s);
 }
 </script>

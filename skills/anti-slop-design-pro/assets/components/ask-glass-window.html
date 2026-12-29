@@ -8,7 +8,7 @@ keys: Tab to the button and the flower clears; Enter takes the glass away, Enter
 picture: your own, with one thing in it in a strong colour on something soft
 -->
 <style>
-.c-ask-glass-window{--ax:50%;--ay:70%;--ar:90px;--px:50%;--py:50%;--pr:0px;container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .45 .06 145);color:#fff;font-family:var(--font-body);touch-action:pan-y}
+.c-ask-glass-window{--ax:50%;--ay:70%;--ar:90px;--px:50%;--py:50%;--pr:0px;container-type:inline-size;position:relative;isolation:isolate;overflow:clip;width:100%;aspect-ratio:3/2;min-height:40rem;max-height:60rem;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .45 .06 145);color:#fff;font-family:var(--font-body);touch-action:pan-y}
 .c-ask-glass-window>:is(img,canvas){position:absolute;left:0;top:0;width:100%;height:100%;z-index:-2;object-fit:cover;user-select:none;-webkit-user-select:none;pointer-events:none}
 .c-ask-glass-window>canvas{-webkit-mask:radial-gradient(ellipse calc(var(--ar)*1.5) var(--ar) at var(--ax) var(--ay),#0000 62%,#000),radial-gradient(circle var(--pr) at var(--px) var(--py),#0000 45%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(ellipse calc(var(--ar)*1.5) var(--ar) at var(--ax) var(--ay),#0000 62%,#000),radial-gradient(circle var(--pr) at var(--px) var(--py),#0000 45%,#000);mask-composite:intersect}
 .c-ask-glass-window::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(75% 90% at 0 100%,rgb(0 0 0/.5),#0000 75%),linear-gradient(rgb(255 255 255/.12),#0000 20%)}

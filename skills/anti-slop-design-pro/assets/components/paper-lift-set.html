@@ -18,7 +18,7 @@ scene: one window from the upper left; every shadow is worked out from how many 
 .c-paper-lift-set :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .c-paper-lift-set [hidden]{display:none!important}
 .c-paper-lift-set .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.c-paper-lift-set{height:43rem;color:oklch(from var(--accent) .25 .012 70);background:radial-gradient(120% 120% at 8% -10%,#fff,oklch(from var(--accent) .945 .006 80) 60%,oklch(from var(--accent) .9 .009 80));user-select:none;-webkit-user-select:none}
+.c-paper-lift-set{height:45rem;color:oklch(from var(--accent) .25 .012 70);background:radial-gradient(120% 120% at 8% -10%,#fff,oklch(from var(--accent) .945 .006 80) 60%,oklch(from var(--accent) .9 .009 80));user-select:none;-webkit-user-select:none}
 /* --z is the height above what the shadow falls on, in sheets. Near: small and dark. High: wide and pale. */
 .c-paper-lift-set .s{position:absolute;left:0;top:0;width:var(--w);height:var(--hh);padding:clamp(18px,2.4cqi,26px);display:flex;flex-direction:column;background:linear-gradient(155deg,#fff,oklch(from var(--accent) .985 .004 80));border-radius:26px;corner-shape:var(--corner);cursor:grab;touch-action:none;transition:box-shadow .32s var(--ease-out);box-shadow:inset 1px 1.5px 0 #fff,inset -.5px -.5px 0 rgb(0 0 0/.06),0 0 0 .5px rgb(0 0 0/.035),calc(var(--z)*.6px) calc(var(--z)*1px) calc(1px + var(--z)*1.1px) rgb(60 48 32/calc(.3 - var(--z)*.007)),calc(var(--z)*2px) calc(var(--z)*3.4px) calc(4px + var(--z)*4.4px) rgb(60 48 32/calc(.27 - var(--z)*.005))}
 .c-paper-lift-set .s:active{cursor:grabbing}.c-paper-lift-set .s:focus-visible{outline-offset:3px}

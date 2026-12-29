@@ -5,11 +5,14 @@ use: anything that lives by the day: a lamp, an alarm, a café, sleep, weather; 
 not: a purple blur behind software. This light means something: it is the sky at a time you can turn
 motion: the sun goes where it is dragged and the whole sky changes with it; it opens at the visitor's own hour and stands still
 keys: arrows move the sun by a quarter of an hour, Home is midnight, End is just before the next
+picture: sky-1.webp, for the shade of the clouds only
 scene: the sky; its colours are the subject, so they do not come from the page
 -->
 <style>
 .c-glow{--a:#8fc0ec;--b:#cfe2f2;--c:#f3e6d4;--sun:#fff3d2;--ink:#10243a;--night:0;position:relative;isolation:isolate;container-type:inline-size;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:clamp(40rem,100svh,60rem);padding:clamp(18px,2.4cqi,32px);overflow:clip;color:var(--ink);background:linear-gradient(var(--a),var(--b) 56%,var(--c) 88%);font-family:var(--font-body)}
 .c-glow .air{position:absolute;inset:0;z-index:-2;background:linear-gradient(#0000 60%,rgb(0 0 0/calc(var(--late,0)*.4))),linear-gradient(rgb(0 0 0/calc(var(--shade,0)*.46)),#0000 17%),radial-gradient(circle 62cqi at calc(var(--x)*1%) calc(var(--y)*1%),color-mix(in oklab,var(--sun) 72%,#0000),#0000 70%),radial-gradient(90cqi 30cqi at calc(var(--x)*1%) 104%,color-mix(in oklab,var(--sun) 60%,var(--c)),#0000 74%)}
+/* Real clouds, seen from above. They lend only their light and shade, so they take on whatever colour the hour has. */
+.c-glow .clouds{position:absolute;inset:36% 0 0;z-index:-2;background:url(pictures/sky-1.webp) 50% 78%/cover;mix-blend-mode:hard-light;filter:grayscale(1) contrast(1.05) brightness(1.3);opacity:calc(.62 - var(--night)*.3);--m:linear-gradient(#0000,#000 34%,rgb(0 0 0/.62) 56%,rgb(0 0 0/.26) 88%);-webkit-mask:var(--m);mask:var(--m)}
 /* A little unevenness, so that a slow change of colour does not show steps */
 .c-glow .air::after{content:"";position:absolute;inset:0;opacity:.2;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 .9 0 0 0 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 .c-glow .stars{position:absolute;inset:0 0 34%;z-index:-2;opacity:var(--night);fill:#fff;width:100%;height:66%}
@@ -29,7 +32,7 @@ scene: the sky; its colours are the subject, so they do not come from the page
 @container (max-width:40rem){.c-glow .foot{display:grid;gap:16px;align-items:stretch}.c-glow .foot p{max-width:none}.c-glow h1{font-size:16cqi}}
 </style>
 <section class="c-glow" aria-label="Light by the hour">
-  <div class="air"></div><svg class="stars" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke"/></svg>
+  <div class="air"></div><div class="clouds"></div><svg class="stars" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke"/></svg>
   <header><b>Halfpast</b><a href="#/lamps">All lamps</a></header>
   <button class="sun" type="button" role="slider" aria-label="Hour of the day" aria-valuemin="0" aria-valuemax="1425"><output></output></button>
   <div class="words"><h1></h1></div><div class="foot"><p></p><a href="#/lamp">Bring it indoors</a></div>

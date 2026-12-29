@@ -8,7 +8,7 @@ keys: Tab reaches every link and brings the bar back; Escape closes the rest of 
 picture: your own, wide; quiet at the bottom left, where the words are
 -->
 <style>
-.c-site{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge);height:38rem;overscroll-behavior:contain}
+.c-site{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge);width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overscroll-behavior:contain}
 .c-site :target,.c-site h2{scroll-margin-top:8rem}
 .c-site :is(ul,ol){list-style:none;margin:0;padding:0}
 .c-site .hold{position:sticky;top:0;height:0;z-index:2}
@@ -46,8 +46,9 @@ picture: your own, wide; quiet at the bottom left, where the words are
 .c-site .week{display:grid;gap:22px;padding:clamp(24px,4cqi,44px) clamp(20px,4cqi,44px) clamp(24px,3cqi,36px)}
 .c-site .week li{display:grid;gap:4px}.c-site .week b{font-weight:600;letter-spacing:-.01em}
 .c-site .week span{min-width:0;padding:11px 14px;border-radius:min(var(--radius-control),14px);background:var(--well);font-size:.9375rem;font-weight:500;line-height:1.25}
+.c-site .week span{display:flex;justify-content:space-between;gap:0 12px;font-variant-numeric:tabular-nums}.c-site .week i{font-style:normal;font-weight:600}
 .c-site .week .k1{background:color-mix(in oklab,var(--accent) 30%,var(--surface))}.c-site .week .k2{background:color-mix(in oklab,var(--color-2,var(--ink)) 34%,var(--surface))}
-@container (min-width:46rem){.c-site .week{gap:4px}.c-site .week li{grid-template-columns:7rem repeat(29,minmax(0,1fr))}.c-site .week b{align-self:center}.c-site .week span{grid-column:var(--at,auto)/span var(--n)}}
+@container (min-width:46rem){.c-site .week{gap:4px}.c-site .week li{grid-template-columns:7rem repeat(29,minmax(0,1fr))}.c-site .week b{align-self:center}.c-site .week span{display:block;padding:10px 12px}.c-site .week i{display:block}.c-site .week span{grid-column:var(--at,auto)/span var(--n)}}
 @media (prefers-reduced-motion:reduce){.c-site :is(header.settle,.go,.rest,.rest.open,.bar button::after){transition:none}}
 /* A very long word breaks and stays in its box */
 .c-site header .name{min-width:6rem;overflow-wrap:anywhere}
@@ -73,12 +74,12 @@ picture: your own, wide; quiet at the bottom left, where the words are
     <div class="top"><img src="pictures/place-3.webp" alt="A round turquoise lake in a pine forest, seen from above"><h2>Swim times</h2>
     <p data-fact>The gate opens at half past six on weekdays. Lanes run first, then everyone, then lessons.</p></div>
     <ul class="week">
-      <li><b>Monday</b><span class="k1" style="--n:5">Lanes 6:30 to 9</span><span style="--n:14">Everyone 9 to 4</span><span class="k2" style="--n:4">Lessons 4 to 6</span><span style="--n:6">Everyone 6 to 9</span></li>
-      <li><b>Tuesday</b><span class="k1" style="--n:5">Lanes 6:30 to 9</span><span style="--n:20">Everyone 9 to 7</span><span class="k2" style="--n:4">Adult lessons 7 to 9</span></li>
-      <li><b>Wednesday</b><span class="k1" style="--n:11">Lanes 6:30 to noon</span><span style="--n:8">Everyone noon to 4</span><span class="k2" style="--n:4">Lessons 4 to 6</span><span style="--n:6">Everyone 6 to 9</span></li>
-      <li><b>Thursday</b><span class="k1" style="--n:5">Lanes 6:30 to 9</span><span style="--n:14">Everyone 9 to 4</span><span class="k2" style="--n:4">Lessons 4 to 6</span><span style="--n:6">Everyone 6 to 9</span></li>
-      <li><b>Friday</b><span class="k1" style="--n:5">Lanes 6:30 to 9</span><span style="--n:24">Everyone 9 to 9</span></li>
-      <li><b>Saturday</b><span class="k1" style="--n:4;--at:5">Lanes 8 to 10</span><span class="k2" style="--n:4">Lessons 10 to noon</span><span style="--n:10">Everyone noon to 5</span></li>
+      <li><b>Monday</b><span class="k1" style="--n:5"><i>Lanes</i> 6:30 to 9</span><span style="--n:14"><i>Everyone</i> 9 to 4</span><span class="k2" style="--n:4"><i>Lessons</i> 4 to 6</span><span style="--n:6"><i>Everyone</i> 6 to 9</span></li>
+      <li><b>Tuesday</b><span class="k1" style="--n:5"><i>Lanes</i> 6:30 to 9</span><span style="--n:20"><i>Everyone</i> 9 to 7</span><span class="k2" style="--n:4"><i>Adults</i> 7 to 9</span></li>
+      <li><b>Wednesday</b><span class="k1" style="--n:11"><i>Lanes</i> 6:30 to noon</span><span style="--n:8"><i>Everyone</i> noon to 4</span><span class="k2" style="--n:4"><i>Lessons</i> 4 to 6</span><span style="--n:6"><i>Everyone</i> 6 to 9</span></li>
+      <li><b>Thursday</b><span class="k1" style="--n:5"><i>Lanes</i> 6:30 to 9</span><span style="--n:14"><i>Everyone</i> 9 to 4</span><span class="k2" style="--n:4"><i>Lessons</i> 4 to 6</span><span style="--n:6"><i>Everyone</i> 6 to 9</span></li>
+      <li><b>Friday</b><span class="k1" style="--n:5"><i>Lanes</i> 6:30 to 9</span><span style="--n:24"><i>Everyone</i> 9 to 9</span></li>
+      <li><b>Saturday</b><span class="k1" style="--n:4;--at:5"><i>Lanes</i> 8 to 10</span><span class="k2" style="--n:4"><i>Lessons</i> 10 to noon</span><span style="--n:10"><i>Everyone</i> noon to 5</span></li>
     </ul>
     <div class="text"><p>The last entry is forty minutes before closing. If a lane is full you can wait at the side, and most people wait less than ten minutes.</p>
     <p>On school holidays the lessons stop and everyone can swim all day. The changing rooms have twelve family cubicles.</p></div>

@@ -8,12 +8,12 @@ keys: one link; the light needs no key
 scene: white paper, one light
 -->
 <style>
-.c-hero-quiet-type{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-quiet-type{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:clamp(43rem,100svh,60rem);font:550 1.0625rem/1.42 var(--font-body)}
 .c-hero-quiet-type :is(h2,h3){margin:0;font:var(--display-weight) 1em/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-hero-quiet-type p{margin:0}.c-hero-quiet-type [hidden]{display:none!important}
 .c-hero-quiet-type :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .c-hero-quiet-type header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
 .c-hero-quiet-type nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-quiet-type header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-quiet-type nav a:nth-child(n+3){display:none}}
-.c-hero-quiet-type{height:46rem;color:oklch(from var(--accent) .33 .02 70);background:oklch(from var(--accent) .945 .008 80);touch-action:pan-y}
+.c-hero-quiet-type{height:clamp(45rem,100svh,62rem);color:oklch(from var(--accent) .33 .02 70);background:oklch(from var(--accent) .945 .008 80);touch-action:pan-y}
 /* the pool of light on the sheet, and the sheet's own tooth */
 .c-hero-quiet-type::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(72cqi 46rem at calc(var(--lx,.2)*100%) calc(var(--ly,.1)*100%),#fff,oklch(from var(--accent) .955 .01 80/.6) 46%,#0000 78%),linear-gradient(oklch(from var(--accent) .93 .01 80),oklch(from var(--accent) .87 .014 75))}
 .c-hero-quiet-type .tooth{position:absolute;inset:0;z-index:-1;width:100%;height:100%;opacity:.5;mix-blend-mode:multiply;pointer-events:none}

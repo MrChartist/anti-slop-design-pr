@@ -10,9 +10,9 @@ picture: two of one place from one spot, the same size; here one photograph is g
 -->
 <style>
 .c-media-stereo{--x:58;--rod:clamp(46px,6cqi,64px);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:#fff;background:#000;touch-action:pan-y;cursor:ew-resize}
-.c-media-stereo::before{content:"";display:block;height:34rem}
+.c-media-stereo::before{content:"";display:block;height:36rem}
 .c-media-stereo .scene{position:absolute;inset:0;overflow:hidden}
-.c-media-stereo .place{position:absolute;left:50%;top:50%;width:max(100cqi,51rem);aspect-ratio:3/2;transform:translate(-50%,-50%)}
+.c-media-stereo .place{position:absolute;left:50%;top:50%;width:max(100cqi,55rem);aspect-ratio:3/2;transform:translate(-50%,-50%)}
 .c-media-stereo img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .c-media-stereo .eve{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 0 calc(var(--x)*1%))}
 .c-media-stereo .eve img{filter:brightness(.5) saturate(.75) contrast(1.12)}
@@ -20,7 +20,7 @@ picture: two of one place from one spot, the same size; here one photograph is g
 /* the lamp and the windows, at their places in the photograph */
 .c-media-stereo .eve .place::after{content:"";position:absolute;z-index:2;inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse .8% 2.2% at 68.4% 38.6%,oklch(from var(--accent) .98 .06 90),oklch(from var(--accent) .85 .15 75) 60%,#0000),radial-gradient(circle at 68.4% 39%,oklch(from var(--accent) .74 .14 65/.75),oklch(from var(--accent) .6 .14 55/.28) 9%,#0000 27%),radial-gradient(ellipse 22% 13% at 62% 84%,oklch(from var(--accent) .7 .13 65/.4),#0000),linear-gradient(oklch(from var(--accent) .82 .13 78),oklch(from var(--accent) .68 .14 65)) 16.1% 6.500%/3.4% 17% no-repeat,linear-gradient(oklch(from var(--accent) .78 .13 72),oklch(from var(--accent) .62 .14 62)) 36% 53%/1% 9% no-repeat}
 .c-media-stereo .rod{position:absolute;z-index:2;top:-8px;bottom:-8px;left:calc(var(--x)*1%);width:var(--rod);margin-left:calc(var(--rod)/-2);border-radius:99px;overflow:hidden;outline:0;box-shadow:0 0 1px 1px rgb(0 0 0/.35),14px 0 26px -4px rgb(0 0 0/.55),-6px 0 14px -6px rgb(0 0 0/.4)}
-.c-media-stereo .rod .scene{inset:8px auto;width:100cqi;height:34rem;left:calc(var(--rod)/2 - var(--x)*1cqi);transform-origin:calc(var(--x)*1%) 50%;transform:scaleX(-.42)}
+.c-media-stereo .rod .scene{inset:8px auto;width:100cqi;height:36rem;left:calc(var(--rod)/2 - var(--x)*1cqi);transform-origin:calc(var(--x)*1%) 50%;transform:scaleX(-.42)}
 .c-media-stereo .rod::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgb(0 0 0/.6),rgb(255 255 255/.55) 9%,rgb(255 255 255/.06) 20%,#0000 34%,rgb(255 255 255/.75) 40%,rgb(255 255 255/.12) 47%,#0000 62% 78%,rgb(255 255 255/.32) 90%,rgb(0 0 0/.62));box-shadow:inset 0 0 0 .5px rgb(255 255 255/.5)}
 .c-media-stereo:has(.rod:focus-visible)::after{content:"";position:absolute;z-index:3;inset:7px;border:3px solid #fff;border-radius:calc(var(--r-l) - 7px);corner-shape:var(--corner);pointer-events:none}
 .c-media-stereo h2,.c-media-stereo .hour{position:absolute;z-index:3;margin:0;pointer-events:none;font:var(--display-weight) clamp(2.6rem,7cqi,5rem)/.94 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 34px rgb(0 0 0/.55)}
@@ -31,7 +31,7 @@ picture: two of one place from one spot, the same size; here one photograph is g
 .c-media-stereo p{position:absolute;left:clamp(20px,4.2cqi,46px);bottom:2.2rem;z-index:3;margin:0;pointer-events:none;font-weight:560;text-shadow:0 1px 12px #000}
 .c-media-stereo .tilt{all:unset;box-sizing:border-box;position:absolute;z-index:3;right:18px;bottom:1.4rem;min-height:48px;padding:0 20px;display:grid;place-items:center;border-radius:99px;font-weight:600;cursor:pointer;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 .c-media-stereo .tilt[hidden]{display:none}.c-media-stereo .tilt[aria-pressed=true]{background:#fff;color:#000}.c-media-stereo .tilt:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@container (max-width:40rem){.c-media-stereo h2{bottom:5.6rem}.c-media-stereo .place{translate:-13% 0}}
+@container (max-width:40rem){.c-media-stereo h2{bottom:5.6rem}.c-media-stereo .place{translate:-8% 0}}
 @media (forced-colors:active){.c-media-stereo .rod{outline:2px solid Highlight}}
 @media (prefers-reduced-motion:reduce){.c-media-stereo *{transition:none!important}}
 </style>

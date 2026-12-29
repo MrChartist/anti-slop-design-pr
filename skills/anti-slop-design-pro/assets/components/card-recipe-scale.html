@@ -9,11 +9,11 @@ picture: the food itself, close, with a calm dark side for the words
 -->
 <style>
 .c-card-recipe-scale{container-type:inline-size;font-family:var(--font-body);color:#fff}
-.c-card-recipe-scale .k{position:relative;isolation:isolate;overflow:hidden;height:42rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
+.c-card-recipe-scale .k{position:relative;isolation:isolate;overflow:hidden;height:clamp(42rem,66.8cqi,60rem);border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
 .c-card-recipe-scale img{position:absolute;inset:0 0 0 auto;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-2;scale:1.12;transform-origin:20% 90%}
 .c-card-recipe-scale .k::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(0 0 0/.86),rgb(0 0 0/.62) 34%,rgb(0 0 0/.04) 62%),linear-gradient(#0000 68%,rgb(0 0 0/.6))}
 .c-card-recipe-scale .l{position:absolute;left:clamp(24px,4.4cqi,50px);top:clamp(24px,4cqi,44px);bottom:150px;width:46%;display:grid;grid-template-rows:auto 1fr;align-items:end}
-.c-card-recipe-scale h2{margin:0;font:var(--display-weight) clamp(1.9rem,3.6cqi,2.6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-card-recipe-scale h2 small{display:block;margin-top:10px;font:500 1.0625rem/1.4 var(--font-body);letter-spacing:0}
+.c-card-recipe-scale h2{margin:0;font:var(--display-weight) clamp(2rem,4.6cqi,4rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-card-recipe-scale h2 small{display:block;margin-top:10px;font:500 1.0625rem/1.4 var(--font-body);letter-spacing:0}
 .c-card-recipe-scale ul{list-style:none;margin:0;padding:0}.c-card-recipe-scale li{display:grid;grid-template-columns:4.1ch minmax(0,1fr);align-items:baseline;column-gap:.35em;padding:3px 0;font-size:clamp(1.5rem,3.3cqi,2.2rem);font-weight:500;letter-spacing:-.03em;line-height:1.28}
 .c-card-recipe-scale li b{position:relative;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;overflow:hidden;color:oklch(from var(--accent) .9 .17 118)}.c-card-recipe-scale li b.r{animation:c-card-recipe-scale-r .3s var(--ease-out)}@keyframes c-card-recipe-scale-r{from{translate:0 .5em;opacity:0}}
 .c-card-recipe-scale .foot{position:absolute;inset:auto clamp(16px,2.6cqi,28px) clamp(16px,2.6cqi,28px);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 24px;padding:14px 16px 14px 26px;border-radius:min(calc(var(--r-l)*.8),54px);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}

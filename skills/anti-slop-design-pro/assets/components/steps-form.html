@@ -80,6 +80,8 @@ picture: place-17.webp, the whole ground, with the form on frosted glass over it
 @media (forced-colors:active){.c-steps :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 .c-steps header p{color:var(--ink)}
 .c-steps .card{background:linear-gradient(color-mix(in oklab,var(--ground) 30%,transparent),#0000 40%),var(--frost)}
+.c-steps h2{font-size:clamp(1.9rem,6cqi,2.7rem);letter-spacing:-.045em}.c-steps header p{font-size:1.0625rem}.c-steps .opts small,.c-steps .bar p,.c-steps .err{font-size:1rem}.c-steps .opts label{min-height:62px}.c-steps .next{font-size:1.0625rem}
+@container (min-width:52rem){.c-steps::before{content:"";grid-area:1/1;height:calc(clamp(41rem,66.7cqi,74rem) - 7rem)}.c-steps .card{grid-area:1/1;align-self:center;width:min(100%,38rem);padding:12px}.c-steps .opts label{min-height:72px;font-size:1.0625rem}}
 </style>
 <div class="c-steps"><img class="bg" src="pictures/place-17.webp" alt="A road winding away through the hills"><form class="card" novalidate>
   <header><div><h2>Book a repair</h2><p>Three answers, then look it over.</p></div></header>

@@ -9,7 +9,7 @@ picture: your own, wide, for the page; one small one for each group in the panel
 -->
 <style>
 @property --c-big-h{syntax:"<length>";inherits:true;initial-value:0px}
-.c-big{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge);overflow:hidden;height:40rem;background:#000}
+.c-big{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge);overflow:hidden;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));background:#000}
 .c-big :is(ul,ol){list-style:none;margin:0;padding:0}
 /* The frost is on ::before: the panels hang from the bar and must not be blurred with it. */
 .c-big nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:clamp(10px,1.6cqi,18px);padding:7px 10px 7px 22px;transition:--c-big-h var(--t-panel) var(--ease-out)}
@@ -40,7 +40,7 @@ picture: your own, wide, for the page; one small one for each group in the panel
 .c-big .year li a{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;height:100%;min-height:80px;padding:12px 16px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);line-height:1.25}
 .c-big .year small{font-size:.9375rem;font-weight:500;letter-spacing:0;color:var(--muted)}.c-big .year .now a{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}.c-big .year .now small{color:inherit}
 .c-big .page{position:absolute;inset:0;z-index:0;display:grid;align-content:end;padding:clamp(22px,4cqi,44px);color:#fff}.c-big .page img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}.c-big .page::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.74))}
-.c-big .page>:not(img){position:relative;z-index:1;margin:0}.c-big .page p{margin-top:14px;max-width:42ch;font-size:1.0625rem;font-weight:500;text-wrap:pretty}
+.c-big .page>:not(img){position:relative;z-index:1;margin:0}.c-big .page p{margin-top:14px;max-width:40ch;font-size:1.0625rem;font-weight:500;text-wrap:pretty}
 .c-big h2{max-width:10ch;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:clamp(3rem,10.5cqi,7rem);line-height:.94;text-wrap:balance}
 @container (max-width:43.99rem){.c-big nav{padding:6px 8px 7px 8px}.c-big nav::before{border-radius:min(var(--radius-plate),30px)}.c-big .name{padding-left:12px;width:100%}.c-big .top{width:100%;justify-content:space-between}}
 @container (min-width:44rem){.c-big .top>li>:is(a,button){min-height:48px;padding:0 17px}

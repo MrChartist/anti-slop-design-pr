@@ -11,13 +11,13 @@ picture: a cut-out with soft light and clear relief
 <style>
 .c-card-museum{--a:-.5;--w:oklch(from var(--accent) .96 .045 80);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:#fff;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;
   background:radial-gradient(27rem 24rem at calc(50% - var(--a)*15rem) 44%,oklch(from var(--accent) .4 .035 70),#0000),linear-gradient(oklch(from var(--accent) .17 .018 60) 78%,oklch(from var(--accent) .09 .012 60) 78.2%,oklch(from var(--accent) .15 .018 60))}
-.c-card-museum::before{content:"";display:block;height:39rem}
+.c-card-museum::before{content:"";display:block;height:clamp(39rem,66.8cqi,60rem)}
 .c-card-museum .rail{position:absolute;inset:1.5rem 12% auto;height:4px;border-radius:4px;background:linear-gradient(rgb(255 255 255/.32),rgb(255 255 255/.08))}
 .c-card-museum .lamp{all:unset;position:absolute;left:calc(50% + var(--a)*50%);top:-12px;width:60px;height:62px;margin-left:-30px;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
 .c-card-museum .lamp:active{cursor:grabbing}
 .c-card-museum .lamp svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 14px;rotate:calc(var(--a)*50deg)}
-.c-card-museum .beam{position:absolute;left:calc(12% + (1 + var(--a))*38%);top:3.4rem;width:26rem;height:34rem;margin-left:-13rem;transform-origin:50% 0;rotate:calc(var(--a)*50deg);background:linear-gradient(oklch(from var(--w) l c h/.42),oklch(from var(--w) l c h/.05) 62%,#0000);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);filter:blur(13px);mix-blend-mode:screen;pointer-events:none}
-.c-card-museum .thing{position:absolute;left:50%;bottom:10.4rem;height:23.4rem;aspect-ratio:300/482;translate:-50% 0;pointer-events:none;perspective:60rem}
+.c-card-museum .beam{position:absolute;left:calc(12% + (1 + var(--a))*38%);top:3.4rem;width:26rem;height:calc(100% - 5rem);margin-left:-13rem;transform-origin:50% 0;rotate:calc(var(--a)*50deg);background:linear-gradient(oklch(from var(--w) l c h/.42),oklch(from var(--w) l c h/.05) 62%,#0000);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);filter:blur(13px);mix-blend-mode:screen;pointer-events:none}
+.c-card-museum .thing{position:absolute;left:50%;bottom:10.4rem;height:calc(100% - 15.6rem);aspect-ratio:300/482;translate:-50% 0;pointer-events:none;perspective:60rem}
 .c-card-museum .thing>div{position:absolute;inset:0;transform:rotateY(calc(var(--a)*-15deg))}
 .c-card-museum .thing img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
 .c-card-museum .cast{filter:brightness(0) blur(15px);opacity:.75;transform:translate(calc(var(--a)*-13rem),.6rem) scale(1.16) skewX(calc(var(--a)*9deg))}

@@ -9,12 +9,12 @@ picture: the light is one photograph, enlarged and blurred, so any cover works
 -->
 <style>
 .c-media-lyrics{container-type:inline-size;font-family:var(--font-body);color:#fff}
-.c-media-lyrics .k{position:relative;isolation:isolate;overflow:hidden;height:min(44rem,max(38rem,64cqi));border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
-.c-media-lyrics .g{position:absolute;inset:-40%;z-index:-1;overflow:hidden}
-.c-media-lyrics .g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(44px) saturate(2.4) brightness(.62) contrast(1.15)}
-.c-media-lyrics .g img+img{inset:18% -10% -20% 24%;opacity:.7;-webkit-mask-image:radial-gradient(closest-side,#000 30%,#0000);mask-image:radial-gradient(closest-side,#000 30%,#0000)}
-.c-media-lyrics .g img{animation:c-media-lyrics-a 46s linear infinite paused}.c-media-lyrics .g img+img{animation:c-media-lyrics-b 31s ease-in-out infinite alternate paused}.c-media-lyrics .on .g img{animation-play-state:running}
-@keyframes c-media-lyrics-a{to{transform:rotate(360deg)}}@keyframes c-media-lyrics-b{to{transform:translate(-34%,-22%) scale(1.3)}}
+.c-media-lyrics .k{position:relative;isolation:isolate;overflow:hidden;height:45rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
+.c-media-lyrics .g{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.c-media-lyrics .g::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgb(0 0 0/.5),rgb(0 0 0/.12) 78%),linear-gradient(#0000 55%,rgb(0 0 0/.5))}
+.c-media-lyrics .g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%;scale:1.05;filter:blur(2px) saturate(1.35) brightness(.86)}
+.c-media-lyrics .g img{animation:c-media-lyrics-a 46s ease-in-out infinite alternate paused}.c-media-lyrics .on .g img{animation-play-state:running}
+@keyframes c-media-lyrics-a{to{transform:translate(-3%,-2%) scale(1.14)}}
 .c-media-lyrics .l{position:absolute;inset:0 0 8rem;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:none;margin:0;padding:12rem clamp(22px,5cqi,64px) 16rem;list-style:none;-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 calc(100% - 7rem),#0000);mask-image:linear-gradient(#0000,#000 14%,#000 calc(100% - 7rem),#0000)}
 .c-media-lyrics .l::-webkit-scrollbar{display:none}
 .c-media-lyrics .l button{all:unset;box-sizing:border-box;display:block;width:100%;padding:.13em 0 .15em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font:var(--display-weight) clamp(2.625rem,8.4cqi,5.75rem)/1 var(--font-display);letter-spacing:-.045em;font-stretch:var(--display-stretch);text-wrap:balance;transform-origin:0 50%;opacity:var(--o,.5);filter:blur(var(--b,0px));scale:.94;transition:opacity .5s var(--ease-out),filter .5s var(--ease-out),scale .6s var(--spring)}
@@ -27,7 +27,7 @@ picture: the light is one photograph, enlarged and blurred, so any cover works
 .c-media-lyrics .bar{position:absolute;left:clamp(12px,2.4cqi,24px);right:clamp(12px,2.4cqi,24px);bottom:clamp(12px,2.4cqi,24px);display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:0 20px;padding:10px 26px 10px 10px;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 .c-media-lyrics .play{all:unset;display:grid;place-items:center;width:64px;height:64px;border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.86));box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 12px 22px -8px rgb(0 0 0/.5);transition:scale .35s var(--spring)}.c-media-lyrics .play:active{scale:.94}.c-media-lyrics .play:focus-visible,.c-media-lyrics .back:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .c-media-lyrics svg{width:28px;height:28px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
-.c-media-lyrics p{margin:0;font-weight:600;font-size:var(--text-2);line-height:1.3}.c-media-lyrics small{display:block;font-size:var(--text-1);font-weight:500;color:rgb(255 255 255/.86)}
+.c-media-lyrics p{margin:0;font-weight:600;font-size:var(--text-2);line-height:1.3}.c-media-lyrics small{display:block;font-size:.9375rem;font-weight:500;color:rgb(255 255 255/.9)}
 .c-media-lyrics .t{position:relative;height:44px}.c-media-lyrics .t i{position:absolute;inset:19px 0;border-radius:99px;overflow:hidden;background:rgb(255 255 255/.28);transition:inset .3s var(--spring)}.c-media-lyrics .t i::before{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(var(--t,0));transform-origin:0 50%}.c-media-lyrics .t:hover i{inset:17px 0}
 .c-media-lyrics .t input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;touch-action:pan-y}.c-media-lyrics .t:has(:focus-visible){outline:3px solid #fff;outline-offset:2px;border-radius:14px}
 .c-media-lyrics .n{font-variant-numeric:tabular-nums}
@@ -37,7 +37,7 @@ picture: the light is one photograph, enlarged and blurred, so any cover works
 @media (prefers-reduced-motion:reduce){.c-media-lyrics :is(button,.l button span,.t i,.back){transition:none}.c-media-lyrics .g img{animation:none!important}}
 </style>
 <section class="c-media-lyrics" aria-label="Nine Lights, the words"><div class="k">
-  <div class="g" aria-hidden="true"><img src="pictures/place-11.webp" alt=""><img src="pictures/place-11.webp" alt=""></div>
+  <div class="g" aria-hidden="true"><img src="pictures/place-26.webp" alt=""></div>
   <ol class="l"></ol>
   <button class="back" type="button">Back to the singing</button>
   <div class="bar"><button class="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5v14L19 12z"/></svg></button><p>Nine Lights<small>A song made for this page</small></p><label class="t"><i></i><input type="range" min="0" max="48" step="1" value="0" aria-label="Place in the song"></label><p class="n">0:00</p></div>

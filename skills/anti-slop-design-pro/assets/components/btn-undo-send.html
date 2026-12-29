@@ -7,7 +7,7 @@ motion: the letter slides into its envelope, 420ms; a line of light runs out rou
 keys: Enter sends, Enter again takes it back; the seconds are read out at the start and near the end
 -->
 <style>
-.c-btn-undo-send{--desk:oklch(from var(--accent) .33 .065 165);--paper:oklch(from var(--accent) .96 .02 85);--env:oklch(from var(--accent) .86 .05 75);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:30rem;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:radial-gradient(80% 80% at 50% -10%,oklch(from var(--desk) calc(l + .16) c h),#0000 80%),var(--desk);font-family:var(--font-body)}
+.c-btn-undo-send{--desk:oklch(from var(--accent) .33 .065 165);--paper:oklch(from var(--accent) .96 .02 85);--env:oklch(from var(--accent) .86 .05 75);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:28rem;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:radial-gradient(80% 80% at 50% -10%,oklch(from var(--desk) calc(l + .16) c h),#0000 80%),var(--desk);font-family:var(--font-body)}
 .c-btn-undo-send h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .c-btn-undo-send .post{position:absolute;left:50%;top:8.1rem;width:min(23rem,88cqi);height:10.8rem;translate:-50% 0;perspective:900px;filter:drop-shadow(0 2px 2px rgb(0 0 0/.3)) drop-shadow(0 26px 24px rgb(0 0 0/.42))}
 .c-btn-undo-send .post>*{position:absolute;inset:0}
@@ -34,7 +34,7 @@ keys: Enter sends, Enter again takes it back; the seconds are read out at the st
 @media (prefers-reduced-motion:reduce){.c-btn-undo-send *{transition:none!important}}
 </style>
 <section class="c-btn-undo-send" aria-labelledby="btn-undo-send-h"><h2 id="btn-undo-send-h">Your letter to Ada</h2>
-  <div class="post"><div class="in"></div><div class="flap"></div><div class="letter"><b>Dear Ada,</b>the blue house is for sale again. Come before I do something foolish.</div><div class="front"></div></div>
+  <div class="post"><div class="in"></div><div class="flap"></div><div class="letter"><b>Dear Ada,</b>the blue house is for sale again. Come and see it.</div><div class="front"></div></div>
   <div class="foot"><button type="button"><svg aria-hidden="true"><rect class="wait-on"/><rect class="run" pathLength="1"/></svg><span>Send it to Ada</span></button><p role="status">Eight seconds to change your mind.</p></div>
 </section>
 <script type="module" async>

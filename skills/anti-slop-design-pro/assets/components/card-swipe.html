@@ -9,13 +9,13 @@ picture: one tall crop for each
 -->
 <style>
 .c-card-swipe{--m:0;--a:max(var(--m),-1*var(--m));--f:oklch(from var(--accent) .44 .19 264);container-type:inline-size;font-family:var(--font-body);color:#fff}
-.c-card-swipe .s{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:1fr auto;align-items:center;justify-items:center;gap:20px 0;height:43rem;box-sizing:border-box;padding:clamp(26px,3.6cqi,40px) clamp(16px,3cqi,36px) 26px;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(60% 80% at calc(50% + var(--m)*42%) 40%,oklch(from var(--f) calc(l + .13 + var(--m)*.05) c h),#0000 78%),var(--f)}
+.c-card-swipe .s{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:1fr auto;align-items:center;justify-items:center;gap:42px 0;height:clamp(43rem,66.8cqi,60rem);box-sizing:border-box;padding:clamp(26px,3.6cqi,40px) clamp(16px,3cqi,36px) 26px;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(60% 80% at calc(50% + var(--m)*42%) 40%,oklch(from var(--f) calc(l + .13 + var(--m)*.05) c h),#0000 78%),var(--f)}
 .c-card-swipe button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .c-card-swipe button:focus-visible,.c-card-swipe .deck:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:20px}.c-card-swipe .deck:focus-visible{border-radius:min(calc(var(--r-l)*.8),52px)}
 /* The two answers are the buttons, and they are as large as the question. */
 .c-card-swipe .big{position:relative;z-index:3;padding:.1em .12em .16em;font:var(--display-weight) clamp(4rem,12.6cqi,8.25rem)/.9 var(--font-display);letter-spacing:-.06em;font-stretch:var(--display-stretch);text-shadow:0 .02em .3em rgb(0 0 0/calc(var(--w)*.4));color:rgb(255 255 255/calc(.64 + var(--w)*.36));transition:color .2s}
 .c-card-swipe .pass{--w:max(0,-1*var(--m));translate:calc(var(--w)*46%) 0}.c-card-swipe .keep{--w:max(0,var(--m));translate:calc(var(--w)*-46%) 0}
-.c-card-swipe .deck{position:relative;z-index:2;width:clamp(19rem,34cqi,22rem);height:100%;max-height:35rem;outline:0}
+.c-card-swipe .deck{position:relative;z-index:2;width:clamp(19rem,36cqi,31rem);height:100%;outline:0}
 .c-card-swipe .card{position:absolute;inset:0;overflow:hidden;border-radius:min(calc(var(--r-l)*.8),52px);corner-shape:var(--corner);background:#000;box-shadow:0 2px 4px rgb(0 0 0/.2),0 44px 60px -26px rgb(0 0 0/.7);transform:translateY(calc(var(--n)*36px)) scale(calc(1 - var(--n)*.07));opacity:calc(2 - var(--n));transition:transform .42s var(--spring),opacity .3s;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .c-card-swipe .card.held{transition:none;cursor:grabbing}
 .c-card-swipe .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50%) 50%;pointer-events:none;transition:scale .6s var(--ease-out)}.c-card-swipe .card.up img{scale:1.12}

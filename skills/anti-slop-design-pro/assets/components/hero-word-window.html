@@ -8,7 +8,7 @@ keys: one field for your own word, a button that holds the picture, one action
 picture: city-1.webp; anything with lights and strong colour
 -->
 <style>
-.c-hero-word-window{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-word-window{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:clamp(43rem,100svh,60rem);font:550 1.0625rem/1.42 var(--font-body)}
 .c-hero-word-window :is(h2,h3){margin:0;font:var(--display-weight) 1em/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-hero-word-window p{margin:0}.c-hero-word-window [hidden]{display:none!important}
 .c-hero-word-window :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .c-hero-word-window header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
@@ -19,7 +19,7 @@ picture: city-1.webp; anything with lights and strong colour
 .c-hero-word-window .far{position:absolute;inset:0;z-index:-2;overflow:hidden}.c-hero-word-window .far img{position:absolute;inset:-9%;width:118%;height:118%;object-fit:cover;object-position:50% 62%;filter:blur(20px) saturate(1.75) brightness(1.5);transform:translate(calc(var(--x)*2.4%),calc(var(--y)*2.4%))}
 /* the skin of the frosted pane: a milky light from above and a fine grain */
 .c-hero-word-window .far::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% -10%,rgb(255 255 255/.42),#0000),linear-gradient(rgb(255 255 255/.4),rgb(255 255 255/.24))}
-.c-hero-word-window h2{position:absolute;inset:0;z-index:-1;font-size:var(--f,18rem);line-height:1}
+.c-hero-word-window h2{position:absolute;text-align:center;inset:0;z-index:-1;font-size:var(--f,18rem);line-height:1}
 .c-hero-word-window h2 span{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:3.2rem;font-weight:700;letter-spacing:-.04em;white-space:nowrap;user-select:none}
 .c-hero-word-window h2 :is(.pic,.rim){color:#0000;-webkit-text-fill-color:#0000;-webkit-background-clip:text;background-clip:text;background-size:auto 118%;background-repeat:no-repeat;background-position:calc(50% + var(--x)*12%) calc(62% + var(--y)*24%)}
 .c-hero-word-window h2 .rim{-webkit-text-stroke:.036em #0000;background-size:auto 156%;filter:brightness(2.1) saturate(1.5)}

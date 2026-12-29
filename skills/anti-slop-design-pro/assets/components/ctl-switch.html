@@ -10,23 +10,26 @@ picture: anything that can be lit; the glass ones only make sense lying on it
 <style>
 /* The water takes its blue from the animal, not from the page. */
 .c-ctl-switch{--deep:oklch(from var(--accent) .17 .055 258);--water:oklch(from var(--accent) .56 .135 252);container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
-.c-ctl-switch .all{display:grid;gap:clamp(12px,2cqi,20px)}
-@container (min-width:48rem){.c-ctl-switch .all{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
-.c-ctl-switch .tank{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;min-height:min(35rem,80vh);padding:clamp(14px,2.4cqi,24px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--deep);color:#fff}
+.c-ctl-switch .all{position:relative;isolation:isolate;overflow:hidden;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--deep)}
+@container (min-width:48rem){.c-ctl-switch .all{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);min-height:40rem}}
+.c-ctl-switch .tank{display:grid;align-content:end;min-height:min(35rem,80vh);padding:clamp(12px,1.6cqi,16px);color:#fff}
 /* Water in two layers: the dark is always there, the light comes in over it from above. */
-.c-ctl-switch .tank::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(90% 80% at 50% -8%,color-mix(in oklab,var(--water),#fff 46%),var(--water) 34%,color-mix(in oklab,var(--water),var(--deep) 74%) 84%,var(--deep));opacity:0;transition:opacity .9s var(--ease-out)}
+.c-ctl-switch .tank::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(90% 90% at 34% -8%,color-mix(in oklab,var(--water),#fff 46%),var(--water) 34%,color-mix(in oklab,var(--water),var(--deep) 74%) 84%,var(--deep));opacity:0;transition:opacity .9s var(--ease-out)}
 .c-ctl-switch .tank:has([data-of=light] :checked)::before{opacity:1}
-.c-ctl-switch .jelly{position:absolute;z-index:-1;left:50%;top:5%;width:min(78%,27rem);translate:-50% 0;filter:brightness(.2) saturate(.8);transition:filter .9s var(--ease-out)}
+.c-ctl-switch .jelly{position:absolute;z-index:-1;left:50%;top:3%;width:min(82%,24rem);translate:-50% 0;filter:brightness(.2) saturate(.8);transition:filter .9s var(--ease-out)}
 .c-ctl-switch .tank:has([data-of=light] :checked) .jelly{filter:drop-shadow(0 24px 40px rgb(0 0 0/.35))}
 /* antislop-allow: ambient-loop — it moves only while the current is switched on */
 .c-ctl-switch .tank:has([data-of=pump] :checked) .jelly{animation:c-ctl-switch-drift 7s ease-in-out infinite alternate}
 @keyframes c-ctl-switch-drift{from{transform:translate(-5%,-1%) rotate(-4deg)}to{transform:translate(5%,4%) rotate(5deg)}}
+@container (min-width:48rem){.c-ctl-switch .jelly{left:31.5%;top:3%;width:min(52cqi,35rem)}}
 .c-ctl-switch .pane{display:grid;padding:6px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 @container (min-width:34rem){.c-ctl-switch .pane{grid-template-columns:1fr 1fr}}
-.c-ctl-switch .plate{display:grid;grid-template-rows:auto 1fr;gap:4px;padding:clamp(22px,3cqi,32px) clamp(12px,1.8cqi,20px) clamp(12px,1.8cqi,20px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
-.c-ctl-switch h2{margin:0 12px 4px;font:var(--display-weight) clamp(1.75rem,4cqi,2.5rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ctl-switch .plate{display:grid;grid-template-rows:auto 1fr;gap:4px;padding:clamp(22px,3cqi,32px) clamp(12px,1.8cqi,20px) clamp(12px,1.8cqi,20px);margin:clamp(12px,1.6cqi,16px);border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge),0 30px 60px -20px rgb(0 0 0/.6)}
+@container (max-width:47.9rem){.c-ctl-switch .plate{margin-top:0}}
+.c-ctl-switch h2{margin:0 12px 6px;font:var(--display-weight) clamp(1.9rem,4.4cqi,2.875rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-ctl-switch .now{margin:0 12px 14px;min-height:3em;color:var(--muted);font-weight:500;text-wrap:pretty}
-.c-ctl-switch label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;min-height:64px;padding:8px 12px;border-radius:var(--r-s);corner-shape:var(--corner);font-weight:600;letter-spacing:-.01em;line-height:1.25;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
+.c-ctl-switch .plate label{min-height:76px}
+.c-ctl-switch label{font-size:1.0625rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;min-height:64px;padding:8px 12px;border-radius:var(--r-s);corner-shape:var(--corner);font-weight:600;letter-spacing:-.01em;line-height:1.25;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
 .c-ctl-switch label small{display:block;margin-top:2px;font-size:var(--text-1);font-weight:500;letter-spacing:0;color:var(--muted)}
 .c-ctl-switch .pane small{color:rgb(255 255 255/.86)}
 /* The switch: a well, and a thumb lying in it. The input is the whole of it, so it is as native as a checkbox. */

@@ -8,8 +8,8 @@ keys: Tab from link to link and the light goes with it; arrows scroll
 picture: sea-4.webp under water, jelly.webp cut out
 -->
 <style>
-.c-foot-sea{--h:38rem;container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:#fff;background:var(--ground);font-family:var(--font-body)}
-.c-foot-sea .run{position:relative;height:var(--h);overflow-y:auto;scrollbar-width:none}.c-foot-sea .run::-webkit-scrollbar{display:none}
+.c-foot-sea{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:#fff;background:var(--ground);font-family:var(--font-body)}
+.c-foot-sea .run{--h:clamp(38rem,66.7cqi,52rem);position:relative;height:var(--h);overflow-y:auto;scrollbar-width:none}.c-foot-sea .run::-webkit-scrollbar{display:none}
 .c-foot-sea .last{display:grid;align-content:center;height:15rem;padding:0 clamp(20px,5cqi,60px);color:var(--ink)}.c-foot-sea .last p{margin:0;max-width:28ch;font:var(--display-weight) clamp(1.6rem,3.7cqi,2.5rem)/1.15 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-foot-sea .water{position:relative;overflow:hidden;height:calc(var(--h) + 24rem);background:linear-gradient(#a9e6e4,#35b3c2 13rem,#1386a8 27rem,#06304f 46rem,#03121f)}
 /* The skin of the water */
@@ -24,7 +24,7 @@ picture: sea-4.webp under water, jelly.webp cut out
 .c-foot-sea .bed{position:absolute;inset:auto 0 0;z-index:2;height:calc(var(--h) - 4rem);display:grid;align-content:end;padding:0 clamp(20px,5cqi,60px) 14px}
 .c-foot-sea h2{margin:0 0 clamp(14px,2.6cqi,28px);font:var(--display-weight) clamp(2.7rem,8.6cqi,5.8rem)/.94 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-foot-sea nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 clamp(28px,6cqi,76px)}
-.c-foot-sea nav a{display:grid;align-items:center;min-height:52px;font:var(--display-weight) clamp(1.25rem,2.5cqi,1.75rem)/1.1 var(--font-display);letter-spacing:-.02em;font-stretch:var(--display-stretch);text-decoration:none;color:color-mix(in oklab,#fff calc(var(--on,0)*100%),#9fc3d2);text-shadow:0 0 22px rgb(170 245 255/calc(var(--on,0)*.4)),0 1px 2px #021320}
+.c-foot-sea nav a{display:grid;align-items:center;min-height:52px;font:var(--display-weight) clamp(1.25rem,2.5cqi,1.75rem)/1.1 var(--font-display);letter-spacing:-.02em;font-stretch:var(--display-stretch);text-decoration:none;color:color-mix(in oklab,#fff calc(var(--on,0)*100%),#c4dfe9);text-shadow:0 0 22px rgb(170 245 255/calc(var(--on,0)*.4)),0 1px 2px #021320}
 .c-foot-sea .low{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;margin-top:18px;font-weight:550;color:#c9dfe8}.c-foot-sea .low p{margin:0}.c-foot-sea .low a{display:grid;align-items:center;min-height:44px;color:inherit;text-underline-offset:.3em}.c-foot-sea .say{margin-left:auto!important}
 .c-foot-sea .gauge{position:absolute;z-index:3;right:clamp(16px,3cqi,32px);top:clamp(16px,3cqi,30px);margin:0;padding:10px 20px;border-radius:99px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:opacity .2s;pointer-events:none}
 .c-foot-sea a:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}.c-foot-sea .run:focus-visible{outline:3px solid var(--ink);outline-offset:-5px;border-radius:var(--r-l)}

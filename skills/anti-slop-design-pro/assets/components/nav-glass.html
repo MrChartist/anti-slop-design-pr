@@ -8,7 +8,7 @@ keys: Tab walks the names, Enter goes to one; the marker follows
 picture: your own, one for each part; the bar measures them as they pass and picks its ink
 -->
 <style>
-.c-nav-glass{container-type:inline-size;position:relative;isolation:isolate;height:38rem;overflow:hidden auto;scroll-snap-type:y proximity;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-glass{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overflow:hidden auto;scroll-snap-type:y proximity;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
 .c-nav-glass .hold{position:sticky;top:0;height:0;z-index:2}
 .c-nav-glass .pane{--b:blur(10px) saturate(1.7) brightness(.72);position:relative;display:flex;align-items:center;width:fit-content;max-width:calc(100% - 20px);margin:0 auto;translate:0 clamp(12px,2.4cqi,22px);padding:5px;border-radius:min(var(--radius-control),99px);color:#fff;background:linear-gradient(rgb(255 255 255/.16),rgb(255 255 255/.04) 45%,rgb(255 255 255/.1)),rgb(0 0 0/.28);-webkit-backdrop-filter:var(--b);backdrop-filter:var(--b);box-shadow:var(--glass-edge);transition:color .3s,background-color .3s}
 .c-nav-glass .bent{--b:var(--lens) saturate(1.6) brightness(.72)}
@@ -22,7 +22,7 @@ picture: your own, one for each part; the bar measures them as they pass and pic
 .c-nav-glass [data-on=bright] .to i{background:rgb(255 255 255/.76)}
 .c-nav-glass a:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
 .c-nav-glass:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.c-nav-glass .leaf{position:relative;scroll-snap-align:start;display:grid;align-content:end;height:38rem;padding:clamp(20px,4cqi,44px);overflow:clip}
+.c-nav-glass .leaf{position:relative;scroll-snap-align:start;display:grid;align-content:end;height:100%;padding:clamp(20px,4cqi,44px);overflow:clip}
 .c-nav-glass .leaf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .c-nav-glass .leaf::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.3) 40%,rgb(0 0 0/.66))}
 .c-nav-glass .leaf>:not(img){position:relative;z-index:1;margin:0}

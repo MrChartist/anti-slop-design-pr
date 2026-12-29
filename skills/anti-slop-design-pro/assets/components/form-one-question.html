@@ -4,6 +4,7 @@ title: One question at a time, and the answers stay in sight
 use: a request of three to six answers from somebody in a hurry or on a phone
 not: a form people fill in every day, or one where they must compare the questions
 motion: an answered card lifts, turns over its top edge and stands behind the rest, half a second; touch it and it comes back the same way
+picture: the white room the piano is to stand in
 keys: arrows choose, Enter goes on; the answered cards are buttons behind the open one, Shift and Tab reaches them
 -->
 <style>
@@ -37,6 +38,14 @@ keys: arrows choose, Enter goes on; the answered cards are buttons behind the op
 @container (max-width:44rem){.c-form-one-question .in{height:44rem}.c-form-one-question .card{height:27.5rem;bottom:2rem}.c-form-one-question .pick{flex-direction:column}.c-form-one-question .pick label{flex:none;min-height:3.75rem}.c-form-one-question .q{gap:1.3rem;grid-template-rows:auto auto 1fr}.c-form-one-question .on{align-self:end}.c-form-one-question .back{flex-direction:row}.c-form-one-question .back span{display:none}}
 @media (forced-colors:active){.c-form-one-question .card{border:1px solid}.c-form-one-question .pick label:has(:checked){outline:3px solid Highlight}}
 @media (prefers-reduced-motion:reduce){.c-form-one-question *,.c-form-one-question ::before,.c-form-one-question ::after{transition:none!important;animation:none!important}}
+.c-form-one-question .in{height:clamp(41rem,66.7cqi,74rem);background:linear-gradient(rgb(255 250 240/.28),#0000 44%,rgb(60 40 24/.34)),url(pictures/room-1.webp) 50% 60%/cover}
+.c-form-one-question .intro{color:var(--n);top:clamp(2.6rem,5cqi,5rem);font-size:clamp(2.3rem,6.2cqi,6.4rem);letter-spacing:-.05em;padding:0 18px}
+.c-form-one-question .in::after{background:radial-gradient(closest-side,rgb(30 18 10/.7),#0000)}
+.c-form-one-question .card{--p:oklch(from var(--accent) .985 .006 90);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.9),inset 0 -1px 0 rgb(0 0 0/.06),0 1px 2px rgb(50 30 16/.36),0 -10px 24px -12px rgb(50 30 16/.5),0 30px 50px -24px rgb(50 30 16/.6);border-radius:min(var(--r-l),44px)}
+.c-form-one-question .card:nth-of-type(1){--p:oklch(from var(--accent) .965 .03 92)}.c-form-one-question .card:nth-of-type(2){--p:oklch(from var(--accent) .95 .028 150)}.c-form-one-question .card:nth-of-type(3){--p:oklch(from var(--accent) .95 .022 235)}.c-form-one-question .card:nth-of-type(4){--p:oklch(from var(--accent) .95 .024 320)}
+.c-form-one-question .back span,.c-form-one-question .on p{font-size:1.0625rem}
+@container (min-width:44rem){.c-form-one-question .card{height:clamp(23.4rem,38cqi,42rem);width:min(90rem,calc(100% - 64px));margin-left:calc(min(90rem,100% - 64px)/-2)}.c-form-one-question .pick label{min-height:clamp(4.5rem,8cqi,8rem);font-size:clamp(1.25rem,1.9cqi,1.8rem)}}
+.c-form-one-question .in{background:linear-gradient(rgb(255 255 255/.72),rgb(255 255 255/.5) 24%,#0000 60%,rgb(40 34 30/.3)),url(pictures/room-1.webp) 50% 60%/cover}
 </style>
 <section class="c-form-one-question" aria-label="Ask for the piano tuner"><form class="in" novalidate></form><p class="sr" role="status"></p></section>
 <script type="module" async>

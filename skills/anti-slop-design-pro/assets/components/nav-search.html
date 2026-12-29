@@ -8,7 +8,7 @@ keys: the field is a combobox: arrows go through the answers, Enter opens one, E
 picture: your own things, cut out, each alone on the same ground
 -->
 <style>
-.c-seek{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge);height:42rem}
+.c-seek{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge);width:100%;min-height:42rem;aspect-ratio:3/2;max-height:max(42rem,min(100svh,64rem))}
 .c-seek .hold{position:sticky;top:0;height:0;z-index:2;display:flow-root}
 /* The frost is on ::before, so the answers can lie over the page and not inside a blur. */
 .c-seek header{position:relative;margin:clamp(10px,1.6cqi,16px);padding:8px 8px 4px}.c-seek header::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:min(var(--radius-plate),34px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}

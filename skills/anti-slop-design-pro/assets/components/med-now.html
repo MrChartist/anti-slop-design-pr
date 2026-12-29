@@ -15,9 +15,9 @@ picture: the covers; the colour is measured from them, not chosen by hand
 .c-med-now .come{animation:c-med-now-come .5s var(--ease-out)}@keyframes c-med-now-come{from{opacity:0;scale:1.05}}
 .c-med-now .hour{margin:clamp(24px,5cqi,44px) 0 0;text-align:center;font-weight:600}.c-med-now .hour b{display:block;font:var(--display-weight) clamp(5rem,9cqi,6.250rem)/1 var(--font-display);letter-spacing:-.05em;font-variant-numeric:lining-nums tabular-nums}
 .c-med-now .card{display:grid;gap:10px;padding:18px;border-radius:38px;corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
-.c-med-now .what{line-height:1.3;font-weight:600}.c-med-now .what small{display:block;font-size:var(--text-1);font-weight:500}
+.c-med-now .what{line-height:1.3;font-weight:600}.c-med-now .what small{display:block;font-size:.9375rem;font-weight:500}
 .c-med-now .bar i,.c-med-now .run{display:block;height:6px;overflow:hidden;border-radius:9px;background:rgb(255 255 255/.3)}.c-med-now .run::before,.c-med-now .bar .run::before{content:"";display:block;height:100%;background:#fff;transform-origin:0 50%;scale:var(--p,0) 1}
-.c-med-now .clock{display:flex;justify-content:space-between;font-size:var(--text-1);font-weight:500;font-variant-numeric:tabular-nums}
+.c-med-now .clock{display:flex;justify-content:space-between;font-size:.9375rem;font-weight:500;font-variant-numeric:tabular-nums}
 .c-med-now .keys{display:flex;justify-content:center;gap:12px}
 .c-med-now button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:grid;place-items:center;width:56px;height:56px;border-radius:min(var(--radius-control),50%);transition:scale .35s var(--spring),background-color .15s}.c-med-now button:active{scale:.9}
 .c-med-now svg{width:30px;height:30px;fill:currentColor}.c-med-now .play .b,.c-med-now .on .play .a{display:none}.c-med-now .on .play .b{display:block}
@@ -28,7 +28,7 @@ picture: the covers; the colour is measured from them, not chosen by hand
 .c-med-now label:has(:checked){outline:3px solid #fff;outline-offset:3px}.c-med-now label:has(:focus-visible){outline:3px solid #fff;outline-offset:6px}.c-med-now input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .c-med-now .bar{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;overflow:hidden;padding:8px 12px 8px 8px;border-radius:min(var(--radius-control),36px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 .c-med-now .bar img{display:block;width:54px;height:54px;object-fit:cover;border-radius:min(var(--radius-control),50%)}.c-med-now .bar .run{position:absolute;left:78px;right:80px;bottom:6px;height:3px}
-.c-med-now .bar .what>*{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.c-med-now .bar .what{translate:0 -4px}.c-med-now .bar .what>*{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .c-med-now button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (hover:hover){.c-med-now button:hover{background:rgb(255 255 255/.16)}}
 @container (min-width:46rem){.c-med-now .in{grid-template-columns:auto minmax(0,1fr);padding-left:clamp(28px,6cqi,72px)}.c-med-now .lock{width:20rem}}

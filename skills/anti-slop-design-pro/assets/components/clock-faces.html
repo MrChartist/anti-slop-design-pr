@@ -10,7 +10,7 @@ picture: sea-2.webp, green-3.webp
 <style>
 .c-face{container-type:inline-size;font-family:var(--font-body)}
 .c-face .all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3cqi,32px) clamp(10px,1.8cqi,20px)}
-@container (min-width:54rem){.c-face .all{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* With room, the four stand edge to edge as one wall, each clock large and its words beside it. */
 .c-face figure{margin:0;display:grid;gap:14px;grid-template-rows:auto 1fr;align-content:start}
 .c-face .wall{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;aspect-ratio:4/5;border-radius:var(--r-l);corner-shape:var(--corner)}
 .c-face .wall>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
@@ -30,14 +30,15 @@ picture: sea-2.webp, green-3.webp
 .c-face .hand{transform-box:view-box;transform-origin:50% 50%;rotate:calc(var(--a)*1deg)}
 .c-face .s{transition:rotate 180ms cubic-bezier(.3,2.2,.5,1)}
 .c-face text{fill:var(--mark);text-anchor:middle;dominant-baseline:central;font-family:var(--font-display);font-weight:var(--display-weight);font-variant-numeric:tabular-nums}
+@container (min-width:54rem){.c-face .all{gap:0;overflow:hidden;background:oklch(from var(--accent) .16 .012 260);border-radius:var(--r-l);corner-shape:var(--corner)}.c-face figure{grid-template-rows:none;gap:0}.c-face figure>*{grid-area:1/1}.c-face .wall{aspect-ratio:3/2;border-radius:0;justify-items:start;padding-left:5.5%}.c-face svg{width:53%}.c-face .big svg{width:53%}.c-face figcaption{position:relative;z-index:1;align-self:center;margin-left:65%;padding:0 9% 0 0;color:rgb(255 255 255/.92);font-size:clamp(.9375rem,1.5cqi,1.5rem);line-height:1.42;text-wrap:pretty}.c-face figcaption b{margin-bottom:.3em;color:#fff;font:var(--display-weight) clamp(1.5rem,2.6cqi,2.75rem)/1.06 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-face .bars figcaption{color:oklch(from var(--accent) .36 .012 260)}.c-face .bars figcaption b{color:oklch(from var(--accent) .2 .012 260)}.c-face .bars .wall{background:radial-gradient(90% 90% at 24% 0%,#fff,#0000 70%),linear-gradient(165deg,oklch(from var(--accent) .97 .004 260),oklch(from var(--accent) .84 .008 260))}.c-face :is(.big,.one) .wall::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,oklch(from var(--accent) .24 .04 220/.8),oklch(from var(--accent) .24 .04 220/.52) 36%,#0000 66%)}.c-face .one .wall::after{background:linear-gradient(270deg,oklch(from var(--accent) .24 .04 150/.8),oklch(from var(--accent) .24 .04 150/.5) 36%,#0000 66%)}}
 @media (forced-colors:active){.c-face svg{forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-face .s{transition:none}}
 </style>
 <div class="c-face"><div class="all">
   <figure class="bars"><div class="wall"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>Bars</b>Read across a hall without a single number.</figcaption></figure>
   <figure class="big"><div class="wall"><img src="pictures/sea-2.webp" alt="A pale beach with low surf"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>Four numbers</b>The type is the design. Use a face with good figures.</figcaption></figure>
-  <figure class="one"><div class="wall"><img src="pictures/green-3.webp" alt="A track through a misty field to a lone tree"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>One hand</b>It goes round once a day. For a garden, a hotel, a slow Sunday.</figcaption></figure>
-  <figure class="works"><div class="wall"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>Minutes first</b>The long hand has the dial to itself. The hour is a word in a window.</figcaption></figure>
+  <figure class="one"><div class="wall"><img src="pictures/green-3.webp" alt="A track through a misty field to a lone tree"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>One hand</b>Once round a day. For a garden, a hotel, a slow Sunday.</figcaption></figure>
+  <figure class="works"><div class="wall"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>Minutes first</b>The dial is all minutes. The hour is a word in a window.</figcaption></figure>
 </div></div>
 <script type="module" async>
 const at = (n, of, r) => { const a = n / of * 2 * Math.PI; return [100 + r * Math.sin(a), 100 - r * Math.cos(a)]; }, turn = (n, of) => `rotate(${n / of * 360} 100 100)`;

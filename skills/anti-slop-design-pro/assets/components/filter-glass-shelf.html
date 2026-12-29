@@ -27,6 +27,7 @@ picture: one for each thing, eighteen here
 @media (prefers-reduced-transparency:reduce){.c-filter-glass-shelf .shelf{-webkit-backdrop-filter:none;backdrop-filter:none;background:oklch(from var(--accent) .32 .03 165)}}
 @media (forced-colors:active){.c-filter-glass-shelf :is(button,.shelf){border:2px solid ButtonText}.c-filter-glass-shelf .out{opacity:.3}}
 @media (prefers-reduced-motion:reduce){.c-filter-glass-shelf *{transition:none!important}}
+@container (min-width:57.01rem){.c-filter-glass-shelf .k{height:clamp(41rem,66.7cqi,74rem)}.c-filter-glass-shelf .shelf{bottom:84px}.c-filter-glass-shelf .ledge{bottom:14px}.c-filter-glass-shelf ul{height:calc(100% - 128px)}}.c-filter-glass-shelf .out{opacity:.34;scale:.78}.c-filter-glass-shelf .shelf{border-radius:min(var(--r-l),44px)}.c-filter-glass-shelf button{border-radius:99px;font-size:1.0625rem}.c-filter-glass-shelf small{font-size:1rem}.c-filter-glass-shelf .ledge button{background:rgb(255 255 255/.16);box-shadow:inset 0 .5px 0 rgb(255 255 255/.45)}
 </style>
 <div class="c-filter-glass-shelf"><div class="k"><ul aria-label="Walks, sample"></ul><div class="shelf"><h2 role="status"></h2><div class="on" role="group" aria-label="Chosen wishes"></div></div><div class="ledge" role="group" aria-label="More wishes"></div></div></div>
 <script type="module" async>
@@ -44,6 +45,8 @@ for (const s of document.querySelectorAll('.c-filter-glass-shelf')) {
     const was = B.map((b) => b.getBoundingClientRect()), had = document.activeElement === B[q], i = on.indexOf(q); peek(null); if (i < 0) { on.push(q); $('.on').append(B[q]); } else { on.splice(i, 1); const next = B.find((b, j) => j > q && !on.includes(j)); $('.ledge').insertBefore(B[q], next || null); } if (had) B[q].focus({ preventScroll: true }); show();
     if (calm.matches) return; B.forEach((b, j) => { const r = b.getBoundingClientRect(), dx = was[j].left - r.left, dy = was[j].top - r.top; if (Math.abs(dx) + Math.abs(dy) < 1) return; const up = j === q ? -26 : 0; b.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: `translate(${dx * .3}px,${dy * .2 + up}px)`, offset: .45 }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.3,.7,.3,1)' }); });
   };
-  B.forEach((b, q) => { b.onclick = () => move(q); b.onpointerenter = (e) => { if (e.pointerType === 'mouse' && on.includes(q)) peek(q); }; b.onpointerleave = () => peek(null); b.onfocus = () => { if (on.includes(q) && b.matches(':focus-visible')) peek(q); }; b.onblur = () => peek(null); }); show();
+  B.forEach((b, q) => { b.onclick = () => move(q); b.onpointerenter = (e) => { if (e.pointerType === 'mouse' && on.includes(q)) peek(q); }; b.onpointerleave = () => peek(null); b.onfocus = () => { if (on.includes(q) && b.matches(':focus-visible')) peek(q); }; b.onblur = () => peek(null); });
+  // The sample begins with one wish on the shelf.
+  on.push(2); $('.on').append(B[2]); show();
 }
 </script>

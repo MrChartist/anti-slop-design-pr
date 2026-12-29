@@ -8,12 +8,12 @@ keys: Tab goes along the links and brings the night with it, the arrows scroll
 picture: city-4.webp, a picture with its horizon low and its sky empty
 -->
 <style>
-.c-foot-dusk{--p:0;container-type:inline-size;position:relative;isolation:isolate;height:41rem;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:var(--surface);color:var(--ink);font-family:var(--font-body)}
+.c-foot-dusk{--p:0;container-type:inline-size;position:relative;isolation:isolate;height:clamp(41rem,66.7cqi,48rem);overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:var(--surface);color:var(--ink);font-family:var(--font-body)}
 .c-foot-dusk:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .c-foot-dusk .last{margin:0;padding:clamp(20px,3cqi,30px) clamp(22px,4.6cqi,52px);font-weight:500;font-size:1.125rem;line-height:1.5;text-wrap:pretty}
 .c-foot-dusk .long{height:65rem}
 /* --ih is the height the photograph has when it covers the stage; the horizon lies 15% above its foot. */
-.c-foot-dusk footer{--ih:max(41rem,75cqi);position:sticky;top:0;height:41rem;overflow:clip;color:#fff;background:#0b1230}
+.c-foot-dusk footer{--ih:max(41rem,75cqi);position:sticky;top:0;height:clamp(41rem,66.7cqi,48rem);overflow:clip;color:#fff;background:#0b1230}
 .c-foot-dusk :is(footer>img,.lamps){position:absolute;left:0;bottom:var(--foot,0px);width:100%;height:calc(100% - var(--foot,0px));object-fit:cover;object-position:50% 100%}
 .c-foot-dusk .deep,.c-foot-dusk .glow{position:absolute;inset:0;pointer-events:none}
 .c-foot-dusk .deep{background:linear-gradient(#10183f,#1b2150 48%,#4b2f55 78%,#2a2046);mix-blend-mode:multiply;opacity:min(1,calc(var(--p)*1.15))}

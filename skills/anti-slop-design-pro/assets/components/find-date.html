@@ -3,50 +3,48 @@ id: find-date
 title: Filter by when
 use: events, bookings, records: anything people look for by day
 not: a date of birth or one exact day; use a date field
-motion: the chosen span slides to the new choice on a spring; the range fields open under it
+motion: the chosen span slides to the new choice on a spring; the evenings come up in 300ms
+picture: every evening is its own photograph, the date large on it
 keys: the spans are radio buttons, arrows change them; the range is two date fields
 -->
 <style>
-.c-find-date{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
-.c-find-date *{box-sizing:border-box}
-.c-find-date [hidden]{display:none!important}
-.c-find-date :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-find-date{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow-wrap:break-word;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--surface);font-family:var(--font-body);line-height:1.45}
+.c-find-date *{box-sizing:border-box;min-width:0}.c-find-date [hidden]{display:none!important}
+.c-find-date :is(button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .c-find-date svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.c-find-date button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-find-date button{font:inherit;font-weight:600;letter-spacing:-.01em;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .c-find-date .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.c-find-date .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
-.c-find-date h2{margin:0;font:var(--display-weight) clamp(1.6rem,6.4cqi,2.15rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-find-date .sub{margin:6px 0 0;color:var(--muted);font-weight:500;text-wrap:pretty}
+.c-find-date h2{margin:0;font:var(--display-weight) var(--h)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-find-date{background:radial-gradient(80% 90% at 30% -10%,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 80%),color-mix(in oklab,var(--surface),var(--ink) 5%)}
+.c-find-date .in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:20px;min-height:clamp(38rem,66.7cqi,74rem);padding:clamp(20px,3.6cqi,56px)}
+.c-find-date h2{--h:clamp(2.4rem,6.4cqi,5.6rem);letter-spacing:-.045em}
+.c-find-date .sub{margin:clamp(8px,1cqi,14px) 0 0;color:var(--muted);font-weight:500;font-size:clamp(1.0625rem,1.5cqi,1.3rem)}
 .c-find-date .l{display:block;margin:0 0 8px;font-weight:600}
-.c-find-date .well{display:flex;align-items:center;gap:10px;min-width:0;min-height:56px;padding:0 16px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);transition:box-shadow var(--t-small),background-color var(--t-small)}
-.c-find-date .well:has(input:focus-visible,textarea:focus-visible,select:focus-visible){outline:3px solid var(--ink);outline-offset:2px;background:var(--plate)}
-.c-find-date .well :is(input,textarea,select){flex:1;min-width:0;width:100%;min-height:52px;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:500;font-size:max(16px,1.0625rem);outline:0!important}
-.c-find-date .well ::placeholder{color:var(--muted);opacity:1;font-weight:400}
-.c-find-date .card{width:min(100%,32rem);align-content:start;min-height:34rem}
-.c-find-date fieldset{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:5px;border:0;min-width:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}
+.c-find-date .well{display:flex;align-items:center;min-height:54px;padding:0 16px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
+.c-find-date .well input{width:100%;min-height:50px;margin:0;padding:0;border:0;background:none;color:inherit;font:500 1.0625rem var(--font-body)}
+.c-find-date fieldset{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:5px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}
 .c-find-date fieldset i{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/4);translate:calc(var(--at,1)*100%) 0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:translate .42s var(--spring)}
-.c-find-date fieldset label{position:relative;display:grid;place-items:center;min-height:46px;text-align:center;line-height:1.2;font-weight:600;color:var(--muted);cursor:pointer;transition:color .2s}
-.c-find-date fieldset label:has(:checked){color:var(--ink)}
-.c-find-date fieldset label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:1px;border-radius:99px}
-.c-find-date fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
+.c-find-date fieldset label{position:relative;display:grid;place-items:center;min-height:48px;text-align:center;line-height:1.2;overflow-wrap:anywhere;font-weight:600;color:var(--muted);cursor:pointer;transition:color .2s}
+.c-find-date fieldset label:has(:checked){color:var(--ink)}.c-find-date fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}.c-find-date fieldset label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px;border-radius:99px}
 .c-find-date .range{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:12px}
-.c-find-date .says{margin:0;font-weight:600}
-.c-find-date ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.c-find-date li{display:grid;grid-template-columns:60px minmax(0,1fr) 56px;align-items:center;gap:14px;padding:8px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);line-height:1.3}
-.c-find-date li time{display:grid;place-items:center;align-content:center;height:60px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);font-weight:600;font-size:var(--text-1)}
-.c-find-date li time b{font:var(--display-weight) 1.5rem/1 var(--font-display);font-variant-numeric:tabular-nums}
-.c-find-date li p{margin:0;font-weight:600}
-.c-find-date li small{display:block;font-weight:500;color:var(--muted)}
-.c-find-date li img{width:56px;height:60px;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner)}
-@container (max-width:28rem){.c-find-date fieldset label{font-size:var(--text-1)}}
-@media (prefers-reduced-motion:reduce){.c-find-date *,.c-find-date *::before,.c-find-date *::after{transition:none!important;animation:none!important}}
-@media (forced-colors:active){.c-find-date :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
-@media (forced-colors:active){.c-find-date fieldset i{background:Highlight}.c-find-date li{border:1px solid ButtonText}}
-.c-find-date li small{color:color-mix(in srgb,var(--ink) 45%,var(--muted))}
-.c-find-date fieldset label{min-width:0;overflow-wrap:anywhere}
+.c-find-date .says{margin:0;font-weight:600;font-size:1.0625rem}
+.c-find-date ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(13.5rem,1fr);gap:clamp(10px,1.2cqi,18px)}
+.c-find-date li{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,1.7cqi,28px);color:#fff;border-radius:var(--r-m);corner-shape:var(--corner);box-shadow:0 24px 34px -24px rgb(0 0 0/.6);line-height:1.25;animation:c-find-date-in .3s var(--ease-out)}
+@keyframes c-find-date-in{from{opacity:0;scale:.97}}
+.c-find-date li img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.c-find-date li::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.6),rgb(0 0 0/.5) 34%,rgb(0 0 0/.16) 48%,rgb(0 0 0/.3) 60%,rgb(0 0 0/.8))}
+.c-find-date li time{display:grid;font-weight:600;font-size:clamp(1rem,1.5cqi,1.3rem)}
+.c-find-date li time b{font:var(--display-weight) clamp(3.4rem,7.6cqi,7rem)/.92 var(--font-display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.c-find-date li p{margin:0;font-weight:600;font-size:clamp(1.0625rem,1.75cqi,1.5rem);letter-spacing:-.015em;text-wrap:balance}
+.c-find-date li small{display:block;margin-bottom:4px;font-weight:500;font-size:max(1rem,.8em);font-variant-numeric:tabular-nums}
+.c-find-date li:only-child,.c-find-date li:last-child:nth-child(odd){grid-column:1/-1}
+@container (min-width:46rem){.c-find-date .in{grid-template-columns:minmax(0,1fr) minmax(24rem,.8fr);grid-template-rows:auto auto 1fr;gap:18px 32px;align-items:end}.c-find-date :is(.says,.range,ul){grid-column:1/-1}.c-find-date ul{align-self:stretch;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}.c-find-date li:last-child:nth-child(odd){grid-column:auto}.c-find-date li:last-child:nth-child(7){grid-column:span 2}}
+@container (max-width:28rem){.c-find-date fieldset label{font-size:.9375rem}}
+@media (forced-colors:active){.c-find-date fieldset label:has(:checked){outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-find-date *,.c-find-date ::before,.c-find-date ::after{transition:none!important;animation:none!important}}
 </style>
 <section class="c-find-date" aria-label="What is on at the boathouse">
-  <div class="card">
+  <div class="in">
     <div><h2>On at the boathouse</h2><p class="sub">Small evenings and early mornings by the water.</p></div>
     <fieldset><legend class="vh">When</legend><i></i><label><input type="radio" name="c-find-date" value="today">Today</label><label><input type="radio" name="c-find-date" value="week" checked>This week</label><label><input type="radio" name="c-find-date" value="month">30 days</label><label><input type="radio" name="c-find-date" value="range">Range</label></fieldset>
     <div class="range" hidden><div><label class="l" for="find-date-a">From</label><div class="well"><input type="date" id="find-date-a"></div></div><div><label class="l" for="find-date-b">To</label><div class="well"><input type="date" id="find-date-b"></div></div></div>
@@ -56,7 +54,7 @@ keys: the spans are radio buttons, arrows change them; the range is two date fie
 </section>
 <script type="module" async>
 // Sample events, set in days from today so the sample never goes stale. Put real dates in their place.
-const ON = [[0, 'Lantern supper', '19:00', 'pictures/place-7.webp'], [1, 'Kayaks at first light', '06:30', 'pictures/place-1.webp'], [3, 'Stove and stories', '20:00', 'pictures/place-5.webp'], [5, 'Walk to the round lake', '10:00', 'pictures/place-3.webp'], [9, 'Fog walk', '07:15', 'pictures/place-23.webp'], [16, 'Poppy field sketching', '11:00', 'pictures/poppies.webp'], [24, 'Night sky on the jetty', '22:00', 'pictures/place-26.webp']];
+const ON = [[0, 'Lantern supper', '19:00', 'pictures/place-7.webp'], [1, 'Kayaks at first light', '06:30', 'pictures/place-1.webp'], [3, 'Stove and stories', '20:00', 'pictures/red-chair.webp'], [5, 'Walk to the round lake', '10:00', 'pictures/place-3.webp'], [9, 'Fog walk', '07:15', 'pictures/place-23.webp'], [16, 'Poppy field sketching', '11:00', 'pictures/poppies.webp'], [24, 'Night sky on the jetty', '22:00', 'pictures/place-26.webp']];
 for (const r of document.querySelectorAll('.c-find-date')) {
   const $ = (s) => r.querySelector(s), set = $('fieldset'), ul = $('ul'), says = $('.says'), range = $('.range'), a = $('#find-date-a'), b = $('#find-date-b'), radios = [...set.querySelectorAll('input')], lang = document.documentElement.lang || undefined, f = (o) => new Intl.DateTimeFormat(lang, o);
   const now = new Date(), day = (n) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n), iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, read = (v) => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -67,7 +65,7 @@ for (const r of document.querySelectorAll('.c-find-date')) {
     const [from, to] = v === 'range' ? [a.value && read(a.value), b.value && read(b.value)] : [day(0), day(v === 'today' ? 0 : v === 'week' ? 6 : 29)];
     const bad = v === 'range' && (!from || !to || to < from), l = bad ? [] : ON.filter(([n]) => day(n) >= from && day(n) <= to), span = bad ? '' : +from === +to ? f({ day: 'numeric', month: 'short' }).format(from) : f({ day: 'numeric', month: 'short' }).formatRange(from, to);
     says.textContent = bad ? (from && to ? 'The second day is before the first.' : 'Give both days.') : l.length ? `${l.length} thing${l.length > 1 ? 's' : ''}, ${span}` : `Nothing on ${span}. Try a longer stretch.`;
-    ul.innerHTML = l.map(([n, t, h, p]) => `<li><time datetime="${iso(day(n))}"><b>${day(n).getDate()}</b>${f({ weekday: 'short' }).format(day(n))}</time><p>${t}<small>${h}</small></p><img src="${p}" alt=""></li>`).join('');
+    ul.style.setProperty('--n', Math.min(4, l.length)); ul.innerHTML = l.map(([n, t, h, p]) => `<li><time datetime="${iso(day(n))}"><b>${day(n).getDate()}</b>${f({ weekday: 'long' }).format(day(n))}</time><p><small>${h}</small>${t}</p><img src="${p}" alt=""></li>`).join('');
     r.dispatchEvent(new CustomEvent('when', { bubbles: true, detail: bad ? null : { from, to } }));
   };
   r.addEventListener('change', show); show();

@@ -21,7 +21,9 @@ scene: a wooden frame on a sunny wall; five and five in two colours so that nobo
 .c-ctl-beads .bead{position:absolute;left:0;top:7%;width:calc(100%/13.5);height:86%;cursor:grab;border-radius:48%/46%;background:radial-gradient(38% 20% at 42% 17%,rgb(255 255 255/.95),#0000),radial-gradient(80% 30% at 50% 100%,oklch(from var(--p) calc(l + .13) c h/.8),#0000),linear-gradient(90deg,rgb(0 0 0/.2),#0000 24% 70%,rgb(0 0 0/.26)),linear-gradient(oklch(from var(--p) calc(l + .09) c h),var(--p) 42%,oklch(from var(--p) calc(l - .15) c h) 84%);box-shadow:7px 13px 9px -2px oklch(from var(--accent) .28 .08 50/.42),inset 0 0 0 .5px rgb(0 0 0/.2)}
 .c-ctl-beads .bead:active{cursor:grabbing}
 .c-ctl-beads .bead::before{content:"";position:absolute;inset:0 -5px}
+@container (min-width:30rem) and (max-width:44rem){.c-ctl-beads .row:is(.row){height:54px}.c-ctl-beads .in:is(.in){min-height:27rem}}
 @container (max-width:44rem){.c-ctl-beads .in{grid-template-columns:minmax(0,1fr);align-content:space-between;gap:22px;min-height:31rem}.c-ctl-beads .top{display:flex;align-items:flex-end;gap:18px}.c-ctl-beads h2{font-size:8.5rem}.c-ctl-beads p{margin:0;padding-bottom:4px;min-height:0;flex:1}.c-ctl-beads .frame{padding:18px 16px;margin:0 -6px}.c-ctl-beads .row{height:62px}}
+@container (max-width:30rem){.c-ctl-beads .bead{top:50%;height:auto;aspect-ratio:.94;margin-top:calc(-100%/13.5*.53)}.c-ctl-beads .row:is(.row){height:44px}.c-ctl-beads .in:is(.in){min-height:26rem}}
 @media (forced-colors:active){.c-ctl-beads .bead{border:2px solid ButtonText}}
 </style>
 <section class="c-ctl-beads" aria-label="How many come to supper"><div class="in">

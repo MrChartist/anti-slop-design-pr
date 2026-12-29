@@ -27,11 +27,22 @@ keys: type a name; every shape is drawn from it, the same every time
 @media (hover:hover){.c-fill-picture li button:hover{background:var(--soft);box-shadow:var(--soft-edge)}}
 @media (forced-colors:active){.c-fill-picture .art{border:1px solid CanvasText}}
 @media (prefers-reduced-motion:reduce){.c-fill-picture button{transition:none}}
+.c-fill-picture .page{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:0;min-height:52rem;padding:clamp(10px,2cqi,32px);background:#000;box-shadow:none}
+.c-fill-picture .set{position:absolute;inset:0;z-index:-1;display:block}.c-fill-picture .set .wide{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+.c-fill-picture .side{display:flex;flex-direction:column;justify-content:space-between;gap:22px;align-self:end;margin-top:20rem;padding:clamp(18px,2.6cqi,40px);border-radius:min(var(--r-l),48px);corner-shape:var(--corner);background:linear-gradient(color-mix(in oklab,var(--surface) 44%,#0000) 0 0),var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+.c-fill-picture header{display:grid;gap:clamp(18px,2.4cqi,34px);margin:0}.c-fill-picture h2{max-width:none;font-size:clamp(2rem,4.1cqi,4rem);letter-spacing:-.045em}
+.c-fill-picture label{max-width:none;font-size:1rem}.c-fill-picture input{min-height:58px;font-size:1.25rem}
+.c-fill-picture ul{margin:0;gap:2px;grid-template-columns:minmax(0,1fr)}.c-fill-picture li button{font-size:1.0625rem;gap:16px}.c-fill-picture li small{font-size:1rem;color:color-mix(in oklab,var(--muted),var(--ink) 40%)}.c-fill-picture li .art{width:64px;height:64px;box-shadow:0 8px 14px -8px rgb(0 0 0/.6)}.c-fill-picture li button[aria-pressed=true]{background:var(--soft);box-shadow:var(--soft-edge)}
+.c-fill-picture .name{position:absolute;left:clamp(20px,4cqi,60px);top:clamp(20px,4cqi,60px);max-width:calc(100% - 40px);padding:.34em .8em .4em;border-radius:99px;overflow-wrap:anywhere;font:var(--display-weight) clamp(1.6rem,3.4cqi,3.4rem)/1.1 var(--font-display);letter-spacing:-.04em;color:var(--glass-ink);background:linear-gradient(rgb(10 8 14/.3) 0 0),var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+@container (min-width:46rem){.c-fill-picture .page{min-height:clamp(41rem,66.7cqi,74rem)}.c-fill-picture .side{align-self:stretch;justify-self:end;margin:0;width:min(27rem,40cqi)}.c-fill-picture .name{max-width:calc(56% - 40px)}}
+@container (min-width:46rem){.c-fill-picture .set .art svg{left:-34%;width:134%}}
+@container (max-width:46rem){.c-fill-picture .page{min-height:0;background:var(--plate);box-shadow:var(--plate-edge)}.c-fill-picture .set{inset:0 0 auto;height:20rem}.c-fill-picture .side{margin-top:15.5rem}}
 </style>
 <section class="c-fill-picture" aria-label="Places without a photograph"><div class="page">
-  <header><h2>No photograph yet? It still has a face.</h2><label>Name of the place<input value="Sedge Cottage" maxlength="40" autocomplete="off"></label></header>
-  <div class="set"><span class="art wide" role="img"><b></b></span><span class="art square" role="img"></span><span class="art tall" role="img"></span></div>
-  <ul></ul>
+  <div class="set"><span class="art wide" role="img"></span></div>
+  <div class="side"><header><h2>No photograph yet? It still has a face.</h2><label>Name of the place<input value="Sedge Cottage" maxlength="40" autocomplete="off"></label></header>
+  <ul></ul></div>
+  <b class="name" aria-hidden="true"></b>
 </div></section>
 <script type="module" async>
 // The same name always gives the same drawing: the name is turned into a number, and the number into hills, water and a sun.
@@ -53,12 +64,12 @@ const draw = (el, name) => {
   defs += `<linearGradient id="${id}-s" x1="0" y1="0" x2="0" y2="1">${stop(0, sky[0])}${stop(.55, sky[1])}${stop(1, sky[2])}</linearGradient><radialGradient id="${id}-g">${stop(0, sun, night ? .5 : .95)}${stop(.3, sun, night ? .16 : .42)}${stop(1, sun, 0)}</radialGradient>`;
   const air = `<rect width="200" height="78" fill="url(#${id}-s)"/><circle cx="${sunX}" cy="${sunY}" r="${night ? 34 : 54}" fill="url(#${id}-g)"/><circle cx="${sunX}" cy="${sunY}" r="${sunR}" style="fill:${sun}"/>`;
   let lake = ''; if (water) { defs += `<clipPath id="${id}-c"><path d="M0 77H200V102H0Z"/></clipPath><linearGradient id="${id}-w" x1="0" y1="0" x2="0" y2="1">${stop(0, sky[2], .1)}${stop(1, col(night ? .16 : .42, .07, 10), .72)}</linearGradient>`; lake = `<g clip-path="url(#${id}-c)"><g transform="translate(0 154) scale(1 -1)">${air}${back}</g><path fill="url(#${id}-w)" d="M0 77H200V102H0Z"/>`; for (let i = 0; i < 16; i++) { const w = 1.5 + R() * (3 + i * .9), y = 78 + i * 1.35; lake += `<path style="stroke:${sun};stroke-width:${(.14 + i * .02).toFixed(2)};stroke-linecap:round;opacity:${(.75 - i * .025).toFixed(2)}" d="M${(sunX - w / 2 + (R() - .5) * (3 + i * .5)).toFixed(1)} ${y.toFixed(1)}h${w.toFixed(1)}"/>`; } lake += '</g>'; }
-  el.style.background = `linear-gradient(${sky})`; el.querySelector('svg')?.remove(); el.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${air.replace('height="78"', 'height="102"')}${back}${lake}${front}</svg>`); el.dataset.drawn = `${turn}-${Math.round(sunX * 10)}-${Math.round(sunY * 10)}`;
+  el.style.background = `linear-gradient(${sky})`; el.querySelector('svg')?.remove(); el.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${air.replace('height="78"', 'height="102"')}${back}<rect width="200" height="102" fill="url(#${id}-g)" style="mix-blend-mode:soft-light"/>${lake}${front}</svg>`); el.dataset.drawn = `${turn}-${Math.round(sunX * 10)}-${Math.round(sunY * 10)}`;
 };
 for (const r of document.querySelectorAll('.c-fill-picture')) {
   const input = r.querySelector('input'), list = r.querySelector('ul'), big = [...r.querySelectorAll('.set .art')];
-  const show = () => { const n = input.value.trim(); for (const el of big) { draw(el, n); el.ariaLabel = `Drawing standing in for ${n || 'a place with no name'}`; } big[0].querySelector('b').textContent = n || 'No name yet'; };
-  for (const [name, note] of [['Ferryman’s Loft', 'Sleeps two'], ['The Net Shed', 'Sleeps four'], ['Heron Point', 'By boat only'], ['Alder Bothy', 'No electricity']]) { const li = document.createElement('li'); li.innerHTML = `<button type="button"><span class="art" aria-hidden="true"></span><span>${name}<small>${note}</small></span></button>`; draw(li.querySelector('.art'), name); li.firstChild.onclick = () => { input.value = name; show(); }; list.append(li); }
+  const show = () => { const n = input.value.trim(); for (const el of big) { draw(el, n); el.ariaLabel = `Drawing standing in for ${n || 'a place with no name'}`; } r.querySelector('.name').textContent = n || 'No name yet'; for (const b of list.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.name === n); };
+  for (const [name, note] of [['Ferryman’s Loft', 'Sleeps two'], ['The Net Shed', 'Sleeps four'], ['Heron Point', 'By boat only'], ['Alder Bothy', 'No electricity']]) { const li = document.createElement('li'); li.innerHTML = `<button type="button"><span class="art" aria-hidden="true"></span><span>${name}<small>${note}</small></span></button>`; draw(li.querySelector('.art'), name); li.firstChild.dataset.name = name; li.firstChild.onclick = () => { input.value = name; show(); }; list.append(li); }
   input.addEventListener('input', show); show();
 }
 </script>

@@ -8,7 +8,7 @@ keys: Tab goes along the colours, Enter scrolls there; the page itself scrolls w
 picture: your own, one that is full of each colour
 -->
 <style>
-.c-nav-tint{container-type:inline-size;position:relative;isolation:isolate;height:42rem;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);font-family:var(--font-body)}
+.c-nav-tint{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:42rem;aspect-ratio:3/2;max-height:max(42rem,min(100svh,64rem));overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);font-family:var(--font-body)}
 .c-nav-tint:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .c-nav-tint .hold{position:sticky;top:0;z-index:5;height:0}
 .c-nav-tint .bar{position:relative;top:16px;width:min(60rem,100% - 32px);margin:auto;height:var(--h,58px);transition:height var(--t-spring) var(--spring)}
@@ -21,7 +21,7 @@ picture: your own, one that is full of each colour
 .c-nav-tint .coat .in .on{background:color-mix(in srgb,var(--i) 15%,transparent)}.c-nav-tint .in i{width:13px;height:13px;border-radius:99px;background:var(--p);box-shadow:0 0 0 1.5px rgb(255 255 255/.8),0 1px 3px rgb(0 0 0/.4)}
 .c-nav-tint nav a:focus-visible{outline:3px solid var(--ring,#fff);outline-offset:-2px}
 .c-nav-tint .poppy{--p:oklch(from var(--accent) .575 .225 25)}.c-nav-tint .straw{--p:oklch(from var(--accent) .8 .145 76)}.c-nav-tint .fern{--p:oklch(from var(--accent) .4 .085 138)}.c-nav-tint .fog{--p:oklch(from var(--accent) .89 .03 245)}
-.c-nav-tint section{position:relative;height:31rem;overflow:clip;color:#fff}.c-nav-tint section img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-nav-tint section{position:relative;height:max(29rem,71.5%);overflow:clip;color:#fff}.c-nav-tint section img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .c-nav-tint .flat{height:auto;display:grid;gap:clamp(26px,4cqi,44px);background:var(--p);padding:clamp(100px,10cqi,112px) 0 0;color:var(--k)}.c-nav-tint .flat.straw,.c-nav-tint .flat.fog{--k:oklch(from var(--p) .24 .05 h)}.c-nav-tint .flat.poppy,.c-nav-tint .flat.fern{--k:#fff}
 .c-nav-tint :is(h2,h3,p){margin:0}
 .c-nav-tint h2{position:absolute;left:clamp(16px,3.4cqi,38px);bottom:.02em;font:var(--display-weight) clamp(6.4rem,29cqi,19.5rem)/.9 var(--font-display);letter-spacing:-.07em;font-stretch:var(--display-stretch)}.c-nav-tint .pale h2{color:oklch(from var(--accent) .36 .05 250)}
@@ -30,7 +30,7 @@ picture: your own, one that is full of each colour
 .c-nav-tint .flat p{font-weight:600;font-size:1.0625rem;line-height:1.5}
 /* One paint, three lights. */
 .c-nav-tint .lit{display:grid;grid-template-columns:repeat(3,1fr)}.c-nav-tint .lit span{height:clamp(8rem,17cqi,11rem);box-sizing:border-box;padding:16px clamp(12px,4cqi,44px);font-weight:600}.c-nav-tint .lit span:nth-child(1){background:linear-gradient(100deg,rgb(255 255 255/.26),rgb(255 255 255/.08))}.c-nav-tint .lit span:nth-child(3){background:linear-gradient(80deg,rgb(0 0 0/.12),rgb(0 0 0/.3));color:#fff}
-@container (max-width:40rem){.c-nav-tint .name{display:none}.c-nav-tint :is(.coat,nav){padding:0 7px}.c-nav-tint .in{flex:1}.c-nav-tint .in>*{flex:1;justify-content:center;padding:0;gap:7px;font-size:1rem}.c-nav-tint .in i{width:11px;height:11px}.c-nav-tint .bar{width:calc(100% - 24px);top:12px}.c-nav-tint section{height:30rem}.c-nav-tint .flat{height:auto}}
+@container (max-width:40rem){.c-nav-tint .name{display:none}.c-nav-tint :is(.coat,nav){padding:0 7px}.c-nav-tint .in{flex:1}.c-nav-tint .in>*{flex:1;justify-content:center;padding:0;gap:7px;font-size:1rem}.c-nav-tint .in i{width:11px;height:11px}.c-nav-tint .bar{width:calc(100% - 24px);top:12px}.c-nav-tint section{height:max(24rem,67%)}.c-nav-tint .flat{height:auto}}
 @media (forced-colors:active){.c-nav-tint nav{color:LinkText}}
 @media (prefers-reduced-motion:reduce){.c-nav-tint .bar{transition:none}}
 </style>

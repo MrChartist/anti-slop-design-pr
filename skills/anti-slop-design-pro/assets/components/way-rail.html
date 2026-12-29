@@ -8,7 +8,7 @@ keys: Tab to the rail, up and down move a little, Page Up and Page Down go from 
 picture: your own, one at the head of each part
 -->
 <style>
-.c-way-rail{container-type:inline-size;position:relative;isolation:isolate;height:38rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-way-rail{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
 .c-way-rail .page{height:100%;overflow:hidden auto;scrollbar-width:none;padding:clamp(14px,2cqi,22px) clamp(66px,11cqi,120px) 4rem clamp(14px,2cqi,22px)}.c-way-rail .page:focus-visible{outline:3px solid var(--accent);outline-offset:-4px;border-radius:inherit}
 .c-way-rail section{padding-bottom:clamp(30px,5cqi,56px)}
 .c-way-rail section img{display:block;width:100%;height:clamp(15rem,38cqi,24rem);object-fit:cover;border-radius:var(--r-m);corner-shape:var(--corner)}

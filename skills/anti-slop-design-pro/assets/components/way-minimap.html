@@ -8,7 +8,7 @@ keys: arrows move the table when it has the focus, Shift goes further, Home goes
 picture: your own; twelve or so, in different shapes
 -->
 <style>
-.c-way-minimap{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:42rem;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .93 .035 85);color:var(--ink);font-family:var(--font-body)}
+.c-way-minimap{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:42rem;aspect-ratio:3/2;max-height:max(42rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .93 .035 85);color:var(--ink);font-family:var(--font-body)}
 .c-way-minimap .view{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:inherit;corner-shape:var(--corner)}.c-way-minimap .view:active{cursor:grabbing}.c-way-minimap .view:focus-visible{outline:3px solid var(--accent);outline-offset:-6px;corner-shape:var(--corner)}
 .c-way-minimap .table{position:absolute;left:0;top:0;width:2560px;height:1600px;transform-origin:0 0}
 .c-way-minimap .table button{position:absolute;padding:0;border:0;background:none;border-radius:var(--r-m);corner-shape:var(--corner);cursor:inherit;box-shadow:0 1px 3px rgb(0 0 0/.18),0 30px 50px -26px rgb(0 0 0/.5)}.c-way-minimap .table button:focus-visible{outline:4px solid var(--accent);outline-offset:4px}

@@ -8,7 +8,7 @@ keys: Tab goes along the places, Enter sends the drop there
 picture: your own, deep and dark, one for each place; the first is an animal cut out
 -->
 <style>
-.c-nav-drop{--deep:oklch(from var(--accent) .27 .085 245);container-type:inline-size;position:relative;isolation:isolate;height:40rem;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--deep);color:#fff;font-family:var(--font-body)}
+.c-nav-drop{--deep:oklch(from var(--accent) .27 .085 245);container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--deep);color:#fff;font-family:var(--font-body)}
 .c-nav-drop .page{position:absolute;inset:0;z-index:-1;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}.c-nav-drop .page.on{opacity:1;visibility:visible}
 .c-nav-drop .page>img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .c-nav-drop .page:first-child{background:radial-gradient(70% 80% at 62% 22%,oklch(from var(--accent) .56 .13 245),#0000),var(--deep)}

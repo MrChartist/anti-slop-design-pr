@@ -8,18 +8,18 @@ keys: Enter opens, Tab and arrows move among the choices, Escape or Done closes 
 picture: your own, a single thing cut out
 -->
 <style>
-.c-float-lang{container-type:inline-size;overflow:clip;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(23rem,100%),1fr));border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);color:var(--ink)}
-.c-float-lang .shelf{display:grid;place-items:center;height:clamp(15rem,60cqi,21rem);background:radial-gradient(90% 75% at 50% 25%,color-mix(in oklab,var(--accent) 22%,var(--surface)),color-mix(in oklab,var(--accent) 9%,var(--surface)))}
-.c-float-lang .shelf span{display:block;width:76%;height:80%;min-height:0}
-.c-float-lang .shelf img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 18px rgb(0 0 0/.28))}
-.c-float-lang .say{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3);padding:clamp(22px,5cqi,48px)}
-.c-float-lang h2{margin:0;font:var(--display-weight) clamp(2rem,6.5cqi,3.3rem)/1.06 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-float-lang{container-type:inline-size;overflow:clip;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(23rem,100%),1fr));border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(70% 90% at 28% 34%,var(--surface),#0000 70%),linear-gradient(150deg,color-mix(in oklab,var(--accent) 12%,var(--surface)),color-mix(in oklab,var(--accent) 26%,var(--surface)));color:var(--ink)}
+.c-float-lang .shelf{display:grid;place-items:center;height:clamp(15rem,60cqi,21rem)}
+.c-float-lang .shelf span{display:block;width:88%;height:88%;min-height:0}
+.c-float-lang .shelf img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 3px rgb(20 20 50/.2)) drop-shadow(0 30px 24px rgb(20 20 50/.3))}
+.c-float-lang .say{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--space-3);padding:clamp(22px,5cqi,48px)}
+.c-float-lang h2{margin:0;font:var(--display-weight) clamp(2.3rem,7.4cqi,4.6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-float-lang .price{font:600 var(--text-4)/1 var(--font-body);font-variant-numeric:tabular-nums}
-.c-float-lang button{font:600 1rem var(--font-body);min-height:48px;padding:0 1.3rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);cursor:pointer;transition:scale .35s var(--spring)}.c-float-lang button:active{scale:.96;box-shadow:var(--soft-down)}
+.c-float-lang button{font:600 1.0625rem var(--font-body);min-height:52px;padding:0 1.5rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);cursor:pointer;transition:scale .35s var(--spring)}.c-float-lang button:active{scale:.96;box-shadow:var(--soft-down)}
 .c-float-lang button:focus-visible,.c-float-lang input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
 .c-float-lang .buy{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
-.c-float-lang .open{display:flex;align-items:center;gap:.6rem;margin-top:auto}.c-float-lang svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.c-float-lang output{min-height:1.5em;color:var(--muted);font-size:var(--text-1)}
+.c-float-lang .open{display:flex;align-items:center;gap:.6rem}.c-float-lang svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.c-float-lang output{min-height:1.5em}
 .c-float-lang dialog{box-sizing:border-box;width:min(36rem,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:clamp(18px,4vw,30px);border:0;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--frost-edge);overflow:auto;opacity:0;translate:0 24px;transition:opacity .2s,translate .35s var(--spring),overlay .35s allow-discrete,display .35s allow-discrete}.c-float-lang dialog[open]{opacity:1;translate:0}@starting-style{.c-float-lang dialog[open]{opacity:0;translate:0 24px}}
 .c-float-lang dialog::backdrop{background:rgb(0 0 0/.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .c-float-lang fieldset{margin:0 0 var(--space-4);padding:0;border:0;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:8px}
@@ -28,7 +28,7 @@ picture: your own, a single thing cut out
 .c-float-lang label span{display:flex;justify-content:space-between;align-items:center;gap:.6rem;min-height:52px;padding:4px 1rem;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);font-weight:500}.c-float-lang label small{color:var(--muted);font-size:var(--text-1)}
 .c-float-lang :checked+span{background:var(--soft);box-shadow:var(--soft-edge),inset 0 0 0 2px var(--accent);font-weight:600}
 .c-float-lang .foot{display:flex;justify-content:space-between;align-items:center;gap:1rem}.c-float-lang .foot small{color:var(--muted)}
-@container (min-width:46rem){.c-float-lang .shelf{height:auto;min-height:30rem}.c-float-lang .shelf span{height:19rem}}
+@container (min-width:46rem){.c-float-lang .shelf{height:auto;min-height:36rem}.c-float-lang .shelf span{width:104%;height:25rem;translate:3% 0}}
 @media (prefers-reduced-motion:reduce){.c-float-lang dialog,.c-float-lang button{transition:none;translate:none;scale:1}}
 @media (forced-colors:active){.c-float-lang :checked+span{outline:3px solid}}
 </style>

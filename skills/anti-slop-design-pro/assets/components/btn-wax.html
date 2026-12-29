@@ -13,7 +13,7 @@ scene: a letter on green cloth, drawn
 .c-btn-wax .say{position:absolute;z-index:2;inset:clamp(22px,3.6cqi,38px) clamp(20px,4cqi,44px) auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 30px}
 .c-btn-wax h2{--h:clamp(2.25rem,5.6cqi,3.75rem);margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,6.4cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-btn-wax p{margin:0;font-weight:500;font-size:1.0625rem}
-.c-btn-wax .letter{position:absolute;left:50%;top:9.6rem;width:clamp(31rem,64cqi,44rem);aspect-ratio:64/42;translate:-50% 0;transition:translate .5s var(--ease-out),rotate .5s var(--ease-out)}
+.c-btn-wax .letter{position:absolute;left:50%;top:7.4rem;width:clamp(27.5rem,44cqi,30rem);aspect-ratio:64/42;translate:-50% 0;transition:translate .5s var(--ease-out),rotate .5s var(--ease-out)}
 .c-btn-wax.gone .letter{translate:-50% -46rem;rotate:4deg;transition:translate .45s cubic-bezier(.5,0,.9,.6),rotate .45s ease-in}
 .c-btn-wax.fresh .letter{translate:-50% 24rem;transition:none}
 .c-btn-wax .letter svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -31,6 +31,7 @@ scene: a letter on green cloth, drawn
 .c-btn-wax :is(.wax,.again):focus-visible{outline:3px solid oklch(from var(--accent) .27 .05 162);outline-offset:2px;box-shadow:0 0 0 8px #fff}.c-btn-wax .again:focus-visible{outline-color:#fff;outline-offset:4px;box-shadow:none}
 @media (forced-colors:active){.c-btn-wax .wax{border:2px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-btn-wax *,.c-btn-wax ::before,.c-btn-wax ::after{transition:none!important;animation:none!important}}
+@container (max-width:36rem){.c-btn-wax .letter{width:min(27.5rem,100cqi - 32px);top:9.5rem}.c-btn-wax .wax{width:9rem}}
 </style>
 <section class="c-btn-wax" aria-labelledby="btn-wax-h">
   <svg class="grain" aria-hidden="true"><filter id="btn-wax-cloth"><feTurbulence type="fractalNoise" baseFrequency=".9 .5" numOctaves="2"/><feColorMatrix type="matrix" values=".5 .5 0 0 0 .5 .5 0 0 0 .5 .5 0 0 0 0 0 0 0 1"/></filter><rect width="100%" height="100%" filter="url(#btn-wax-cloth)"/></svg>

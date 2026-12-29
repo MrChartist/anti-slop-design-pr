@@ -19,16 +19,16 @@ picture: the first picture of the next page
 .c-btn-long-arrow .arrow::before{content:"";position:absolute;left:0;right:.03em;top:50%;height:.092em;translate:0 -50%;border-radius:1em;background:currentColor}
 .c-btn-long-arrow .arrow::after{content:"";position:absolute;right:.035em;top:50%;width:.32em;height:.32em;translate:0 -50%;rotate:45deg;border:solid currentColor;border-width:.092em .092em 0 0;border-radius:.045em}
 .c-btn-long-arrow .go:focus-visible b{outline:4px solid currentColor;outline-offset:8px;border-radius:24px}
-.c-btn-long-arrow .page{position:absolute;z-index:2;inset:0;translate:calc(100% - var(--peek) - var(--n)*var(--lean));--peek:clamp(26px,5cqi,54px);--lean:clamp(24px,7cqi,80px);overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;box-shadow:-1px 0 0 rgb(255 255 255/.5),-30px 0 60px -10px oklch(from var(--accent) .25 .09 290/.55);transition:translate .55s var(--spring)}
-.c-btn-long-arrow .page img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.12;translate:-4% 0;transition:scale .9s var(--ease-out),translate .9s var(--ease-out)}
-.c-btn-long-arrow .page::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.36),#0000 40%,#0000 62%,rgb(0 0 0/.6));pointer-events:none}
+.c-btn-long-arrow .page{position:absolute;z-index:2;inset:0;translate:calc(100% - var(--peek) - var(--n)*var(--lean));--peek:clamp(26px,27cqi,330px);--lean:clamp(24px,7cqi,80px);overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;box-shadow:-1px 0 0 rgb(255 255 255/.5),-30px 0 60px -10px oklch(from var(--accent) .25 .09 290/.55);transition:translate .55s var(--spring)}
+.c-btn-long-arrow .page img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.06;translate:-2% 0;object-position:30% 50%;transition:scale .9s var(--ease-out),translate .9s var(--ease-out)}
+.c-btn-long-arrow .page::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.36),#0000 40%,#0000 46%,rgb(0 0 0/.62) 84%,rgb(0 0 0/.76));pointer-events:none}
 .c-btn-long-arrow .page>*:not(img){position:absolute;z-index:1;opacity:0;transition:opacity .3s}
 .c-btn-long-arrow.there .page{translate:0;transition:translate .55s var(--ease-out)}.c-btn-long-arrow.there .page img{scale:1;translate:0}.c-btn-long-arrow.there .page>*{opacity:1!important;transition-delay:.2s}
 .c-btn-long-arrow h2{left:clamp(24px,5cqi,56px);bottom:clamp(70px,9cqi,104px);margin:0;font:var(--display-weight) clamp(3.6rem,12cqi,8rem)/.86 var(--font-display);letter-spacing:-.06em}
 .c-btn-long-arrow .first{left:clamp(26px,5.2cqi,60px);right:26px;bottom:clamp(24px,4cqi,40px);margin:0;font-weight:600;font-size:1.0625rem;line-height:1.4}
 .c-btn-long-arrow .back{all:unset;box-sizing:border-box;left:clamp(18px,4cqi,44px);top:clamp(18px,4cqi,40px);display:flex;align-items:center;gap:8px;height:52px;padding:0 24px 0 18px;border-radius:26px;font-weight:600;font-size:1.0625rem;cursor:pointer;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}.c-btn-long-arrow .back svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.c-btn-long-arrow .back:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .c-btn-long-arrow .go:active{--n:1.15}.c-btn-long-arrow:has(.go:focus-visible){--n:1}
-@container (max-width:36rem){.c-btn-long-arrow .go b{font-size:22cqi}.c-btn-long-arrow .go{padding-bottom:36px}.c-btn-long-arrow .page{--peek:24px}.c-btn-long-arrow .was{max-width:none;right:70px}.c-btn-long-arrow h2{bottom:96px}}
+@container (max-width:36rem){.c-btn-long-arrow .go b{font-size:22cqi}.c-btn-long-arrow .go{padding-bottom:36px}.c-btn-long-arrow .page{--peek:34px;box-shadow:-12px 0 30px -12px oklch(from var(--accent) .25 .09 290/.5)}.c-btn-long-arrow .was{max-width:none;right:70px}.c-btn-long-arrow h2{bottom:96px}}
 @media (prefers-reduced-motion:reduce){.c-btn-long-arrow *{transition:none!important}}
 </style>
 <section class="c-btn-long-arrow" aria-label="Day four of a walk"><div class="in">
@@ -40,7 +40,7 @@ picture: the first picture of the next page
 for (const s of document.querySelectorAll('.c-btn-long-arrow')) {
   const go = s.querySelector('.go'), page = s.querySelector('.page'), back = s.querySelector('.back'), arrow = s.querySelector('.arrow'), box = s.querySelector('.in'); let there = false;
   // How far the arrow may reach: from where it starts to the edge of the next page, leant in.
-  const fit = () => { const a = arrow.getBoundingClientRect().left - s.getBoundingClientRect().left, em = parseFloat(getComputedStyle(arrow).fontSize), w = s.clientWidth, lean = Math.min(80, Math.max(24, w * .07)), peek = w < 577 ? 24 : Math.min(54, Math.max(26, w * .05)); arrow.style.setProperty('--reach', Math.max(0, w - peek - lean - a - em * .62 - 22) + 'px'); };
+  const fit = () => { const a = arrow.getBoundingClientRect().left - s.getBoundingClientRect().left, em = parseFloat(getComputedStyle(arrow).fontSize), w = s.clientWidth, lean = Math.min(80, Math.max(24, w * .07)), peek = w < 577 ? 34 : Math.min(330, Math.max(26, w * .27)); arrow.style.setProperty('--reach', Math.max(0, w - peek - lean - a - em * .62 - 22) + 'px'); };
   s.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || there) return; const r = box.getBoundingClientRect(), y = (e.clientY - r.top) / r.height; s.style.setProperty('--n', Math.max(0, Math.min(1, (y - .22) / .4)).toFixed(3)); });
   s.addEventListener('pointerleave', () => s.style.removeProperty('--n'));
   const move = (to) => { there = to; s.classList.toggle('there', to); s.style.removeProperty('--n'); page.inert = !to; go.inert = s.querySelector('.was').inert = to; (to ? back : go).focus({ preventScroll: true }); };

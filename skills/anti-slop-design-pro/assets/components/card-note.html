@@ -8,7 +8,8 @@ keys: Ctrl or Command with Enter keeps it; Tab to the pin and the colours, arrow
 -->
 <style>
 .c-card-note{container-type:inline-size;font-family:var(--font-body);--k:oklch(from var(--accent) .27 .035 var(--h));--h:85}
-.c-card-note .s{box-sizing:border-box;padding:clamp(14px,2.6cqi,28px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(80% 70% at 30% -10%,oklch(from var(--accent) .97 .012 85),#0000),oklch(from var(--accent) .915 .014 80)}
+.c-card-note .s{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(30rem,66.8cqi,60rem);box-sizing:border-box;padding:clamp(14px,2.6cqi,28px);border-radius:var(--r-l);corner-shape:var(--corner);background:#0c0f14}
+.c-card-note .s>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-1}
 .c-card-note .b{position:relative;transition:height .48s var(--spring)}
 .c-card-note .n{position:absolute;left:0;top:0;box-sizing:border-box;padding:clamp(18px,2.4cqi,26px);border-radius:min(calc(var(--r-l)*.6),40px);corner-shape:var(--corner);color:var(--k);background:linear-gradient(172deg,oklch(from var(--accent) .965 .05 var(--h)),oklch(from var(--accent) .905 .085 var(--h)));box-shadow:inset 0 1.5px 1px -.5px rgb(255 255 255/.9),inset 0 -1px 1px oklch(from var(--k) l c h/.08),0 1px 2px oklch(from var(--k) l c h/.14),0 20px 28px -18px oklch(from var(--k) l c h/.42);transition:translate .48s var(--spring),background-color .3s}
 .c-card-note .n.in{animation:c-card-note-in .5s var(--spring)}@keyframes c-card-note-in{from{scale:.7;opacity:0}}
@@ -33,7 +34,7 @@ keys: Ctrl or Command with Enter keeps it; Tab to the pin and the colours, arrow
 @media (prefers-reduced-motion:reduce){.c-card-note :is(.n,.b,.pin,.pin svg,.keep,.c::after){transition:none}.c-card-note .n.in{animation:none}}
 .c-card-note textarea:focus-visible{outline:2px solid var(--k);outline-offset:3px;border-radius:6px}.c-card-note .w .r{flex-wrap:wrap}
 </style>
-<section class="c-card-note" aria-label="Notes for the cabin"><div class="s"><div class="b">
+<section class="c-card-note" aria-label="Notes for the cabin"><div class="s"><img src="pictures/room-5.webp" alt=""><div class="b">
   <div class="n w"><textarea rows="1" maxlength="240" aria-label="A new note" placeholder="Write it down before the boat leaves"></textarea><div class="r"><fieldset><legend>Colour</legend></fieldset><button class="pin" type="button" aria-pressed="false" aria-label="Pin it"></button><button class="keep" type="button" disabled>Keep it</button></div></div>
 </div><span class="sr" role="status"></span></div></section>
 <script type="module">
@@ -41,7 +42,7 @@ const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4h7M9.5 4
 for (const s of document.querySelectorAll('.c-card-note')) {
   const $ = (q) => s.querySelector(q), b = $('.b'), w = $('.w'), t = $('textarea'), keep = $('.keep'), wp = $('.w .pin'), sr = $('.sr'); wp.innerHTML = PIN; let hue = 88;
   // Sample notes, oldest first. Minutes ago, hue, pinned.
-  const notes = [['Boat back at 17:40, the last one', 2900, 232, true], ['Bring the big kettle. The small one leaks at the spout and nobody has owned up.', 1500, 155, false], ['Key: under the third pot', 1300, 12, false], ['Matches, oats, lamp oil, salt, something sweet for Pim', 240, 88, false], ['Whoever slept in the loft: your watch is on the sill', 35, 232, false]].map(([x, ago, h, pin]) => ({ x, h, pin, at: Date.now() - ago * 6e4 }));
+  const notes = [['Boat back at 17:40, the last one', 2900, 232, true], ['Bring the big kettle. The small one leaks.', 1500, 155, false], ['Key: under the third pot', 1300, 12, false], ['Matches, oats, lamp oil, salt, something sweet for Pim', 240, 88, false], ['Whoever slept in the loft: your watch is on the sill', 35, 232, false]].map(([x, ago, h, pin]) => ({ x, h, pin, at: Date.now() - ago * 6e4 }));
   const when = (n) => { const m = Math.round((Date.now() - n.at) / 6e4); return m < 1 ? 'Just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} ${Math.round(m / 1440) === 1 ? 'day' : 'days'} ago`; };
   const make = (n) => { const e = document.createElement('article'); e.className = 'n'; e.style.setProperty('--h', n.h); e.innerHTML = `<p class="${n.x.length < 26 ? 'xl' : n.x.length < 58 ? 'l' : ''}"></p><div class="f"><span></span><button class="pin" type="button">${PIN}</button></div>`; e.querySelector('p').textContent = n.x; const p = e.querySelector('.pin'); p.onclick = () => { n.pin = !n.pin; lay(); sr.textContent = n.pin ? 'Pinned. It stays in front.' : 'Unpinned. It went back among the others.'; }; n.e = e; b.append(e); return n; };
   // Pinned first, then the newest; each goes to the column that is shortest. The one you write in takes two.

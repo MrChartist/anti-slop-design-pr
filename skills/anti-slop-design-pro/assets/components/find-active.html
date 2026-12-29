@@ -3,58 +3,61 @@ id: find-active
 title: The filters that are on, each easy to take off
 use: above any narrowed list, so people see why it is short
 not: one filter with its own switch already in view
-motion: a chip shrinks away and the rest close up in 220ms; the list follows
+motion: a chip shrinks away and the rest close up in 220ms; the first cabin that fits comes to stand behind them
+picture: the first cabin that fits is the whole ground, a round green lake from above to begin with
 keys: Tab to each, Enter or Space takes it off, Delete does too; focus moves to the next; Undo brings back
 -->
 <style>
-.c-find-active{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
-.c-find-active *{box-sizing:border-box}
-.c-find-active [hidden]{display:none!important}
-.c-find-active :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-find-active{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow-wrap:break-word;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--surface);font-family:var(--font-body);line-height:1.45}
+.c-find-active *{box-sizing:border-box;min-width:0}.c-find-active [hidden]{display:none!important}
+.c-find-active :is(button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid #fff;outline-offset:3px}
 .c-find-active svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.c-find-active button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-find-active button{font:inherit;font-weight:600;letter-spacing:-.01em;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .c-find-active .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.c-find-active .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
-.c-find-active h2{margin:0;font:var(--display-weight) clamp(1.6rem,6.4cqi,2.15rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-find-active .sub{margin:6px 0 0;color:var(--muted);font-weight:500;text-wrap:pretty}
-.c-find-active .soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 1.1em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
-.c-find-active .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
-@media (hover:hover){.c-find-active .soft:hover:not(:active){box-shadow:var(--soft-over)}}
-.c-find-active .card{width:min(100%,38rem);align-content:start;min-height:33rem}
-.c-find-active .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:56px;margin:0;padding:6px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
-.c-find-active .chip{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 16px;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring)}
+.c-find-active h2{margin:0;font:var(--display-weight) var(--h)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-find-active{color:#fff;background:#000}
+.c-find-active .bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.c-find-active::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgb(4 20 24/.72),rgb(4 20 24/.44) 34%,#0000 56%,rgb(4 20 24/.2) 66%,rgb(4 20 24/.8))}
+.c-find-active .bg{animation:c-find-active-pic .5s var(--ease-out)}@keyframes c-find-active-pic{from{opacity:.4;scale:1.03}}
+.c-find-active .in{display:grid;grid-template-rows:auto auto auto 1fr;min-height:clamp(41rem,66.7cqi,74rem);padding:clamp(22px,4.4cqi,72px)}
+.c-find-active h2{--h:clamp(3.2rem,10cqi,9rem);letter-spacing:-.045em}
+.c-find-active .sub{margin:clamp(8px,1.2cqi,16px) 0 0;font-size:clamp(1.0625rem,1.7cqi,1.4rem);font-weight:500;text-shadow:0 1px 14px rgb(0 0 0/.5)}
+.c-find-active .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:48px;margin:clamp(20px,2.6cqi,36px) 0 0}
+.c-find-active .chip{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 6px 0 18px;border-radius:min(var(--radius-control),99px);transition:scale .35s var(--spring);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 .c-find-active .chip:active{scale:.95}
-.c-find-active .chip i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--well)}
+.c-find-active .chip i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgb(255 255 255/.16)}@media (hover:hover){.c-find-active .chip:hover i{background:#fff;color:#000}}
 .c-find-active .chip svg{width:14px;height:14px;stroke-width:2.2}
-.c-find-active .clear{margin-left:auto;min-height:44px;padding:0 14px;border-radius:99px;text-decoration:underline;text-underline-offset:4px}
-.c-find-active .none{margin:0 auto 0 10px;color:var(--muted);font-weight:500}
-.c-find-active .back{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0;font-weight:600}
-.c-find-active ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@container (min-width:34rem){.c-find-active ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.c-find-active li{font-weight:600;line-height:1.3}
-.c-find-active li img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:8px;border-radius:var(--r-s);corner-shape:var(--corner);box-shadow:var(--soft-edge)}
-.c-find-active li small{display:block;font-weight:500;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.c-find-active *,.c-find-active *::before,.c-find-active *::after{transition:none!important;animation:none!important}}
-@media (forced-colors:active){.c-find-active :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
-@media (forced-colors:active){.c-find-active .chip{border:1px solid ButtonText}}
+.c-find-active :is(.clear,.undo){min-height:48px;padding:0 1.3em;border-radius:min(var(--radius-control),99px);color:#000;background:linear-gradient(#fff,rgb(255 255 255/.92));box-shadow:inset 0 -2px 4px rgb(0 0 0/.08),0 2px 4px rgb(0 0 0/.16),0 16px 30px -12px rgb(0 0 0/.5)}
+.c-find-active .none{margin:0;font-weight:500}
+.c-find-active .back{display:flex;flex-wrap:wrap;align-items:center;gap:14px;min-height:48px;margin:14px 0 0;font-weight:600;text-shadow:0 1px 12px rgb(0 0 0/.6)}.c-find-active .undo{text-shadow:none}
+.c-find-active ul{list-style:none;align-self:end;display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:0;padding:0}
+.c-find-active li{position:relative;width:clamp(4.6rem,9.4cqi,9rem);aspect-ratio:1;overflow:hidden;border-radius:var(--r-s);corner-shape:var(--corner);font-weight:600;font-size:.9375rem;line-height:1.2;box-shadow:0 0 0 2px rgb(255 255 255/.85),0 16px 28px -12px rgb(0 0 0/.7)}
+.c-find-active li img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-find-active li:not(:first-child) :is(b,small){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-find-active li:first-child{flex:1 1 100%;width:auto;aspect-ratio:auto;overflow:visible;border-radius:0;box-shadow:none;text-shadow:0 2px 20px rgb(0 0 0/.5)}.c-find-active li:first-child img{display:none}
+.c-find-active li:first-child b{display:block;font:var(--display-weight) clamp(1.9rem,4.2cqi,3.6rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-find-active li:first-child small{display:block;margin-top:6px;font-size:clamp(1.0625rem,1.6cqi,1.4rem);font-weight:500}
+@container (min-width:46rem){.c-find-active li:first-child{flex:1 1 40%}}
+@media (forced-colors:active){.c-find-active button{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-find-active *,.c-find-active ::before,.c-find-active ::after{transition:none!important;animation:none!important}}
 </style>
-<section class="c-find-active" aria-label="Cabins">
-  <div class="card">
-    <div><h2></h2><p class="sub">Cabins for the last weekend of the month.</p></div>
+<section class="c-find-active" aria-label="Cabins"><img class="bg" src="pictures/place-3.webp" alt="">
+  <div class="in">
+    <div><h2></h2><p class="sub">free on the last weekend of the month</p></div>
     <div class="chips" role="group" aria-label="Filters that are on"></div>
-    <p class="back"><span role="status"></span><button type="button" class="soft undo" hidden>Undo</button></p>
+    <p class="back"><span role="status"></span><button type="button" class="undo" hidden>Undo</button></p>
     <ul></ul>
   </div>
 </section>
 <script type="module" async>
 // Sample cabins and the filters that are on to begin with.
-const HAS = [['Jetty hut', 2, 74, 'water dog', 'pictures/place-1.webp'], ['The boathouse', 11, 40, 'water stove', 'pictures/place-5.webp'], ['Round lake', 3, 58, 'water stove dog', 'pictures/place-3.webp'], ['Matheson', 4, 96, 'water', 'pictures/place-19.webp'], ['Last hut', 8, 32, 'stove dog', 'pictures/place-18.webp'], ['Fog house', 5, 66, 'stove', 'pictures/place-23.webp']];
+const HAS = [['Jetty hut', 2, 74, 'water dog', 'pictures/sea-3.webp'], ['The boathouse', 11, 40, 'water stove', 'pictures/place-5.webp'], ['Round lake', 3, 58, 'water stove dog', 'pictures/place-3.webp'], ['Matheson', 4, 96, 'water', 'pictures/place-19.webp'], ['Last hut', 8, 32, 'stove dog', 'pictures/place-18.webp'], ['Fog house', 5, 66, 'stove', 'pictures/place-23.webp']];
 const ON = [['By the water', (c) => c[3].includes('water')], ['Has a stove', (c) => c[3].includes('stove')], ['Dogs welcome', (c) => c[3].includes('dog')], ['Under €70', (c) => c[2] < 70], ['Sleeps 3 or more', (c) => c[1] >= 3]];
 for (const r of document.querySelectorAll('.c-find-active')) {
-  const $ = (s) => r.querySelector(s), chips = $('.chips'), ul = $('ul'), h = $('h2'), say = $('[role=status]'), undo = $('.undo'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let on = ON.map((_, i) => i), past = [];
+  const $ = (s) => r.querySelector(s), chips = $('.chips'), ul = $('ul'), h = $('h2'), say = $('[role=status]'), undo = $('.undo'), bg = $('.bg'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let on = ON.map((_, i) => i), past = [];
   const draw = (said) => {
     const l = HAS.filter((c) => on.every((i) => ON[i][1](c))); h.textContent = l.length ? `${l.length} cabin${l.length > 1 ? 's' : ''}` : 'No cabin fits';
-    ul.innerHTML = l.map((c) => `<li><img src="${c[4]}" alt="">${c[0]}<small>€${c[2]}, sleeps ${c[1]}</small></li>`).join('');
+    ul.innerHTML = l.map((c) => `<li><img src="${c[4]}" alt=""><b>${c[0]}</b><small>€${c[2]} a night, sleeps ${c[1]}</small></li>`).join(''); if (l.length && bg.getAttribute('src').split('/').pop() !== l[0][4].split('/').pop()) { bg.src = l[0][4]; bg.getAnimations().forEach((a) => { a.currentTime = 0; a.play(); }); }
     chips.innerHTML = on.length ? on.map((i) => `<button type="button" class="chip" value="${i}" aria-label="Take off: ${ON[i][0]}">${ON[i][0]}<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></i></button>`).join('') + (on.length > 1 ? '<button type="button" class="clear">Clear all</button>' : '') : '<p class="none">No filters. Every cabin is shown.</p>';
     say.textContent = said || ''; undo.hidden = !past.length;
   };

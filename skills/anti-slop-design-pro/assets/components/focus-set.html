@@ -8,12 +8,12 @@ keys: press Tab and watch; arrows move the lens once the picture has it
 picture: any, for the lens
 -->
 <style>
-.c-focus-set{container-type:inline-size;position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;font-family:var(--font-body);color:var(--ink)}
-.c-focus-set>div{display:grid;align-content:space-between;gap:28px;min-height:15rem;padding:clamp(18px,3cqi,30px);border-radius:var(--r-l);corner-shape:var(--corner);grid-column:span 3}
-.c-focus-set .day{background:var(--plate);box-shadow:var(--plate-edge)}.c-focus-set .night{background:var(--ink);color:var(--ground)}
-.c-focus-set h3{margin:0;font:var(--display-weight) clamp(1.5rem,4cqi,2.25rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-focus-set .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.c-focus-set :is(button,a){all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:50px;padding:0 22px;border-radius:min(var(--radius-control),99px);font-weight:600;cursor:pointer}
+.c-focus-set{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.12fr 1.12fr 1fr;align-content:end;gap:12px;box-sizing:border-box;min-height:45rem;padding:clamp(12px,1.6cqi,16px);border-radius:var(--r-l);corner-shape:var(--corner);background:#140b07;font-family:var(--font-body);color:var(--ink)}
+.c-focus-set>div{display:grid;align-content:space-between;gap:22px;min-height:13rem;padding:clamp(18px,2.4cqi,26px);border-radius:calc(var(--r-l) - 14px);corner-shape:var(--corner);box-shadow:0 24px 50px -18px rgb(0 0 0/.7)}
+.c-focus-set .day{background:var(--plate)}.c-focus-set .night{background:var(--ink);color:var(--ground)}
+.c-focus-set h3{margin:0;font:var(--display-weight) clamp(1.5rem,2.9cqi,2rem)/1.08 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-focus-set .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.c-focus-set :is(button,a){all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:50px;padding:0 18px;border-radius:min(var(--radius-control),99px);font-weight:600;cursor:pointer}
 .c-focus-set .day button{background:var(--soft);box-shadow:var(--soft-edge)}.c-focus-set .night button{box-shadow:inset 0 0 0 .5px rgb(255 255 255/.3),inset 0 1px 0 rgb(255 255 255/.24);background:color-mix(in oklab,var(--ink),var(--ground) 16%)}
 .c-focus-set a{padding:0 4px;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1.5px}
 /* The real ring is there without any script: two lines, one light and one dark, so one of them always shows. */
@@ -22,19 +22,19 @@ picture: any, for the lens
 .c-focus-set.walks .day button:focus-visible{box-shadow:var(--soft-edge)}
 .c-focus-set .ring{position:absolute;left:0;top:0;z-index:3;pointer-events:none;border-radius:var(--rr,99px);box-shadow:0 0 0 3px #000,0 0 0 5.5px #fff,inset 0 0 0 2.5px #fff;opacity:0;transition:translate .18s var(--ease-out),width .18s var(--ease-out),height .18s var(--ease-out),opacity .12s}
 .c-focus-set .ring.on{opacity:1}
-.c-focus-set .text{grid-column:span 2;background:var(--well)}.c-focus-set .text p{margin:0;font-size:var(--text-3);line-height:1.4;font-weight:500}
-.c-focus-set ::selection{background:var(--accent);color:var(--accent-ink)}
-.c-focus-set .look{position:relative;grid-column:span 4;padding:0;min-height:22rem;overflow:hidden;cursor:none;background:#000;touch-action:none}
-.c-focus-set .look img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.c-focus-set .lens{--z:2.4;position:absolute;left:0;top:0;width:150px;height:150px;margin:-75px;border-radius:50%;overflow:hidden;translate:var(--x,50cqi) var(--y,50%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.5),0 0 0 3px #fff,0 20px 40px -8px rgb(0 0 0/.6);pointer-events:none}
-.c-focus-set .lens img{inset:auto;left:75px;top:75px;width:var(--w);height:var(--h);max-width:none;transform-origin:0 0;transform:scale(var(--z)) translate(calc(-1*var(--px)),calc(-1*var(--py)))}
-.c-focus-set .look p{position:absolute;left:18px;bottom:18px;margin:0;padding:11px 18px;border-radius:99px;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600}
-@container (max-width:44rem){.c-focus-set>div,.c-focus-set .text,.c-focus-set .look{grid-column:1/-1}.c-focus-set .text{min-height:0}}
+.c-focus-set .text{color:var(--accent-ink);background:var(--accent)}.c-focus-set .text p{margin:0;font-size:1.0625rem;line-height:1.45;font-weight:500}
+.c-focus-set ::selection{background:var(--accent-ink);color:var(--accent)}
+.c-focus-set .look{position:absolute;z-index:-1;inset:0;padding:0;min-height:0;border-radius:inherit;box-shadow:none;overflow:hidden;cursor:none;background:#000;touch-action:none}
+.c-focus-set .look img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.c-focus-set .lens{--z:1.38;position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px;border-radius:50%;overflow:hidden;translate:var(--x,50cqi) var(--y,50%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.5),0 0 0 3px #fff,0 20px 40px -8px rgb(0 0 0/.6);pointer-events:none}
+.c-focus-set .lens img{inset:auto;left:100px;top:100px;width:var(--w);height:var(--h);max-width:none;transform-origin:0 0;transform:scale(var(--z)) translate(calc(-1*var(--px)),calc(-1*var(--py)))}
+.c-focus-set .look p{position:absolute;left:clamp(16px,2.4cqi,26px);top:clamp(16px,2.4cqi,26px);margin:0;padding:11px 18px;border-radius:99px;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600}
+@container (max-width:50rem){.c-focus-set .day,.c-focus-set .night,.c-focus-set .text{grid-column:1/-1;min-height:9.5rem}.c-focus-set .day{margin-top:21rem}.c-focus-set .look{bottom:auto;height:25rem;border-radius:0}.c-focus-set .lens{--z:2.2;width:150px;height:150px;margin:-75px}.c-focus-set .lens img{left:75px;top:75px}}
 @media (prefers-reduced-motion:reduce){.c-focus-set .ring{transition:none}}
 </style>
 <section class="c-focus-set" aria-label="Focus, selection and pointer">
-  <div class="day"><h3>On a light surface</h3><div class="row"><button type="button">Keep it</button><button type="button">Ask Leela</button><a href="#focus-set-ring">How it is built</a></div></div>
-  <div class="night"><h3>On a dark one, the same ring</h3><div class="row"><button type="button">Play</button><button type="button">Next</button><a href="#focus-set-ring">Read the words</a></div></div>
+  <div class="day"><h3>On one surface</h3><div class="row"><button type="button">Keep</button><button type="button">Ask Leela</button><a href="#focus-set-ring">Read on</a></div></div>
+  <div class="night"><h3>On its opposite, the same ring</h3><div class="row"><button type="button">Play</button><button type="button">Next</button><a href="#focus-set-ring">Read the words</a></div></div>
   <div class="text"><h3 id="focus-set-ring">Select these words</h3><p>One line is light, one is dark. Whatever is behind them, one of the two is seen.</p></div>
   <div class="look" tabindex="0" role="img" aria-label="Old painting of men around a table, with a magnifying lens. Arrow keys move the lens."><img src="pictures/syndics.webp" alt=""><span class="lens"><img src="pictures/syndics.webp" alt=""></span><p>Look closer</p></div>
 </section>
@@ -44,7 +44,7 @@ for (const s of document.querySelectorAll('.c-focus-set')) {
   const walk = () => { const a = document.activeElement; if (!s.contains(a) || a === look || !a.matches(':focus-visible')) return ring.classList.remove('on'); const r = a.getBoundingClientRect(), o = s.getBoundingClientRect(), fresh = !ring.classList.contains('on'); if (fresh) ring.style.transition = 'none'; ring.style.cssText += `;translate:${r.left - o.left - 6}px ${r.top - o.top - 6}px;width:${r.width + 12}px;height:${r.height + 12}px;--rr:calc(${getComputedStyle(a).borderRadius} + 6px)`; if (fresh) { ring.offsetWidth; ring.style.transition = ''; } ring.classList.add('on'); };
   s.addEventListener('focusin', walk); s.addEventListener('focusout', () => queueMicrotask(walk)); new ResizeObserver(walk).observe(s);
   /* The lens shows the same picture larger, with the same crop */
-  let x = .565, y = .44; const put = () => { const W = look.clientWidth, H = look.clientHeight, k = Math.max(W / big.naturalWidth, H / big.naturalHeight), w = big.naturalWidth * k, h = big.naturalHeight * k; if (!w) return; for (const [n, v] of Object.entries({ '--x': x * W, '--y': y * H, '--w': w, '--h': h, '--px': x * W + (w - W) / 2, '--py': y * H + (h - H) / 2 })) lens.style.setProperty(n, `${v}px`); };
+  let x = look.clientWidth > 700 ? .53 : .55, y = .31; const put = () => { const W = look.clientWidth, H = look.clientHeight, k = Math.max(W / big.naturalWidth, H / big.naturalHeight), w = big.naturalWidth * k, h = big.naturalHeight * k; if (!w) return; for (const [n, v] of Object.entries({ '--x': x * W, '--y': y * H, '--w': w, '--h': h, '--px': x * W + (w - W) / 2, '--py': y * H })) lens.style.setProperty(n, `${v}px`); };
   look.addEventListener('pointermove', (e) => { const r = look.getBoundingClientRect(); x = (e.clientX - r.left) / r.width; y = (e.clientY - r.top) / r.height; x = Math.max(0, Math.min(1, x)); y = Math.max(0, Math.min(1, y)); put(); });
   look.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') look.setPointerCapture(e.pointerId); });
   look.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-.04, 0], ArrowRight: [.04, 0], ArrowUp: [0, -.05], ArrowDown: [0, .05] }[e.key]; if (!d) return; e.preventDefault(); x = Math.max(0, Math.min(1, x + d[0])); y = Math.max(0, Math.min(1, y + d[1])); put(); });

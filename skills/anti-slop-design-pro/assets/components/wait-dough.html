@@ -4,6 +4,7 @@ title: Dough in a glass bowl that rises with what is done
 use: an import, a copy, a build, an upload of more than five seconds, where people can go and do something else
 not: waits under two seconds; or when you cannot count what is done
 motion: the dough rises only when something is really done; a thumb pressed into it springs back. When nothing has moved for four seconds it says so. For reduced motion it rises without wobble
+picture: the table is a photograph of dark boards
 keys: the buttons hold, go on and begin again; the bowl is a progress bar for a screen reader
 scene: a glass measuring bowl on a kitchen table, drawn. To drive it yourself: section.dispatchEvent(new CustomEvent('done', { detail: { done: 212, of: 340 } }))
 -->
@@ -22,6 +23,8 @@ scene: a glass measuring bowl on a kitchen table, drawn. To drive it yourself: s
 .c-wait-dough .go{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:54px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--on,#000);background:linear-gradient(rgb(255 255 255/.2),#0000 50%,rgb(0 0 0/.1)),var(--go,#fff);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),inset 0 -1.5px 2px rgb(0 0 0/.16),0 1px 2px rgb(0 0 0/.3),0 14px 24px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring)}.c-wait-dough .go:active{scale:.965}.c-wait-dough .go:focus-visible{outline:3px solid var(--ring,currentColor);outline-offset:3px}
 .c-wait-dough .so{all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:54px;padding:0 22px;border-radius:min(var(--radius-control),99px);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;color:#fff;background:oklch(from var(--accent) .3 .05 45);box-shadow:inset 0 1px 0 rgb(255 255 255/.3),0 8px 16px -8px rgb(0 0 0/.6)}.c-wait-dough .so:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @container (max-width:40rem){.c-wait-dough .in{min-height:38rem}.c-wait-dough .say{width:100%;padding:26px 24px 22px}.c-wait-dough svg.bowl{width:min(92%,27rem);right:4%;bottom:15%}.c-wait-dough .in::before{inset-block-start:72%}.c-wait-dough h2{font-size:min(15cqi,4.6rem)}.c-wait-dough .say p{font-size:1.0625rem;margin-top:10px;max-width:28ch}.c-wait-dough .row{width:100%}.c-wait-dough .row>*{flex:1;padding:0 12px;white-space:nowrap}}
+.c-wait-dough .in::before{background:linear-gradient(rgb(255 230 200/.4),rgb(255 230 200/.06) 8px 30%,rgb(0 0 0/.34)),url(pictures/made-2.webp) 0 -168px/1500px auto}
+@container (min-width:40.01rem){.c-wait-dough .in{min-height:clamp(41rem,66.7cqi,74rem)}.c-wait-dough svg.bowl{width:min(60%,64rem);bottom:6%;right:2%}.c-wait-dough h2{--h:clamp(4rem,9.4cqi,10rem);letter-spacing:-.055em}.c-wait-dough .say p{font-size:clamp(1.1875rem,1.7cqi,1.6rem)}}
 </style>
 <section class="c-wait-dough" aria-label="Recipes coming in"><div class="in">
   <svg class="bowl" viewBox="0 0 560 420" aria-hidden="true"><defs>

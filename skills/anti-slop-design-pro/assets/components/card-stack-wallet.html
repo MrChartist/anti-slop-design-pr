@@ -9,12 +9,12 @@ picture: one with colour and light in it; the glass is only as good as what is b
 -->
 <style>
 .c-card-stack-wallet{container-type:inline-size;font-family:var(--font-body);color:#fff}
-.c-card-stack-wallet .k{position:relative;isolation:isolate;overflow:hidden;height:42rem;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-card-stack-wallet .k{position:relative;isolation:isolate;overflow:hidden;height:clamp(42rem,66.8cqi,60rem);border-radius:var(--r-l);corner-shape:var(--corner)}
 .c-card-stack-wallet .k>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;z-index:-2}
 .c-card-stack-wallet .k::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(70deg,rgb(0 0 0/.82),rgb(0 0 0/.5) 36%,rgb(0 0 0/0) 66%)}
 .c-card-stack-wallet .say{position:absolute;left:clamp(22px,4cqi,46px);bottom:clamp(22px,4cqi,42px);width:42%}
 .c-card-stack-wallet h2{margin:0;font:var(--display-weight) clamp(3.2rem,8.6cqi,6.2rem)/.92 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-card-stack-wallet .say p{margin:16px 0 0;max-width:31ch;font-weight:500;font-size:1.0625rem;line-height:1.4;text-wrap:pretty}
+.c-card-stack-wallet .say p{margin:16px 0 0;max-width:31ch;font-weight:500;font-size:clamp(1.0625rem,1.75cqi,1.375rem);line-height:1.4;text-wrap:pretty}
 .c-card-stack-wallet ol{list-style:none;margin:0;padding:0;position:absolute;right:clamp(22px,4cqi,46px);top:clamp(22px,3.4cqi,38px);bottom:0;width:min(46%,480px)}
 .c-card-stack-wallet li{position:absolute;inset:0 0 auto;height:270px;transform:translateY(calc(var(--y,0)*1px)) scale(var(--z,1));transform-origin:50% 0;transition:transform .55s var(--spring)}.c-card-stack-wallet li.drag{transition:none}
 .c-card-stack-wallet .g{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-rows:auto 1fr;width:100%;height:100%;padding:18px 24px 22px;border-radius:calc(var(--r-l)*.62);corner-shape:var(--corner);touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;

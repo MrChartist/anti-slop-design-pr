@@ -10,15 +10,15 @@ scene: the sky, its clouds, sun, stars and rain are drawn
 -->
 <style>
 .c-card-weather-glass{container-type:inline-size;font-family:var(--font-body);color:#fff}
-.c-card-weather-glass .k{position:relative;isolation:isolate;overflow:hidden;height:41rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
+.c-card-weather-glass .k{position:relative;isolation:isolate;overflow:hidden;height:clamp(41rem,66.8cqi,60rem);border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
 .c-card-weather-glass canvas{position:absolute;inset:0;z-index:-3;width:100%;height:100%}.c-card-weather-glass canvas.r{z-index:-1}
 .c-card-weather-glass .k>img{position:absolute;left:0;bottom:0;z-index:-2;width:100%;height:max(78%,57.3cqi);object-fit:cover;object-position:62% 100%}
-.c-card-weather-glass .g{position:absolute;right:clamp(12px,2.6cqi,28px);top:clamp(12px,2.6cqi,28px);bottom:clamp(12px,2.6cqi,28px);width:22.5rem;box-sizing:border-box;padding:30px 28px 24px;display:grid;grid-template-rows:auto auto 1fr auto auto;border-radius:min(calc(var(--r-l)*.8),52px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:blur(14px) saturate(1.7) brightness(.7);backdrop-filter:blur(14px) saturate(1.7) brightness(.7)}
+.c-card-weather-glass .g{position:absolute;right:clamp(12px,2.6cqi,28px);top:clamp(12px,2.6cqi,28px);bottom:clamp(12px,2.6cqi,28px);width:clamp(22.5rem,38cqi,32rem);font-size:clamp(1rem,1.6cqi,1.25rem);box-sizing:border-box;padding:30px 28px 24px;display:grid;grid-template-rows:auto auto 1fr auto auto;border-radius:min(calc(var(--r-l)*.8),52px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:blur(14px) saturate(1.7) brightness(.7);backdrop-filter:blur(14px) saturate(1.7) brightness(.7)}
 .c-card-weather-glass .o{display:flex;justify-content:space-between;font-weight:600;font-size:var(--text-2);font-variant-numeric:tabular-nums}
 .c-card-weather-glass .o>*{margin:0;font:inherit}
-.c-card-weather-glass .t{margin:18px 0 0 -.05em;font:var(--display-weight) 8.5rem/.86 var(--font-display);letter-spacing:-.07em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-card-weather-glass .t{margin:18px 0 0 -.05em;font:var(--display-weight) clamp(8.5rem,15cqi,13rem)/.86 var(--font-display);letter-spacing:-.07em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
 .c-card-weather-glass .t sup{font-size:.6em;vertical-align:.42em;line-height:0;letter-spacing:0}
-.c-card-weather-glass .s{margin:20px 0 0}.c-card-weather-glass .s b{display:block;font:var(--display-weight) 1.875rem/1.08 var(--font-display);letter-spacing:-.035em;text-wrap:balance}.c-card-weather-glass .s span{display:block;margin-top:8px;font-weight:500;line-height:1.4;text-wrap:pretty}
+.c-card-weather-glass .s{margin:20px 0 0}.c-card-weather-glass .s b{display:block;font:var(--display-weight) clamp(1.875rem,3cqi,2.6rem)/1.08 var(--font-display);letter-spacing:-.035em;text-wrap:balance}.c-card-weather-glass .s span{display:block;margin-top:8px;font-weight:500;line-height:1.4;text-wrap:pretty}
 .c-card-weather-glass .h{position:relative;display:grid;grid-template-columns:repeat(24,1fr);gap:3px;align-items:end;height:112px;cursor:ew-resize}
 .c-card-weather-glass .h i{position:relative;height:calc(18% + var(--v)*82%);border-radius:99px;background:rgb(255 255 255/.34);transition:background-color .15s,scale .25s var(--spring);transform-origin:50% 100%}
 .c-card-weather-glass .h i.w::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--w)*100%);border-radius:inherit;background:oklch(from var(--accent) .8 .11 235)}

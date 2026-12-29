@@ -9,7 +9,7 @@ picture: one wide photograph for each place, good even as a slice
 -->
 <style>
 .c-nav-photo-preview{container-type:inline-size;font-family:var(--font-body);color:#fff}
-.c-nav-photo-preview .k{position:relative;isolation:isolate;overflow:hidden;height:42rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
+.c-nav-photo-preview .k{position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:42rem;aspect-ratio:3/2;max-height:max(42rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
 .c-nav-photo-preview .pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.04;transition:opacity .3s linear,scale .9s var(--ease-out)}.c-nav-photo-preview .pics .on{opacity:1;scale:1}
 .c-nav-photo-preview .pics::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.44),#0000 26%,#0000 34%,rgb(0 0 0/.46) 58%,rgb(0 0 0/.76));transition:opacity .3s}.c-nav-photo-preview .open .pics::after{opacity:0}
 .c-nav-photo-preview header{position:absolute;z-index:4;inset:clamp(14px,2.2cqi,24px) clamp(14px,2.2cqi,24px) auto clamp(24px,4.4cqi,50px);display:flex;justify-content:space-between;align-items:center}

@@ -14,9 +14,9 @@ picture: one thing, cut out; the stages are made from it with a filter and a cli
 .c-stage h3{margin:0;font:var(--display-weight) clamp(2rem,5vw,3.75rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;margin:0 0 12px}
 .c-stage p{margin:0;max-width:34ch;font-size:1.125rem;font-weight:500;line-height:1.5;color:var(--muted)}
 /* The room gets its light from the glass: --heat is 1 in the fire and 0 when it can be picked up. */
-.c-stage .pic{--heat:calc(var(--from) + (var(--to) - var(--from))*var(--p,.5));position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5;max-height:34rem;width:100%;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(46% 38% at 50% var(--mid,50%),oklch(from var(--accent) .78 .17 62/calc(var(--heat)*.8)),#0000 80%),radial-gradient(80% 66% at 50% var(--mid,50%),oklch(from var(--accent) .6 .17 46/calc(var(--heat)*.62)),#0000 88%),linear-gradient(oklch(from var(--accent) calc(.9 - var(--heat)*.68) .02 calc(70 - var(--heat)*20)),oklch(from var(--accent) calc(.8 - var(--heat)*.62) .025 60) 74%,oklch(from var(--accent) calc(.86 - var(--heat)*.7) .02 60) 74.500%,oklch(from var(--accent) calc(.76 - var(--heat)*.6) .025 60))}
-.c-stage .pic::after{content:"";position:absolute;z-index:-1;left:50%;bottom:9.5%;width:52%;height:7%;translate:-50% 0;border-radius:50%;background:rgb(0 0 0/calc(.5 - var(--heat)*.2));filter:blur(14px)}
-.c-stage .pic img{position:absolute;left:50%;bottom:13%;height:74%;width:auto;translate:-50% 0;transform-origin:50% 100%}
+.c-stage .pic{--cx:50%;--heat:calc(var(--from) + (var(--to) - var(--from))*var(--p,.5));position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5;max-height:34rem;width:100%;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(46% 38% at var(--cx) var(--mid,50%),oklch(from var(--accent) .78 .17 62/calc(var(--heat)*.8)),#0000 80%),radial-gradient(80% 66% at var(--cx) var(--mid,50%),oklch(from var(--accent) .6 .17 46/calc(var(--heat)*.62)),#0000 88%),linear-gradient(oklch(from var(--accent) calc(.9 - var(--heat)*.68) .02 calc(70 - var(--heat)*20)),oklch(from var(--accent) calc(.8 - var(--heat)*.62) .025 60) 74%,oklch(from var(--accent) calc(.86 - var(--heat)*.7) .02 60) 74.500%,oklch(from var(--accent) calc(.76 - var(--heat)*.6) .025 60))}
+.c-stage .pic::after{content:"";position:absolute;z-index:-1;left:var(--cx);bottom:9.5%;width:52%;height:7%;translate:-50% 0;border-radius:50%;background:rgb(0 0 0/calc(.5 - var(--heat)*.2));filter:blur(14px)}
+.c-stage .pic img{position:absolute;left:var(--cx);bottom:13%;height:74%;width:auto;translate:-50% 0;transform-origin:50% 100%}
 .c-stage .hot{filter:grayscale(1) contrast(.7) brightness(1.15) sepia(1) saturate(4.5) hue-rotate(-18deg) drop-shadow(0 0 34px oklch(from var(--accent) .75 .17 55/.8));opacity:var(--heat)}
 .c-stage .clear{filter:grayscale(1) brightness(1.22) contrast(.8);opacity:.92}
 /* It grows from a gather the size of a fist, and the glow stays with it. */
@@ -28,11 +28,15 @@ picture: one thing, cut out; the stages are made from it with a filter and a cli
 @media (min-width:48rem) and (min-height:32rem) and (prefers-reduced-motion:no-preference) and (scripting:enabled){
   .c-stage{height:calc(var(--n)*90vh);view-timeline:--stage}
   .c-stage ol{position:sticky;top:0;height:100vh;display:block}
-  .c-stage li{position:absolute;inset:0;grid-template-columns:2fr 3fr;align-items:center;gap:clamp(24px,5vw,72px);opacity:var(--on,0);visibility:var(--vis,hidden)}
+  .c-stage li{position:absolute;inset:0;display:block;opacity:var(--on,0);visibility:var(--vis,hidden)}
   .c-stage li:first-child{--on:1;--vis:visible}
   .c-stage[data-live] li{--on:0;--vis:hidden}
   .c-stage[data-live] li.now{--on:1;--vis:visible}
-  .c-stage .pic{height:78vh;max-height:none;aspect-ratio:auto}
+  /* Held, the room is as large as the window and the words stand in it. */
+  .c-stage .pic{--cx:66%;position:absolute;inset:0;height:auto;max-height:none;aspect-ratio:auto}.c-stage .pic::after{width:30%}.c-stage .pic img{height:78%}.c-stage .blown{scale:calc(.8 + var(--p,.6)*.2) calc(.72 + var(--p,.6)*.28)}
+  .c-stage li>div:first-child{position:absolute;z-index:1;left:clamp(28px,5vw,96px);top:50%;width:min(40%,34rem);translate:0 -50%;color:oklch(from var(--accent) .24 .03 50)}.c-stage li p{color:inherit;font-size:clamp(1.125rem,1.5vw,1.5rem);text-wrap:pretty}.c-stage h3{font-size:clamp(2.6rem,6.2vw,6.5rem);line-height:.96}
+  .c-stage li:first-child>div:first-child{color:#fff}
+  .c-stage .deg{left:clamp(28px,5vw,96px);bottom:clamp(24px,4vw,64px);font-size:1.125rem;padding:12px 22px}
 }
 </style>
 <section class="c-stage" aria-label="How a vase is made">

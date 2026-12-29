@@ -12,14 +12,14 @@ picture: taken by whoever wrote it, large enough to look at
 .c-soc-post article{display:grid;padding:12px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
 .c-soc-post figure{position:relative;margin:0;min-height:clamp(22rem,96cqi,30rem);overflow:hidden;border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);background:#000}
 .c-soc-post figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.c-soc-post figcaption{position:absolute;left:16px;bottom:16px;padding:9px 18px;border-radius:min(var(--radius-control),99px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:500;font-size:var(--text-1)}
-.c-soc-post .w{display:grid;align-content:start;gap:16px;padding:clamp(22px,4cqi,44px) clamp(10px,4cqi,44px) clamp(12px,3cqi,32px)}
+.c-soc-post figcaption{position:absolute;left:16px;bottom:16px;padding:9px 18px;border-radius:min(var(--radius-control),99px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:500;font-size:var(--text-2)}
+.c-soc-post .w{display:grid;align-content:start;gap:14px;padding:clamp(22px,3cqi,34px) clamp(10px,4cqi,44px) clamp(12px,3cqi,32px)}
 .c-soc-post p{margin:0}.c-soc-post .when{font-weight:500;color:var(--muted)}
 .c-soc-post h2{margin:0;font:var(--display-weight) clamp(2.1rem,5.4cqi,3.5rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-soc-post .text{display:grid;gap:.8em;max-width:46ch;font-size:clamp(1.0625rem,1.9cqi,1.1875rem);line-height:1.55;text-wrap:pretty}
-.c-soc-post h3{margin:14px 0 0;font-size:var(--text-2);font-weight:600}
+.c-soc-post h3{margin:8px 0 0;font-size:var(--text-2);font-weight:600}
 .c-soc-post ol{display:grid;margin:0;padding:0;list-style:none}
-.c-soc-post li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;padding:10px 0;transition:opacity .26s,translate .38s var(--spring)}
+.c-soc-post li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;padding:7px 0;transition:opacity .26s,translate .38s var(--spring)}
 .c-soc-post .me{display:grid;place-items:center;width:44px;height:44px;border-radius:min(var(--radius-control),50%);background:linear-gradient(rgb(255 255 255/.26),#0000),var(--p,var(--color-1));color:var(--pi,var(--color-1-ink));box-shadow:inset 0 1px 1px rgb(255 255 255/.4),0 3px 6px -2px rgb(0 0 0/.4);font-weight:600;font-size:1.0625rem}
 .c-soc-post li:nth-child(even) .me{--p:var(--color-2,var(--accent));--pi:var(--color-2-ink,var(--accent-ink))}.c-soc-post .own .me{--p:var(--ink);--pi:var(--ground)}
 .c-soc-post li>div{line-height:1.45;overflow-wrap:anywhere}.c-soc-post li b{font-weight:600}.c-soc-post li small{font-size:var(--text-1);color:var(--muted);font-weight:500;margin-left:6px}
@@ -35,7 +35,7 @@ picture: taken by whoever wrote it, large enough to look at
 .c-soc-post button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (hover:hover){.c-soc-post li button:hover{box-shadow:var(--soft-over)}}
 @starting-style{.c-soc-post .own{opacity:0;translate:0 18px}}
-@container (min-width:52rem){.c-soc-post article{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.c-soc-post figure{min-height:42rem}}
+@container (min-width:52rem){.c-soc-post article{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.c-soc-post article{min-height:45rem;box-sizing:border-box}.c-soc-post figure{min-height:0}.c-soc-post .w{align-content:center}}
 @media (forced-colors:active){.c-soc-post :is(button,.me){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-soc-post :is(li,button){transition:none}}
 </style>

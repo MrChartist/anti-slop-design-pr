@@ -18,16 +18,16 @@ picture: seven, each as wide as it lasts. The day is a sample; the photographs c
 .c-ppl-day-with :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .c-ppl-day-with [hidden]{display:none!important}
 .c-ppl-day-with .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.c-ppl-day-with{--ink:oklch(from var(--accent) .24 .04 265);color:var(--ink);background:var(--bg,#fff)}
+.c-ppl-day-with{--ink:oklch(from var(--accent) .24 .04 265);--ph:clamp(23rem,39.5cqi,34rem);color:var(--ink);background:radial-gradient(80% 70% at 78% 0,rgb(255 255 255/.4),#0000),var(--bg,#fff)}
 .c-ppl-day-with .top{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:10px clamp(20px,4cqi,50px);padding:clamp(24px,4.4cqi,48px) clamp(20px,4.4cqi,50px) clamp(18px,2.6cqi,28px)}
 .c-ppl-day-with .clk{font-family:var(--font-display);font-weight:var(--display-weight);font-size:clamp(5.6rem,18.6cqi,12.8rem);line-height:.76;letter-spacing:-.07em;margin-left:-.03em;font-variant-numeric:tabular-nums}
 .c-ppl-day-with .top h2{font-size:clamp(1.5rem,3.4cqi,2.3rem);line-height:1.06;max-width:15em}.c-ppl-day-with .top p{margin-top:8px;font-weight:550;max-width:27rem;min-height:3em;text-wrap:balance}
-.c-ppl-day-with .run{position:relative}.c-ppl-day-with .run::before{content:"";position:absolute;z-index:2;left:50%;top:-10px;height:calc(23rem + 20px);width:4px;margin-left:-2px;border-radius:4px;background:#fff;box-shadow:0 0 0 1px rgb(0 0 0/.12),0 3px 10px rgb(0 0 0/.4);pointer-events:none}
+.c-ppl-day-with .run{position:relative}.c-ppl-day-with .run::before{content:"";position:absolute;z-index:2;left:50%;top:-10px;height:calc(var(--ph) + 20px);width:4px;margin-left:-2px;border-radius:4px;background:#fff;box-shadow:0 0 0 1px rgb(0 0 0/.12),0 3px 10px rgb(0 0 0/.4);pointer-events:none}
 .c-ppl-day-with .sc{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y;padding-bottom:20px}.c-ppl-day-with .sc::-webkit-scrollbar{display:none}.c-ppl-day-with .sc:active{cursor:grabbing}.c-ppl-day-with .sc:focus-visible{outline:0}.c-ppl-day-with .run:has(:focus-visible)::after{content:"";position:absolute;z-index:3;inset:-6px 6px 6px;border:3px solid var(--ink);border-radius:24px;pointer-events:none}
 .c-ppl-day-with .day{display:flex;gap:4px;width:max-content}.c-ppl-day-with .strip{width:max-content;padding-inline:50cqi}
-.c-ppl-day-with .p{position:relative;height:23rem;width:calc(var(--h)*var(--w) - 4px);overflow:hidden;border-radius:18px;corner-shape:var(--corner)}.c-ppl-day-with .sc{--w:8.6rem}.c-ppl-day-with .day{min-height:23rem}.c-ppl-day-with .p img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.c-ppl-day-with .p{position:relative;height:var(--ph);width:calc(var(--h)*var(--w) - 4px);overflow:hidden;border-radius:min(var(--r-m),24px);corner-shape:var(--corner)}.c-ppl-day-with .sc{--w:8.6rem}.c-ppl-day-with .day{min-height:var(--ph)}.c-ppl-day-with .p img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .c-ppl-day-with .hrs{position:relative;height:44px;font-weight:600;font-variant-numeric:tabular-nums}.c-ppl-day-with .hrs i{position:absolute;top:14px;font-style:normal;translate:-50% 0}
-@container (max-width:39.99rem){.c-ppl-day-with .top{grid-template-columns:1fr}.c-ppl-day-with .sc{--w:6.4rem}.c-ppl-day-with .day{min-height:19rem}.c-ppl-day-with .p{height:19rem}.c-ppl-day-with .run::before{height:calc(19rem + 20px)}}
+@container (max-width:39.99rem){.c-ppl-day-with .top{grid-template-columns:1fr}.c-ppl-day-with .sc{--w:6.4rem}.c-ppl-day-with .run{--ph:19rem}}
 </style>
 <section class="c-ppl-day-with" aria-labelledby="ppl-day-with-h"><div class="top"><div class="clk" aria-hidden="true"></div><div><h2 id="ppl-day-with-h"></h2><p></p></div></div><div class="run"><div class="sc" tabindex="0" role="slider" aria-label="The hour of the day" aria-orientation="horizontal"><div class="strip"><div class="day"></div><div class="hrs" aria-hidden="true"></div></div></div></div></section>
 <script type="module" async>

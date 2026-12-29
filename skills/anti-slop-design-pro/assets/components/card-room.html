@@ -9,7 +9,7 @@ picture: three or more of the same room, light ones; the glass darkens what is u
 -->
 <style>
 .c-card-room{container-type:inline-size;font-family:var(--font-body);color:#fff}
-.c-card-room .k{position:relative;isolation:isolate;overflow:hidden;height:44rem;border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(oklch(from var(--accent) .5 .012 100) 70%,oklch(from var(--accent) .34 .014 100))}
+.c-card-room .k{position:relative;isolation:isolate;overflow:hidden;height:clamp(44rem,66.8cqi,60rem);border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(oklch(from var(--accent) .5 .012 100) 70%,oklch(from var(--accent) .34 .014 100))}
 .c-card-room .v{position:absolute;inset:0 0 auto;height:74%;z-index:-1;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0}.c-card-room .v::-webkit-scrollbar{display:none}
 .c-card-room .v img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;object-position:50% 100%;scroll-snap-align:start;scroll-snap-stop:always;user-select:none;-webkit-user-select:none}
 .c-card-room .top{position:absolute;inset:clamp(18px,2.8cqi,30px) clamp(18px,2.8cqi,30px) auto;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}.c-card-room .top>*{pointer-events:auto}
@@ -22,7 +22,7 @@ picture: three or more of the same room, light ones; the glass darkens what is u
 .c-card-room .foot p{margin:12px 0 0;font-weight:500;font-size:var(--text-2);line-height:1.4;font-variant-numeric:tabular-nums}.c-card-room .foot p b{font-weight:600;display:block}
 .c-card-room .go{min-height:60px;padding:0 32px;display:grid;place-items:center;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -12px rgb(0 0 0/.6);transition:scale .35s var(--spring),opacity .2s}.c-card-room .go:active{scale:.96}.c-card-room .go:disabled{opacity:.5;cursor:default}
 .c-card-room .nights{grid-column:1/-1;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));row-gap:6px;touch-action:pan-y}
-.c-card-room .nights button{position:relative;display:grid;justify-items:center;align-content:center;height:60px;font-weight:600;font-variant-numeric:tabular-nums;font-size:1.0625rem;line-height:1.15}.c-card-room .nights button span{font-size:.75rem;font-weight:600;opacity:.86}
+.c-card-room .nights button{position:relative;display:grid;justify-items:center;align-content:center;height:60px;font-weight:600;font-variant-numeric:tabular-nums;font-size:1.0625rem;line-height:1.15}.c-card-room .nights button span{font-size:.875rem;font-weight:600;opacity:.86}
 .c-card-room .nights button::before{content:"";position:absolute;inset:0;z-index:-1;transition:background-color .16s}
 .c-card-room .nights .in::before{background:#fff}.c-card-room .nights .in{color:#000}.c-card-room .nights .in.a::before{border-radius:min(var(--r-m),20px) 0 0 min(var(--r-m),20px)}.c-card-room .nights .in.z::before{border-radius:0 min(var(--r-m),20px) min(var(--r-m),20px) 0}.c-card-room .nights .in.a.z::before{border-radius:min(var(--r-m),20px)}
 .c-card-room .nights [aria-disabled=true]{opacity:.5;text-decoration:line-through;cursor:not-allowed}

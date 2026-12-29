@@ -23,7 +23,7 @@ picture: your own; it must still be known when it is as small as a coin
 .c-head-shrink .coin img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
 .c-head-shrink .coin::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.52),rgb(0 0 0/.14) 30%,rgb(0 0 0/.34) 46%,rgb(0 0 0/.74));opacity:calc(1 - var(--q))}
 .c-head-shrink h2{--f:clamp(2.6rem,11.6cqi,7.6rem);position:absolute;left:calc(var(--pad) + (72px - var(--pad))*var(--q));bottom:calc((var(--pad) + 88px)*(1 - var(--p)) + 24px*var(--p));margin:0;font:var(--display-weight) calc(var(--f) + (1.25rem - var(--f))*var(--p))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);white-space:nowrap}
-.c-head-shrink .sub{position:absolute;left:calc(var(--pad) + 2px);bottom:calc(var(--pad) + 38px);translate:0 50%;margin:0;max-width:calc(100% - var(--pad)*2 - 96px);font-weight:500;line-height:1.45;text-wrap:balance;opacity:calc(1 - var(--p)*3.4)}
+.c-head-shrink .sub{position:absolute;left:calc(var(--pad) + 2px);bottom:calc(var(--pad) + 38px);translate:0 50%;margin:0;white-space:pre-line;max-width:min(15rem,100% - var(--pad)*2 - 96px);font-weight:500;font-size:1.125rem;line-height:1.4;text-wrap:balance;opacity:calc(1 - var(--p)*3.4)}
 .c-head-shrink button,.c-head-shrink .back{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .c-head-shrink :is(button,.back):focus-visible{outline:3px solid #fff;outline-offset:3px}
 .c-head-shrink .back{position:absolute;left:calc(var(--pad) - 14px);top:12px;display:flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 8px;font-weight:600;opacity:calc(1 - var(--p)*3.4);border-radius:12px}
@@ -55,7 +55,7 @@ const SONGS = [['Salt on the Sill', 214], ['Nobody Mows in August', 187], ['The 
 const clock = (n) => `${n / 60 | 0}:${String(n % 60).padStart(2, '0')}`;
 for (const s of document.querySelectorAll('.c-head-shrink')) {
   const run = s.querySelector('.run'), top = s.querySelector('.top'), list = s.querySelector('ol'), play = s.querySelector('.play'); let at = -1, t = 0, on = false;
-  s.querySelector('.sub').textContent = `The Dry Docks. ${SONGS.length} songs, ${Math.round(SONGS.reduce((n, x) => n + x[1], 0) / 60)} minutes`;
+  s.querySelector('.sub').textContent = `The Dry Docks\n${SONGS.length} songs, ${Math.round(SONGS.reduce((n, x) => n + x[1], 0) / 60)} minutes`;
   list.innerHTML = SONGS.map(([n, l], i) => `<li><button type="button"><i>${i + 1}</i><span>${n}</span><span>${clock(l)}</span></button></li>`).join(''); const rows = [...list.querySelectorAll('button')];
   const show = () => { play.setAttribute('aria-pressed', on); play.ariaLabel = on ? 'Pause' : 'Play'; rows.forEach((r, i) => { i === at ? r.setAttribute('aria-current', 'true') : r.removeAttribute('aria-current'); r.lastElementChild.textContent = i === at ? `${clock(t)} of ${clock(SONGS[i][1])}` : clock(SONGS[i][1]); }); };
   const pick = (i) => { if (i === at) on = !on; else { at = i; t = 0; on = true; } show(); };

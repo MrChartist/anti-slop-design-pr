@@ -9,15 +9,18 @@ picture: any still with water in it; the film is made from it while you watch, s
 -->
 <style>
 .c-media-pip{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
-.c-media-pip .k{--p:clamp(20px,5cqi,56px);position:relative;isolation:isolate;overflow:hidden;height:44rem;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--surface) calc(l - .01) c h);box-shadow:var(--plate-edge)}
+.c-media-pip .k{--p:clamp(20px,5cqi,56px);position:relative;isolation:isolate;overflow:hidden;height:45rem;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--surface) calc(l - .01) c h);box-shadow:var(--plate-edge)}
 .c-media-pip .r{position:absolute;inset:0;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:auto;outline:none}
+/* The article runs on under the lower edge; the words fade there instead of being cut. */
+.c-media-pip .k::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5rem;pointer-events:none;background:linear-gradient(#0000,oklch(from var(--surface) calc(l - .01) c h) 82%)}
+.c-media-pip .v{z-index:1}
 .c-media-pip .r:focus-visible{box-shadow:inset 0 0 0 3px var(--accent);border-radius:inherit}
-.c-media-pip .d{height:25rem;margin:12px;border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);display:grid;place-items:center;font-weight:600;font-size:var(--text-2);color:var(--muted)}
+.c-media-pip .d{height:23rem;margin:12px;border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);display:grid;place-items:center;font-weight:600;font-size:var(--text-2);color:var(--muted)}
 .c-media-pip .out .d{background:var(--well);box-shadow:var(--well-edge)}
 .c-media-pip .k:not(.out) .v{corner-shape:var(--corner)}
 .c-media-pip .d button{all:unset;box-sizing:border-box;display:grid;place-items:center;height:48px;padding:0 22px;cursor:pointer;color:var(--ink);border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge)}.c-media-pip .d button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .c-media-pip .x{padding:clamp(28px,5cqi,52px) var(--p) 9rem}
-.c-media-pip h2{margin:0;font:var(--display-weight) clamp(3rem,10cqi,6.75rem)/.94 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);text-wrap:balance}
+.c-media-pip h2{margin:0;font:var(--display-weight) clamp(3rem,7.7cqi,5.25rem)/.94 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);text-wrap:balance}
 .c-media-pip .x p{margin:1.4em 0 0;max-width:36rem;font-size:clamp(1.125rem,2cqi,1.3125rem);line-height:1.55;text-wrap:pretty}.c-media-pip .x p:last-child{font-size:var(--text-2);color:var(--muted)}
 .c-media-pip .v{position:absolute;left:0;top:0;overflow:hidden;background:#000;color:#fff;transform-origin:0 0;border-radius:var(--rad,28px);outline-offset:4px;touch-action:none;user-select:none;-webkit-user-select:none}
 .c-media-pip .v:focus-visible{outline:3px solid var(--accent)}

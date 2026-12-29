@@ -8,13 +8,13 @@ keys: Tab goes along the places, Enter brings the lens there
 picture: your own, close and full of detail, one for each place
 -->
 <style>
-.c-nav-lens{--z:1.6;container-type:inline-size;position:relative;isolation:isolate;height:38rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-lens{--z:1.6;container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
 .c-nav-lens .view{position:absolute;inset:0;z-index:-1;width:100%}
 .c-nav-lens .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}.c-nav-lens .view .on{opacity:1}
 .c-nav-lens>.view::after{content:"";position:absolute;inset:0;background:linear-gradient(170deg,rgb(0 0 0/.72),rgb(0 0 0/.5) 24%,#0000 52%,rgb(0 0 0/.2))}
 .c-nav-lens .is{position:absolute;left:clamp(20px,4cqi,44px);right:20px;top:clamp(24px,4cqi,42px)}
 .c-nav-lens h2{margin:0;font:var(--display-weight) clamp(2.75rem,9cqi,6.25rem)/.94 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 34px rgb(0 0 0/.35)}
-.c-nav-lens .is p{margin:14px 0 0;max-width:26rem;font-weight:500;font-size:1.0625rem;line-height:1.45;text-shadow:0 1px 14px rgb(0 0 0/.6)}
+.c-nav-lens .is p{margin:14px 0 0;max-width:26rem;text-wrap:balance;font-weight:500;font-size:1.0625rem;line-height:1.45;text-shadow:0 1px 14px rgb(0 0 0/.6)}
 .c-nav-lens nav{position:absolute;inset:auto clamp(10px,3cqi,34px) clamp(30px,5cqi,54px);height:92px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .c-nav-lens .pane{position:absolute;inset:0;border-radius:46px;background:rgb(0 0 0/.34);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
 .c-nav-lens ul{position:absolute;inset:0;display:flex;margin:0;padding:0 14px;list-style:none}.c-nav-lens li{flex:1;display:grid}

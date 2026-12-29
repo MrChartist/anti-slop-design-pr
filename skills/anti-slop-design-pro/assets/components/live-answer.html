@@ -16,7 +16,7 @@ keys: native range inputs, so arrows go one step and Home and End the ends; the 
 @container (min-width:44rem){.c-live .rows{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .c-live .q{display:grid;gap:12px;min-width:0;font-weight:600;letter-spacing:-.01em}
 .c-live .q>span{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.c-live output{font-size:clamp(1.25rem,2.4cqi,1.5rem);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.c-live output{white-space:nowrap;font-size:clamp(1.25rem,2.4cqi,1.5rem);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 /* A well with one bar for each: people, meetings, hours. What is counted can be counted. */
 .c-live .well{--t:34px;position:relative;height:72px;border-radius:min(var(--radius-control),24px);background:var(--well);box-shadow:var(--well-edge)}
 .c-live .bars{position:absolute;inset:16px calc(var(--t)/2 + 4px);background:linear-gradient(90deg,#0000 calc(var(--from,0)*100%),var(--accent) 0 calc(var(--to)*100%),#0000 0),color-mix(in oklab,var(--ink) 24%,#0000);-webkit-mask:linear-gradient(90deg,#000 54%,#0000 0) 0 0/calc(100%/var(--of)) 100%;mask:linear-gradient(90deg,#000 54%,#0000 0) 0 0/calc(100%/var(--of)) 100%}
@@ -41,7 +41,7 @@ keys: native range inputs, so arrows go one step and Home and End the ends; the 
   <div class="rows">
     <div class="q"><span><label for="c-people">People</label> <output for="c-people">6</output></span><div class="well"><div class="bars" style="--of:40"></div><input id="c-people" type="range" min="1" max="40" value="6" data-k="people"></div></div>
     <div class="q"><span><label for="c-meet">Meetings a month</label> <output for="c-meet">8</output></span><div class="well"><div class="bars free" style="--of:60"></div><input id="c-meet" type="range" min="1" max="60" value="8" data-k="meetings"></div></div>
-    <div class="q" role="group" aria-label="Hours you want help"><span><span>Hours you want help</span> <output for="c-from c-till">9 to 17</output></span><div class="well two"><div class="bars" style="--of:24"></div><input id="c-from" type="range" min="0" max="24" value="9" data-k="from" aria-label="From"><input id="c-till" type="range" min="0" max="24" value="17" data-k="till" aria-label="Until"></div></div>
+    <div class="q" role="group" aria-label="Help between which hours"><span><span>Help between</span> <output for="c-from c-till">9 to 17</output></span><div class="well two"><div class="bars" style="--of:24"></div><input id="c-from" type="range" min="0" max="24" value="9" data-k="from" aria-label="From"><input id="c-till" type="range" min="0" max="24" value="17" data-k="till" aria-label="Until"></div></div>
   </div>
   <p class="rule">Five meetings a month are free. After that it is $12 a person, and $2 more for each if you begin before 8 or end after 18.</p>
   <p class="hush" role="status"></p>

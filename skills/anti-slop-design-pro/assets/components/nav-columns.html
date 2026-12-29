@@ -22,10 +22,10 @@ picture: your own, one thing with its background cut away for each column
 .c-nav-columns .is{position:absolute;left:clamp(24px,3.7cqi,42px);top:calc(41rem - 142px);width:clamp(11.4rem,26cqi,17.5rem);display:block;font-weight:500;font-size:1.0625rem;line-height:1.45;text-wrap:pretty;opacity:0;transition:opacity .12s}.c-nav-columns [aria-expanded=true] .is{opacity:1;transition:opacity .3s .26s}
 @media (hover:hover){.c-nav-columns button:not([aria-expanded=true]):hover img{transform:translateX(-50%) scale(.86)}}
 @container (max-width:40rem){.c-nav-columns .row{flex-direction:column;height:44rem}.c-nav-columns button{--t:64px;width:100%!important;height:var(--t);border-radius:24px;transition:height var(--m) var(--spring)}.c-nav-columns button[aria-expanded=true]{height:calc(44rem - (64px + var(--g))*4);border-radius:var(--r-m)}
-.c-nav-columns img{left:auto;right:8%;bottom:auto;top:-6px;height:17rem;transform:scale(.62);transform-origin:70% 0}.c-nav-columns [aria-expanded=true] img{transform:translate(0,6px) scale(var(--big,1.12))}.c-nav-columns button:hover:not([aria-expanded=true]) img{transform:scale(.62)}
+.c-nav-columns img{left:auto;right:8%;bottom:auto;top:-6px;height:17rem;transform:scale(.62);transform-origin:70% 0}.c-nav-columns [aria-expanded=true] img{transform:translate(0,6px) scale(var(--big,1.12))}.c-nav-columns button:hover:not([aria-expanded=true]) img{transform:scale(.62)}.c-nav-columns button:is(.marble,.visit)::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:63%;background:linear-gradient(#0000,color-mix(in oklab,var(--f) 86%,#000) 62%);opacity:0;transition:opacity var(--m)}.c-nav-columns button:is(.marble,.visit)[aria-expanded=true]::after{opacity:1}
 .c-nav-columns b{font-size:4.5rem;transform:translate(20px,-23px) scale(.29)}.c-nav-columns [aria-expanded=true] b{transform:translate(18px,-104px)}.c-nav-columns .is{left:22px;right:22px;width:auto;top:auto;bottom:18px;min-height:78px;font-size:1rem}}
 @media (forced-colors:active){.c-nav-columns button{border:1px solid ButtonText}}
-@media (prefers-reduced-motion:reduce){.c-nav-columns :is(button,img,b,.is){transition:none!important}}
+@media (prefers-reduced-motion:reduce){.c-nav-columns :is(button,img,b,.is),.c-nav-columns button::after{transition:none!important}}
 </style>
 <nav class="c-nav-columns" aria-label="The museum">
   <div class="row">

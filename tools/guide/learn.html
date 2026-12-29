@@ -1,8 +1,7 @@
 <main id="main" class="learn">
 <section class="l-top" id="learn">
-  <div class="k-top"><h1>Worth knowing</h1><p>Nine chapters on making an interface. You can press, pull or type in every one of them.</p></div>
+  <div class="k-top"><h1>Worth knowing</h1><div class="l-intro"><p>Nine chapters on making an interface. You can press, pull or type in every one of them.</p><button type="button" class="ico" id="still" aria-pressed="false" aria-label="Hold the tiles still"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></div></div>
   <ul class="l-nine" id="nine"><!--CHAPTERS--></ul>
-  <button type="button" class="go second l-still" id="still" aria-pressed="false">Hold the tiles still</button>
 </section>
 
 <section class="g-chapter" id="uses">
@@ -13,7 +12,8 @@
     <div id="kind" class="l-kind" aria-live="polite"></div>
   </div>
   <div class="strip l-strip" id="kinds" role="group" aria-label="What are you making?"></div>
-  <div class="l-under"><p><b>Rather be asked?</b> This draws a page of short questions, with every look to click on. Your answers steer all that follows.</p><button type="button" class="copy" data-take="npx github:MrChartist/anti-slop-design-pr ask --out ask.html"><code>npx github:MrChartist/anti-slop-design-pr ask --out ask.html</code><span>Copy</span></button></div>
+  <div class="l-more"><button type="button" class="go second" aria-expanded="false" aria-controls="be-asked">Rather be asked?</button></div>
+  <div class="l-under" id="be-asked" hidden><p>This draws a page of short questions, with every look to click on. Your answers steer all that follows.</p><button type="button" class="copy" data-take="npx github:MrChartist/anti-slop-design-pr ask --out ask.html"><code>npx github:MrChartist/anti-slop-design-pr ask --out ask.html</code><span>Copy</span></button></div>
 </section>
 
 <section class="g-chapter" id="study">
@@ -21,18 +21,17 @@
     <form class="l-dock" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 20.500 20.500"/></svg><label class="hush" for="trade">What are you making?</label><input id="trade" type="search" autocomplete="off" spellcheck="false" placeholder="A charting platform, a bakery" enterkeyhint="search"><label class="l-of"><span class="hush">Kind of trade</span><select id="lands"></select></label></form>
   </header>
   <div class="strip l-pills" id="found" role="group" aria-label="Trades"></div>
-  <div class="l-said"><h3 id="trade-name"></h3><div class="by" id="trade-face" role="group" aria-label="What to see of this trade"><button type="button" aria-pressed="true" data-side="sites">Their sites</button><button type="button" aria-pressed="false" data-side="asks">What visitors ask</button></div></div>
-  <div class="l-trade" id="tradebox" aria-live="polite"></div>
-  <div class="l-more"><button type="button" class="go second" aria-expanded="false" aria-controls="how-study">How to look at one</button></div>
+  <div class="l-said"><h3 id="trade-name"></h3><div class="l-do"><div class="l-more l-in"><button type="button" class="go second" aria-expanded="false" aria-controls="how-study">How to look at one</button></div><div class="by" id="trade-face" role="group" aria-label="What to see of this trade"><button type="button" aria-pressed="true" data-side="sites">Their sites</button><button type="button" aria-pressed="false" data-side="asks">What visitors ask</button></div></div></div>
   <ul class="l-plates" id="how-study" hidden>
     <li><h3>Name what you like</h3><p>One to three sites, apps or pictures: Apple, Google, YouTube, a rival, a poster. Then say which part: the colour, the type, the shapes, the movement, the layout or the feel.</p></li>
     <li><h3>Take the idea</h3><p>What would you still recognise with the logo covered? That is the part worth learning. The logo, the words and the pictures are theirs.</p></li>
     <li><h3>One from outside</h3><p>A clinic that studies only clinics becomes another clinic site. Study one from your trade and one from far away.</p></li>
   </ul>
+  <div class="l-trade" id="tradebox" aria-live="polite"></div>
 </section>
 
 <section class="g-chapter" id="colour">
-  <header class="mid"><h2>One colour or five?</h2><p>Both are right somewhere. First how many, then what each one is for. Pick a number and the whole site follows.</p>
+  <header class="mid"><h2>One colour or five?</h2><p>Both are right somewhere. First how many, then what each is for: a colour belongs to one kind of thing, everywhere it appears.</p>
     <div class="by l-count" id="schemes" role="group" aria-label="How many colours"></div></header>
   <div class="room l-scene" id="scene">
     <i class="s-half"></i><i class="s-floor"></i><i class="s-disc"></i>
@@ -40,10 +39,8 @@
     <img src="<!--PICS-->head-1.webp" width="1002" height="1500" loading="lazy" alt="A Roman marble head with curled hair and a beard">
     <div class="s-ticket"><b>9 pm</b><span>last way in</span></div>
   </div>
-  <p class="l-line" id="scheme-say"></p>
-  <ul class="l-inks" id="palette"></ul>
-  <p class="l-line l-small" id="ink-say" aria-live="polite"></p>
-  <div class="l-more"><button type="button" class="go second" aria-expanded="false" aria-controls="how-colour">Three things about colour</button></div>
+  <div class="l-say l-tell"><p id="scheme-say"></p><ul class="l-inks" id="palette"></ul></div>
+  <div class="l-said l-foot"><div class="l-more l-in"><button type="button" class="go second" aria-expanded="false" aria-controls="how-colour">Three things about colour</button></div><p class="l-line" id="ink-say" aria-live="polite"></p></div>
   <ul class="l-plates" id="how-colour" hidden>
     <li><h3>Use them large</h3><p>Three colours as three big shapes is a design. The same three as dots, tags and thin borders is a dashboard template.</p></li>
     <li><h3>Vary the lightness</h3><p>Five hues at one lightness is a colour picker. One nearly black, one nearly white, one very bright and two between is a palette.</p></li>
@@ -56,10 +53,9 @@
   <div class="room l-voice" id="voice">
     <div class="v-top"><div><h3 id="v-name"></h3><p id="v-say"></p></div><div class="turn"><button type="button" class="ico" data-voice-step="-1" aria-label="The voice before"><!--BACK--></button><button type="button" class="ico" data-voice-step="1" aria-label="The next voice"><!--ON--></button></div></div>
     <input id="v-word" type="text" aria-label="Your own words, in this typeface" autocomplete="off" spellcheck="false" maxlength="40">
-    <div class="v-foot"><p id="v-text">₹ € £, é ñ ø ş, नमस्ते. Figures that line up:<br><span>1,111.10</span><br><span>8,888.80</span></p><button type="button" class="go" id="v-wear">Speak in it everywhere</button></div>
+    <div class="v-foot"><p id="v-text">₹ € £, é ñ ø ş, नमस्ते. Figures that line up:<br><span>1,111.10</span><br><span>8,888.80</span></p><div class="l-do"><div class="l-more l-in"><button type="button" class="go second" aria-expanded="false" aria-controls="how-fonts">Three things about type</button></div><button type="button" class="go" id="v-wear">Speak in it everywhere</button></div></div>
   </div>
   <div class="strip l-faces" id="voices" role="group" aria-label="The voices"></div>
-  <div class="l-more"><button type="button" class="go second" aria-expanded="false" aria-controls="how-fonts">Three things about type</button></div>
   <ul class="l-plates" id="how-fonts" hidden>
     <li><h3>Set it large or set it small</h3><p>On a page that persuades, the biggest type is at least five times the text. In a tool, two times is plenty, and weight does the ranking.</p></li>
     <li><h3>Check your own characters</h3><p>₹ € £, accents, a second script, and figures that line up: 1,111 above 8,888. A face can be lovely and fail all four.</p></li>
@@ -68,19 +64,19 @@
 </section>
 
 <section class="g-chapter" id="materials">
-  <header class="mid"><h2>What is a button made of?</h2><p>Eight materials, worked out from the colours you are wearing. Press them.</p></header>
+  <header class="mid"><h2>What is a button made of?</h2><p>Eight materials, each a few lines of CSS worked out from the colours you are wearing. Press them.</p></header>
   <!--MATERIAL-->
 </section>
 
 <section class="g-chapter" id="invent">
-  <header class="mid"><h2>A first screen nobody has</h2><p>Fourteen ready ideas come with the kit. These are the nine steps to one that is not among them.</p></header>
+  <header class="mid"><h2>A first screen nobody has</h2><p><a href="parts/first.html">Fourteen ready ideas</a> come with the kit. These are the nine steps to one that is not among them.</p></header>
   <!--MAKES-->
 </section>
 
 <section class="g-chapter" id="motion">
   <header class="mid"><h2>Motion is an answer</h2><p>Did it hear me, where did this come from, what changed.</p></header>
   <div class="strip l-pills" id="moves" role="group" aria-label="Examples of motion"></div>
-  <div class="room l-stage" id="move-room"><div class="l-demo"></div>
+  <div class="room l-stage" id="move-room"><img class="l-back" alt="" hidden><div class="l-demo"></div>
     <div class="by l-side" role="group" aria-label="Which version"><button type="button" aria-pressed="false" data-side="0">What everybody gets</button><button type="button" aria-pressed="true" data-side="1">Better</button></div></div>
   <div class="l-say"><div><h3 id="move-name"></h3><p id="move-why"></p></div><div class="l-speed"><span id="speed-l">Watch at</span><div class="by" role="group" aria-labelledby="speed-l"><button type="button" aria-pressed="true" data-speed="1">full speed</button><button type="button" aria-pressed="false" data-speed="0.25">a quarter</button><button type="button" aria-pressed="false" data-speed="0.1">a tenth</button></div></div></div>
 </section>
@@ -88,10 +84,10 @@
 <section class="g-chapter" id="ux">
   <header class="mid"><h2>Will they like it in a year?</h2><p>Looks are judged in a second. UX is judged for the rest of the year. Try both sides.</p></header>
   <div class="strip l-pills" id="cases" role="group" aria-label="Examples of UX"></div>
-  <div class="room l-stage l-both" id="ux-room" data-on="1"><div class="l-demo"></div><div class="l-demo"></div>
+  <div class="room l-stage l-both" id="ux-room" data-on="1"><img class="l-back" src="<!--PICS-->place-4.webp" width="1920" height="1399" loading="lazy" alt=""><div class="l-demo" role="group" aria-label="What everybody gets"></div><div class="l-demo" role="group" aria-label="Better"></div>
     <div class="by l-side" role="group" aria-label="Which version"><button type="button" aria-pressed="false" data-side="0">What everybody gets</button><button type="button" aria-pressed="true" data-side="1">Better</button></div></div>
-  <div class="l-say"><div><h3 id="ux-name"></h3><p id="ux-why"></p></div></div>
-  <div class="l-under"><p><b>Then have every part of it used.</b> When the site is finished, this goes through all its pages at desktop and phone size. It points at, tabs to, presses and fills in every component, follows the links, and hands back a picture of each fault, the worst first.</p><button type="button" class="copy" data-take="npx github:MrChartist/anti-slop-design-pr checkup http://localhost:3000"><code>npx github:MrChartist/anti-slop-design-pr checkup http://localhost:3000</code><span>Copy</span></button></div>
+  <div class="l-say"><div><h3 id="ux-name"></h3><p id="ux-why"></p></div><div class="l-more l-in"><button type="button" class="go second" aria-expanded="false" aria-controls="checkup">Have every part of it used</button></div></div>
+  <div class="l-under" id="checkup" hidden><p>When the site is finished, this goes through all its pages at desktop and phone size. It points at, tabs to, presses and fills in every component, follows the links, and hands back a picture of each fault, the worst first.</p><button type="button" class="copy" data-take="npx github:MrChartist/anti-slop-design-pr checkup http://localhost:3000"><code>npx github:MrChartist/anti-slop-design-pr checkup http://localhost:3000</code><span>Copy</span></button></div>
 </section>
 
 <section class="g-chapter" id="company">

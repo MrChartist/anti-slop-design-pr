@@ -57,7 +57,7 @@ picture: old botanical prints
     <div class="foot"><p role="status">Press a folder.</p><button class="undo" type="button" hidden>Take it out</button></div></div>
 </div></section>
 <script type="module" async>
-const PRINTS = [['pictures/plate-12.webp', 'Pontic rhododendron, an old print'], ['pictures/plate-9.webp', 'Blue passion-flower, an old print'], ['pictures/plate-6.webp', 'Turban lily, plate 7'], ['pictures/plate-7.webp', 'Plums, print of 1806'], ['pictures/plate-3.webp', 'A group of auriculas, print of 1803'], ['pictures/plate-10.webp', 'White Cape Coast lily, print of 1806']];
+const PRINTS = [['pictures/plate-14.webp', 'A pink silk flower with two hummingbirds, an old print'], ['pictures/plate-9.webp', 'Blue passion-flower, an old print'], ['pictures/plate-6.webp', 'Turban lily, plate 7'], ['pictures/plate-7.webp', 'Plums, print of 1806'], ['pictures/plate-3.webp', 'A group of auriculas, print of 1803'], ['pictures/plate-10.webp', 'White Cape Coast lily, print of 1806']];
 const START = [['Kitchen wall', ['pictures/plate-11.webp', 'pictures/plate-13.webp', 'pictures/plate-4.webp']], ['For the cabin', ['pictures/plate-5.webp']], ['Birthday cards', ['pictures/plate-8.webp', 'pictures/plate-2.webp']]];
 for (const s of document.querySelectorAll('.c-soc-save-to')) {
   const $ = (q) => s.querySelector(q), pic = $('.pic'), side = $('.side'), all = $('.all'), nw = $('.new'), form = $('form'), field = $('input'), say = $('[role=status]'), undo = $('.undo'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 0, last = null, busy = false, going = null, wish = null;

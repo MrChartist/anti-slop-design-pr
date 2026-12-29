@@ -8,7 +8,7 @@ keys: the page scrolls as usual; the word is a link, Enter goes there at once, a
 picture: your own, one wide one a page
 -->
 <style>
-.c-way-pager-word{container-type:size;position:relative;isolation:isolate;overflow:hidden;height:43rem;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--now);color:var(--ink-now);font-family:var(--font-body)}
+.c-way-pager-word{container-type:size;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:43rem;aspect-ratio:3/2;max-height:max(43rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);background:var(--now);color:var(--ink-now);font-family:var(--font-body)}
 .c-way-pager-word .page{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;overflow-anchor:none;border-radius:inherit;corner-shape:var(--corner)}.c-way-pager-word .page:focus-visible{outline:3px solid currentColor;outline-offset:-6px;corner-shape:var(--corner)}.c-way-pager-word.busy .page{overflow:hidden}
 .c-way-pager-word .word{display:block;margin:0;padding:0 clamp(18px,3.4cqi,40px);font-size:min(29cqi,21rem);line-height:.92;white-space:nowrap;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);letter-spacing:-.065em}
 .c-way-pager-word h2.word{padding-top:clamp(20px,3cqi,34px)}

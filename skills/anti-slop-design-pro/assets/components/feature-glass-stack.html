@@ -9,10 +9,10 @@ picture: a wide one with plenty of upright shapes to bend, place-18.webp
 -->
 <style>
 .c-feature-glass-stack{container-type:inline-size;font:550 1.0625rem/1.42 var(--font-body);color:#fff}
-.c-feature-glass-stack .st{position:relative;isolation:isolate;overflow:hidden;height:43rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.c-feature-glass-stack .st{position:relative;isolation:isolate;overflow:hidden;height:clamp(43rem,66.8cqi,60rem);border-radius:var(--r-l);corner-shape:var(--corner);background:#000;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .c-feature-glass-stack .st:active{cursor:grabbing}
 .c-feature-glass-stack .st>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(calc(.8 + var(--z,0)*.07))}
-.c-feature-glass-stack .pane{--w:min(46rem,86cqi);--h:min(23rem,34rem);position:absolute;left:0;top:0;width:var(--w);height:var(--h);border-radius:52px;transform-origin:0 0;will-change:transform;box-shadow:0 2px 6px rgb(0 0 0/.3),0 40px 70px -20px rgb(0 0 0/.7)}
+.c-feature-glass-stack .pane{--w:min(62rem,72cqi);--h:clamp(22rem,34cqi,32rem);position:absolute;left:0;top:0;width:var(--w);height:var(--h);border-radius:52px;transform-origin:0 0;will-change:transform;box-shadow:0 2px 6px rgb(0 0 0/.3),0 40px 70px -20px rgb(0 0 0/.7)}
 .c-feature-glass-stack .bod{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(168deg,rgb(255 255 255/.26),rgb(255 255 255/.03) 38% 74%,rgb(255 255 255/.15));-webkit-backdrop-filter:blur(1.6px) brightness(1.06) contrast(.9);backdrop-filter:blur(1.6px) brightness(1.06) contrast(.9)}
 /* The lamp is on indoors: the nearest pane has the most of it, the last has the snow. */
 .c-feature-glass-stack .rim{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
@@ -60,7 +60,7 @@ for (const s of document.querySelectorAll('.c-feature-glass-stack')) {
   const round = (e, r) => { if (W < 640) e *= .7; const a = w - e, b = h - e; r = Math.max(2, r - e * .7); return `M${e + r} ${e}H${a - r}A${r} ${r} 0 0 1 ${a} ${e + r}V${b - r}A${r} ${r} 0 0 1 ${a - r} ${b}H${e + r}A${r} ${r} 0 0 1 ${e} ${b - r}V${e + r}A${r} ${r} 0 0 1 ${e + r} ${e}Z`; };
   const fit = () => { W = st.clientWidth; H = st.clientHeight; w = P[0].offsetWidth; h = P[0].offsetHeight; const r = parseFloat(getComputedStyle(P[0]).borderTopLeftRadius); for (const e of P) e.querySelectorAll('.rim i').forEach((i, k) => { i.style.clipPath = `path(evenodd,"${round(RINGS[k][0], r)}${round(RINGS[k][1], r)}")`; const m = i.firstChild; m.style.width = `${W}px`; m.style.height = `${H}px`; }); put(); };
   const put = () => {
-    P.forEach((e, i) => { const d = i - z, S = d >= 0 ? .86 ** d : 1 - d * 1.9 + d * d * 1.1, o = d >= 0 ? 1 : Math.max(0, 1 + d * 1.25), cx = W / 2 + (W > 640 ? 26 : 8) * d, cy = H * .47 + (W > 640 ? -70 : -62) * d + (d < 0 ? d * -90 : 0);
+    P.forEach((e, i) => { const d = i - z, S = d >= 0 ? .86 ** d : 1 - d * 1.9 + d * d * 1.1, o = d >= 0 ? 1 : Math.max(0, 1 + d * 1.25), cx = W / 2 + (W > 640 ? 26 : 8) * d, cy = H * (W > 640 ? .55 : .53) + (W > 640 ? -96 : -88) * d + (d < 0 ? d * -90 : 0);
       e.style.transform = `translate(${cx - w / 2 * S}px,${cy - h / 2 * S}px) scale(${S})`; e.style.opacity = o; e.style.visibility = o < .01 ? 'hidden' : ''; e.querySelector('.tx').style.setProperty('opacity', 1); e.querySelectorAll('h3,p').forEach((x) => { x.style.opacity = Math.max(0, 1 - Math.abs(d) * 1.8); });
       e.querySelectorAll('.rim img').forEach((m, k) => { const q = RINGS[k][2] / S; m.style.transform = `translate(${w / 2 - q * cx}px,${h / 2 - q * cy}px) scale(${q})`; }); });
     st.style.setProperty('--z', Math.max(0, Math.min(3, z)).toFixed(3));

@@ -5,6 +5,7 @@ use: anything long that is read in more than one sitting: a story, a contract, a
 not: a page that fits on the screen
 motion: the ribbon is pulled down from the top of the page and hangs where it is let go; its end follows with its own weight. A press runs the page back to the marked line and the line lights up once
 keys: Tab to the ribbon. Arrow down and up lay it on a line, Enter comes back to it, Delete takes it out
+picture: a photograph of the coast, opposite the page
 scene: a book page with a silk ribbon
 -->
 <style>
@@ -25,9 +26,14 @@ scene: a book page with a silk ribbon
 @media (forced-colors:active){.c-tiny-ribbon-bookmark .book::before{content:"";position:absolute;z-index:1;inset:0 0 auto 30px;height:26px;background:linear-gradient(oklch(from var(--accent) .975 .012 85) 30%,#0000);pointer-events:none}
 .c-tiny-ribbon-bookmark .pull{border:2px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-tiny-ribbon-bookmark .lit{transition:none}}
+.c-tiny-ribbon-bookmark{height:auto;min-height:0}.c-tiny-ribbon-bookmark::before{content:"";display:block;height:40rem}@container (min-width:46rem){.c-tiny-ribbon-bookmark::before{height:clamp(41rem,66.7cqi,74rem)}}.c-tiny-ribbon-bookmark{padding:0}.c-tiny-ribbon-bookmark .book{position:absolute;inset:clamp(12px,2.2cqi,36px) clamp(12px,2.6cqi,44px) 0;height:auto;max-width:none}.c-tiny-ribbon-bookmark .plate{display:none}.c-tiny-ribbon-bookmark h2{--h:clamp(2.2rem,5.6cqi,6rem);letter-spacing:-.05em}.c-tiny-ribbon-bookmark .text p{font-size:clamp(1.1875rem,1.85cqi,1.95rem);line-height:1.56}.c-tiny-ribbon-bookmark .note{font-size:1.0625rem!important}
+@container (min-width:46rem){.c-tiny-ribbon-bookmark .plate{display:block;position:absolute;inset:0 auto 0 0;width:42%;height:100%;object-fit:cover;object-position:38% 50%}
+.c-tiny-ribbon-bookmark .book>.text{left:42%;padding-left:clamp(28px,4.4cqi,84px)}.c-tiny-ribbon-bookmark .note{left:calc(42% + clamp(28px,4.4cqi,84px));bottom:22px}.c-tiny-ribbon-bookmark .book::after,.c-tiny-ribbon-bookmark .book::before{left:42%}
+.c-tiny-ribbon-bookmark .plate+.text{box-shadow:inset 34px 0 40px -30px rgb(0 0 0/.32)}}
+.c-tiny-ribbon-bookmark .book>.text{bottom:3.7rem}.c-tiny-ribbon-bookmark .book::after{bottom:3.7rem;height:80px;background:linear-gradient(#0000,oklch(from var(--accent) .948 .018 82))}.c-tiny-ribbon-bookmark .text::after{height:2rem}
 </style>
 <section class="c-tiny-ribbon-bookmark" aria-labelledby="tiny-ribbon-bookmark-h">
-  <div class="book"><div class="text" tabindex="0" role="region" aria-labelledby="tiny-ribbon-bookmark-h"><i class="lit"></i><h2 id="tiny-ribbon-bookmark-h">The night boat</h2>
+  <div class="book"><img class="plate" src="pictures/sky-3.webp" alt="A dark coast at dusk, with a high sea running"><div class="text" tabindex="0" role="region" aria-labelledby="tiny-ribbon-bookmark-h"><i class="lit"></i><h2 id="tiny-ribbon-bookmark-h">The night boat</h2>
     <p>The boat left at ten, or what the harbour called ten, which was when the last lorry was in. We stood at the back and watched the town get small enough to pick up.</p>
     <p>My aunt had packed as if there were no food at sea. There were eggs, a jar of beans, half a cake in a hat box, and a knife that she had been told to leave at home. She had hidden it in the cake.</p>
     <p>By eleven the deck was ours. A man slept under a coat with his shoes in his arms. Two sisters played cards for matches, and the younger one won so often that the elder began to look under the table.</p>

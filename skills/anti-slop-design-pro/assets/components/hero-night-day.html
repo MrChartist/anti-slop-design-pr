@@ -8,7 +8,7 @@ keys: Tab to the sun, arrows move it, Enter or Space sends it down or brings it 
 picture: place-9.webp, cut along its horizon; the sky is drawn
 -->
 <style>
-.c-hero-night-day{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-night-day{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:clamp(43rem,100svh,60rem);font:550 1.0625rem/1.42 var(--font-body)}
 .c-hero-night-day header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
 .c-hero-night-day nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-night-day header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-night-day nav a:nth-child(n+3){display:none}}
 .c-hero-night-day h2{margin:0;font:var(--display-weight) clamp(7rem,35cqi,30rem)/.74 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-night-day p{margin:0}
@@ -25,7 +25,7 @@ picture: place-9.webp, cut along its horizon; the sky is drawn
 /* The words stand on the horizon, behind the land; one sinks as the other comes up. */
 .c-hero-night-day h2{position:absolute;left:50%;translate:-50% 0;bottom:calc(100% - var(--line) - .035em);z-index:-2;white-space:nowrap;display:flex;pointer-events:none}.c-hero-night-day h2 span{display:grid;justify-items:end}.c-hero-night-day h2 span *{grid-area:1/1;font-style:normal;font-weight:inherit}
 .c-hero-night-day h2 b{transform:translateY(calc(var(--n)*1.2em))}.c-hero-night-day h2 i{transform:translateY(calc((1 - var(--n))*1.2em))}
-.c-hero-night-day .land{position:absolute;inset:var(--line) 0 0;z-index:-1;overflow:hidden}.c-hero-night-day .land::after{content:"";position:absolute;inset:0;background:linear-gradient(oklch(from var(--accent) .5 .1 262/calc(var(--n)*.5)),oklch(from var(--accent) .1 .04 265/calc(.1 + var(--n)*.5))),linear-gradient(#0000 40%,rgb(0 0 0/.55))}
+.c-hero-night-day .land{position:absolute;inset:var(--line) 0 0;z-index:-1;overflow:hidden}.c-hero-night-day .land::after{content:"";position:absolute;inset:0;background:linear-gradient(oklch(from var(--accent) .5 .1 262/calc(var(--n)*.5)),oklch(from var(--accent) .1 .04 265/calc(.1 + var(--n)*.5))),linear-gradient(#0000 26%,rgb(24 8 0/.62) 78%)}
 .c-hero-night-day .land img{position:absolute;left:0;top:0;width:100%;height:max(calc(100% / .72),74.97cqi);object-fit:cover;object-position:50% 0;transform:translateY(-28.4%);filter:brightness(calc(1.06 - var(--n)*.7)) saturate(calc(1 + var(--dusk)*.4 - var(--n)*.75))}
 .c-hero-night-day svg{position:absolute;right:7%;top:calc(var(--line) - 20px);width:clamp(8rem,16cqi,12rem);z-index:0;overflow:visible;pointer-events:none}.c-hero-night-day svg .lit{opacity:var(--n)}.c-hero-night-day svg .cloth{fill:oklch(from var(--accent) calc(.86 - var(--n)*.6) .03 60)}.c-hero-night-day svg .side{fill:oklch(from var(--accent) calc(.64 - var(--n)*.46) .04 50)}.c-hero-night-day svg stop{stop-color:oklch(from var(--accent) .84 .16 68)}
 .c-hero-night-day .foot{position:absolute;inset:auto clamp(20px,3.6cqi,40px) clamp(20px,2.8cqi,32px);display:flex;align-items:end;justify-content:space-between;gap:20px;color:#fff}.c-hero-night-day .foot p{max-width:23rem}

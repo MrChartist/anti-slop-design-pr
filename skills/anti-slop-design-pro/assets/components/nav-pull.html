@@ -29,8 +29,10 @@ picture: one a place, filling the page, dark at the foot
 .c-nav-pull .key:focus-visible{outline:3px solid;outline-color:oklch(from var(--accent) .24 .06 25);outline-offset:3px}
 @media (forced-colors:active){.c-nav-pull .lit a{text-decoration:underline}.c-nav-pull .key{border:1px solid}}
 @media (prefers-reduced-motion:reduce){.c-nav-pull :is(li,nav a,.page img,.say,.key){transition:none}}
+.c-nav-pull .air{position:absolute;inset:-6%;z-index:-1;width:112%;height:112%;object-fit:cover;object-position:50% 50%;filter:blur(7px) brightness(.8)}
+@container (max-width:34rem){.c-nav-pull .air{display:none}}
 </style>
-<div class="c-nav-pull"><div class="phone">
+<div class="c-nav-pull"><img class="air" src="pictures/city-2.webp" alt=""><div class="phone">
   <nav id="nav-pull-list" aria-label="In town"><ul>
     <li><a href="#/tonight">Tonight</a></li><li><a href="#/supper">Supper</a></li><li><a href="#/on-foot">On foot</a></li><li><a href="#/trains">Trains</a></li></ul></nav>
   <button class="key" type="button" aria-label="All places" aria-expanded="false" aria-controls="nav-pull-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>

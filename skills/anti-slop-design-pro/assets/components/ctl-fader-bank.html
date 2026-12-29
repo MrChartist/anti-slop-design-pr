@@ -14,7 +14,7 @@ picture: a storm over a rocky headland; rain, wind, swell and firelight are draw
 .c-ctl-fader-bank .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%}
 .c-ctl-fader-bank canvas{position:absolute;inset:0;width:100%;height:100%}
 .c-ctl-fader-bank .say{position:absolute;left:clamp(20px,3.6cqi,40px);right:16px;top:clamp(20px,3.2cqi,34px)}
-.c-ctl-fader-bank h2{margin:0;max-width:9ch;font:var(--display-weight) clamp(2rem,5.2cqi,3.5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 18px rgb(0 0 0/.4)}
+.c-ctl-fader-bank h2{position:relative;z-index:1;margin:0;max-width:9ch;font:var(--display-weight) clamp(2rem,5.2cqi,3.5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 18px rgb(0 0 0/.4)}
 .c-ctl-fader-bank p{margin:10px 0 0;font-weight:550;font-size:1.0625rem;line-height:1.4;text-shadow:0 1px 8px rgb(0 0 0/.6)}
 .c-ctl-fader-bank .desk{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding:28px clamp(10px,2cqi,24px) 22px;background:radial-gradient(90% 60% at 50% 0,rgb(255 255 255/.17),#0000),linear-gradient(#0000 60%,rgb(0 0 0/.3)),var(--felt);box-shadow:-1px 0 0 rgb(255 255 255/.16),-18px 0 34px -4px rgb(0 0 0/.6)}
 .c-ctl-fader-bank .felt{position:absolute;inset:0;width:100%;height:100%;opacity:.42;mix-blend-mode:overlay;pointer-events:none}
@@ -31,7 +31,7 @@ picture: a storm over a rocky headland; rain, wind, swell and firelight are draw
 .c-ctl-fader-bank .ch.held .cap{filter:brightness(1.06)}
 @container (max-width:46rem){.c-ctl-fader-bank .all{height:35rem;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 19rem}.c-ctl-fader-bank .desk{box-shadow:0 -1px 0 rgb(255 255 255/.16),0 -14px 30px rgb(0 0 0/.55)}}
 @media (forced-colors:active){.c-ctl-fader-bank .cap{border:3px solid ButtonText}}
-.c-ctl-fader-bank .say p{isolation:isolate}.c-ctl-fader-bank .say p::before{content:"";position:absolute;z-index:-1;inset:-18px -30px;background:radial-gradient(closest-side,rgb(0 0 0/.55),rgb(0 0 0/.42) 62%,#0000);pointer-events:none}.c-ctl-fader-bank .say p{position:relative;width:fit-content;max-width:100%}
+.c-ctl-fader-bank .say p{isolation:isolate}.c-ctl-fader-bank .say p::before{content:"";position:absolute;z-index:-1;inset:-14rem auto auto -60px;width:130cqi;height:21rem;background:linear-gradient(rgb(0 0 0/.6),rgb(0 0 0/.5) 62%,#0000);pointer-events:none}.c-ctl-fader-bank .say p{position:relative;width:fit-content;max-width:100%}
 </style>
 <section class="c-ctl-fader-bank" aria-labelledby="ctl-fader-bank-h"><div class="all">
   <div class="view"><img src="pictures/sky-3.webp" alt="A dark sky over a rocky headland, the sea breaking on it"><canvas aria-hidden="true"></canvas><div class="say"><h2 id="ctl-fader-bank-h">Weather to sleep by</h2><p>Heavy rain, a fire going.</p></div></div>

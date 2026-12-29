@@ -10,31 +10,30 @@ picture: a square crop with a dark ground, for the sleeve
 -->
 <style>
 .c-card-record{--p:0;--s:clamp(16rem,37cqi,25rem);--ink:oklch(from var(--accent) .2 .05 40);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:var(--ink);background:radial-gradient(70% 80% at 30% 0,oklch(from var(--accent) .8 .15 62),#0000),linear-gradient(oklch(from var(--accent) .73 .175 48),oklch(from var(--accent) .66 .19 40))}
-.c-card-record::before{content:"";display:block;height:34rem}
-.c-card-record .set{--s:25rem;position:absolute;left:8.4rem;top:calc(50% - var(--s)/2);width:var(--s);height:var(--s);translate:calc(var(--p)*var(--go,-6.4rem)) 0}
+.c-card-record::before{content:"";display:block;height:clamp(34rem,66.8cqi,60rem)}
+.c-card-record .set{--s:min(39cqi,52rem);--go:max(-13cqi,-17rem);position:absolute;left:min(14cqi,18.6rem);top:calc(50% - var(--s)/2);width:var(--s);height:var(--s);translate:calc(var(--p)*var(--go)) 0}
 .c-card-record .sleeve{position:absolute;inset:0;overflow:hidden;border-radius:4px;background:#000;box-shadow:inset 0 0 0 .5px rgb(255 255 255/.2),0 1px 1px rgb(0 0 0/.5),0 5px 10px -2px rgb(0 0 0/.4),0 40px 54px -22px oklch(from var(--accent) .3 .12 35/.85);pointer-events:none}
 .c-card-record .sleeve img{position:absolute;width:148%;max-width:none;left:-33%;top:27%}
-.c-card-record .sleeve b{position:absolute;left:1.4rem;top:1.25rem;color:#fff;font:var(--display-weight) 1.55rem/1.02 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-card-record .sleeve b{position:absolute;left:1.4rem;top:1.25rem;color:#fff;font:var(--display-weight) clamp(1.55rem,3.2cqi,2.9rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking)}
 .c-card-record .sleeve::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(255 255 255/.16),#0000 1.2% 97.6%,rgb(255 255 255/.24) 98.6%,rgb(0 0 0/.5)),linear-gradient(156deg,rgb(255 255 255/.17),#0000 38%)}
 .c-card-record .disc{position:absolute;inset:2%;border-radius:50%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;translate:calc(9% + var(--p)*67%) 0;box-shadow:0 1px 1px rgb(255 255 255/.3) inset,0 2px 3px rgb(0 0 0/.5),0 24px 34px -14px oklch(from var(--accent) .26 .1 35/.9);
   background:conic-gradient(from 24deg,#0000 0 7%,rgb(255 255 255/.3) 11%,#0000 16% 31%,rgb(255 255 255/.12) 35%,#0000 40% 56%,rgb(255 255 255/.26) 61%,#0000 67% 82%,rgb(255 255 255/.1) 86%,#0000 90%),repeating-radial-gradient(rgb(255 255 255/.075) 0 .5px,#0000 1px 2.5px),#000}
 .c-card-record .disc:active{cursor:grabbing}
 .c-card-record .disc svg{position:absolute;inset:0;width:100%;height:100%}
 .c-card-record .gap{fill:none;stroke:#000;stroke-width:1.1}.c-card-record .at{fill:none;stroke:oklch(from var(--accent) .85 .15 70);stroke-width:.5;opacity:var(--p)}
-.c-card-record .label{position:absolute;inset:33.5%;border-radius:50%;background:radial-gradient(circle,#000 5.6%,#0000 6.2%),radial-gradient(circle,#0000 66%,rgb(0 0 0/.14) 67% 69%,#0000 70%),oklch(from var(--accent) .91 .05 85);box-shadow:0 0 0 1px rgb(0 0 0/.5);font-weight:600;font-size:.72rem;line-height:1.15;text-align:center;rotate:var(--turn,0deg)}
+.c-card-record .label{position:absolute;inset:33.5%;border-radius:50%;background:radial-gradient(circle,#000 5.6%,#0000 6.2%),radial-gradient(circle,#0000 66%,rgb(0 0 0/.14) 67% 69%,#0000 70%),oklch(from var(--accent) .91 .05 85);box-shadow:0 0 0 1px rgb(0 0 0/.5);font-weight:600;font-size:clamp(.8125rem,1.3cqi,1.2rem);line-height:1.15;text-align:center;rotate:var(--turn,0deg)}
 .c-card-record .label span{position:absolute;inset:15% 0 auto}.c-card-record .label span+span{inset:auto 0 16%}
-.c-card-record .side{position:absolute;right:clamp(20px,4.4cqi,48px);top:2.6rem;bottom:2.4rem;width:16.5rem;display:flex;flex-direction:column}
-.c-card-record h2{margin:0;font:var(--display-weight) clamp(2.4rem,5.2cqi,3.5rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-card-record p{margin:12px 0 0;font-weight:500;line-height:1.4;min-height:2.8em}
-.c-card-record .bars{display:flex;align-items:end;gap:3px;height:46px;margin:auto 0 12px}
+.c-card-record .side{position:absolute;right:clamp(20px,4.4cqi,48px);top:2.6rem;bottom:2.4rem;width:min(23rem,26cqi);display:flex;flex-direction:column}
+.c-card-record h2{margin:0;font:var(--display-weight) clamp(2.4rem,5.6cqi,5rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-card-record p{margin:14px 0 0;font-weight:500;font-size:clamp(1rem,1.7cqi,1.3rem);text-wrap:balance;line-height:1.4;min-height:2.8em}
+.c-card-record .bars{display:flex;align-items:end;gap:3px;height:clamp(46px,8cqi,96px);margin:auto 0 16px;opacity:var(--p)}
 .c-card-record .bars i{flex:1;height:100%;border-radius:2px;background:var(--ink);transform:scaleY(.05);transform-origin:50% 100%}
 .c-card-record ol{list-style:none;margin:0 -10px;padding:0}
-.c-card-record ol button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 10px;border-radius:12px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s}
+.c-card-record ol button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:clamp(44px,4.9cqi,60px);padding:0 12px;border-radius:14px;font-weight:600;font-size:clamp(1rem,1.65cqi,1.25rem);font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s}
 .c-card-record ol button[aria-current]{background:rgb(255 255 255/.3);box-shadow:inset 0 1px 0 rgb(255 255 255/.4)}
 .c-card-record ol button:active{background:rgb(0 0 0/.14)}
 @media (hover:hover){.c-card-record ol button:not([aria-current]):hover{background:rgb(255 255 255/.16)}}
 .c-card-record :is(.disc,ol button):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-@container (max-width:66rem){.c-card-record .set{--s:37cqi;left:9.5cqi}.c-card-record .side{width:min(16.5rem,27cqi)}}
 @container (max-width:50rem){.c-card-record::before{height:42rem}.c-card-record .set{--s:17.5rem;--go:-9.8rem;left:1.4rem;top:1.6rem}.c-card-record .side{left:22px;right:22px;width:auto;top:20.6rem;bottom:1.2rem}.c-card-record h2{font-size:2.35rem}.c-card-record p{margin-top:6px;min-height:1.4em}.c-card-record .bars{height:34px;margin:10px 0 4px}.c-card-record .label{font-size:.56rem}}
 @container (min-width:34rem) and (max-width:50rem){.c-card-record .set{left:calc(50% - 8.75rem)}.c-card-record .side{left:calc(50% - 14rem);right:calc(50% - 14rem)}}
 @media (forced-colors:active){.c-card-record .disc{border:2px solid ButtonText}}

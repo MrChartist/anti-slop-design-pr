@@ -8,12 +8,12 @@ keys: Tab walks the bar, Enter goes to a part; the page scrolls with the arrows
 picture: your own twice: whole, and once more with its front cut out, so the name can stand behind it
 -->
 <style>
-.c-nav-name{--tall:40rem;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:var(--tall);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);font-family:var(--font-body)}
+.c-nav-name{--tall:max(40rem,min(66.667cqi,100svh,64rem));container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);font-family:var(--font-body)}
 .c-nav-name .run{height:100%;overflow:hidden auto;scrollbar-width:none}
 .c-nav-name .hold{position:sticky;top:0;z-index:2;height:0}
 .c-nav-name nav{position:absolute;inset:clamp(12px,2cqi,20px) clamp(12px,2cqi,20px) auto;height:68px}
 .c-nav-name nav::before{content:"";position:absolute;inset:0;border-radius:min(var(--radius-control),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}
-.c-nav-name .name{position:absolute;left:0;top:0;display:block;font:max(var(--display-weight),600) calc(var(--big,200)*1px)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);color:color-mix(in oklab,var(--ink) calc(var(--p,0)*100%),#fff);text-decoration:none;white-space:nowrap;transform-origin:0 0;text-shadow:0 .01em .16em rgb(6 24 56/calc(.6 - var(--p,0)*.6)),0 0 .5em rgb(6 24 56/calc(.4 - var(--p,0)*.4));-webkit-tap-highlight-color:transparent}
+.c-nav-name .name{position:absolute;left:0;top:0;display:block;font:max(var(--display-weight),600) calc(var(--big,200)*1px)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);color:color-mix(in oklab,var(--ink) calc(var(--p,0)*100%),#fff);text-decoration:none;white-space:nowrap;transform-origin:0 0;text-shadow:0 .01em .2em rgb(6 24 56/calc(.42 - var(--p,0)*.42));-webkit-tap-highlight-color:transparent}
 .c-nav-name .to{position:absolute;right:6px;top:6px;display:flex}
 .c-nav-name .to a{display:grid;place-items:center;min-height:56px;padding:0 clamp(14px,2.2cqi,22px);border-radius:min(var(--radius-control),99px);color:inherit;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background .2s}
 .c-nav-name .to [aria-current]{background:color-mix(in oklab,var(--ink) 10%,transparent)}
@@ -30,7 +30,7 @@ picture: your own twice: whole, and once more with its front cut out, so the nam
 @container (max-width:36rem){.c-nav-name .pin img{object-position:73% 100%}.c-nav-name nav{height:60px}.c-nav-name .to{right:4px;top:4px}.c-nav-name .to a{padding:0 11px;font-size:.9375rem;min-height:52px}.c-nav-name .leaf{grid-template-columns:minmax(0,1fr);align-content:start;padding-top:92px}}
 @media (forced-colors:active){.c-nav-name nav{border:1px solid ButtonText;background:Canvas}}
 @media (prefers-reduced-motion:reduce){.c-nav-name .to a{transition:none}}
-.c-nav-name .name::before{content:"";position:absolute;z-index:-1;inset:-22% -6%;pointer-events:none;background:radial-gradient(closest-side,rgb(6 24 56/.62),rgb(6 24 56/.54) 62%,#0000);opacity:calc(1 - var(--p,0))}
+.c-nav-name .name::before{content:"";position:absolute;z-index:-1;inset:-46% -20% -40%;pointer-events:none;background:linear-gradient(#0000,rgb(10 40 104/.5) 46% 66%,#0000);opacity:calc(1 - var(--p,0))}
 </style>
 <div class="c-nav-name"><div class="run" tabindex="0" role="region" aria-label="Meadow, a sample page">
   <div class="hold"><nav aria-label="Main"><a class="name" href="#nav-name-top">Meadow</a><div class="to"><a href="#nav-name-1">Seeds</a><a href="#nav-name-2">Sowing</a><a href="#nav-name-3">Visit</a></div></nav></div>

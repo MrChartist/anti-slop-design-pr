@@ -27,18 +27,17 @@ const beside = (html, carry) => html.replace(/pictures\/((?:head-\d|jelly)\.webp
 const SHOTS = 'skills/anti-slop-design-pro/assets/pictures/', shot = (f, w, h, more = '') => `<img src="${SHOTS}${f}.webp" width="${w}" height="${h}" loading="lazy" alt=""${more}>`;
 const layers = `<div class="b-sheet">${shot('peak', 1920, 1281, ' class="b-all"')}</div><div class="b-sheet"><b class="b-word">Kirkjufell</b></div><div class="b-sheet">${shot('peak-front', 1920, 641, ' class="b-front"')}</div>`;
 const turnBy = (key, what) => `<div class="turn"><button type="button" class="ico" data-${key}="-1" aria-label="The ${what} before">${ICON.back}</button><button type="button" class="ico" data-${key}="1" aria-label="The next ${what}">${ICON.on}</button></div>`;
-const makes = `<div class="room l-build" id="build" data-step="1" role="img" aria-label="One first screen, at the step below">
+const makes = `<div class="room l-build" id="build" data-step="9" role="img" aria-label="One first screen, at the step below">
 <div class="b-world" aria-hidden="true"><div class="b-3d">${layers}</div></div>
 <div class="b-phone" aria-hidden="true"><div class="b-3d">${layers}</div></div>
-<p class="b-true" aria-hidden="true">Six days on foot, and <em>one mountain</em> that stands on its own reflection.</p>
+<p class="b-true" aria-hidden="true"><span>Six days on foot, and <em>one mountain</em> that stands on its own reflection.</span></p>
 <div class="b-find" aria-hidden="true">${['place-17', 'place-23', 'peak', 'place-12', 'place-24'].map((p) => `<img data-src="${SHOTS}${p}.webp" width="1920" height="1290" alt="">`).join('')}</div>
 <div class="b-three" aria-hidden="true">${['hero-peak', 'hero-quiet-type', 'hero-ask'].map((p) => `<span data-thumb="${p}"></span>`).join('')}</div>
 <div class="b-line" aria-hidden="true"><span>Six days on foot, sleeping in farmhouses.</span><i>See the walks</i></div>
-<div class="b-none" aria-hidden="true"><i>Now in version 2.0</i><b>Everything your team needs, in one place</b><span>The platform that helps modern teams do more with less.</span><p><u>Get started</u><u>Learn more</u></p><small>Logo<s></s>Logo<s></s>Logo<s></s>Logo<s></s>Logo</small></div>
+<div class="b-none" aria-hidden="true"><i>Now in version 2.0</i><b>Everything your team needs, in one place</b><span>The platform that helps modern teams do more with less.</span><p><u>Get started</u><u>Learn more</u></p><small><s>Logo</s><s>Logo</s><s>Logo</s><s>Logo</s><s>Logo</s></small></div>
 </div>
 <label class="b-near" id="b-near" hidden><span>Come nearer</span><input type="range" min="0" max="100" value="0"></label>
-<div class="l-say l-steps"><ol id="steps">${MAKE.map(([a, b], i) => `<li${i ? ' hidden' : ''}><h3>${i + 1}. ${a}</h3><p>${b.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/<(the thing)>/g, '&lt;$1&gt;')}</p></li>`).join('')}<li hidden><h3>When nobody chose</h3><p>${DEFAULT_HERO}</p></li></ol><div class="l-do"><span id="step-n">1 of 9</span>${turnBy('step', 'step')}</div></div>
-<div class="l-more"><button type="button" class="go second" id="nobody" aria-pressed="false">What you get when nobody chose</button><a class="go second" href="parts/first.html">See the ready ideas</a></div>`;
+<div class="l-say l-steps"><ol id="steps">${MAKE.map(([a, b], i) => `<li${i === 8 ? '' : ' hidden'}><h3>${i + 1}. ${a}</h3><p>${b.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/<(the thing)>/g, '&lt;$1&gt;')}</p></li>`).join('')}<li hidden><h3>When nobody chose</h3><p>${DEFAULT_HERO}</p></li></ol><div class="l-do"><button type="button" class="go second" id="nobody" aria-pressed="false">When nobody chose</button><button type="button" class="go" id="from-none">Build it from nothing</button><span id="step-n">9 of 9</span>${turnBy('step', 'step')}</div></div>`;
 // Each material where it belongs, doing a real job, in the colours being worn.
 const ic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, btn = (level, word, name = '') => `<button class="c-btn ${level}" type="button"${name ? ` aria-label="${name}"` : ''}><span class="face">${word}</span></button>`;
 const seg = (id, words, on = 0) => `<span class="g-seg" role="radiogroup" aria-label="${id}">${words.map((w, i) => `<label><input type="radio" name="seg-${id}"${i === on ? ' checked' : ''}><span>${w}</span></label>`).join('')}</span>`;
@@ -60,7 +59,7 @@ const material = `<div class="room l-bench" id="bench">${MATS.map((m) => `<div c
 <div class="l-say"><div><h3 id="make-name"></h3><p id="make-text" aria-live="polite"></p></div><div class="l-do"><div class="by" id="make-face" role="group" aria-label="About this material"><button type="button" aria-pressed="true" data-says="says">What it is</button><button type="button" aria-pressed="false" data-says="use">For</button><button type="button" aria-pressed="false" data-says="fails">Goes wrong</button></div><button type="button" class="go" id="make-wear">Use it everywhere</button></div></div>
 <div class="l-more"><button type="button" class="go second" aria-expanded="false" aria-controls="states">Every state, side by side</button><button type="button" class="go second" aria-expanded="false" aria-controls="how-buttons">What holds for all of them</button></div>
 <div class="room l-states" id="states" hidden><p>In the look and the make you are wearing. The words stay readable in all of them, and you can tell them apart in a black and white print.</p>${sheetHtml}</div>
-<ul class="l-plates" id="how-buttons" hidden>${BUTTON_RULES.map(([a, b, l]) => `<li><h3>${a}</h3><p>${b}</p>${l ? `<a href="${l}" target="_blank" rel="noopener" aria-label="Source: ${a}">Source</a>` : ''}</li>`).join('')}<li class="wide"><h3>The ones to leave</h3><p>${LEAVE.replace(/^The ones to leave: a/, 'A')}</p></li></ul>`;
+<ul class="l-plates" id="how-buttons" hidden>${BUTTON_RULES.map(([a, b, l]) => `<li><h3>${a}</h3><p>${b}</p>${l ? `<a href="${l}" target="_blank" rel="noopener" aria-label="Source: ${a}">Source</a>` : ''}</li>`).join('')}<li><h3>The ones to leave</h3><p>${LEAVE.replace(/^The ones to leave: a/, 'A')}</p></li></ul>`;
 // One part of each kind runs on the first page and at the top of its own page: the one that shows best, whole, at any width.
 const shows = (g) => g.show;
 const strip = FAMILIES.flatMap((f) => f[1]).map((g) => `<li><a href="parts/${g.id}.html" data-kind="${g.id}" data-shows="${shows(g)}"><img src="docs/guide/p/${shows(g)}.avif" width="640" height="427" loading="lazy" decoding="async" alt=""><span>${g.nav}</span></a></li>`).join('');
@@ -75,8 +74,8 @@ const CHAPTERS = [
   ['fonts', 'Fonts', 'How the page speaks', '<span class="n-face">Rg</span>'],
   ['materials', 'Buttons', 'Eight things one can be made of', '<span data-make="lit"><span class="c-btn main"><span class="face">Go on air</span></span></span>'],
   ['invent', 'First screens', 'Steps to one nobody has', `<span class="n-peak">${shot('peak', 1920, 1281)}<strong>Here</strong>${shot('peak-front', 1920, 641)}</span>`],
-  ['motion', 'Motion', 'Moves that answer', `<span class="n-horse" style="-webkit-mask-image:url(${SHOTS}gallop.webp);mask-image:url(${SHOTS}gallop.webp)"></span>`],
-  ['ux', 'UX', 'Judged for the rest of the year', '<span class="n-undo"><span>Ladder deleted</span><u>Put it back</u></span>'],
+  ['motion', 'Motion', 'Moves that answer', `<span class="n-horse">${shot('gallop', 6240, 347)}</span>`],
+  ['ux', 'UX', 'Judged for the rest of the year', '<span class="n-undo"><span>Violin deleted</span><u>Put it back</u></span>'],
   ['company', 'Company styles', 'Take the grammar, leave the logo', '<span class="n-house">Save</span>'],
 ];
 

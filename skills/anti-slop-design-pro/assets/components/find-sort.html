@@ -3,50 +3,45 @@ id: find-sort
 title: Put them in another order
 use: a list people look at in more than one way: by age, by price, by size
 not: a table with columns; press its headings instead
+picture: nine cut-out photographs of old things, the first of them large
 motion: every thing travels to its new place in 420ms, all at once, so you can follow the one you were looking at
 keys: orders are radio buttons, arrows change them; pressing the one that is on turns it round
 -->
 <style>
-.c-sorts{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
-.c-sorts *{box-sizing:border-box}
-.c-sorts [hidden]{display:none!important}
-.c-sorts :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-sorts{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow-wrap:break-word;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--surface);font-family:var(--font-body);line-height:1.45}
+.c-sorts *{box-sizing:border-box;min-width:0}.c-sorts [hidden]{display:none!important}
+.c-sorts :is(button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid #fff;outline-offset:3px}
 .c-sorts svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.c-sorts button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-sorts button{font:inherit;font-weight:600;letter-spacing:-.01em;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .c-sorts .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.c-sorts .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
-.c-sorts .card{width:min(100%,66rem);gap:22px}
-.c-sorts .by{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.c-sorts .set{display:flex;max-width:100%;padding:5px;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}
-.c-sorts .set button{display:flex;align-items:center;justify-content:center;gap:.5em;min-height:44px;padding:0 1.1em;border-radius:min(var(--radius-control),99px);color:var(--muted);white-space:nowrap;transition:color .2s,scale .35s var(--spring)}
-.c-sorts .set button:active{scale:.95}
-.c-sorts .set [aria-checked=true]{background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
-.c-sorts .set svg{width:14px;height:15px;stroke-width:2.2;transition:rotate .2s var(--ease-move)}
-.c-sorts .set .turn svg{rotate:180deg}
-.c-sorts .set button:not([aria-checked=true]) svg{display:none}
-.c-sorts p{margin:0 0 0 auto;color:var(--muted);font-weight:600}
-.c-sorts ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@container (min-width:34rem){.c-sorts ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.c-sorts li{display:grid;gap:.1rem;align-content:start;padding:8px 8px 14px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge)}
-.c-sorts li img{width:100%;height:9.5rem;padding:12px;object-fit:contain;margin-bottom:.6rem;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well)}
-.c-sorts li :is(b,span){padding:0 6px}
-.c-sorts li b{font-weight:600;line-height:1.3}
-.c-sorts li span{font-variant-numeric:tabular-nums}
-.c-sorts li .main{font:var(--display-weight) var(--text-3)/1.2 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
-.c-sorts li .less{color:var(--muted);font-size:var(--text-1)}
-.c-sorts .rows{grid-template-columns:minmax(0,1fr);gap:8px}
-.c-sorts .rows li{grid-template-columns:60px minmax(0,1fr) auto;grid-template-areas:"p n m" "p l m";align-items:center;column-gap:10px;padding:8px 14px 8px 8px}
-.c-sorts .rows img{grid-area:p;width:60px;height:60px;padding:6px;margin:0}
-.c-sorts .rows b{grid-area:n;align-self:end}
-.c-sorts .rows .main{grid-area:m}
-.c-sorts .rows .less{grid-area:l;align-self:start}
-@media (prefers-reduced-motion:reduce){.c-sorts *,.c-sorts *::before,.c-sorts *::after{transition:none!important;animation:none!important}}
-@media (forced-colors:active){.c-sorts :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
+.c-sorts h2{margin:0;font:var(--display-weight) var(--h)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-sorts{color:#fff;background:radial-gradient(70% 80% at 22% 8%,oklch(from var(--accent) .42 .05 h),#0000 78%),linear-gradient(oklch(from var(--accent) .25 .035 h),oklch(from var(--accent) .13 .025 h))}
+.c-sorts .in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:clamp(18px,2.4cqi,36px);min-height:clamp(38rem,66.7cqi,74rem);padding:clamp(18px,3.2cqi,52px)}
+.c-sorts .by{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.c-sorts .set{display:flex;max-width:100%;padding:5px;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.34);box-shadow:inset 0 2px 6px rgb(0 0 0/.4),0 1px 0 rgb(255 255 255/.12)}
+.c-sorts .set button{display:flex;align-items:center;justify-content:center;gap:.5em;min-height:46px;padding:0 1.15em;border-radius:min(var(--radius-control),99px);color:rgb(255 255 255/.86);white-space:nowrap;transition:color .2s,scale .35s var(--spring)}
+.c-sorts .set button:active{scale:.95}.c-sorts .set [aria-checked=true]{color:#000;background:linear-gradient(#fff,rgb(255 255 255/.92));box-shadow:inset 0 -2px 4px rgb(0 0 0/.08),0 2px 4px rgb(0 0 0/.16),0 16px 30px -12px rgb(0 0 0/.5)}
+.c-sorts .set svg{width:14px;height:15px;stroke-width:2.2;transition:rotate .2s var(--ease-move)}.c-sorts .set .turn svg{rotate:180deg}.c-sorts .set button:not([aria-checked=true]) svg{display:none}
+.c-sorts p{margin:0 0 0 auto;font-weight:600;font-size:clamp(1.0625rem,1.5cqi,1.3rem)}
+.c-sorts ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+.c-sorts li{display:grid;gap:2px;align-content:start;line-height:1.25}.c-sorts ol:not(.rows) li:first-child{align-content:end}
+.c-sorts li img{width:100%;height:9rem;object-fit:contain;object-position:0 100%;margin-bottom:14px;filter:drop-shadow(0 14px 12px rgb(0 0 0/.5))}
+.c-sorts li b{font-weight:600;letter-spacing:-.01em}
+.c-sorts li .main{order:-1;grid-row:2;font:var(--display-weight) clamp(1.5rem,2.7cqi,2.4rem)/1.1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-sorts li img{grid-row:1;align-self:end}.c-sorts li b{grid-row:3}.c-sorts li .less{grid-row:4;color:rgb(255 255 255/.86);font-size:.9375rem;font-weight:500;font-variant-numeric:tabular-nums}
+.c-sorts ol:not(.rows) li:first-child{grid-column:span 2}
+.c-sorts ol:not(.rows) li:first-child img{height:17rem}
+.c-sorts ol:not(.rows) li:first-child .main{font-size:clamp(4.4rem,10.5cqi,9.5rem);line-height:.96;letter-spacing:-.055em;margin-bottom:6px}
+.c-sorts ol:not(.rows) li:first-child b{font-size:clamp(1.25rem,2cqi,1.8rem)}.c-sorts ol:not(.rows) li:first-child .less{font-size:clamp(1rem,1.5cqi,1.3rem)}
+@container (min-width:56rem){.c-sorts ol:not(.rows){grid-template-columns:minmax(0,2.5fr) repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(16px,2cqi,34px) clamp(14px,1.8cqi,30px)}.c-sorts ol:not(.rows) li:first-child{grid-column:1;grid-row:span 2}.c-sorts ol:not(.rows) li img{height:min(13.5cqi,14rem)}.c-sorts ol:not(.rows) li:first-child img{height:min(31cqi,36rem)}}
+.c-sorts .rows{gap:6px;grid-template-columns:minmax(0,1fr);align-content:start}
+.c-sorts .rows li{grid-template-columns:64px minmax(0,1fr) auto;grid-template-rows:auto auto;grid-template-areas:"p n m" "p l m";align-items:center;column-gap:16px;padding:6px 18px 6px 8px;border-radius:var(--r-s);corner-shape:var(--corner);background:rgb(255 255 255/.07)}
+.c-sorts .rows img{grid-area:p;width:60px;height:52px;margin:0;object-position:50%;align-self:center;filter:none}.c-sorts .rows b{grid-area:n;align-self:end}.c-sorts .rows .main{grid-area:m;font-size:1.5rem}.c-sorts .rows .less{grid-area:l;align-self:start}
+@container (min-width:56rem){.c-sorts .rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.c-sorts .rows li{padding-block:14px}}
 @media (forced-colors:active){.c-sorts .set [aria-checked=true]{outline:2px solid Highlight}.c-sorts li{border:1px solid ButtonText}}
-/* A very long word breaks and stays in its box */
-.c-sorts{overflow-wrap:break-word}.c-sorts :where(*){min-width:0}
+@media (prefers-reduced-motion:reduce){.c-sorts *,.c-sorts ::before,.c-sorts ::after{transition:none!important;animation:none!important}}
 </style>
-<section class="c-sorts" aria-label="Nine old things"><div class="card"><div class="by"><div class="set" role="radiogroup" aria-label="Order"></div><div class="set look" role="radiogroup" aria-label="Look"><button type="button" role="radio" aria-checked="true" value="">Pictures</button><button type="button" role="radio" aria-checked="false" value="rows" tabindex="-1">Lines</button></div><p aria-live="polite"></p></div><ol></ol></div></section>
+<section class="c-sorts" aria-label="Nine old things"><div class="in"><div class="by"><div class="set" role="radiogroup" aria-label="Order"></div><div class="set look" role="radiogroup" aria-label="Look"><button type="button" role="radio" aria-checked="true" value="">Pictures</button><button type="button" role="radio" aria-checked="false" value="rows" tabindex="-1">Lines</button></div><p aria-live="polite"></p></div><ol></ol></div></section>
 <script type="module" async>
 // [name, picture, year, price, centimetres]
 const HAS = [['Violin', 'pictures/thing-1.webp', 1669, 9000, 59], ['Teapot with a landscape', 'pictures/thing-2.webp', 1795, 340, 16], ['Embroidered shoes', 'pictures/thing-3.webp', 1700, 610, 24], ['Pocket watch', 'pictures/thing-4.webp', 1820, 275, 5], ['Pink quilted vase', 'pictures/thing-5.webp', 1885, 120, 26], ['Steel helmet', 'pictures/thing-6.webp', 1535, 7400, 35], ['Green velvet armchair', 'pictures/thing-7.webp', 1860, 890, 118], ['Painted fan', 'pictures/thing-8.webp', 1850, 95, 28], ['Red scroll teapot', 'pictures/thing-9.webp', 1753, 410, 14]];

@@ -8,7 +8,7 @@ keys: Tab walks the words and fills them, Enter opens one, Escape brings the fou
 picture: your own, one for each word, strong in colour all over
 -->
 <style>
-.c-nav-picture-words{--pad:clamp(16px,3cqi,34px);--hue:38;--c:.075;container-type:inline-size;position:relative;isolation:isolate;display:grid;height:41rem;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .87 var(--c) var(--hue));color:oklch(from var(--accent) .27 .06 var(--hue));font-family:var(--font-body);transition:background .4s,color .4s}
+.c-nav-picture-words{--pad:clamp(16px,3cqi,34px);--hue:38;--c:.075;container-type:inline-size;position:relative;isolation:isolate;display:grid;width:100%;min-height:41rem;aspect-ratio:3/2;max-height:max(41rem,min(100svh,64rem));overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .87 var(--c) var(--hue));color:oklch(from var(--accent) .27 .06 var(--hue));font-family:var(--font-body);transition:background .4s,color .4s}
 .c-nav-picture-words .name{position:absolute;z-index:3;left:var(--pad);top:calc(var(--pad) - 6px);display:flex;align-items:center;height:56px;margin:0;font:var(--display-weight) 1.375rem/1 var(--font-display);letter-spacing:-.03em}
 .c-nav-picture-words nav{position:absolute;z-index:3;inset:auto var(--pad) calc(var(--pad) + 62px);display:flex;flex-wrap:wrap;justify-content:space-between}
 .c-nav-picture-words nav a{flex:none;display:block;color:inherit;text-decoration:none;font:var(--display-weight) 20.7cqi/.92 var(--font-display);letter-spacing:-.065em;font-stretch:var(--display-stretch);transform-origin:0 0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}

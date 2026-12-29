@@ -24,7 +24,7 @@ picture: sky-4.webp
 .c-clock-alarm .side{justify-self:stretch;display:grid;gap:18px;max-width:30rem;width:100%;margin-inline:auto}
 .c-clock-alarm .times{display:grid;grid-template-columns:1fr 1fr;gap:12px}.c-clock-alarm .times div{padding:14px 18px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-size:var(--text-1);font-weight:600}.c-clock-alarm .times b{display:block;margin-top:2px;font:var(--display-weight) clamp(1.8rem,5cqi,2.4rem)/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
 .c-clock-alarm h3{margin:0;font:var(--display-weight) clamp(1.6rem,4cqi,2.4rem)/1.08 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
-.c-clock-alarm p{margin:8px 0 0;font-weight:500;line-height:1.45;min-height:2.9em}
+.c-clock-alarm p{margin:8px 0 0;font-size:max(var(--text-2),1.5cqi);font-weight:500;line-height:1.45;min-height:2.9em;text-wrap:balance}
 .c-clock-alarm fieldset{margin:0;padding:0;border:0;min-width:0;display:flex;justify-content:space-between;gap:2px}.c-clock-alarm legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .c-clock-alarm button{font:inherit;font-weight:600;border:0;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring)}.c-clock-alarm button:active{scale:.93}
 .c-clock-alarm .day{flex:0 1 44px;min-width:0;height:48px;padding:0;border-radius:99px;background:rgb(255 255 255/.08);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.34),inset 0 1px 0 rgb(255 255 255/.36)}.c-clock-alarm .day[aria-pressed=true]{background:#fff;color:#14142a;box-shadow:0 6px 14px -6px rgb(0 0 0/.7)}
@@ -52,6 +52,7 @@ picture: sky-4.webp
 </div></div>
 <script type="module" async>
 const DAY = 1440, two = (n) => String(n).padStart(2, '0'), wrap = (m) => ((Math.round(m / 5) * 5) % DAY + DAY) % DAY, name = (m) => `${two(Math.floor(m / 60))}:${two(m % 60)}`, read = (s) => { const [h, m] = s.split(':'); return +h * 60 + +m; };
+const join = (s) => s.replace(/(\d) (h|min)\b/g, '$1\u00a0$2').replace(/\u00a0h (?=\d)/g, '\u00a0h\u00a0');
 const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], long = (m) => [m >= 60 ? `${Math.floor(m / 60)} h` : '', m % 60 ? `${m % 60} min` : ''].filter(Boolean).join(' ') || '0 min';
 for (const r of document.querySelectorAll('.c-clock-alarm')) {
   const night = r.querySelector('.night'), ring = r.querySelector('.ring'), set = r.querySelector('fieldset'), sw = r.querySelector('.on'), v = { bed: read(r.dataset.bed), wake: read(r.dataset.wake) }, days = new Set([...r.dataset.days].map(Number)), ends = Object.fromEntries([...r.querySelectorAll('.end')].map((e) => [e.dataset.end, e])); let wait, tick;
@@ -69,7 +70,7 @@ for (const r of document.querySelectorAll('.c-clock-alarm')) {
     for (const k of ['bed', 'wake']) { const [x, y] = xy(v[k], 80), e = ends[k]; e.style.setProperty('--x', `${x / 2}%`); e.style.setProperty('--y', `${y / 2}%`); e.ariaValueNow = v[k]; e.ariaValueText = name(v[k]); r.querySelector(`[data-t=${k}]`).textContent = name(v[k]); }
     r.querySelector('.mid b').innerHTML = `${Math.floor(n.sleep / 60)}<small>h</small>${two(n.sleep % 60)}`;
     const on = sw.ariaChecked === 'true', when = n.in === 0 ? 'today' : n.in === 1 ? 'tomorrow' : WEEK[(n.wake.getDay() + 6) % 7], change = n.sleep - span, head = on ? `Rings ${when} at ${clockwise}` : 'The alarm is off';
-    const text = `${on ? `In ${long(n.left)}. ` : ''}In bed by ${name(v.bed)} you will sleep ${long(n.sleep)}.${change ? ` The clocks go ${change < 0 ? 'forward' : 'back'} that night.` : n.sleep < 420 ? ' That is a short night.' : ''}${days.size ? '' : ' No days chosen, so it rings once.'}`;
+    const text = join(`${on ? `In ${long(n.left)}. ` : ''}In bed by ${name(v.bed)} you will sleep ${long(n.sleep)}.${change ? ` The clocks go ${change < 0 ? 'forward' : 'back'} that night.` : n.sleep < 420 ? ' That is a short night.' : ''}${days.size ? '' : ' No days chosen, so it rings once.'}`);
     night.classList.toggle('off', !on); r.querySelector('h3').textContent = head; r.querySelector('p').textContent = text;
     clearTimeout(wait); if (!quiet) wait = setTimeout(() => { r.querySelector('.gone').textContent = `${head}. ${text}`; r.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { on, bed: name(v.bed), wake: name(v.wake), days: [...days] } })); }, 300);
   };

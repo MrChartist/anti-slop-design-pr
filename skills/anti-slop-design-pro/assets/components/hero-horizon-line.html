@@ -8,7 +8,7 @@ keys: Tab to the line, left and right walk it a step, Home and End go to the fir
 picture: place-8.webp; the ridge is one curve in the measure of the picture, so it stays on the rock at every width
 -->
 <style>
-.c-hero-horizon-line{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-horizon-line{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:clamp(43rem,100svh,60rem);font:550 1.0625rem/1.42 var(--font-body)}
 .c-hero-horizon-line header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
 .c-hero-horizon-line nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-horizon-line header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-horizon-line nav a:nth-child(n+3){display:none}}
 .c-hero-horizon-line h2{margin:0;font:var(--display-weight) 1em/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-horizon-line p{margin:0}.c-hero-horizon-line [hidden]{display:none!important}
@@ -24,7 +24,7 @@ picture: place-8.webp; the ridge is one curve in the measure of the picture, so 
 .c-hero-horizon-line h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .c-hero-horizon-line .foot{position:absolute;z-index:3;inset:auto clamp(20px,3.6cqi,40px) clamp(20px,2.8cqi,32px);display:grid;grid-template-columns:minmax(0,1fr) fit-content(50%);align-items:end;gap:18px 24px;pointer-events:none}.c-hero-horizon-line .foot>*{pointer-events:auto}
 .c-hero-horizon-line ol{display:flex;gap:6px;margin:0;padding:0;list-style:none}.c-hero-horizon-line ol button{min-height:44px;min-width:44px;padding:0 18px;border:0;border-radius:99px;font:600 1.0625rem/1 var(--font-body);color:#fff;background:none;cursor:pointer;transition:background .3s,color .3s}.c-hero-horizon-line ol button[aria-current]{color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
-.c-hero-horizon-line .foot p{grid-row:2;max-width:29rem;min-height:2.84em;text-wrap:pretty}.c-hero-horizon-line .go{grid-row:2}
+.c-hero-horizon-line .foot p{grid-row:2;max-width:29rem;min-height:2.84em;text-wrap:balance}.c-hero-horizon-line .go{grid-row:2}
 .c-hero-horizon-line .foot .go{min-width:0;white-space:normal;overflow-wrap:anywhere;padding-block:8px}
 .c-hero-horizon-line .go{background:linear-gradient(#fff,oklch(from var(--accent) .92 .04 300));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 14px 26px -10px rgb(0 0 0/.7)}
 @container (max-width:40rem){.c-hero-horizon-line .foot{grid-template-columns:minmax(0,1fr)}.c-hero-horizon-line .foot>*{grid-row:auto!important}.c-hero-horizon-line ol{justify-content:space-between}.c-hero-horizon-line ol button{padding:0 14px}.c-hero-horizon-line .foot p{min-height:4.26em}}

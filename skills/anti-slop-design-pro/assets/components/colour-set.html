@@ -9,7 +9,7 @@ picture: your own; the colours are measured from it
 -->
 <style>
 .c-colour-set{container-type:inline-size;display:grid;gap:14px;padding:14px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--g,var(--surface));color:var(--i,var(--ink));font-family:var(--font-body);transition:background-color .5s,color .5s;box-shadow:var(--plate-edge)}
-.c-colour-set .see{position:relative;overflow:hidden;min-height:clamp(20rem,46cqi,30rem);border-radius:var(--r-m);corner-shape:var(--corner);display:grid;align-content:end;padding:14px;background:#000}
+.c-colour-set .see{position:relative;overflow:hidden;min-height:clamp(17rem,36cqi,25rem);border-radius:var(--r-m);corner-shape:var(--corner);display:grid;align-content:end;padding:14px;background:#000}
 .c-colour-set .see>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.c-colour-set .see>img.on{opacity:1}
 .c-colour-set .pick{position:relative;display:flex;gap:8px;justify-self:start;margin:0;padding:7px;border:0;border-radius:24px;corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 .c-colour-set .pick legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -17,13 +17,13 @@ picture: your own; the colours are measured from it
 .c-colour-set .pick img{width:100%;height:100%;object-fit:cover;display:block}.c-colour-set .pick input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
 .c-colour-set .pick label:has(:checked){opacity:1;box-shadow:0 0 0 2.5px #fff}.c-colour-set .pick label:active{scale:.94}.c-colour-set .pick label:has(:focus-visible){outline:3px solid #fff;outline-offset:4px}
 .c-colour-set .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
-.c-colour-set .five button{all:unset;box-sizing:border-box;width:100%;min-height:9.5rem;display:grid;align-content:space-between;padding:14px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--c);color:var(--o);cursor:pointer;box-shadow:inset 0 0 0 .5px rgb(0 0 0/.14),inset 0 1px 0 rgb(255 255 255/.34),0 14px 26px -18px rgb(0 0 0/.5);transition:background-color .5s,color .5s,scale .35s var(--spring)}
+.c-colour-set .five button{all:unset;box-sizing:border-box;width:100%;min-height:8rem;display:grid;align-content:space-between;padding:14px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--c);color:var(--o);cursor:pointer;box-shadow:inset 0 0 0 .5px rgb(0 0 0/.14),inset 0 1px 0 rgb(255 255 255/.34),0 14px 26px -18px rgb(0 0 0/.5);transition:background-color .5s,color .5s,scale .35s var(--spring)}
 .c-colour-set .five button:active{scale:.97}.c-colour-set .five button:focus-visible{outline:3px solid var(--i);outline-offset:3px}
-.c-colour-set b{font-weight:600;letter-spacing:-.01em}.c-colour-set .five span{font-size:.875rem;font-weight:500;font-variant-numeric:tabular-nums;text-transform:uppercase}
-.c-colour-set .use{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;padding:clamp(10px,2.4cqi,24px)}
-.c-colour-set h3{margin:0;font:var(--display-weight) clamp(2rem,7cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);max-width:12ch;text-wrap:balance}
-.c-colour-set .use p{margin:12px 0 0;min-height:1.5em;font-weight:500}
-.c-colour-set .use i{font-style:normal;display:inline-grid;place-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:var(--a);color:var(--ao);font-weight:600;transition:background-color .5s,color .5s}
+.c-colour-set b{font-weight:600;letter-spacing:-.01em}.c-colour-set .five span{font-size:.9375rem;font-weight:500;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.c-colour-set .use{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:clamp(10px,2.4cqi,24px)}
+.c-colour-set h3{margin:0;font:var(--display-weight) clamp(2rem,5.6cqi,3.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-colour-set .use p{margin:10px 0 0;min-height:1.5em;font-weight:500;font-size:1.0625rem}
+.c-colour-set .use i{font-style:normal;display:inline-grid;place-items:center;min-height:60px;padding:0 30px;font-size:1.0625rem;border-radius:99px;background:var(--a);color:var(--ao);font-weight:600;transition:background-color .5s,color .5s}
 @container (max-width:40rem){.c-colour-set .five{grid-template-columns:repeat(6,1fr)}.c-colour-set .five li{grid-column:span 2}.c-colour-set .five li:nth-child(n+4){grid-column:span 3}.c-colour-set .five button{min-height:6.5rem}}
 @media (prefers-reduced-motion:reduce){.c-colour-set,.c-colour-set *{transition:none!important}}
 </style>

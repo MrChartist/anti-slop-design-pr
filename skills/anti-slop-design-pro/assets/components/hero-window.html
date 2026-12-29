@@ -9,30 +9,30 @@ picture: place-4.webp, or any wide landscape; it is mirrored so it never ends
 -->
 <style>
 .c-window{--b:0;position:relative;container-type:inline-size;display:grid;grid-template-rows:minmax(0,1fr) auto;height:clamp(42rem,100svh,58rem);padding:clamp(12px,2.4cqi,34px) clamp(12px,3cqi,44px) 0;overflow:clip;color:#fff;font-family:var(--font-body);
-  background:radial-gradient(90% 60% at 50% 20%,#0000 60%,rgb(0 0 0/.34)),repeating-linear-gradient(90deg,rgb(255 255 255/.018) 0 1px,#0000 1px 5px),linear-gradient(#5b2f22,#472218 70%,#2c140e)}
-.c-window .glass{position:relative;isolation:isolate;overflow:hidden;border-radius:clamp(44px,7cqi,104px);background:#c9b9a6;box-shadow:0 0 0 7px #1a1210,0 0 0 8px rgb(255 255 255/.16),0 0 0 22px #6d3b2c,0 1px 0 22px rgb(255 255 255/.2),0 0 0 23px rgb(0 0 0/.35),0 26px 50px 16px rgb(0 0 0/.4)}
+  background:radial-gradient(80% 50% at 50% 0,rgb(255 244 230/.16),#0000),linear-gradient(#3a3d40,#26282b 60%,#141517)}
+.c-window .glass{position:relative;isolation:isolate;overflow:hidden;border-radius:clamp(44px,7cqi,104px);background:#c9b9a6;box-shadow:0 0 0 7px #0c0d0e,0 1px 0 8px rgb(255 255 255/.22),0 0 0 20px #2c2f32,0 -1px 0 20px rgb(255 255 255/.16),0 24px 44px 14px rgb(0 0 0/.42)}
 .c-window .far{position:absolute;inset:0 auto 0 0;z-index:-3;display:flex;height:100%;width:max-content;animation:c-window-go 120s linear infinite}
 .c-window .far img{height:100%;width:auto;min-width:100cqi;object-fit:cover;object-position:50% 60%;flex:none;margin-right:-1px}.c-window .far img:nth-child(even){transform:scaleX(-1)}
-.c-window .near{position:absolute;inset:auto auto 0 0;height:74%;z-index:-2;display:flex;filter:blur(3px);opacity:.92;animation:c-window-by 4.4s linear infinite}.c-window .near svg{height:100%;width:max(1500px,170cqi);flex:none;fill:#16241f;margin-right:-1px}
+.c-window .near{position:absolute;inset:auto auto 0 0;height:74%;z-index:-2;display:flex;filter:blur(7px);opacity:.66;animation:c-window-by 4.4s linear infinite}.c-window .near svg{height:100%;width:max(1500px,170cqi);flex:none;fill:#16241f;margin-right:-1px}
 .c-window .glass::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(24 18 22/.62),rgb(24 18 22/.58) 38%,rgb(24 18 22/.18) 60%,#0000 70%)}
 /* The pane itself: a reflection of the lamp behind you, and the light on the rubber */
 .c-window .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(112deg,#0000 30%,rgb(255 255 255/.12) 38% 44%,#0000 45% 48%,rgb(255 255 255/.07) 49% 52%,#0000 53%);box-shadow:inset 0 3px 10px rgb(0 0 0/.6),inset 0 -1px 1px rgb(255 255 255/.4),inset 0 0 60px rgb(0 0 0/.34)}
 .c-window .words{background:radial-gradient(46% 40% at 50% 38%,rgb(10 16 22/.62),rgb(10 16 22/.4) 52%,transparent);position:absolute;inset:0;display:grid;justify-items:center;align-content:start;padding:clamp(54px,9cqi,120px) 24px 0;text-align:center}
 .c-window h1{margin:0;font:var(--display-weight) clamp(2.9rem,8.4cqi,7.4rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:11ch}
 .c-window p{margin:18px 0 0;max-width:38ch;font-size:var(--text-3);line-height:1.4;text-wrap:balance}
-.c-window .blind{position:absolute;inset:0 0 auto;height:100%;transform:translateY(calc(-100% + 34px + (100% - 34px)*var(--b)));background:repeating-linear-gradient(90deg,rgb(0 0 0/.12) 0 2px,rgb(255 255 255/.05) 3px 9px,#0000 10px 15px),linear-gradient(#c79a5b,#b48547);box-shadow:0 10px 24px rgb(0 0 0/.5);will-change:transform}
-.c-window .blind b{position:absolute;inset:auto 0 72px;text-align:center;color:#4a2b12;font:var(--display-weight) clamp(1.6rem,4cqi,3.2rem)/1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-window .blind{position:absolute;inset:0 0 auto;height:100%;transform:translateY(calc(-100% + 34px + (100% - 34px)*var(--b)));background:linear-gradient(90deg,rgb(0 0 0/.16),#0000 12% 88%,rgb(0 0 0/.16)),linear-gradient(#e4dfd6,#cfc8bc);box-shadow:0 10px 24px rgb(0 0 0/.5);will-change:transform}
+.c-window .blind b{position:absolute;inset:auto 0 72px;text-align:center;color:#33302b;font:var(--display-weight) clamp(1.6rem,4cqi,3.2rem)/1 var(--font-display);letter-spacing:var(--display-tracking)}
 .c-window .bar{position:absolute;inset:auto 0 0;height:58px;display:grid;place-items:end center;cursor:grab;touch-action:none}.c-window .bar:active{cursor:grabbing}
 .c-window .bar::before{content:"";position:absolute;inset:auto 0 0;height:16px;background:linear-gradient(#e9e4dc,#9d948a 60%,#6f675f);box-shadow:0 1px 0 rgb(255 255 255/.4)}
 .c-window .bar i{position:relative;width:104px;height:26px;margin-bottom:-5px;border-radius:9px;background:linear-gradient(#f6f2ec,#b7afa5);box-shadow:inset 0 1px 0 #fff,0 3px 7px rgb(0 0 0/.5)}
 .c-window .sill{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:44px clamp(4px,1cqi,16px) clamp(16px,2.4cqi,30px)}
 .c-window .sill p{margin:0;font-size:1.0625rem}.c-window .sill b{display:block;font-weight:600;font-size:1.2rem;letter-spacing:-.01em}
 .c-window :is(.sill button,.sill a){all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:56px;padding:0 24px;border-radius:99px;font-weight:600;cursor:pointer;transition:scale .35s var(--spring);background:rgb(255 255 255/.14);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.3),inset 0 1px 0 rgb(255 255 255/.34)}
-.c-window .sill a{background:linear-gradient(#fff,#efe9e2);color:#2c140e;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 10px 22px -8px rgb(0 0 0/.6)}.c-window .sill :active{scale:.96}
-.c-window :is(button,a,.bar):focus-visible{outline:3px solid #fff;outline-offset:3px}.c-window .bar:focus-visible{outline-color:transparent}.c-window .bar:focus-visible i{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #2c140e}
+.c-window .sill a{background:linear-gradient(#fff,#efe9e2);color:#17181a;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 10px 22px -8px rgb(0 0 0/.6)}.c-window .sill :active{scale:.96}
+.c-window :is(button,a,.bar):focus-visible{outline:3px solid #fff;outline-offset:3px}.c-window .bar:focus-visible{outline-color:transparent}.c-window .bar:focus-visible i{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #17181a}
 .c-window.still :is(.far,.near){animation-play-state:paused}
 @keyframes c-window-go{to{transform:translateX(-50%)}}@keyframes c-window-by{to{transform:translateX(-50%)}}
-@container (max-width:44rem){.c-window .sill{grid-template-columns:1fr 1fr;padding-top:38px}.c-window .sill p{grid-column:1/-1}.c-window .glass{border-radius:60px;box-shadow:0 0 0 6px #1a1210,0 0 0 14px #6d3b2c,0 0 0 15px rgb(0 0 0/.35)}}
+@container (max-width:44rem){.c-window .sill{grid-template-columns:1fr 1fr;padding-top:38px}.c-window .sill p{grid-column:1/-1}.c-window .glass{border-radius:60px;box-shadow:0 0 0 6px #0c0d0e,0 0 0 14px #2c2f32,0 -1px 0 14px rgb(255 255 255/.16)}}
 @media (prefers-reduced-motion:reduce){.c-window :is(.far,.near){animation:none}.c-window .near{opacity:0}.c-window .stop{display:none}}
 @media (max-width:44rem){.c-window{padding-inline:18px;padding-top:18px}}
 </style>

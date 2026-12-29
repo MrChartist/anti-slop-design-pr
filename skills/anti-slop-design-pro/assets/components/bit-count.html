@@ -25,6 +25,10 @@ keys: the buttons that wear the badges say their count in their names
 @media (forced-colors:active){.c-bit-count :is(button,.badge,.dock){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-bit-count :is(button,.badge,.n>span){transition:none}}
 .c-bit-count .big p{padding:6px 28px;background:radial-gradient(closest-side,rgb(20 20 50/.5),#0000)}
+.c-bit-count .scene{min-height:40rem;padding-bottom:clamp(20px,3cqi,44px)}.c-bit-count .big .n{font-size:clamp(9rem,27cqi,30rem);line-height:.9;letter-spacing:-.06em}.c-bit-count .big p{font-size:clamp(1.25rem,2.1cqi,2.1rem)}
+.c-bit-count .ctl button{min-height:52px;font-size:1.0625rem}.c-bit-count .dock{padding:12px}.c-bit-count .dock button{width:clamp(72px,8cqi,116px)}.c-bit-count .dock svg{width:44%;height:44%}.c-bit-count .badge{min-width:30px;height:30px;font-size:1rem;line-height:30px}.c-bit-count .badge .n{font-size:1rem}
+@container (min-width:46rem){.c-bit-count .scene{min-height:clamp(41rem,66.7cqi,74rem)}}
+.c-bit-count .big p{padding:10px 44px;background:radial-gradient(closest-side,rgb(24 18 54/.72),rgb(24 18 54/.4) 60%,#0000)}
 </style>
 <section class="c-bit-count" aria-label="Counts"><div class="scene">
   <img src="pictures/place-8.webp" alt="A snow mountain under a violet evening sky">

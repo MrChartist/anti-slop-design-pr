@@ -8,7 +8,7 @@ keys: Tab walks both rows in order; coming back to the upper row scrolls it into
 picture: your own, one for each thing on the shelf
 -->
 <style>
-.c-nav-two{container-type:inline-size;position:relative;isolation:isolate;height:38rem;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-nav-two{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
 .c-nav-two .up{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:18px clamp(18px,3cqi,32px) 6px}
 .c-nav-two .up p{margin:0;color:color-mix(in oklab,currentColor 90%,transparent);font-weight:500;font-size:.9375rem;line-height:1.35}
 .c-nav-two .up p:last-child{text-align:right}

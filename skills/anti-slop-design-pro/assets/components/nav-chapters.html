@@ -8,7 +8,7 @@ keys: Tab walks the chapters, Enter goes to one; the page scrolls with the arrow
 picture: your own, one for each chapter
 -->
 <style>
-.c-nav-chapters{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge);font-family:var(--font-body)}
+.c-nav-chapters{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge);font-family:var(--font-body)}
 .c-nav-chapters nav{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;gap:4px;padding:clamp(12px,2.2cqi,20px) clamp(14px,4.4cqi,46px) clamp(16px,3cqi,30px);background:linear-gradient(var(--surface) 78%,transparent)}
 .c-nav-chapters a{position:relative;display:grid;align-content:center;min-height:52px;color:inherit;font:max(var(--display-weight),640) clamp(1.75rem,8.4cqi,5.5rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 /* An unread letter is pale; it fills with ink as the chapter is read. */

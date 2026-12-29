@@ -8,7 +8,7 @@ keys: hold G, or tap it, then the letter; Escape puts the keys away; Tab and Ent
 picture: your own, one for each place
 -->
 <style>
-.c-nav-letters{container-type:inline-size;position:relative;isolation:isolate;height:38rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-letters{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
 .c-nav-letters .view img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.c-nav-letters .view .on{opacity:1}
 .c-nav-letters .view::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.34),#0000 40%,rgb(0 0 0/.56))}
 .c-nav-letters nav{position:absolute;inset:16px 16px auto;display:flex;align-items:center;gap:12px;height:76px;padding:0 10px 0 28px;border-radius:var(--r-m);corner-shape:var(--corner);color:var(--glass-ink)}
@@ -26,7 +26,7 @@ picture: your own, one for each place
 .c-nav-letters :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:-3px}
 .c-nav-letters .is{position:absolute;left:clamp(20px,4cqi,44px);right:20px;bottom:clamp(22px,4cqi,42px)}
 .c-nav-letters h2{margin:0;font:var(--display-weight) clamp(3rem,11cqi,7.5rem)/.92 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 40px rgb(0 0 0/.35)}
-.c-nav-letters .is p{margin:14px 0 0;font-weight:500;font-size:1.0625rem;text-shadow:0 1px 14px rgb(0 0 0/.6)}
+.c-nav-letters .is p{margin:14px 0 0;text-wrap:balance;font-weight:500;font-size:1.0625rem;text-shadow:0 1px 14px rgb(0 0 0/.6)}
 @media (hover:hover){.c-nav-letters :is(a,button):hover{background:rgb(255 255 255/.14)}}
 @container (max-width:52rem){.c-nav-letters nav>b,.c-nav-letters button span{display:none}.c-nav-letters nav{padding-left:10px}.c-nav-letters ul{justify-content:start}}
 /* no keyboard under a thumb, so there the keys are the bar */

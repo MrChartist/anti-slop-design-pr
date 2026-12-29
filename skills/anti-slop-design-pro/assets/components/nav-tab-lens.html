@@ -18,7 +18,7 @@ picture: your own, one for each place, filling the screen
 .c-nav-tab-lens .phone>.view{z-index:-1}.c-nav-tab-lens .phone>.view::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(rgb(0 0 0/.68),rgb(0 0 0/.42) 22%,#0000 42%,#0000 62%,rgb(0 0 0/.3))}
 .c-nav-tab-lens .is{position:absolute;inset:34px 26px auto}
 .c-nav-tab-lens h2{margin:0;font-size:4.25rem;line-height:.95;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 30px rgb(0 0 0/.35)}
-.c-nav-tab-lens .is p{margin:12px 0 0;max-width:19rem;font-weight:550;font-size:1.0625rem;line-height:1.4;text-shadow:0 1px 12px rgb(0 0 0/.6)}
+.c-nav-tab-lens .is p{margin:12px 0 0;max-width:21rem;text-wrap:balance;font-weight:550;font-size:1.0625rem;line-height:1.4;text-shadow:0 1px 12px rgb(0 0 0/.6)}
 .c-nav-tab-lens nav{position:absolute;inset:auto 14px 34px;height:64px;touch-action:none;user-select:none;-webkit-user-select:none}
 .c-nav-tab-lens .pane{position:absolute;inset:0;border-radius:min(var(--radius-control),99px);color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
 .c-nav-tab-lens ul{position:absolute;inset:0;display:flex;margin:0;padding:0 18px;list-style:none}.c-nav-tab-lens li{flex:1;display:grid}
@@ -34,8 +34,10 @@ picture: your own, one for each place, filling the screen
 @container (max-width:24rem){.c-nav-tab-lens .lens{--r:50px}}
 @media (forced-colors:active){.c-nav-tab-lens .lens{border:3px solid Highlight}.c-nav-tab-lens .pane{border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-nav-tab-lens .view img{transition:none}}
+.c-nav-tab-lens .air{position:absolute;inset:-6%;z-index:-1;width:112%;height:112%;object-fit:cover;object-position:50% 50%;}
+@container (max-width:34rem){.c-nav-tab-lens .air{display:none}}
 </style>
-<div class="c-nav-tab-lens"><div class="phone">
+<div class="c-nav-tab-lens"><img class="air" src="pictures/water-under.webp" alt=""><div class="phone">
   <div class="view"></div><div class="is"><h2></h2><p role="status"></p></div>
   <nav aria-label="Places to swim"><span class="pane"></span><ul>
     <li><a href="#/below" aria-label="Below"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-4.500 9.500-5.500 13.500 0-4 5.500-10.500 4.500-13.500 0ZM16.500 12l4-3.500v7z"/><circle cx="7.500" cy="11.200" r=".6" fill="currentColor"/></svg></a></li>

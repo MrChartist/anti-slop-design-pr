@@ -7,43 +7,48 @@ motion: a new tag pops in on a spring; the others make room
 keys: type and press Enter to add; each tag's cross is a button, and Backspace in the empty box takes off the last
 -->
 <style>
-.c-bit-tag{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
-.c-bit-tag .page{display:grid;gap:8px;padding:8px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
-@container (min-width:46rem){.c-bit-tag .page{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:stretch}}
-.c-bit-tag figure{position:relative;margin:0;min-height:18rem;overflow:clip;border-radius:var(--r-m);corner-shape:var(--corner)}.c-bit-tag figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.c-bit-tag figcaption{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px}
-.c-bit-tag figcaption span{padding:6px 14px;border-radius:99px;font-weight:600;font-size:.875rem;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
-.c-bit-tag .text{align-self:center;padding:clamp(14px,3.4cqi,36px)}
-.c-bit-tag h2{margin:0 0 8px;font:var(--display-weight) clamp(2rem,5.4cqi,3.2rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
-.c-bit-tag p{margin:0 0 22px;max-width:40ch;color:var(--muted);font-weight:500}
-.c-bit-tag ul{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:0;list-style:none}
-.c-bit-tag li{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-height:44px;padding:0 0 0 14px;border-radius:99px;background:var(--soft);box-shadow:var(--soft-edge);font-weight:600;overflow-wrap:anywhere}
-.c-bit-tag li::before{content:"";flex:none;width:9px;height:9px;margin-right:5px;border-radius:50%;background:oklch(from var(--accent) .62 .14 var(--hue,h))}
+.c-bit-tag{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow-wrap:break-word;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--surface);font-family:var(--font-body);line-height:1.45}
+.c-bit-tag *{box-sizing:border-box;min-width:0}.c-bit-tag [hidden]{display:none!important}
+.c-bit-tag :is(button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-bit-tag svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-bit-tag button{font:inherit;font-weight:600;letter-spacing:-.01em;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-bit-tag .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-bit-tag h2{margin:0;font:var(--display-weight) var(--h)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-bit-tag{color:#fff;background:#000}
+.c-bit-tag .bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+.c-bit-tag::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgb(0 24 20/.7),rgb(0 24 20/.42) 38%,#0000 58%)}
+.c-bit-tag .in{display:grid;align-content:end;min-height:44rem;padding:clamp(20px,5.4cqi,84px)}
+.c-bit-tag h2{--h:clamp(2.8rem,7.4cqi,8rem);max-width:7ch;letter-spacing:-.055em}
+.c-bit-tag p{margin:.9em 0 0;max-width:27em;font-size:clamp(1.0625rem,1.8cqi,1.75rem);font-weight:500;line-height:1.42;text-wrap:pretty}
+.c-bit-tag ul{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(20px,2.8cqi,44px) 0 12px;padding:0;list-style:none}
+.c-bit-tag li{display:inline-flex;align-items:center;gap:2px;max-width:100%;min-height:52px;padding:0 4px 0 20px;border-radius:99px;font-weight:600;font-size:1.0625rem;overflow-wrap:anywhere;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-bit-tag li::before{content:"";flex:none;width:10px;height:10px;margin-right:8px;border-radius:50%;background:oklch(from var(--accent) .84 .13 var(--hue,h));box-shadow:0 1px 2px rgb(0 0 0/.4)}
 .c-bit-tag li.new{animation:c-bit-tag-in .4s var(--spring)}@keyframes c-bit-tag-in{from{scale:.5;opacity:0}}
-.c-bit-tag li button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
-.c-bit-tag svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.c-bit-tag input{box-sizing:border-box;width:min(100%,19rem);min-height:52px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:500 max(16px,1em) var(--font-body)}.c-bit-tag input::placeholder{color:var(--muted)}
-.c-bit-tag :is(button,input):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.c-bit-tag .say{margin:10px 4px 0;min-height:1.5em;font-size:.875rem}
-@media (hover:hover){.c-bit-tag li button:hover{color:var(--ink);background:var(--well)}}
-@media (forced-colors:active){.c-bit-tag li,.c-bit-tag input,.c-bit-tag figcaption span{border:1px solid ButtonText}}
-@media (prefers-reduced-motion:reduce){.c-bit-tag li.new{animation:none}}
+.c-bit-tag li button{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%}.c-bit-tag li svg{width:16px;height:16px}
+.c-bit-tag input{width:min(100%,24rem);min-height:58px;margin:0;padding:0 24px;border:0;border-radius:min(var(--radius-control),99px);font:500 1.125rem var(--font-body);color:#000;background:linear-gradient(#fff,rgb(255 255 255/.92));box-shadow:inset 0 -2px 4px rgb(0 0 0/.08),0 2px 4px rgb(0 0 0/.16),0 16px 30px -12px rgb(0 0 0/.5)}
+.c-bit-tag input::placeholder{color:rgb(0 0 0/.7);opacity:1}
+.c-bit-tag .say{margin:12px 4px 0;min-height:1.42em;font-size:1.0625rem}
+@media (hover:hover){.c-bit-tag li button:hover{background:rgb(255 255 255/.18)}}
+@container (max-width:46rem){.c-bit-tag .bg{height:62%;object-position:88% 50%}.c-bit-tag::after{background:linear-gradient(#0000 30%,rgb(0 22 18/.9) 60%,rgb(0 22 18))}}
+@container (min-width:46.01rem){.c-bit-tag .in{min-height:clamp(41rem,66.7cqi,74rem);align-content:center;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr)}.c-bit-tag .text{padding-right:3cqi}}
+@media (forced-colors:active){.c-bit-tag :is(li,input){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-bit-tag *,.c-bit-tag ::before,.c-bit-tag ::after{transition:none!important;animation:none!important}}
+.c-bit-tag h2{max-width:9ch}@container (max-width:46rem){.c-bit-tag::after{background:linear-gradient(#0000 16%,rgb(0 22 18/.9) 48%,rgb(0 22 18) 60%)}}
 </style>
-<article class="c-bit-tag" aria-label="A poppy, with its tags"><div class="page">
-  <figure><img src="pictures/poppy-close.webp" alt="A red poppy against deep green"><figcaption aria-hidden="true"></figcaption></figure>
+<article class="c-bit-tag" aria-label="A poppy, with its tags"><img class="bg" src="pictures/poppy-close.webp" alt="A red poppy against deep green"><div class="in">
   <div class="text"><h2>The one by the gate</h2><p>Came up on its own in May. Tag it so it can be found again next spring.</p>
     <ul aria-label="Tags"></ul><input aria-label="A new tag" placeholder="Add a tag, then Enter" maxlength="24" autocomplete="off" enterkeyhint="done"><p class="say" role="status"></p></div>
 </div></article>
 <script type="module" async>
 for (const r of document.querySelectorAll('.c-bit-tag')) {
-  const ul = r.querySelector('ul'), q = r.querySelector('input'), say = r.querySelector('.say'), cap = r.querySelector('figcaption');
-  const names = () => [...ul.children].map((li) => li.textContent), mirror = () => cap.replaceChildren(...names().slice(0, 4).map((n) => Object.assign(document.createElement('span'), { textContent: n })));
+  const ul = r.querySelector('ul'), q = r.querySelector('input'), say = r.querySelector('.say');
+  const names = () => [...ul.children].map((li) => li.textContent);
   const hue = (n) => [12, 38, 150, 178, 205, 232, 262, 292, 322, 348][[...n.toLowerCase()].reduce((h, c) => (h * 31 + c.codePointAt(0)) % 9973, 7) % 10];
   const add = (n, fresh) => {
     const li = document.createElement('li'); li.style.setProperty('--hue', hue(n)); li.innerHTML = '<span></span><button type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>'; li.firstChild.textContent = n; li.lastChild.ariaLabel = `Take off ${n}`;
-    if (fresh) li.className = 'new'; ul.append(li); mirror();
+    if (fresh) li.className = 'new'; ul.append(li);
   };
-  const off = (li, from) => { const n = li.textContent, next = li.nextElementSibling || li.previousElementSibling; li.remove(); mirror(); say.textContent = `${n} taken off`; if (from) (next?.querySelector('button') || q).focus({ preventScroll: true }); };
+  const off = (li, from) => { const n = li.textContent, next = li.nextElementSibling || li.previousElementSibling; li.remove(); say.textContent = `${n} taken off`; if (from) (next?.querySelector('button') || q).focus({ preventScroll: true }); };
   ul.onclick = (e) => { const b = e.target.closest('button'); if (b) off(b.parentElement, true); };
   q.addEventListener('keydown', (e) => {
     if (e.key === 'Backspace' && !q.value && ul.lastElementChild) return off(ul.lastElementChild);

@@ -5,6 +5,7 @@ use: addresses, codes and numbers a person takes to another place, where "copied
 not: long texts; show those selected instead
 motion: the stamp comes down on the line in a tenth of a second, the paper gives, the ink stays a little uneven. Copy another line and the stamp lifts and moves there
 keys: Tab to a line, Enter copies it. Tab to the stamp, Enter shows what is held
+picture: a shoemaker’s kind of room, at night
 scene: a kraft parcel with a white label
 -->
 <style>
@@ -31,9 +32,17 @@ scene: a kraft parcel with a white label
 @media (forced-colors:active){.c-tiny-copy-stamp .ink{color:LinkText}.c-tiny-copy-stamp .held{border:1px solid}}
 /* A very long word breaks and stays in its box */
 .c-tiny-copy-stamp .line,.c-tiny-copy-stamp .line *{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}.c-tiny-copy-stamp{height:auto;min-height:24rem}
+.c-tiny-copy-stamp{height:auto;min-height:0}.c-tiny-copy-stamp::before{content:"";display:block;height:40rem}@container (min-width:46rem){.c-tiny-copy-stamp::before{height:clamp(41rem,66.7cqi,74rem)}}.c-tiny-copy-stamp::before,.c-tiny-copy-stamp .label{grid-area:1/1}
+.c-tiny-copy-stamp{place-items:end center;padding:0;background:#000}.c-tiny-copy-stamp .bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.c-tiny-copy-stamp .label{margin:clamp(12px,4.4cqi,72px);width:min(100cqi - 24px,clamp(20rem,58cqi,62rem));padding:clamp(24px,3.6cqi,60px);border-radius:10px;background:linear-gradient(115deg,oklch(from var(--accent) .99 .012 85),oklch(from var(--accent) .94 .035 78));box-shadow:0 1px 1px rgb(0 0 0/.4),0 2px 6px rgb(0 0 0/.3),0 34px 60px -20px rgb(0 0 0/.85)}
+.c-tiny-copy-stamp h2{--h:clamp(2.2rem,5.4cqi,5.8rem);letter-spacing:-.05em;margin-bottom:.5em}
+.c-tiny-copy-stamp li{border:0}.c-tiny-copy-stamp .line{min-height:clamp(72px,7.6cqi,120px);padding:6px 104px 6px 0;font-size:clamp(1.3125rem,2.5cqi,2.7rem);letter-spacing:-.025em}.c-tiny-copy-stamp .line span{margin-top:2px;font-size:clamp(1rem,1.5cqi,1.5rem)}.c-tiny-copy-stamp .held{font-size:1.0625rem}
+@container (min-width:46rem){.c-tiny-copy-stamp .label{place-self:center start}}
+.c-tiny-copy-stamp .label{width:min(100cqi - 2*clamp(12px,4.4cqi,72px),clamp(20rem,58cqi,62rem))}
 </style>
 <section class="c-tiny-copy-stamp" aria-labelledby="tiny-copy-stamp-h">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tiny-copy-stamp-f" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 4.4 0 0 -.62" result="m"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+  <img class="bg" src="pictures/work-2.webp" alt="A workshop at night, its benches full of tools under a few warm lamps">
   <div class="label"><h2 id="tiny-copy-stamp-h">Send the boots here</h2>
     <ul><li><button class="line" type="button" data-copy="Lindenweg 14, back door, 79102 Freiburg">Lindenweg 14, back door<span>79102 Freiburg</span></button></li><li><button class="line" type="button" data-copy="+49 761 555 0148">+49 761 555 0148<span>If nobody opens</span></button></li><li><button class="line" type="button" data-copy="7306">7306<span>Code for the box by the bins</span></button></li></ul>
     <p class="vh" role="status"></p>

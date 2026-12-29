@@ -8,7 +8,7 @@ keys: Enter adds, opens and shuts; Tab goes through the things in the bag; Escap
 picture: your own, wide, one thing on each, with quiet space above it
 -->
 <style>
-.c-nav-bag{--row:76px;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#fff;font-family:var(--font-body)}
+.c-nav-bag{--row:76px;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);background:#fff;font-family:var(--font-body)}
 .c-nav-bag .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .c-nav-bag .near{transform:scale(1.5);transform-origin:28% 5%}
 .c-nav-bag .view::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.62),#0000 64%);opacity:0;transition:opacity .4s}.c-nav-bag.dim .view::after{opacity:1}

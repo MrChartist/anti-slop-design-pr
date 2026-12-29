@@ -7,37 +7,38 @@ motion: forty-nine dots, one pattern for each kind of work, so a change is notic
 keys: Enter starts it; Enter again, or Escape, stops it
 -->
 <style>
-.c-work{--glow:var(--color-1,var(--field));container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
-.c-work .all{isolation:isolate;overflow:hidden;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
-@container (min-width:44rem){.c-work .all{grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}}
-.c-work .case{display:grid;place-items:center;padding:clamp(22px,4.4cqi,48px);background:radial-gradient(80% 60% at 50% 0,rgb(255 255 255/.13),#0000),color-mix(in oklab,var(--ink) 24%,#000)}
+.c-work{--glow:var(--color-1,var(--field));container-type:inline-size;color:#fff;font-family:var(--font-body)}
+.c-work .all{isolation:isolate;overflow:hidden;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(60% 80% at 24% 46%,color-mix(in oklab,var(--glow) 34%,#0000),#0000),linear-gradient(160deg,oklch(from var(--accent) .25 .035 250),oklch(from var(--accent) .13 .02 255))}
+@container (min-width:44rem){.c-work .all{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);min-height:40rem}}
+.c-work .case{display:grid;place-items:center;padding:clamp(22px,3.6cqi,40px)}
 /* Forty-nine lamps behind glass */
-.c-work .m{--d:1.5s;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4%;width:min(100%,21rem);aspect-ratio:1;padding:6%;border-radius:var(--r-m);corner-shape:var(--corner);background:linear-gradient(150deg,rgb(255 255 255/.1),#0000 34%),#000;box-shadow:inset 0 0 0 1px rgb(255 255 255/.14),inset 0 2px 10px #000,0 1px 0 rgb(255 255 255/.1),0 24px 40px -18px #000}
+.c-work .m{--d:1.5s;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4%;width:min(100%,36rem);aspect-ratio:1;padding:6%;border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(150deg,rgb(255 255 255/.1),#0000 34%),#000;box-shadow:inset 0 0 0 1px rgb(255 255 255/.14),inset 0 2px 10px #000,0 1px 0 rgb(255 255 255/.1),0 40px 60px -24px #000}
 .c-work .m i{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 32%,rgb(255 255 255/.2),rgb(255 255 255/.09) 60%)}
 .c-work .m i::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 42% 36%,#fff,color-mix(in oklab,var(--glow),#fff 30%) 38%,var(--glow) 78%);opacity:0;transition:opacity .2s}
 .c-work .m .on::after{opacity:1}
 /* antislop-allow: ambient-loop — it runs only while something is being worked on */
 .c-work .m .go::after{animation:c-work var(--d) linear infinite;animation-delay:calc((var(--p) - 1)*var(--d))}
 @keyframes c-work{0%{opacity:0}4%{opacity:1}14%{opacity:1}50%{opacity:0}}
-.c-work .side{display:grid;align-content:space-between;gap:28px;padding:clamp(22px,4.4cqi,48px)}
-.c-work .now{margin:0;min-height:calc(2.04*clamp(1.9rem,4.8cqi,3rem) + 12px + 1lh)}
-.c-work .now span{display:block;font:var(--display-weight) clamp(1.9rem,4.8cqi,3rem)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
-.c-work .now small{display:block;margin-top:12px;color:var(--muted);font-size:1rem;font-weight:500}
-.c-work button{justify-self:start;min-height:58px;padding:.3em 26px;border:0;border-radius:min(var(--radius-control),29px);background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);font:inherit;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:scale .38s var(--spring),box-shadow .2s}
+.c-work .side{display:grid;align-content:space-between;gap:28px;padding:clamp(22px,4.4cqi,52px)}
+@container (min-width:44rem){.c-work .side{padding-left:clamp(8px,1.4cqi,18px)}}
+.c-work .now{margin:0;min-height:calc(2.04*clamp(2.1rem,5.4cqi,3.75rem) + 14px + 1lh)}
+.c-work .now span{display:block;font:var(--display-weight) clamp(2.1rem,5.4cqi,3.75rem)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-work .now small{display:block;margin-top:14px;color:rgb(255 255 255/.8);font-size:1.125rem;font-weight:500}
+.c-work button{justify-self:start;min-height:62px;padding:.3em 30px;border:0;border-radius:min(var(--radius-control),29px);background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);font:inherit;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:scale .38s var(--spring),box-shadow .2s}
 .c-work.busy button{background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
 .c-work button .say{display:grid;justify-items:center}
 .c-work button .say>*{grid-area:1/1;display:flex;align-items:center;gap:10px;visibility:hidden}
 .c-work button .say>.on{visibility:visible}
 .c-work button:active{scale:.97;box-shadow:var(--dim-down);transition-duration:40ms}
-.c-work button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-work button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .c-work svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .c-work.busy .turn{animation:c-work-turn .9s linear infinite}
 @keyframes c-work-turn{to{rotate:360deg}}
 .c-work ol{list-style:none;min-height:7.500rem;margin:0;padding:0;display:grid;align-content:start}
 .c-work li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:38px;font-weight:500}
-.c-work li svg{color:var(--good)}
+.c-work li svg{color:oklch(from var(--accent) .82 .17 150)}
 .c-work li b{font-weight:600;font-variant-numeric:tabular-nums}
-@container (max-width:43.900rem){.c-work .m{width:min(100%,15rem)}.c-work button{width:100%}}
+@container (max-width:43.900rem){.c-work .m{width:min(100%,19rem);border-radius:var(--r-m)}.c-work button{width:100%}}
 @media (hover:hover){.c-work.busy button:hover{box-shadow:var(--soft-over)}}
 @media (forced-colors:active){.c-work .m i::after{background:Highlight;forced-color-adjust:none}.c-work button{border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-work .m .go::after{animation:none;opacity:calc(1 - var(--p)*.85)}.c-work .m i::after,.c-work button{transition:none}.c-work.busy .turn{animation:none}}
@@ -52,7 +53,7 @@ keys: Enter starts it; Enter again, or Escape, stops it
 // Each kind of work is one rule: when, between 0 and 1, does the dot at x, y light up?
 const hyp = (x, y) => Math.hypot(x - 3, y - 3) / 4.25;
 const WORK = { read: (x, y) => (y + x / 7) / 7, look: hyp, add: (x, y) => ((6 - y) + x) / 13, write: (x, y) => ((y * 3 + x) % 7) / 7 };
-const STILL = { rest: ['', '', '', '..#.#.#', '', '', ''], done: ['', '......#', '.....#.', '#...#..', '.#.#...', '..#....', ''], stopped: ['', '.#####.', '.#####.', '.#####.', '.#####.', '.#####.', ''] };
+const STILL = { rest: ['', '.#..#.#', '##..#.#', '.#..###', '.#....#', '###...#', ''], done: ['', '......#', '.....#.', '#...#..', '.#.#...', '..#....', ''], stopped: ['', '.#####.', '.#####.', '.#####.', '.#####.', '.#####.', ''] };
 // The job. Give it your own: an async function that calls step(kind, words, found) and stops when signal.aborted.
 const wait = (ms, signal) => new Promise((ok, no) => { const t = setTimeout(ok, ms); signal.addEventListener('abort', () => { clearTimeout(t); no(signal.reason); }, { once: true }); });
 async function job(step, signal) {

@@ -8,12 +8,12 @@ keys: Enter or Space starts and stops
 -->
 <style>
 .c-lit{--bg:oklch(from var(--accent) .15 calc(c*.16) h);--glow:oklch(from var(--accent) .8 calc(max(c,.12)*.86) h);--hot:oklch(from var(--accent) .97 calc(c*.14) h);
-  container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:center;justify-items:center;gap:clamp(22px,4cqi,38px);min-height:min(38rem,80vh);padding:clamp(28px,6cqi,72px) clamp(16px,4cqi,48px);border-radius:clamp(26px,4cqi,44px);corner-shape:squircle;text-align:center;color:#fff;background:var(--bg);font-family:var(--font-body)}
+  container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:center;justify-items:center;gap:clamp(22px,4cqi,38px);min-height:min(45rem,88vh);padding:clamp(28px,6cqi,72px) clamp(16px,4cqi,48px);border-radius:clamp(26px,4cqi,44px);corner-shape:squircle;text-align:center;color:#fff;background:var(--bg);font-family:var(--font-body)}
 @supports (corner-shape:squircle){.c-lit{border-radius:clamp(44px,7cqi,76px)}}
 /* The room answers: what is lit by the button is the page, not a halo stuck to it. */
-.c-lit::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(62% 44% at 50% 106%,color-mix(in oklab,var(--glow) 96%,#0000),#0000 100%),radial-gradient(100% 82% at 50% 112%,color-mix(in oklab,var(--glow) 50%,#0000),#0000);opacity:calc(.5 + var(--done,0)*.5);transition:opacity .6s}
-.c-lit h2{margin:0;max-width:13ch;font:560 clamp(2.5rem,8.6cqi,5.5rem)/.98 var(--font-display);letter-spacing:-.045em;text-wrap:balance}
-.c-lit .go{all:unset;box-sizing:border-box;position:relative;display:inline-grid;grid-auto-flow:column;align-items:center;justify-content:center;gap:12px;min-width:16.5rem;min-height:68px;padding:0 34px;border-radius:99px;font-weight:600;font-size:1.1875rem;letter-spacing:-.015em;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+.c-lit::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(62% 44% at 50% 106%,color-mix(in oklab,var(--glow) 96%,#0000),#0000 100%),radial-gradient(100% 82% at 50% 112%,color-mix(in oklab,var(--glow) 50%,#0000),#0000);opacity:calc(.82 + var(--done,0)*.18);transition:opacity .6s}
+.c-lit h2{margin:0;max-width:13ch;font:560 clamp(2.75rem,10.4cqi,7.25rem)/.96 var(--font-display);letter-spacing:-.045em;text-wrap:balance}
+.c-lit .go{all:unset;box-sizing:border-box;position:relative;display:inline-grid;grid-auto-flow:column;align-items:center;justify-content:center;gap:12px;min-width:min(20rem,100%);min-height:84px;padding:0 40px;border-radius:99px;font-weight:600;font-size:1.4375rem;letter-spacing:-.015em;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
   background:radial-gradient(9rem 5rem at calc(var(--x,50)*1%) 118%,color-mix(in oklab,var(--glow) calc(var(--lit-near,.5)*92%),#0000),#0000),linear-gradient(rgb(255 255 255/.12),rgb(255 255 255/.03) 50%),oklch(from var(--bg) calc(l + .06) c h);
   box-shadow:inset 0 1px 1px rgb(255 255 255/.3),inset 0 -1px 1px rgb(255 255 255/.08),0 1px 2px rgb(0 0 0/.5),0 22px 40px -16px rgb(0 0 0/.8);transition:scale .4s var(--spring),--lit-near .3s}
 .c-lit .go:active{scale:.965}
@@ -22,10 +22,10 @@ keys: Enter or Space starts and stops
 .c-lit .edge rect{stroke-width:2.5;stroke:var(--hot);stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--done,0));opacity:0;transition:opacity .3s,stroke-dashoffset .3s linear}
 .c-lit .edge .soft{stroke:var(--glow);stroke-width:9;filter:url(#lit-set-soft)}
 .c-lit .go:is([data-is=work],[data-is=done]) .edge rect{opacity:1}
-.c-lit .dot{width:12px;height:12px;border-radius:50%;background:var(--glow);box-shadow:0 0 14px var(--glow);transition:border-radius .3s,scale .4s var(--spring)}
+.c-lit .dot{width:15px;height:15px;border-radius:50%;background:var(--glow);box-shadow:0 0 14px var(--glow);transition:border-radius .3s,scale .4s var(--spring)}
 .c-lit .go[data-is=work] .dot{border-radius:3px}
 .c-lit .go[data-is=done] .dot{scale:1.25;background:var(--hot)}
-.c-lit .say{margin:0;min-height:1.5em;color:rgb(255 255 255/.78);font-weight:500;font-variant-numeric:tabular-nums}
+.c-lit .say{margin:0;text-wrap:balance;min-height:1.5em;color:rgb(255 255 255/.9);font-weight:500;font-size:1.125rem;font-variant-numeric:tabular-nums}
 @media (hover:hover){.c-lit .go:hover{--lit-near:1}}
 @media (forced-colors:active){.c-lit .go{border:2px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-lit *,.c-lit::before{transition:none!important}}

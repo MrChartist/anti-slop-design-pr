@@ -8,7 +8,7 @@ keys: Tab walks the drops from left to right, Enter goes to a page; the page scr
 picture: one for each place, close and full to the edges
 -->
 <style>
-.c-nav-liquid-merge{container-type:inline-size;position:relative;isolation:isolate;height:40rem;color:#fff;font-family:var(--font-body)}
+.c-nav-liquid-merge{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));color:#fff;font-family:var(--font-body)}
 .c-nav-liquid-merge .run{height:100%;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;overflow:hidden auto;scrollbar-width:none}
 .c-nav-liquid-merge nav{position:absolute;z-index:2;inset:clamp(12px,2.2cqi,24px) clamp(12px,2.2cqi,24px) auto;height:190px;pointer-events:none}
 .c-nav-liquid-merge nav>*{position:absolute;top:0;left:0}.c-nav-liquid-merge nav>:is(svg,.skin,.glow){width:100%;height:100%;overflow:visible;fill:none}
@@ -20,7 +20,7 @@ picture: one for each place, close and full to the edges
 .c-nav-liquid-merge .name{font:max(var(--display-weight),560) 1.3125rem/1 var(--font-display);letter-spacing:var(--display-tracking);padding:0 20px 0 16px}.c-nav-liquid-merge .name svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .c-nav-liquid-merge a:not(.name)[aria-current]{background:rgb(255 255 255/.94);color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.1),0 3px 10px -3px rgb(0 0 0/.4)}
 .c-nav-liquid-merge a:focus-visible{outline:3px solid #fff;outline-offset:-3px}.c-nav-liquid-merge a:not(.name)[aria-current]:focus-visible{outline-color:#000;outline-offset:-6px}.c-nav-liquid-merge .run:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.c-nav-liquid-merge .leaf{position:relative;display:grid;align-content:end;justify-items:center;height:40rem;padding:0 clamp(20px,4cqi,48px) clamp(30px,4.6cqi,54px);overflow:clip;text-align:center}
+.c-nav-liquid-merge .leaf{position:relative;display:grid;align-content:end;justify-items:center;height:100%;padding:0 clamp(20px,4cqi,48px) clamp(30px,4.6cqi,54px);overflow:clip;text-align:center}
 .c-nav-liquid-merge .leaf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c-nav-liquid-merge .leaf::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 62% at 50% 104%,rgb(0 0 0/.8),rgb(0 0 0/.42) 52%,#0000)}
 .c-nav-liquid-merge .leaf>:not(img){position:relative;z-index:1;margin:0}
 .c-nav-liquid-merge h2{max-width:11ch;font:var(--display-weight) clamp(3.2rem,11.6cqi,8rem)/.9 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
@@ -31,7 +31,7 @@ picture: one for each place, close and full to the edges
 @media (forced-colors:active){.c-nav-liquid-merge [aria-current]{outline:3px solid Highlight;outline-offset:-4px}.c-nav-liquid-merge .rim path{stroke:ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-nav-liquid-merge a{transition:none}}
 /* A very long word breaks and stays in its box */
-.c-nav-liquid-merge .leaf{height:auto;min-height:40rem;padding-top:10rem}.c-nav-liquid-merge h2{overflow-wrap:anywhere}
+.c-nav-liquid-merge .leaf{box-sizing:border-box;height:auto;min-height:100%;padding-top:10rem}.c-nav-liquid-merge h2{overflow-wrap:anywhere}
 </style>
 <div class="c-nav-liquid-merge">
   <nav aria-label="Main"><svg class="shade" aria-hidden="true"><path/></svg><div class="skin"></div><div class="glow" aria-hidden="true"><svg><path/></svg></div><svg class="rim" aria-hidden="true"><defs><linearGradient id="nav-liquid-merge-rim" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></linearGradient></defs><path/></svg>
@@ -47,7 +47,7 @@ picture: one for each place, close and full to the edges
 for (const s of document.querySelectorAll('.c-nav-liquid-merge')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const nav = s.querySelector('nav'), run = s.querySelector('.run'), A = [...nav.querySelectorAll('a')], skin = nav.querySelector('.skin'), glow = nav.querySelector('.glow'), P = nav.querySelectorAll('.shade path,.glow path,.rim>path'), leaves = [...s.querySelectorAll('.leaf')], calm = matchMedia('(prefers-reduced-motion:reduce)');
   // Where each drop hangs at the top of the page: share of the free width, height, and how thick the water is round the word.
-  const WIDE = [[0, 4, 9], [.4, 22, 13], [.585, 74, 7], [.76, 10, 11], [1, 58, 15]], SLIM = [[0, 0, 7], [.42, 14, 9], [1, 2, 10], [.2, 88, 7], [.78, 96, 10]], G = 5, NH = 190;
+  const WIDE = [[0, 4, 9], [.5, 6, 9], [.665, 17, 9], [.83, 17, 9], [1, 6, 9]], SLIM = [[0, 2, 7], [.5, 2, 7], [1, 2, 7], [.24, 78, 7], [.76, 78, 7]], G = 5, NH = 190;
   let W = 0, D = [], id = 0, last = 0, to = 0, bar = 0;
   const lay = () => { W = nav.offsetWidth; const S = s.offsetWidth < 640 ? SLIM : WIDE, w = A.map((a) => a.offsetWidth), h = A[0].offsetHeight, all = w.reduce((a, b) => a + b, 0) + 12; bar = h + 12; let x = Math.max(0, (W - all) / 2) + 6; D = A.map((a, i) => { const [fx, fy, m] = S[i], o = { w: w[i], h, m, x0: m + fx * (W - w[i] - 2 * m), y0: fy + m, x1: x, y1: 6, t: D[i]?.t ?? to, v: 0, k: 150 - i * 19 }; x += w[i]; return o; }); };
   const draw = () => {

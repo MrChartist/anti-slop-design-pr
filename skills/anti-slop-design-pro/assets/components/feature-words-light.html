@@ -9,7 +9,7 @@ picture: four small ones set in the line, your own
 -->
 <style>
 .c-feature-words-light{container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(120% 70% at 78% 0,oklch(from var(--accent) .27 .075 278),oklch(from var(--accent) .15 .035 280) 70%);color:oklch(from var(--accent) .96 .02 85);font:550 1.0625rem/1.45 var(--font-body)}
-.c-feature-words-light .in{padding:clamp(1.6rem,6cqi,4.4rem) clamp(1.3rem,6cqi,4.4rem)}
+.c-feature-words-light .in{display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(30rem,66.8cqi,60rem);box-sizing:border-box;padding:clamp(1.6rem,6cqi,4.4rem) clamp(1.3rem,6cqi,4.4rem)}
 .c-feature-words-light h2{margin:0;font:var(--display-weight) clamp(2.65rem,8.7cqi,6.1rem)/1.1 var(--font-display);letter-spacing:-.045em;font-stretch:var(--display-stretch);text-wrap:pretty}
 .c-feature-words-light h2 span{opacity:calc(.2 + var(--on,0)*.8);transition:opacity .22s}
 .c-feature-words-light button{position:relative;display:inline-block;box-sizing:border-box;width:1.42em;height:.76em;margin:0 .04em;padding:0;border:0;font:inherit;vertical-align:-.06em;border-radius:.38em;background:none;cursor:pointer;transition:width .42s var(--spring),height .42s var(--spring),border-radius .42s;-webkit-tap-highlight-color:transparent}
@@ -20,8 +20,8 @@ picture: four small ones set in the line, your own
 .c-feature-words-light button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 @media (hover:hover){.c-feature-words-light button:hover img{filter:none}}
 .c-feature-words-light .end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;margin-top:clamp(1.8rem,5cqi,3.6rem)}
-.c-feature-words-light .end p{margin:0;max-width:25rem;min-height:2.9em;color:oklch(from var(--accent) .84 .03 280)}
-.c-feature-words-light .end a{display:grid;place-items:center;min-height:52px;padding:0 1.6rem;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,oklch(from var(--accent) .92 .03 85));color:#000;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 14px 26px -10px #000;transition:scale .35s var(--spring)}
+.c-feature-words-light .end p{margin:0;max-width:26em;min-height:2.9em;font-size:clamp(1.125rem,2cqi,1.5rem);text-wrap:balance;color:oklch(from var(--accent) .84 .03 280)}
+.c-feature-words-light .end a{display:grid;place-items:center;min-height:clamp(54px,6cqi,72px);padding:0 1.7em;font-size:clamp(1.0625rem,1.8cqi,1.3rem);border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,oklch(from var(--accent) .92 .03 85));color:#000;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 14px 26px -10px #000;transition:scale .35s var(--spring)}
 .c-feature-words-light .end a:active{scale:.96}.c-feature-words-light .end a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 @media (forced-colors:active){.c-feature-words-light h2 span{opacity:1}}
 @media (prefers-reduced-motion:reduce){.c-feature-words-light *,.c-feature-words-light button::before{transition:none!important}}

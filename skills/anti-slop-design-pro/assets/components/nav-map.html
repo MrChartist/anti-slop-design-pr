@@ -8,11 +8,12 @@ keys: Tab to the page and scroll with the arrows, or Tab to the small pictures, 
 picture: your own, one for each part of the page
 -->
 <style>
-.c-nav-map{--w:122px;container-type:inline-size;position:relative;isolation:isolate;height:40rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge);font-family:var(--font-body)}
+.c-nav-map{--w:122px;container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge);font-family:var(--font-body)}
 .c-nav-map .roll{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;overscroll-behavior:contain;outline-offset:-4px}.c-nav-map .roll::-webkit-scrollbar{display:none}
 .c-nav-map .long{display:flex;flex-direction:column;height:var(--long,5200px);width:var(--wide,100%);background:var(--surface)}
 .c-nav-map section{position:relative;flex:var(--f) 0 0;min-height:0;display:flex;flex-direction:column;color:#fff;overflow:hidden}
 .c-nav-map section img{flex:1;min-height:0;width:100%;object-fit:cover;display:block}
+.c-nav-map section:first-child{flex:none;height:var(--v,40rem)}.c-nav-map section:first-child img{object-position:50% 100%}
 .c-nav-map section::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.02) 40%,rgb(0 0 0/.55))}
 .c-nav-map section div{position:absolute;z-index:1;left:44px;bottom:40px;max-width:min(36rem,calc(100% - 44px - var(--w) - 40px))}
 .c-nav-map section:first-child div{bottom:auto;top:0;height:min(var(--v,40rem),100%);box-sizing:border-box;padding-bottom:40px;display:flex;flex-direction:column;justify-content:end}.c-nav-map section:first-child::after{background:linear-gradient(#0000 20%,rgb(0 0 0/.55) 62%)}
@@ -21,7 +22,7 @@ picture: your own, one for each part of the page
 .c-nav-map p{margin:16px 0 0;font-weight:500;font-size:1.125rem;line-height:1.5;max-width:32rem}
 .c-nav-map nav{position:absolute;z-index:2;inset:16px 16px 16px auto;width:var(--w);border-radius:var(--r-m);corner-shape:var(--corner);background:#000;box-shadow:0 0 0 5px rgb(255 255 255/.28),0 0 0 5.5px rgb(0 0 0/.2),0 20px 44px -10px rgb(0 0 0/.6);touch-action:none;user-select:none;-webkit-user-select:none}
 .c-nav-map .small{position:absolute;inset:0;overflow:hidden;border-radius:inherit;corner-shape:inherit}.c-nav-map .small .long{transform-origin:0 0;transform:scale(var(--k));pointer-events:none}
-.c-nav-map ul{position:absolute;inset:0;overflow:hidden;border-radius:inherit;corner-shape:inherit;display:flex;flex-direction:column;margin:0;padding:0;list-style:none}.c-nav-map li{flex:var(--f) 0 0;display:grid}
+.c-nav-map ul{position:absolute;inset:0;overflow:hidden;border-radius:inherit;corner-shape:inherit;display:flex;flex-direction:column;margin:0;padding:0;list-style:none}.c-nav-map li{flex:var(--f) 0 0;display:grid}.c-nav-map li:first-child{flex:none;height:var(--h)}
 .c-nav-map li button{all:unset;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;background:rgb(0 0 0/.34);transition:background-color .2s}
 .c-nav-map .frame{position:absolute;z-index:1;left:-5px;right:-5px;top:0;height:var(--h);translate:0 var(--y);border-radius:18px;corner-shape:var(--corner);cursor:grab;touch-action:none;box-shadow:inset 0 0 0 3.5px #fff,inset 0 0 0 4.500px rgb(0 0 0/.3),0 10px 22px -6px rgb(0 0 0/.7);transition:scale .3s var(--spring)}.c-nav-map .frame.held{cursor:grabbing;scale:1.06 1.03}
 .c-nav-map .lit{position:absolute;inset:0;overflow:hidden;border-radius:inherit;corner-shape:inherit;pointer-events:none;clip-path:inset(var(--y) 0 calc(100% - var(--y) - var(--h)) 0 round 16px)}

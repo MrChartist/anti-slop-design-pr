@@ -3,27 +3,30 @@ id: split-button
 title: One action, with its other ways behind it
 use: something done one way most days and another way now and then: send now or later, save or save as
 not: different actions in one button; those are a menu, or two buttons
+picture: bicycle-1.webp, the bicycle the estimate is for, against a dark wall
 motion: the list grows from the small half in under 170ms and leaves at once; the new label comes in from the side of the list, and the picture of what will happen changes with it
 keys: Down on either half opens it; arrows, Home, End and letters move; Enter chooses and goes back to the main half, Escape goes back to the half it was opened from
 -->
 <style>
 .c-split{--r:min(var(--radius-control),29px);container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
-.c-split .all{isolation:isolate;overflow:hidden;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
-@container (min-width:46rem){.c-split .all{grid-template-columns:minmax(0,1fr) minmax(0,.92fr)}}
+.c-split .all{position:relative;isolation:isolate;overflow:hidden;display:grid;min-height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:linear-gradient(90deg,rgb(52 64 76),rgb(42 54 65) 50%,rgb(24 39 46))}
+.c-split .room{position:absolute;z-index:-1;right:0;bottom:0;width:100%;aspect-ratio:2;object-fit:cover;-webkit-mask:linear-gradient(#0000,#000 30%);mask:linear-gradient(#0000,#000 30%)}
+.c-split .all::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(16 25 33/.62),rgb(16 25 33/.3) 34%,#0000 52%)}
+@container (min-width:54rem){.c-split .all{grid-template-columns:38.5cqi minmax(0,1fr)}.c-split .room{width:104%;right:-2%}}
 .c-split p{margin:0}
 .c-split .side{display:grid;align-content:space-between;gap:clamp(22px,3.4cqi,36px);padding:clamp(22px,4.4cqi,48px)}
-.c-split h2{margin:0 0 6px;font:var(--display-weight) clamp(1.75rem,4cqi,2.5rem)/1.04 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
-.c-split dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;margin:22px 0 0;font-weight:500}
+.c-split h2{margin:0 0 6px;font:var(--display-weight) clamp(1.9rem,4.4cqi,2.75rem)/1.04 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-split dl{display:grid;grid-template-columns:minmax(max-content,1fr) auto;gap:10px 20px;margin:24px 0 0;font-weight:500;font-size:1.0625rem}
 .c-split dd{margin:0;text-align:end;font-variant-numeric:tabular-nums}
 .c-split .sum{align-self:last baseline;padding-top:12px;font-weight:600}
 .c-split dd.sum{font:var(--display-weight) clamp(2rem,4.8cqi,3rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
 .c-split .send{display:grid;gap:14px}
 .c-split .pair{display:inline-grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;justify-self:start;max-width:100%}
-.c-split .pair>button{--in:min(var(--radius-control),7px);appearance:none;display:grid;place-items:center;min-height:58px;padding:.4em 26px;border:0;border-radius:var(--r) var(--in) var(--in) var(--r);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);font:inherit;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;line-height:1.2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:border-radius .38s var(--spring),box-shadow .2s}
+.c-split .pair>button{--in:min(var(--radius-control),7px);appearance:none;display:grid;place-items:center;min-height:58px;padding:.4em 26px;border:0;border-radius:var(--r) var(--in) var(--in) var(--r);background:linear-gradient(#fff,oklch(from var(--accent) .94 .008 240));color:#101a21;box-shadow:inset 0 -2px 4px rgb(0 0 0/.08),0 1px 2px rgb(0 0 0/.3),0 14px 26px -10px rgb(0 0 0/.6);font:inherit;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;line-height:1.2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:border-radius .38s var(--spring),box-shadow .2s}
 .c-split .pair>.more{width:58px;padding:0;border-radius:var(--in) var(--r) var(--r) var(--in)}
 .c-split .pair>.more[aria-expanded=true]{border-radius:var(--r)}
 .c-split .pair>button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;z-index:1}
-.c-split .pair>button:is(:active,[aria-busy=true],[aria-expanded=true]){box-shadow:var(--dim-down)}
+.c-split .pair>button:is(:active,[aria-busy=true],[aria-expanded=true]){box-shadow:inset 0 2px 6px rgb(0 0 0/.3),0 1px 1px rgb(255 255 255/.2)}
 .c-split .pair>[aria-busy=true]{cursor:progress}
 .c-split .pair>button span,.c-split .pair svg{transition:translate .38s var(--spring),rotate .3s var(--spring)}
 .c-split .pair>button:is(:active,[aria-busy=true])>*{translate:0 1.5px;transition-duration:40ms}
@@ -33,18 +36,18 @@ keys: Down on either half opens it; arrows, Home, End and letters move; Enter ch
 .c-split .say{display:grid;align-items:center;min-width:0;overflow-wrap:anywhere}
 .c-split .say>*{grid-area:1/1;visibility:hidden}
 .c-split .say>.on{visibility:visible}
-.c-split .told{min-height:1.5em;color:var(--muted);font-weight:500}
+.c-split .told{min-height:1.5em;color:rgb(255 255 255/.82);font-weight:500}
 /* What will happen, shown before it does: three pictures of the same estimate, and the chosen way decides which one stands in front. */
-.c-split .stage{position:relative;isolation:isolate;overflow:hidden;min-height:19rem;background:radial-gradient(70% 60% at 40% 0,color-mix(in oklab,var(--field),#fff 44%),#0000),var(--field);color:var(--field-ink)}
-.c-split .stage>div{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;padding:26px;opacity:0;translate:0 26px;scale:.94;transition:opacity .2s,translate .42s var(--spring),scale .42s var(--spring)}
+.c-split .stage{position:relative;isolation:isolate;min-height:15rem;color:#fff}
+.c-split .stage>div{position:absolute;inset:0;display:grid;align-content:start;justify-items:end;gap:12px;padding:clamp(22px,4.4cqi,48px);opacity:0;translate:0 26px;scale:.94;transition:opacity .2s,translate .42s var(--spring),scale .42s var(--spring)}
 .c-split[data-way=now] .now,.c-split[data-way=later] .later,.c-split[data-way=file] .file{opacity:1;translate:0 0;scale:1}
-.c-split .bubble{position:relative;max-width:18.500rem;padding:16px 20px;border-radius:26px 26px 26px 8px;background:var(--soft);color:var(--ink);box-shadow:var(--soft-over);font-weight:500;line-height:1.4;transition:border-radius .4s var(--spring)}
-.c-split[data-is=done] .bubble{border-radius:26px 26px 8px 26px;background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
-.c-split .stage small{font-size:var(--text-1);font-weight:600}
+.c-split .bubble{text-wrap:balance;position:relative;max-width:21rem;padding:18px 24px;border-radius:28px 28px 28px 9px;color:#101a21;background:linear-gradient(#fff,oklch(from var(--accent) .955 .008 240));box-shadow:0 1px 2px rgb(0 0 0/.3),0 24px 40px -14px rgb(0 0 0/.6);font-weight:500;font-size:1.125rem;line-height:1.4;transition:border-radius .4s var(--spring)}
+.c-split[data-is=done] .bubble{border-radius:28px 28px 9px 28px;background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
+.c-split .stage small{font-size:1rem;font-weight:600}
 .c-split .stage svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.c-split .clock{width:168px;height:168px;border-radius:50%;background:var(--soft);color:var(--ink);box-shadow:var(--soft-over)}
+.c-split .clock{width:158px;height:158px;border-radius:50%;background:linear-gradient(#fff,oklch(from var(--accent) .93 .008 240));color:#101a21;box-shadow:0 1px 2px rgb(0 0 0/.3),0 24px 40px -14px rgb(0 0 0/.6)}
 .c-split .clock .h{transform-origin:50% 50%;rotate:-120deg;transition:rotate .5s var(--spring)}.c-split[data-way=later] .clock .h{rotate:0deg}
-.c-split .sheet{display:grid;align-content:start;gap:9px;width:11.500rem;aspect-ratio:.76;padding:22px 20px;border-radius:14px;background:#fff;color:#000;box-shadow:0 0 0 .5px rgb(0 0 0/.14),0 2px 4px rgb(0 0 0/.1),0 30px 44px -20px rgb(0 0 0/.5);font-weight:600;font-size:var(--text-1)}
+.c-split .sheet{display:grid;align-content:start;gap:9px;width:9.5rem;aspect-ratio:.78;padding:18px 18px;border-radius:14px;background:#fff;color:#000;box-shadow:0 0 0 .5px rgb(0 0 0/.14),0 2px 4px rgb(0 0 0/.1),0 30px 44px -20px rgb(0 0 0/.5);font-weight:600;font-size:var(--text-1)}
 .c-split .sheet i{height:5px;border-radius:9px;background:rgb(0 0 0/.14)}.c-split .sheet i:nth-of-type(2n){width:62%}
 .c-split .sheet b{margin-top:14px;font:var(--display-weight) 1.6rem/1 var(--font-display);letter-spacing:var(--display-tracking)}
 .c-split [popover]{position:fixed;inset:auto;margin:0;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;padding:6px;border:0;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--frost);color:var(--ink);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);opacity:0;scale:.94;transition:opacity .16s var(--ease-out),scale .3s var(--spring)}
@@ -60,11 +63,12 @@ keys: Down on either half opens it; arrows, Home, End and letters move; Enter ch
 .c-split [role=menuitemradio]:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .c-split [role=menuitemradio][aria-disabled=true]{cursor:not-allowed}
 .c-split [role=menuitemradio][aria-disabled=true] b{color:var(--muted);font-weight:500}
-@container (max-width:45.900rem){.c-split .stage{order:-1}.c-split .pair{width:100%}}
+@container (max-width:53.9rem){.c-split .pair{width:100%}.c-split .stage{min-height:27rem}.c-split .stage>div{justify-items:start;padding-top:4px}.c-split .room{width:150cqi;right:-14cqi}.c-split .all::before{background:linear-gradient(rgb(16 25 33/.5),rgb(16 25 33/.3) 60%,#0000 80%)}}
+.c-split button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (forced-colors:active){.c-split :is(.pair>button,[popover]){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-split *{transition:none!important}}
 </style>
-<div class="c-split" data-key="estimate-way"><div class="all">
+<div class="c-split" data-key="estimate-way"><div class="all"><img class="room" src="pictures/bicycle-1.webp" alt="A white bicycle with brown leather bars against a dark wall">
   <div class="side"><div><h2>Estimate for Rustom Irani</h2><p class="told" role="status">Not sent yet.</p>
     <dl><dt>Rear wheel, 28 inch</dt><dd>₹1,190</dd><dt>Chain</dt><dd>₹380</dd><dt>Fitting, one hour</dt><dd>₹270</dd><dt class="sum">Together</dt><dd class="sum">₹1,840</dd></dl></div>
   <div class="send"><div class="pair">

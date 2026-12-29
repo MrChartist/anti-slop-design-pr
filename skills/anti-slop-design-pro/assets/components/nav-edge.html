@@ -8,7 +8,7 @@ keys: Tab walks the floors, Enter goes there, up and down go one floor
 picture: your own, one for each floor
 -->
 <style>
-.c-nav-edge{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-edge{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
 .c-nav-edge .floor{position:absolute;inset:0;overflow:clip;visibility:hidden}
 .c-nav-edge .floor img{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover}
 .c-nav-edge .floor::after{content:"";position:absolute;inset:0;background:linear-gradient(24deg,rgb(0 0 0/.84),rgb(0 0 0/.52) 36%,#0000 66%)}

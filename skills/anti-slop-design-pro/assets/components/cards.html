@@ -26,7 +26,7 @@ picture: each thing cut out; give its width in decimetres and all are shown to o
 .c-card a:focus-visible{outline:none;text-decoration:underline;text-underline-offset:.15em}
 .c-card a:focus-visible::after{outline:3px solid var(--ink);outline-offset:3px}
 @media (hover:hover){.c-card li:hover:not(:has(button:hover)) a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}}
-.c-card p{grid-area:3/1;margin:0;padding:5px 18px 0;overflow-wrap:anywhere;font-weight:500;color:var(--muted);line-height:1.4}
+.c-card p{grid-area:3/1;margin:0;padding:5px 18px 0;overflow-wrap:anywhere;font-weight:500;color:var(--muted);line-height:1.4;text-wrap:balance}
 .c-card p b{display:block;margin-top:4px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .c-card button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
 .c-card button:active{scale:.965;box-shadow:var(--soft-down)}.c-card button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-card button:hover:not(:active){box-shadow:var(--soft-over)}}
@@ -35,7 +35,7 @@ picture: each thing cut out; give its width in decimetres and all are shown to o
 .c-card button[aria-pressed=true]::before{content:"";width:11px;height:6px;border:solid currentColor;border-width:0 0 2px 2px;rotate:-45deg;translate:0 -2px}
 .c-card span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* With room, the tall things stand the full height and the small ones share the rest. */
-@container (min-width:54rem){.c-card ul{--u:.5cqi;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:1fr auto auto auto 1fr auto auto auto}.c-card .wide{grid-column:span 2}.c-card :is(.long,.tall){grid-row:span 8}.c-card :is(.long,.tall) :is(img,h3,p,button){grid-column:1}.c-card :is(.long,.tall)::before,.c-card :is(.long,.tall) img{grid-row:1/6}.c-card :is(.long,.tall) h3{grid-row:6}.c-card :is(.long,.tall) p{grid-row:7}.c-card :is(.long,.tall) button{grid-row:8}}
+@container (min-width:54rem){.c-card ul{--u:.318cqi;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:1fr auto auto auto 1fr auto auto auto}.c-card .wide{grid-column:span 2}.c-card :is(.long,.tall){grid-row:span 8}.c-card :is(.long,.tall) :is(img,h3,p,button){grid-column:1}.c-card :is(.long,.tall)::before,.c-card :is(.long,.tall) img{grid-row:1/6}.c-card :is(.long,.tall) h3{grid-row:6}.c-card :is(.long,.tall) p{grid-row:7}.c-card :is(.long,.tall) button{grid-row:8}}
 @media (prefers-reduced-motion:reduce){.c-card img,.c-card button{transition:none}}
 </style>
 <div class="c-card"><ul>

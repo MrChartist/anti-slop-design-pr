@@ -9,13 +9,13 @@ picture: one for a few of the days, your own
 -->
 <style>
 .c-sec-timeline-today{--g:oklch(from var(--accent) .9 .075 168);--k:oklch(from var(--accent) .25 .055 175);--r:oklch(from var(--accent) .6 .21 30);container-type:inline-size;font:550 1.0625rem/1.4 var(--font-body);color:var(--k)}
-.c-sec-timeline-today .st{position:relative;isolation:isolate;overflow:hidden;height:44rem;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(80% 60% at 50% 30%,color-mix(in oklab,var(--g),#fff 60%),var(--g))}
+.c-sec-timeline-today .st{position:relative;isolation:isolate;overflow:hidden;height:clamp(44rem,66.7cqi,48rem);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(80% 60% at 50% 30%,color-mix(in oklab,var(--g),#fff 60%),var(--g))}
 .c-sec-timeline-today .rb{position:absolute;inset:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.c-sec-timeline-today .rb:active{cursor:grabbing}.c-sec-timeline-today .rb:focus-visible{outline:3px solid var(--k);outline-offset:-8px;border-radius:calc(var(--r-l)*.8)}
 .c-sec-timeline-today canvas{position:absolute;left:0;bottom:8.6rem;width:100%;height:6.2rem}
 /* Each thing stands on the ribbon by its foot, and is drawn at its full size once; near and far is only scale. */
 .c-sec-timeline-today article{position:absolute;left:0;bottom:14.4rem;box-sizing:border-box;width:21rem;min-height:24.4rem;overflow-wrap:anywhere;margin-left:-10.5rem;transform-origin:50% 100%;will-change:transform;display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem 1.6rem;border-radius:44px;overflow:hidden;background:linear-gradient(168deg,#fff,color-mix(in oklab,var(--g),#fff 62%) 80%);box-shadow:inset 0 2px 1px #fff,0 0 0 .5px color-mix(in oklab,var(--k) 20%,transparent),0 5px 9px -2px color-mix(in oklab,var(--k) 20%,transparent),0 30px 44px -22px color-mix(in oklab,var(--k) 62%,transparent)}
 .c-sec-timeline-today .pic{color:#fff;background:#000}.c-sec-timeline-today article img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c-sec-timeline-today .pic::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0000 34%,rgb(0 0 0/.76))}.c-sec-timeline-today article>:not(img){position:relative;z-index:2}
-.c-sec-timeline-today .off{opacity:.98;background:color-mix(in oklab,var(--g),#fff 30%);box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--k) 30%,transparent),0 24px 34px -24px color-mix(in oklab,var(--k) 50%,transparent)}
+.c-sec-timeline-today .off{background:linear-gradient(168deg,#fff,color-mix(in oklab,var(--g),#fff 40%) 90%)}
 .c-sec-timeline-today .n{margin:-.9rem 0 auto -.3rem;font:var(--display-weight) 9.4rem/1 var(--font-display);letter-spacing:-.075em;color:color-mix(in oklab,var(--k) 88%,var(--g))}.c-sec-timeline-today .off .n{color:var(--r)}.c-sec-timeline-today time{font-weight:600}.c-sec-timeline-today h3{margin:.1em 0 0;font:var(--display-weight) 2.65rem/.98 var(--font-display);letter-spacing:-.05em;text-wrap:balance}.c-sec-timeline-today article p{margin:.6rem 0 0;font-size:1.125rem;line-height:1.35;text-wrap:pretty}
 .c-sec-timeline-today .now{position:absolute;left:0;bottom:6.1rem;height:9rem;width:0;pointer-events:none}.c-sec-timeline-today .now::before{content:"";position:absolute;left:-2px;top:0;bottom:2rem;width:4px;border-radius:4px;background:var(--r)}.c-sec-timeline-today .now b{position:absolute;bottom:0;left:0;translate:-50%;padding:.3rem .95rem .36rem;border-radius:99px;background:linear-gradient(rgb(255 255 255/.2),#0000 60%),var(--r);color:#fff;font-weight:650;white-space:nowrap;box-shadow:inset 0 1px 1px rgb(255 255 255/.5),0 8px 14px -6px color-mix(in oklab,var(--r),#000 30%)}
 .c-sec-timeline-today .lo{position:absolute;inset:auto clamp(1.2rem,3.4cqi,2.2rem) clamp(1.1rem,2.6cqi,1.7rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;pointer-events:none}
@@ -28,7 +28,7 @@ picture: one for a few of the days, your own
 @media (forced-colors:active){.c-sec-timeline-today article{border:1px solid}}
 @media (prefers-reduced-motion:reduce){.c-sec-timeline-today *{transition:none!important}}
 /* A card off to the side is a picture or a number: its words come with it to the middle. */
-.c-sec-timeline-today article>:is(time,h3,p){opacity:var(--t,1)}
+.c-sec-timeline-today article>:is(time,h3,p){opacity:clamp(0,(var(--t,1) - .55)*2.6,1)}
 </style>
 <section class="c-sec-timeline-today" aria-labelledby="sec-timeline-today-h"><div class="st">
   <div class="rb" tabindex="0" role="group" aria-roledescription="ribbon of time" aria-describedby="sec-timeline-today-s"><canvas aria-hidden="true"></canvas></div><div class="now" aria-hidden="true"><b></b></div>

@@ -8,7 +8,7 @@ keys: Tab walks the words, Enter goes to one; the page itself scrolls with the a
 picture: your own, wide, one for each place
 -->
 <style>
-.c-nav-split{container-type:inline-size;position:relative;isolation:isolate;height:38rem;color:#fff;font-family:var(--font-body)}
+.c-nav-split{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));color:#fff;font-family:var(--font-body)}
 /* The corners belong to the page, not to the whole: Chromium stops cutting glass to a shape when a parent is cut as well. */
 .c-nav-split .run{height:100%;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;overflow:hidden auto;scroll-snap-type:y proximity;scrollbar-width:none}
 .c-nav-split nav{position:absolute;z-index:2;inset:clamp(12px,2.2cqi,22px) clamp(12px,2.2cqi,22px) auto;height:64px;pointer-events:none}
@@ -24,7 +24,7 @@ picture: your own, wide, one for each place
 .c-nav-split .to i{position:absolute;inset:6px auto 6px 0;width:calc(var(--w,60)*1px);translate:calc(var(--x,0)*1px) 0;border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.92);box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 4px 12px -3px rgb(0 0 0/.4);transition:translate .42s var(--spring),width .42s var(--spring)}
 .c-nav-split .to a{transition:color .2s}.c-nav-split .to [aria-current]{color:#000}
 .c-nav-split a:focus-visible{outline:3px solid #fff;outline-offset:-3px}.c-nav-split .to [aria-current]:focus-visible{outline-color:#000;outline-offset:-5px}.c-nav-split .run:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.c-nav-split .leaf{position:relative;scroll-snap-align:start;display:grid;align-content:end;height:38rem;padding:clamp(20px,4cqi,48px);overflow:clip}
+.c-nav-split .leaf{position:relative;scroll-snap-align:start;display:grid;align-content:end;height:100%;padding:clamp(20px,4cqi,48px);overflow:clip}
 .c-nav-split .leaf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .c-nav-split .leaf::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 74% at 12% 104%,rgb(0 0 0/.72),rgb(0 0 0/.36) 50%,#0000)}
 .c-nav-split .leaf:first-child{align-content:start;padding-top:clamp(104px,14cqi,140px)}.c-nav-split .leaf:first-child::after{background:radial-gradient(115% 104% at 8% 30%,rgb(0 0 0/.68),rgb(0 0 0/.56) 48%,#0000 92%)}

@@ -8,12 +8,12 @@ picture: your own, wide; the answer lies on it
 keys: type to narrow, arrows, Page Up and Page Down to move, Enter or Tab to take it, Escape to put back what was there
 -->
 <style>
-.c-one{container-type:inline-size;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:24rem auto auto;max-width:44rem;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);color:var(--ink)}
-.c-one>img{position:absolute;inset:0 0 auto;z-index:-1;width:100%;height:24rem;object-fit:cover;transition:filter .6s}.c-one:has(.got.night)>img{filter:brightness(.55) saturate(.8)}
-.c-one label{padding:var(--space-4) clamp(18px,5cqi,40px) var(--space-2);font:600 var(--text-3)/1.25 var(--font-body);text-wrap:balance}
-.c-one .box{position:relative;margin:0 clamp(14px,4cqi,32px) clamp(18px,4cqi,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:var(--well);box-shadow:var(--well-edge);border-radius:min(var(--radius-control),99px);color:var(--ink)}
-.c-one .box:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
-.c-one input{box-sizing:border-box;width:100%;min-width:0;min-height:60px;padding:0 0 0 24px;border:0;background:none;color:inherit;font:600 max(16px,var(--text-3)) var(--font-body);text-overflow:ellipsis;border-radius:inherit}
+.c-one{container-type:inline-size;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto;min-height:36rem;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#140d1c;color:#fff}
+.c-one>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 50%;transition:filter .6s}.c-one::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(18 8 30/.5),#0000 40%,rgb(14 8 22/.5) 68%,rgb(14 8 22/.82))}.c-one:has(.got.night)>img{filter:brightness(.55) saturate(.8)}
+.c-one label{padding:var(--space-4) clamp(18px,4.4cqi,44px) var(--space-3);font:600 var(--text-3)/1.25 var(--font-body);text-wrap:balance}
+.c-one .box{position:relative;margin:0 clamp(14px,4cqi,40px) clamp(18px,4cqi,40px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);border-radius:min(var(--radius-control),99px);color:var(--ink)}
+.c-one .box:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.c-one input{box-sizing:border-box;width:100%;min-width:0;min-height:64px;padding:0 0 0 24px;border:0;background:none;color:inherit;font:600 max(16px,var(--text-3)) var(--font-body);text-overflow:ellipsis;border-radius:inherit}
 .c-one input:focus-visible{outline:none}
 /* One place at the end of the field: how many are left while looking, what was got once chosen. */
 .c-one .side{display:flex;align-items:center;gap:var(--space-2);padding-right:22px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
@@ -26,16 +26,16 @@ keys: type to narrow, arrows, Page Up and Page Down to move, Enter or Tab to tak
 .c-one .none:empty{display:none}
 .c-one ul{list-style:none;margin:0;padding:0}
 .c-one li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--space-3);min-height:52px;padding:6px var(--space-3);border-radius:var(--r-s);corner-shape:var(--corner);line-height:1.3;cursor:pointer;scroll-margin:var(--space-1);content-visibility:auto;contain-intrinsic-height:auto 52px}
-.c-one li small{grid-column:1;color:var(--muted);font-size:var(--text-1)}
+.c-one li small{grid-column:1;color:var(--muted);font-size:.9375rem}
 .c-one li time{grid-row:1/3;grid-column:2;font-variant-numeric:tabular-nums}
 .c-one mark{background:none;color:inherit;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .c-one li[aria-selected=true]{background:var(--hot);color:var(--hot-ink)}
 .c-one li[aria-selected=true] small{color:inherit}
 .c-one li.was span{font-weight:700}
 .c-one li.was span::after{content:" (chosen)";font-weight:400}
-.c-one .got{grid-row:1;grid-column:1;align-self:end;margin:clamp(14px,4cqi,32px);display:grid;gap:.4rem;padding:var(--space-3) var(--space-4);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);justify-self:start;max-width:calc(100% - 2*clamp(14px,4cqi,32px));box-sizing:border-box}
-.c-one .got b{font:var(--display-weight) clamp(3.4rem,15cqi,6rem)/.95 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
-.c-one .got span{font-weight:500;max-width:24ch;text-wrap:balance}
+.c-one .got{grid-row:1;grid-column:1;align-self:start;margin:clamp(16px,4cqi,40px) clamp(18px,4.4cqi,44px);display:grid;gap:.5rem;justify-self:start;max-width:calc(100% - 2*clamp(14px,4cqi,32px));box-sizing:border-box}
+.c-one .got b{margin-left:-.055em;font:var(--display-weight) clamp(5rem,21cqi,12rem)/.84 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-one .got span{font-size:var(--text-3);line-height:1.4;font-weight:550;max-width:24ch;text-wrap:balance}
 .c-one .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .c-one input[type=hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.c-one :is([popover],.side svg,>img){transition:none}}

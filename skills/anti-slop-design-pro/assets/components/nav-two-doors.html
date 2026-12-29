@@ -8,7 +8,7 @@ keys: Tab goes to each door, Enter opens it, Escape puts the seam back in the mi
 picture: your own, one for each half, and one for each page behind it
 -->
 <style>
-.c-nav-two-doors{--b:92px;--g:18px;container-type:inline-size;position:relative;isolation:isolate;height:42rem;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-two-doors{--b:92px;--g:18px;container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:42rem;aspect-ratio:3/2;max-height:max(42rem,min(100svh,64rem));overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
 .c-nav-two-doors .half{position:absolute;inset:0;overflow:hidden}
 .c-nav-two-doors .half .pic{position:absolute;inset:0;transform:translate(var(--ox,0px),var(--oy,0px))}.c-nav-two-doors .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}.c-nav-two-doors .pic .on{opacity:1}.c-nav-two-doors .half::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.12),rgb(0 0 0/.18) 45%,rgb(0 0 0/.6));pointer-events:none}
 /* The door is the whole half; its word stands in the middle of what is left of it. */

@@ -32,6 +32,8 @@ keys: Enter reads a row, Delete or its Put away button puts it away, Undo brings
 @media (hover:hover){.c-say-list .away:hover{background:var(--well)}}
 @media (forced-colors:active){.c-say-list :is(li,.all,.bar){border:1px solid ButtonText}.c-say-list .dot{background:Highlight}}
 @media (prefers-reduced-motion:reduce){.c-say-list :is(li,.dot){transition:none}}
+.c-say-list :is(h3,time,.all,.read span span){font-size:1rem}.c-say-list h2{font-size:clamp(1.9rem,5cqi,2.8rem);letter-spacing:-.05em}.c-say-list b{font-size:1.0625rem}
+@container (min-width:46rem){.c-say-list .scene{min-height:clamp(41rem,66.7cqi,74rem);padding:clamp(14px,2.4cqi,40px);align-content:center}.c-say-list .panel{width:min(100%,40rem);min-height:min(38rem,calc(clamp(41rem,66.7cqi,74rem) - 80px))}}
 </style>
 <section class="c-say-list" aria-label="Notices"><div class="scene">
   <img src="pictures/place-17.webp" alt="A road winding down a brown valley to a loch">

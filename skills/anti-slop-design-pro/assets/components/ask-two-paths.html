@@ -8,19 +8,19 @@ keys: Tab to either button and the water moves to show it; Enter takes it, Enter
 picture: two of your own that can meet in a line; here a cove, and the kelp that grows under it
 -->
 <style>
-.c-ask-two-paths{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:42rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-ask-two-paths{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;width:100%;aspect-ratio:3/2;min-height:42rem;max-height:60rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
 .c-ask-two-paths .half{position:absolute;inset:0;overflow:hidden}
 .c-ask-two-paths .half img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover;will-change:transform}
 .c-ask-two-paths .under img{top:0;height:104%;object-position:50% 0}
 .c-ask-two-paths .half::after{content:"";position:absolute;inset:0;transform:translateY(calc(var(--at,50%)));background:linear-gradient(oklch(from var(--accent) .24 .075 238/.78),oklch(from var(--accent) .3 .08 235/.3) 15rem,#0000 22rem)}
-.c-ask-two-paths .over::after{inset:-100% 0 100%;background:linear-gradient(#0000 calc(100% - 24rem),rgb(0 0 0/.3) calc(100% - 15rem),rgb(0 0 0/.62))}
+.c-ask-two-paths .over::after{inset:-100% 0 100%;background:linear-gradient(#0000 calc(100% - 24rem),rgb(0 10 16/.16) calc(100% - 15rem),rgb(0 10 16/.5))}
 .c-ask-two-paths .line{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;fill:none;overflow:visible}.c-ask-two-paths .line path{stroke:rgb(255 255 255/.9);stroke-width:2.5}.c-ask-two-paths .line path+path{stroke:rgb(255 255 255/.13);stroke-width:14}
 /* Each half hangs on the line: one stands on it, the other hangs under it. */
 .c-ask-two-paths .way{position:absolute;z-index:2;left:clamp(22px,4.4cqi,48px);right:clamp(22px,4.4cqi,48px);top:0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;will-change:transform}
 .c-ask-two-paths .way.b{align-items:flex-start}
 .c-ask-two-paths h2{margin:0 0 -.12em -.05em;font:var(--display-weight) clamp(6rem,21cqi,13rem)/1 var(--font-display);letter-spacing:-.065em;font-stretch:var(--display-stretch);transform:scale(var(--k,1));transform-origin:0 86%;text-shadow:0 4px 60px rgb(0 0 0/.3);user-select:none;-webkit-user-select:none}.c-ask-two-paths .b h2{margin:-.1em 0 0 -.05em;transform-origin:0 12%}
 .c-ask-two-paths .do{display:grid;justify-items:end;gap:14px;text-align:right;padding-bottom:6px}.c-ask-two-paths .b .do{padding-top:6px}
-.c-ask-two-paths p{margin:0;max-width:17rem;font-weight:550;font-size:1.0625rem;line-height:1.4;text-wrap:balance;text-shadow:0 1px 16px rgb(0 0 0/.75)}
+.c-ask-two-paths p{margin:0;max-width:17em;font-weight:550;font-size:clamp(1.0625rem,1.75cqi,1.375rem);line-height:1.4;text-wrap:balance;text-shadow:0 1px 16px rgb(0 0 0/.75)}
 .c-ask-two-paths button{min-height:56px;padding:0 28px;border:0;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,rgb(255 255 255/.9));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 18px 34px -10px rgb(0 0 0/.6);font:600 1.0625rem/1.1 var(--font-body);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring)}.c-ask-two-paths button:active{scale:.95}.c-ask-two-paths button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .c-ask-two-paths .way{transition:opacity .25s,visibility .25s}.c-ask-two-paths .way.gone{opacity:0;visibility:hidden}
 @container (max-width:38rem){.c-ask-two-paths .way{flex-direction:column;align-items:flex-start;gap:12px}.c-ask-two-paths .way.b{flex-direction:column}.c-ask-two-paths h2{font-size:30cqi}.c-ask-two-paths .do{justify-items:start;text-align:left;padding:0}.c-ask-two-paths .b .do{padding:0}}

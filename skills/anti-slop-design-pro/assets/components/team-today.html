@@ -15,17 +15,18 @@ picture: red-chair.webp, the chair you will sit in
 .c-duty h3{margin:0;max-width:9ch;font:var(--display-weight) clamp(2.5rem,5.4cqi,4rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
 .c-duty .on{display:grid;align-content:space-between;gap:clamp(20px,3cqi,32px);padding:0 clamp(8px,1cqi,12px) clamp(8px,1cqi,12px)}
 .c-duty ul{list-style:none;margin:0;padding:0;display:grid}
-.c-duty li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 18px;padding:10px 0 24px}
-.c-duty li:has(b){padding:3px 0;color:#7a4a3d}
+.c-duty li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 18px;padding:clamp(10px,1.7cqi,20px) 0 clamp(24px,3cqi,34px)}
+.c-duty li:has(b){padding:6px 0;color:#663528}
 .c-duty li :is(a,b){color:inherit;text-decoration:none;font:var(--display-weight) clamp(3.2rem,8.6cqi,5.4rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);transform-origin:0 50%;transition:font-size .42s var(--spring)}
 .c-duty li b{font-size:1.25rem;letter-spacing:0;padding:.55rem 0}.c-duty li a:focus-visible{outline:3px solid #2a1510;outline-offset:2px;border-radius:14px}@media (hover:hover){.c-duty li a:hover{color:#b3230a}}
-.c-duty li span{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.c-duty li small{display:block;font-size:.9375rem;font-weight:500;color:#7a4a3d}
+.c-duty li span{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.c-duty li small{display:block;font-size:1rem;font-weight:500;color:#663528}
 /* The day from nine to seven, and the part of it this person is here */
 .c-duty li i{position:absolute;inset:auto 0 8px;height:8px;border-radius:99px;background:rgb(120 50 30/.14);box-shadow:inset 0 1px 2px rgb(90 30 10/.3)}
 .c-duty li i::before{content:"";position:absolute;inset:0 auto 0 calc(var(--a)*100%);width:calc(var(--n)*100%);border-radius:99px;background:linear-gradient(#ff6a45,#d42f0e);box-shadow:inset 0 1px 0 rgb(255 255 255/.5);transition:left .42s var(--ease-move),width .42s var(--ease-move)}
 .c-duty li:has(b) i{display:none}.c-duty .here i::after{content:"";position:absolute;left:calc(var(--t)*100%);top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.2),0 3px 8px rgb(80 20 0/.5)}
 .c-duty fieldset{display:grid;grid-template-columns:repeat(7,1fr);margin:0;padding:5px;border:0;border-radius:99px;background:rgb(120 50 30/.13);box-shadow:inset 0 2px 5px rgb(90 30 10/.26),0 1px 0 rgb(255 255 255/.7)}
 .c-duty label{position:relative;display:grid;place-items:center;min-height:48px;font-weight:600;border-radius:99px;cursor:pointer;transition:background-color .15s}.c-duty label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-duty label:has(:checked){background:linear-gradient(#fff,#fdf0e8);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgb(90 30 10/.16),0 6px 14px -4px rgb(90 30 10/.45)}.c-duty label:has(:focus-visible){outline:3px solid #2a1510;outline-offset:2px}
+@container (max-width:21rem){.c-duty li a{font-size:2.5rem}.c-duty .on{padding-inline:4px}}
 @container (min-width:46rem){.c-duty .w{grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}.c-duty .see{min-height:37rem}.c-duty .on{padding:clamp(8px,1.4cqi,16px) clamp(8px,1.8cqi,20px) 8px 0}}
 @media (prefers-reduced-motion:reduce){.c-duty li :is(a,b),.c-duty li i::before,.c-duty label{transition:none}}
 </style>

@@ -33,6 +33,9 @@ keys: the region says when it is busy; retry is a button
 .c-load button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (forced-colors:active){.c-load li i,.c-load button{border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-load li i{animation:none}.c-load button{transition:none}}
+@container (min-width:46rem){.c-load .in{min-height:clamp(41rem,66.7cqi,74rem)}}.c-load h2{font-size:clamp(5rem,14cqi,13rem);letter-spacing:-.06em}.c-load .of{font-size:clamp(1.125rem,1.6cqi,1.5rem);line-height:1.4;text-wrap:balance}
+.c-load li{height:clamp(5.4rem,9.4cqi,8rem);grid-template-columns:clamp(52px,5.4cqi,72px) minmax(0,1fr) auto}.c-load li+li{border:0}.c-load :is(.who,li i.sq){width:clamp(52px,5.4cqi,72px);height:clamp(52px,5.4cqi,72px)}.c-load .who{font-size:1.5rem}
+.c-load li b{font-size:clamp(1.0625rem,1.5cqi,1.35rem);line-height:1.25}.c-load :is(li small,.tag){font-size:1rem}.c-load .try button{min-height:50px;font-size:1rem}.c-load [role=region]{min-height:clamp(17.4rem,31cqi,26rem)}
 </style>
 <div class="c-load"><div class="in"><img src="pictures/place-27.webp" alt="">
   <div><h2>16:00</h2><p class="of">The Alder Street truck. What goes on it, as the warehouse has it now.</p>

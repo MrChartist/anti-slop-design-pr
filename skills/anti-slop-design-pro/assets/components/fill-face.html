@@ -29,6 +29,9 @@ keys: type a name and press Enter; each face has its name read out
 @media (prefers-reduced-motion:reduce){.c-fill-face button{transition:none}.c-fill-face .you .face.pop{animation:none}}
 /* A very long word breaks and stays in its box */
 .c-fill-face button{flex:1 1 auto;white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.c-fill-face .page{background:radial-gradient(80% 90% at 0 0,color-mix(in oklab,var(--accent) 10%,var(--surface)),var(--surface) 70%)}.c-fill-face .note{font-size:1.0625rem;text-wrap:balance}.c-fill-face li{font-size:1.0625rem}.c-fill-face .you .face{--d:clamp(11rem,19cqi,19rem)}.c-fill-face .stack p{font-size:1.0625rem}.c-fill-face .stack .face{outline-color:var(--surface)}
+.c-fill-face .face{background:radial-gradient(90% 70% at 34% 8%,rgb(255 255 255/.34),#0000 70%),radial-gradient(120% 120% at 30% 18%,oklch(from var(--accent) .68 .14 var(--hue,h)),oklch(from var(--accent) .5 .14 var(--hue,h)) 50%,oklch(from var(--accent) .36 .12 var(--hue,h)))}
+@container (min-width:46rem){.c-fill-face .page{min-height:clamp(41rem,66.7cqi,74rem);box-sizing:border-box}.c-fill-face h2{font-size:clamp(3rem,6cqi,6rem);letter-spacing:-.05em}.c-fill-face ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.2cqi,34px) 8px}.c-fill-face li .face{--d:clamp(5.8rem,10cqi,10.5rem)}.c-fill-face .note{margin-bottom:22px}.c-fill-face .stack{margin-top:22px}}
 </style>
 <section class="c-fill-face" aria-label="Faces from names"><div class="page">
   <div class="you"><span class="face" role="img"><span></span></span><form><input aria-label="Your name" placeholder="Your name" autocomplete="off" maxlength="40"><button>Sign the book</button></form></div>

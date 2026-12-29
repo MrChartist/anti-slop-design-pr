@@ -9,10 +9,10 @@ scene: a glass ball on a jetty at dawn
 picture: a calm place with a horizon; the ball turns it upside down, as glass does
 -->
 <style>
-.c-chat-voice-orb{--lev:0;--ink:oklch(from var(--accent) .2 .035 240);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:var(--ink)}
-.c-chat-voice-orb .in{--d:22rem;--bx:73%;--by:6.300rem;position:relative;height:34rem;overflow:hidden;border-radius:inherit;corner-shape:inherit}
-.c-chat-voice-orb .far{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.c-chat-voice-orb .in::before{content:"";position:absolute;z-index:0;inset:55% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.45))}
+.c-chat-voice-orb{--lev:0;--ink:#fff;position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:var(--ink)}
+.c-chat-voice-orb .in{--d:22rem;--bx:73%;--by:6.300rem;position:relative;height:36rem;overflow:hidden;border-radius:inherit;corner-shape:inherit}
+.c-chat-voice-orb .far{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.c-chat-voice-orb .in::before{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(#0000 55%,rgb(0 0 0/.45)),linear-gradient(90deg,rgb(0 0 0/.58),rgb(0 0 0/.42) 34%,#0000 60%)}
 .c-chat-voice-orb .cast{position:absolute;left:calc(var(--bx) - var(--d)*.62);top:calc(var(--by) + var(--d)*.86);width:calc(var(--d)*1.24);height:calc(var(--d)*.26);border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.75) 34%,#0000)}
 .c-chat-voice-orb .cast::after{content:"";position:absolute;inset:14% 24% 22%;border-radius:50%;background:radial-gradient(closest-side,var(--hue),#0000);opacity:calc(.35 + var(--lev)*.65);filter:blur(5px)}
 .c-chat-voice-orb .ball{position:absolute;left:calc(var(--bx) - var(--d)/2);top:var(--by);width:var(--d);height:var(--d);border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 0 .5px rgb(255 255 255/.5),0 0 calc(40px + var(--lev)*70px) oklch(from var(--hue) l c h/calc(.12 + var(--lev)*.4))}
@@ -30,13 +30,13 @@ picture: a calm place with a horizon; the ball turns it upside down, as glass do
 .c-chat-voice-orb .mic[aria-checked=true]{background:oklch(from var(--accent) .55 .2 27);-webkit-backdrop-filter:none;backdrop-filter:none}
 .c-chat-voice-orb button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px rgb(0 0 0/.6)}
 @container (max-width:58rem){.c-chat-voice-orb .in{--d:38cqi;--by:9rem}}
-@container (max-width:44rem){.c-chat-voice-orb .in{--d:min(17.500rem,72cqi);--bx:50%;--by:14.600rem;height:42rem}.c-chat-voice-orb .far{object-position:62% 50%}.c-chat-voice-orb .words{left:20px;right:20px;width:auto;top:1.600rem}.c-chat-voice-orb h2{font-size:3.200rem}.c-chat-voice-orb .said{margin-top:.6rem;font-size:1.08rem}.c-chat-voice-orb .hand{left:16px;right:16px;bottom:1.100rem}.c-chat-voice-orb button{flex:1;justify-content:center;padding:0 14px}.c-chat-voice-orb .talk{min-width:0;flex:0 1 6.500rem}.c-chat-voice-orb .mic{white-space:nowrap}}
+@container (max-width:44rem){.c-chat-voice-orb .in::before{background:linear-gradient(#0000 55%,rgb(0 0 0/.45)),linear-gradient(rgb(0 0 0/.62),rgb(0 0 0/.5) 22%,#0000 46%)}.c-chat-voice-orb .in{--d:min(17.500rem,72cqi);--bx:50%;--by:14.600rem;height:42rem}.c-chat-voice-orb .far{object-position:62% 50%}.c-chat-voice-orb .words{left:20px;right:20px;width:auto;top:1.600rem}.c-chat-voice-orb h2{font-size:3.200rem}.c-chat-voice-orb .said{margin-top:.6rem;font-size:1.08rem}.c-chat-voice-orb .hand{left:16px;right:16px;bottom:1.100rem}.c-chat-voice-orb button{flex:1;justify-content:center;padding:0 14px}.c-chat-voice-orb .talk{min-width:0;flex:0 1 6.500rem}.c-chat-voice-orb .mic{white-space:nowrap}}
 @media (forced-colors:active){.c-chat-voice-orb :is(button,.ball){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-chat-voice-orb *{transition:none!important}}
 </style>
 <section class="c-chat-voice-orb" aria-labelledby="chat-voice-orb-h"><div class="in">
-  <img class="far" src="pictures/sea-3.webp" alt="A wooden jetty running into a still lake under a pale sky">
-  <div class="cast"></div><div class="ball" aria-hidden="true"><img src="pictures/sea-3.webp" alt=""><canvas></canvas></div>
+  <img class="far" src="pictures/place-1.webp" alt="A red canoe on a wooden jetty by a still mountain lake">
+  <div class="cast"></div><div class="ball" aria-hidden="true"><img src="pictures/place-1.webp" alt=""><canvas></canvas></div>
   <div class="words"><h2 id="chat-voice-orb-h" role="status"></h2><p class="said"></p></div>
   <div class="hand"><button class="talk" type="button"></button><button class="mic" type="button" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg><span>Use my microphone</span></button></div>
 </div></section>

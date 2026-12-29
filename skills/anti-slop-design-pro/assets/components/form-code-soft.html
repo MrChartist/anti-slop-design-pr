@@ -24,6 +24,7 @@ keys: one field for all six: type, paste, arrows and Backspace work as anywhere
 @container (max-width:34rem){.c-form-code-soft .in{min-height:36rem;padding-inline:14px}}
 @media (forced-colors:active){.c-form-code-soft .w i{border:2px solid}}
 @media (prefers-reduced-motion:reduce){.c-form-code-soft *,.c-form-code-soft ::before,.c-form-code-soft ::after{transition:none!important;animation:none!important}}
+@container (min-width:46rem){.c-form-code-soft .in{min-height:clamp(41rem,66.7cqi,74rem)}.c-form-code-soft h2{--h:clamp(4rem,8cqi,8.6rem);letter-spacing:-.05em}.c-form-code-soft .t p{font-size:clamp(1.0625rem,1.5cqi,1.4rem)}.c-form-code-soft .w i{max-width:none}}
 </style>
 <section class="c-form-code-soft" aria-label="Enter the code"><div class="in"><div class="t"><h2>Six digits, please</h2><p>We sent them to the phone ending in 41. In this sample they are <b></b>.</p></div>
   <div class="w"><input inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" aria-label="Code of six digits"><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i></div><div class="m"><p role="status"></p><button type="button"></button></div></div></section>
@@ -38,5 +39,7 @@ for (const s of document.querySelectorAll('.c-form-code-soft')) {
   // The caret always stands behind the last figure, so what is seen is what is typed.
   const end = () => i.setSelectionRange(i.value.length, i.value.length); i.addEventListener('focus', () => { end(); draw(); }); i.addEventListener('blur', draw); i.addEventListener('click', end); i.addEventListener('keydown', (e) => { if (/^Arrow|Home/.test(e.key)) e.preventDefault(); });
   b.addEventListener('click', () => { code = String(100000 + Math.floor(Math.random() * 900000)); tries = 0; i.value = ''; box.classList.remove('bad'); show(); draw(); p.textContent = 'A new code is on its way. The old one no longer works.'; wait(); i.focus({ preventScroll: true }); }); show(); draw(); wait();
+  // The sample is half typed, so a full well and an empty one can be compared.
+  i.value = code.slice(0, 3); p.textContent = 'Three to go'; draw();
 }
 </script>

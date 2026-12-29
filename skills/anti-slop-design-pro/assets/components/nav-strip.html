@@ -8,7 +8,7 @@ keys: Tab to the arrows and to the cross; the line that comes is read out
 picture: your own, wide, under the bar
 -->
 <style>
-.c-nav-strip{container-type:inline-size;position:relative;isolation:isolate;height:36rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--shine);color:var(--shine-ink)}
+.c-nav-strip{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:36rem;aspect-ratio:3/2;max-height:max(36rem,min(100svh,64rem));overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--shine);color:var(--shine-ink)}
 .c-nav-strip .line{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:center;height:58px;padding:0 clamp(8px,2.6cqi,28px);transition:opacity .2s}
 .c-nav-strip .line button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
 .c-nav-strip svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

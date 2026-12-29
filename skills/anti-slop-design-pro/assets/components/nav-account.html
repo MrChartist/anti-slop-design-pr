@@ -8,7 +8,7 @@ keys: slash goes to the search; Enter opens a panel and puts you in it, Escape s
 picture: your own covers or things, one for each
 -->
 <style>
-.c-nav-account{container-type:inline-size;position:relative;isolation:isolate;height:38rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-nav-account{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
 .c-nav-account header{position:absolute;inset:clamp(10px,1.6cqi,16px) clamp(10px,1.6cqi,16px) auto;z-index:2;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 22px}
 .c-nav-account header::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:min(var(--radius-control),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}
 .c-nav-account .name{margin-right:auto;font:var(--display-weight) 1.3125rem/48px var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);color:inherit;text-decoration:none;white-space:nowrap}

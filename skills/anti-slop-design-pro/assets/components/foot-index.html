@@ -8,39 +8,40 @@ keys: arrows on the row of letters, or just press a letter; Escape shows everyth
 scene: two pages of a book, always paper
 -->
 <style>
-.c-foot-index{--paper:oklch(from var(--accent) .955 .02 80);--in:oklch(from var(--accent) .24 .022 50);--cap:oklch(from var(--accent) min(l,.5) c h);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:var(--in);font-family:var(--font-body)}
-.c-foot-index::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0000 40%,rgb(60 30 0/.05) 46%,rgb(60 30 0/.26) 49.9%,rgb(60 30 0/.32) 50%,rgb(255 255 255/.5) 50.1%,rgb(60 30 0/.07) 52%,#0000 60%),linear-gradient(90deg,rgb(60 30 0/.12),#0000 5% 95%,rgb(60 30 0/.12)),var(--paper)}
+.c-foot-index{--paper:oklch(from var(--accent) .955 .02 80);--in:oklch(from var(--accent) .24 .022 50);--cap:oklch(from var(--accent) min(l,.5) c h);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:var(--in);background:var(--paper);font-family:var(--font-body)}
+.c-foot-index .in{display:grid;grid-template-rows:auto auto 1fr auto;min-height:clamp(36rem,66.7cqi,48rem)}
+.c-foot-index::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0000 34%,rgb(90 50 10/.035) 43%,rgb(90 50 10/.13) 48.6%,rgb(90 50 10/.2) 50%,rgb(255 255 255/.75) 50%,rgb(255 255 255/.5) 52%,#0000 62%),radial-gradient(70% 90% at 24% 0,rgb(255 255 255/.7),#0000),var(--paper)}
 .c-foot-index .head{display:grid;grid-template-columns:1fr 1fr;align-items:end;column-gap:clamp(28px,5.4cqi,60px);padding:clamp(20px,3.4cqi,38px) clamp(20px,4.6cqi,52px) 0}
-.c-foot-index h2{margin:0 0 0 -.05em;font:var(--display-weight) clamp(4.8rem,17cqi,11rem)/.8 var(--font-display);letter-spacing:-.06em;font-stretch:var(--display-stretch)}
-.c-foot-index .head p{margin:0;max-width:13em;font:var(--display-weight) clamp(1.25rem,2.7cqi,1.75rem)/1.18 var(--font-display);letter-spacing:-.022em;text-wrap:balance}
+.c-foot-index h2{margin:0 0 0 -.05em;font:var(--display-weight) clamp(4.8rem,18cqi,13rem)/.8 var(--font-display);letter-spacing:-.06em;font-stretch:var(--display-stretch)}
+.c-foot-index .head p{margin:0;max-width:13em;font:var(--display-weight) clamp(1.375rem,3cqi,2.1rem)/1.14 var(--font-display);letter-spacing:-.022em;text-wrap:balance}
 /* The row of letters is one long handle. */
-.c-foot-index .az{position:relative;margin:clamp(14px,2.4cqi,26px) clamp(14px,4.2cqi,46px) 0;border-block:1.5px solid color-mix(in srgb,var(--in) 80%,transparent)}.c-foot-index .az div{display:grid;grid-template-columns:repeat(26,1fr);height:58px;align-items:center;justify-items:center;font:var(--display-weight) clamp(.875rem,2.1cqi,1.375rem)/1 var(--font-display)}
+.c-foot-index .az{position:relative;margin:clamp(20px,3.2cqi,36px) clamp(14px,3.4cqi,38px) 0;border-radius:99px;background:rgb(255 255 255/.72);box-shadow:inset 0 1px 0 #fff,0 14px 28px -16px rgb(90 50 10/.42)}.c-foot-index .az div{display:grid;grid-template-columns:repeat(26,1fr);height:62px;padding:0 clamp(12px,1.8cqi,20px);align-items:center;justify-items:center;font:var(--display-weight) clamp(.875rem,2.1cqi,1.5rem)/1 var(--font-display)}
 .c-foot-index .az span{color:color-mix(in srgb,var(--in) 46%,transparent);scale:calc(1 + var(--n,0)*.9);translate:0 calc(var(--n,0)*-3px);transition:scale .14s var(--ease-out),translate .14s var(--ease-out)}.c-foot-index .az .has{color:var(--in)}.c-foot-index .az .on{color:var(--cap)}
-.c-foot-index .az input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.c-foot-index .az:has(:focus-visible){outline:3px solid var(--in);outline-offset:4px}
-.c-foot-index .list{list-style:none;margin:clamp(14px,2cqi,22px) 0 0;padding:0 clamp(20px,4.6cqi,52px);columns:4;column-gap:clamp(24px,4.6cqi,52px)}
-.c-foot-index li{break-inside:avoid;position:relative;padding-left:2.1rem;transition:opacity .16s}.c-foot-index li b{position:absolute;left:0;top:.36em;font:var(--display-weight) 1.5rem/1.3 var(--font-display);color:var(--cap)}
-.c-foot-index li a{display:flex;align-items:baseline;min-height:44px;padding-top:11px;box-sizing:border-box;gap:6px;color:inherit;font-weight:550;line-height:1.3;text-decoration:none;letter-spacing:-.008em}.c-foot-index li a.sub{padding-left:1em;min-height:44px}
-.c-foot-index li i{flex:1;min-width:14px;height:.3em;align-self:baseline;background:radial-gradient(circle at 50% 50%,currentColor .9px,#0000 1.3px) 100% 100%/6px 100% repeat-x;opacity:.62}.c-foot-index li em{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums oldstyle-nums}
-@media (hover:hover){.c-foot-index li a:hover{color:var(--cap)}.c-foot-index li a:hover i{opacity:1}}
+.c-foot-index .az input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.c-foot-index .az:has(:focus-visible){outline:3px solid var(--in);outline-offset:3px}
+.c-foot-index .list{list-style:none;align-self:center;margin:clamp(16px,2.4cqi,28px) 0 0;padding:0 clamp(20px,4.6cqi,52px);columns:4;column-gap:clamp(24px,4.6cqi,52px)}
+.c-foot-index li{break-inside:avoid;position:relative;padding-left:2.1rem;transition:opacity .16s}.c-foot-index li b{position:absolute;left:0;top:.36em;font:var(--display-weight) 1.625rem/1.2 var(--font-display);color:var(--cap)}
+.c-foot-index li a{display:flex;align-items:baseline;min-height:44px;padding-top:11px;box-sizing:border-box;gap:.7em;color:inherit;font-size:clamp(1rem,1.66cqi,1.25rem);font-weight:550;line-height:1.3;text-decoration:none;letter-spacing:-.008em}.c-foot-index li a.sub{padding-left:1em;min-height:44px}
+.c-foot-index li i{display:none}.c-foot-index li em{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--in) 66%,var(--paper))}
+@media (hover:hover){.c-foot-index li a:hover{color:var(--cap)}}
 .c-foot-index .pick li:not(.is){opacity:.2}
 .c-foot-index .folio{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:clamp(14px,2.4cqi,26px) clamp(20px,4.6cqi,52px) 20px;font-weight:550;font-variant-numeric:oldstyle-nums}.c-foot-index .folio p{margin:0}.c-foot-index .folio p+p{text-align:right}.c-foot-index .folio b{font-weight:600}.c-foot-index .folio a{color:inherit;display:inline-grid;align-items:center;min-height:44px;text-underline-offset:.3em}
 .c-foot-index a:focus-visible{outline:3px solid var(--in);outline-offset:0;border-radius:6px}
 @container (max-width:62rem){.c-foot-index .list{columns:3}}
-@container (max-width:44rem){.c-foot-index::before{background:linear-gradient(90deg,rgb(60 30 0/.2),#0000 9%),var(--paper)}.c-foot-index .list{columns:2;column-gap:16px}.c-foot-index li{padding-left:1.35rem;font-size:.9375rem}.c-foot-index li a{gap:4px}.c-foot-index li i{min-width:8px}.c-foot-index .list{padding:0 16px 0 20px}.c-foot-index li b{font-size:1.25rem;top:.5em}.c-foot-index li a.sub{padding-left:.6em}.c-foot-index .head{grid-template-columns:1fr;gap:16px}.c-foot-index .folio{grid-template-columns:auto 1fr}}
+@container (max-width:44rem){.c-foot-index::before{background:linear-gradient(90deg,rgb(60 30 0/.2),#0000 9%),var(--paper)}.c-foot-index .list{columns:2;column-gap:16px}.c-foot-index li{padding-left:1.7rem}.c-foot-index .list{padding:0 16px 0 20px}.c-foot-index li b{font-size:1.375rem;top:.42em}.c-foot-index .az div{padding:0 10px}.c-foot-index li a.sub{padding-left:.6em}.c-foot-index .head{grid-template-columns:1fr;gap:16px}.c-foot-index .folio{grid-template-columns:auto 1fr}}
 @container (min-width:62rem){.c-foot-index .list{column-gap:clamp(28px,5.4cqi,60px)}}
 @media (prefers-reduced-motion:reduce){.c-foot-index *{transition:none!important}}
 /* A very long word breaks and stays in its box */
 .c-foot-index{overflow-wrap:break-word}.c-foot-index :where(*){min-width:0}.c-foot-index :is(button,a,td,th,label,li){overflow-wrap:anywhere}
 </style>
 <footer class="c-foot-index" data-page="53" aria-label="Foot of the page">
-  <div class="head"><h2>Index</h2><p role="status"></p></div>
+  <div class="in"><div class="head"><h2>Index</h2><p role="status"></p></div>
   <div class="az"><div aria-hidden="true"></div><input type="range" min="0" max="25" value="0" aria-label="Go to a letter"></div>
   <ul class="list">
     <li><a href="#/address">Address<i></i><em>2</em></a></li><li><a href="#/bought">Books, bought<i></i><em>14</em></a></li><li><a class="sub" href="#/mended">mended<i></i><em>21</em></a></li><li><a class="sub" href="#/sold">sold<i></i><em>8</em></a></li><li><a href="#/cat">Cat, the<i></i><em>47</em></a></li><li><a href="#/children">Children<i></i><em>12</em></a></li><li><a href="#/delivery">Delivery<i></i><em>19</em></a></li>
     <li><a href="#/first-editions">First editions<i></i><em>9</em></a></li><li><a href="#/hours">Hours<i></i><em>2</em></a></li><li><a href="#/lost">Lost books<i></i><em>31</em></a></li><li><a href="#/maps">Maps<i></i><em>11</em></a></li><li><a href="#/parking">Parking, poor<i></i><em>3</em></a></li><li><a href="#/privacy">Privacy<i></i><em>52</em></a></li><li><a href="#/returns">Returns<i></i><em>20</em></a></li>
     <li><a href="#/stairs">Stairs, many<i></i><em>3</em></a></li><li><a href="#/tokens">Tokens<i></i><em>26</em></a></li><li><a href="#/work-here">Work here<i></i><em>48</em></a></li><li><a href="mailto:desk@secondshelf.example">Write to us<i></i><em>2</em></a></li><li><a href="#top">You are here<i></i><em>53</em></a></li>
   </ul>
-  <div class="folio"><p><b>52</b> &nbsp; <a href="tel:01632960163">01632 960 163</a></p><p></p></div>
+  <div class="folio"><p><b>52</b> &nbsp; <a href="tel:01632960163">01632 960 163</a></p><p></p></div></div>
 </footer>
 <script type="module" async>
 for (const s of document.querySelectorAll('.c-foot-index')) {

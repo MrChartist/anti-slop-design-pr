@@ -8,7 +8,7 @@ keys: Tab to the way back, Save and the article itself; the arrows scroll it
 picture: your own, wide, dark along the bottom
 -->
 <style>
-.c-head-article{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:42rem;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);font-family:var(--font-body)}
+.c-head-article{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:45rem;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);font-family:var(--font-body)}
 .c-head-article .run{--pad:clamp(20px,6cqi,72px);--e:0px;--y:0px;height:100%;overflow:auto;scrollbar-width:none}
 .c-head-article .run:focus-visible{outline:3px solid var(--ink);outline-offset:-6px;border-radius:var(--r-l);corner-shape:var(--corner)}
 .c-head-article .bar{position:sticky;top:clamp(12px,2.4cqi,22px);z-index:3;height:0;display:flex;justify-content:space-between;align-items:start;padding:0 clamp(12px,2.4cqi,22px)}
@@ -17,14 +17,14 @@ picture: your own, wide, dark along the bottom
 .c-head-article .bar>:active{scale:.96}.c-head-article .bar>:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .c-head-article svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .c-head-article [aria-pressed] path{transition:fill .2s}.c-head-article [aria-pressed=true] path{fill:currentColor}
-.c-head-article .top{position:relative;height:clamp(24rem,46cqi,30rem)}
+.c-head-article .top{position:relative;height:clamp(24rem,42cqi,30rem)}
 .c-head-article .pic{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 var(--e) 0)}
 .c-head-article .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;translate:0 calc(var(--y)*.3)}
 .c-head-article .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 30%,rgb(0 0 0/.62))}
-/* One title, one hard line in its colour. The line is measured from the same edge the picture is cut at, so they cannot drift apart. */
-.c-head-article h2{position:absolute;left:var(--pad);right:var(--pad);bottom:-.62em;margin:0;padding:.1em 0 .18em;max-width:10.4em;font:var(--display-weight) clamp(2.9rem,10.4cqi,7rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;color:#0000;background:linear-gradient(#fff calc(100% - .62em - var(--e)),var(--ink) 0);-webkit-background-clip:text;background-clip:text}
-.c-head-article .text{box-sizing:border-box;padding:clamp(4.4rem,11cqi,7.6rem) var(--pad) 4rem;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,5cqi,64px)}
-.c-head-article .by{margin:0;color:var(--muted);font-weight:500;line-height:1.5}.c-head-article .by b{display:block;color:var(--ink);font-weight:600}
+/* One title: its last line stands under the picture, the rest on it. The change of colour is measured from the same edge the picture is cut at, so they cannot drift apart. */
+.c-head-article h2{position:absolute;left:var(--pad);right:var(--pad);bottom:-1.16em;margin:0;padding:.1em 0 .18em;max-width:10.4em;font:var(--display-weight) clamp(2.9rem,10.4cqi,7rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;color:#0000;background:linear-gradient(#fff calc(100% - 1.16em - var(--e)),var(--ink) 0);-webkit-background-clip:text;background-clip:text}
+.c-head-article .text{box-sizing:border-box;padding:calc(clamp(2.9rem,10.4cqi,7rem)*1.16 + clamp(1.6rem,3.4cqi,2.6rem)) var(--pad) 4rem;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,5cqi,64px)}
+.c-head-article .by{margin:0;font-size:1.125rem;color:var(--muted);font-weight:500;line-height:1.5}.c-head-article .by b{display:block;color:var(--ink);font-weight:600}
 .c-head-article .words{max-width:37rem;font-size:1.1875rem;line-height:1.6;text-wrap:pretty}.c-head-article .words p{margin:0 0 1.1em}
 .c-head-article .words p:first-child{font:var(--display-weight) clamp(1.45rem,3cqi,1.9rem)/1.28 var(--font-display);letter-spacing:-.02em}
 @container (min-width:52rem){.c-head-article .text{grid-template-columns:minmax(0,1fr) minmax(0,37rem)}.c-head-article .by{position:sticky;top:7rem;align-self:start}}

@@ -10,14 +10,14 @@ picture: a wide sky with a low sun
 -->
 <style>
 .c-card-boarding{--f:0;position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:#fff;background:#000}
-.c-card-boarding::before{content:"";display:block;height:36rem}
+.c-card-boarding::before{content:"";display:block;height:clamp(36rem,66.8cqi,60rem)}
 .c-card-boarding>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 40%;scale:calc(1.02 + var(--f)*.06)}
 .c-card-boarding::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.6),rgb(0 0 0/.5) 16%,#0000 34% 62%,rgb(0 0 0/.5)),rgb(0 0 0/calc(var(--f)*.5))}
 .c-card-boarding .say{position:absolute;inset:2.1rem clamp(20px,4.4cqi,48px) auto;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
-.c-card-boarding h2{margin:0;font:var(--display-weight) clamp(2.25rem,5.4cqi,3.6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
-.c-card-boarding p{margin:0;font-weight:500;font-size:1.0625rem;text-shadow:0 1px 12px rgb(0 0 0/.5)}
+.c-card-boarding h2{margin:0;font:var(--display-weight) clamp(2.4rem,7cqi,6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-card-boarding p{margin:0;font-weight:500;font-size:clamp(1.0625rem,1.8cqi,1.375rem);text-shadow:0 1px 12px rgb(0 0 0/.5)}
 .c-card-boarding .stage{position:absolute;inset:6.6rem 0 1.6rem;display:grid;place-items:center;perspective:70rem;perspective-origin:50% 20%}
-.c-card-boarding .slab{all:unset;position:relative;width:min(45rem,86cqi);height:22.5rem;cursor:grab;touch-action:pan-x;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transform-style:preserve-3d;transform:translateY(calc(var(--f)*-10px)) rotateX(calc((1 - var(--l,0))*24deg - var(--f)*180deg)) rotateZ(calc((1 - var(--l,0))*-2.4deg))}
+.c-card-boarding .slab{all:unset;position:relative;--sh:clamp(22.5rem,38cqi,31rem);width:clamp(20rem,82cqi,66rem);height:var(--sh);cursor:grab;touch-action:pan-x;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transform-style:preserve-3d;transform:translateY(calc(var(--f)*-10px)) rotateX(calc((1 - var(--l,0))*24deg - var(--f)*180deg)) rotateZ(calc((1 - var(--l,0))*-2.4deg))}
 .c-card-boarding .slab:active{cursor:grabbing}
 .c-card-boarding .face,.c-card-boarding .slab i{position:absolute;inset:0;border-radius:38px;corner-shape:var(--corner);overflow:hidden}
 @supports (corner-shape:squircle){.c-card-boarding :is(.face,.slab i){border-radius:60px}}
@@ -26,16 +26,16 @@ picture: a wide sky with a low sun
 .c-card-boarding .front{display:grid;grid-template:1fr auto/1fr auto auto;gap:0 clamp(24px,5cqi,58px);padding:clamp(22px,3.4cqi,36px);background:radial-gradient(120% 90% at 78% -10%,oklch(from var(--accent) .55 .1 50/.6),#0000 60%),linear-gradient(160deg,oklch(from var(--accent) .3 .05 255),oklch(from var(--accent) .15 .035 262) 65%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2),inset 0 1.5px 1px rgb(255 255 255/.55)}
 .c-card-boarding .front::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgb(255 255 255/.13) 30%,rgb(255 255 255/.03) 30.3% 46%,#0000 46.3%);pointer-events:none}
 .c-card-boarding .min{display:grid;align-content:start}
-.c-card-boarding .min b{font:var(--display-weight) clamp(7rem,19cqi,12rem)/.8 var(--font-display);letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin:.04em 0 .03em -.04em}
-.c-card-boarding .min span,.c-card-boarding .two span{font-weight:500;font-size:1.0625rem;color:rgb(255 255 255/.8)}
+.c-card-boarding .min b{font:var(--display-weight) clamp(7rem,21cqi,17rem)/.8 var(--font-display);letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin:.04em 0 .03em -.04em}
+.c-card-boarding .min span,.c-card-boarding .two span{font-weight:500;font-size:clamp(1.0625rem,1.8cqi,1.375rem);color:rgb(255 255 255/.86)}
 .c-card-boarding .two{display:grid;align-content:start}
-.c-card-boarding .two b{font:var(--display-weight) clamp(2.9rem,7cqi,4.6rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-card-boarding .two b{font:var(--display-weight) clamp(2.9rem,8cqi,6.6rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
 .c-card-boarding .way{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;font-weight:600;font-variant-numeric:tabular-nums}
 .c-card-boarding .way u{position:relative;height:4px;border-radius:4px;background:rgb(255 255 255/.2);text-decoration:none}
 .c-card-boarding .way u::before{content:"";position:absolute;inset:0 calc(100% - var(--w,0)*100%) 0 0;border-radius:4px;background:oklch(from var(--accent) .84 .13 70)}
 .c-card-boarding .way svg{position:absolute;left:calc(var(--w,0)*100%);top:50%;translate:-50% -50%;width:30px;height:30px;fill:oklch(from var(--accent) .84 .13 70)}
 .c-card-boarding .code{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(20px,4.4cqi,46px);padding:clamp(20px,3cqi,32px);transform:rotateX(180deg) translateZ(12px);background:#fff;color:#000}
-.c-card-boarding .code svg{height:calc(22.5rem - 2*clamp(20px,3cqi,32px));aspect-ratio:1;fill:#000;display:block}
+.c-card-boarding .code svg{height:calc(var(--sh) - 2*clamp(20px,3cqi,32px));aspect-ratio:1;fill:#000;display:block}
 .c-card-boarding .code b{display:block;font:var(--display-weight) clamp(2rem,4.8cqi,3.1rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);margin-bottom:12px}
 .c-card-boarding .code span{font-weight:500;font-size:1.0625rem;line-height:1.4}
 .c-card-boarding .slab:focus-visible .face{outline:3px solid #fff;outline-offset:-9px}.c-card-boarding .slab:focus-visible .code{outline-color:#000}

@@ -23,28 +23,28 @@ picture: one place for each job: work-2.webp, sea-3.webp, food-5.webp and room-3
 .c-ppl-join .go{display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}
 .c-ppl-join .go:active{scale:.96}
 .c-ppl-join{--k:oklch(from var(--accent) .2 .05 70);overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--k);background:linear-gradient(oklch(from var(--accent) .92 .15 100),oklch(from var(--accent) .86 .17 88))}
-.c-ppl-join .top{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;padding:clamp(24px,4cqi,44px) clamp(20px,4cqi,44px) 18px;font-weight:600}
+.c-ppl-join .top{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;padding:clamp(24px,3.4cqi,40px) clamp(20px,4cqi,44px) clamp(6px,1cqi,12px);font-weight:600}
 .c-ppl-join h2{font-size:1.375rem;line-height:1.2}
 .c-ppl-join .top p{max-width:20rem}
-.c-ppl-join .i{border-top:2px solid var(--k)}
-.c-ppl-join .o{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:clamp(8px,1.4cqi,14px) clamp(20px,4cqi,44px);transition:padding .4s var(--ease-out)}
+.c-ppl-join .i:last-child{padding-bottom:clamp(8px,1.6cqi,18px)}
+.c-ppl-join .o{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:clamp(6px,.7cqi,10px) clamp(20px,4cqi,44px);transition:padding .4s var(--ease-out)}
 .c-ppl-join .o:focus-visible{outline-offset:-8px;border-radius:20px}
-.c-ppl-join .o b{font-size:clamp(3rem,12.4cqi,8.4rem);line-height:1;letter-spacing:-.055em;font-family:var(--font-display);font-weight:650}
+.c-ppl-join .o b{font-size:clamp(3rem,7cqi,6.8rem);line-height:1;letter-spacing:-.05em;font-family:var(--font-display);font-weight:650}
 .c-ppl-join .o span{flex:none;text-align:right;font-weight:600}
 .c-ppl-join .x{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.3,1.06,.4,1)}
 .c-ppl-join .on .x{grid-template-rows:1fr}
 .c-ppl-join .x>div{overflow:hidden;visibility:hidden;transition:visibility 0s .5s}
 .c-ppl-join .on .x>div{visibility:visible;transition:none}
-.c-ppl-join .g{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3cqi,36px);padding:4px clamp(20px,4cqi,44px) clamp(24px,4cqi,40px)}
-.c-ppl-join .g img{width:100%;height:100%;min-height:23rem;object-fit:cover;border-radius:var(--r-m);corner-shape:var(--corner);translate:-24px 0;opacity:0;transition:translate .7s var(--ease-out),opacity .4s}
+.c-ppl-join .g{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3cqi,36px);padding:8px clamp(20px,4cqi,44px) clamp(14px,1.8cqi,22px)}
+.c-ppl-join .g img{width:100%;height:100%;min-height:14rem;object-fit:cover;border-radius:var(--r-m);corner-shape:var(--corner);translate:-24px 0;opacity:0;transition:translate .7s var(--ease-out),opacity .4s}
 .c-ppl-join .on .g img{translate:none;opacity:1}
-.c-ppl-join .t{display:grid;gap:20px;align-content:space-between}
-.c-ppl-join .t p{font-size:1.1875rem;max-width:30em}
-.c-ppl-join .day{display:flex;gap:3px;height:58px;border-radius:var(--r-s);corner-shape:var(--corner);overflow:hidden}
-.c-ppl-join .day span{flex:var(--f) 1 0;display:grid;align-content:center;padding:0 clamp(5px,1cqi,10px);font-weight:650;font-size:clamp(.8125rem,1.45cqi,.94rem);letter-spacing:-.015em;line-height:1.15;background:oklch(from var(--accent) .2 .05 70/.12);min-width:min-content;overflow:hidden}
+.c-ppl-join .t{display:grid;gap:12px;align-content:space-between}
+.c-ppl-join .t p{font-size:1.125rem;max-width:30em}
+.c-ppl-join .day{display:flex;gap:3px;height:46px;border-radius:var(--r-s);corner-shape:var(--corner);overflow:hidden}
+.c-ppl-join .day span{flex:var(--f) 1 0;display:grid;align-content:center;padding:0 clamp(5px,1cqi,10px);font-weight:650;font-size:clamp(.875rem,1.45cqi,1rem);letter-spacing:-.015em;line-height:1.15;background:oklch(from var(--accent) .2 .05 70/.12);min-width:min-content;overflow:hidden}
 .c-ppl-join .day .hot{background:var(--k);color:#fff}
 .c-ppl-join .hrs{display:flex;justify-content:space-between;font-weight:600;margin-top:6px;font-variant-numeric:tabular-nums}
-.c-ppl-join .t .pay{font-size:clamp(2.3rem,5cqi,3.4rem);line-height:1;font-variant-numeric:tabular-nums}
+.c-ppl-join .t .pay{font-size:clamp(2.2rem,4.2cqi,3.4rem);line-height:1;font-variant-numeric:tabular-nums}
 .c-ppl-join .t .pay+p{font-weight:600;font-size:1.0625rem;margin-top:6px}
 .c-ppl-join .b{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .c-ppl-join .b p{flex:1 1 11rem;font-size:1.0625rem;font-weight:600}

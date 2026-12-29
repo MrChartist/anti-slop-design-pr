@@ -32,10 +32,14 @@ keys: the clear space is a switch, the colour three radio buttons
 .c-bit-logo [data-ink=ink] .stage .mark{color:var(--ink)}.c-bit-logo [data-ink=white] .stage{background:#000;color:#fff}.c-bit-logo [data-ink=white] .stage .mark{color:#fff}
 @media (forced-colors:active){.c-bit-logo :is(.stage,.tile,.space){border:1px solid CanvasText}}
 @media (prefers-reduced-motion:reduce){.c-bit-logo .room::before,.c-bit-logo .room i{transition:none}}
+.c-bit-logo .set{gap:0;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);box-shadow:var(--plate-edge)}.c-bit-logo :is(.stage,.tile){border-radius:0}.c-bit-logo .stage{background:none;box-shadow:none;transition:background-color .25s,color .25s}
+.c-bit-logo .one{position:relative;isolation:isolate;overflow:hidden;min-height:15rem;color:#fff}.c-bit-logo .one .bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}.c-bit-logo .one::after{content:"";position:absolute;inset:0;z-index:-1;background:rgb(0 10 40/.34)}.c-bit-logo .one .lock{font-size:clamp(2.8rem,6.4cqi,6.4rem)}
+.c-bit-logo .small{min-height:13rem}.c-bit-logo .small span{font-size:1rem}.c-bit-logo .app{width:88px;height:88px;border-radius:26px}.c-bit-logo .app .mark{width:60px;height:60px}.c-bit-logo .bar{padding:clamp(14px,2.2cqi,32px)}.c-bit-logo :is(label,.space){font-size:1rem}
+@container (min-width:46rem){.c-bit-logo .set{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);grid-template-rows:1.25fr 1fr auto;min-height:clamp(41rem,66.7cqi,74rem)}.c-bit-logo .bar{grid-column:1;grid-row:3}.c-bit-logo .stage{grid-row:1/3}.c-bit-logo .one{grid-column:2}.c-bit-logo .small{grid-column:2;grid-row:2/4}.c-bit-logo .lock{font-size:clamp(4.4rem,10cqi,11rem)}}
 </style>
 <section class="c-bit-logo" aria-label="The Skerry mark"><div class="set">
   <div class="stage"><span class="room"><i></i><i></i><i></i><i></i><span class="lock" role="img" aria-label="Skerry, the mark and the name"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 30C11 17 18 9 24 9s13 8 17 21Z"/><path class="w" d="M6 39q4.500-4 9 0t9 0 9 0 9 0"/></svg><span aria-hidden="true">skerry</span></span></span></div>
-  <div class="tile one"></div>
+  <div class="tile one"><img class="bg" src="pictures/island-1.webp" alt="A small island in a deep blue sea, from above"></div>
   <div class="tile small" role="img" aria-label="The mark as an app icon, at 32 and at 16 pixels"><span><b class="app"></b>App</span><span class="s32">32 px</span><span class="s16">16 px</span></div>
   <div class="bar"><fieldset><legend>Colour of the mark</legend><label><input type="radio" name="c-bit-logo" value="accent" checked>Colour</label><label><input type="radio" name="c-bit-logo" value="ink">Ink</label><label><input type="radio" name="c-bit-logo" value="white">Reversed</label></fieldset><button type="button" class="space" aria-pressed="false">Show the room it needs</button></div>
 </div></section>

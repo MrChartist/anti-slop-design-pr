@@ -3,6 +3,7 @@ id: buttons
 title: Buttons that stay down while they work
 use: every action on a page: one main, a few second, the rest quiet, and the one that destroys set apart
 not: going to another page; that is a link
+picture: made-8.webp, a black bicycle against a white wall; the price of each repair hangs on the part it is for
 motion: the face goes in at once, as deep as what it is made of allows, comes up on a spring, and stays in for as long as the work takes
 keys: Enter and Space press; a blocked button can still be reached, and pressing it leads to what is missing
 -->
@@ -58,30 +59,24 @@ keys: Enter and Space press; a blocked button can still be reached, and pressing
 /* Here the buttons are made of the finish. Take this block away and they are made of whatever your tokens say. */
 .c-job{--btn-clip:none;--btn-in:-1px;--btn-drop:1.5px;--btn-bg:var(--accent);--btn-ink:var(--hot-ink);--btn-sheen:linear-gradient(rgb(255 255 255/.2),#0000 46%,rgb(0 0 0/.07));--btn-rest:var(--hot-edge);--btn-over:var(--hot-edge);--btn-down:var(--dim-down);--key-bg:var(--surface);--key-ink:var(--ink);--key-edge:#0000;--key-sheen:var(--soft);--key-rest:var(--soft-edge);--key-over:var(--soft-over);--key-down:var(--soft-down);
   container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
-.c-job .all{isolation:isolate;overflow:hidden;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
-@container (min-width:48rem){.c-job .all{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}}
+.c-job .all{position:relative;isolation:isolate;overflow:hidden;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(100deg,rgb(213 209 210),rgb(226 223 223) 45%)}
+@container (min-width:48rem){.c-job .all{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}}
 .c-job .c-btn{font-weight:600;letter-spacing:-.01em}
 .c-job .c-btn[aria-disabled=true]:not(.over) .face{background:var(--well);box-shadow:var(--well-edge);outline:none}
 .c-job .c-btn.over .face{box-shadow:none}
 .c-job .line .face{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.32em;text-decoration-color:color-mix(in oklab,currentColor 45%,#0000)}
-.c-job .art{position:relative;display:grid;place-items:center;padding:clamp(24px,4cqi,44px) clamp(16px,3cqi,36px);background:radial-gradient(60% 60% at 38% 14%,color-mix(in oklab,var(--field),#fff 46%),#0000),linear-gradient(var(--field) 46%,color-mix(in oklab,var(--field),var(--field-ink) 9%) 76%,color-mix(in oklab,var(--field),#fff 12%));color:var(--field-ink)}
-.c-job .bike{position:relative;width:min(100%,31rem);transition:opacity .4s,filter .4s}
-.c-job .bike>svg{display:block;width:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.c-job .bike{--blue:oklch(from var(--accent) .56 .16 255)}
-.c-job .bike .edge{stroke:oklch(.32 .11 260);stroke-width:10}.c-job .bike .tube{stroke:var(--blue);stroke-width:7.6}.c-job .bike .shine{stroke:#fff;stroke-width:2.2;opacity:.62}.c-job .bike .far{stroke:oklch(.3 .1 260);stroke-width:6}
-.c-job .bike .edge.guard{stroke-width:7}.c-job .bike .tube.guard{stroke-width:4.6}
-.c-job .bike .tyre{stroke:oklch(.235 .008 250);stroke-width:8}.c-job .bike .wall{stroke:oklch(.72 .08 65);stroke-width:2}.c-job .bike .rim{stroke:url(#job-metal);stroke-width:5}.c-job .bike .gleam{stroke:#fff;stroke-width:1.6;opacity:.34}
-.c-job .bike .spoke{stroke:color-mix(in oklab,var(--field-ink) 62%,#0000);stroke-width:64;stroke-dasharray:.055 .945;stroke-linecap:butt}
-.c-job .bike .metal{stroke:oklch(.76 .013 245)}.c-job .bike .metal.thin{stroke:oklch(.37 .014 250);stroke-width:2;stroke-dasharray:2.4 1.2;stroke-linecap:butt}.c-job .bike .teeth{stroke:oklch(.67 .016 245);stroke-width:4;stroke-dasharray:.55 .45;stroke-linecap:butt}
-.c-job .bike .fall{fill:oklch(from var(--field) calc(l*.32) calc(c*.8) h);opacity:.5;stroke:none}
-.c-job .bike .wire{stroke-width:2.6;stroke-dasharray:3 6;transition:stroke-dasharray .3s}
-.c-job .priced .wire{stroke-dasharray:3 0}
+/* The wall of the photograph goes on upwards in its own colour, so the bicycle can stand on the floor of the part. */
+.c-job .art{position:relative;min-height:62cqi;color:#1d1c1c}
+.c-job .bike{position:absolute;right:0;bottom:0;width:calc(100%/.755);aspect-ratio:3/2;transition:opacity .4s,filter .4s}
+.c-job .bike img{display:block;width:100%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(#0000,#000 22%);mask:linear-gradient(#0000,#000 22%)}
+@container (min-width:48rem){.c-job .art{min-height:40rem}.c-job .bike{right:-14%;width:141%}}
 /* A price hangs on the part it is for. */
-.c-job .tag{position:absolute;display:grid;place-items:center;min-width:42px;height:34px;padding:0 12px;border-radius:min(var(--radius-control),17px);translate:-50% -50%;background:var(--soft);color:var(--ink);box-shadow:var(--soft-over);font-weight:600;font-size:var(--text-1);font-variant-numeric:tabular-nums;transition:scale .4s var(--spring)}
+.c-job .tag{position:absolute;display:grid;place-items:center;min-width:44px;height:38px;padding:0 12px;border-radius:min(var(--radius-control),17px);translate:-50% -50%;background:var(--soft);color:var(--ink);box-shadow:var(--soft-over);font-weight:600;font-size:var(--text-1);font-variant-numeric:tabular-nums;transition:scale .4s var(--spring)}
 .c-job .tag.ask{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
 .c-job .priced .tag.ask{background:var(--soft);color:var(--ink);box-shadow:var(--soft-over)}
 .c-job .tag.hop{scale:1.2}
-.c-job .side{display:grid;padding:clamp(20px,4cqi,40px) clamp(18px,3.6cqi,38px) clamp(14px,2.4cqi,24px)}
+.c-job .side{position:relative;display:grid;margin-top:-26px;border-radius:26px 26px 0 0;padding:clamp(20px,4cqi,40px) clamp(18px,3.6cqi,38px) clamp(14px,2.4cqi,24px);background:var(--plate);box-shadow:0 0 0 .5px rgb(0 0 0/.06),0 0 50px rgb(40 30 25/.24)}
+@container (min-width:48rem){.c-job .side{margin:0;border-radius:var(--r-l) 0 0 var(--r-l)}}
 .c-job .live{display:grid;gap:clamp(16px,2.2cqi,24px);align-content:space-between}
 .c-job .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
 .c-job h3{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin:0;font:var(--display-weight) clamp(1.9rem,4.4cqi,2.75rem)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
@@ -103,28 +98,16 @@ keys: Enter and Space press; a blocked button can still be reached, and pressing
 .c-job .ring{width:22px;height:22px;stroke-width:3;rotate:-90deg}
 .c-job .ring circle:last-child{stroke-dasharray:calc(var(--left,1)*100) 100;transition:stroke-dashoffset 1s linear,stroke-dasharray 1s linear}
 .c-job .ring circle:first-child{opacity:.22}
-.c-job .off .bike{opacity:.3;filter:grayscale(1)}
+.c-job .off .bike{opacity:.35}
 .c-job [hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.c-job :is(.bike,.wire,.tag,.ring circle){transition:none}}
 </style>
 <div class="c-job"><div class="all">
-  <div class="art"><div class="bike"><svg viewBox="16 26 432 236" role="img" aria-label="A blue city bike. The front brake and the rear cable are marked."><defs><filter id="job-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.100"/></filter><filter id="job-fall" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="7 3.500"/></filter><linearGradient id="job-metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fbfcfd"/><stop offset=".46" stop-color="#aeb6bd"/><stop offset=".54" stop-color="#737c85"/><stop offset="1" stop-color="#d9dee2"/></linearGradient><linearGradient id="job-hide" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c98d5b"/><stop offset="1" stop-color="#6b3f22"/></linearGradient></defs>
-    <g class="fall" filter="url(#job-fall)"><ellipse cx="232" cy="263" rx="176" ry="4"/><ellipse cx="112" cy="261" rx="42" ry="4"/><ellipse cx="352" cy="261" rx="42" ry="4"/></g>
-    <circle class="rim" cx="112" cy="180" r="70"/><circle class="spoke" cx="112" cy="180" r="37" pathLength="32"/><circle class="tyre" cx="112" cy="180" r="77"/><circle class="wall" cx="112" cy="180" r="73.500"/><path class="gleam" d="M58 124A78 78 0 0 1 122 102"/><circle class="rim" cx="352" cy="180" r="70"/><circle class="spoke" cx="352" cy="180" r="37" pathLength="32"/><circle class="tyre" cx="352" cy="180" r="77"/><circle class="wall" cx="352" cy="180" r="73.500"/><path class="gleam" d="M298 124A78 78 0 0 1 362 102"/>
-    <path class="metal" d="M84 87h86M98 88l14 92M112 180l50-92" stroke-width="3"/>
-    <path class="far" d="M308 110q14 44 44 70"/>
-    <path class="metal thin" d="M214 163 112 172M214 205l-102-17"/>
-    <path class="edge" d="M112 180l80-78 118-10M192 102l22 82-102-4M214 184 316 112M308 72l9 38"/><path class="tube" d="M112 180l80-78 118-10M192 102l22 82-102-4M214 184 316 112M308 72l9 38"/><path class="edge" d="M317 110q12 44 35 70"/><path class="tube" d="M317 110q12 44 35 70"/><path class="shine" filter="url(#job-soft)" d="M115 173l75-73 116-10.500M218 177l94-66M320 116q11 38 30 60M194 110l18 68"/>
-    <path class="edge guard" d="M32 151A85 85 0 0 1 175 123M330 98A85 85 0 0 1 434 158"/><path class="tube guard" d="M32 151A85 85 0 0 1 175 123M330 98A85 85 0 0 1 434 158"/>
-    <path class="metal" d="M192 102l-6-24" stroke-width="6"/><path d="M155 74q26-9 56-3c4 1 3 5-1 6-9 3-14 8-28 8-15 0-27-3-27-11Z" fill="url(#job-hide)" stroke="none"/><path d="M162 72q22-5 44-1" stroke="#fff" stroke-width="1.600" opacity=".45"/>
-    <path class="metal" d="M308 72l-4-20q-14-8-34 2" stroke-width="5"/><path d="M288 46.500 264 57" stroke="#7d4b2a" stroke-width="10"/><path d="M286 45 266 54" stroke="#e0ab7c" stroke-width="2" opacity=".8"/>
-    <path class="wire" d="M294 47c22-24 40 4 18 34C262 92 220 90 194 94c-22 6-36 12-46 22"/><path class="metal" d="M336 98l24 6M342 88l4 14" stroke-width="5"/>
-    <circle cx="326" cy="84" r="9" fill="url(#job-metal)" stroke="none"/><circle cx="330" cy="84" r="5.500" fill="#fff6d8" stroke="none"/>
-    <circle class="teeth" cx="214" cy="184" r="22.500" pathLength="60"/><circle class="metal" cx="214" cy="184" r="19" stroke-width="4"/><path class="metal" d="M214 184v-18M214 184l17 7M214 184l-13 13" stroke-width="3"/><circle cx="112" cy="180" r="9" fill="url(#job-metal)" stroke="#2b3036" stroke-width="1"/><circle cx="352" cy="180" r="6.500" fill="url(#job-metal)" stroke="#2b3036" stroke-width="1"/><path class="metal" d="M214 184l22 34" stroke-width="6"/><circle cx="214" cy="184" r="6" fill="url(#job-metal)" stroke="#2b3036" stroke-width="1"/><path d="M225 220h23" stroke="#22262b" stroke-width="7"/></svg>
-    <span class="tag" style="left:86%;top:22%" aria-hidden="true">₹260</span><span class="tag ask" style="left:27%;top:28%" aria-hidden="true">?</span></div></div>
+  <div class="art"><div class="bike"><img src="pictures/made-8.webp" alt="A black road bicycle against a white wall. The front brake and the rear cable are marked.">
+    <span class="tag" style="left:46.5%;top:52%" aria-hidden="true">₹260</span><span class="tag ask" style="left:81%;top:38%" aria-hidden="true">?</span></div></div>
   <div class="side"><div class="live">
     <div class="top">
-      <div><h3>Ticket 2217<button class="c-btn icon small quiet" type="button" data-copy="2217" aria-label="Copy the ticket number"><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></span></button></h3><p><span>Asha Menon’s blue city bike,</span> <span class="when">ready since 14:10</span></p></div>
+      <div><h3>Ticket 2217<button class="c-btn icon small quiet" type="button" data-copy="2217" aria-label="Copy the ticket number"><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></span></button></h3><p><span>Asha Menon’s black road bike,</span> <span class="when">ready since 14:10</span></p></div>
       <button class="c-btn icon second call" type="button" aria-label="Call Asha Menon"><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></span></button>
     </div>
     <ul>
