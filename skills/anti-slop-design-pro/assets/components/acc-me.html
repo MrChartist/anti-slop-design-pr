@@ -11,23 +11,24 @@ picture: your own, any shape; it is framed in a circle
 .c-acc-me{container-type:inline-size;overflow:clip;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(22rem,100%),1fr));border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);color:var(--ink)}
 .c-acc-me .seen{position:relative;isolation:isolate;display:grid;place-items:center;min-height:25rem;padding:var(--space-4);background:#000}
 .c-acc-me .seen>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
-.c-acc-me .card{display:grid;justify-items:center;gap:.4rem;box-sizing:border-box;width:min(19rem,100%);padding:var(--space-4) var(--space-3);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:#fff;text-align:center;overflow-wrap:anywhere}
-.c-acc-me .face{position:relative;width:104px;height:104px;margin-bottom:.6rem;overflow:hidden;border-radius:50%;box-shadow:0 0 0 3px #fff}
+.c-acc-me .card{display:grid;justify-items:center;gap:.4rem;box-sizing:border-box;width:min(25rem,100%);padding:clamp(28px,3.6cqi,44px) var(--space-3);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:#fff;text-align:center;overflow-wrap:anywhere}
+.c-acc-me .face{position:relative;zoom:1.6923;width:104px;height:104px;margin-bottom:.6rem;overflow:hidden;border-radius:50%;box-shadow:0 0 0 2px #fff}
 .c-acc-me .face img,.c-acc-me .stage img{position:absolute;max-width:none}
-.c-acc-me .card b{font:var(--display-weight) var(--text-4)/1.1 var(--font-display);font-stretch:var(--display-stretch)}.c-acc-me .card p{margin:0;line-height:1.45}
-.c-acc-me form{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);align-content:start;padding:clamp(20px,5cqi,44px)}
-.c-acc-me h2{margin:0;font:var(--display-weight) clamp(1.8rem,6cqi,2.8rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-acc-me .card b{font:var(--display-weight) clamp(2.6rem,5cqi,4rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-acc-me .card p{margin:.3rem 0 0;line-height:1.4;font-size:1.25rem;font-weight:500;text-wrap:balance}
+.c-acc-me form{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);align-content:center;padding:clamp(20px,3.6cqi,44px)}
+.c-acc-me h2{margin:0;font:var(--display-weight) clamp(2.2rem,4.8cqi,4rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-acc-me .crop{display:grid;justify-items:center;gap:var(--space-2);padding:var(--space-3);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
 .c-acc-me .stage{position:relative;width:208px;height:208px;overflow:hidden;border-radius:50%;cursor:grab;touch-action:none;user-select:none;box-shadow:var(--soft-edge)}.c-acc-me .stage:active{cursor:grabbing}.c-acc-me .stage img{pointer-events:none}
 .c-acc-me input[type=range]{appearance:none;width:min(15rem,100%);height:44px;margin:0;background:none;cursor:pointer}.c-acc-me input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}.c-acc-me input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge)}.c-acc-me input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}.c-acc-me input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge)}
 .c-acc-me fieldset{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;padding:0;border:0}
 .c-acc-me fieldset label{position:relative;width:48px;height:48px}.c-acc-me fieldset img{width:100%;height:100%;object-fit:cover;border-radius:50%}.c-acc-me fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.c-acc-me fieldset input:checked+img{box-shadow:0 0 0 2px var(--surface),0 0 0 4.500px var(--accent)}.c-acc-me fieldset input:focus-visible+img{outline:3px solid var(--accent);outline-offset:6px}
-.c-acc-me .f{display:grid;gap:6px;font-weight:600;font-size:var(--text-1)}.c-acc-me .f input{box-sizing:border-box;width:100%;height:52px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);color:inherit;font:500 max(16px,1rem) var(--font-body)}
+.c-acc-me .f{display:grid;gap:6px;font-weight:600;font-size:var(--text-1)}.c-acc-me .f input{box-sizing:border-box;width:100%;height:58px;padding:0 24px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);color:inherit;font:500 max(16px,1.125rem) var(--font-body)}
 .c-acc-me :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.c-acc-me .save{min-height:52px;border:0;border-radius:min(var(--radius-control),99px);background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);font:600 1rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring)}.c-acc-me .save:active{scale:.97}
-.c-acc-me output{min-height:1.5em;color:var(--muted);text-align:center}
+.c-acc-me .save{min-height:60px;border:0;border-radius:min(var(--radius-control),99px);background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);font:600 1.125rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring)}.c-acc-me .save:active{scale:.97}
+.c-acc-me output{min-height:1.5em;font-size:1rem;margin-top:-6px;color:var(--muted);text-align:center}
 @media (prefers-reduced-motion:reduce){.c-acc-me .save{transition:none}}
-.c-acc-me{--text-1:.9375rem}
+.c-acc-me{--text-1:1.0625rem}
+@container (min-width:60rem){.c-acc-me .crop{grid-template-columns:208px minmax(0,1fr);align-items:center;column-gap:26px}.c-acc-me .stage{grid-row:1/3}.c-acc-me .crop>input{align-self:end}.c-acc-me fieldset{align-self:start}}
 </style>
 <div class="c-acc-me">
   <div class="seen"><img src="pictures/place-21.webp" alt="Tiled village roofs above green hills at sunset">

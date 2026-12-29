@@ -9,38 +9,38 @@ picture: one a step, filling the screen
 -->
 <style>
 .c-nav-story{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
-.c-nav-story .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,25rem);height:44rem;margin:clamp(34px,5cqi,56px) 0;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.16),0 50px 80px -34px rgb(0 0 0/.6)}
+.c-nav-story .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,24.5rem);height:46rem;margin:clamp(34px,5cqi,58px) 0;border-radius:4.1rem;corner-shape:var(--corner);background:#000;color:#fff;box-shadow:0 0 0 1px oklch(.1 0 0),0 0 0 9px oklch(.17 .004 260),0 0 0 10px oklch(.34 .006 260),0 0 0 12.5px oklch(.62 .012 75),0 0 0 13.5px oklch(.86 .012 80),0 0 0 14px oklch(.4 .01 70),0 60px 90px -30px rgb(0 0 0/.75),0 18px 36px -8px rgb(0 0 0/.45)}
 .c-nav-story svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@container (max-width:34rem){.c-nav-story .phone{width:100%;margin:0;border-radius:0;box-shadow:none}.c-nav-story .air{display:none}}
-.c-nav-story .air{position:absolute;inset:-10%;z-index:-1;width:120%;height:120%;object-fit:cover;filter:blur(26px) brightness(.55) saturate(1.3);transition:opacity .6s var(--ease-out)}
+@container (max-width:34rem){.c-nav-story .phone{width:100%;margin:0;border-radius:var(--r-l);box-shadow:none}.c-nav-story .air{display:none}}
+.c-nav-story .air{position:absolute;inset:-10%;z-index:-1;width:120%;height:120%;object-fit:cover;filter:blur(9px) brightness(.86) saturate(1.15);transition:opacity .6s var(--ease-out)}
 .c-nav-story .phone{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .c-nav-story .pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:calc(1.02 + .08*var(--t,0));transition:opacity .35s var(--ease-out)}.c-nav-story .pics .on{opacity:1}
-.c-nav-story .pics::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.6),#0000 24%,#0000 48%,rgb(0 0 0/.76))}
+.c-nav-story .pics::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.66),rgb(0 0 0/.36) 15%,#0000 32%,#0000 48%,rgb(0 0 0/.72))}
 .c-nav-story .side{position:absolute;inset:0 auto 0 0;width:36%;padding:0;border:0;background:none;cursor:w-resize;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.c-nav-story .side.on{left:36%;width:64%;cursor:e-resize}
-.c-nav-story nav{position:absolute;inset:8px 18px auto}
+.c-nav-story nav{position:absolute;inset:12px 30px auto}
 .c-nav-story ul{display:flex;gap:5px;margin:0;padding:0;list-style:none}.c-nav-story li{flex:1}
 .c-nav-story nav a{display:grid;align-items:center;height:44px;border-radius:var(--r-s);-webkit-tap-highlight-color:transparent}
 .c-nav-story nav a::before,.c-nav-story nav a i{grid-area:1/1;content:"";height:4px;border-radius:4px;background:rgb(255 255 255/.38);transition:height .3s var(--spring)}
 .c-nav-story nav a i{background:#fff;clip-path:inset(0 calc(100% - var(--f,0)*100%) 0 0 round 4px)}
 .c-nav-story .held nav a::before,.c-nav-story .held nav a i{height:8px}
-.c-nav-story .top{position:absolute;inset:50px 14px auto 24px;display:flex;align-items:center;justify-content:space-between;margin:0;font-weight:600}
+.c-nav-story .top{position:absolute;inset:52px 22px auto 30px;font-size:1.125rem;display:flex;align-items:center;justify-content:space-between;margin:0;font-weight:600}
 .c-nav-story .stop{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);cursor:pointer;transition:scale .35s var(--spring)}.c-nav-story .stop:active{scale:.88}.c-nav-story .stop svg{fill:currentColor}
 .c-nav-story .say{position:absolute;inset:auto 28px 38px;pointer-events:none}
-.c-nav-story h2{margin:0 0 10px;font:var(--display-weight) 3.3rem/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-nav-story .say p{margin:0;max-width:28ch;font-size:1.0625rem;font-weight:550}
+.c-nav-story h2{margin:0 0 10px;font:var(--display-weight) 3.5rem/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-story .say p{margin:0;max-width:28ch;font-size:1.125rem;font-weight:550;line-height:1.4;text-wrap:balance}
 .c-nav-story .say,.c-nav-story .top{transition:opacity .25s}.c-nav-story .held :is(.say,.top){opacity:0}
 .c-nav-story :is(a,.stop):focus-visible{outline:3px solid #fff;outline-offset:-1px}.c-nav-story .side:focus-visible{outline:3px solid #fff;outline-offset:-8px;border-radius:var(--r-l)}
 @media (forced-colors:active){.c-nav-story nav a::before{background:GrayText;forced-color-adjust:none}.c-nav-story nav a i{background:Highlight;forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-nav-story :is(.air,img,nav a::before,nav a i,.stop,.say,.top){transition:none}.c-nav-story .pics img{scale:1}}
 </style>
-<div class="c-nav-story"><img class="air" src="pictures/work-2.webp" alt=""><div class="phone">
-  <div class="pics"><img src="pictures/work-2.webp" alt="Workshop at night with the bench lamps lit"><img src="pictures/work-1.webp" alt="Two hands measuring a turned piece of wood"><img src="pictures/made-5.webp" alt="One wooden chair against a white wall"><img src="pictures/room-2.webp" alt="Wooden chair with a cushion beside a bright curtain"></div>
+<div class="c-nav-story"><img class="air" src="pictures/wheat-1.webp" alt=""><div class="phone">
+  <div class="pics"><img src="pictures/wheat-1.webp" alt="A field of ripe wheat under a clear sky"><img src="pictures/place-25.webp" alt="Ears of wheat against a low sun"><img src="pictures/food-2.webp" alt="Loaves on a floured table"><img src="pictures/food-6.webp" alt="Tomato soup with bread beside it"></div>
   <button class="side" type="button" aria-label="Back"></button><button class="side on" type="button" aria-label="On"></button>
-  <nav aria-label="How a chair is made"><ul></ul></nav>
+  <nav aria-label="From the field to the table"><ul></ul></nav>
   <p class="top"><span></span><button class="stop" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button></p>
   <div class="say" aria-live="polite"><h2></h2><p></p></div></div></div>
 <script type="module" async>
-const STEPS = [['Monday', 'The shop is lit by five', 'Ash, cut in winter, dry since spring.'], ['Wednesday', 'Measured, then measured', 'A leg may be half a millimetre out. Not more.'], ['Friday', 'It stands by itself', 'Nobody sits in it until the glue has had a night.'], ['A year on', 'Somebody’s place', 'The arms go dark where the hands are.']], LONG = 7000;
+const STEPS = [['July', 'Dry enough by noon', 'You bite a grain. If it cracks, you start.'], ['August', 'The last good evening', 'Rain is due at ten. The far corner is still standing.'], ['September', 'Flour on everything', 'Four hours in the bowl, one in the basket.'], ['Tonight', 'And somebody made soup', 'It was all one field. Cut it thick.']], LONG = 7000;
 for (const s of document.querySelectorAll('.c-nav-story')) {
   const $ = (q) => s.querySelector(q), phone = $('.phone'), air = $('.air'), pics = [...s.querySelectorAll('.pics img')], calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let at = -1, t = 0, on = !calm, held = 0, wait = 0, seen = true, last = 0, live = false;
   $('ul').innerHTML = STEPS.map(([d], i) => `<li><a href="#/${i + 1}" aria-label="${i + 1} of ${STEPS.length}, ${d}"><i></i></a></li>`).join(''); const links = [...s.querySelectorAll('nav a')], fills = links.map((a) => a.firstChild);

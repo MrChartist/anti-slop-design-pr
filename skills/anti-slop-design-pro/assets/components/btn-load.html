@@ -12,18 +12,18 @@ picture: the thing being fetched; it comes into colour as it arrives
 .c-btn-load .all{position:relative;isolation:isolate;overflow:hidden;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
 @container (min-width:48rem){.c-btn-load .all{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);min-height:40rem}}
 .c-btn-load .down{--p:0;display:grid;grid-template-rows:1fr auto auto;gap:20px;min-height:min(35rem,80vh);padding:clamp(20px,4cqi,44px);color:#fff}
-.c-btn-load .down>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
-.c-btn-load .far{filter:grayscale(.88) brightness(.66)}
+.c-btn-load .down>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:62% 50%}@container (min-width:48rem){.c-btn-load .down>img{width:calc(100% - 0px);object-position:80% 50%;transform:translateX(-9%) scale(1.18);transform-origin:50% 60%}}
+.c-btn-load .far{filter:grayscale(.7) brightness(.86)}
 @container (max-width:47.9rem){.c-btn-load .down{position:relative;isolation:isolate}.c-btn-load .all{background:#17120f}}
 .c-btn-load .near{clip-path:inset(0 calc(100% - var(--p)*100%) 0 0);transition:clip-path .2s linear}
 .c-btn-load .down::after{content:"";position:absolute;inset:26% 0 0;z-index:-1;background:linear-gradient(#0000,rgb(0 0 0/.5) 56%,rgb(0 0 0/.66));pointer-events:none}
 .c-btn-load :is(h2,h3){margin:0;font:var(--display-weight) clamp(2.4rem,7.4cqi,5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-btn-load h2{align-self:end;max-width:12ch;text-shadow:0 2px 40px rgb(0 0 0/.4)}
+.c-btn-load h2{align-self:end;max-width:11ch;text-shadow:0 2px 40px rgb(0 0 0/.5)}
 .c-btn-load h3{font-size:clamp(1.6rem,3.6cqi,2.25rem)}
-.c-btn-load p{margin:0;font-weight:500;min-height:1.5em;font-variant-numeric:tabular-nums}
+.c-btn-load p{margin:0;font-weight:500;font-size:clamp(1.0625rem,1.7cqi,1.375rem);line-height:1.4;min-height:1.4em;text-wrap:balance;font-variant-numeric:tabular-nums}
 .c-btn-load .down p{text-shadow:0 1px 14px rgb(0 0 0/.8)}
 /* One button in three states. It is as wide as its longest words from the start, and it fills from the left with what has really come. */
-.c-btn-load .go{all:unset;box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;display:grid;min-height:60px;border-radius:min(var(--r),30px);font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring)}
+.c-btn-load .go{all:unset;box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;display:grid;min-height:68px;border-radius:min(var(--r),34px);font-weight:600;font-size:clamp(1.0625rem,1.8cqi,1.375rem);letter-spacing:-.01em;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring)}
 .c-btn-load .go:active{scale:.965}
 .c-btn-load .down .go{justify-self:start;min-width:min(19rem,100%);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 .c-btn-load .up .go{width:100%;background:var(--soft);box-shadow:var(--soft-edge)}
@@ -40,10 +40,10 @@ picture: the thing being fetched; it comes into colour as it arrives
 .c-btn-load .got b{display:block;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .c-btn-load .got button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:44px;height:44px;margin-right:4px;border-radius:var(--r);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .c-btn-load .up{--p:0;display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;margin:clamp(10px,1.6cqi,16px);padding:clamp(20px,3cqi,30px);border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge),0 30px 60px -20px rgb(0 0 0/.6)}
-.c-btn-load .up p{color:var(--muted)}
+.c-btn-load .up p{color:color-mix(in srgb,var(--ink) 80%,var(--plate))}
 .c-btn-load .slot{position:relative;display:grid;place-items:center;min-height:13rem;margin:10px 0 6px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);overflow:hidden;color:var(--muted);transition:box-shadow .2s}
 .c-btn-load .slot.over{box-shadow:var(--well-edge),inset 0 0 0 3px var(--accent)}
-.c-btn-load .slot>svg{width:44px;height:44px;stroke-width:1.2}
+.c-btn-load .slot>svg{width:72px;height:72px;stroke-width:1.3}
 .c-btn-load .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:calc(.3 + var(--p)*.7);filter:blur(calc((1 - var(--p))*14px));scale:calc(1.08 - var(--p)*.08);transition:filter .2s linear,opacity .2s linear,scale .2s linear}
 .c-btn-load .up .got{width:100%;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:8px 0 8px 6px}
 .c-btn-load .up .got{grid-template-columns:auto minmax(0,1fr) auto;min-height:60px}
@@ -55,9 +55,9 @@ picture: the thing being fetched; it comes into colour as it arrives
 @media (prefers-reduced-motion:reduce){.c-btn-load *{transition:none!important}}
 </style>
 <section class="c-btn-load" aria-labelledby="btn-load-h"><div class="all">
-  <div class="down"><img class="far" src="pictures/place-2.webp" alt=""><img class="near" src="pictures/place-2.webp" alt="Two people walking along the edge of very large dunes">
-    <h2 id="btn-load-h">No signal past the first dune</h2>
-    <div><button class="go" type="button"></button><div class="got" hidden><img src="pictures/place-2.webp" alt=""><span><b>The dune walk</b>Kept here, 24 MB</span><button type="button" aria-label="Take the dune walk off this device"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div></div>
+  <div class="down"><img class="far" src="pictures/place-22.webp" alt=""><img class="near" src="pictures/place-22.webp" alt="A great red rock standing alone on a dry plain under a clear sky">
+    <h2 id="btn-load-h">No signal past the red rock</h2>
+    <div><button class="go" type="button"></button><div class="got" hidden><img src="pictures/place-22.webp" alt=""><span><b>The rock walk</b>Kept here, 24 MB</span><button type="button" aria-label="Take the rock walk off this device"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div></div>
     <p role="status">The map, the turns and the wells. It works without a line.</p></div>
   <div class="up"><h3>Been there? Leave a picture</h3><p role="status">It goes on the board for this week.</p>
     <div class="slot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 17l5-5 4 4 2.500-2.500L20 18"/><circle cx="15.500" cy="9.500" r="1.300"/></svg></div>
@@ -78,7 +78,7 @@ for (const s of document.querySelectorAll('.c-btn-load')) for (const side of [s.
     catch (e) { reset(); drop(); say.textContent = stop.signal.aborted ? 'Stopped. Nothing was kept.' : `That did not work. ${e.message}`; } stop = null; };
   const drop = () => { if (up) { $('.slot img')?.remove(); $('input').value = ''; if (seen) URL.revokeObjectURL(seen); seen = null; } };
   const send = (f) => { if (!f || stop) return; if (!f.type.startsWith('image/')) { say.textContent = 'That is not a picture. Choose a JPEG, PNG or WebP.'; return; } drop(); if (!got.hidden) { got.hidden = true; go.hidden = false; } seen = URL.createObjectURL(f); $('.slot').append(Object.assign(new Image(), { src: seen, alt: 'Your picture' })); run(f.size, f.name); };
-  go.addEventListener('click', () => { if (stop) stop.abort(new Error('stopped')); else if (up) $('input').click(); else run(24e6, 'The dune walk'); });
+  go.addEventListener('click', () => { if (stop) stop.abort(new Error('stopped')); else if (up) $('input').click(); else run(24e6, 'The rock walk'); });
   got.querySelector('button').addEventListener('click', () => { got.hidden = true; go.hidden = false; reset(); drop(); go.focus({ focusVisible: false }); say.textContent = first; });
   if (up) { const slot = $('.slot'); $('input').addEventListener('change', (e) => send(e.target.files[0])); slot.addEventListener('dragover', (e) => { e.preventDefault(); slot.classList.add('over'); }); slot.addEventListener('dragleave', () => slot.classList.remove('over')); slot.addEventListener('drop', (e) => { e.preventDefault(); slot.classList.remove('over'); send(e.dataTransfer.files[0]); }); }
 }

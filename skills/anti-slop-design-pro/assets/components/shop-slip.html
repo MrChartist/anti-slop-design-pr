@@ -11,7 +11,7 @@ picture: a table seen from above, with room for the slip
 .c-shop-slip{--dim:rgb(0 0 0/.64);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body);line-height:1.4}
 .c-shop-slip *{box-sizing:border-box}.c-shop-slip [hidden]{display:none!important}.c-shop-slip p{margin:0}
 .c-shop-slip>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:0 50%}
-.c-shop-slip .in{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:22px;padding:clamp(24px,5cqi,54px) clamp(12px,3cqi,30px) clamp(12px,3cqi,30px)}
+.c-shop-slip .in{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:22px;padding:clamp(24px,5cqi,54px) clamp(12px,3cqi,30px) clamp(12px,3cqi,30px)}
 .c-shop-slip button{all:unset;box-sizing:border-box;cursor:pointer;font-weight:600;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 /* Paper: white in any look, torn at the foot, lying on the table. */
 .c-shop-slip .paper{width:min(100%,24rem);filter:drop-shadow(0 1px 1px rgb(0 0 0/.3)) drop-shadow(0 16px 18px rgb(0 0 0/.32))}
@@ -26,15 +26,18 @@ picture: a table seen from above, with room for the slip
 .c-shop-slip .fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s cubic-bezier(.4,.1,.3,1)}.c-shop-slip .fold.on{grid-template-rows:1fr;visibility:visible}.c-shop-slip .fold>div{overflow:hidden;min-height:0}.c-shop-slip h3{margin:22px 0 10px;font:600 1rem/1.3 var(--font-body)}
 .c-shop-slip .code{display:block;width:100%;height:58px;margin-top:24px}.c-shop-slip .no{margin-top:8px;text-align:center;color:var(--dim);font-weight:500;letter-spacing:.16em}
 .c-shop-slip .pane{width:min(100%,24rem);display:grid;gap:10px;padding:clamp(18px,2.6cqi,26px);border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);background:linear-gradient(rgb(0 0 0/.3) 0 0),var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
-.c-shop-slip .pane .t{font:var(--display-weight) 1.75rem/1.08 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-shop-slip .pane .s{min-height:2.8em;margin-bottom:4px;font-weight:500;color:rgb(255 255 255/.86);text-wrap:pretty}
+.c-shop-slip .pane .t{font:var(--display-weight) 1.75rem/1.08 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-shop-slip .pane .s{min-height:2.8em;margin-bottom:4px;font-weight:500;color:rgb(255 255 255/.86);text-wrap:balance}
 .c-shop-slip .b{display:grid;place-items:center;min-height:52px;padding:0 20px;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.3);box-shadow:inset 0 0 0 1px rgb(255 255 255/.3);text-align:center;transition:scale .35s var(--spring),background-color .15s}.c-shop-slip .b:active{scale:.97}@media (hover:hover){.c-shop-slip .b:hover{background:rgb(255 255 255/.16)}}.c-shop-slip .b.main{background:linear-gradient(#fff,rgb(255 255 255/.86));color:#000;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgb(0 0 0/.3),0 14px 24px -12px rgb(0 0 0/.7)}.c-shop-slip .b[aria-disabled=true]{background:rgb(255 255 255/.2);color:#fff;box-shadow:none;cursor:default}
 .c-shop-slip .pane :is(button,input):focus-visible{outline:3px solid #fff;outline-offset:3px}.c-shop-slip .acts,.c-shop-slip form{display:grid;gap:10px;margin:0}
 .c-shop-slip label{font-weight:600}.c-shop-slip input{width:100%;min-height:52px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.34);box-shadow:inset 0 1px 3px rgb(0 0 0/.5),0 1px 0 rgb(255 255 255/.18);color:#fff;font:500 1.0625rem var(--font-body)}
 @container (min-width:46rem){.c-shop-slip .in{grid-template-columns:minmax(0,1fr) 24rem;gap:clamp(24px,6cqi,80px);align-items:start;padding-right:clamp(24px,7cqi,76px)}.c-shop-slip .paper{grid-column:2;grid-row:1}.c-shop-slip .pane{grid-column:1;grid-row:1;align-self:end;width:min(100%,22rem)}}
 @media (prefers-reduced-motion:reduce){.c-shop-slip :is(.fold,.b,.line){transition:none}}
 @media (forced-colors:active){.c-shop-slip :is(.slip,.pane,.b){border:1px solid}}
+@container (min-width:46rem){.c-shop-slip .in{grid-template-columns:minmax(0,1fr) clamp(25rem,43cqi,44rem);min-height:clamp(38rem,66.7cqi,66rem);padding:clamp(24px,3cqi,46px) clamp(28px,6cqi,96px) clamp(24px,3cqi,46px) clamp(14px,2.4cqi,40px);gap:clamp(20px,5cqi,80px)}.c-shop-slip .paper{width:100%;rotate:1.2deg;align-self:center}.c-shop-slip .pane{width:min(100%,clamp(21rem,38cqi,38rem));align-self:end;justify-self:start;margin-bottom:0}
+.c-shop-slip .slip{padding:clamp(26px,3.4cqi,56px) clamp(26px,3.4cqi,56px) clamp(30px,3.6cqi,60px);font-size:clamp(1.0625rem,1.75cqi,1.7rem)}.c-shop-slip h2{font-size:clamp(2.2rem,4.4cqi,4.2rem)}.c-shop-slip .line small{font-size:.88em}.c-shop-slip .sum b{font-size:clamp(2.8rem,5.6cqi,5.4rem)}.c-shop-slip .code{height:clamp(50px,5.4cqi,84px);margin-top:clamp(16px,1.8cqi,30px)}
+.c-shop-slip .pane .t{font-size:clamp(1.9rem,3.6cqi,3.4rem)}.c-shop-slip .pane .s,.c-shop-slip .b,.c-shop-slip label{font-size:clamp(1.0625rem,1.65cqi,1.55rem)}.c-shop-slip .b{min-height:clamp(52px,5.4cqi,80px)}}
 /* On paper only the slip is left, black on white, without its table. */
-@media print{.c-shop-slip{background:none;overflow:visible;color:#000}.c-shop-slip>img,.c-shop-slip .pane{display:none}.c-shop-slip .in{display:block;padding:0}.c-shop-slip .paper{width:88mm;margin:0 auto;filter:none;break-inside:avoid}.c-shop-slip .code{height:36px;margin-top:16px;break-after:avoid}.c-shop-slip .no{break-before:avoid}.c-shop-slip .slip{-webkit-mask:none;mask:none;background:none;padding:0}
+@media print{.c-shop-slip{background:none;overflow:visible;color:#000}.c-shop-slip>img,.c-shop-slip .pane{display:none}.c-shop-slip .in{display:block;padding:0;min-height:0}.c-shop-slip .paper{width:88mm;rotate:none;margin:0 auto;filter:none;break-inside:avoid}.c-shop-slip .code{height:36px;margin-top:16px;break-after:avoid}.c-shop-slip .no{break-before:avoid}.c-shop-slip .slip{-webkit-mask:none;mask:none;background:none;padding:0}
 :root:has(.c-shop-slip[data-print]) body :not(:has(.c-shop-slip[data-print]),.c-shop-slip[data-print],.c-shop-slip[data-print] *){display:none!important}:root:has(.c-shop-slip[data-print]) :has(.c-shop-slip[data-print]){margin:0;padding:0;min-height:0}}
 /* The slip comes out printed, not empty and then full. */
 @media (scripting:enabled){.c-shop-slip:not(.on) :is(.slip,.pane){visibility:hidden}}
@@ -51,7 +54,7 @@ picture: a table seen from above, with room for the slip
 </section>
 <script type="module" async>
 // A sample receipt: name, what it is, how many, cents for one. The prices hold TAX per cent; sending costs SEND.
-const GOT = [['Large white mug', 'Holds half a litre', 1, 1450], ['Ruled notebook', '160 pages', 2, 1200], ['Brushed pen', 'Takes any refill', 1, 1900], ['Pencils, a dozen', 'Soft, unpainted', 1, 780]], TAX = 20, SEND = 490, NO = '20481', DAYS = 30;
+const GOT = [['Large white mug', 'Holds half a litre', 1, 1450], ['Ruled notebook', '160 pages', 2, 1200], ['Brushed pen', 'Takes any refill', 1, 1900]], TAX = 20, SEND = 490, NO = '20481', DAYS = 30;
 // Code 39: nine bars and gaps a figure, three of them wide. It scans.
 const BARS = { 0: 'nnnwwnwnn', 1: 'wnnwnnnnw', 2: 'nnwwnnnnw', 3: 'wnwwnnnnn', 4: 'nnnwwnnnw', 5: 'wnnwwnnnn', 6: 'nnwwwnnnn', 7: 'nnnwnnwnw', 8: 'wnnwnnwnn', 9: 'nnwwnnwnn', '*': 'nwnnwnwnn' };
 for (const s of document.querySelectorAll('.c-shop-slip')) {

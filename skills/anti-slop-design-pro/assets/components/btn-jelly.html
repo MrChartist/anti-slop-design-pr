@@ -9,9 +9,9 @@ picture: one full of colour; it is seen again, larger, through the jelly
 -->
 <style>
 .c-btn-jelly{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:size;height:28rem;color:#fff}
-.c-btn-jelly .pic,.c-btn-jelly .in{position:absolute;inset:0;background:var(--pic) 50%/cover;filter:var(--f)}
+.c-btn-jelly .pic,.c-btn-jelly .in{position:absolute;inset:0;background:var(--pic) 50% 60%/cover;filter:var(--f)}
 .c-btn-jelly>.pic{z-index:-2}
-.c-btn-jelly .veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 34%,rgb(0 0 0/.56) 66%,rgb(0 0 0/.8));pointer-events:none}
+.c-btn-jelly .veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 44%,rgb(0 0 0/.42) 70%,rgb(0 0 0/.74));pointer-events:none}
 .c-btn-jelly .say{position:absolute;inset:auto clamp(20px,4cqi,44px) clamp(20px,3.6cqi,38px)}
 .c-btn-jelly h2{margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,6.4cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-btn-jelly p{margin:10px 0 0;font-weight:500;font-size:clamp(1.0625rem,1.8cqi,1.1875rem);text-shadow:0 1px 12px rgb(0 0 0/.6)}
@@ -33,13 +33,13 @@ picture: one full of colour; it is seen again, larger, through the jelly
 @media (forced-colors:active){.c-btn-jelly .go{border:2px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-btn-jelly *,.c-btn-jelly ::before,.c-btn-jelly ::after{transition:none!important;animation:none!important}}
 </style>
-<section class="c-btn-jelly" aria-labelledby="btn-jelly-h" style="--pic:url('pictures/place-11.webp')">
-  <div class="pic" role="img" aria-label="A wood seen from straight above, crown against crown"></div><div class="pic next" hidden></div><div class="veil"></div>
+<section class="c-btn-jelly" aria-labelledby="btn-jelly-h" style="--pic:url('pictures/place-23.webp')">
+  <div class="pic" role="img" aria-label="An autumn wood on a hillside with mist lying in it"></div><div class="pic next" hidden></div><div class="veil"></div>
   <button class="go" type="button"><svg aria-hidden="true"><path/></svg><span class="lens" aria-hidden="true"><span class="in"></span><svg class="glow"><path/></svg><svg class="rim"><path/></svg><span class="wet"></span></span><span class="t"></span></button>
   <div class="say"><h2 id="btn-jelly-h">One wood, all year</h2><p role="status"></p></div>
 </section>
 <script type="module" async>
-const YEAR = [['October', 'saturate(1)', 'October. The maples went first, then everything at once.'], ['January', 'grayscale(.93) brightness(1.5) contrast(.82)', 'January. Snow on every crown and no wind to shake it.'], ['July', 'sepia(1) hue-rotate(52deg) saturate(1.9) brightness(.82) contrast(1.12)', 'July. So thick that rain takes a minute to reach the ground.']];
+const YEAR = [['October', 'saturate(1.35) brightness(1.06)', 'October. The birches went first, then everything at once.'], ['January', 'grayscale(.93) brightness(1.5) contrast(.82)', 'January. Snow on every branch and no wind to shake it.'], ['July', 'sepia(1) hue-rotate(52deg) saturate(1.9) brightness(.82) contrast(1.12)', 'July. So thick that rain takes a minute to reach the ground.']];
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-btn-jelly')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });

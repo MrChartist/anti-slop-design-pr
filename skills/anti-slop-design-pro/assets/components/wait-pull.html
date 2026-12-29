@@ -11,7 +11,7 @@ picture: your own, wide; the list floats to one side of it
 .c-wait-pull{container-type:inline-size;font-family:var(--font-body)}
 .c-wait-pull .scene{position:relative;isolation:isolate;overflow:clip;display:grid;gap:clamp(20px,4cqi,48px);padding:clamp(12px,4.4cqi,52px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
 .c-wait-pull .scene>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
-.c-wait-pull .scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.6),rgb(0 0 0/.48) 40%,rgb(0 0 0/.3) 75%,rgb(0 0 0/.16))}
+.c-wait-pull .scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.3),rgb(0 0 0/.12) 40%,rgb(0 0 0/.5))}
 @container (min-width:46rem){.c-wait-pull .scene{grid-template-columns:minmax(0,1fr) minmax(0,25rem);align-items:center}}
 .c-wait-pull h2{margin:8px 6px 14px;font:var(--display-weight) clamp(2.4rem,7cqi,4.6rem)/.98 var(--font-display);letter-spacing:-.045em;font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 30px rgb(0 0 0/.35)}
 .c-wait-pull .intro p{margin:0 6px;max-width:30ch;font-weight:500;text-shadow:0 1px 12px rgb(0 0 0/.6)}
@@ -35,19 +35,19 @@ picture: your own, wide; the list floats to one side of it
 @media (prefers-reduced-motion:reduce){.c-wait-pull :is(ul,.why,button){transition:none}.c-wait-pull li.new,.c-wait-pull .busy .why svg{animation:none}}
 .c-wait-pull :is(h2,p){min-width:0;overflow-wrap:anywhere}
 .c-wait-pull .head p{font-size:1.125rem}.c-wait-pull .head small,.c-wait-pull li span,.c-wait-pull li time,.c-wait-pull .why{font-size:1rem}.c-wait-pull li{font-size:1.125rem}.c-wait-pull button{font-size:1rem;min-height:48px}.c-wait-pull .intro p{font-size:clamp(1.0625rem,1.8cqi,1.75rem);line-height:1.4}
-@container (min-width:46rem){.c-wait-pull .scene{height:clamp(41rem,66.7cqi,74rem);box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,clamp(25rem,43cqi,44rem))}.c-wait-pull h2{font-size:clamp(3.2rem,7.4cqi,8rem)}.c-wait-pull .panel{align-self:stretch;display:grid;grid-template-rows:auto minmax(0,1fr)}.c-wait-pull .well{height:auto}}
+@container (min-width:46rem){.c-wait-pull .scene{min-height:clamp(41rem,66.7cqi,74rem);box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,clamp(25rem,43cqi,44rem))}.c-wait-pull h2{font-size:clamp(3.2rem,7.4cqi,8rem)}.c-wait-pull .intro{align-self:end}.c-wait-pull .panel{height:0;min-height:100%;align-self:stretch;display:grid;grid-template-rows:auto minmax(0,1fr)}.c-wait-pull .well{height:auto}}
 </style>
 <section class="c-wait-pull" aria-label="Log of the bird hide"><div class="scene">
-  <img src="pictures/place-7.webp" alt="A still lake at dusk, snow on the far mountains">
+  <img src="pictures/room-5.webp" alt="The evening sea, seen from a bench inside a dark wooden hide">
   <div class="intro"><h2>Seen from the hide</h2><p>Whoever sits there writes it down. Pull the list down to see what is new.</p></div>
   <div class="panel">
     <div class="head"><p>Today<small class="when" role="status">Updated a while ago</small></p><button type="button">Refresh</button></div>
     <div class="well"><div class="why" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9" pathLength="1"/></svg><span></span></div>
-      <ul tabindex="0" aria-label="Sightings"><li>Great crested grebe<time>16:40</time><span>Two, diving by the reeds</span></li><li>Grey heron<time>15:05</time><span>Standing on the old post</span></li><li>Kingfisher<time>13:50</time><span>One pass, heading upstream</span></li><li>Tufted duck<time>11:20</time><span>Seven, asleep in a row</span></li><li>Osprey<time>09:15</time><span>Took a fish, flew east</span></li><li>Coot<time>08:02</time><span>Building, noisily</span></li></ul></div>
+      <ul tabindex="0" aria-label="Sightings"><li>Gannet<time>16:40</time><span>Two, diving far out</span></li><li>Grey heron<time>15:05</time><span>Standing on the last rock</span></li><li>Oystercatcher<time>13:50</time><span>Seven, all facing the wind</span></li><li>Eider<time>11:20</time><span>A raft of them, asleep</span></li><li>Osprey<time>09:15</time><span>Took a fish, flew east</span></li><li>Turnstone<time>08:02</time><span>Turning stones</span></li></ul></div>
   </div>
 </div></section>
 <script type="module" async>
-const MORE = [['Cormorant', 'Drying its wings on the jetty'], ['Red kite', 'High over the far shore'], ['Little egret', 'In the shallows, very white'], ['Swallows', 'Low over the water, dozens'], ['Otter', 'Not a bird. Written down anyway.']];
+const MORE = [['Cormorant', 'Drying its wings on a post'], ['Red kite', 'High over the grass'], ['Little egret', 'At the edge, very white'], ['Swallows', 'Low over the water, dozens'], ['Otter', 'Not a bird. Written down anyway.']];
 for (const r of document.querySelectorAll('.c-wait-pull')) {
   const $ = (q) => r.querySelector(q), well = $('.well'), ul = $('ul'), line = $('.why span'), when = $('.when'), LINE = 64, lang = document.documentElement.lang || undefined; let from = null, y = 0, busy = false, n = 0;
   const set = (v) => { y = v; well.style.setProperty('--y', `${v.toFixed(1)}px`); well.style.setProperty('--p', Math.min(1, v / LINE).toFixed(3)); };

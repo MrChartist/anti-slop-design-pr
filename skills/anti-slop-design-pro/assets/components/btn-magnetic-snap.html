@@ -5,13 +5,13 @@ use: joining two things and parting them again: headphones to a phone, a card to
 not: more than two things, or a joining that takes minutes
 motion: they creep nearer under the pointer; pressed, they fall together faster and faster in 170ms, knock, and rock back once; apart again on a spring
 keys: Tab to the pair, Enter or Space joins and parts
-picture: the thing being joined, on white, so that it lies in the white half
+picture: the thing being joined, on white, so that it lies in the white half; the other half shows its own screen
 -->
 <style>
 .c-btn-magnetic-snap{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:inline-size;--gap:clamp(20px,4cqi,44px);height:28rem;color:oklch(from var(--accent) .2 .05 40);background:radial-gradient(80% 90% at 50% -10%,oklch(from var(--accent) .86 .13 62),#0000 90%),oklch(from var(--accent) .7 .175 45)}
 .c-btn-magnetic-snap .say{position:absolute;inset:clamp(22px,3.6cqi,38px) clamp(20px,4cqi,44px) auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 30px}
 .c-btn-magnetic-snap h2{--h:clamp(2.25rem,5.6cqi,3.75rem);margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,6.4cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-btn-magnetic-snap p{margin:0;font-weight:600;font-size:1.0625rem}
+.c-btn-magnetic-snap p{margin:0;font-weight:600;font-size:clamp(1.0625rem,2.4cqi,1.375rem)}
 .c-btn-magnetic-snap .pair{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:absolute;left:50%;top:58%;translate:-50% -50%;display:flex;height:14.5rem;border-radius:7.25rem}
 .c-btn-magnetic-snap .pair:focus-visible{outline:3px solid oklch(from var(--accent) .2 .05 40);outline-offset:calc(var(--gap) + 10px)}
 .c-btn-magnetic-snap .half{--r:7.25rem;position:relative;width:min(20.5rem,44cqi);overflow:visible;transform:translateX(calc(var(--way)*var(--gap)));transition:transform .5s var(--spring)}
@@ -19,17 +19,17 @@ picture: the thing being joined, on white, so that it lies in the white half
 /* Each half is a solid block: a face, a lit top edge, a side that turns away, and a shadow that it carries with it. */
 .c-btn-magnetic-snap .face{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}
 .c-btn-magnetic-snap .a .face,.c-btn-magnetic-snap .a .cast{border-radius:var(--r) 16px 16px var(--r)}.c-btn-magnetic-snap .b .face,.c-btn-magnetic-snap .b .cast{border-radius:16px var(--r) var(--r) 16px}
-.c-btn-magnetic-snap .cast{position:absolute;inset:14px 6px -10px;background:oklch(from var(--accent) .36 .13 38/.75);filter:blur(17px)}
+.c-btn-magnetic-snap .cast{position:absolute;inset:20px 10px -22px;background:oklch(from var(--accent) .36 .13 38/.7);filter:blur(22px)}
 .c-btn-magnetic-snap .a .face{background:linear-gradient(#fff,oklch(from var(--accent) .93 .012 60));box-shadow:inset 0 2px 2px #fff,inset 0 -7px 9px -3px rgb(0 0 0/.18),0 5px 0 oklch(from var(--accent) .8 .03 55),0 7px 3px rgb(0 0 0/.3)}
-.c-btn-magnetic-snap .b .face{color:#fff;background:linear-gradient(oklch(from var(--accent) .36 .012 40),oklch(from var(--accent) .17 .01 40) 60%);box-shadow:inset 0 2px 1px rgb(255 255 255/.45),inset 0 -7px 9px -3px rgb(0 0 0/.6),0 5px 0 oklch(from var(--accent) .1 .01 40),0 7px 3px rgb(0 0 0/.4)}
+.c-btn-magnetic-snap .b .face{color:#fff;background:linear-gradient(90deg,rgb(60 14 20/.62),rgb(60 14 20/.1) 80%),url("pictures/sky-2.webp") 60% 40%/cover;box-shadow:inset 0 2px 1px rgb(255 255 255/.45),inset 0 -7px 9px -3px rgb(0 0 0/.6),0 5px 0 oklch(from var(--accent) .3 .07 30),0 7px 3px rgb(0 0 0/.4)}
 .c-btn-magnetic-snap img{width:118%;height:100%;max-width:none;object-fit:cover;object-position:50% 56%;mix-blend-mode:multiply;transform:translateX(-1%) scale(1.1)}
 .c-btn-magnetic-snap .pins{position:absolute;top:50%;translate:0 -50%;display:grid;gap:11px;width:13px;padding:11px 0;justify-items:center;background:linear-gradient(90deg,oklch(from var(--accent) .6 .01 60),oklch(from var(--accent) .86 .008 60))}
 .c-btn-magnetic-snap .a .pins{right:-7px;border-radius:0 5px 5px 0;box-shadow:0 2px 3px rgb(0 0 0/.3)}.c-btn-magnetic-snap .b .pins{left:0;border-radius:0 6px 6px 0;background:#000;box-shadow:inset 0 2px 3px #000,0 1px 0 rgb(255 255 255/.2)}
 .c-btn-magnetic-snap .pins i{width:7px;height:7px;border-radius:50%;background:linear-gradient(oklch(from var(--accent) .94 .08 92),oklch(from var(--accent) .68 .12 78))}
 .c-btn-magnetic-snap .b .t{display:grid;justify-items:start;gap:14px;padding-left:6cqi;justify-self:start}
-.c-btn-magnetic-snap .t b{font:var(--display-weight) clamp(1.75rem,5.2cqi,3rem)/1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-btn-magnetic-snap .t b{font:var(--display-weight) clamp(2.5rem,9cqi,5.5rem)/1 var(--font-display);letter-spacing:var(--display-tracking)}
 .c-btn-magnetic-snap .eq{display:flex;align-items:center;gap:5px;height:34px}
-.c-btn-magnetic-snap .eq i{width:6px;height:100%;border-radius:9px;background:oklch(from var(--accent) .82 .16 62);transform:scaleY(.18);opacity:.5;transition:opacity .2s}
+.c-btn-magnetic-snap .eq i{width:6px;height:100%;border-radius:9px;background:#fff;transform:scaleY(.18);opacity:.7;transition:opacity .2s}
 .c-btn-magnetic-snap.one .eq i{opacity:1;animation:c-btn-magnetic-snap-eq .5s calc(var(--n)*-.17s) infinite alternate ease-in-out}
 @keyframes c-btn-magnetic-snap-eq{from{transform:scaleY(.22)}to{transform:scaleY(1)}}
 .c-btn-magnetic-snap .pair:active .half{--gap:12px;transition:transform .12s var(--ease-out)}

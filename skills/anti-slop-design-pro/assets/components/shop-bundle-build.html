@@ -1,11 +1,11 @@
 <!--
 id: shop-bundle-build
-title: Put three things together on one glass shelf, and see what it saves
+title: Put three things together on one shelf, and see what it saves
 use: small things that go together, where taking more really is cheaper to pack and send
 not: to sell the thing nobody wants with the thing they do
 motion: a thing goes from the table to its place on the shelf in 550ms on an arc; taken off, it goes back the same way
 keys: Tab to a thing, Enter puts it on the shelf or takes it off; the sum is read out
-picture: thing-9, thing-2, vase and thing-8.webp cut out, jug.webp in a yellow glaze, thing-4.webp
+picture: four pots cut out of their ground, one of them in a yellow glaze, on the photograph of an oak board
 -->
 <style>
 .c-shop-bundle-build{container-type:inline-size;position:relative;isolation:isolate;font:500 1.0625rem/1.42 var(--font-body)}
@@ -21,46 +21,46 @@ picture: thing-9, thing-2, vase and thing-8.webp cut out, jug.webp in a yellow g
 .c-shop-bundle-build [hidden]{display:none!important}
 .c-shop-bundle-build .go{display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}
 .c-shop-bundle-build .go:active{scale:.96}
-.c-shop-bundle-build{--k:oklch(from var(--accent) .26 .08 20);overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--k);background:radial-gradient(56cqi 26rem at 42% 12%,oklch(from var(--accent) .96 .03 40),#0000),linear-gradient(oklch(from var(--accent) .88 .06 28),oklch(from var(--accent) .8 .085 22))}
-.c-shop-bundle-build .up{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:0 30px;padding:clamp(22px,3.6cqi,40px) clamp(20px,4cqi,44px) 0}
-.c-shop-bundle-build .sh{position:relative;height:24rem}
-/* The shelf: a thick clear plate, seen from a little above, with its green edge towards you. */
-.c-shop-bundle-build .pl{position:absolute;left:calc(clamp(20px,4cqi,44px)*-1);right:-10px;bottom:2.4rem;height:4.4rem;border-radius:0 12px 14px 0;background:linear-gradient(rgb(255 255 255/.5),rgb(255 255 255/.24) 74%,rgb(255 255 255/.9) 76%,oklch(from var(--accent) .84 .07 175/.75) 79%,oklch(from var(--accent) .62 .09 180/.75));box-shadow:0 44px 40px -26px oklch(from var(--accent) .4 .12 20/.5),inset -2px 0 2px rgb(255 255 255/.8)}
-.c-shop-bundle-build .sp{position:absolute;bottom:3.95rem;width:11rem;height:2.3rem;margin-left:-5.5rem;border-radius:50%;background:oklch(from var(--accent) .4 .1 20/.1);box-shadow:inset 0 2px 5px oklch(from var(--accent) .4 .1 20/.3);transition:opacity .3s}
-.c-shop-bundle-build .sp.on{opacity:.3}
+.c-shop-bundle-build{--k:oklch(from var(--accent) .25 .045 200);overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--k);background:radial-gradient(70cqi 44cqi at 20% -4%,rgb(255 255 255/.85),#0000 74%),linear-gradient(100deg,#0000 50%,oklch(from var(--accent) .5 .05 200/.22)),oklch(from var(--accent) .87 .035 195)}
+.c-shop-bundle-build .up{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(17rem,27cqi,26rem);gap:0 30px;padding:clamp(22px,3.6cqi,56px) clamp(20px,4cqi,64px) 0;--sh:clamp(27rem,46.6cqi,45rem)}
+.c-shop-bundle-build .sh{position:relative;height:var(--sh)}
+/* The shelf is a real board of oak, running through from wall to wall. */
+.c-shop-bundle-build .pl{position:absolute;z-index:-1;left:calc(clamp(20px,4cqi,64px)*-1);width:100cqi;bottom:0;height:clamp(3.4rem,6.2cqi,6rem);background:linear-gradient(rgb(255 240 215/.3),#0000 24%,rgb(40 20 0/.28)),url("pictures/shelf-1.webp") 0 0/auto 100%;box-shadow:0 30px 40px -14px oklch(from var(--accent) .3 .05 200/.5),0 2px 3px rgb(30 20 10/.5)}
+.c-shop-bundle-build .sp{position:absolute;bottom:calc(clamp(3.4rem,6.2cqi,6rem) - .75rem);width:clamp(9rem,17cqi,17rem);height:1.5rem;translate:-50%;border-radius:50%;background:radial-gradient(closest-side,rgb(35 16 0/.7),rgb(35 16 0/.35) 60%,#0000);opacity:0;transition:opacity .3s}
+.c-shop-bundle-build .sp.on{opacity:1}
 .c-shop-bundle-build .sum{align-self:start}
-.c-shop-bundle-build h2{font-size:clamp(2.2rem,4.4cqi,3rem);line-height:.98}
-.c-shop-bundle-build dl{margin-top:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.c-shop-bundle-build h2{font-size:clamp(2.2rem,4.7cqi,4.7rem);line-height:.98}
+.c-shop-bundle-build dl{margin-top:16px;font-size:clamp(1.0625rem,1.65cqi,1.5rem);font-weight:600;font-variant-numeric:tabular-nums}
 .c-shop-bundle-build dl div{display:flex;justify-content:space-between;gap:14px;padding:7px 0}
-.c-shop-bundle-build dl .less{color:oklch(from var(--accent) .42 .13 150)}
+.c-shop-bundle-build dl .less{color:oklch(from var(--accent) .4 .11 155)}
 .c-shop-bundle-build .tot{display:flex;align-items:baseline;gap:12px;margin:8px 0 16px}
-.c-shop-bundle-build .tot b{font-size:clamp(3.4rem,6.6cqi,4.6rem);line-height:.95;font-variant-numeric:tabular-nums}
+.c-shop-bundle-build .tot b{font-size:clamp(3.2rem,6.4cqi,6.4rem);line-height:.95;font-variant-numeric:tabular-nums}
 .c-shop-bundle-build .tot s{font-size:1.25rem;font-weight:600;opacity:.8}
-.c-shop-bundle-build .go{width:100%;color:#fff;background:linear-gradient(rgb(255 255 255/.22),#0000 60%),var(--k);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 16px 26px -14px oklch(from var(--accent) .2 .1 20/.9);transition:scale .35s var(--spring),opacity .3s}
+.c-shop-bundle-build .go{width:100%;color:#fff;background:linear-gradient(rgb(255 255 255/.22),#0000 60%),var(--k);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 16px 26px -14px oklch(from var(--accent) .2 .05 200/.9);font-size:clamp(1.0625rem,1.6cqi,1.4375rem);transition:scale .35s var(--spring),opacity .3s}
 .c-shop-bundle-build .go[aria-disabled=true]{opacity:.55}
-.c-shop-bundle-build .tb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1cqi,12px);padding:18px clamp(20px,4cqi,44px) clamp(20px,3.4cqi,36px)}
-.c-shop-bundle-build .tb button{position:relative;display:grid;grid-template-rows:1fr auto;height:12.6rem;padding:14px 8px 12px;text-align:center;border-radius:var(--r-m);corner-shape:var(--corner);background:linear-gradient(168deg,rgb(255 255 255/.72),rgb(255 255 255/.36));box-shadow:inset 0 1px 1px #fff,inset 0 0 0 .5px rgb(255 255 255/.6),0 1px 2px oklch(from var(--accent) .3 .1 20/.14),0 16px 24px -14px oklch(from var(--accent) .35 .12 20/.45);transition:background-color .2s,box-shadow .25s,scale .35s var(--spring)}
+.c-shop-bundle-build .tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2cqi,20px);padding:clamp(20px,3cqi,46px) clamp(20px,4cqi,64px) clamp(20px,3cqi,46px)}
+.c-shop-bundle-build .tb button{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(8px,1.2cqi,20px);min-height:clamp(6.6rem,11.4cqi,11.4rem);padding:8px clamp(12px,1.5cqi,26px);font-size:clamp(1.0625rem,1.6cqi,1.5rem);border-radius:var(--r-m);corner-shape:var(--corner);background:linear-gradient(168deg,rgb(255 255 255/.72),rgb(255 255 255/.36));box-shadow:inset 0 1px 1px #fff,inset 0 0 0 .5px rgb(255 255 255/.6),0 1px 2px oklch(from var(--accent) .3 .05 200/.14),0 16px 24px -14px oklch(from var(--accent) .3 .05 200/.5);transition:background-color .2s,box-shadow .25s,scale .35s var(--spring)}
 .c-shop-bundle-build .tb button:active{scale:.97}
-.c-shop-bundle-build .tb [aria-pressed=true]{background:oklch(from var(--accent) .5 .1 20/.1);box-shadow:inset 0 3px 8px oklch(from var(--accent) .35 .1 20/.3),0 1px 0 rgb(255 255 255/.7)}
+.c-shop-bundle-build .tb [aria-pressed=true]{background:oklch(from var(--accent) .4 .05 200/.12);box-shadow:inset 0 3px 8px oklch(from var(--accent) .3 .05 200/.3),0 1px 0 rgb(255 255 255/.7)}
 .c-shop-bundle-build .tb b{font-weight:650;line-height:1.2}
-.c-shop-bundle-build .tb small{display:block;font-size:1rem;font-weight:550;font-variant-numeric:tabular-nums}
-.c-shop-bundle-build .o{display:grid;place-items:center;height:7.2rem}
-.c-shop-bundle-build .o>*{max-width:88%;max-height:6.6rem;filter:drop-shadow(0 8px 8px oklch(from var(--accent) .3 .1 20/.3));transition:opacity .2s}
-.c-shop-bundle-build .tb [aria-pressed=true] .o>*{opacity:.16}
-.c-shop-bundle-build .fly{position:absolute;z-index:2;bottom:4.9rem;width:12rem;margin-left:-6rem;display:grid;justify-items:center;border-radius:20px}
-.c-shop-bundle-build .fly>*{max-width:var(--mw,11.5rem);max-height:var(--mh,16rem);filter:drop-shadow(0 16px 9px oklch(from var(--accent) .25 .1 20/.32))}
-.c-shop-bundle-build .n{min-height:2.84em;font-weight:600;margin-top:12px}
-@container (max-width:45.99rem){.c-shop-bundle-build .tb{grid-template-columns:repeat(3,minmax(0,1fr))}.c-shop-bundle-build .up{grid-template-columns:minmax(0,1fr) 15rem;gap:0 24px}.c-shop-bundle-build .fly{width:8.6rem;margin-left:-4.3rem}.c-shop-bundle-build .fly>*{max-width:8.4rem;max-height:13rem}.c-shop-bundle-build .sp{width:8rem;margin-left:-4rem}}
-@container (max-width:39.99rem){.c-shop-bundle-build .up{grid-template-columns:minmax(0,1fr)}.c-shop-bundle-build .sum{order:-1}.c-shop-bundle-build .sh{height:17.5rem}.c-shop-bundle-build .pl{right:calc(clamp(20px,4cqi,44px)*-1);border-radius:0}.c-shop-bundle-build .fly{width:7rem;margin-left:-3.5rem}.c-shop-bundle-build .fly>*{max-width:min(7rem,30cqi);max-height:11rem}.c-shop-bundle-build .sp{width:6.4rem;margin-left:-3.2rem}.c-shop-bundle-build dl{margin-top:8px}.c-shop-bundle-build .tb button{height:11rem;padding:10px 4px}.c-shop-bundle-build .tb b{font-size:.97rem}.c-shop-bundle-build .o{height:5.8rem}.c-shop-bundle-build .o>*{max-height:5.2rem}}
+.c-shop-bundle-build .tb small{display:block;margin-top:2px;font-size:1em;font-weight:550;font-variant-numeric:tabular-nums}
+.c-shop-bundle-build .o{display:grid;place-items:center;width:clamp(5.2rem,8.6cqi,8.6rem);height:clamp(5.4rem,9cqi,9rem)}
+.c-shop-bundle-build .o>*{max-width:100%;max-height:clamp(5.4rem,9cqi,9rem);filter:drop-shadow(0 8px 8px rgb(20 30 30/.3));transition:opacity .2s}
+.c-shop-bundle-build .tb [aria-pressed=true] .o>*{opacity:.22}
+.c-shop-bundle-build .fly{position:absolute;z-index:2;bottom:calc(clamp(3.4rem,6.2cqi,6rem) - .3rem);width:14rem;margin-left:-7rem;display:grid;justify-items:center;border-radius:20px}
+.c-shop-bundle-build .fly>*{max-width:clamp(12rem,22.6cqi,22rem);max-height:clamp(17rem,31cqi,30rem);filter:drop-shadow(14px 10px 14px rgb(20 40 45/.3))}
+.c-shop-bundle-build .n{font-weight:600;margin-top:12px}
+@container (max-width:52rem){.c-shop-bundle-build .tb{grid-template-columns:repeat(2,minmax(0,1fr))}.c-shop-bundle-build .up{grid-template-columns:minmax(0,1fr) 15rem;gap:0 20px}.c-shop-bundle-build .fly>*{max-width:21cqi}}
+@container (max-width:39.99rem){.c-shop-bundle-build .up{grid-template-columns:minmax(0,1fr);--sh:15.5rem}.c-shop-bundle-build .sum{order:-1}.c-shop-bundle-build dl{margin-top:8px}.c-shop-bundle-build .fly{width:7rem;margin-left:-3.5rem}.c-shop-bundle-build .fly>*{max-width:29cqi;max-height:11.6rem}.c-shop-bundle-build .sp{width:7.4rem}.c-shop-bundle-build .n{min-height:1.42em}.c-shop-bundle-build .tb{padding-top:26px}.c-shop-bundle-build .tb button{padding:10px;min-height:6.6rem}.c-shop-bundle-build .o{width:4.2rem;height:5.2rem}.c-shop-bundle-build .o>*{max-height:5.2rem}}
 @media (prefers-reduced-motion:reduce){.c-shop-bundle-build *,.c-shop-bundle-build ::before,.c-shop-bundle-build ::after{transition:none!important;animation:none!important}}
 </style>
-<section class="c-shop-bundle-build" aria-labelledby="shop-bundle-build-h"><div class="up"><div class="sh"><i class="pl"></i></div><div class="sum"><h2 id="shop-bundle-build-h">Room for one more</h2><dl><div><dt>Red teapot</dt><dd>€48</dd></div><div><dt>Yellow jug</dt><dd>€54</dd></div><div class="less"><dt>6% less to pack</dt><dd>−€6.12</dd></div></dl><p class="tot"><b class="d">€95.88</b><s>€102</s></p><button class="go" type="button">Send both</button><p class="n" role="status">Press a thing to put it on the shelf.</p></div></div><div class="tb" role="group" aria-label="Six things, choose up to three"></div></section>
+<section class="c-shop-bundle-build" aria-labelledby="shop-bundle-build-h"><div class="up"><div class="sh"><i class="pl"></i></div><div class="sum"><h2 id="shop-bundle-build-h">Room for one more</h2><dl><div><dt>Red teapot</dt><dd>€48</dd></div><div><dt>Yellow jug</dt><dd>€54</dd></div><div class="less"><dt>6% less to pack</dt><dd>−€6.12</dd></div></dl><p class="tot"><b class="d">€95.88</b><s>€102</s></p><button class="go" type="button">Send both</button><p class="n" role="status">Press a thing to put it on the shelf.</p></div></div><div class="tb" role="group" aria-label="Four things, choose up to three"></div></section>
 <script type="module" async>
 /* What is taken off for one, two and three things in one parcel: it is what we save on packing and sending, nothing else. */
-const OFF = [0, 0, .06, .12], ALL = [['Red teapot', 48, 'pictures/thing-9.webp'], ['Tall vase', 62, 'pictures/vase.webp'], ['Yellow jug', 54, ''], ['Lake teapot', 66, 'pictures/thing-2.webp'], ['Paper fan', 29, 'pictures/thing-8.webp'], ['Pocket watch', 85, 'pictures/thing-4.webp']];
+const OFF = [0, 0, .06, .12], ALL = [['Red teapot', 48, 'pictures/thing-9.webp'], ['Tall vase', 62, 'pictures/vase.webp'], ['Yellow jug', 54, ''], ['Lake teapot', 66, 'pictures/thing-2.webp']];
 const eur = (n) => `€${(Math.round(n * 100) / 100).toFixed(2).replace('.00', '')}`, pic = new Image(); pic.src = 'pictures/jug.webp';
 for (const s of document.querySelectorAll('.c-shop-bundle-build')) {
-  const $ = (q) => s.querySelector(q), sh = $('.sh'), tb = $('.tb'), go = $('.go'), n = $('.n'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, X = [20, 52, 83], slots = [null, null, null]; let shown = 95.88, raf = 0, sent = false;
+  const $ = (q) => s.querySelector(q), sh = $('.sh'), tb = $('.tb'), go = $('.go'), n = $('.n'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, X = [16, 51, 84], slots = [null, null, null]; let shown = 95.88, raf = 0, sent = false;
   sh.insertAdjacentHTML('beforeend', X.map((x) => `<i class="sp" style="left:${x}%"></i>`).join('')); const sp = [...sh.querySelectorAll('.sp')];
   const paint = (c) => { const f = () => { c.width = 430; c.height = 410; const q = c.getContext('2d'), d = (x) => q.drawImage(pic, x + 100, 70, 700, 712, 0, 0, 403, 410); d(0); q.globalCompositeOperation = 'multiply'; const i = document.createElement('i'); i.style.color = 'oklch(from var(--accent) .86 .15 90)'; s.append(i); q.fillStyle = getComputedStyle(i).color; i.remove(); q.fillRect(0, 0, 430, 410); q.globalCompositeOperation = 'destination-in'; d(0); q.globalCompositeOperation = 'source-over'; d(860); }; if (pic.complete && pic.naturalWidth) f(); else pic.addEventListener('load', f, { once: true }); return c; };
   const thing = (i) => { if (!ALL[i][2]) return paint(document.createElement('canvas')); const e = new Image(); e.src = ALL[i][2]; e.alt = ''; e.draggable = false; return e; };

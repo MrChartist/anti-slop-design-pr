@@ -5,16 +5,17 @@ use: locking and unlocking, or anything that should never happen by half: a door
 not: small settings changed often
 motion: the bolt follows the hand and the door swings to as it goes; let go half way and a spring takes it back
 keys: Tab to the bolt, Space shoots or draws it; it is a switch to a screen reader
-picture: a cove with green water, seen past the edge of the door
+picture: real boards for the door, and a jetty on a lake, seen past its edge
 -->
 <style>
-.c-ctl-latch{--v:0;--brass:linear-gradient(oklch(from var(--accent) .7 .1 78),oklch(from var(--accent) .97 .055 98) 14%,oklch(from var(--accent) .82 .11 86) 30%,oklch(from var(--accent) .58 .1 72) 58%,oklch(from var(--accent) .4 .075 62) 80%,oklch(from var(--accent) .7 .1 78) 94%,oklch(from var(--accent) .46 .08 66));--wood:oklch(from var(--accent) .47 .085 238);--go:clamp(5.4rem,15cqi,10rem);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:27rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
-.c-ctl-latch>img{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:30% 50%}
+.c-ctl-latch{--v:0;--brass:linear-gradient(oklch(from var(--accent) .7 .1 78),oklch(from var(--accent) .97 .055 98) 14%,oklch(from var(--accent) .82 .11 86) 30%,oklch(from var(--accent) .58 .1 72) 58%,oklch(from var(--accent) .4 .075 62) 80%,oklch(from var(--accent) .7 .1 78) 94%,oklch(from var(--accent) .46 .08 66));--wood:oklch(from var(--accent) .34 .07 40);--go:clamp(5.4rem,15cqi,10rem);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:clamp(27rem,60cqi,60rem);border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-ctl-latch>img{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:66% 60%}
 .c-ctl-latch .room{position:absolute;inset:0;perspective:1500px;perspective-origin:60% 45%}
-.c-ctl-latch .door,.c-ctl-latch .jamb{position:absolute;top:0;bottom:0;background:linear-gradient(rgb(255 255 255/.13),#0000 40%,rgb(0 0 0/.3)),var(--wood)}
+.c-ctl-latch .door,.c-ctl-latch .jamb{position:absolute;top:0;bottom:0;background:var(--wood)}
+/* Boards from one photograph: the upper two of it above, the lower two below, joined where two boards meet anyway. */
+.c-ctl-latch .wood{position:absolute;inset:0;overflow:hidden}.c-ctl-latch .wood svg{position:absolute;left:0;top:0;width:auto;height:100%;min-width:100%}
+.c-ctl-latch .wood::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 70% 30%,rgb(255 226 190/.16),#0000),linear-gradient(rgb(0 0 0/.12),#0000 30% 60%,rgb(0 0 0/.42))}
 .c-ctl-latch .door{left:0;top:-70px;bottom:-70px;width:76%;transform-origin:0 50%;box-shadow:inset -3px 0 2px rgb(255 255 255/.3),5px 0 0 oklch(from var(--wood) .3 .05 h)}
-.c-ctl-latch .door::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 calc(25% - 5px),rgb(0 0 0/.42) calc(25% - 5px) calc(25% - 2px),rgb(255 255 255/.24) calc(25% - 2px) calc(25% - .5px),#0000 calc(25% - .5px) 25%)}
-.c-ctl-latch .grain{position:absolute;inset:0;width:100%;height:100%;opacity:.55;mix-blend-mode:soft-light}
 .c-ctl-latch .dusk{position:absolute;inset:0;background:linear-gradient(90deg,rgb(0 0 0/.42),#0000 70%);opacity:calc(.3 + var(--v)*.7)}
 .c-ctl-latch .jamb{left:76.4%;right:0;box-shadow:inset 2px 0 1px rgb(255 255 255/.34),inset 16px 0 0 -13px rgb(0 0 0/.4),-14px 0 26px -4px rgb(0 0 0/.5);background-color:oklch(from var(--wood) calc(l + .06) c h)}
 /* the bolt lies on its plate, under two straps; the keep waits on the frame */
@@ -35,16 +36,16 @@ picture: a cove with green water, seen past the edge of the door
 .c-ctl-latch .keep::before{content:"";position:absolute;left:-1px;top:24px;width:74%;height:40px;border-radius:0 18px 18px 0;background:linear-gradient(#000,rgb(0 0 0/.55));box-shadow:0 1px 0 rgb(255 255 255/.45)}
 .c-ctl-latch .keep i{right:7px;top:7px}.c-ctl-latch .keep i+i{top:auto;bottom:7px;--a:100deg}
 .c-ctl-latch .cover{position:absolute;left:calc(76.4% + 14px);width:clamp(34px,5cqi,52px);top:50%;height:60px;translate:0 -50%;border-radius:8px;background:linear-gradient(90deg,rgb(0 0 0/.3),#0000 30%,rgb(255 255 255/.24) 46%,#0000 66%,rgb(0 0 0/.36)),var(--brass);box-shadow:0 3px 5px rgb(0 0 0/.5);pointer-events:none}
-.c-ctl-latch .say{position:absolute;z-index:1;left:clamp(22px,4cqi,44px);top:clamp(20px,3.4cqi,36px);width:min(24rem,66%);pointer-events:none;text-shadow:0 1px 2px rgb(0 0 0/.4)}
-.c-ctl-latch h2{margin:0;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
-.c-ctl-latch p{position:absolute;z-index:1;margin:0;left:clamp(22px,4cqi,44px);bottom:clamp(20px,3.4cqi,36px);width:62%;font-weight:550;font-size:1.0625rem;line-height:1.4;text-wrap:balance;text-shadow:0 1px 2px rgb(0 0 0/.5)}
+.c-ctl-latch .say{position:absolute;z-index:1;left:clamp(22px,4cqi,44px);top:clamp(20px,3.4cqi,36px);width:min(24rem,66%);pointer-events:none;text-shadow:0 2px 20px rgb(0 0 0/.6)}
+.c-ctl-latch h2{margin:0;font:var(--display-weight) clamp(2.3rem,7.4cqi,6.5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ctl-latch p{position:absolute;z-index:1;margin:0;left:clamp(22px,4cqi,44px);bottom:clamp(20px,3.4cqi,36px);width:62%;font-weight:600;font-size:clamp(1.0625rem,2.2cqi,1.5rem);line-height:1.4;text-wrap:balance;text-shadow:0 1px 8px rgb(0 0 0/.8)}
 @media (forced-colors:active){.c-ctl-latch .bolt,.c-ctl-latch .keep{border:2px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-ctl-latch *{transition:none!important}}
 </style>
 <section class="c-ctl-latch" aria-labelledby="ctl-latch-h">
-  <img src="pictures/place-24.webp" alt="A cove with bright green water between dark rocks">
-  <div class="room"><div class="jamb"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#ctl-latch-g)"/></svg><span class="keep"><i></i><i></i></span></div>
-    <div class="door"><svg class="grain" aria-hidden="true"><filter id="ctl-latch-g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".11 .004" numOctaves="4" seed="8"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 0 0 0 -.9"/></filter><rect width="100%" height="100%" filter="url(#ctl-latch-g)"/></svg><div class="dusk"></div>
+  <img src="pictures/sea-3.webp" alt="A long jetty running out into a still lake">
+  <div class="room"><div class="jamb"><div class="wood"><svg viewBox="1500 0 420 1086" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><use href="#ctl-latch-w"/></svg></div><span class="keep"><i></i><i></i></span></div>
+    <div class="door"><div class="wood"><svg viewBox="0 0 1300 1086" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><clipPath id="ctl-latch-u"><rect width="1920" height="530"/></clipPath><g id="ctl-latch-w"><image href="pictures/made-2.webp" y="-354" width="1920" height="1440"/><image href="pictures/made-2.webp" width="1920" height="1440" clip-path="url(#ctl-latch-u)"/></g></defs><use href="#ctl-latch-w"/></svg></div><div class="dusk"></div>
       <label><input type="checkbox" role="switch" aria-label="Bolt on the boat shed door"><span class="plate"><i></i><i></i></span><span class="bolt"><span class="knob"></span></span><span class="strap s1"></span><span class="strap s2"></span></label></div>
     <span class="cover"></span></div>
   <div class="say"><h2 id="ctl-latch-h">The boat shed</h2></div><p role="status">Open. Push the bolt all the way home.</p>

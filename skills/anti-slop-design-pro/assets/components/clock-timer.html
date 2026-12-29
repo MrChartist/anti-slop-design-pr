@@ -5,16 +5,16 @@ use: a stretch of time somebody waits through and can feel: tea, a lesson, a tes
 not: a deadline days away, or urgency invented to sell; a timer that restarts on reload is a lie
 motion: the wedge follows the finger, then shrinks by itself; at the end it empties and says so. With motion reduced it moves once a minute, or every second in the last one
 keys: arrows a minute, Page Up and Down five, Home and End the ends; Enter starts and pauses; the end is announced, the seconds are not
-picture: food-2.webp
+picture: food-6.webp
 -->
 <style>
 .c-timer{container-type:inline-size;font-family:var(--font-body)}
-.c-timer .all{--dial:oklch(from var(--accent) .975 .006 85);--cut:oklch(from var(--accent) .24 .02 60);--hue:oklch(from var(--accent) .64 .19 38);position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(24px,4cqi,56px);justify-items:center;align-items:center;padding:clamp(26px,5cqi,60px) clamp(14px,4cqi,52px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#15100d}
+.c-timer .all{--dial:oklch(from var(--accent) .975 .006 85);--cut:oklch(from var(--accent) .24 .02 60);--hue:oklch(from var(--accent) .64 .19 38);position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(24px,4cqi,56px);justify-items:center;align-items:center;padding:clamp(26px,5cqi,60px) clamp(14px,4cqi,52px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#15100d}@container (min-width:44rem){.c-timer .all{min-height:clamp(38rem,66.8cqi,62rem);box-sizing:border-box}}
 .c-timer .all>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
-.c-timer .all::before{content:"";position:absolute;inset:0;z-index:-1;background:rgb(0 0 0/.34)}
+.c-timer .all::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(0 0 0/.5),rgb(0 0 0/.12))}
 @container (min-width:44rem){.c-timer .all{grid-template-columns:auto minmax(0,1fr)}}
 /* A kitchen timer: a thick enamel disc, a red segment under it, and a knob for the hand. */
-.c-timer .face{position:relative;width:min(23rem,100cqi - 40px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 28%,#fff,var(--dial) 62%);box-shadow:inset 0 2px 1px #fff,inset 0 -4px 8px rgb(0 0 0/.18),0 0 0 7px oklch(from var(--dial) .9 c h),0 3px 0 7px oklch(from var(--dial) .72 c h),0 30px 40px 4px rgb(0 0 0/.55);margin:8px 7px 12px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.c-timer .face.held{cursor:grabbing}
+.c-timer .face{position:relative;width:min(clamp(23rem,44cqi,38rem),100cqi - 40px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 28%,#fff,var(--dial) 62%);box-shadow:inset 0 2px 1px #fff,inset 0 -4px 8px rgb(0 0 0/.18),0 0 0 7px oklch(from var(--dial) .9 c h),0 3px 0 7px oklch(from var(--dial) .72 c h),0 30px 40px 4px rgb(0 0 0/.55);margin:8px 7px 12px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.c-timer .face.held{cursor:grabbing}
 .c-timer svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .c-timer .wedge{fill:var(--hue);filter:url(#clock-timer-lift)}.c-timer .marks{stroke:var(--cut);stroke-width:1;stroke-linecap:round}.c-timer .marks:nth-child(5n+1){stroke-width:2}.c-timer text{fill:var(--cut);font:600 9.5px var(--font-body);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
 .c-timer .nub{fill:#fff;stroke:var(--hue);stroke-width:3.5}
@@ -34,7 +34,7 @@ picture: food-2.webp
 @media (forced-colors:active){.c-timer .wedge{fill:Highlight}.c-timer .face{forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-timer button{transition:none}}
 </style>
-<div class="c-timer"><div class="all"><img src="pictures/food-2.webp" alt="Loaves on a floured dark table">
+<div class="c-timer"><div class="all"><img src="pictures/food-6.webp" alt="A white bowl of tomato soup, a slice of bread leaning on it">
   <div class="face"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="clock-timer-lift" filterUnits="userSpaceOnUse" x="-40" y="-40" width="280" height="280" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="1" stdDeviation="1" style="flood-color:rgb(0 0 0/.3)"/></filter></defs><path class="wedge"/><g class="ticks"></g></svg><div class="knob"></div><svg viewBox="0 0 200 200" aria-hidden="true" style="pointer-events:none;filter:drop-shadow(0 2px 2px rgb(0 0 0/.4))"><circle class="nub" r="7"/></svg><input type="range" min="0" max="60" step="1" value="12" aria-label="Minutes"></div>
   <div class="pane"><div class="n" role="timer"></div><p aria-live="polite"></p><div class="do"><button type="button" class="go">Start</button><button type="button" class="again">Back to 12</button></div></div>
 </div></div>

@@ -5,33 +5,34 @@ use: a tool or a settings page where somebody writes the title and must see the 
 not: a page where the picture is always the same; make that once and keep it
 motion: none; the picture is drawn again with every letter
 keys: Tab through the words and the pictures, arrows choose a picture, Enter on the button saves
-picture: three to choose from, and your own
+picture: three to choose from, and your own; the chosen one, out of focus, is also the light in the room
 -->
 <style>
-.c-soc-og{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
-.c-soc-og .in{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3cqi,32px);padding:clamp(14px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-soc-og{container-type:inline-size;font-family:var(--font-body);color:#fff}
+.c-soc-og .bg{position:absolute;inset:-12%;z-index:-1;width:124%;height:124%;object-fit:cover;filter:blur(46px) saturate(1.5) brightness(.5)}
+.c-soc-og .in{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3cqi,32px);padding:clamp(14px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);position:relative;isolation:isolate;overflow:hidden;background:#000}
 .c-soc-og .big{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:min(var(--r-m),4cqi);corner-shape:var(--corner);background:#000;box-shadow:0 0 0 .5px rgb(0 0 0/.2),0 40px 70px -40px rgb(0 0 0/.7)}
 .c-soc-og .left,.c-soc-og .f{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.4cqi,26px);align-content:start;min-width:0}
 .c-soc-og label.t{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;font-weight:600}
-.c-soc-og :is(textarea,.t input){box-sizing:border-box;width:100%;min-height:54px;padding:14px 20px;border:0;resize:none;border-radius:min(var(--radius-control),27px);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:500 1.0625rem/1.5 var(--font-body);field-sizing:content}
+.c-soc-og :is(textarea,.t input){box-sizing:border-box;width:100%;min-height:54px;padding:14px 16px;border:0;resize:none;border-radius:min(var(--radius-control),27px);background:rgb(255 255 255/.15);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.3),inset 0 2px 5px rgb(0 0 0/.24);color:#fff;font:550 1.0625rem/1.5 var(--font-body);field-sizing:content}
 .c-soc-og .t textarea{font:var(--display-weight) clamp(1.4rem,3cqi,1.75rem)/1.2 var(--font-display);letter-spacing:var(--display-tracking);min-height:4.4rem}
 .c-soc-og fieldset{all:unset;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.c-soc-og .p{position:relative;overflow:hidden;display:grid;min-width:0;place-items:center;aspect-ratio:1.25;border-radius:min(var(--r-s),20px);cursor:pointer;background:var(--well);box-shadow:var(--well-edge);-webkit-tap-highlight-color:transparent}
+.c-soc-og .p{position:relative;overflow:hidden;display:grid;min-width:0;place-items:center;aspect-ratio:1.25;border-radius:min(var(--r-s),20px);cursor:pointer;background:rgb(255 255 255/.15);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.3),inset 0 2px 5px rgb(0 0 0/.24);-webkit-tap-highlight-color:transparent}
 .c-soc-og .p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}.c-soc-og .p input{position:absolute;inset:0;min-width:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.c-soc-og .p:has(:checked){outline:2.5px solid var(--ink);outline-offset:3px}.c-soc-og .p:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.c-soc-og .p:has(:checked){outline:3px solid #fff;outline-offset:3px}.c-soc-og .p:has(:focus-visible){outline:3px dashed #fff;outline-offset:5px}
 .c-soc-og svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .c-soc-og .real{display:grid;grid-template-columns:min(9.5rem,46cqi) minmax(0,1fr);gap:18px;align-items:center;margin:0}
 .c-soc-og .small{display:block;width:100%;aspect-ratio:1200/630;border-radius:12px;background:#000;box-shadow:0 8px 18px -10px rgb(0 0 0/.7)}
-.c-soc-og p{margin:0;font-weight:500;line-height:1.45}.c-soc-og .real p{color:var(--muted);text-wrap:pretty}
-.c-soc-og .go{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px 0 22px;border-radius:min(var(--radius-control),99px);font-weight:600;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);transition:scale .35s var(--spring),box-shadow .18s}.c-soc-og .go:active{scale:.965;box-shadow:var(--dim-down)}
-.c-soc-og .save{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}.c-soc-og [role=status]{color:var(--muted);font-variant-numeric:tabular-nums}
-.c-soc-og :is(.go,textarea,.t input):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-@container (min-width:46rem){.c-soc-og .in{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);align-content:center;min-height:45rem;box-sizing:border-box;gap:40px}.c-soc-og fieldset{grid-template-columns:1fr 1fr}.c-soc-og .real{grid-template-columns:15rem minmax(0,1fr);gap:26px}.c-soc-og .real p{max-width:22ch;font-size:1.1875rem}.c-soc-og .go{width:100%}.c-soc-og [role=status]{width:100%;text-align:center}}
+.c-soc-og p{margin:0;font-weight:500;line-height:1.45}.c-soc-og .real p{text-wrap:balance}
+.c-soc-og .go{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px 0 22px;border-radius:min(var(--radius-control),99px);font-weight:600;background:linear-gradient(#fff,rgb(232 232 232));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 16px 28px -10px rgb(0 0 0/.6);transition:scale .35s var(--spring),box-shadow .18s}.c-soc-og .go:active{scale:.965}
+.c-soc-og .save{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}.c-soc-og [role=status]{font-variant-numeric:tabular-nums}
+.c-soc-og :is(.go,textarea,.t input):focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (min-width:46rem){.c-soc-og .in{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);align-content:center;min-height:clamp(45rem,66.8cqi,64rem);box-sizing:border-box;gap:40px}.c-soc-og fieldset{grid-template-columns:1fr 1fr}.c-soc-og .real{grid-template-columns:min(17rem,46%) minmax(0,1fr);gap:26px}.c-soc-og .real p{max-width:20ch;font-size:clamp(1.1875rem,1.9cqi,1.6rem);font-weight:550;line-height:1.35}.c-soc-og .go{width:100%}.c-soc-og [role=status]{width:100%;text-align:center}}
 @container (max-width:30rem){.c-soc-og .go{width:100%}}
 @media (forced-colors:active){.c-soc-og .go{border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-soc-og .go{transition:none}}
 </style>
-<section class="c-soc-og" aria-label="Picture for a link"><div class="in">
+<section class="c-soc-og" aria-label="Picture for a link"><div class="in"><img class="bg" src="pictures/city-2.webp" alt="">
   <div class="left"><canvas class="big" width="1200" height="630" role="img"></canvas>
     <div class="real"><canvas class="small" width="304" height="160" aria-hidden="true"></canvas><p>The size most people see it at. If you can read it here, it works.</p></div></div>
   <div class="f"><label class="t">Title<textarea rows="2" maxlength="90">The last ferry stays out till two</textarea></label><label class="t">Line under it<input type="text" maxlength="60" value="Saturdays, all summer, from pier 4"></label>
@@ -54,7 +55,7 @@ for (const [n, s] of [...document.querySelectorAll('.c-soc-og')].entries()) {
     g.letterSpacing = '-.5px'; g.font = `500 32px ${body.fontFamily}`; if (under) g.fillText(under, PAD, foot, W - PAD * 2 - 260); g.font = `600 28px ${body.fontFamily}`; g.textAlign = 'right'; g.fillText(SITE, W - PAD, under ? foot : PAD + 20); g.textAlign = 'left';
     small.imageSmoothingQuality = 'high'; small.drawImage(big, 0, 0, 304, 160); big.ariaLabel = `Preview: ${title.value.trim()}. ${under}`; say.textContent = '1200 by 630';
   };
-  const load = (src) => { name = src; const m = new Image(); m.onload = () => { img = m; draw(); }; m.src = src; };
+  const load = (src) => { name = src; const m = new Image(); m.onload = () => { img = m; $('.bg').src = src; draw(); }; m.src = src; };
   for (const e of [title, line]) e.addEventListener('input', draw); s.addEventListener('change', (e) => { if (e.target.type === 'radio') load(PICS[e.target.value]); });
   own.addEventListener('change', () => { const f = own.files[0]; if (!f) return; if (!f.type.startsWith('image/')) { say.textContent = 'That is not a picture.'; return; } for (const r of s.querySelectorAll('[type=radio]')) r.checked = false; const u = URL.createObjectURL(f), p = own.parentNode; p.querySelector('img')?.remove(); p.append(Object.assign(new Image(), { src: u, alt: '' })); p.append(own); load(u); });
   $('.go').addEventListener('click', () => { try { big.toBlob((b) => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: `${title.value.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'link-picture'}.png` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); say.textContent = `Saved, 1200 by 630, ${Math.round(b.size / 1024)} KB`; s.dispatchEvent(new CustomEvent('saved', { bubbles: true, detail: b.size })); }); } catch { say.textContent = 'A page opened from disk may not save its pictures. Put it on a site, or use a picture of your own.'; } });

@@ -5,23 +5,25 @@ use: a phone app where people make things, and most often one of three kinds
 not: one thing to make (use a plain button), or more than three
 motion: the dome swells out of the button, 380ms on a spring; press, slide and let go is one movement, and what is made grows out of the bar into its place
 keys: Enter opens it, left and right lean, Enter makes, Escape shuts it and keeps the focus
-picture: your own; here for the pictures on the wall
+picture: your own; a colour and a word are shown on one too, so that nothing on the wall is flat
 -->
 <style>
 .c-nav-tab-make{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner)}
-.c-nav-tab-make .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,25rem);height:44rem;margin:clamp(34px,5cqi,56px) 0;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.16),0 50px 80px -34px rgb(0 0 0/.6)}
-@container (max-width:34rem){.c-nav-tab-make .phone{width:100%;margin:0;border-radius:0;box-shadow:none}}
-.c-nav-tab-make{background:radial-gradient(80% 70% at 50% 0,rgb(255 255 255/.22),#0000),oklch(from var(--accent) .62 .19 8)}
+.c-nav-tab-make .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,24.5rem);height:46rem;margin:clamp(34px,5cqi,58px) 0;border-radius:4.1rem;corner-shape:var(--corner);font-family:var(--font-body);box-shadow:0 0 0 1px oklch(.1 0 0),0 0 0 9px oklch(.17 .004 260),0 0 0 10px oklch(.34 .006 260),0 0 0 12.5px oklch(.62 .012 75),0 0 0 13.5px oklch(.86 .012 80),0 0 0 14px oklch(.4 .01 70),0 60px 90px -30px rgb(0 0 0/.75),0 18px 36px -8px rgb(0 0 0/.45)}
+@container (max-width:34rem){.c-nav-tab-make .phone{width:100%;margin:0;border-radius:var(--r-l);box-shadow:none}}
 .c-nav-tab-make .phone{background:var(--surface);color:var(--ink)}
 .c-nav-tab-make svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .c-nav-tab-make .page{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;padding:30px 12px 8rem}
 .c-nav-tab-make h2{margin:0 12px 18px;font-size:3.1rem;line-height:.98;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
-.c-nav-tab-make .wall{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:84px;gap:8px;grid-auto-flow:dense;margin:0;padding:0;list-style:none}
-.c-nav-tab-make .wall li{position:relative;overflow:hidden;grid-row:span 2;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-nav-tab-make .wall{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:92px;gap:8px;grid-auto-flow:dense;margin:0;padding:0;list-style:none}
+.c-nav-tab-make .wall li{position:relative;isolation:isolate;overflow:hidden;grid-row:span 2;border-radius:var(--r-m);corner-shape:var(--corner)}
 .c-nav-tab-make .wall li:nth-last-child(4n+1){grid-row:span 3}.c-nav-tab-make .wall li:nth-last-child(4n+4){grid-row:span 3}
 .c-nav-tab-make .wall img{display:block;width:100%;height:100%;object-fit:cover}
-.c-nav-tab-make .wall b{position:absolute;inset:0;display:grid;align-items:start;padding:16px 18px;font-size:1.125rem;line-height:1.05;font-weight:600}
-.c-nav-tab-make .wall .word{align-items:center;padding:8px 14px;font-size:min(6rem,(100cqi - 30px)/var(--z)*1.08);line-height:.9;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);white-space:nowrap}.c-nav-tab-make .wall li:has(.word){container-type:inline-size;background:var(--well)}
+.c-nav-tab-make .wall li::after{content:"";position:absolute;inset:0;pointer-events:none}.c-nav-tab-make .wall li:has(b)::after{background:linear-gradient(rgb(0 0 0/.56),#0000 60%)}.c-nav-tab-make .wall li:has(.word)::after{background:rgb(0 0 0/.26)}
+.c-nav-tab-make .wall b{position:absolute;z-index:1;inset:14px 16px auto;color:#fff;font-size:1.1875rem;line-height:1.1;font-weight:600}
+/* The colour as a bead of paint, lying on the place it was taken from. */
+.c-nav-tab-make .wall i{position:absolute;z-index:1;left:50%;top:56%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 36% 26%,rgb(255 255 255/.8),rgb(255 255 255/0) 34%),radial-gradient(circle at 50% 40%,#0000 40%,rgb(0 0 0/.28)),var(--c);box-shadow:0 0 0 3px rgb(255 255 255/.92),0 14px 22px -4px rgb(0 0 0/.6)}
+.c-nav-tab-make .wall .word{inset:0;display:grid;align-items:center;justify-items:center;font-size:min(6rem,(100cqi - 26px)/var(--z)*1.08);line-height:.9;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);white-space:nowrap}.c-nav-tab-make .wall li:has(.word){container-type:inline-size}
 .c-nav-tab-make .dome{position:absolute;left:50%;bottom:-150px;width:396px;height:396px;margin-left:-198px;border-radius:50%;color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);transform-origin:50% calc(100% - 200px);scale:.16;opacity:0;visibility:hidden;transition:scale .38s var(--spring),opacity .16s,visibility 0s .25s;touch-action:none}
 .c-nav-tab-make .open .dome{scale:1;opacity:1;visibility:visible;transition-delay:0s}
 /* One light that swings round under the three. */
@@ -38,10 +40,10 @@ picture: your own; here for the pictures on the wall
 @media (forced-colors:active){.c-nav-tab-make :is(nav,.dome,.plus){border:1px solid}.c-nav-tab-make .dome .lean{outline:3px solid Highlight}}
 @media (prefers-reduced-motion:reduce){.c-nav-tab-make :is(.dome,.dome *,.plus,.plus svg){transition:none}.c-nav-tab-make .dome::before{transition:none}}
 .c-nav-tab-make .tabs a:not([aria-current]){color:color-mix(in srgb,var(--ink) 50%,var(--muted))}
-.c-nav-tab-make .air{position:absolute;inset:-6%;z-index:-1;width:112%;height:112%;object-fit:cover;object-position:50% 50%;}
+.c-nav-tab-make .air{position:absolute;inset:-6%;z-index:-1;width:112%;height:112%;object-fit:cover;object-position:50% 50%}
 @container (max-width:34rem){.c-nav-tab-make .air{display:none}}
 </style>
-<div class="c-nav-tab-make"><img class="air" src="pictures/work-3.webp" alt=""><div class="phone">
+<div class="c-nav-tab-make"><img class="air" src="pictures/place-11.webp" alt=""><div class="phone">
   <div class="page"><h2></h2><ul class="wall"></ul></div><p role="status" style="position:absolute;clip-path:inset(50%)"></p>
   <nav aria-label="The wall"><ul class="tabs">
     <li><a href="#/all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="2"/><rect x="13.500" y="4" width="6.500" height="5.500" rx="2"/><rect x="4" y="15.500" width="7" height="4.500" rx="2"/><rect x="13.500" y="12" width="6.500" height="8" rx="2"/></svg>Wall</a></li>
@@ -54,18 +56,18 @@ picture: your own; here for the pictures on the wall
 </div></div>
 <script type="module" async>
 // colours as light, strength and hue; words; pictures with what is in them
-const STOCK = [[['Clay', .66, .13, 45], ['Moss', .5, .09, 130], ['Salt', .94, .02, 90], ['Ink', .3, .07, 265], ['Apricot', .82, .11, 65], ['Sea glass', .82, .07, 175], ['Plum', .4, .11, 340]], ['Slow', 'Loose', 'Warm', 'Enough', 'Outside', 'Again'], [['Red desert', 'pictures/place-14.webp'], ['Coneflower', 'pictures/green-4.webp'], ['Haze', 'pictures/place-4.webp'], ['Sun on cloth', 'pictures/room-2.webp'], ['Tuscan roofs', 'pictures/place-21.webp'], ['Pink cloud', 'pictures/sky-2.webp']]], NAMES = ['The hall', 'Colours', 'Words', 'Pictures'];
+const STOCK = [[['Clay', .63, .15, 40, 'pictures/city-5.webp'], ['Moss', .5, .11, 128, 'pictures/green-2.webp'], ['Sea glass', .72, .1, 190, 'pictures/sea-1.webp'], ['Ink', .32, .08, 270, 'pictures/sky-4.webp'], ['Apricot', .78, .12, 50, 'pictures/sky-2.webp'], ['Poppy', .6, .22, 27, 'pictures/poppy-close.webp'], ['Plum', .42, .12, 310, 'pictures/place-7.webp']], [['Slow', 'pictures/place-26.webp'], ['Loose', 'pictures/sea-2.webp'], ['Warm', 'pictures/place-25.webp'], ['Enough', 'pictures/made-5.webp'], ['Outside', 'pictures/green-3.webp'], ['Again', 'pictures/place-9.webp']], [['Red desert', 'pictures/place-14.webp'], ['Coneflower', 'pictures/green-4.webp'], ['Tuscan roofs', 'pictures/place-21.webp'], ['Waterfall', 'pictures/place-10.webp'], ['Haze', 'pictures/place-4.webp'], ['Sun on cloth', 'pictures/room-2.webp']]], NAMES = ['The hall', 'Colours', 'Words', 'Pictures'];
 for (const s of document.querySelectorAll('.c-nav-tab-make')) {
   const $ = (q) => s.querySelector(q), phone = $('.phone'), wall = $('.wall'), dome = $('.dome'), plus = $('.plus'), opts = [...dome.children], links = [...s.querySelectorAll('a')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let tab = 0, made = [0, 0, 0], tiles = [], lean = null, held = null;
   const next = (k) => ({ k, v: STOCK[k][made[k]++ % STOCK[k].length] });
   // about how many ems a word is, so that it fills its tile and never leaves it
   const wide = (v) => [...v].reduce((n, c) => n + (/[MWmw]/.test(c) ? .86 : /[A-Z]/.test(c) ? .7 : /[ijlt]/.test(c) ? .32 : .57), 0).toFixed(2);
-  const html = ({ k, v }) => (k === 0 ? `<li style="background:oklch(from var(--accent) ${v.slice(1).join(' ')})"><b style="color:${v[1] > .6 ? '#000' : '#fff'}">${v[0]}</b></li>` : k === 1 ? `<li><b class="word" style="--z:${wide(v)}">${v}</b></li>` : `<li><img src="${v[1]}" alt="${v[0]}"></li>`);
+  const html = ({ k, v }) => `<li><img src="${v.at(-1)}" alt="${k === 2 ? v[0] : ''}">${k === 0 ? `<i style="--c:oklch(from var(--accent) ${v.slice(1, 4).join(' ')})"></i><b>${v[0]}</b>` : k === 1 ? `<b class="word" style="--z:${wide(v[0])}">${v[0]}</b>` : ''}</li>`;
   const draw = (fresh) => { const was = [...wall.children].map((e) => [e.offsetLeft, e.offsetTop]); wall.innerHTML = tiles.filter((t) => !tab || t.k === tab - 1).map(html).join(''); $('h2').textContent = NAMES[tab]; links.forEach((a, i) => (i === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     if (!fresh || calm.matches) return; [...wall.children].forEach((e, i) => { if (!i) { const w = phone.clientWidth, x = w / 2 - e.offsetLeft - e.offsetWidth / 2, y = phone.clientHeight - 60 + $('.page').scrollTop - e.offsetTop - e.offsetHeight / 2; e.style.zIndex = 1; e.animate([{ translate: `${x}px ${y}px`, scale: .2 }, { translate: '0px 0px', scale: 1 }], { duration: 480, easing: 'cubic-bezier(.3,1.25,.4,1)' }); } else if (was[i - 1]) e.animate([{ translate: `${was[i - 1][0] - e.offsetLeft}px ${was[i - 1][1] - e.offsetTop}px` }, { translate: '0px 0px' }], { duration: 420, easing: 'cubic-bezier(.3,1.15,.4,1)' }); }); };
   const to = (k) => { lean = k; dome.style.setProperty('--lit', k === null ? 0 : 1); if (k !== null) dome.style.setProperty('--lean', k - 1); opts.forEach((o, i) => o.classList.toggle('lean', i === k)); };
   const isOpen = () => phone.classList.contains('open'), open = (v) => { phone.classList.toggle('open', v); dome.inert = !v; plus.ariaExpanded = String(v); plus.ariaLabel = v ? 'Not now' : 'Make something'; to(null); };
-  const make = (k) => { const t = next(k); tiles.unshift(t); tab = 0; $('.page').scrollTop = 0; open(false); draw(true); $('[role=status]').textContent = `${['Colour', 'Word', 'Picture'][k]} on the wall: ${typeof t.v === 'string' ? t.v : t.v[0]}`; };
+  const make = (k) => { const t = next(k); tiles.unshift(t); tab = 0; $('.page').scrollTop = 0; open(false); draw(true); $('[role=status]').textContent = `${['Colour', 'Word', 'Picture'][k]} on the wall: ${t.v[0]}`; };
   // Which third of the dome is under the finger, measured from its middle
   const under = (e) => { const r = dome.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, d = Math.hypot(x, y); return d < 74 || d > 260 || Math.abs(Math.atan2(x, -y)) > 1.75 ? null : Math.max(0, Math.min(2, Math.round(Math.atan2(x, -y) / (Math.PI / 3)) + 1)); };
   let byHand = false;

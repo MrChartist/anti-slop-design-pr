@@ -13,7 +13,7 @@ picture: the place the words are about, with the files lying on it
 @container (min-width:48rem){.c-bit-link .sheet{grid-template-columns:minmax(0,3fr) minmax(0,2.4fr);align-items:stretch;padding:clamp(12px,2cqi,20px)}.c-bit-link .sheet>div:first-child{padding:clamp(16px,4cqi,44px)}}
 .c-bit-link h2{margin:0 0 18px;font:var(--display-weight) clamp(2rem,6cqi,3.4rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-bit-link p{margin:0 0 1em;max-width:48ch;font-size:clamp(1.0625rem,2.4cqi,1.3rem);line-height:1.6;text-wrap:pretty}
-.c-bit-link a{color:var(--color-1-text,var(--accent));font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-color:color-mix(in oklab,currentColor 45%,#0000);border-radius:4px;transition:text-decoration-thickness .15s,text-decoration-color .15s;overflow-wrap:anywhere}
+.c-bit-link a{color:var(--color-1-text,var(--accent));font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em;text-decoration-color:color-mix(in oklab,currentColor 45%,#0000);border-radius:4px;transition:text-decoration-thickness .15s,text-decoration-color .15s;overflow-wrap:anywhere}
 .c-bit-link a:visited,.c-bit-link a.been{color:color-mix(in oklab,var(--color-1-text,var(--accent)) 45%,var(--ink))}
 .c-bit-link a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (hover:hover){.c-bit-link a:hover{text-decoration-thickness:3px;text-decoration-color:currentColor}}
@@ -29,17 +29,16 @@ picture: the place the words are about, with the files lying on it
 .c-bit-link .file small{font-weight:500;color:var(--muted);font-size:.875rem}
 @media (forced-colors:active){.c-bit-link .file,.c-bit-link .kind{border:1px solid LinkText}}
 @media (prefers-reduced-motion:reduce){.c-bit-link a{transition:none}}
-.c-bit-link .sheet{position:relative;isolation:isolate;overflow:clip;background:var(--surface);box-shadow:none}.c-bit-link h2{font-size:clamp(2.5rem,6.2cqi,6.6rem);letter-spacing:-.05em;margin-bottom:.5em}.c-bit-link p{font-size:clamp(1.0625rem,1.75cqi,1.7rem);line-height:1.55}.c-bit-link p:last-child{margin-bottom:0}
-.c-bit-link .kind{font-size:.8125rem;height:58px}.c-bit-link .file{font-size:1.125rem;gap:0 16px;grid-template-columns:50px minmax(0,1fr);padding:14px}.c-bit-link .file small{font-size:1rem}
+.c-bit-link .sheet{position:relative;isolation:isolate;overflow:clip;background:var(--surface);box-shadow:none}.c-bit-link h2{font-size:clamp(2.7rem,7cqi,7.4rem);line-height:.94;letter-spacing:-.055em;margin-bottom:.42em}.c-bit-link p{font-size:clamp(1.1875rem,2.05cqi,2.05rem);line-height:1.45;letter-spacing:-.01em}.c-bit-link p:last-child{margin-bottom:0}
+.c-bit-link .kind{font-size:.8125rem;height:58px}.c-bit-link .file{font-size:clamp(1.125rem,1.7cqi,1.6rem);gap:0 16px;grid-template-columns:50px minmax(0,1fr);padding:14px}.c-bit-link .file small{font-size:1rem}
 @container (max-width:47.99rem){.c-bit-link .side{margin:0 calc(-1*clamp(20px,6cqi,64px)) calc(-1*clamp(20px,6cqi,64px));border-radius:0;min-height:30rem}}
-@container (min-width:48rem){.c-bit-link .sheet{min-height:clamp(41rem,66.7cqi,74rem);padding:0;gap:0;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr)}.c-bit-link .sheet>div:first-child{align-self:center;padding:clamp(28px,4.4cqi,84px)}.c-bit-link .side{padding:clamp(16px,2cqi,36px);border-radius:0;align-items:end}.c-bit-link .side img{object-position:78% 50%}.c-bit-link ul{display:grid;grid-template-columns:1fr 1fr;gap:6px}.c-bit-link li+li{margin:0}.c-bit-link .file{height:100%;grid-template-columns:minmax(0,1fr);gap:0;justify-items:start;box-sizing:border-box}.c-bit-link .kind{width:48px;margin-bottom:14px}}
+@container (min-width:48rem){.c-bit-link .sheet{min-height:clamp(41rem,66.7cqi,74rem);padding:0;gap:0;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr)}.c-bit-link .sheet>div:first-child{align-self:center;padding:clamp(28px,4.4cqi,84px)}.c-bit-link .side{padding:clamp(16px,2cqi,36px);border-radius:0;align-items:start}.c-bit-link .side img{object-position:74% 50%}.c-bit-link ul{display:grid;grid-template-columns:1fr 1fr;gap:6px}.c-bit-link li+li{margin:0}.c-bit-link .file{height:100%;grid-template-columns:minmax(0,1fr);gap:0;justify-items:start;box-sizing:border-box}.c-bit-link .kind{width:48px;margin-bottom:14px}}
 </style>
 <article class="c-bit-link" aria-label="Before you come"><div class="sheet">
   <div><h2>Before you come over</h2>
-    <p>The boat leaves from the north jetty. Times change with the season, so look at <a href="#bit-link-times">this week’s crossings</a> the day before.</p>
-    <p>Weather on the lake turns quickly. The <a class="out" href="https://www.metoffice.gov.uk/">mountain forecast</a> is the one we go by.</p>
-    <p id="bit-link-times">This week: 09:10, 12:40 and 17:40, every day. Fog can hold the first one; ring <a class="tel" href="tel:+441632960417">01632 960 417</a> if you cannot see the far shore.</p></div>
-  <div class="side"><img src="pictures/sea-3.webp" alt="A long wooden jetty reaching out over a still lake between dark woods"><ul aria-label="To take with you">
+    <p>The boat leaves from the wooden house, at <a href="#bit-link-times">these times</a>. We go by the <a class="out" href="https://www.metoffice.gov.uk/">mountain forecast</a>.</p>
+    <p id="bit-link-times">09:10, 12:40 and 17:40, every day. No boat in sight? Ring <a class="tel" href="tel:+441632960417">01632 960 417</a>.</p></div>
+  <div class="side"><img src="pictures/place-5.webp" alt="A wooden boat house on a green lake, steep mountains behind it"><ul aria-label="To take with you">
     <li><a class="file" data-file="map" download="walking-map.txt"><span class="kind" aria-hidden="true">TXT</span><span>Walking directions</span><small></small></a></li>
     <li><a class="file" data-file="packing" download="what-to-bring.txt"><span class="kind" aria-hidden="true">TXT</span><span>What to bring</span><small></small></a></li>
   </ul></div>

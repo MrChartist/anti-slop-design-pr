@@ -15,11 +15,11 @@ picture: room-3, room-5, room-2, room-6; one file for the small and the large
 .c-move-shared-photo .orb{display:grid;place-items:center;flex:none;width:52px;height:52px;padding:0;border:0;border-radius:50%;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);cursor:pointer;transition:scale .35s var(--spring)}.c-move-shared-photo .orb:active{scale:.94}.c-move-shared-photo .orb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .c-move-shared-photo{height:clamp(42rem,66.6cqi,58rem);color:oklch(from var(--accent) .28 .05 40);background:linear-gradient(170deg,oklch(from var(--accent) .945 .022 60),oklch(from var(--accent) .87 .04 48));--go:#fff;--go-ink:#000}
 .c-move-shared-photo ul{display:grid;grid-auto-rows:1fr;height:100%;margin:0;padding:clamp(10px,2cqi,20px) clamp(20px,4cqi,44px);box-sizing:border-box;list-style:none}
-.c-move-shared-photo li{display:grid}.c-move-shared-photo li+li{border-top:1px solid color-mix(in srgb,currentColor 18%,#0000)}
-.c-move-shared-photo li button{all:unset;display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-move-shared-photo li{display:grid}
+.c-move-shared-photo li button{all:unset;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .c-move-shared-photo li button:focus-visible{outline:3px solid currentColor;outline-offset:-4px;border-radius:var(--r-s)}
-.c-move-shared-photo li b{display:block;font:var(--display-weight) clamp(2.6rem,7.6cqi,5.2rem)/1.02 var(--font-display);letter-spacing:-.04em;font-stretch:var(--display-stretch);transition:translate .5s var(--ease-out)}.c-move-shared-photo li small{display:block;margin-top:8px;font-size:1rem}
-.c-move-shared-photo li i{display:block;width:clamp(7.2rem,20cqi,12.5rem);aspect-ratio:4/3;max-height:8.8rem}
+.c-move-shared-photo li b{display:block;font:var(--display-weight) clamp(2.1rem,8.2cqi,7.4rem)/1.02 var(--font-display);letter-spacing:-.04em;font-stretch:var(--display-stretch);transition:translate .5s var(--ease-out)}.c-move-shared-photo li small{display:block;margin-top:10px;font-size:clamp(1rem,1.7cqi,1.45rem)}
+.c-move-shared-photo li i{display:block;width:54cqi;height:calc((clamp(42rem,66.6cqi,58rem) - 5.4rem)/4)}
 @media (hover:hover){.c-move-shared-photo li button:hover b{translate:.14em 0}}
 .c-move-shared-photo figure{position:absolute;z-index:2;margin:0;overflow:hidden;border-radius:22px;corner-shape:var(--corner);box-shadow:0 1px 2px rgb(0 0 0/.2),0 18px 26px -16px rgb(0 0 0/.55);pointer-events:none;background:#000;will-change:left,top,width,height}
 .c-move-shared-photo figure img{display:block;width:100%;height:100%;object-fit:cover}.c-move-shared-photo figure.top{z-index:5;pointer-events:auto;cursor:grab;touch-action:none}.c-move-shared-photo figure.top:active{cursor:grabbing}
@@ -28,7 +28,7 @@ picture: room-3, room-5, room-2, room-6; one file for the small and the large
 .c-move-shared-photo .words h3{grid-column:1/-1;font-size:clamp(3rem,12cqi,8rem);line-height:.94;letter-spacing:-.045em}.c-move-shared-photo .words h3:focus{outline:0}.c-move-shared-photo .words p{max-width:27rem}
 .c-move-shared-photo .words>*{opacity:0;transform:translateY(26px)}.c-move-shared-photo.read .words{visibility:visible}.c-move-shared-photo.read .words>*{opacity:1;transform:none;transition:opacity .45s,transform .7s var(--ease-out)}.c-move-shared-photo.read .words p{transition-delay:.07s}.c-move-shared-photo.read .words .go{transition-delay:.13s}
 .c-move-shared-photo .orb{position:absolute;z-index:6;right:clamp(22px,3cqi,32px);top:clamp(22px,3cqi,32px);opacity:0;visibility:hidden}.c-move-shared-photo.read .orb{opacity:1;visibility:visible;transition:opacity .3s,scale .35s var(--spring)}.c-move-shared-photo .orb:focus-visible,.c-move-shared-photo .go:focus-visible{outline-color:#fff}
-@container (max-width:40rem){.c-move-shared-photo .words{grid-template-columns:1fr}.c-move-shared-photo .words .go{justify-self:start}}
+@container (max-width:40rem){.c-move-shared-photo li i{width:49cqi}.c-move-shared-photo .words{grid-template-columns:1fr}.c-move-shared-photo .words .go{justify-self:start}}
 @media (prefers-reduced-motion:reduce){.c-move-shared-photo *{transition:none!important}}
 </style>
 <section class="c-move-shared-photo" aria-label="Four places to sleep"><ul></ul>

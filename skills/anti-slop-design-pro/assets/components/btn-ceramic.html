@@ -8,23 +8,23 @@ keys: Tab to the tile, Enter or Space turns the heat on and off
 scene: a bathroom wall of hand made tiles, drawn
 -->
 <style>
-.c-btn-ceramic{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:inline-size;--mx:700;--my:40;height:28rem;color:#fff;background:oklch(from var(--accent) .83 .012 90)}
+.c-btn-ceramic{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:inline-size;--mx:700;--my:40;height:28rem;color:#fff;background:oklch(from var(--accent) .9 .008 90)}
 .c-btn-ceramic .go{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;text-align:center}
 /* Every tile knows where it hangs, so one window can be mirrored in all of them, a little askew in each. */
-.c-btn-ceramic .tile{position:absolute;left:calc(var(--x)*1px + 2px);top:calc(var(--y)*1px + 2px);width:calc(var(--w)*1px - 4px);height:calc(var(--h)*1px - 4px);border-radius:7px;background-color:oklch(from var(--accent) calc(.43 + var(--v)*.055) .078 196);transition:background-color .5s var(--d),translate .4s var(--spring),box-shadow .12s;
+.c-btn-ceramic .tile{position:absolute;left:calc(var(--x)*1px + 1.5px);top:calc(var(--y)*1px + 1.5px);width:calc(var(--w)*1px - 3px);height:calc(var(--h)*1px - 3px);border-radius:9px;background-color:oklch(from var(--accent) calc(.445 + var(--v)*.1) calc(.082 + var(--v)*.02) calc(196 + var(--v)*22));transition:background-color .5s var(--d),translate .4s var(--spring),box-shadow .12s;
   box-shadow:inset 0 1.5px 1px rgb(255 255 255/.62),inset 1.5px 0 1px -.5px rgb(255 255 255/.24),inset 0 -3px 4px rgb(0 0 0/.34),inset 0 0 20px rgb(0 0 0/.2),0 1px 1.5px rgb(0 0 0/.5)}
-.c-btn-ceramic .tile::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(150px 96px at calc((var(--mx) - var(--x))*1px + var(--tx)*22px) calc((var(--my) - var(--y))*1px + var(--ty)*16px),rgb(255 255 255/.8),rgb(255 255 255/.3) 22%,#0000 72%),linear-gradient(calc(160deg + var(--tx)*40deg),rgb(255 255 255/.22),#0000 42%,rgb(0 0 0/.16))}
-.c-btn-ceramic.warm .tile{background-color:oklch(from var(--accent) calc(.535 + var(--v)*.05) .138 calc(46 + var(--v)*8))}
+.c-btn-ceramic .tile::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(270px 170px at calc((var(--mx) - var(--x))*1px + var(--tx)*22px) calc((var(--my) - var(--y))*1px + var(--ty)*16px),rgb(255 255 255/.95),rgb(255 255 255/.4) 20%,rgb(255 255 255/.1) 48%,#0000 78%),linear-gradient(calc(160deg + var(--tx)*40deg),rgb(255 255 255/.22),#0000 42%,rgb(0 0 0/.16))}
+.c-btn-ceramic.warm .tile{background-color:oklch(from var(--accent) calc(.55 + var(--v)*.09) .142 calc(46 + var(--v)*14))}
 .c-btn-ceramic .words{padding:clamp(16px,2.4cqi,26px);display:flex;flex-direction:column;justify-content:space-between}
 .c-btn-ceramic .words::before,.c-btn-ceramic .go::before{opacity:.42}
 .c-btn-ceramic .words>*,.c-btn-ceramic .go>*{position:relative}
 .c-btn-ceramic h2{--h:clamp(2rem,5.2cqi,3.5rem);margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,6.4cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 1px 8px rgb(0 0 0/.3)}
-.c-btn-ceramic p{margin:0;font-weight:600;font-size:1.0625rem;text-shadow:0 1px 8px rgb(0 0 0/.4)}
+.c-btn-ceramic p{margin:0;font-weight:600;font-size:clamp(1.0625rem,2.4cqi,1.375rem);text-shadow:0 1px 8px rgb(0 0 0/.4)}
 .c-btn-ceramic .go{display:grid;place-content:center;justify-items:center;gap:8px;translate:0 -3px;text-shadow:0 1px 8px rgb(0 0 0/.35);box-shadow:inset 0 2px 1.5px rgb(255 255 255/.75),inset 2px 0 1px -.5px rgb(255 255 255/.3),inset 0 -5px 7px rgb(0 0 0/.36),inset 0 0 30px rgb(0 0 0/.18),0 4px 4px rgb(0 0 0/.5),0 10px 16px rgb(0 0 0/.32)}
 .c-btn-ceramic .go:active{translate:0 1px;transition-duration:.5s,.09s,.09s;box-shadow:inset 0 5px 9px rgb(0 0 0/.42),inset 0 0 30px rgb(0 0 0/.24),0 0 0 rgb(0 0 0/.4),0 0 0 rgb(0 0 0/.3)}
 .c-btn-ceramic .go:focus-visible{outline:3px solid #fff;outline-offset:-10px}
-.c-btn-ceramic .go b{font:var(--display-weight) clamp(3.5rem,9cqi,5.25rem)/.9 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;translate:.12em 0}
-.c-btn-ceramic .go span{font-weight:600;font-size:1.0625rem}
+.c-btn-ceramic .go b{font:var(--display-weight) clamp(4rem,12cqi,6.5rem)/.9 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;translate:.12em 0}
+.c-btn-ceramic .go span{font-weight:600;font-size:1.25rem;letter-spacing:-.015em}
 @media (forced-colors:active){.c-btn-ceramic .go{border:3px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-btn-ceramic *,.c-btn-ceramic ::before,.c-btn-ceramic ::after{transition:none!important;animation:none!important}}
 </style>
@@ -38,12 +38,13 @@ for (const s of document.querySelectorAll('.c-btn-ceramic')) {
   s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
   const $ = (q) => s.querySelector(q), b = $('.go'), words = $('.words'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let deg = 16, count, far = 1;
   const rnd = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+  let moved = false;
   const lay = () => {
-    const W = s.clientWidth, H = s.clientHeight, cols = Math.max(4, Math.round(W / 113)), a = W / cols, rows = Math.max(4, Math.round(H / a)), h = H / rows, small = cols < 7, go = small ? [1, rows - 2, 2, 2] : [cols - 3, 1, 2, 2], say = small ? [0, 0, cols, rows > 4 ? 2 : 1] : [1, 1, cols - 5, 2], taken = (c, r) => [go, say].some(([x, y, w, k]) => c >= x && c < x + w && r >= y && r < y + k), mid = [(go[0] + 1) * a, (go[1] + 1) * h]; far = 0;
+    const W = s.clientWidth, H = s.clientHeight; if (!moved) { s.style.setProperty('--mx', (W * .8).toFixed(0)); s.style.setProperty('--my', (H * .36).toFixed(0)); } const cols = Math.max(4, Math.round(W / 113)), a = W / cols, rows = Math.max(4, Math.round(H / a)), h = H / rows, small = cols < 7, go = small ? [1, rows - 2, 2, 2] : [cols - 3, 1, 2, 2], say = small ? [0, 0, cols, rows > 4 ? 2 : 1] : [1, 1, cols - 5, 2], taken = (c, r) => [go, say].some(([x, y, w, k]) => c >= x && c < x + w && r >= y && r < y + k), mid = [(go[0] + 1) * a, (go[1] + 1) * h]; far = 0;
     const put = (e, [c, r, w, k], n) => { const x = c * a, y = r * h, d = Math.hypot(x + w * a / 2 - mid[0], y + k * h / 2 - mid[1]) / 900; far = Math.max(far, d); e.style.cssText = `--x:${x.toFixed(1)};--y:${y.toFixed(1)};--w:${(w * a).toFixed(1)};--h:${(k * h).toFixed(1)};--v:${(rnd(n) - .5).toFixed(2)};--tx:${(rnd(n + 50) * 2 - 1).toFixed(2)};--ty:${(rnd(n + 90) * 2 - 1).toFixed(2)};--d:${calm ? 0 : d.toFixed(2)}s`; };
     const list = []; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (!taken(c, r)) list.push([c, r, 1, 1]); $('.field').innerHTML = '<i class="tile"></i>'.repeat(list.length); [...$('.field').children].forEach((e, i) => put(e, list[i], i)); put(b, go, 200); put(words, say, 300);
   };
-  s.addEventListener('pointermove', (e) => { const r = s.getBoundingClientRect(); s.style.setProperty('--mx', (e.clientX - r.left).toFixed(0)); s.style.setProperty('--my', (e.clientY - r.top - 30).toFixed(0)); });
+  s.addEventListener('pointermove', (e) => { moved = true; const r = s.getBoundingClientRect(); s.style.setProperty('--mx', (e.clientX - r.left).toFixed(0)); s.style.setProperty('--my', (e.clientY - r.top - 30).toFixed(0)); });
   b.onclick = () => {
     const warm = s.classList.toggle('warm'), to = warm ? 23 : 16, say = $('p'); b.ariaPressed = String(warm); $('.go span').textContent = warm ? 'Let it cool' : 'Warm it'; say.textContent = warm ? 'Warming, from the tile outward.' : 'Cooling down again.'; clearInterval(count);
     count = setInterval(() => { deg += Math.sign(to - deg); $('.go b').textContent = `${deg}°`; if (deg === to) { clearInterval(count); say.textContent = warm ? 'Twenty-three degrees, all the way to the door.' : 'The bathroom is cold.'; } }, calm ? 1 : (far * 1000 + 300) / 7);

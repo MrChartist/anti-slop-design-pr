@@ -5,7 +5,7 @@ use: changing the colour of a whole page or card: a theme, a cover, a team, a se
 not: small changes of state, or a switch people press many times an hour
 motion: the ink runs out from the finger, fast and then slower, along the fibres of the paper, 1.4 seconds; the words change colour exactly where it has reached them. Press again on the way and the next ink starts on top while the first still runs
 keys: Tab to the five dishes, Enter pours one out from where it stands
-scene: a sheet printed in one ink, a tide that runs off its edges, and five porcelain dishes; colours of your own go into the list in the script
+scene: a sheet printed in one ink, a tide that runs off its edges with the photograph sea-1.webp printed into it, and five porcelain dishes; colours of your own go into the list in the script
 -->
 <style>
 .c-move-ink-spread{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:clamp(36rem,66.6cqi,58rem);border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
@@ -15,8 +15,10 @@ scene: a sheet printed in one ink, a tide that runs off its edges, and five porc
 @media (prefers-reduced-motion:reduce){.c-move-ink-spread *,.c-move-ink-spread ::before,.c-move-ink-spread ::after{transition:none!important;animation:none!important}}
 .c-move-ink-spread{--g:oklch(from var(--accent) .945 .02 92);--i:oklch(from var(--accent) .3 .08 258);background:var(--g);color:var(--i);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .c-move-ink-spread canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+/* The sea itself, printed into the tide in whatever ink lies there */
+.c-move-ink-spread .sea{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;scale:1 -1;filter:grayscale(1) contrast(1.35) brightness(1.02);mix-blend-mode:hard-light;opacity:.66;pointer-events:none;-webkit-mask:linear-gradient(0deg,#000 60%,#0000 84%);mask:linear-gradient(0deg,#000 60%,#0000 84%)}.c-move-ink-spread .wv{position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:hard-light}.c-move-ink-spread:not(.gl) .wv{display:none}
 .c-move-ink-spread .in{position:absolute;inset:clamp(22px,4cqi,40px) clamp(20px,4cqi,44px);display:grid;grid-template-rows:auto 1fr auto;cursor:pointer;user-select:none;-webkit-user-select:none}
-.c-move-ink-spread h2{--h:clamp(2.75rem,8.4cqi,6rem);max-width:9ch;line-height:1}.c-move-ink-spread p{max-width:24ch}
+.c-move-ink-spread h2{--h:clamp(2.75rem,8.8cqi,8rem);max-width:9ch;line-height:1}.c-move-ink-spread p{max-width:24ch;font-size:clamp(1.0625rem,1.75cqi,1.6rem)}
 .c-move-ink-spread .low{grid-row:3;display:flex;justify-content:space-between;align-items:end;gap:20px}
 .c-move-ink-spread.gl :is(h2,p){color:#0000}
 .c-move-ink-spread .set{display:flex;gap:clamp(6px,1.3cqi,18px);margin:0 -4px -4px 0}
@@ -32,7 +34,7 @@ scene: a sheet printed in one ink, a tide that runs off its edges, and five porc
 @media (forced-colors:active){.c-move-ink-spread.gl :is(h2,p){color:CanvasText}.c-move-ink-spread canvas{display:none}}
 </style>
 <section class="c-move-ink-spread" aria-labelledby="move-ink-spread-h">
-  <canvas aria-hidden="true"></canvas>
+  <canvas aria-hidden="true"></canvas><div class="wv" aria-hidden="true"><img class="sea" src="pictures/sea-1.webp" alt=""></div>
   <div class="in"><h2 id="move-ink-spread-h">Which ink for the tide tables?</h2><div class="low"><p role="status">Printed in harbour blue. Press the paper to try the next one.</p><div class="set" role="group" aria-label="Inks"></div></div></div>
 </section>
 <script type="module">
@@ -58,7 +60,7 @@ for (const s of document.querySelectorAll('.c-move-ink-spread')) {
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); s.classList.add('gl'); } catch { gl = null; }
   // The tide and the words are set once in black; the ink decides for every point which two colours meet there. What stands in the water is left out of the print.
   const type = () => { if (!gl) return; text.width = cv.width; text.height = cv.height; tc.setTransform(q, 0, 0, q, 0, 0); const o = s.getBoundingClientRect(), r = document.createRange(), slim = W < 640; tc.fillStyle = '#000';
-    tc.beginPath(); tc.moveTo(0, H); for (let x = 0; x < W + 2; x += 2) { const u = x / W, up = .5 + .5 * Math.cos((u - (slim ? .7 : .57)) / .45 * 6.2832); tc.lineTo(x, H * (slim ? .635 - .115 * up : .74 - (u < .345 ? 0 : .31 * up))); } tc.lineTo(W, H); tc.fill();
+    let line = `M0 ${H}`; tc.beginPath(); tc.moveTo(0, H); for (let x = 0; x < W + 2; x += 2) { const u = x / W, up = .5 + .5 * Math.cos((u - (slim ? .7 : .57)) / .45 * 6.2832); const y = H * (slim ? .635 - .115 * up : .74 - (u < .345 ? 0 : .31 * up)); tc.lineTo(x, y); line += `L${x} ${y.toFixed(1)}`; } tc.lineTo(W, H); tc.fill(); $('.wv').style.clipPath = `path('${line}L${W} ${H}Z')`;
     for (const el of s.querySelectorAll('h2,p')) { const st = getComputedStyle(el), node = el.firstChild; tc.globalCompositeOperation = el === say ? 'destination-out' : 'source-over'; tc.font = `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`; if ('fontStretch' in tc) try { const f = parseFloat(st.fontStretch); tc.fontStretch = f < 70 ? 'extra-condensed' : f < 85 ? 'condensed' : f > 110 ? 'expanded' : 'normal'; } catch { /* as it comes */ } tc.textBaseline = 'alphabetic'; const up = tc.measureText('H').fontBoundingBoxAscent; for (let i = 0; i < node.length; i++) { r.setStart(node, i); r.setEnd(node, i + 1); const b = r.getBoundingClientRect(); if (b.width) tc.fillText(node.data[i], b.left - o.left, b.top - o.top + up); } }
     tc.globalCompositeOperation = 'source-over';
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, text); };

@@ -3,48 +3,44 @@ id: foot-all
 title: Everything, in the order people ask for it
 use: a library, a council, a big shop: hundreds of visitors a day who scroll to the end to find a page
 not: a site with nine pages; the bar at the top already shows them all
-motion: on a phone a group opens to its own height on a spring, 380ms; while you type, what does not match goes away at once
-keys: type in the field to narrow the list, Escape empties it, Enter goes to the first; groups open with Enter on a phone
+motion: the ground takes the colour of the group you choose in 500ms and its pages rise into place; while you type, what does not match goes away at once
+keys: the groups are tabs, arrows walk through them; type in the field to search all of them, Escape empties it, Enter goes to the first
 -->
 <style>
-.c-fall{container-type:inline-size;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:radial-gradient(70% 60% at 50% 0,var(--surface),#0000),linear-gradient(color-mix(in oklab,var(--surface),var(--accent) 8%),color-mix(in oklab,var(--surface),var(--accent) 26%));color:var(--ink);font-family:var(--font-body)}
-.c-fall .w{display:grid;gap:clamp(28px,4.6cqi,56px);padding:clamp(28px,5cqi,60px) clamp(16px,4.4cqi,48px) clamp(28px,4.4cqi,48px)}
-.c-fall .find{display:grid;justify-items:center;text-align:center}.c-fall .find label{font:var(--display-weight) clamp(2.3rem,6.4cqi,4.4rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
-.c-fall .box{position:relative;display:block;width:min(36rem,100%);margin-top:clamp(20px,3cqi,32px)}.c-fall .box svg{position:absolute;left:24px;top:50%;width:24px;translate:0 -50%;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;pointer-events:none}
-.c-fall .find input{width:100%;height:66px;padding:0 24px 0 60px;border:0;border-radius:min(var(--radius-control),99px);background:color-mix(in oklab,var(--well),var(--surface) 34%);box-shadow:var(--well-edge);color:var(--ink);font:500 1.1875rem var(--font-body);appearance:none}.c-fall input::placeholder{color:var(--muted);opacity:1}.c-fall input::-webkit-search-cancel-button{appearance:none}
-.c-fall .find p{margin:12px 0 0;font-weight:500;color:var(--muted)}
-.c-fall .g{display:grid;gap:6px}.c-fall h3{margin:0;font:inherit}
-.c-fall h3 button{display:flex;align-items:center;width:100%;min-height:60px;padding:0 8px 0 20px;border:0;background:none;color:inherit;font:var(--display-weight) 1.25rem/1.2 var(--font-display);letter-spacing:var(--display-tracking);text-align:left;overflow-wrap:anywhere;cursor:pointer}
-.c-fall h3 button::after{content:"";margin:0 16px 4px auto;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;transition:rotate .38s var(--spring)}.c-fall h3 [aria-expanded=true]::after{rotate:225deg;margin-bottom:-4px}
-.c-fall section{border-radius:var(--r-m);corner-shape:var(--corner);background:color-mix(in oklab,var(--surface),#0000 38%);box-shadow:var(--plate-edge)}
-.c-fall .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s var(--spring)}.c-fall .fold ul{min-height:0;overflow:clip;visibility:hidden;transition:visibility .24s}.c-fall .open .fold{grid-template-rows:1fr}.c-fall .open .fold ul{visibility:visible}
-.c-fall ul{list-style:none;margin:0;padding:0 20px}.c-fall li:last-child{padding-bottom:14px}.c-fall li a{display:inline-flex;align-items:center;min-height:44px;white-space:pre-wrap;color:var(--ink);font-weight:500;text-decoration:none;text-underline-offset:.3em}.c-fall mark{border-radius:5px;background:color-mix(in oklab,var(--accent) 26%,#0000);color:inherit;box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 26%,#0000)}
-.c-fall :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}.c-fall .find input:focus-visible{border-radius:min(var(--radius-control),99px)}.c-fall .find p:empty{display:none}.c-fall [hidden]{display:none!important}@media (hover:hover){.c-fall li a:hover{color:var(--ink);text-decoration:underline}}
-@container (min-width:44rem){
-  .c-fall .w{align-content:space-between;min-height:clamp(38rem,66.7cqi,50rem)}.c-fall .g{gap:clamp(8px,1.5cqi,20px)}.c-fall section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5.2fr);align-items:baseline;column-gap:clamp(16px,2.4cqi,32px);background:none;box-shadow:none}.c-fall h3 button{pointer-events:none;min-height:0;padding:0;font-size:clamp(1.125rem,1.85cqi,1.5rem)}.c-fall h3 button::after{display:none}.c-fall .fold{grid-template-rows:1fr}.c-fall .fold ul{visibility:visible;overflow:visible;padding:0;display:flex;flex-wrap:wrap;gap:0 clamp(18px,2.4cqi,34px)}.c-fall .fold li,.c-fall .fold li:last-child{padding:0}.c-fall li a{min-height:36px;font-size:clamp(1.0625rem,1.7cqi,1.375rem);color:color-mix(in oklab,var(--ink) 94%,var(--surface))}
-}
-@media (pointer:coarse){.c-fall li a{min-height:44px!important}}
-@media (prefers-reduced-motion:reduce){.c-fall .fold,.c-fall .fold ul,.c-fall h3 button::after{transition:none}}
+.c-fall{--h:305;--bg:oklch(from var(--accent) .47 .17 var(--h));--pale:oklch(from var(--accent) .93 .06 var(--h));container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:var(--bg);color:#fff;font-family:var(--font-body);transition:background-color .5s}
+.c-fall::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 90% at 12% 0,rgb(255 255 255/.2),#0000),linear-gradient(120deg,#0000 40%,rgb(0 0 0/.3))}
+.c-fall .w{display:grid;gap:clamp(22px,3.4cqi,64px);align-content:space-between;min-height:clamp(38rem,66.7cqi,76rem);box-sizing:border-box;padding:clamp(24px,3.6cqi,66px) clamp(18px,4cqi,72px)}
+.c-fall .find{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 18px;padding-bottom:clamp(8px,1vw,14px);border-bottom:3px solid rgb(255 255 255/.55)}.c-fall .find:focus-within{border-color:#fff}
+.c-fall .find svg{width:clamp(28px,3.2cqi,56px);fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round}.c-fall .find label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-fall input{width:100%;min-width:0;height:clamp(3.6rem,6.4cqi,7rem);padding:0;border:0;background:none;color:#fff;font:var(--display-weight) clamp(1.6rem,3.8cqi,4.2rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);outline:0;appearance:none}.c-fall input::placeholder{color:rgb(255 255 255/.86);opacity:1}.c-fall input::-webkit-search-cancel-button{appearance:none}
+.c-fall .find p{margin:0;font-weight:600;font-size:clamp(1.0625rem,1.6cqi,1.6rem)}.c-fall .find p:empty{display:none}
+.c-fall .two{display:grid;gap:clamp(18px,4cqi,72px)}
+.c-fall [role=tablist]{display:grid;justify-items:start}
+.c-fall [role=tab]{all:unset;cursor:pointer;font:var(--display-weight) clamp(2.5rem,7.7cqi,8.6rem)/1.08 var(--font-display);letter-spacing:-.052em;font-stretch:var(--display-stretch);opacity:.62;transition:opacity .3s,translate .5s var(--spring);-webkit-tap-highlight-color:transparent}.c-fall [role=tab][aria-selected=true]{opacity:1;translate:.06em 0}
+@media (hover:hover){.c-fall [role=tab]:hover{opacity:1}}.c-fall .all [role=tab]{opacity:.5}
+.c-fall ul{list-style:none;margin:0;padding:0}.c-fall li{animation:c-fall-in .5s var(--spring) backwards;animation-delay:calc(var(--i)*32ms)}@keyframes c-fall-in{from{opacity:0;translate:0 22px}}
+.c-fall li a{display:flex;align-items:center;min-height:clamp(3.1rem,8.32cqi,9.3rem);color:#fff;font-size:clamp(1.3rem,3.5cqi,3.9rem);font-weight:600;line-height:1.15;letter-spacing:-.022em;text-decoration:none;white-space:pre-wrap;border-top:1px solid rgb(255 255 255/.32)}.c-fall li:first-child a{border-top:0}
+.c-fall li a::after{content:"";flex:none;width:.42em;height:.42em;margin:0 .3em 0 auto;border:solid;border-width:.11em .11em 0 0;rotate:45deg;transition:translate .3s var(--spring)}@media (hover:hover){.c-fall li a:hover::after{translate:.2em 0}}
+.c-fall mark{background:none;color:inherit;text-decoration:underline;text-decoration-thickness:.1em;text-underline-offset:.16em}
+.c-fall :is(a,[role=tab]):focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:12px}
+@container (min-width:44rem){.c-fall .two{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);min-height:clamp(28rem,51cqi,57rem)}}
+@container (max-width:44rem){.c-fall .find{grid-template-columns:auto minmax(0,1fr)}.c-fall .find p{grid-column:1/-1;padding-top:8px}.c-fall [role=tablist]{display:flex;flex-wrap:wrap;gap:4px 20px}.c-fall ul{min-height:19rem;align-self:start}}
+@media (prefers-reduced-motion:reduce){.c-fall,.c-fall *{transition:none!important;animation:none!important}}
 </style>
-<footer class="c-fall"><div class="w">
-  <div class="find"><label for="foot-all-q">What are you after?</label><span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/></svg><input id="foot-all-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="fines, a quiet room, my card"></span><p role="status"></p></div>
-  <nav class="g" aria-label="All pages"></nav>
+<footer class="c-fall" aria-label="Foot of the page"><div class="w">
+  <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.5"/><path d="M15.500 15.500l5 5"/></svg><label>What are you after?</label><input type="search" autocomplete="off" enterkeyhint="search" placeholder="What are you after?"><p role="status"></p></div>
+  <div class="two"><div role="tablist" aria-label="All pages" aria-orientation="vertical"></div><ul role="tabpanel"></ul></div>
 </div></footer>
 <script type="module" async>
-/* Most asked first, in the words people use at the desk. */
-const PAGES = [['Borrow', ['Is it in?', 'Keep it longer', 'Book not on the shelf', 'Join the library', 'I lost my card', 'Borrow without coming in']], ['Come in', ['Open today?', 'Which branch is nearest', 'Print and scan', 'A quiet room for an hour', 'Toilets, ramps, parking']], ['For children', ['Story time', 'Help with homework', 'First card, no fines', 'Holiday reading']], ['Learn', ['One to one with a computer', 'English conversation', 'Look for work', 'Trace your family', 'Old newspapers']], ['Money', ['Fines and how to stop them', 'Prices for printing', 'Hire the hall']], ['About us', ['Work here', 'Give us your books', 'What we keep about you', 'Tell us what went wrong']]];
-for (const r of document.querySelectorAll('.c-fall')) {
-  const g = r.querySelector('.g'), q = r.querySelector('input'), say = r.querySelector('[role=status]'), safe = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`), slug = (s) => s.toLowerCase().replace(/[^a-z]+/g, '-');
-  g.innerHTML = PAGES.map(([t, l], i) => `<section><h3><button type="button" aria-expanded="false" aria-controls="foot-all-${i}">${t}</button></h3><div class="fold"><ul id="foot-all-${i}">${l.map((x) => `<li><a href="#/${slug(x)}">${safe(x)}</a></li>`).join('')}</ul></div></section>`).join('');
-  const groups = [...g.children], open = (s, on) => { s.classList.toggle('open', on); s.querySelector('button').setAttribute('aria-expanded', on || wide); }; let wide = false;
-  g.addEventListener('click', (e) => { const b = e.target.closest('h3 button'); if (b) open(b.closest('section'), !b.closest('section').classList.contains('open')); });
-  /* On a wide page every group stands open, and its title is not a control. */
-  new ResizeObserver(() => { const now = getComputedStyle(g).gridTemplateColumns.includes(' '); if (now === wide && r.dataset.set) return; r.dataset.set = 1; wide = now; for (const s of groups) { const b = s.querySelector('button'); b.tabIndex = wide ? -1 : 0; open(s, s.classList.contains('open')); } }).observe(r);
-  const find = () => {
-    const t = q.value.trim().toLowerCase(); let n = 0;
-    for (const s of groups) { let some = 0; for (const a of s.querySelectorAll('a')) { const x = a.textContent, i = t ? x.toLowerCase().indexOf(t) : 0, hit = i >= 0; a.parentElement.hidden = !hit; some += hit; a.innerHTML = t && hit ? `${safe(x.slice(0, i))}<mark>${safe(x.slice(i, i + t.length))}</mark>${safe(x.slice(i + t.length))}` : safe(x); } s.hidden = !some; open(s, !!t && !!some); n += some; }
-    say.textContent = !t ? '' : n ? `${n} ${n === 1 ? 'page' : 'pages'}` : 'Nothing by that name. Ask us: 01632 960 140, until six.';
-  };
-  q.oninput = find; q.onkeydown = (e) => { if (e.key === 'Escape' && q.value) { q.value = ''; find(); } if (e.key === 'Enter') { const a = g.querySelector('section:not([hidden]) li:not([hidden]) a'); if (q.value.trim() && a) a.click(); } };
+/* Most asked first, in the words people use at the desk; the number is the hue of the ground. */
+const PAGES = [['Borrow', 305, ['Is it in?', 'Keep it longer', 'Join the library', 'I lost my card', 'Borrow from home']], ['Come in', 262, ['Open today?', 'The nearest branch', 'Print and scan', 'A quiet room', 'Ramps and parking']], ['Children', 145, ['Story time', 'Help with homework', 'A first card', 'Holiday reading']], ['Learn', 28, ['One to one, a computer', 'English conversation', 'Look for work', 'Trace your family', 'Old newspapers']], ['Money', 345, ['Fines, and no fines', 'Prices for printing', 'Hire the hall']], ['About us', 200, ['Work here', 'Give us your books', 'What we keep', 'What went wrong?']]];
+for (const [no, r] of [...document.querySelectorAll('.c-fall')].entries()) {
+  const $ = (q) => r.querySelector(q), q = $('input'), ul = $('ul'), two = $('.two'), say = $('[role=status]'), safe = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`), slug = (s) => s.toLowerCase().replace(/[^a-z]+/g, '-'); let at = 0;
+  q.id = `foot-all-q-${no}`; $('label').htmlFor = q.id; ul.id = `foot-all-l-${no}`; $('[role=tablist]').innerHTML = PAGES.map(([t], i) => `<button type="button" role="tab" id="foot-all-t-${no}-${i}" aria-controls="${ul.id}">${t}</button>`).join(''); const tabs = [...r.querySelectorAll('[role=tab]')];
+  const list = (l, t = '') => { ul.innerHTML = l.map((x, n) => { const i = t ? x.toLowerCase().indexOf(t) : -1; return `<li style="--i:${n}"><a href="#/${slug(x)}">${i < 0 ? safe(x) : `<span>${safe(x.slice(0, i))}<mark>${safe(x.slice(i, i + t.length))}</mark>${safe(x.slice(i + t.length))}</span>`}</a></li>`; }).join(''); };
+  const show = (i) => { at = i; two.classList.remove('all'); say.textContent = ''; r.style.setProperty('--h', PAGES[i][1]); tabs.forEach((b, k) => { b.ariaSelected = String(k === i); b.tabIndex = k === i ? 0 : -1; }); ul.setAttribute('aria-labelledby', tabs[i].id); list(PAGES[i][2]); };
+  tabs.forEach((b, i) => { b.onclick = () => { q.value = ''; show(i); }; b.onkeydown = (e) => { const n = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i + 5, ArrowLeft: i + 5, Home: 0, End: 5 }[e.key]; if (n === undefined) return; e.preventDefault(); q.value = ''; show(n % 6); tabs[n % 6].focus(); }; });
+  const find = () => { const t = q.value.trim().toLowerCase(); if (!t) return show(at); const l = PAGES.flatMap((p) => p[2]).filter((x) => x.toLowerCase().includes(t)); two.classList.add('all'); list(l.slice(0, 6), t); say.textContent = l.length ? `${l.length} ${l.length === 1 ? 'page' : 'pages'}` : 'Not here. Ask us: 01632 960 140'; };
+  q.oninput = find; q.onkeydown = (e) => { if (e.key === 'Escape' && q.value) { q.value = ''; find(); } if (e.key === 'Enter' && q.value.trim()) ul.querySelector('a')?.click(); }; show(0);
 }
 </script>

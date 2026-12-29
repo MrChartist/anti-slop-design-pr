@@ -3,30 +3,30 @@ id: form-address
 title: An address found as you type, or written by hand
 use: delivery, a visit, anywhere a parcel or a person has to arrive
 not: a city or a country alone; ask that with one field
-motion: the suggestions grow from the field, 200ms; the address writes itself large as you go
+motion: the suggestions grow from the field, 200ms; the address writes itself large on the sheet as you go
 picture: a cobbled street of brick houses, the whole ground
 keys: arrows move through suggestions, Enter picks, Escape closes; one button swaps to typing each line
 -->
 <style>
 .c-form-address{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow-wrap:break-word;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--surface);font-family:var(--font-body);line-height:1.45}
 .c-form-address *{box-sizing:border-box;min-width:0}.c-form-address [hidden]{display:none!important}
-.c-form-address :is(button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-form-address :is(button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .c-form-address svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .c-form-address button{font:inherit;font-weight:600;letter-spacing:-.01em;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .c-form-address .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .c-form-address h2{margin:0;font:var(--display-weight) var(--h)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-form-address{color:#fff;background:#000}
-.c-form-address .bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.c-form-address::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgb(24 8 4/.66),rgb(24 8 4/.42) 40%,rgb(24 8 4/.5) 58%,rgb(24 8 4/.88))}
-.c-form-address .in{display:grid;grid-template-rows:auto 1fr auto auto;min-height:clamp(41rem,66.7cqi,74rem);padding:clamp(22px,4.4cqi,72px)}
-.c-form-address h2{--h:clamp(3rem,10cqi,9rem);max-width:10ch;letter-spacing:-.05em}
-.c-form-address address{align-self:end;margin:28px 0 clamp(16px,2cqi,28px);font:var(--display-weight) clamp(1.6rem,3.5cqi,3.2rem)/1.16 var(--font-display);letter-spacing:-.03em;text-shadow:0 2px 22px rgb(0 0 0/.5)}
+.c-form-address{background:#e9e4de}
+.c-form-address .bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+/* A sheet of frost at the foot of the street: it is the label that will go on the box. */
+.c-form-address .in{display:grid;grid-template-rows:auto 1fr auto auto;min-height:33rem;margin:16rem 10px 10px;padding:clamp(20px,3.4cqi,52px);border-radius:calc(var(--r-l) - 10px);corner-shape:var(--corner);background:linear-gradient(color-mix(in oklab,var(--surface) 44%,#0000) 0 0),var(--frost);box-shadow:var(--frost-edge),0 40px 70px -30px rgb(40 10 0/.6);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+.c-form-address h2{--h:clamp(2.6rem,5.6cqi,5.6rem);line-height:.94;letter-spacing:-.05em}
+.c-form-address address{align-self:end;margin:28px 0 clamp(16px,2cqi,28px);font:var(--display-weight) clamp(1.7rem,3.5cqi,3.4rem)/1.1 var(--font-display);letter-spacing:-.035em;text-wrap:balance}
 .c-form-address address:empty::before{content:"Seed potatoes, one small box."}
-.c-form-address .l{display:block;margin:0 0 8px 4px;font-weight:600;text-shadow:0 1px 12px rgb(0 0 0/.7)}
-.c-form-address .well{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 20px;border-radius:min(var(--radius-control),99px);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
-.c-form-address .well:focus-within{outline:3px solid #fff;outline-offset:3px}
+.c-form-address .l{display:block;margin:0 0 8px 4px;font-weight:600;font-size:1.0625rem}
+.c-form-address .well{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 20px;border-radius:min(var(--radius-control),99px);color:var(--ink);background:var(--well);box-shadow:var(--well-edge)}
+.c-form-address .well:focus-within{outline:3px solid var(--ink);outline-offset:3px}
 .c-form-address .well input{flex:1;width:100%;min-height:56px;margin:0;padding:0;border:0;background:none;color:inherit;font:500 1.125rem var(--font-body);outline:0!important}
-.c-form-address .well ::placeholder{color:rgb(255 255 255/.9);opacity:1}
+.c-form-address .well ::placeholder{color:color-mix(in oklab,var(--ink) 80%,#0000);opacity:1}
 .c-form-address .dock{display:grid;gap:12px;align-items:end}
 .c-form-address .find{position:relative}
 .c-form-address ul{position:absolute;z-index:3;left:0;right:0;bottom:calc(100% - 22px);list-style:none;margin:0;padding:8px;color:var(--ink);border-radius:var(--r-m);corner-shape:var(--corner);background:linear-gradient(color-mix(in oklab,var(--surface) 40%,#0000) 0 0),var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);transform-origin:50% 100%;transition:opacity .15s var(--ease-out),scale .2s var(--ease-out)}
@@ -38,10 +38,10 @@ keys: arrows move through suggestions, Enter picks, Escape closes; one button sw
 .c-form-address .none{margin:10px 0 0 4px;font-weight:600}
 .c-form-address .hand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.c-form-address .hand .full{grid-column:1/-1}
 .c-form-address .row{display:flex;flex-wrap:wrap;gap:10px}
-.c-form-address .swap{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 1.5em;border-radius:min(var(--radius-control),99px);transition:scale .35s var(--spring),background-color .18s,color .18s;flex:1 0 auto;min-height:60px;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-form-address .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 1.5em;border-radius:min(var(--radius-control),99px);transition:scale .35s var(--spring),background-color .18s,color .18s;flex:1 0 auto;min-height:60px;font-size:1.0625rem;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.92));box-shadow:inset 0 -2px 4px rgb(0 0 0/.08),0 2px 4px rgb(0 0 0/.16),0 16px 30px -12px rgb(0 0 0/.5)}.c-form-address .row button:active{scale:.97}
+.c-form-address .swap{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 1.5em;border-radius:min(var(--radius-control),99px);transition:scale .35s var(--spring),background-color .18s,color .18s;flex:1 0 auto;min-height:60px;font-size:1.0625rem;color:var(--ink);background:var(--soft);box-shadow:var(--soft-edge)}.c-form-address .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 1.5em;border-radius:min(var(--radius-control),99px);transition:scale .35s var(--spring),background-color .18s,color .18s;flex:1 0 auto;min-height:60px;font-size:1.0625rem;color:var(--shine-ink);background:var(--shine);box-shadow:var(--shine-edge)}.c-form-address .row button:active{scale:.97}
 .c-form-address .err{margin:10px 0 0 4px;min-height:1.45em;font-weight:600}
 @container (max-width:26rem){.c-form-address .hand>div{grid-column:1/-1}}
-@container (min-width:52rem){.c-form-address .dock{grid-template-columns:minmax(0,1fr) auto}.c-form-address .hand{grid-template-columns:1.6fr 1fr 1fr}.c-form-address .hand .full{grid-column:auto}.c-form-address .err{margin-bottom:-14px}}
+@container (min-width:46rem){.c-form-address .in{width:min(47cqi,46rem);min-height:clamp(39.4rem,62.8cqi,62.3rem);margin:clamp(12px,2cqi,30px);border-radius:calc(var(--r-l) - 8px)}.c-form-address .bg{inset:auto auto 0 0;width:128%;max-width:none;height:128%;object-position:50% 78%}}
 @media (forced-colors:active){.c-form-address :is(ul,.well,button){border:1px solid ButtonText}.c-form-address li[aria-selected=true]{background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.c-form-address *,.c-form-address ::before,.c-form-address ::after{transition:none!important;animation:none!important}}
 </style>
@@ -52,7 +52,7 @@ keys: arrows move through suggestions, Enter picks, Escape closes; one button sw
     <div class="dock">
       <div class="find">
         <label class="l" for="form-address-q">Find your address</label>
-        <div class="well"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-5.500-6.500-11a6.500 6.500 0 0 1 13 0c0 5.500-6.500 11-6.500 11Z"/><circle cx="12" cy="10" r="2.500"/></svg><input id="form-address-q" type="text" role="combobox" aria-expanded="false" aria-controls="form-address-l" aria-autocomplete="list" autocomplete="off" placeholder="Start with the street, try Quay"></div>
+        <div class="well"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-5.500-6.500-11a6.500 6.500 0 0 1 13 0c0 5.500-6.500 11-6.500 11Z"/><circle cx="12" cy="10" r="2.500"/></svg><input id="form-address-q" type="text" role="combobox" aria-expanded="false" aria-controls="form-address-l" aria-autocomplete="list" autocomplete="off" placeholder="Street first, try Quay"></div>
         <ul id="form-address-l" role="listbox" aria-label="Addresses" hidden></ul>
         <p class="none" hidden>Not in the list. Type it by hand.</p>
       </div>

@@ -11,17 +11,17 @@ picture: five pieces with their backgrounds cut away, from the Metropolitan Muse
 .c-move-pendulum-tabs{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:clamp(36rem,66.6cqi,56rem);border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
 .c-move-pendulum-tabs *{box-sizing:border-box}.c-move-pendulum-tabs [hidden]{display:none!important}
 .c-move-pendulum-tabs h2{margin:0;font:var(--display-weight) var(--h,clamp(2.5rem,6cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-move-pendulum-tabs p{margin:0;font-weight:500;font-size:1.0625rem;text-wrap:pretty}
+.c-move-pendulum-tabs p{margin:0;font-weight:500;font-size:clamp(1.0625rem,1.9cqi,1.6rem);text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.c-move-pendulum-tabs *,.c-move-pendulum-tabs ::before,.c-move-pendulum-tabs ::after{transition:none!important;animation:none!important}}
-.c-move-pendulum-tabs{--warm:oklch(from var(--accent) .9 .085 80);color:#fff;background:linear-gradient(oklch(from var(--accent) .33 .075 350),oklch(from var(--accent) .29 .07 348) 69%,oklch(from var(--accent) .19 .045 345) 69%,oklch(from var(--accent) .25 .055 345));touch-action:pan-y}
+.c-move-pendulum-tabs{--warm:oklch(from var(--accent) .9 .085 80);color:#fff;background:linear-gradient(oklch(from var(--accent) .4 .1 356),oklch(from var(--accent) .36 .095 352) 69%,oklch(from var(--accent) .24 .06 348) 69%,oklch(from var(--accent) .3 .07 348));touch-action:pan-y}
 .c-move-pendulum-tabs .lamp{--c:86px}
 .c-move-pendulum-tabs .glow,.c-move-pendulum-tabs .pool{position:absolute;pointer-events:none;will-change:transform}
 .c-move-pendulum-tabs .glow{z-index:1;left:0;top:0;width:1300px;height:1300px;margin:-650px 0 0 -650px;mix-blend-mode:screen;background:radial-gradient(closest-side,color-mix(in oklab,var(--warm) 70%,#0000),color-mix(in oklab,var(--warm) 34%,#0000) 18%,color-mix(in oklab,var(--warm) 12%,#0000) 46%,#0000)}
 .c-move-pendulum-tabs .pool{z-index:1;left:0;top:69%;width:560px;height:150px;margin:-34px 0 0 -280px;border-radius:50%;mix-blend-mode:screen;background:radial-gradient(closest-side,color-mix(in oklab,var(--warm) 74%,#0000),color-mix(in oklab,var(--warm) 26%,#0000) 55%,#0000)}
-.c-move-pendulum-tabs .row{--t:clamp(118px,26cqi,330px);position:absolute;z-index:2;inset:0 clamp(12px,5cqi,64px) auto;height:calc(69% + 14px);display:flex;justify-content:space-between;align-items:end}
+.c-move-pendulum-tabs .row{--t:clamp(118px,31cqi,420px);position:absolute;z-index:2;inset:0 clamp(12px,3.6cqi,48px) auto;height:calc(69% + 14px);display:flex;justify-content:space-between;align-items:end}
 .c-move-pendulum-tabs .thing{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:end center;min-width:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .c-move-pendulum-tabs .thing img{grid-area:1/1;display:block;width:auto;height:calc(var(--t)*var(--k));-webkit-user-drag:none}
-.c-move-pendulum-tabs .thing .d{filter:brightness(.52) saturate(.85)}.c-move-pendulum-tabs .thing .l,.c-move-pendulum-tabs .thing .r{filter:brightness(1.12) sepia(.14) saturate(1.1);opacity:0}
+.c-move-pendulum-tabs .thing .d{filter:brightness(.72) saturate(.92)}.c-move-pendulum-tabs .thing .l,.c-move-pendulum-tabs .thing .r{filter:brightness(1.12) sepia(.14) saturate(1.1);opacity:0}
 .c-move-pendulum-tabs .thing .l{-webkit-mask:linear-gradient(97deg,#000 30%,rgb(0 0 0/.28));mask:linear-gradient(97deg,#000 30%,rgb(0 0 0/.28))}.c-move-pendulum-tabs .thing .r{-webkit-mask:linear-gradient(-97deg,#000 30%,rgb(0 0 0/.28));mask:linear-gradient(-97deg,#000 30%,rgb(0 0 0/.28))}
 .c-move-pendulum-tabs .thing::before{content:"";grid-area:1/1;width:108%;height:20px;margin-bottom:-9px;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.9),rgb(0 0 0/.5) 60%,#0000);transform:translateX(var(--sx,0px)) scaleX(var(--ss,1))}
 .c-move-pendulum-tabs .thing:focus-visible{outline:3px solid #fff;outline-offset:8px;border-radius:12px}

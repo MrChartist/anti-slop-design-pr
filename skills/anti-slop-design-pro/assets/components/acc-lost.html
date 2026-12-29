@@ -9,22 +9,22 @@ picture: a night with a light in it; dark enough by itself that white words need
 -->
 <style>
 .c-acc-lost{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;display:grid;justify-items:center;align-content:center;gap:var(--space-4);min-height:clamp(43rem,66.6cqi,58rem);padding:clamp(24px,7cqi,64px) clamp(14px,4cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;text-align:center}
-.c-acc-lost .bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
-.c-acc-lost::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(40rem 34rem at 50% 56%,rgb(0 0 0/.5),#0000),linear-gradient(rgb(0 0 0/.12),rgb(0 0 0/.3))}
+.c-acc-lost .bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;filter:brightness(1.2) saturate(1.15)}
+.c-acc-lost::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(40rem 34rem at 50% 56%,rgb(6 8 30/.42),#0000),linear-gradient(rgb(0 0 0/.06),rgb(0 0 0/.12))}
 .c-acc-lost [hidden]{display:none!important}
 .c-acc-lost .env{position:relative;width:min(26rem,100%)}.c-acc-lost .env i{display:none}
 .c-acc-lost .env .note{display:grid;gap:2px;box-sizing:border-box;width:100%;padding:16px 24px 18px;text-align:left;border-radius:28px;color:#fff;background:rgb(30 34 44/.5);-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.4),inset 0 1px 0 rgb(255 255 255/.4),0 26px 44px -20px rgb(0 0 0/.8);font:600 1.75rem/1.1 var(--font-body);letter-spacing:.1em;font-variant-numeric:tabular-nums;opacity:0;translate:0 -130px;transition:translate .6s var(--spring),opacity .25s}
 .c-acc-lost .env .note::before{content:"Your code, a sample";font:500 1rem/1.3 var(--font-body);letter-spacing:0}
 .c-acc-lost.sent .env .note{translate:0 0;opacity:1}
-.c-acc-lost .step{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:var(--space-3);width:min(44rem,100%);animation:c-acc-lost-in .4s var(--spring) both}@keyframes c-acc-lost-in{from{opacity:0;translate:0 16px}}
-.c-acc-lost h2{margin:0;font:var(--display-weight) clamp(2.6rem,7cqi,5.4rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-acc-lost h2:focus{outline:0}
+.c-acc-lost .step{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:var(--space-3);width:min(60rem,100%);animation:c-acc-lost-in .4s var(--spring) both}@keyframes c-acc-lost-in{from{opacity:0;translate:0 16px}}
+.c-acc-lost h2{margin:0;font:var(--display-weight) clamp(3rem,9.4cqi,8rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-acc-lost h2:focus{outline:0}
 .c-acc-lost p{margin:0;line-height:1.5;text-wrap:balance}
-.c-acc-lost form{display:grid;gap:12px;width:min(26rem,100%)}.c-acc-lost p{font-size:clamp(1.0625rem,1.7cqi,1.25rem)}
+.c-acc-lost form{display:grid;gap:12px;width:min(30rem,100%);margin-top:clamp(8px,1.4cqi,20px)}.c-acc-lost p{font-size:clamp(1.125rem,2cqi,1.6rem)}.c-acc-lost .err{order:3}
 .c-acc-lost label,.c-acc-lost .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.c-acc-lost input{box-sizing:border-box;width:100%;min-width:0;height:56px;padding:0 24px;border:0;border-radius:min(var(--radius-control),99px);background:#fff;color:#000;font:600 1.05rem var(--font-body);box-shadow:inset 0 2px 5px rgb(0 0 0/.22);text-align:center}
+.c-acc-lost input{box-sizing:border-box;width:100%;min-width:0;height:68px;padding:0 28px;border:0;border-radius:min(var(--radius-control),99px);background:#fff;color:#000;font:600 1.25rem var(--font-body);box-shadow:inset 0 2px 5px rgb(0 0 0/.22);text-align:center}
 .c-acc-lost input:focus-visible,.c-acc-lost button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .c-acc-lost .six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,2cqi,10px);margin:0;padding:0;border:0;min-width:0}.c-acc-lost .six input{height:64px;padding:0;border-radius:var(--r-s);corner-shape:var(--corner);font-size:1.6rem}.c-acc-lost .six input[aria-invalid=true]{box-shadow:inset 0 0 0 3px var(--wrong)}
-.c-acc-lost button{font:600 1rem var(--font-body);min-height:52px;padding:0 1.5rem;border:0;border-radius:min(var(--radius-control),99px);background:#fff;color:#000;box-shadow:0 1px 2px rgb(0 0 0/.3),0 14px 24px -12px rgb(0 0 0/.7);cursor:pointer;transition:scale .35s var(--spring)}.c-acc-lost button:active{scale:.97}
+.c-acc-lost button{font:600 1.125rem var(--font-body);min-height:62px;padding:0 1.5rem;border:0;border-radius:min(var(--radius-control),99px);background:#fff;color:#000;box-shadow:0 1px 2px rgb(0 0 0/.3),0 14px 24px -12px rgb(0 0 0/.7);cursor:pointer;transition:scale .35s var(--spring)}.c-acc-lost button:active{scale:.97}
 .c-acc-lost button.quiet{background:rgb(255 255 255/.14);color:#fff;box-shadow:inset 0 0 0 .5px rgb(255 255 255/.4)}
 .c-acc-lost .err{min-height:1.5em;font-weight:600}
 .c-acc-lost small{font-size:1.0625rem}
@@ -32,7 +32,7 @@ picture: a night with a light in it; dark enough by itself that white words need
 @media (forced-colors:active){.c-acc-lost input,.c-acc-lost button{border:1px solid}}
 </style>
 <div class="c-acc-lost">
-  <img class="bg" src="pictures/place-26.webp" alt="Northern lights over a dark lake and a snowy rock">
+  <img class="bg" src="pictures/sky-4.webp" alt="A clear night full of stars, a glow behind the trees">
   <div class="env" aria-hidden="true"><i class="bk"></i><i class="note">482915</i><i class="fr"></i></div>
   <div class="step" data-s="ask"><h2>Forgotten it? That happens.</h2><p>Tell us your email and we send six figures to it.</p>
     <form novalidate><label for="acc-lost-e">Email</label><input id="acc-lost-e" type="email" autocomplete="email" placeholder="name@example.com"><span class="err" role="status"></span><button>Send me a code</button></form></div>

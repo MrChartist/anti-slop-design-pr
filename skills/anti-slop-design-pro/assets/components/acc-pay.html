@@ -7,23 +7,23 @@ motion: the meter fills once, 500ms; the change and leaving panels open where yo
 keys: Tab through, arrows choose a plan, Enter confirms, Escape closes what you opened
 -->
 <style>
-.c-acc-pay{container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--ground);box-shadow:var(--plate-edge);color:var(--ink);padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(25rem,100%),1fr));gap:14px;align-items:stretch}
+.c-acc-pay{container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--ground);box-shadow:var(--plate-edge);color:var(--ink);padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(max(24rem,43%),100%),1fr));gap:14px;align-items:stretch}
 .c-acc-pay [hidden]{display:none!important}
-.c-acc-pay .hero{grid-column:1/-1;position:relative;isolation:isolate;overflow:hidden;min-height:19rem;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,5cqi,40px);border-radius:var(--r-m);corner-shape:var(--corner);color:#fff;background:#000}
-.c-acc-pay .hero>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}.c-acc-pay .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgb(0 0 0/.78),rgb(0 0 0/.34))}
-.c-acc-pay h2{margin:0;font:var(--display-weight) clamp(2.4rem,7cqi,5.6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-acc-pay .hero p{margin:.6rem 0 0;font-weight:500;font-size:1.1875rem;text-shadow:0 1px 12px rgb(0 0 0/.6)}
+.c-acc-pay .hero{grid-column:1/-1;position:relative;isolation:isolate;overflow:hidden;min-height:clamp(18rem,31cqi,32rem);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:28px;align-items:end;padding:clamp(20px,3.6cqi,44px);border-radius:var(--r-m);corner-shape:var(--corner);color:#fff;background:#000}
+.c-acc-pay .hero .now{align-self:end}.c-acc-pay .hero .card{justify-self:end;align-self:center}.c-acc-pay .hero>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;filter:brightness(1.25) saturate(1.2)}.c-acc-pay .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 110% at 10% 90%,rgb(24 20 8/.84) 12%,#0000)}
+.c-acc-pay h2{margin:0;font:var(--display-weight) clamp(2.8rem,7.6cqi,6.6rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-acc-pay .hero p{margin:.6rem 0 0;font-weight:500;font-size:clamp(1.125rem,1.8cqi,1.5rem);text-shadow:0 1px 12px rgb(0 0 0/.6)}
 .c-acc-pay section{padding:clamp(16px,3cqi,26px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
 .c-acc-pay h3{margin:0 0 var(--space-3);font:var(--display-weight) var(--text-3)/1.1 var(--font-display)}
 .c-acc-pay .meter{height:14px;margin:0 0 .5rem;border-radius:7px;background:var(--well);box-shadow:var(--well-edge);overflow:hidden}.c-acc-pay .meter i{display:block;height:100%;width:var(--at);border-radius:7px;background:var(--hot);animation:c-acc-pay-fill .5s var(--ease-out)}@keyframes c-acc-pay-fill{from{clip-path:inset(0 100% 0 0 round 7px)}}
 .c-acc-pay .meter.over i{background:var(--wrong)}
 .c-acc-pay p{margin:0 0 var(--space-3);line-height:1.5}.c-acc-pay p.q{color:var(--muted)}
-.c-acc-pay .card{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.6;max-width:17rem;margin-bottom:var(--space-3);padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,oklch(from var(--accent) .46 c h),oklch(from var(--accent) .18 calc(c*.6) h));color:#fff;box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 22px 30px -18px rgb(0 0 0/.6);font-variant-numeric:tabular-nums}.c-acc-pay .card i{width:40px;height:28px;border-radius:6px;background:linear-gradient(135deg,rgb(255 255 255/.85),rgb(255 255 255/.4))}.c-acc-pay .card b{letter-spacing:.14em;font-size:1.1rem}.c-acc-pay .card small{display:flex;justify-content:space-between}
-.c-acc-pay ul{margin:0;padding:0;list-style:none}.c-acc-pay li{display:flex;align-items:center;gap:1rem;min-height:56px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.c-acc-pay li:last-child{border:0}.c-acc-pay li span:first-child{flex:1}
+.c-acc-pay .card{display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;aspect-ratio:1.586;width:min(23rem,100%);padding:clamp(20px,2.4cqi,28px);border-radius:24px;background:linear-gradient(135deg,oklch(from var(--accent) .46 c h),oklch(from var(--accent) .18 calc(c*.6) h));color:#fff;box-shadow:inset 0 1px 0 rgb(255 255 255/.35),inset 0 0 0 .5px rgb(255 255 255/.3),0 40px 60px -24px rgb(0 0 0/.8);font-size:1.125rem;font-variant-numeric:tabular-nums}.c-acc-pay .card i{width:56px;height:40px;border-radius:9px;background:linear-gradient(135deg,rgb(255 255 255/.85),rgb(255 255 255/.4))}.c-acc-pay .card b{letter-spacing:.12em;font-size:1.75rem}.c-acc-pay .card small{font-size:1.125rem;display:flex;justify-content:space-between}
+.c-acc-pay ul{margin:0;padding:0;list-style:none}.c-acc-pay li{display:flex;align-items:center;gap:1rem;min-height:64px;font-size:1.25rem;font-weight:500;font-variant-numeric:tabular-nums}.c-acc-pay li:last-child{border:0}.c-acc-pay li span:first-child{flex:1}
 .c-acc-pay button{font:600 1rem var(--font-body);min-height:48px;padding:0 1.3rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);cursor:pointer;transition:scale .35s var(--spring)}.c-acc-pay button:active{scale:.96;box-shadow:var(--soft-down)}
 .c-acc-pay :focus-visible,.c-acc-pay input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
 .c-acc-pay li button{min-height:44px;padding:0 1rem;font-size:var(--text-1)}
-.c-acc-pay section:has(.used){display:flex;flex-direction:column}.c-acc-pay .used{font:var(--display-weight) var(--text-4)/1.15 var(--font-display);letter-spacing:var(--display-tracking);text-wrap:balance}.c-acc-pay section:has(.used) .two{margin-top:auto}
+.c-acc-pay section:has(.used){display:flex;flex-direction:column}.c-acc-pay .used{font:var(--display-weight) clamp(1.6rem,3cqi,2.6rem)/1.1 var(--font-display);letter-spacing:var(--display-tracking);text-wrap:balance}.c-acc-pay section:has(.used) .two{margin-top:auto}
 .c-acc-pay .pix{flex:1 1 0;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:8px;min-height:9rem;margin:4px 0 14px}.c-acc-pay .pix img{width:100%;height:0;min-height:100%;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner)}.c-acc-pay .pix img:first-child{grid-row:1/3}
 .c-acc-pay .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:10px}
 .c-acc-pay fieldset{display:grid;gap:8px;margin:var(--space-3) 0;padding:0;border:0;min-width:0}
@@ -33,14 +33,16 @@ keys: Tab through, arrows choose a plan, Enter confirms, Escape closes what you 
 .c-acc-pay output{grid-column:1/-1;min-height:1.5em;text-align:center;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.c-acc-pay .box,.c-acc-pay .meter i{animation:none}.c-acc-pay button{transition:none}}
 @media (forced-colors:active){.c-acc-pay .meter i{background:CanvasText}.c-acc-pay :checked+span{outline:3px solid}}
+
+@container (max-width:44rem){.c-acc-pay .hero::before{background:linear-gradient(rgb(20 18 8/.68),rgb(20 18 8/.68) 48%,#0000 82%)}}
 </style>
 <div class="c-acc-pay">
-  <header class="hero"><img src="pictures/place-4.webp" alt="Fog lying over wooded hills"><h2></h2><p></p></header>
+  <header class="hero"><img src="pictures/place-4.webp" alt="Fog lying over wooded hills"><div class="now"><h2></h2><p></p></div><div class="card" aria-label="Sample card ending 4242"><i></i><b aria-hidden="true">•••• 4242</b><small><span>Sample card</span><span>09/29</span></small></div></header>
   <section aria-label="What you use"><h3>Photo space</h3><div class="meter" role="meter" aria-label="Photo space used" aria-valuemin="0"><i></i></div><p class="used"></p><div class="pix"><img src="pictures/sea-3.webp" alt="" loading="lazy"><img src="pictures/green-4.webp" alt="" loading="lazy"><img src="pictures/city-5.webp" alt="" loading="lazy"></div>
     <div class="two"><button type="button" class="change" aria-expanded="false">Change plan</button><button type="button" class="leave" aria-expanded="false">Cancel plan</button></div>
     <div class="box plans" hidden><fieldset aria-label="Plans"></fieldset><button type="button" class="do"></button></div>
     <div class="box quit" hidden><p></p><div class="two"><button type="button" class="yes">Yes, cancel it</button><button type="button" class="no">Keep my plan</button></div></div></section>
-  <section aria-label="How you pay"><h3>How you pay</h3><div class="card" aria-label="Sample card ending 4242"><i></i><b aria-hidden="true">•••• 4242</b><small><span>Sample card</span><span>09/29</span></small></div>
+  <section aria-label="How you pay"><h3>Receipts</h3>
     <ul></ul></section>
   <output role="status">A sample account: no money moves.</output>
 </div>

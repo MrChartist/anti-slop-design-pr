@@ -5,7 +5,7 @@ use: places people have to choose between: walks, huts, beaches, branches, schoo
 not: finding one's way, or more than five places
 motion: the valley rushes up around the pin and the photograph opens out of it,
 keys: Tab to a pin, Enter dives in, Escape comes back to the same pin
-picture: place-17.webp for the valley, sea-3.webp, place-4.webp and green-1.webp, one for each pin
+picture: island-1.webp for the whole (here an island), water-under.webp, sea-2.webp and green-2.webp, one for each pin
 -->
 <style>
 .c-hero-map-dive{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:clamp(43rem,100svh,60rem);font:550 1.0625rem/1.42 var(--font-body)}
@@ -14,15 +14,15 @@ picture: place-17.webp for the valley, sea-3.webp, place-4.webp and green-1.webp
 .c-hero-map-dive h2{margin:0;font:var(--display-weight) clamp(3.6rem,10.4cqi,9.4rem)/.86 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-map-dive p{margin:0}
 .c-hero-map-dive .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-map-dive .go:active{scale:.96}
 .c-hero-map-dive :focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.c-hero-map-dive{--ink:oklch(from var(--accent) .24 .03 50);color:#fff;background:#2b1d14}
-.c-hero-map-dive .map{position:absolute;inset:0;z-index:-2;transition:transform 1s var(--ease-move)}.c-hero-map-dive .map img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--ox,50%) 50%;filter:saturate(1.16) brightness(1.06) contrast(1.02)}
-.c-hero-map-dive .map::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(14 20 26/.78),rgb(14 20 26/.5) 5rem,#0000 13rem),radial-gradient(90% 74% at 0 108%,rgb(18 9 3/.82),#0000 76%)}
+.c-hero-map-dive{--ink:oklch(from var(--accent) .24 .03 50);color:#fff;background:#05204a}
+.c-hero-map-dive .map{position:absolute;inset:0;z-index:-2;transition:transform 1s var(--ease-move)}.c-hero-map-dive .map img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--ox,50%) 50%;filter:saturate(1.06) brightness(1.08)}@container (min-width:2100px){.c-hero-map-dive .map img{width:2100px;margin:auto;--m:linear-gradient(90deg,#0000,#000 16% 84%,#0000);-webkit-mask:var(--m);mask:var(--m)}}
+.c-hero-map-dive .map::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(2 18 40/.6),#0000 10rem),radial-gradient(96% 62% at 0 112%,rgb(1 12 30/.94),rgb(1 12 30/.6) 56%,#0000)}
 .c-hero-map-dive .photo{position:absolute;inset:0;z-index:-1;overflow:hidden;clip-path:circle(var(--lens) at var(--px) var(--py));transition:clip-path 1s var(--ease-move);--lens:2.4rem}.c-hero-map-dive .photo img{width:100%;height:100%;object-fit:cover;transform:translate(var(--tx),var(--ty)) scale(.2);transform-origin:0 0;transition:transform 1s var(--ease-move)}
 .c-hero-map-dive .photo::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .6s;background:linear-gradient(rgb(0 0 0/.42),#0000 24%),radial-gradient(90% 80% at 6% 104%,rgb(0 0 0/.72),#0000 72%)}.c-hero-map-dive .photo.on{clip-path:circle(150% at var(--px) var(--py));z-index:0}.c-hero-map-dive .photo.on img{transform:none}.c-hero-map-dive .photo.on::after{opacity:1}
 /* A pin is a small round window on a stem; the stem ends on the place itself. */
 .c-hero-map-dive .pin{all:unset;position:absolute;left:var(--px);top:var(--py);width:5rem;height:5rem;margin:-2.5rem;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 4px #fff,inset 0 4px 9px 3px rgb(0 0 0/.42),0 18px 30px -8px rgb(10 5 0/.75);transition:scale .4s var(--spring),opacity .3s}
 .c-hero-map-dive .pin i{position:absolute;left:calc(50% - 1px);top:100%;width:2px;height:var(--stem);background:linear-gradient(#fff,rgb(255 255 255/.7));transform-origin:50% -2.5rem}.c-hero-map-dive .pin i::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;border-radius:50%;translate:-50% 0;background:#fff;box-shadow:0 0 0 5px rgb(255 255 255/.3),0 3px 7px 3px rgb(10 5 0/.5)}
-.c-hero-map-dive .pin b{position:absolute;left:calc(100% - 12px);top:50%;z-index:-1;translate:0 -50%;white-space:nowrap;padding:9px 17px 9px 22px;border-radius:0 99px 99px 0;color:#fff;background:rgb(24 14 8/.5);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),inset 0 0 0 .5px rgb(255 255 255/.24);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);font-weight:650;font-size:1.0625rem}.c-hero-map-dive .pin.flip b{left:auto;right:calc(100% - 12px);padding:9px 22px 9px 17px;border-radius:99px 0 0 99px}
+.c-hero-map-dive .pin b{position:absolute;left:calc(100% - 12px);top:50%;z-index:-1;translate:0 -50%;white-space:nowrap;padding:9px 17px 9px 22px;border-radius:0 99px 99px 0;color:#fff;background:rgb(3 22 44/.5);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),inset 0 0 0 .5px rgb(255 255 255/.24);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);font-weight:650;font-size:1.0625rem}.c-hero-map-dive .pin.flip b{left:auto;right:calc(100% - 12px);padding:9px 22px 9px 17px;border-radius:99px 0 0 99px}
 .c-hero-map-dive .pin::before{content:"";position:absolute;inset:-2px;border-radius:50%;box-shadow:0 0 0 2px #fff;opacity:0;animation:c-hero-map-dive-lit 4.5s calc(var(--n)*1.5s) var(--ease-out) infinite}@keyframes c-hero-map-dive-lit{0%{opacity:.9}34%,to{opacity:0;scale:1.5}}
 .c-hero-map-dive .pin:not([style*="--px"]){visibility:hidden}
 .c-hero-map-dive .pin:focus-visible{outline:3px solid #fff;outline-offset:4px}@media (hover:hover){.c-hero-map-dive .pin:hover{scale:1.06}}
@@ -33,25 +33,25 @@ picture: place-17.webp for the valley, sea-3.webp, place-4.webp and green-1.webp
 @container (max-width:44rem){.c-hero-map-dive h2{font-size:min(17cqi,max(4.6rem,9svh))}.c-hero-map-dive .say{right:20px;bottom:6.2rem}.c-hero-map-dive .acts{left:20px}.c-hero-map-dive .go{flex:1;padding:0 12px}}
 @media (prefers-reduced-motion:reduce){.c-hero-map-dive :is(.map,.photo,.photo img,.photo::after,.pin,.go){transition:none}.c-hero-map-dive .pin::before{animation:none}}
 </style>
-<section class="c-hero-map-dive" aria-label="Off the road">
-  <div class="map" aria-hidden="true"><img src="pictures/place-17.webp" alt=""></div>
-  <header><b>Off the Road</b><nav aria-label="Main"><a href="#/walks">Walks</a><a href="#/maps">Paper maps</a><a href="#/about">Who draws them</a></nav></header>
-  <div class="say"><h2><span>Three ways</span><span>off the road</span></h2><p role="status">Leave the car at the bend. The rest is on foot, and it is worth the wet socks.</p></div>
-  <div class="acts"><button type="button" class="go" hidden>Back to the valley</button><a class="go" href="#/map">Get the map, €9</a></div>
+<section class="c-hero-map-dive" aria-label="The far island">
+  <div class="map" aria-hidden="true"><img src="pictures/island-1.webp" alt=""></div>
+  <header><b>Far Island</b><nav aria-label="Main"><a href="#/boats">Boats</a><a href="#/beds">Beds</a><a href="#/about">Who lives here</a></nav></header>
+  <div class="say"><h2><span>Three ways</span><span>to be away</span></h2><p role="status">You can walk round it before lunch. Most people take four days.</p></div>
+  <div class="acts"><button type="button" class="go" hidden>Back to the island</button><a class="go" href="#/boat">Take the boat, €28</a></div>
 </section>
 <script type="module" async>
-/* name, words, link, picture, its own middle, then where it stands in the photograph of the valley and how high its window hangs: wide, and on a phone */
-const PLACES = [['The straight wood', 'Planted in rows, and never thinned. You can hear the cones.', 'Walk there, 8 km', 'pictures/green-1.webp', [.5, .52], [.12, .43, .2], [.365, .425, .245]], ['The jetty', 'Flat all the way down to the loch. Somebody has left a kettle in the boat shed.', 'Walk there, 5.5 km', 'pictures/sea-3.webp', [.66, .74], [.425, .47, .2], [.445, .475, .125]], ['The shoulder', 'Straight up the grass, then along. Be there before the mist goes.', 'Walk there, 3.2 km', 'pictures/place-4.webp', [.5, .7], [.8, .335, .16], [.57, .4, .155]]];
+/* name, words, link, picture, its own middle, then where it stands in the photograph of the island and how high its window hangs: wide, and on a phone */
+const PLACES = [['The reef edge', 'Let go of the ladder and look down. It is quiet, and very blue.', 'Borrow a mask, €5', 'pictures/water-under.webp', [.5, .5], [.262, .44, .17], [.35, .39, .12]], ['The long sand', 'Two kilometres, and usually nine people. Swim between the flags.', 'Walk there, 1.2 km', 'pictures/sea-2.webp', [.46, .7], [.484, .5, .2], [.462, .505, .13]], ['The green middle', 'Leaves as long as your arm. Ten degrees cooler, even at noon.', 'Walk there, 600 m', 'pictures/green-2.webp', [.5, .5], [.65, .33, .14], [.555, .3, .12]]];
 /* It waits until it has a size, so it may start in a closed tab or window. */
 for (const s of document.querySelectorAll('.c-hero-map-dive')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
-  const $ = (q) => s.querySelector(q), map = $('.map'), h = $('h2'), say = $('.say p'), back = $('.acts button'), link = $('.acts a'), OX = .45, RATIO = 1920 / 1290; let at = -1;
+  const $ = (q) => s.querySelector(q), map = $('.map'), h = $('h2'), say = $('.say p'), back = $('.acts button'), link = $('.acts a'), OX = .45, RATIO = 2100 / 1410; let at = -1;
   map.insertAdjacentHTML('afterend', PLACES.map(([name, , , pic], i) => `<div class="photo"><img src="${pic}" alt=""></div><button type="button" class="pin" style="--n:${i}"><i></i><b>${name}</b></button>`).join(''));
   const pins = [...s.querySelectorAll('.pin')], photos = [...s.querySelectorAll('.photo')], feet = [];
-  /* The valley fills the screen and loses its edges; the pins are set on the photograph, not on the screen. */
-  const set = () => { const W = s.clientWidth, H = s.clientHeight, small = W < 700, w = Math.max(W, H * RATIO), t = Math.max(H, W / RATIO), left = (W - w) * OX, top = (H - t) / 2; s.style.setProperty('--ox', `${OX * 100}%`);
+  /* The island fills the screen and loses its edges, up to the 2100 dots the photograph has; beyond them the sea runs on; the pins are set on the photograph, not on the screen. */
+  const set = () => { const W = s.clientWidth, H = s.clientHeight, small = W < 700, M = Math.min(W, 2100), w = Math.max(M, H * RATIO), t = Math.max(H, M / RATIO), left = (W - M) / 2 + (M - w) * OX, top = (H - t) / 2; s.style.setProperty('--ox', `${OX * 100}%`);
     PLACES.forEach((p, i) => { const [a, b, up] = p[small ? 6 : 5], X = (left + a * w) / W, Y = (top + b * t) / H, y = Math.max(108 / H, Y - up), [m, n] = p[4]; feet[i] = [X, Y]; pins[i].classList.toggle('flip', X > (small ? .6 : .8));
       for (const e of [pins[i], photos[i]]) Object.entries({ px: X, py: y, tx: X - m * .2, ty: y - n * .2 }).forEach(([k, v]) => e.style.setProperty(`--${k}`, `${v * 100}%`)); pins[i].style.setProperty('--stem', `${Math.max(0, (Y - y) * H - 40)}px`); }); };
-  const go = (i, quiet) => { const was = at, one = PLACES[at = i]; s.classList.toggle('in', i >= 0); if (i >= 0) map.style.transformOrigin = feet[i].map((v) => `${v * 100}%`).join(' '); photos.forEach((p, n) => p.classList.toggle('on', n === i)); back.hidden = i < 0; h.innerHTML = i < 0 ? '<span>Three ways</span><span>off the road</span>' : `<span>${one[0]}</span>`; say.textContent = i < 0 ? 'Leave the car at the bend. The rest is on foot, and it is worth the wet socks.' : one[1]; link.textContent = i < 0 ? 'Get the map, €9' : one[2]; if (!quiet) (i < 0 ? pins[was] : back).focus({ preventScroll: true }); };
+  const go = (i, quiet) => { const was = at, one = PLACES[at = i]; s.classList.toggle('in', i >= 0); if (i >= 0) map.style.transformOrigin = feet[i].map((v) => `${v * 100}%`).join(' '); photos.forEach((p, n) => p.classList.toggle('on', n === i)); back.hidden = i < 0; h.innerHTML = i < 0 ? '<span>Three ways</span><span>to be away</span>' : `<span>${one[0]}</span>`; say.textContent = i < 0 ? 'You can walk round it before lunch. Most people take four days.' : one[1]; link.textContent = i < 0 ? 'Take the boat, €28' : one[2]; if (!quiet) (i < 0 ? pins[was] : back).focus({ preventScroll: true }); };
   pins.forEach((p, i) => { p.onclick = () => go(i); }); back.onclick = () => go(-1); s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && at >= 0) go(-1); });
   set(); go(-1, true); new ResizeObserver(set).observe(s);
 })();

@@ -8,7 +8,7 @@ keys: every device is a button that switches it off or, straight after, on again
 picture: what is on four of the screens; the devices stand side by side in their true sizes
 -->
 <style>
-.c-acc-devices-table{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.4;color:var(--ink);background:radial-gradient(70% 60% at 50% 46%,color-mix(in oklab,var(--surface),#fff 60%),#0000),linear-gradient(color-mix(in oklab,var(--surface),var(--ink) 9%),color-mix(in oklab,var(--surface),var(--ink) 2%) 70%,color-mix(in oklab,var(--surface),var(--ink) 11%));box-shadow:var(--plate-edge)}
+.c-acc-devices-table{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.4;color:var(--ink);background:radial-gradient(70% 60% at 50% 46%,oklch(from var(--surface) calc(l + .05) c h),#0000),linear-gradient(color-mix(in oklab,var(--surface),var(--ink) 9%),color-mix(in oklab,var(--surface),var(--ink) 2%) 70%,color-mix(in oklab,var(--surface),var(--ink) 11%));box-shadow:var(--plate-edge)}
 .c-acc-devices-table *{box-sizing:border-box}
 .c-acc-devices-table .in{--u:calc((100cqi - 2*var(--p))/94);--p:clamp(20px,4.4cqi,72px);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,5.4cqi,88px);padding:clamp(28px,4.2cqi,64px) var(--p) clamp(28px,3.8cqi,60px)}
 .c-acc-devices-table header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 32px;align-items:start}
@@ -23,7 +23,7 @@ picture: what is on four of the screens; the devices stand side by side in their
 /* where it touches the table */
 .c-acc-devices-table .bd::before{content:"";position:absolute;z-index:-1;inset:auto -3% -9px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.42),rgb(0 0 0/.16) 55%,#0000);filter:blur(3px)}
 .c-acc-devices-table .cap{display:block;margin-top:clamp(20px,2.4cqi,38px);min-height:4.2em;font-weight:500;font-size:clamp(.9375rem,1.35cqi,1.25rem);line-height:1.35;white-space:nowrap;color:var(--muted)}.c-acc-devices-table .cap b{display:block;font-weight:600;font-size:1.1em;letter-spacing:-.01em;color:var(--ink)}
-.c-acc-devices-table .cap .odd{color:oklch(from var(--ink) calc(.6 + (l - .5)*.5) .17 27);font-weight:600}
+.c-acc-devices-table .cap .odd{color:oklch(from var(--ink) calc(.6 + (l - .5)*.66) .15 27);font-weight:600}
 /* A device from the front: a thin metal rim, black glass, and the picture let into it */
 .c-acc-devices-table .rim{position:absolute;inset:0;border-radius:var(--r);corner-shape:var(--corner);background:#0b0b0d;box-shadow:inset 0 0 0 1.5px var(--m,oklch(from var(--accent) .5 .008 260)),inset 0 0 0 2.5px #000,0 0 0 .5px rgb(0 0 0/.5),0 24px 40px -22px rgb(0 0 0/.5)}
 .c-acc-devices-table .sc{position:absolute;inset:var(--i);border-radius:var(--q);corner-shape:var(--corner);overflow:hidden;color:#fff;text-align:center;font-weight:600}
@@ -45,6 +45,7 @@ picture: what is on four of the screens; the devices stand side by side in their
 .c-acc-devices-table .row{display:grid;grid-template-columns:1fr 1fr;gap:20px 0;align-items:end;justify-items:center}.c-acc-devices-table .d{display:grid;justify-items:center;text-align:center;width:auto}.c-acc-devices-table .lap{grid-column:1/-1}.c-acc-devices-table .lap .bd{margin:0}.c-acc-devices-table .cap{margin-top:16px;min-height:0;font-size:.9375rem}.c-acc-devices-table .d:nth-child(n+4) .cap{min-height:4.05em}}
 @media (forced-colors:active){.c-acc-devices-table .bd{border:2px solid}.c-acc-devices-table .go{border:2px solid}}
 @media (prefers-reduced-motion:reduce){.c-acc-devices-table *,.c-acc-devices-table ::before,.c-acc-devices-table ::after{transition:none!important;animation:none!important}}
+@container (min-width:44rem) and (max-width:52rem){.c-acc-devices-table .d:nth-child(n+3) .cap{white-space:normal}}
 </style>
 <section class="c-acc-devices-table" aria-labelledby="acc-devices-table-h"><div class="in">
   <header><div><h2 id="acc-devices-table-h"></h2><p role="status"></p></div><button class="go" type="button"></button></header>

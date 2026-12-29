@@ -4,7 +4,7 @@ import { components } from '../skills/anti-slop-design-pro/scripts/lib/component
 
 // The part each kind opens with, large and running: whole at a glance, full of life, and worth touching.
 const SHOW = { navbar: 'nav-tint', phonebar: 'nav-tab-lens', moving: 'way-books', dropdowns: 'drop-map-pick', headers: 'head-ticket', waiting: 'empty-nest', filters: 'find-price', forms: 'form-date-moon', messages: 'say-glass-stack', small: 'tiny-tooltip-lens',
-  asks: 'ask-doorbell-row', features: 'feature-explode', cards: 'card-clear', people: 'ppl-portrait-sitting', blocks: 'sec-map-sea', footers: 'foot-two-doors', backgrounds: 'ground-tidepool', clocks: 'clock-city-window', social: 'soc-like', media: 'media-queue-glass',
+  asks: 'ask-doorbell-row', features: 'feature-explode', cards: 'card-clear', people: 'ppl-portrait-sitting', blocks: 'sec-map-sea', footers: 'foot-shelf', backgrounds: 'ground-tidepool', clocks: 'clock-city-window', social: 'soc-like', media: 'media-queue-glass',
   chat: 'chat-voice-orb', data: 'dat-glass-bars', dashboards: 'dash-greenhouse', shop: 'shop-basket-real', accounts: 'acc-avatar-studio', live: 'move-tilt-gloss', pages: 'page-one-thing' };
 
 export const shelves = () => {

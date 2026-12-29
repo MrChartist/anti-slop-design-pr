@@ -1,68 +1,50 @@
 <!--
 id: sec-menu-board
-title: A felt letter board with today’s menu, set anew letter by letter
-use: a short list that changes in the day: a menu, a timetable of classes, what is in the shop
-not: long descriptions, allergens in full, or more than a dozen lines
-motion: old letters drop off and new ones are pressed in, one after the other along the line, all within a second
-keys: lunch and supper are radio buttons; every line is a button that chooses it, a second press lets it go
-scene: a felt board in an oak frame with plastic letters
+title: The menu as plates on the table, and lunch is cleared for supper
+use: a short menu that changes with the hour, four to six dishes, each with a picture from above
+not: a long card with wines and extras, or dishes nobody has photographed
+motion: when the menu changes the plates are turned and swapped one after the other, 60ms apart; a plate that is chosen comes up a little. At once for reduced motion
+keys: arrows choose the menu; Tab to a plate, Enter chooses it; the sum is said aloud
+picture: supper-1.webp, six dishes from above, cut out, three to a row
 -->
 <style>
-.c-sec-menu-board{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
-.c-sec-menu-board *{box-sizing:border-box}.c-sec-menu-board [hidden]{display:none!important}
-.c-sec-menu-board h2{margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,5.4cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-sec-menu-board p{margin:0;font-weight:500;text-wrap:pretty}
+.c-sec-menu-board{container-type:inline-size;--k:#2a1704;color:var(--k);font:500 1.0625rem/1.35 var(--font-body)}
+.c-sec-menu-board *{box-sizing:border-box}
+.c-sec-menu-board .in{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6cqi,28px);min-height:min(66.7cqi,80rem);padding:clamp(22px,3.6cqi,64px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(90cqi 70cqi at 78% -12%,oklch(from var(--accent) .93 .1 92),#0000),linear-gradient(oklch(from var(--accent) .86 .135 82),oklch(from var(--accent) .8 .14 74))}
+.c-sec-menu-board .top{display:grid;align-content:space-between;justify-items:start;gap:18px;min-width:0}
+.c-sec-menu-board h2{margin:0 0 0 -.04em;font:var(--display-weight) clamp(4rem,10.4cqi,13rem)/.86 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-sec-menu-board .when{margin:clamp(10px,1.3cqi,20px) 0 0;font-size:clamp(1.0625rem,1.7cqi,1.6rem);font-weight:600}
+.c-sec-menu-board fieldset{all:unset;display:inline-flex;padding:5px;border-radius:99px;background:rgb(80 40 0/.17);box-shadow:inset 0 1px 4px rgb(80 40 0/.28)}
+.c-sec-menu-board label{position:relative;display:grid;place-items:center;min-height:46px;padding:0 22px;border-radius:99px;font-weight:650;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-sec-menu-board label input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.c-sec-menu-board label:has(:checked){background:#fff;box-shadow:0 1px 2px rgb(60 30 0/.2),0 6px 12px -5px rgb(60 30 0/.45)}.c-sec-menu-board label:has(:focus-visible){outline:3px solid var(--k);outline-offset:2px}
+.c-sec-menu-board .sum{margin:0;font-weight:600;font-size:clamp(1.0625rem,1.7cqi,1.6rem);line-height:1.2}.c-sec-menu-board .sum b{display:block;margin-top:4px;font:var(--display-weight) clamp(2.4rem,5.2cqi,6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-sec-menu-board .d{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:clamp(8px,1.2cqi,18px);min-width:0;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-sec-menu-board .d:focus-visible{outline:3px solid var(--k);outline-offset:2px;border-radius:28px}
+.c-sec-menu-board .pl{position:relative;align-self:center;width:min(100%,23.4cqi);aspect-ratio:1;transition:translate .5s var(--spring),scale .5s var(--spring)}
+.c-sec-menu-board .pl i{position:absolute;inset:0;background:url(pictures/supper-1.webp) calc(var(--c)*50%) calc(var(--r)*100%)/300% 200%;filter:drop-shadow(0 .5cqi .4cqi rgb(90 40 0/.3)) drop-shadow(0 1.7cqi 1.5cqi rgb(90 40 0/.32));transition:filter .4s}
+@media (hover:hover){.c-sec-menu-board .d:hover .pl{scale:1.03}}
+.c-sec-menu-board [aria-pressed=true] .pl{translate:0 -3px;scale:1.05}
+.c-sec-menu-board .ok{position:absolute;right:5%;top:5%;display:grid;place-items:center;width:clamp(36px,4cqi,64px);height:clamp(36px,4cqi,64px);border-radius:50%;background:var(--k);color:#fff;box-shadow:0 6px 14px -4px rgb(60 30 0/.6);scale:0;transition:scale .4s var(--spring)}.c-sec-menu-board .ok svg{width:52%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.c-sec-menu-board [aria-pressed=true] .ok{scale:1}
+.c-sec-menu-board .n{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .55em;font-size:clamp(1.125rem,1.95cqi,2rem);font-weight:650;letter-spacing:-.015em;line-height:1.2}.c-sec-menu-board .n b{font-weight:500;font-variant-numeric:tabular-nums}
 .c-sec-menu-board .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.c-sec-menu-board *,.c-sec-menu-board ::before,.c-sec-menu-board ::after{transition:none!important;animation:none!important}}
-.c-sec-menu-board .in{--felt:oklch(from var(--accent) .24 .012 60);--L:oklch(from var(--accent) .97 .015 95);position:relative;padding:22px;color:var(--L);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .16' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0 0 0 -.44'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23a)' opacity='.6'/%3E%3C/svg%3E"),linear-gradient(oklch(from var(--accent) .78 .085 72),oklch(from var(--accent) .68 .09 66))}
-.c-sec-menu-board .in::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 2px 1px rgb(255 255 255/.6),inset 0 -3px 3px rgb(0 0 0/.3);pointer-events:none}
-/* Felt in grooves: each ridge catches the light on its upper side. */
-.c-sec-menu-board .felt{--p:9px;position:relative;display:grid;grid-template-rows:auto 1fr auto;min-height:calc(clamp(38rem,66.7cqi,52rem) - 44px);padding:clamp(20px,3.4cqi,38px) clamp(14px,4cqi,46px) clamp(18px,2.6cqi,28px);border-radius:8px;overflow:hidden;background:radial-gradient(80% 70% at 40% 0,rgb(255 240 215/.17),#0000 70%),repeating-linear-gradient(rgb(255 255 255/.075) 0 2px,#0000 3px 5px,rgb(0 0 0/.6) 6.5px 8px,rgb(0 0 0/.2) var(--p)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23a)' opacity='.7'/%3E%3C/svg%3E"),var(--felt);box-shadow:inset 0 10px 18px -2px rgb(0 0 0/.75),inset 0 0 0 2px rgb(0 0 0/.45),0 1px 0 rgb(255 255 255/.4)}
-.c-sec-menu-board .top{display:grid;grid-template-columns:1fr auto;align-items:start;gap:14px 24px}
-.c-sec-menu-board .set{display:block;font-family:var(--font-display);font-weight:650;text-transform:uppercase;white-space:pre;line-height:1;letter-spacing:.035em}
-.c-sec-menu-board .set i{display:inline-block;font-style:normal;text-shadow:0 1px 0 rgb(0 0 0/.25),0 2px 1px rgb(0 0 0/.65),1px 5px 5px rgb(0 0 0/.65)}
-.c-sec-menu-board h2{font-size:clamp(3rem,9.6cqi,6.4rem);line-height:.9}.c-sec-menu-board h2 .set{letter-spacing:0;font-weight:640}
-.c-sec-menu-board .when{margin-top:16px;font-size:clamp(1rem,1.9cqi,1.25rem);color:oklch(from var(--accent) .84 .15 88)}
-.c-sec-menu-board .sw{border:0;margin:0;padding:4px;min-width:0;display:flex;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.55);box-shadow:inset 0 2px 4px rgb(0 0 0/.7),0 1px 0 rgb(255 255 255/.14)}
-.c-sec-menu-board .sw label{display:grid;place-items:center;min-height:44px;padding:0 20px;border-radius:min(var(--radius-control),99px);font-weight:600;cursor:pointer}.c-sec-menu-board .sw label:has(:checked){color:oklch(from var(--accent) .27 .03 60);background:linear-gradient(#fff,oklch(from var(--accent) .9 .02 85));box-shadow:0 2px 4px rgb(0 0 0/.6)}.c-sec-menu-board .sw input{position:absolute;opacity:0;pointer-events:none}.c-sec-menu-board .sw label:has(:focus-visible){outline:3px solid oklch(from var(--accent) .84 .15 88);outline-offset:2px}
-.c-sec-menu-board ul{list-style:none;margin:clamp(18px,2.6cqi,30px) 0 0;padding:0;display:grid;align-content:space-evenly}
-.c-sec-menu-board .d{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:1.9rem minmax(0,1fr) auto;align-items:center;width:100%;min-height:54px;font-size:clamp(1.125rem,2.9cqi,2.1rem);cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.c-sec-menu-board .d::before{content:"";width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff,oklch(from var(--accent) .74 .19 40) 34%,oklch(from var(--accent) .5 .2 32));box-shadow:0 5px 5px rgb(0 0 0/.7);scale:0;transition:scale .35s var(--spring)}.c-sec-menu-board .d[aria-pressed=true]::before{scale:1}
-.c-sec-menu-board .d .pr{color:oklch(from var(--accent) .84 .15 88)}.c-sec-menu-board .d:focus-visible{outline:3px solid oklch(from var(--accent) .84 .15 88);outline-offset:-3px}
-@media (hover:hover){.c-sec-menu-board .d:hover::before{scale:.5}.c-sec-menu-board .d[aria-pressed=true]:hover::before{scale:1}}
-.c-sec-menu-board .sum{display:flex;align-items:baseline;justify-content:space-between;margin-top:clamp(14px,2cqi,22px);padding:16px 0 4px 1.9rem;font-size:clamp(1.125rem,2.6cqi,1.6875rem)}.c-sec-menu-board .sum .pr{font-size:1.45em;color:oklch(from var(--accent) .84 .15 88)}
-@container (max-width:44rem){.c-sec-menu-board .in{padding:13px}.c-sec-menu-board .top{grid-template-columns:1fr}.c-sec-menu-board .sw{justify-self:start;order:3}.c-sec-menu-board h2{font-size:17.4cqi}.c-sec-menu-board .d{grid-template-columns:1.35rem minmax(0,1fr) auto;font-size:5cqi;min-height:50px}.c-sec-menu-board .d::before{width:13px;height:13px}.c-sec-menu-board .set{letter-spacing:.01em}.c-sec-menu-board .sum{padding-left:1.35rem;font-size:5cqi}}
-@media (forced-colors:active){.c-sec-menu-board .d[aria-pressed=true]{outline:2px solid Highlight}}
+@container (max-width:40rem){.c-sec-menu-board .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px;padding:26px 18px}.c-sec-menu-board .top{grid-column:1/-1;gap:16px}.c-sec-menu-board .pl{width:min(100%,42cqi)}.c-sec-menu-board .d{grid-template-rows:auto auto;align-content:start}.c-sec-menu-board .n{flex-direction:column;align-items:center}.c-sec-menu-board .sum{order:9}.c-sec-menu-board h2{font-size:22cqi}}
+@media (prefers-reduced-motion:reduce){.c-sec-menu-board *{transition:none!important}}
 </style>
-<section class="c-sec-menu-board" aria-labelledby="sec-menu-board-h"><div class="in"><div class="felt">
-  <div class="top"><div><h2 id="sec-menu-board-h"><span class="set" data-s="name"></span></h2><div class="when set" data-s="when"></div></div><fieldset class="sw"><legend class="vh">Which menu</legend><label><input type="radio" name="sec-menu-board-m" value="0">Lunch</label><label><input type="radio" name="sec-menu-board-m" value="1">Supper</label></fieldset></div>
-  <ul></ul>
-  <div class="sum" aria-hidden="true"><span class="set" data-s="n"></span><span class="set pr" data-s="eur"></span></div>
-  <p class="vh" role="status"></p>
-</div></div></section>
+<section class="c-sec-menu-board" aria-labelledby="sec-menu-board-h"><div class="in">
+  <div class="top"><div><h2 id="sec-menu-board-h"></h2><p class="when"></p></div><fieldset><legend class="vh">Which menu</legend><label><input type="radio" name="sec-menu-board" value="0">Lunch</label><label><input type="radio" name="sec-menu-board" value="1">Supper</label></fieldset><p class="sum" role="status"></p></div>
+</div></section>
 <script type="module" async>
-let ids = 0;
-for (const s of document.querySelectorAll('.c-sec-menu-board')) {
-  // name, from, to, dishes with their price
-  const M = [['Lunch', 12, 15, [['Pea soup, mint', 6], ['Egg on rye, cress', 7.5], ['Leeks and mustard', 8], ['Fish of the morning', 12.5], ['Apple, warm, cream', 5]]], ['Supper', 18, 22, [['Beets, horseradish', 9], ['Mussels, one kilo', 16.5], ['Barley and mushroom', 13], ['Half a duck for one', 21], ['Burnt milk pudding', 7]]]];
-  ids++; const $ = (q) => s.querySelector(q), ul = $('ul'), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, picked = [new Set([0, 3]), new Set([0, 2])], fmt = (v) => v.toFixed(2).replace(/\.00$/, ''), wait = new WeakMap();
-  ul.innerHTML = M[0][3].map((_, i) => `<li><button class="d" type="button" aria-pressed="false" data-i="${i}"><span class="set" data-s="d" aria-hidden="true"></span><span class="set pr" data-s="p" aria-hidden="true"></span></button></li>`).join('');
-  // Letter by letter: only what is different is taken down.
-  const write = (e, text, now, start = 0) => {
-    const old = [...e.children], n = Math.max(old.length, text.length), key = {}; wait.set(e, key); e.dataset.t = text;
-    if (now || calm || !old.length) { e.innerHTML = [...text].map((c) => `<i>${c === ' ' ? '&nbsp;' : c}</i>`).join(''); return; }
-    const jitter = (i) => { const v = Math.sin(i * 57.3 + text.length) * 999; return v - Math.floor(v); };
-    for (let i = 0; i < n; i++) { const c = text[i], o = old[i], t = c === ' ' ? '\u00a0' : c; if (o && c && o.textContent === t) continue;
-      setTimeout(() => { if (wait.get(e) !== key) return;
-        if (o?.isConnected && o.textContent.trim()) { const g = o.cloneNode(true), r = o.getBoundingClientRect(), f = $('.felt').getBoundingClientRect(), cs = getComputedStyle(o); g.style.cssText = `position:absolute;left:${r.left - f.left}px;top:${r.top - f.top}px;font:${cs.font};text-transform:uppercase;color:${cs.color};pointer-events:none;z-index:3`; $('.felt').append(g); g.setAttribute('aria-hidden', true); g.animate([{ transform: 'none' }, { transform: `translate(${(jitter(i) - .5) * 30}px,${120 + jitter(i + 9) * 90}px) rotate(${(jitter(i + 3) - .5) * 260}deg)`, opacity: 1, offset: .8 }, { transform: `translate(${(jitter(i) - .5) * 38}px,${190 + jitter(i + 9) * 90}px) rotate(${(jitter(i + 3) - .5) * 320}deg)`, opacity: 0 }], { duration: 420, easing: 'cubic-bezier(.4,0,1,.7)' }).onfinish = () => g.remove(); }
-        if (c === undefined) return o?.remove(); const x = o?.isConnected ? o : e.appendChild(document.createElement('i')); x.textContent = t; if (t.trim()) x.animate([{ scale: 1.5, opacity: 0, rotate: `${(jitter(i) - .5) * 22}deg` }, { scale: .97, opacity: 1, offset: .7 }, { scale: 1 }], { duration: 200, easing: 'ease-out' });
-      }, start + i * 24 + jitter(i) * 30); }
-  };
-  let m = -1; const at = () => new Date().getHours() + new Date().getMinutes() / 60;
-  const sum = (now, talk) => { const l = [...picked[m]], t = l.reduce((a, i) => a + M[m][3][i][1], 0); write($('[data-s=n]'), l.length ? `For you, ${l.length} ${l.length > 1 ? 'things' : 'thing'}` : 'Choose a line', now); write($('[data-s=eur]'), l.length ? `€${fmt(t)}` : '', now); if (talk) say.textContent = l.length ? `${talk} ${l.length} chosen, ${fmt(t)} euro together.` : `${talk} Nothing chosen.`; };
-  const set = (n, now) => { m = n; const [name, a, b, list] = M[m], h = at(), left = a - h, z = (v) => `${v}.00`; write($('[data-s=name]'), name, now); write($('[data-s=when]'), h >= a && h < b ? `On now, until ${z(b)}` : left > 0 ? `${z(a)} to ${z(b)}, in ${left >= 1 ? `${Math.floor(left)} h` : `${Math.max(1, Math.round(left * 60))} min`}` : `Tomorrow, ${z(a)} to ${z(b)}`, now);
-    ul.querySelectorAll('.d').forEach((d, i) => { write(d.children[0], list[i][0], now, i * 60); write(d.children[1], fmt(list[i][1]), now, i * 60 + 300); d.setAttribute('aria-label', `${list[i][0]}, ${fmt(list[i][1])} euro`); d.setAttribute('aria-pressed', picked[m].has(i)); }); sum(now, now ? '' : `${name}: ${list.map((x) => x[0]).join('; ')}.`); };
-  ul.onclick = (e) => { const d = e.target.closest('.d'); if (!d) return; const i = +d.dataset.i, on = !picked[m].has(i); picked[m][on ? 'add' : 'delete'](i); d.setAttribute('aria-pressed', on); sum(false, `${M[m][3][i][0]} ${on ? 'added' : 'taken off'}.`); };
-  s.querySelectorAll('.sw input').forEach((r) => { if (ids > 1) r.name += ids; r.onchange = () => set(+r.value); }); const first = at() >= M[0][2] ? 1 : 0; s.querySelectorAll('.sw input')[first].checked = true; set(first, true);
+/* name, from, to, then each dish: its name, its price, and which picture on the sheet: column, row. */
+const M = [['Lunch', 12, 15, [['Red noodles', 11, 1, 0], ['Fish of the morning', 12.5, 0, 1], ['Dumplings in broth', 9.5, 2, 0], ['Blueberry cheesecake', 6, 1, 1], ['Espresso', 2.5, 2, 1]]], ['Supper', 18, 22, [['Pizza, sausage', 13, 0, 0], ['Red noodles', 12, 1, 0], ['Fish and flowers', 16, 0, 1], ['Dumplings in broth', 10.5, 2, 0], ['Blueberry cheesecake', 6.5, 1, 1]]]];
+for (const [k, s] of [...document.querySelectorAll('.c-sec-menu-board')].entries()) {
+  const $ = (q) => s.querySelector(q), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, picked = [new Set([0, 4]), new Set([0])], eur = (v) => `€${v.toFixed(2).replace(/\.00$/, '')}`; let m = 0;
+  M[0][3].forEach((_, i) => $('.in').insertAdjacentHTML('beforeend', `<button class="d" type="button" aria-pressed="false" value="${i}"><span class="pl"><i></i><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg></span></span><span class="n"></span></button>`)); const D = [...s.querySelectorAll('.d')];
+  const at = () => new Date().getHours() + new Date().getMinutes() / 60, sum = () => { const l = [...picked[m]]; $('.sum').innerHTML = l.length ? `${l.length === 1 ? 'One plate' : `${l.length} plates`} for you<b>${eur(l.reduce((a, i) => a + M[m][3][i][1], 0))}</b>` : 'Choose a plate'; };
+  const lay = (d, i) => { const [n, p, c, r] = M[m][3][i]; d.style.setProperty('--c', c); d.style.setProperty('--r', r); d.querySelector('.n').innerHTML = `<span>${n}</span><b>${eur(p)}</b>`; d.ariaPressed = String(picked[m].has(i)); };
+  const set = (n, now) => { m = n; const [name, a, b] = M[m], h = at(), left = a - h; $('h2').textContent = name; $('.when').textContent = h >= a && h < b ? `On now, until ${b}:00` : left > 0 ? `From ${a} to ${b}, in ${left >= 1 ? `${Math.floor(left)} h` : `${Math.max(1, Math.round(left * 60))} min`}` : `Tomorrow, from ${a} to ${b}`; sum();
+    D.forEach((d, i) => { if (now || calm) return lay(d, i); const p = d.querySelector('i'); p.animate([{ transform: 'none', opacity: 1 }, { transform: 'rotate(40deg) scale(.7)', opacity: 0 }], { duration: 180, delay: i * 60, easing: 'ease-in', fill: 'forwards' }).finished.then((o) => { lay(d, i); o.cancel(); p.animate([{ transform: 'rotate(-50deg) scale(.7)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 560, easing: getComputedStyle(s).getPropertyValue('--spring') || 'ease-out' }); }, () => lay(d, i)); }); };
+  D.forEach((d, i) => { d.onclick = () => { const on = !picked[m].has(i); picked[m][on ? 'add' : 'delete'](i); d.ariaPressed = String(on); sum(); }; });
+  const first = at() >= M[0][2] ? 1 : 0; s.querySelectorAll('input').forEach((r) => { r.name = `sec-menu-board-${k}`; r.checked = +r.value === first; r.onchange = () => set(+r.value); }); set(first, true);
 }
 </script>

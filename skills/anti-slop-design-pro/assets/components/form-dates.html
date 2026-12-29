@@ -5,7 +5,7 @@ use: stays, hire, leave: anything with a first and a last day
 not: a single day; or a birthday, which is faster typed
 motion: the band between the two days flows with the pointer; the months slide 260ms
 keys: arrows move by day and week, Page Up and Down by month, Enter picks the first and then the last day, Escape starts again
-picture: place-24.webp, the whole ground, with the form on frosted glass over it
+picture: place-21.webp, the whole ground, with the form on frosted glass over it
 -->
 <style>
 .c-form-dates{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
@@ -21,42 +21,42 @@ picture: place-24.webp, the whole ground, with the form on frosted glass over it
 .c-form-dates .soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 1.1em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
 .c-form-dates .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
 @media (hover:hover){.c-form-dates .soft:hover:not(:active){box-shadow:var(--soft-over)}}
-.c-form-dates .card{width:min(100%,27rem);padding:8px;gap:0}
+.c-form-dates .card{width:min(100%,clamp(27rem,40cqi,38rem));padding:8px;gap:0}
 .c-form-dates .ends{padding:clamp(6px,2cqi,12px) clamp(2px,2cqi,14px) 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
-.c-form-dates .ends span{padding:8px 14px 10px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);font-size:var(--text-1);font-weight:500}
-.c-form-dates .ends b{display:block;font-size:var(--text-2);font-weight:700;white-space:nowrap}
+.c-form-dates .ends span{padding:8px 14px 10px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);font-size:1rem;font-weight:500}
+.c-form-dates .ends b{display:block;font-size:1.1875rem;font-weight:650;letter-spacing:-.015em;white-space:nowrap}
 .c-form-dates .in{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:16px clamp(2px,2cqi,14px) 10px}
 .c-form-dates .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.c-form-dates .head h2{margin:0;font:var(--display-weight) var(--text-3)/1.1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-form-dates .head h2{margin:0;font:var(--display-weight) 1.6rem/1.1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
 .c-form-dates .head .soft{width:44px;padding:0}
 .c-form-dates .soft:disabled{opacity:.4;box-shadow:none;cursor:default}
 .c-form-dates table{width:100%;border-collapse:collapse;table-layout:fixed;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.c-form-dates th{height:30px;font-size:var(--text-1);font-weight:600;color:var(--muted)}
+.c-form-dates th{height:30px;font-size:1rem;font-weight:600;color:var(--muted)}
 .c-form-dates td{padding:2px 0;height:48px;text-align:center}
 .c-form-dates td.in-range{background:linear-gradient(var(--well),var(--well)) 0 50%/100% 44px no-repeat}
 .c-form-dates td.a.has{background:linear-gradient(var(--well),var(--well)) 100% 50%/50% 44px no-repeat}
 .c-form-dates td.b.has{background:linear-gradient(var(--well),var(--well)) 0 50%/50% 44px no-repeat}
-.c-form-dates td button{display:grid;place-items:center;width:44px;max-width:100%;height:44px;margin:0 auto;border-radius:min(var(--radius-control),99px);font-weight:600;font-variant-numeric:tabular-nums;transition:scale .35s var(--spring)}
+.c-form-dates td button{display:grid;place-items:center;width:44px;max-width:100%;height:44px;margin:0 auto;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.1875rem;font-variant-numeric:tabular-nums;transition:scale .35s var(--spring)}
 .c-form-dates td button:active{scale:.9}
 .c-form-dates td:is(.a,.b) button{background:var(--ink);color:var(--ground);box-shadow:var(--shine-edge)}
 .c-form-dates td button[aria-disabled=true]{color:var(--muted);font-weight:400;opacity:.75;cursor:default}
 .c-form-dates td.today button:not([aria-disabled=true]){box-shadow:inset 0 0 0 2px var(--line)}
 .c-form-dates td.today:is(.a,.b) button{box-shadow:var(--shine-edge)}
 @media (hover:hover){.c-form-dates td:not(.a,.b) button:not([aria-disabled=true]):hover{background:var(--soft);box-shadow:var(--soft-edge)}}
-.c-form-dates .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
-.c-form-dates .nights{margin:0;font:var(--display-weight) var(--text-3)/1.15 var(--font-display);font-stretch:var(--display-stretch)}
-.c-form-dates .nights small{display:block;font:500 var(--text-1)/1.4 var(--font-body);color:var(--muted)}
+.c-form-dates .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:2px}
+.c-form-dates .nights{margin:0;font:var(--display-weight) 1.6rem/1.1 var(--font-display);font-stretch:var(--display-stretch)}
+.c-form-dates .nights small{display:block;font:500 1rem/1.4 var(--font-body);color:var(--muted)}
 .c-form-dates .go{flex:1 0 9rem;max-width:100%}
 .c-form-dates .go[aria-disabled=true]{background:var(--well);color:var(--muted);box-shadow:var(--well-edge)}
 .c-form-dates{isolation:isolate;background:none}
-.c-form-dates>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:30% 60%}
+.c-form-dates>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:78% 100%}
 .c-form-dates .card{--muted:color-mix(in oklab,var(--ink) 90%,#0000);background:linear-gradient(color-mix(in oklab,var(--surface) 35%,#0000) 0 0),var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
-@container (min-width:52rem){.c-form-dates .card{justify-self:end;margin-inline:clamp(0px,3cqi,36px)}}
+@container (min-width:52rem){.c-form-dates{min-height:clamp(41rem,66.8cqi,64rem);box-sizing:border-box;align-items:center}.c-form-dates .card{justify-self:start;margin-inline:clamp(0px,1cqi,20px)}}
 @media (prefers-reduced-motion:reduce){.c-form-dates *,.c-form-dates *::before,.c-form-dates *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-dates :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-form-dates td.in-range{text-decoration:underline}.c-form-dates td:is(.a,.b) button{border:3px solid Highlight}}
 </style>
-<form class="c-form-dates" data-price="86"><img class="bg" src="pictures/place-24.webp" alt="A turquoise cove between dark rocks">
+<form class="c-form-dates" data-price="86"><img class="bg" src="pictures/place-21.webp" alt="Tiled roofs above a wide green valley, the sky pink with evening">
   <div class="card">
     <p class="ends"><span>Arrive<b class="from"></b></span><span>Leave<b class="to"></b></span></p>
     <div class="in">
@@ -70,7 +70,8 @@ picture: place-24.webp, the whole ground, with the form on frosted glass over it
 for (const f of document.querySelectorAll('.c-form-dates')) {
   const $ = (s) => f.querySelector(s), body = $('tbody'), h = $('h2'), nights = $('.nights'), go = $('.go'), prev = $('.prev'), PRICE = +f.dataset.price, lang = document.documentElement.lang || undefined, fmt = (o) => new Intl.DateTimeFormat(lang, o);
   const day = (y, m, d) => new Date(y, m, d), add = (d, n) => day(d.getFullYear(), d.getMonth(), d.getDate() + n), now = new Date(), today = day(now.getFullYear(), now.getMonth(), now.getDate()), gap = (a, b) => Math.round((b - a) / 864e5), short = fmt({ weekday: 'short', day: 'numeric', month: 'short' });
-  let a = null, b = null, over = null, focus = add(today, 1), drag = null;
+  /* It proposes the first free weekend, so there is something to change; one tap starts again. */
+  let a = add(today, 7 + (12 - today.getDay()) % 7), b = add(a, 3), over = null, focus = a, drag = null;
   $('thead tr').innerHTML = Array.from({ length: 7 }, (_, i) => `<th scope="col" abbr="${fmt({ weekday: 'long' }).format(day(2024, 0, 1 + i))}">${fmt({ weekday: 'narrow' }).format(day(2024, 0, 1 + i))}</th>`).join('');
   const paint = () => {
     const end = b || (a && over > a ? over : null);

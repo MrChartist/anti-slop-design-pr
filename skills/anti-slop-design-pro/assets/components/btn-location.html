@@ -1,40 +1,34 @@
 <!--
 id: btn-location
 title: Near me: a pin drops and the nearest three say their names
-use: finding the closest of something: a tap, a stop, a branch, a free bicycle
+use: finding the closest of something: a beach, a tap, a stop, a free bicycle
 not: when the place is known already; then show the way there
 motion: the pin falls 420ms and three rings go out from it once; the names come up as the ring reaches them
 keys: Enter drops the pin, Enter again when you have moved; the three are read out with their distances
-scene: a small town map, drawn in the script
+picture: the place itself, straight from the air, with the subject in the middle and quiet ground round it
 -->
 <style>
-.c-btn-location{--land:oklch(from var(--accent) .945 .014 95);--sea:oklch(from var(--accent) .8 .07 230);--tap:oklch(from var(--accent) .5 .15 250);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:28rem;border-radius:var(--r-l);corner-shape:var(--corner);color:#000;background:var(--land);font-family:var(--font-body)}
+.c-btn-location{--tap:oklch(from var(--accent) .48 .15 250);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:clamp(28rem,56cqi,60rem);min-height:28rem;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:oklch(from var(--accent) .22 .09 255);font-family:var(--font-body)}
 .c-btn-location .map{position:absolute;inset:0;z-index:-1;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.c-btn-location .water{stroke:var(--sea);stroke-width:74}.c-btn-location .bank{stroke:oklch(from var(--sea) .72 .07 h);stroke-width:78}
-.c-btn-location .green{fill:oklch(from var(--accent) .87 .075 145)}
-.c-btn-location .house{fill:oklch(from var(--land) .895 .014 85)}
-.c-btn-location .lane{stroke:#fff;stroke-width:7}.c-btn-location .edge{stroke:oklch(from var(--land) .86 .015 80);stroke-width:8.5}
-.c-btn-location .road{stroke:oklch(from var(--accent) .94 .075 92);stroke-width:14}.c-btn-location .kerb{stroke:oklch(from var(--accent) .8 .09 82);stroke-width:16.5}
-.c-btn-location text{font:600 11px var(--font-body);fill:rgb(0 0 0/.62);letter-spacing:.02em}
-.c-btn-location .way{stroke:var(--tap);stroke-width:3.5;stroke-dasharray:.1 8;opacity:0;transition:opacity .3s .5s}
+.c-btn-location .way{stroke:#fff;stroke-width:3;stroke-dasharray:.1 7;opacity:0;transition:opacity .3s .5s}
 .c-btn-location.on .way{opacity:1}
-.c-btn-location::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgb(255 255 255/.28),#0000 30%,#0000 62%,rgb(0 0 0/.2))}
+.c-btn-location::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#0000 55%,rgb(0 10 40/.5))}
 .c-btn-location .taps,.c-btn-location .me{position:absolute;inset:0 auto auto 0}
 .c-btn-location .taps{width:100%;height:100%;pointer-events:none}
-/* A tap is a small enamel button on the map; the nearest three grow into name plates. */
-.c-btn-location .taps li{position:absolute;width:max-content;display:grid;grid-template-columns:26px auto;align-items:center;translate:-13px -50%;border-radius:99px;font-size:.875rem;line-height:1.15;font-weight:600;white-space:nowrap;color:#fff;background:linear-gradient(rgb(255 255 255/.3),#0000 60%),var(--tap);box-shadow:inset 0 1px .5px rgb(255 255 255/.5),0 0 0 2.5px #fff,0 5px 10px rgb(0 0 0/.3);transition:scale .38s var(--spring),opacity .25s;scale:.72}
+/* A place is a small white button on the picture; the nearest three grow into name plates. */
+.c-btn-location .taps li{position:absolute;width:max-content;display:grid;grid-template-columns:26px auto;align-items:center;translate:-13px -50%;border-radius:99px;font-size:1rem;line-height:1.2;font-weight:600;white-space:nowrap;color:#0a1c33;background:linear-gradient(#fff,#e9eef4);box-shadow:inset 0 1px .5px #fff,0 1px 2px rgb(0 10 40/.4),0 10px 20px -4px rgb(0 10 40/.6);transition:scale .38s var(--spring),opacity .25s;scale:.9}
 .c-btn-location .taps{margin:0;padding:0;list-style:none}
-.c-btn-location .taps svg{width:26px;height:26px;padding:5px;fill:#fff}
+.c-btn-location .taps svg{width:26px;height:26px;padding:5px;fill:var(--tap)}
 .c-btn-location .taps span{display:block;overflow:hidden;max-width:0;transition:max-width .4s var(--ease-out)}
-.c-btn-location .taps small{display:block;font-size:.8125rem;font-weight:500}
+.c-btn-location .taps small{display:block;font-size:.875rem;font-weight:500;font-variant-numeric:tabular-nums}
 .c-btn-location .taps .near{z-index:2;scale:1;padding:6px 0;translate:-19px -50%;padding-left:6px;transition-delay:calc(.28s + var(--n)*.1s)}
 .c-btn-location .taps .flip{grid-template-columns:auto 26px;translate:calc(13px - 100%) -50%}.c-btn-location .taps .flip svg{order:1}
 .c-btn-location .taps .near.flip{padding:6px 6px 6px 0;translate:calc(19px - 100%) -50%}.c-btn-location .taps .near.flip span{padding:0 6px 0 14px;text-align:right}
-.c-btn-location .taps .near span{max-width:9rem;padding:0 14px 0 6px;transition-delay:calc(.28s + var(--n)*.1s)}
-.c-btn-location.on .taps li:not(.near){opacity:.55}
+.c-btn-location .taps .near span{max-width:10rem;padding:0 14px 0 6px;transition-delay:calc(.28s + var(--n)*.1s)}
+.c-btn-location.on .taps li:not(.near){opacity:.7}
 .c-btn-location .me{width:0;height:0;visibility:hidden}
 .c-btn-location.on .me{visibility:visible}
-.c-btn-location .me i{position:absolute;left:-150px;top:-150px;width:300px;height:300px;border-radius:50%;border:2px solid oklch(from var(--accent) .56 .2 28);opacity:0}
+.c-btn-location .me i{position:absolute;left:-150px;top:-150px;width:300px;height:300px;border-radius:50%;border:3px solid #fff;opacity:0}
 .c-btn-location .me .dot{left:-9px;top:-5px;width:18px;height:10px;border:0;opacity:1;background:radial-gradient(closest-side,rgb(0 0 0/.5),#0000)}
 .c-btn-location .me svg{position:absolute;left:-26px;top:-62px;width:52px;height:64px;filter:drop-shadow(0 6px 5px rgb(0 0 0/.35))}
 .c-btn-location .pinned{fill:oklch(from var(--accent) .6 .21 28)}
@@ -44,33 +38,29 @@ scene: a small town map, drawn in the script
 @keyframes c-btn-location-sit{0%{transform:scale(1.12,.84);transform-origin:50% 100%}50%{transform:scale(.96,1.06);transform-origin:50% 100%}100%{transform:none;transform-origin:50% 100%}}
 @keyframes c-btn-location-ring{from{scale:.04;opacity:1}to{scale:1.1;opacity:0}}
 .c-btn-location .foot{position:absolute;z-index:3;inset:auto 0 0;display:grid;justify-items:center;gap:8px;padding:0 16px clamp(12px,1.8cqi,18px);text-align:center}
-.c-btn-location button{all:unset;box-sizing:border-box;display:grid;grid-auto-flow:column;gap:12px;align-items:center;justify-content:center;min-width:17rem;height:80px;padding:0 34px;border-radius:min(var(--radius-control),40px);color:#fff;font:var(--display-weight) 1.5rem/1 var(--font-display);letter-spacing:-.03em;background:linear-gradient(rgb(255 255 255/.26),#0000 55%),oklch(from var(--accent) .24 .04 250);box-shadow:inset 0 1px .5px rgb(255 255 255/.5),inset 0 -3px 5px rgb(0 0 0/.4),0 2px 3px rgb(0 0 0/.3),0 24px 34px -12px rgb(0 0 0/.6);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .38s var(--spring)}
-.c-btn-location button svg{width:24px;height:30px;translate:0 1px}
-.c-btn-location button:active{scale:.96;box-shadow:var(--dim-down)}
-.c-btn-location button:focus-visible{outline:3px solid #000;outline-offset:3px;box-shadow:0 0 0 9px #fff}
-.c-btn-location .foot p{position:relative;margin:0;padding:4px 14px;border-radius:99px;font-size:.875rem;font-weight:600;background:rgb(255 255 255/.86)}
+.c-btn-location button{all:unset;box-sizing:border-box;display:grid;grid-auto-flow:column;gap:12px;align-items:center;justify-content:center;min-width:17rem;height:80px;padding:0 34px;border-radius:min(var(--radius-control),40px);color:#0a1c33;font:var(--display-weight) 1.625rem/1 var(--font-display);letter-spacing:-.035em;background:linear-gradient(#fff,#e9eef4);box-shadow:inset 0 1px 1px #fff,inset 0 -3px 5px rgb(10 28 51/.14),0 2px 3px rgb(0 10 40/.4),0 26px 38px -12px rgb(0 5 30/.9);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .38s var(--spring)}
+.c-btn-location button svg{width:24px;height:30px;translate:0 1px;color:oklch(from var(--accent) .6 .21 28)}
+.c-btn-location button:active{scale:.96;filter:brightness(.94)}
+.c-btn-location button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.c-btn-location .foot p{position:relative;margin:0;font-size:1rem;font-weight:500;text-shadow:0 1px 8px rgb(0 10 40/.8)}
 .c-btn-location .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (hover:hover){.c-btn-location button:hover:not(:active){scale:1.025}}
 @media (forced-colors:active){.c-btn-location button{border:2px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-btn-location *{transition:none!important;animation:none!important}}
 </style>
-<section class="c-btn-location" aria-label="Drinking water in a sample town"><svg class="map" viewBox="0 0 1000 448" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<section class="c-btn-location" aria-label="Places to swim round an island"><svg class="map" viewBox="60 60 840 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="pictures/island-1.webp" width="950" height="638"/><path class="way"/></svg>
   <ul class="taps" aria-hidden="true"></ul><div class="me" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i class="dot"></i><svg viewBox="0 0 26 32"><path class="pinned" d="M13 31.5C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 31.5Z"/><path fill="#fff" fill-opacity=".34" d="M13 2.5A10 10 0 0 0 3.5 10C7 5.5 18 5 22.5 10A10 10 0 0 0 13 2.5Z"/><circle cx="13" cy="12.5" r="4.2" fill="#fff"/></svg></div>
-  <div class="foot"><button type="button"><svg viewBox="0 0 26 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M13 31.5C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 31.5Zm0-14.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z"/></svg><span>Water near me</span></button><p>Sample town. Your place is not asked for.</p></div><p class="sr" role="status"></p>
+  <div class="foot"><button type="button"><svg viewBox="0 0 26 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M13 31.5C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 31.5Zm0-14.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z"/></svg><span>A swim near me</span></button><p>Sample places. Your own is not asked for.</p></div><p class="sr" role="status"></p>
 </section>
 <script type="module" async>
-// Your own places here, and your own picture of the town. One step on this map is 1.4 metres.
-const TAPS = [['Quay steps', 408, 94], ['Mill bridge', 588, 42], ['Library', 352, 226], ['Market hall', 586, 226], ['Bath lane', 396, 272], ['Rose park', 740, 262], ['The old gate', 216, 130], ['Fire house', 846, 110], ['School', 170, 290]], SPOTS = [[500, 186], [566, 160], [448, 196]], STEP = 1.4;
+// Your own places here, and your own picture from the air: where each stands in it, and how many metres one step of the picture is.
+const TAPS = [['West wall', 262, 268], ['Turtle gap', 372, 196], ['North edge', 500, 146], ['Long beach', 664, 208], ['East drop', 772, 318], ['The shelf', 676, 398], ['Sand hollow', 372, 352], ['Landing', 452, 262], ['Far rocks', 290, 408]], SPOTS = [[566, 262], [604, 204], [478, 318]], STEP = 3.2;
 for (const s of document.querySelectorAll('.c-btn-location')) {
-  const $ = (q) => s.querySelector(q), map = $('.map'), list = $('.taps'), me = $('.me'), b = $('button'), word = b.querySelector('span'), say = $('.sr'); let turn = -1;
-  // A town: two street grids that meet at the river, houses in the blocks, two main roads across.
-  let seed = 7; const any = () => (seed = seed * 16807 % 2147483647) / 2147483647, grid = (cx, cy, a, nx, ny, w, h) => { const c = Math.cos(a), n = Math.sin(a), P = (x, y) => `${(cx + x * c - y * n).toFixed(1)} ${(cy + x * n + y * c).toFixed(1)}`; let lanes = '', houses = ''; for (let i = -nx; i <= nx; i++) lanes += `M${P(i * w, -ny * h)}L${P(i * w, ny * h)}`; for (let i = -ny; i <= ny; i++) lanes += `M${P(-nx * w, i * h)}L${P(nx * w, i * h)}`; for (let i = -nx; i < nx; i++) for (let j = -ny; j < ny; j++) for (let x = i * w + 8; x < (i + 1) * w - 16;) { const k = 12 + any() * 16, y = j * h + 8, d = h - 16; if (any() > .12) houses += `M${P(x, y)}L${P(x + k, y)}L${P(x + k, y + d * (.3 + any() * .16))}L${P(x, y + d * .4)}ZM${P(x, y + d)}L${P(x + k, y + d)}L${P(x + k, y + d * .62)}L${P(x, y + d * .6)}Z`; x += k + 3; } return [lanes, houses]; };
-  const A = grid(250, 210, -.2, 6, 7, 66, 48), B = grid(800, 230, .24, 6, 7, 72, 52), river = 'M560-60C600 40 660 90 640 190S560 330 620 420 660 480 660 520', main = 'M-20 262C160 240 330 268 470 250S760 160 1020 196', up = 'M340-20C360 90 430 190 440 270S400 400 410 480', park = 'M676 214l96-20 34 78-64 46-74-26Z';
-  map.innerHTML = `<clipPath id="btn-location-w"><path d="${river}L-90 520V-60Z"/></clipPath><clipPath id="btn-location-e"><path d="${river}L1090 520V-60Z"/></clipPath>${[[A, 'w'], [B, 'e']].map(([g, k]) => `<g clip-path="url(#btn-location-${k})"><path class="house" d="${g[1]}"/><path class="edge" d="${g[0]}"/><path class="lane" d="${g[0]}"/></g>`).join('')}<path class="green" d="${park}"/><path class="bank" d="${river}"/><path class="water" d="${river}"/>${['kerb', 'road'].map((k) => `<path class="${k}" d="${main}${up}"/>`).join('')}<path id="btn-location-r" d="M80 262C200 246 330 268 470 254"/><text dy="1"><textPath href="#btn-location-r" startOffset="34%">Long Street</textPath></text><path class="way"/>`;
+  const $ = (q) => s.querySelector(q), map = $('.map'), list = $('.taps'), me = $('.me'), box = map.viewBox.baseVal, b = $('button'), word = b.querySelector('span'), say = $('.sr'); let turn = -1;
   list.innerHTML = TAPS.map(([n]) => `<li><svg viewBox="0 0 16 16"><path d="M8 1.5c2.5 3.3 4.5 5.6 4.5 8.3a4.5 4.5 0 0 1-9 0C3.5 7.1 5.5 4.8 8 1.5Z"/></svg><span>${n}<small></small></span></li>`).join('');
-  const px = ([x, y]) => { const W = s.clientWidth, H = s.clientHeight, k = Math.max(W / 1000, H / 448); return [W / 2 + (x - 500) * k, H / 2 + (y - 224) * k]; }, fit = () => { TAPS.forEach((t, i) => { const [x, y] = px(t.slice(1)); list.children[i].style.cssText += `;left:${x}px;top:${y}px`; list.children[i].classList.toggle('flip', x > s.clientWidth * .5); }); if (turn >= 0) { const [x, y] = px(SPOTS[turn % 3]); me.style.left = `${x}px`; me.style.top = `${y}px`; } };
+  const px = ([x, y]) => { const W = s.clientWidth, H = s.clientHeight, k = Math.max(W / box.width, H / box.height); return [W / 2 + (x - box.x - box.width / 2) * k, H / 2 + (y - box.y - box.height / 2) * k]; }, fit = () => { TAPS.forEach((t, i) => { const [x, y] = px(t.slice(1)); list.children[i].style.cssText += `;left:${x}px;top:${y}px`; list.children[i].classList.toggle('flip', x > s.clientWidth * .5); }); if (turn >= 0) { const [x, y] = px(SPOTS[turn % 3]); me.style.left = `${x}px`; me.style.top = `${y}px`; } };
   b.onclick = () => { turn++; const [x, y] = SPOTS[turn % 3], by = TAPS.map(([n, a, c], i) => ({ n, i, m: Math.round(Math.hypot(a - x, c - y) * STEP / 10) * 10 })).sort((p, q) => p.m - q.m).slice(0, 3); [...list.children].forEach((li, i) => { const k = by.findIndex((t) => t.i === i); li.classList.toggle('near', k >= 0); li.style.setProperty('--n', Math.max(0, k)); li.querySelector('small').textContent = k >= 0 ? `${by[k].m} m` : ''; });
-    map.querySelector('.way').setAttribute('d', by.map((t) => `M${x} ${y}L${TAPS[t.i][1]} ${TAPS[t.i][2]}`).join('')); s.classList.add('on'); me.classList.remove('drop'); void me.offsetWidth; me.classList.add('drop'); fit(); word.textContent = 'I have moved'; say.textContent = `Nearest water: ${by.map((t) => `${t.n}, ${t.m} metres`).join('; ')}.`; s.dispatchEvent(new CustomEvent('found', { bubbles: true, detail: by.map((t) => t.n) })); };
+    map.querySelector('.way').setAttribute('d', by.map((t) => `M${x} ${y}L${TAPS[t.i][1]} ${TAPS[t.i][2]}`).join('')); s.classList.add('on'); me.classList.remove('drop'); void me.offsetWidth; me.classList.add('drop'); fit(); word.textContent = 'I have moved'; say.textContent = `Nearest swims: ${by.map((t) => `${t.n}, ${t.m} metres`).join('; ')}.`; s.dispatchEvent(new CustomEvent('found', { bubbles: true, detail: by.map((t) => t.n) })); };
   new ResizeObserver(fit).observe(s); fit();
 }
 </script>

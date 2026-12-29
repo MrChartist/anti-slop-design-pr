@@ -4,29 +4,31 @@ title: One large pill with warmth that pools under the finger
 use: a single friendly action that starts something slow: heat, light, sleep, a song
 not: a row of buttons; two pools of light compete
 motion: the pool glides after the hand on a soft spring and stays where it was last touched; pressed, it spreads through the whole pill and slowly breathes
+picture: the cold outside, dark enough for the pill to be the one warm thing in it
 keys: arrows move the warmth along, Enter or Space presses
 -->
 <style>
-.c-btn-gradient-follow{--t:oklch(from var(--accent) .32 .11 28);container-type:inline-size;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(oklch(from var(--accent) .955 .025 75),oklch(from var(--accent) .9 .055 62));color:var(--t);font-family:var(--font-body);text-align:center}
-.c-btn-gradient-follow .in{display:grid;align-content:space-between;justify-items:center;height:33rem;padding:clamp(28px,5cqi,54px) clamp(16px,4cqi,48px)}
-.c-btn-gradient-follow .deg{margin:0;font:var(--display-weight) clamp(6rem,19cqi,12rem)/.8 var(--font-display);letter-spacing:-.06em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}.c-btn-gradient-follow .deg small{font-size:.55em;vertical-align:.5em;letter-spacing:0}
-.c-btn-gradient-follow button{all:unset;box-sizing:border-box;position:relative;isolation:isolate;overflow:clip;display:grid;place-items:center;width:min(56rem,100%);height:clamp(132px,19cqi,184px);border-radius:min(var(--radius-control),99px);background:oklch(from var(--accent) .36 .135 26);color:#fff;font:var(--display-weight) clamp(2.1rem,6.4cqi,4rem)/1 var(--font-display);letter-spacing:-.045em;cursor:pointer;box-shadow:0 2px 3px oklch(from var(--accent) .3 .12 26/.5),0 44px 50px -30px oklch(from var(--accent) .42 .16 30/.9);transition:scale .4s var(--spring),box-shadow .2s;-webkit-tap-highlight-color:transparent;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.c-btn-gradient-follow button:active{scale:.985;box-shadow:0 1px 2px oklch(from var(--accent) .3 .12 26/.5),0 20px 24px -18px oklch(from var(--accent) .42 .16 30/.9)}.c-btn-gradient-follow button:focus-visible{outline:4px solid var(--t);outline-offset:5px}
+.c-btn-gradient-follow{--t:oklch(from var(--accent) .32 .11 28);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#0b0a18;color:#fff;font-family:var(--font-body);text-align:center}
+.c-btn-gradient-follow>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 40%}.c-btn-gradient-follow::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(8 6 26/.3),#0000 30%,#0000 52%,rgb(8 4 16/.62) 82%)}
+.c-btn-gradient-follow .in{box-sizing:border-box;display:grid;grid-template-rows:1fr auto auto;gap:clamp(18px,2.6cqi,30px);justify-items:center;min-height:clamp(30rem,62cqi,60rem);padding:clamp(28px,4.4cqi,54px) clamp(16px,3.4cqi,48px) clamp(20px,3cqi,36px)}
+.c-btn-gradient-follow .deg{margin:0;text-shadow:0 4px 50px rgb(8 6 26/.5);font:var(--display-weight) clamp(6rem,19cqi,12rem)/.8 var(--font-display);letter-spacing:-.06em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}.c-btn-gradient-follow .deg small{font-size:.55em;vertical-align:.5em;letter-spacing:0}
+.c-btn-gradient-follow button{all:unset;box-sizing:border-box;position:relative;isolation:isolate;overflow:clip;display:grid;place-items:center;width:min(56rem,100%);height:clamp(132px,19cqi,184px);border-radius:min(var(--radius-control),99px);background:oklch(from var(--accent) .36 .135 26);color:#fff;font:var(--display-weight) clamp(2.1rem,6.4cqi,4rem)/1 var(--font-display);letter-spacing:-.045em;cursor:pointer;box-shadow:0 2px 3px rgb(0 0 0/.5),0 30px 60px -16px oklch(from var(--accent) .5 .19 32/.75);transition:scale .4s var(--spring),box-shadow .2s;-webkit-tap-highlight-color:transparent;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.c-btn-gradient-follow button:active{scale:.985;box-shadow:0 1px 2px oklch(from var(--accent) .3 .12 26/.5),0 20px 24px -18px oklch(from var(--accent) .42 .16 30/.9)}.c-btn-gradient-follow button:focus-visible{outline:4px solid #fff;outline-offset:5px}
 .c-btn-gradient-follow i{position:absolute;left:0;top:0;z-index:-1;width:0;height:0}
 .c-btn-gradient-follow i::before,.c-btn-gradient-follow i::after{content:"";position:absolute;left:0;top:0;translate:-50% -50%;border-radius:50%}
 .c-btn-gradient-follow i::before{width:780px;height:520px;background:radial-gradient(closest-side,oklch(from var(--accent) .62 .21 34),oklch(from var(--accent) .52 .19 30/.75) 45%,#0000)}.c-btn-gradient-follow i::after{width:340px;height:250px;background:radial-gradient(closest-side,oklch(from var(--accent) .78 .16 72),oklch(from var(--accent) .66 .18 48/.8) 42%,#0000)}
 .c-btn-gradient-follow button::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1.5px 1px rgb(255 255 255/.55),inset 0 16px 26px -16px rgb(255 255 255/.5),inset 0 -3px 4px rgb(0 0 0/.35),inset 0 -26px 34px -20px rgb(0 0 0/.42);pointer-events:none}
 .c-btn-gradient-follow button span{text-shadow:0 1px 2px oklch(from var(--accent) .35 .13 28/.6),0 2px 26px oklch(from var(--accent) .35 .13 28/.9)}
-.c-btn-gradient-follow p[role]{margin:0;font-weight:600;font-size:1.125rem;line-height:1.4}
+.c-btn-gradient-follow p[role]{margin:0;font-weight:600;font-size:clamp(1.0625rem,2cqi,1.375rem);line-height:1.4;text-wrap:balance;text-shadow:0 1px 10px rgb(0 0 0/.7)}
 .c-btn-gradient-follow [aria-pressed=true] span{color:var(--t);text-shadow:0 1px 14px oklch(from var(--accent) .88 .15 82)}
-@container (max-width:36rem){.c-btn-gradient-follow .in{height:29rem;padding-top:36px}}
+@container (max-width:36rem){.c-btn-gradient-follow .in{padding-top:36px}}
 @media (forced-colors:active){.c-btn-gradient-follow button{border:2px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-btn-gradient-follow button{transition:none}}
 </style>
-<section class="c-btn-gradient-follow" aria-label="The sauna by the lake"><div class="in">
+<section class="c-btn-gradient-follow" aria-label="The sauna by the lake"><img src="pictures/place-26.webp" alt="Green northern lights over a still lake with snow on its shore"><div class="in">
   <p class="deg"><span>11</span><small>°</small></p>
   <button type="button" aria-pressed="false"><i></i><span>Warm the sauna</span></button>
-  <p role="status">Cold since yesterday. It takes about forty minutes to eighty degrees.</p>
+  <p role="status">Cold since yesterday. Eighty degrees takes about forty minutes.</p>
 </div></section>
 <script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-gradient-follow')) {

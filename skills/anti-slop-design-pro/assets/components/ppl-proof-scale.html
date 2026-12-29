@@ -1,76 +1,58 @@
 <!--
 id: ppl-proof-scale
-title: A brass balance: what you claim in one pan, what you can show in the other
+title: A claim that only fills with ink as far as you can prove it
 use: a page that makes promises, when each promise has papers behind it that people can open
 not: ratings, or claims without a source; those show themselves up here
-motion: the beam swings as a real one does and settles within two seconds; a weight drops into the pan from the hand
-keys: arrows choose the claim; Tab to a weight, Enter puts it in the pan or takes it out
-scene: a brass balance on a pale apricot ground
+motion: every proof laid under the claim fills more of its words, one after the other, 60ms apart. At once for reduced motion
+keys: arrows choose the claim; Tab to a proof, Enter lays it down or takes it away
+picture: headphones on white, large; the product and its papers are examples
 -->
 <style>
-.c-ppl-proof-scale{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
-.c-ppl-proof-scale *{box-sizing:border-box}.c-ppl-proof-scale [hidden]{display:none!important}
-.c-ppl-proof-scale h2{margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,5.4cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-ppl-proof-scale p{margin:0;font-weight:500;text-wrap:pretty}
+.c-ppl-proof-scale{container-type:inline-size;--k:#101215;color:var(--k);font:500 1.0625rem/1.4 var(--font-body)}
+.c-ppl-proof-scale *{box-sizing:border-box}
+.c-ppl-proof-scale .in{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:space-between;gap:clamp(24px,3.4cqi,56px);min-height:min(66.7cqi,64rem);padding:clamp(24px,4.6cqi,76px);border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(#fff 62%,oklch(from var(--accent) .945 min(c,.014) h))}
+/* The photograph stands on white, so its ground falls away. */
+.c-ppl-proof-scale .pic{position:absolute;z-index:-1;right:0;top:0;height:100%;width:52%;overflow:hidden;mix-blend-mode:multiply}
+.c-ppl-proof-scale .pic img{position:absolute;left:50%;top:50%;width:116cqi;max-width:none;translate:-48.9% -47%}
+.c-ppl-proof-scale .say{display:grid;gap:clamp(18px,2.6cqi,40px);max-width:58cqi;align-content:start}
+.c-ppl-proof-scale h2{margin:0;min-height:2.9em;font:var(--display-weight) clamp(2.9rem,7.8cqi,8.6rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ppl-proof-scale h2 span{color:color-mix(in oklab,var(--k) 47%,#fff);transition:color .35s calc(var(--i)*60ms)}.c-ppl-proof-scale h2 .on{color:var(--k)}
+.c-ppl-proof-scale .st{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0;font-size:clamp(1.125rem,1.85cqi,1.7rem);line-height:1.35;font-weight:600;min-height:4.1em;max-width:min(31em,46cqi)}@container (max-width:44rem){.c-ppl-proof-scale .st{max-width:none}}
+.c-ppl-proof-scale .bar{display:flex;gap:4px;flex:none}.c-ppl-proof-scale .bar i{width:clamp(16px,2.2cqi,32px);height:14px;border-radius:5px;background:oklch(from var(--accent) .9 min(c,.02) h);box-shadow:inset 0 1px 2px rgb(0 0 0/.2);transition:background-color .3s}.c-ppl-proof-scale .bar .on{background:var(--k);box-shadow:none}.c-ppl-proof-scale .ok .bar .on{background:oklch(.55 .15 150)}
+.c-ppl-proof-scale .lay{display:flex;flex-wrap:wrap;gap:10px;min-height:76px;max-width:60cqi}
+.c-ppl-proof-scale button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 14px;min-height:76px;padding:12px 26px 12px 16px;border-radius:26px;corner-shape:var(--corner);background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.1),0 14px 30px -14px rgb(0 0 0/.34);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .2s,color .2s,scale .35s var(--spring)}
+.c-ppl-proof-scale button:active{scale:.97}.c-ppl-proof-scale button:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.c-ppl-proof-scale button b{display:block;font-size:1.125rem;font-weight:650;letter-spacing:-.01em;line-height:1.25}.c-ppl-proof-scale button small{font-size:1rem;font-weight:500;color:#50545c}
+.c-ppl-proof-scale button svg{width:34px;height:34px;padding:7px;border-radius:50%;background:#eceef1;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.c-ppl-proof-scale button .y,.c-ppl-proof-scale [aria-pressed=true] .n{display:none}.c-ppl-proof-scale [aria-pressed=true] .y{display:block}
+.c-ppl-proof-scale [aria-pressed=true]{background:var(--k);color:#fff}.c-ppl-proof-scale [aria-pressed=true] small{color:#c9ccd2}.c-ppl-proof-scale [aria-pressed=true] svg{background:rgb(255 255 255/.18)}
+.c-ppl-proof-scale .none{margin:0;align-self:center;font-size:1.125rem;font-weight:600}
+.c-ppl-proof-scale fieldset{all:unset;display:flex;flex-wrap:wrap;gap:2px;justify-self:start;padding:5px;border-radius:30px;background:oklch(from var(--accent) .92 min(c,.014) h/.85);box-shadow:inset 0 1px 3px rgb(0 0 0/.14)}
+.c-ppl-proof-scale label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:99px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-ppl-proof-scale label input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.c-ppl-proof-scale label:has(:checked){background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.14),0 6px 14px -6px rgb(0 0 0/.3)}.c-ppl-proof-scale label:has(:focus-visible){outline:3px solid var(--k);outline-offset:1px}
 .c-ppl-proof-scale .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.c-ppl-proof-scale .k{all:unset;box-sizing:border-box;display:inline-grid;place-content:center;min-height:50px;padding:6px 26px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;line-height:1.2;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .25s,background-color .25s}
-.c-ppl-proof-scale .k:active{scale:.96}
-@media (prefers-reduced-motion:reduce){.c-ppl-proof-scale *,.c-ppl-proof-scale ::before,.c-ppl-proof-scale ::after{transition:none!important;animation:none!important}}
-.c-ppl-proof-scale{color:oklch(from var(--accent) .29 .06 42);}
-.c-ppl-proof-scale .in{background:radial-gradient(60% 70% at 66% 6%,rgb(255 255 255/.85),#0000),linear-gradient(oklch(from var(--accent) .9 .055 62) 52%,oklch(from var(--accent) .86 .065 60) 54%,oklch(from var(--accent) .8 .08 54) 54.4%,oklch(from var(--accent) .87 .065 58));position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.62fr);grid-template-rows:1fr auto;gap:0 clamp(16px,3cqi,34px);min-height:38rem;padding:clamp(20px,4.2cqi,46px)}
-.c-ppl-proof-scale .say{align-self:start}.c-ppl-proof-scale h2{--h:clamp(2.6rem,6.4cqi,4.5rem)}.c-ppl-proof-scale .say p{margin-top:12px;min-height:4.4em;font-size:1.125rem;max-width:22em}
-.c-ppl-proof-scale fieldset{align-self:end;margin:0;padding:0;border:0;min-width:0;display:grid;gap:2px}
-.c-ppl-proof-scale .c{position:relative;display:grid;align-items:center;min-height:46px;padding:7px 16px 8px 40px;border-radius:min(var(--radius-control),24px);font-weight:600;font-size:1.0625rem;line-height:1.25;cursor:pointer}
-.c-ppl-proof-scale .c input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.c-ppl-proof-scale .c::before{content:"";position:absolute;left:13px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor}
-.c-ppl-proof-scale .c:has(:checked){background:#fff;box-shadow:0 1px 2px rgb(90 30 0/.2),0 12px 18px -12px rgb(90 30 0/.6)}.c-ppl-proof-scale .c:has(:checked)::before{background:currentColor}
-.c-ppl-proof-scale .c:has(:focus-visible),.c-ppl-proof-scale .e:focus-visible{outline:3px solid oklch(from var(--accent) .29 .06 42);outline-offset:2px}
-.c-ppl-proof-scale .art{grid-area:1/2;width:100%;height:100%;min-height:22rem;overflow:visible;align-self:end}
-.c-ppl-proof-scale .art text{font:650 15px var(--font-body);text-anchor:middle;fill:oklch(from var(--accent) .98 .02 80)}
-.c-ppl-proof-scale .b1{stop-color:oklch(from var(--accent) .97 .05 98)}.c-ppl-proof-scale .b2{stop-color:oklch(from var(--accent) .8 .12 85)}.c-ppl-proof-scale .b3{stop-color:oklch(from var(--accent) .5 .09 68)}.c-ppl-proof-scale .b4{stop-color:oklch(from var(--accent) .68 .115 80)}
-.c-ppl-proof-scale .wt{transition:opacity .2s}
-.c-ppl-proof-scale .shelf{grid-area:2/2;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:5.4rem;align-items:center}
-.c-ppl-proof-scale .e{all:unset;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;flex:0 1 15rem;min-height:62px;padding:8px 18px 9px 11px;border-radius:min(var(--radius-control),20px);cursor:pointer;color:oklch(from var(--accent) .29 .06 42);background:linear-gradient(#fff,oklch(from var(--accent) .965 .015 70));box-shadow:0 1px 2px rgb(90 30 0/.26),0 14px 20px -12px rgb(90 30 0/.7);-webkit-tap-highlight-color:transparent;transition:scale .3s var(--spring),opacity .2s}
-.c-ppl-proof-scale .e:active{scale:.97}.c-ppl-proof-scale .e b{display:block;font-weight:650;font-size:1rem;line-height:1.2}.c-ppl-proof-scale .e small{display:block;font-weight:500;font-size:.9375rem;line-height:1.3}
-.c-ppl-proof-scale .e i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font:700 1.0625rem/1 var(--font-body);background:radial-gradient(circle at 38% 24%,#fff,#0000 46%),radial-gradient(circle,oklch(from var(--accent) .8 .12 85) 58%,oklch(from var(--accent) .55 .1 70));box-shadow:inset 0 0 0 1px rgb(80 40 0/.35),0 4px 5px -1px rgb(80 30 0/.5);transition:opacity .2s,scale .3s var(--spring)}
-.c-ppl-proof-scale .e[aria-pressed=true]{background:rgb(120 60 10/.1);box-shadow:inset 0 2px 5px rgb(110 50 0/.26),0 1px 0 rgb(255 255 255/.7)}.c-ppl-proof-scale .e[aria-pressed=true] i{opacity:.28;scale:.8}
-.c-ppl-proof-scale .none{font-weight:600;font-size:1.0625rem}.c-ppl-proof-scale .ex{grid-column:1/-1;margin-top:14px;font-size:.9375rem}
-@container (max-width:44rem){.c-ppl-proof-scale .in{background:radial-gradient(90% 50% at 50% 20%,rgb(255 255 255/.8),#0000),oklch(from var(--accent) .88 .06 60);display:flex;flex-direction:column;padding:26px 20px;gap:14px;min-height:0}.c-ppl-proof-scale fieldset{order:4;align-self:flex-start;margin-inline:0}.c-ppl-proof-scale .say p{min-height:5.8em;font-size:1.0625rem}.c-ppl-proof-scale .art{min-height:0;height:auto}.c-ppl-proof-scale .shelf{min-height:9.6rem;align-content:start}.c-ppl-proof-scale .e{flex:1 1 100%}.c-ppl-proof-scale .ex{order:5;margin:0}}
-.c-ppl-proof-scale .e[aria-pressed=true] i{opacity:1;background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+@container (max-width:44rem){.c-ppl-proof-scale .in{align-content:start;gap:20px;padding:26px 20px}.c-ppl-proof-scale .pic{position:relative;order:-1;width:auto;height:16rem;margin:-6px -20px -8px}.c-ppl-proof-scale .pic img{width:36rem;translate:-48.9% -45%}.c-ppl-proof-scale :is(.say,.lay){max-width:none}.c-ppl-proof-scale h2{min-height:1.95em}.c-ppl-proof-scale .st{min-height:4.2em;align-content:start}.c-ppl-proof-scale .lay{min-height:10.2rem;align-content:start}.c-ppl-proof-scale button{flex:1 1 100%}.c-ppl-proof-scale fieldset{display:grid;grid-template-columns:1fr 1fr;justify-self:stretch}}
+@media (forced-colors:active){.c-ppl-proof-scale .bar .on{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-ppl-proof-scale *{transition:none!important}}
 </style>
-<section class="c-ppl-proof-scale" aria-labelledby="ppl-proof-scale-h"><div class="in">
-  <div class="say" role="status"><h2 id="ppl-proof-scale-h"></h2><p></p></div>
-  <fieldset><legend class="vh">The claim to weigh</legend></fieldset>
-  <svg class="art" viewBox="0 0 640 430" role="img"><defs><linearGradient id="ppl-proof-scale-m"><stop class="b3"/><stop offset=".22" class="b2"/><stop offset=".38" class="b1"/><stop offset=".55" class="b2"/><stop offset="1" class="b3"/></linearGradient><linearGradient id="ppl-proof-scale-n" x2="0" y2="1"><stop class="b1"/><stop offset=".35" class="b2"/><stop offset="1" class="b3"/></linearGradient><linearGradient id="ppl-proof-scale-i" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".42"/><stop offset=".25" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-opacity=".4"/></linearGradient><radialGradient id="ppl-proof-scale-s"><stop stop-opacity=".42"/><stop offset="1" stop-opacity="0"/></radialGradient></defs>
-    <ellipse cx="320" cy="412" rx="210" ry="17" fill="url(#ppl-proof-scale-s)"/><ellipse class="sa" cy="412" rx="100" ry="11" fill="url(#ppl-proof-scale-s)"/><ellipse class="sb" cy="412" rx="100" ry="11" fill="url(#ppl-proof-scale-s)"/>
-    <path d="M206 408c0-14 60-14 80-26h68c20 12 80 12 80 26z" fill="url(#ppl-proof-scale-m)"/><path d="M206 406h228v5H206z" class="b" fill="url(#ppl-proof-scale-m)"/><path d="M286 382c14-3 54-3 68 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
-    <path d="M311 382c4-60 2-110 0-160 0-60 4-100 5-138h8c1 38 5 78 5 138-2 50-4 100 0 160z" fill="url(#ppl-proof-scale-m)"/><ellipse cx="320" cy="300" rx="16" ry="8" fill="url(#ppl-proof-scale-m)"/><ellipse cx="320" cy="222" rx="13" ry="7" fill="url(#ppl-proof-scale-m)"/>
-    <path d="M292 158a60 60 0 0 1 56 0" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.500" stroke-dasharray="1.500 4.500"/>
-    <g class="pa"></g><g class="pb"></g>
-    <g class="beam"><path d="M320 62c40 0 90 14 196 14a8 8 0 0 1 0 14c-120 2-150 14-196 14S244 92 124 90a8 8 0 0 1 0-14c106 0 156-14 196-14zM320 74c-26 0-50 5-80 8 30 4 54 9 80 9s50-5 80-9c-30-3-54-8-80-8z" fill="url(#ppl-proof-scale-n)" fill-rule="evenodd"/><path d="M317 100h6l-3 60z" fill="url(#ppl-proof-scale-n)"/><circle cx="124" cy="83" r="6" fill="url(#ppl-proof-scale-n)"/><circle cx="516" cy="83" r="6" fill="url(#ppl-proof-scale-n)"/></g>
-    <circle cx="320" cy="82" r="13" fill="url(#ppl-proof-scale-n)"/><circle cx="320" cy="82" r="4" fill-opacity=".5"/><path d="M312 66c0-12 16-12 16 0z" fill="url(#ppl-proof-scale-m)"/><circle cx="320" cy="50" r="8" fill="url(#ppl-proof-scale-m)"/></svg>
-  <div class="shelf" role="group" aria-label="What can be shown for it"></div>
-  <p class="ex">The jacket and its papers are examples.</p>
+<section class="c-ppl-proof-scale" aria-label="What we claim, and what we can show"><div class="in">
+  <div class="pic"><img src="pictures/made-1.webp" alt="Black headphones, standing upright" draggable="false"></div>
+  <div class="say"><h2></h2><p class="st" role="status"></p></div>
+  <div class="lay" role="group" aria-label="What can be shown for it"></div>
+  <fieldset><legend class="vh">The claim</legend></fieldset>
 </div></section>
 <script type="module" async>
-for (const s of document.querySelectorAll('.c-ppl-proof-scale')) {
-  // claim, the word on its iron, how much it takes, what can be shown for it [name, where, weight], then what to say when it holds or never can
+for (const [n, s] of [...document.querySelectorAll('.c-ppl-proof-scale')].entries()) {
+  // short name, the claim, how much it takes, what can be shown for it [name, where, weight], then what to say when it holds or never can
   const C = [
-    ['Dry for three hours in hard rain', 'DRY 3 H', 5, [['Rain test, sheet 2217', '190 minutes, 12 March', 3], ['The second jacket', '184 minutes, same day', 2]], 'Two jackets stood under the shower for more than three hours, and both papers are here to read.'],
-    ['We mend it for as long as you have it', 'MENDED', 4, [['The mending book', '214 jackets last year', 2], ['Zips on the shelf', 'every size since 2009', 1], ['Printed on the bill', 'so you can hold us to it', 1]], 'The book, the zips and the bill all say the same thing.'],
-    ['The softest in the world', 'SOFTEST', 9, [['Asked in the shop', 'six people, one Saturday', 1]], '', 'Six people are not the world. Write: six of us find it soft. That would hold.'],
-    ['Everybody loves it', 'LOVED', 7, [], '', 'There is nothing to put in the other pan, so it hangs in the air. Leave this one out.'],
+    ['Battery', 'Thirty hours on one charge', 5, [['Played to the end', 'Sheet 2217, 31 hours 10', 3], ['The second pair', 'Same shelf, 30 hours 4', 2]], 'Two pairs played for more than thirty hours. Both sheets are here to read.'],
+    ['Mending', 'We mend them as long as you have them', 4, [['The mending book', '214 pairs last year', 2], ['Pads on the shelf', 'Every size since 2009', 1], ['Printed on the bill', 'So you can hold us to it', 1]], 'The book, the shelf and the bill all say the same thing.'],
+    ['Softness', 'The softest in the world', 9, [['Asked in the shop', 'Six people, one Saturday', 1]], '', 'Six people are not the world. Write: six of us find them soft.'],
+    ['Love', 'Everybody loves them', 7, [], '', 'Nobody has shown this. Leave it out.'],
   ];
-  const $ = (q) => s.querySelector(q), beam = $('.beam'), pa = $('.pa'), pb = $('.pb'), sa = $('.sa'), sb = $('.sb'), shelf = $('.shelf'), set = $('fieldset'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let at = 0, on = [0], a = 0, v = 0, goal = 0, swing = [0, 0], sv = [0, 0], raf = 0, last = 0, drop = -1, dy = 0;
-  const pan = '<path d="M0 0-86 176M0 0 86 176M0 0-20 184M0 0 24 184" fill="none" style="stroke:oklch(.52 .09 68)" stroke-width="1.800"/>', dish = '<path d="M-92 176h184c-6 26-46 38-92 38s-86-12-92-38z" fill="url(#ppl-proof-scale-n)"/><ellipse cy="176" rx="92" ry="9" fill="url(#ppl-proof-scale-m)"/><path d="M-90 175q90 14 180 0" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.500"/>';
-  const iron = (w, k) => { const h = 46 + k * 5, b = 46 + k * 3.4; return `<path d="M-12 ${180 - h}c-10-26 34-26 24 0" fill="none" style="stroke:oklch(.33 .02 40)" stroke-width="8"/><path d="M${-b} 180 ${-b + 13} ${180 - h}q2-6 8-6H${b - 21}q6 0 8 6L${b} 180q-${b} 10-${2 * b} 0z" style="fill:oklch(.37 .025 40)"/><path d="M${-b} 180 ${-b + 13} ${180 - h}q2-6 8-6H${b - 21}q6 0 8 6L${b} 180q-${b} 10-${2 * b} 0z" fill="url(#ppl-proof-scale-i)"/><text y="${184 - h / 2}">${w}</text>`; };
-  const brass = (x, k) => { const w = 15 + k * 4, h = 26 + k * 12; return `<g class="wt" data-x="${x}"><path d="M${x - 4} ${170 - h}h8v12h-8z" fill="url(#ppl-proof-scale-m)"/><ellipse cx="${x}" cy="${165 - h}" rx="${w * .5}" ry="6" fill="url(#ppl-proof-scale-n)"/><path d="M${x - w} ${182 - h}q${w}-8 ${2 * w} 0V179q-${w} 8-${2 * w} 0z" fill="url(#ppl-proof-scale-m)"/><path d="M${x - w} ${182 - h}q${w} 8 ${2 * w} 0" fill="none" stroke="#fff" stroke-opacity=".7"/><text x="${x}" y="${189 - h / 2}" style="fill:oklch(.3 .06 60)">${k}</text></g>`; };
-  const put = () => { a += v * 0; const A = a * Math.PI / 180, c = Math.cos(A), d = Math.sin(A), lx = 320 - 196 * c, ly = 82 - 196 * d, rx = 320 + 196 * c, ry = 82 + 196 * d; beam.setAttribute('transform', `rotate(${a} 320 82)`); pa.setAttribute('transform', `translate(${lx} ${ly + 4}) rotate(${swing[0]})`); pb.setAttribute('transform', `translate(${rx} ${ry + 4}) rotate(${swing[1]})`); for (const [e, x, y] of [[sa, lx, ly], [sb, rx, ry]]) { e.setAttribute('cx', x); e.style.opacity = Math.max(.15, Math.min(1, (y - 10) / 130)); } if (drop >= 0) pb.querySelectorAll('.wt')[drop]?.setAttribute('transform', `translate(0 ${dy})`); };
-  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; for (; dt > 0; dt -= .004) { if (dy < 0) { dy = Math.min(0, dy + (260 + (170 + dy) * 5) * .004); if (dy === 0) v += 14; } const f = dy < 0 ? v * 0 : 1; v += ((goal - a) * 26 * f - v * 2.7) * .004; a += v * .004; [0, 1].forEach((i) => { sv[i] += (-swing[i] * 44 - sv[i] * 2.6 + v * .5) * .004; swing[i] += sv[i] * .004; }); } put(); raf = Math.abs(goal - a) + Math.abs(v) + Math.abs(swing[0]) + Math.abs(sv[0]) * .3 > .06 || dy < 0 ? requestAnimationFrame(tick) : 0; };
-  const weigh = (say) => { const [t, w, need, E, yes, never] = C[at], have = on.reduce((x, i) => x + E[i][2], 0), all = E.reduce((x, e) => x + e[2], 0), ok = have >= need; goal = Math.max(-15, Math.min(15, (have - need) * 3.4)); pa.innerHTML = pan + iron(w, need) + dish; const xs = [[0], [-32, 30], [-46, 0, 46]][on.length - 1] || []; pb.innerHTML = pan + on.map((i, k) => brass(xs[k], E[i][2])).join('') + dish;
-    $('h2').textContent = ok ? 'It holds' : !E.length ? 'Up in the air' : never && have === all ? 'Too big a word' : 'Not yet'; $('.say p').textContent = ok ? yes : !E.length || (never && have === all) ? never : `The claim takes ${need}. ${have ? `There is ${have} in the pan` : 'The pan is empty'}. Put in what you can show for it.`; $('.art').ariaLabel = `A balance. ${t}: ${need}. Shown for it: ${have}.`;
-    shelf.querySelectorAll('.e').forEach((e, i) => { e.ariaPressed = String(on.includes(i)); }); if (calm) { a = goal; v = 0; drop = -1; dy = 0; put(); } else { put(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } } };
-  const load = (i, first) => { at = i; on = first ? [0] : []; drop = -1; dy = 0; const E = C[i][3]; shelf.innerHTML = E.length ? E.map(([n, w, k]) => `<button class="e" type="button" aria-pressed="false"><i>${k}</i><span><b>${n}</b><small>${w}</small></span></button>`).join('') : '<p class="none">No paper, no number, no name.</p>'; [...shelf.querySelectorAll('.e')].forEach((e, k) => { e.onclick = () => { if (on.includes(k)) { on = on.filter((x) => x !== k); drop = -1; dy = 0; } else { on.push(k); if (!calm) { drop = on.length - 1; dy = -170; } } weigh(); }; }); weigh(); };
-  set.insertAdjacentHTML('beforeend', C.map((c, i) => `<label class="c"><input type="radio" name="ppl-proof-scale" value="${i}" ${i ? '' : 'checked'}>${c[0]}</label>`).join('')); set.onchange = (e) => load(+e.target.value); a = -9; load(0, true);
+  const $ = (q) => s.querySelector(q), h = $('h2'), st = $('.st'), lay = $('.lay'), set = $('fieldset'); let at = 0, on = [0];
+  const weigh = () => { const [, , need, E, yes, never] = C[at], have = on.reduce((x, i) => x + E[i][2], 0), ok = have >= need, w = [...h.querySelectorAll('span')]; let n = 0; const all = w.reduce((a, e) => a + e.textContent.length, 0); w.forEach((e) => { n += e.textContent.length; e.classList.toggle('on', n / all <= have / need + .02); });
+    st.classList.toggle('ok', ok); st.innerHTML = `<span class="bar" aria-hidden="true">${Array.from({ length: need }, (_, i) => `<i class="${i < have ? 'on' : ''}"></i>`).join('')}</span><span>${ok ? `It holds. ${yes}` : never && have === E.reduce((x, e) => x + e[2], 0) ? never : `Not yet. It takes ${need}, and ${have ? `${have} ${have > 1 ? 'are' : 'is'}` : 'nothing is'} shown.`}</span>`; lay.querySelectorAll('button').forEach((e, i) => { e.ariaPressed = String(on.includes(i)); }); };
+  const load = (i, first) => { at = i; on = first ? [0] : []; h.innerHTML = C[i][1].split(' ').map((w, k) => `<span style="--i:${k}">${w}</span>`).join(' '); lay.innerHTML = C[i][3].map(([a, b, k]) => `<button type="button" aria-pressed="false" aria-label="${a}, ${b}. Counts for ${k}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="n" d="M10 3v14M3 10h14"/><path class="y" d="M4 10.500 8.200 15 16 5.500"/></svg><span><b>${a}</b><small>${b}</small></span></button>`).join('') || '<p class="none">No sheet, no number, no name.</p>'; [...lay.querySelectorAll('button')].forEach((e, k) => { e.onclick = () => { on = on.includes(k) ? on.filter((x) => x !== k) : [...on, k]; weigh(); }; }); weigh(); };
+  set.insertAdjacentHTML('beforeend', C.map((c, i) => `<label><input type="radio" name="ppl-proof-scale-${n}" value="${i}" aria-label="${c[1]}" ${i ? '' : 'checked'}>${c[0]}</label>`).join('')); set.onchange = (e) => load(+e.target.value); load(0, true);
 }
 </script>

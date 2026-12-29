@@ -5,14 +5,18 @@ use: things kept inside other things, three levels deep or more: buildings, fold
 not: two levels; a link back to the list is enough. Not for steps in a form
 motion: a list grows out of the name it changes, on a spring; the path itself never moves
 keys: Tab walks the path; Enter on an arrow opens what is beside it; arrows, Home, End and typing find one; Escape returns
+picture: one of the thing at the end of the path, filling the frame
 -->
 <style>
-.c-path{container-type:inline-size;overflow:hidden;min-height:22rem;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
-.c-path{display:grid;align-content:start}
-.c-path>img{display:block;box-sizing:border-box;width:calc(100% - 24px);height:clamp(13rem,34cqi,26rem);margin:0 12px 12px;object-fit:cover;object-position:50% 78%;border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner)}
+.c-path{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:start;width:100%;aspect-ratio:3/2;min-height:36rem;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
+/* The place itself fills the frame; the way to it is a pane of glass across the top. */
+.c-path>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.c-path .card{margin:clamp(10px,1.6cqi,18px);border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner)}
+.c-path:has(>img:not([hidden])) .card{background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}
+@container (min-width:52rem){.c-path>img:not([hidden])~.card{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:end}}
 .c-path>img[hidden]{display:none}
 .c-path :is(ol,ul){list-style:none;margin:0;padding:0}
-.c-path nav{padding:clamp(14px,2.4cqi,26px) clamp(20px,4cqi,44px) 0}
+.c-path nav{padding:clamp(10px,1.6cqi,22px) clamp(18px,3cqi,44px) clamp(12px,2cqi,30px)}
 .c-path ol{display:flex;flex-wrap:wrap;align-items:center;margin-left:-10px}
 .c-path ol li{display:flex;align-items:center;min-width:0}
 .c-path ol li:not(:last-child,.first)::before{content:"";flex:none;width:2px;height:1.2em;margin:0 5px;border-radius:2px;background:currentColor;opacity:.3;rotate:18deg}
@@ -20,7 +24,7 @@ keys: Tab walks the path; Enter on an arrow opens what is beside it; arrows, Hom
 .c-path .measure{flex-wrap:nowrap;white-space:nowrap}
 .c-path .measure>li{flex:none}
 .c-path .list a>span{overflow-wrap:anywhere}
-.c-path nav a{display:flex;align-items:center;min-height:44px;padding:4px 10px;color:var(--muted);font-weight:600;letter-spacing:-.01em;line-height:1.2;text-decoration:none;overflow-wrap:anywhere;border-radius:min(var(--radius-control),22px)}
+.c-path nav a{display:flex;align-items:center;min-height:44px;padding:4px 10px;color:color-mix(in srgb,var(--ink) 78%,var(--muted));font-size:1.125rem;font-weight:600;letter-spacing:-.01em;line-height:1.2;text-decoration:none;overflow-wrap:anywhere;border-radius:min(var(--radius-control),22px)}
 .c-path nav a:has(+button){padding-right:2px}
 .c-path ol button{flex:none;display:grid;place-items:center;width:32px;height:44px;padding:0;border:0;border-radius:min(var(--radius-control),22px);background:none;color:inherit;font:inherit;cursor:pointer}
 .c-path ol button::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;transition:rotate var(--t-small) var(--ease-out),translate var(--t-small) var(--ease-out)}
@@ -29,18 +33,18 @@ keys: Tab walks the path; Enter on an arrow opens what is beside it; arrows, Hom
 .c-path .more button::after,.c-path .more button::before,.c-path .more i{content:"";flex:none;width:5px;height:5px;border:0;border-radius:50%;background:currentColor;translate:none;rotate:none}
 @media (pointer:coarse){.c-path ol button{width:44px}}
 /* The end of the path is the title of the page, so the name is said once. */
-.c-path ol li:last-child{flex-basis:100%;padding:14px 0 0 10px}
-.c-path h2{margin:0;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:clamp(2.75rem,10cqi,6.5rem);line-height:.96;overflow-wrap:break-word;min-width:0;outline-offset:6px}
+.c-path ol li:last-child{flex-basis:100%;padding:6px 0 0 10px}
+.c-path h2{margin:0;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:clamp(2.75rem,8.6cqi,8rem);line-height:.96;overflow-wrap:break-word;min-width:0;outline-offset:6px}
 .c-path li:last-child button{width:52px;height:52px;margin:.6cqi 0 0 clamp(10px,1.6cqi,18px);background:var(--soft);box-shadow:var(--soft-edge)}
 .c-path li:last-child button::after{width:10px;height:10px;border-width:0 2px 2px 0}
 /* No room left: the one thing kept is the way back. */
 .c-path .tight .up a::before{content:"";flex:none;width:9px;height:9px;margin-right:.5em;border:solid currentColor;border-width:0 0 2px 2px;rotate:45deg}
 .c-path .tight .up::before{display:none}
 .c-path nav :focus-visible{outline:3px solid var(--ink);outline-offset:-2px;border-radius:min(var(--radius-control),22px)}
-.c-path .page{padding:clamp(18px,3cqi,30px) clamp(20px,4cqi,44px) clamp(20px,4cqi,44px)}
-.c-path .page p{margin:0 0 20px;max-width:42ch;font-size:1.1875rem;font-weight:500;line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}
-.c-path .page ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr));gap:8px;margin-inline:-8px}
-.c-path .page a{display:flex;align-items:center;min-height:64px;padding:0 20px;border-radius:min(var(--radius-control),24px);background:var(--well);color:inherit;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.c-path .page{padding:0 clamp(18px,3cqi,44px) clamp(20px,3cqi,40px) calc(clamp(18px,3cqi,44px) + 3px)}
+.c-path .page p{margin:0;max-width:42ch;font-size:clamp(1.125rem,1.9cqi,1.625rem);font-weight:500;line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}
+.c-path .page ul:not(:empty){margin-top:20px}.c-path .page ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr));gap:12px}
+.c-path .page a{display:flex;align-items:center;min-height:64px;padding:0 20px;border-radius:min(var(--radius-control),24px);background:var(--soft);box-shadow:var(--soft-edge);color:inherit;font-size:1.0625rem;font-weight:600;letter-spacing:-.01em;text-decoration:none}
 .c-path .page a:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 @media (hover:hover){.c-path ol button:hover{background:color-mix(in oklab,currentColor 9%,transparent)}.c-path nav li:last-child button:hover{background:var(--soft);box-shadow:var(--soft-over)}.c-path nav a:hover{color:var(--ink)}.c-path .page a:hover{background:color-mix(in oklab,var(--ink) 11%,var(--surface))}}
 .c-path .list{position:fixed;inset:auto;margin:0;box-sizing:border-box;min-width:15rem;max-width:min(22rem,100vw - 16px);max-height:min(21rem,70vh);overflow:auto;scrollbar-width:none;overscroll-behavior:contain;padding:8px;border:0;border-radius:min(var(--radius-plate),28px);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge),0 26px 60px -18px rgb(0 0 0/.42);opacity:0;scale:.96;transition:opacity .12s,scale .35s var(--spring)}
@@ -57,15 +61,15 @@ keys: Tab walks the path; Enter on an arrow opens what is beside it; arrows, Hom
 @media (prefers-reduced-motion:reduce){.c-path .list,.c-path ol button::after{transition:none}}
 </style>
 <div class="c-path">
-  <nav aria-label="Where you are"><ol>
+  <img src="pictures/room-4.webp" alt="A white kitchen, the sink and its tap under a window">
+  <div class="card"><nav aria-label="Where you are"><ol>
     <li class="first"><a href="#/hallam-court">Hallam Court</a></li>
     <li><a href="#/hallam-court/block-c">Block C</a></li>
     <li><a href="#/hallam-court/block-c/second-floor">Second floor</a></li>
     <li class="up"><a href="#/hallam-court/block-c/second-floor/flat-34">Flat 34</a></li>
     <li><h2 tabindex="-1" aria-current="page">Kitchen tap</h2></li>
   </ol></nav>
-  <div class="page"><p>It drips. Tomasz comes on Thursday morning with a new washer.</p></div>
-  <img src="pictures/room-4.webp" alt="A white kitchen, the sink and its tap under a window" width="1180" height="787">
+  <div class="page"><p>It drips. Tomasz comes on Thursday morning with a new washer.</p></div></div>
   <div class="list" popover id="c-path-list"></div>
 </div>
 <script type="module" async>

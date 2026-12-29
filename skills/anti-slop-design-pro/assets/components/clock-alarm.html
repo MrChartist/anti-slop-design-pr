@@ -3,61 +3,61 @@ id: clock-alarm
 title: An alarm that says how long you will sleep
 use: a waking time with a bedtime before it: a sleep app, a hotel room, a shift worker’s phone
 not: a reminder in the daytime, where one time field is enough
-motion: each end follows the finger and snaps to five minutes, and the whole night turns if you take the arc; the handle grows a little while it is held
+motion: each end follows the finger and snaps to five minutes, and the whole night moves if you take the middle; the end you hold grows a little
 keys: two sliders, arrows five minutes, Page Up and Down an hour, past midnight without stopping; the days and the switch are buttons
-picture: sky-4.webp
+picture: place-7.webp
 -->
 <style>
-.c-clock-alarm{container-type:inline-size;--moon:oklch(from var(--accent) .7 .12 285);--dawn:oklch(from var(--accent) .83 .14 70);font-family:var(--font-body)}
-.c-clock-alarm .night{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(20px,4cqi,52px);justify-items:center;align-items:center;padding:clamp(22px,4.4cqi,56px) clamp(10px,3.6cqi,48px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#10142c}
-.c-clock-alarm .night>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:70% 70%}
-.c-clock-alarm .night::before{content:"";position:absolute;inset:0;z-index:-1;background:rgb(0 0 0/.24)}
-@container (min-width:48rem){.c-clock-alarm .night{grid-template-columns:auto minmax(0,1fr)}}
-.c-clock-alarm .ring{position:relative;width:min(24rem,100cqi - 32px);aspect-ratio:1;border-radius:50%;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.c-clock-alarm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.c-clock-alarm .track{fill:none;stroke:rgb(0 0 0/.42);stroke-width:30}.c-clock-alarm .arc{fill:none;stroke:url(#clock-alarm-sleep);stroke-width:30;stroke-linecap:round;cursor:grab}.c-clock-alarm .dash{fill:none;stroke:rgb(0 0 0/.3);stroke-width:12;stroke-dasharray:1.5 4.6;pointer-events:none}
-.c-clock-alarm .lines{stroke:rgb(255 255 255/.45);stroke-width:.9;stroke-linecap:round}.c-clock-alarm text{fill:rgb(255 255 255/.85);font:600 8px var(--font-body);text-anchor:middle;dominant-baseline:central}
-.c-clock-alarm .end{position:absolute;left:var(--x);top:var(--y);width:52px;height:52px;margin:-26px;display:grid;place-items:center;border-radius:50%;cursor:grab;color:#14142a;touch-action:none}
-.c-clock-alarm .end::before{content:"";position:absolute;inset:6px;border-radius:50%;background:linear-gradient(#fff,#e6e6ec);box-shadow:inset 0 -2px 3px rgb(0 0 0/.16),0 4px 10px rgb(0 0 0/.55);transition:scale .35s var(--spring)}.c-clock-alarm .held::before{scale:1.18}.c-clock-alarm .held{cursor:grabbing}
-.c-clock-alarm .end svg{position:relative;inset:auto;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.c-clock-alarm .mid{position:absolute;inset:27%;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none}.c-clock-alarm .mid b{font:var(--display-weight) clamp(2.4rem,11cqi,3.6rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;white-space:nowrap}.c-clock-alarm .mid b small{font-size:.45em;margin-inline:.1em;letter-spacing:0;opacity:.75}.c-clock-alarm .mid span{font-size:var(--text-1);font-weight:600;opacity:.8}
-.c-clock-alarm .side{justify-self:stretch;display:grid;gap:18px;max-width:30rem;width:100%;margin-inline:auto}
-.c-clock-alarm .times{display:grid;grid-template-columns:1fr 1fr;gap:12px}.c-clock-alarm .times div{padding:14px 18px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-size:var(--text-1);font-weight:600}.c-clock-alarm .times b{display:block;margin-top:2px;font:var(--display-weight) clamp(1.8rem,5cqi,2.4rem)/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
-.c-clock-alarm h3{margin:0;font:var(--display-weight) clamp(1.6rem,4cqi,2.4rem)/1.08 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
-.c-clock-alarm p{margin:8px 0 0;font-size:max(var(--text-2),1.5cqi);font-weight:500;line-height:1.45;min-height:2.9em;text-wrap:balance}
-.c-clock-alarm fieldset{margin:0;padding:0;border:0;min-width:0;display:flex;justify-content:space-between;gap:2px}.c-clock-alarm legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.c-clock-alarm button{font:inherit;font-weight:600;border:0;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring)}.c-clock-alarm button:active{scale:.93}
-.c-clock-alarm .day{flex:0 1 44px;min-width:0;height:48px;padding:0;border-radius:99px;background:rgb(255 255 255/.08);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.34),inset 0 1px 0 rgb(255 255 255/.36)}.c-clock-alarm .day[aria-pressed=true]{background:#fff;color:#14142a;box-shadow:0 6px 14px -6px rgb(0 0 0/.7)}
-.c-clock-alarm .on{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 16px 0 22px;border-radius:99px;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);text-align:left}
-.c-clock-alarm .on i{position:relative;width:56px;height:34px;border-radius:99px;background:rgb(0 0 0/.45);box-shadow:inset 0 1px 3px rgb(0 0 0/.5),0 1px 0 rgb(255 255 255/.2);transition:background .2s}.c-clock-alarm .on i::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgb(0 0 0/.4);transition:translate .35s var(--spring)}
-.c-clock-alarm .on[aria-checked=true] i{background:oklch(from var(--accent) .68 .16 150)}.c-clock-alarm .on[aria-checked=true] i::after{translate:22px}
-.c-clock-alarm :is(button,.end):focus-visible{outline:3px solid #fff;outline-offset:2px}
-.c-clock-alarm .night.off :is(.arc,.times b){opacity:.45}
+.c-clock-alarm{container-type:inline-size;--moon:oklch(from var(--accent) .74 .12 290);--dawn:oklch(from var(--accent) .87 .12 72);font-family:var(--font-body)}
+.c-clock-alarm .night{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:clamp(16px,2.6cqi,34px);min-height:clamp(43rem,66.8cqi,62rem);padding:clamp(20px,4cqi,58px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#1a1530}
+.c-clock-alarm .night>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:46% 50%;filter:brightness(.8) saturate(1.2)}
+.c-clock-alarm .night::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(28 16 56/.62),rgb(28 16 56/.3) 46%,rgb(16 8 36/.66))}
+.c-clock-alarm .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.c-clock-alarm h3{margin:0;min-width:0;padding-top:.22em;font:var(--display-weight) clamp(1.5rem,3.4cqi,3rem)/1.06 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+/* How long it is, is the thing itself: you can read it lying down. */
+.c-clock-alarm .long{align-self:center;min-width:0}
+.c-clock-alarm .long b{display:block;margin-left:-.05em;font:var(--display-weight) clamp(6rem,24cqi,24rem)/.8 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:-.07em;font-variant-numeric:tabular-nums;white-space:nowrap}.c-clock-alarm .long small{font-size:.3em;letter-spacing:-.03em;margin:0 .5em 0 .14em}
+.c-clock-alarm p{margin:clamp(16px,2.4cqi,34px) 0 0;max-width:36ch;font-size:clamp(1.0625rem,1.9cqi,1.6rem);font-weight:550;line-height:1.38;min-height:2.76em;text-wrap:balance}
+.c-clock-alarm .bar{--in:clamp(56px,6.4cqi,84px);position:relative;height:clamp(104px,11cqi,150px);border-radius:clamp(28px,3cqi,42px);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-clock-alarm .line{position:absolute;inset:8px var(--in) 0;height:clamp(60px,6.4cqi,88px)}
+.c-clock-alarm .fill{position:absolute;top:0;bottom:0;left:calc(var(--a)*100%);width:calc(var(--w)*100%);background:linear-gradient(90deg,var(--moon),var(--dawn)) calc(var(--p,0)*100%) 0/calc(var(--g,1)*100%) 100%;box-shadow:inset 0 1px 0 rgb(255 255 255/.6),inset 0 -2px 5px rgb(60 20 60/.2);cursor:grab;touch-action:none}.c-clock-alarm .fill.held{cursor:grabbing}
+.c-clock-alarm .end{position:absolute;top:0;bottom:0;left:calc(var(--x)*100%);width:var(--e,48px);display:grid;place-items:center;border-radius:clamp(20px,2.1cqi,32px);corner-shape:var(--corner);cursor:grab;color:#1c1438;touch-action:none;background:linear-gradient(#fff,#ebe6f2);box-shadow:inset 0 -2px 3px rgb(0 0 0/.14),0 8px 18px -6px rgb(10 0 30/.7);transition:scale .35s var(--spring)}.c-clock-alarm .end[data-end=bed]{translate:-100%}
+.c-clock-alarm .held{scale:1.07;cursor:grabbing}.c-clock-alarm .fill.held{scale:none}
+.c-clock-alarm .end svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c-clock-alarm .hours{position:absolute;inset:auto var(--in) clamp(7px,.9cqi,13px);height:1.4em;font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums}.c-clock-alarm .hours i{position:absolute;left:calc(var(--n)*100%);translate:-50%;font-style:normal}
+.c-clock-alarm .foot{display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap}
+.c-clock-alarm .times{display:flex;gap:clamp(18px,3cqi,44px);font-size:clamp(1.0625rem,1.6cqi,1.375rem);font-weight:600}.c-clock-alarm .times div{display:flex;align-items:baseline;gap:.45em}.c-clock-alarm .times b{font:var(--display-weight) clamp(1.6rem,3cqi,2.6rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-clock-alarm fieldset{margin:0;padding:0;border:0;min-width:0;display:flex;gap:clamp(4px,.7cqi,10px)}.c-clock-alarm legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-clock-alarm button{font:inherit;font-weight:600;font-size:1.0625rem;border:0;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring)}.c-clock-alarm button:active{scale:.93}
+.c-clock-alarm .day{flex:0 1 48px;min-width:0;height:48px;width:48px;padding:0;border-radius:99px;background:rgb(255 255 255/.12);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.36),inset 0 1px 0 rgb(255 255 255/.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.c-clock-alarm .day[aria-pressed=true]{background:#fff;color:#1c1438;box-shadow:0 8px 16px -8px rgb(10 0 30/.8)}
+.c-clock-alarm .on{flex:none;display:flex;align-items:center;min-height:48px;padding:0 6px;border-radius:99px;background:none}
+.c-clock-alarm .on i{position:relative;width:70px;height:42px;border-radius:99px;background:rgb(0 0 0/.45);box-shadow:inset 0 1px 3px rgb(0 0 0/.5),0 0 0 .5px rgb(255 255 255/.35);transition:background .2s}.c-clock-alarm .on i::after{content:"";position:absolute;top:4px;left:4px;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgb(0 0 0/.4);transition:translate .35s var(--spring)}
+.c-clock-alarm .on[aria-checked=true] i{background:oklch(from var(--accent) .68 .16 150)}.c-clock-alarm .on[aria-checked=true] i::after{translate:28px}
+.c-clock-alarm :is(button,.end):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-clock-alarm .night.off :is(.fill,.long b,.times b){opacity:.5}
 .c-clock-alarm .gone{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media (prefers-reduced-transparency:reduce){.c-clock-alarm :is(.ring,.times div,.on){background:rgb(0 0 0/.85)}}
-@media (forced-colors:active){.c-clock-alarm .arc{stroke:Highlight}.c-clock-alarm .day[aria-pressed=true],.c-clock-alarm .on[aria-checked=true] i{forced-color-adjust:none;background:Highlight}}
-@media (prefers-reduced-motion:reduce){.c-clock-alarm button,.c-clock-alarm .end::before,.c-clock-alarm .on i,.c-clock-alarm .on i::after{transition:none}}
+@container (max-width:44rem){.c-clock-alarm .long b{font-size:29cqi}.c-clock-alarm .end{--e:44px}.c-clock-alarm .bar{--in:52px}.c-clock-alarm .hours i:nth-child(even){display:none}.c-clock-alarm .times{order:-1;width:100%;justify-content:space-between}.c-clock-alarm fieldset{width:100%;justify-content:space-between}}
+@media (prefers-reduced-transparency:reduce){.c-clock-alarm :is(.bar,.day:not([aria-pressed=true])){background:rgb(0 0 0/.85)}}
+@media (forced-colors:active){.c-clock-alarm .fill{forced-color-adjust:none;background:Highlight}.c-clock-alarm .end{border:2px solid ButtonText}.c-clock-alarm .day[aria-pressed=true],.c-clock-alarm .on[aria-checked=true] i{forced-color-adjust:none;background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-clock-alarm button,.c-clock-alarm .end,.c-clock-alarm .on i,.c-clock-alarm .on i::after{transition:none}}
 </style>
-<div class="c-clock-alarm" data-bed="23:00" data-wake="6:45" data-days="12345"><div class="night"><img src="pictures/sky-4.webp" alt="The Milky Way over bare treetops">
-  <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="clock-alarm-sleep" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="200"><stop offset=".1" stop-color="var(--moon)"/><stop offset=".9" stop-color="var(--dawn)"/></linearGradient></defs><circle class="track" cx="100" cy="100" r="80"/><path class="arc"/><path class="dash"/><g class="lines"></g></svg>
+<div class="c-clock-alarm" data-bed="23:00" data-wake="6:45" data-days="12345"><div class="night"><img src="pictures/place-7.webp" alt="A still lake between black trees, the last violet light on the water">
+  <div class="top"><h3></h3><button type="button" class="on" role="switch" aria-checked="true" aria-label="Alarm"><i aria-hidden="true"></i></button></div>
+  <div class="long"><b aria-hidden="true"></b><p></p></div>
+  <div class="bar"><div class="line"><div class="fill"></div><div class="fill"></div>
     <div class="end" data-end="bed" role="slider" tabindex="0" aria-label="Bedtime" aria-valuemin="0" aria-valuemax="1435"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></svg></div>
-    <div class="end" data-end="wake" role="slider" tabindex="0" aria-label="Wake up" aria-valuemin="0" aria-valuemax="1435"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.500"/><path d="M12 9.500V13l2.500 1.500M4 6l3-2.500M20 6l-3-2.500"/></svg></div>
-    <div class="mid" aria-hidden="true"><b></b><span>of sleep</span></div></div>
-  <div class="side">
-    <div><h3></h3><p></p></div>
-    <div class="times"><div>Bed<b data-t="bed"></b></div><div>Wake<b data-t="wake"></b></div></div>
-    <fieldset><legend>Mornings it rings</legend></fieldset>
-    <button type="button" class="on" role="switch" aria-checked="true">Alarm<i aria-hidden="true"></i></button>
-  </div><span class="gone" role="status"></span>
+    <div class="end" data-end="wake" role="slider" tabindex="0" aria-label="Wake up" aria-valuemin="0" aria-valuemax="1435"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.500"/><path d="M12 9.500V13l2.500 1.500M4 6l3-2.500M20 6l-3-2.500"/></svg></div></div>
+    <div class="hours" aria-hidden="true"></div></div>
+  <div class="foot"><div class="times"><div>Bed<b data-t="bed"></b></div><div>Up<b data-t="wake"></b></div></div><fieldset><legend>Mornings it rings</legend></fieldset></div><span class="gone" role="status"></span>
 </div></div>
 <script type="module" async>
-const DAY = 1440, two = (n) => String(n).padStart(2, '0'), wrap = (m) => ((Math.round(m / 5) * 5) % DAY + DAY) % DAY, name = (m) => `${two(Math.floor(m / 60))}:${two(m % 60)}`, read = (s) => { const [h, m] = s.split(':'); return +h * 60 + +m; };
+// The bar runs from noon to noon, so a night lies in the middle of it; a sleep that goes past noon is drawn in two pieces.
+const DAY = 1440, NOON = 720, two = (n) => String(n).padStart(2, '0'), wrap = (m) => ((Math.round(m / 5) * 5) % DAY + DAY) % DAY, name = (m) => `${two(Math.floor(m / 60))}:${two(m % 60)}`, read = (s) => { const [h, m] = s.split(':'); return +h * 60 + +m; }, along = (m) => (m - NOON + DAY) % DAY / DAY;
 const join = (s) => s.replace(/(\d) (h|min)\b/g, '$1\u00a0$2').replace(/\u00a0h (?=\d)/g, '\u00a0h\u00a0');
 const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], long = (m) => [m >= 60 ? `${Math.floor(m / 60)} h` : '', m % 60 ? `${m % 60} min` : ''].filter(Boolean).join(' ') || '0 min';
 for (const r of document.querySelectorAll('.c-clock-alarm')) {
-  const night = r.querySelector('.night'), ring = r.querySelector('.ring'), set = r.querySelector('fieldset'), sw = r.querySelector('.on'), v = { bed: read(r.dataset.bed), wake: read(r.dataset.wake) }, days = new Set([...r.dataset.days].map(Number)), ends = Object.fromEntries([...r.querySelectorAll('.end')].map((e) => [e.dataset.end, e])); let wait, tick;
-  const xy = (m, rad) => { const a = m / DAY * 2 * Math.PI; return [100 + rad * Math.sin(a), 100 - rad * Math.cos(a)]; };
-  r.querySelector('.lines').innerHTML = Array.from({ length: 96 }, (_, i) => `<path d="M100 ${i % 4 ? 39 : 37}V41" transform="rotate(${i * 3.75} 100 100)"/>`).join('') + [0, 6, 12, 18].map((h) => { const [x, y] = xy(h * 60, 50); return `<text stroke="none" x="${x}" y="${y}">${h}</text>`; }).join('');
+  const night = r.querySelector('.night'), line = r.querySelector('.line'), fill = [...r.querySelectorAll('.fill')], set = r.querySelector('fieldset'), sw = r.querySelector('.on'), v = { bed: read(r.dataset.bed), wake: read(r.dataset.wake) }, days = new Set([...r.dataset.days].map(Number)), ends = Object.fromEntries([...r.querySelectorAll('.end')].map((e) => [e.dataset.end, e])); let wait, tick;
+  r.querySelector('.hours').innerHTML = [12, 15, 18, 21, 0, 3, 6, 9, 12].map((h, i) => `<i style="--n:${i / 8}">${h}</i>`).join('');
   set.insertAdjacentHTML('beforeend', WEEK.map((d, i) => `<button type="button" class="day" aria-label="${d}" aria-pressed="${days.has((i + 1) % 7)}" data-d="${(i + 1) % 7}">${d[0]}</button>`).join(''));
   // The next morning it rings, as real moments, so a night when the clocks change is an hour longer or shorter.
   const next = () => {
@@ -65,20 +65,20 @@ for (const r of document.querySelectorAll('.c-clock-alarm')) {
     for (let i = 0; i < 9; i++) { const w = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, Math.floor(v.wake / 60), v.wake % 60); if (w <= now || (days.size && !days.has(w.getDay()))) continue; const b = new Date(w.getFullYear(), w.getMonth(), w.getDate() - (v.bed >= v.wake ? 1 : 0), Math.floor(v.bed / 60), v.bed % 60); return { wake: w, bed: b, sleep: Math.round((w - b) / 60000), left: Math.round((w - now) / 60000), in: i }; }
   };
   const paint = (quiet) => {
-    const span = (v.wake - v.bed + DAY) % DAY, path = () => { const [x, y] = xy(v.bed, 80), [a, b] = xy(v.wake, 80); return `M${x} ${y}A80 80 0 ${span > 720 ? 1 : 0} 1 ${a} ${b}`; }, n = next(), clockwise = name(v.wake);
-    r.querySelector('.arc').setAttribute('d', path()); r.querySelector('.dash').setAttribute('d', path());
-    for (const k of ['bed', 'wake']) { const [x, y] = xy(v[k], 80), e = ends[k]; e.style.setProperty('--x', `${x / 2}%`); e.style.setProperty('--y', `${y / 2}%`); e.ariaValueNow = v[k]; e.ariaValueText = name(v[k]); r.querySelector(`[data-t=${k}]`).textContent = name(v[k]); }
-    r.querySelector('.mid b').innerHTML = `${Math.floor(n.sleep / 60)}<small>h</small>${two(n.sleep % 60)}`;
+    const span = (v.wake - v.bed + DAY) % DAY, n = next(), clockwise = name(v.wake), a = along(v.bed), w = span / DAY, over = Math.max(0, a + w - 1);
+    [[a, w - over, 0], [0, over, 1]].forEach(([x, wide, p], i) => { const s = fill[i].style; s.setProperty('--a', x); s.setProperty('--w', wide); s.setProperty('--g', wide ? w / wide : 1); s.setProperty('--p', p); fill[i].hidden = !wide; });
+    for (const k of ['bed', 'wake']) { const e = ends[k]; e.style.setProperty('--x', k === 'wake' && along(v[k]) === 0 ? 1 : along(v[k])); e.ariaValueNow = v[k]; e.ariaValueText = name(v[k]); r.querySelector(`[data-t=${k}]`).textContent = name(v[k]); }
+    r.querySelector('.long b').innerHTML = `${Math.floor(n.sleep / 60)}<small>h</small>${two(n.sleep % 60)}`;
     const on = sw.ariaChecked === 'true', when = n.in === 0 ? 'today' : n.in === 1 ? 'tomorrow' : WEEK[(n.wake.getDay() + 6) % 7], change = n.sleep - span, head = on ? `Rings ${when} at ${clockwise}` : 'The alarm is off';
     const text = join(`${on ? `In ${long(n.left)}. ` : ''}In bed by ${name(v.bed)} you will sleep ${long(n.sleep)}.${change ? ` The clocks go ${change < 0 ? 'forward' : 'back'} that night.` : n.sleep < 420 ? ' That is a short night.' : ''}${days.size ? '' : ' No days chosen, so it rings once.'}`);
     night.classList.toggle('off', !on); r.querySelector('h3').textContent = head; r.querySelector('p').textContent = text;
     clearTimeout(wait); if (!quiet) wait = setTimeout(() => { r.querySelector('.gone').textContent = `${head}. ${text}`; r.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { on, bed: name(v.bed), wake: name(v.wake), days: [...days] } })); }, 300);
   };
   const put = (k, m) => { v[k] = wrap(m); const o = k === 'bed' ? 'wake' : 'bed'; if ((v.wake - v.bed + DAY) % DAY < 15) v[o] = wrap(v[k] + (k === 'bed' ? 15 : -15)); paint(); };
-  const minute = (e) => { const b = ring.getBoundingClientRect(); return (Math.atan2(e.clientX - b.left - b.width / 2, b.top + b.height / 2 - e.clientY) / (2 * Math.PI) * DAY + DAY) % DAY; };
-  const drag = (el, begin, move) => el.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('held'); el.focus?.({ preventScroll: true, focusVisible: false }); const s = begin(e), go = (x) => move(x, s), off = () => { el.classList.remove('held'); for (const t of ['pointerup', 'pointercancel']) el.removeEventListener(t, off); el.removeEventListener('pointermove', go); }; el.addEventListener('pointermove', go); el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); });
-  for (const k of ['bed', 'wake']) { drag(ends[k], (e) => minute(e) - v[k], (e, by) => put(k, minute(e) - by)); ends[k].addEventListener('keydown', (e) => { const by = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5, PageUp: 60, PageDown: -60 }[e.key]; if (by) { e.preventDefault(); put(k, v[k] + by); } }); }
-  drag(r.querySelector('.arc'), (e) => ({ at: minute(e), bed: v.bed, wake: v.wake }), (e, s) => { const by = minute(e) - s.at; v.bed = wrap(s.bed + by); v.wake = wrap(s.wake + by); paint(); });
+  const minute = (e) => { const b = line.getBoundingClientRect(); return NOON + (e.clientX - b.left) / b.width * DAY; };
+  const drag = (el, begin, move) => el.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('held'); if (el.tabIndex >= 0) el.focus({ preventScroll: true, focusVisible: false }); const s = begin(e), go = (x) => move(x, s), off = () => { el.classList.remove('held'); for (const t of ['pointerup', 'pointercancel']) el.removeEventListener(t, off); el.removeEventListener('pointermove', go); }; el.addEventListener('pointermove', go); el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); });
+  for (const k of ['bed', 'wake']) { drag(ends[k], (e) => minute(e) - NOON - along(v[k]) * DAY, (e, by) => put(k, Math.max(NOON, Math.min(NOON + DAY - 5, minute(e) - by)))); ends[k].addEventListener('keydown', (e) => { const by = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5, PageUp: 60, PageDown: -60 }[e.key]; if (by) { e.preventDefault(); put(k, v[k] + by); } }); }
+  for (const f of fill) drag(f, (e) => ({ at: minute(e), bed: v.bed, wake: v.wake }), (e, s) => { const by = minute(e) - s.at; v.bed = wrap(s.bed + by); v.wake = wrap(s.wake + by); paint(); });
   set.addEventListener('click', (e) => { const b = e.target.closest('.day'); if (!b) return; const d = +b.dataset.d; days.has(d) ? days.delete(d) : days.add(d); b.ariaPressed = String(days.has(d)); paint(); });
   sw.addEventListener('click', () => { sw.ariaChecked = String(sw.ariaChecked !== 'true'); paint(); });
   const live = () => { paint(true); tick = setTimeout(live, 60000 - Date.now() % 60000 + 20); };

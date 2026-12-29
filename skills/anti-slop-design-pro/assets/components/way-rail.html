@@ -9,20 +9,21 @@ picture: your own, one at the head of each part
 -->
 <style>
 .c-way-rail{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
-.c-way-rail .page{height:100%;overflow:hidden auto;scrollbar-width:none;padding:clamp(14px,2cqi,22px) clamp(66px,11cqi,120px) 4rem clamp(14px,2cqi,22px)}.c-way-rail .page:focus-visible{outline:3px solid var(--accent);outline-offset:-4px;border-radius:inherit}
-.c-way-rail section{padding-bottom:clamp(30px,5cqi,56px)}
-.c-way-rail section img{display:block;width:100%;height:clamp(15rem,38cqi,24rem);object-fit:cover;border-radius:var(--r-m);corner-shape:var(--corner)}
-.c-way-rail h2{margin:22px clamp(6px,2cqi,20px) 10px;font:var(--display-weight) clamp(2.1rem,6cqi,3.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
-.c-way-rail section p{margin:0 clamp(6px,2cqi,20px) .9em;max-width:52ch;font-size:1.0625rem;line-height:1.6;text-wrap:pretty}
-.c-way-rail .rail{position:absolute;z-index:1;inset:clamp(22px,4cqi,40px) clamp(6px,2cqi,20px) clamp(22px,4cqi,40px) auto;width:48px;cursor:grab;touch-action:none;outline:none;user-select:none;-webkit-user-select:none}
-.c-way-rail .rail::before{content:"";position:absolute;inset:0 18px;border-radius:99px;background:var(--well);box-shadow:var(--well-edge)}
-.c-way-rail .mark{position:absolute;left:14px;top:calc(12px + var(--y)*(100% - 24px));width:20px;height:3px;margin-top:-1.5px;border-radius:3px;background:color-mix(in oklab,var(--ink) 42%,var(--surface))}
+.c-way-rail .page{height:100%;overflow:hidden auto;scrollbar-width:none;padding-bottom:3rem}.c-way-rail .page:focus-visible{outline:3px solid var(--accent);outline-offset:-4px;border-radius:inherit}
+.c-way-rail section{position:relative;isolation:isolate;padding-bottom:clamp(30px,5cqi,72px)}.c-way-rail section::before{content:"";position:absolute;inset:0 0 auto;z-index:-1;height:clamp(24rem,54cqi,54rem);background:linear-gradient(#0000 46%,rgb(0 0 0/.6))}
+.c-way-rail section img{position:relative;z-index:-2;display:block;width:100%;height:clamp(24rem,54cqi,54rem);object-fit:cover}
+.c-way-rail h2{position:absolute;inset:clamp(24rem,54cqi,54rem) clamp(84px,12cqi,160px) auto clamp(20px,3.6cqi,56px);translate:0 -100%;margin:0;padding-bottom:.2em;overflow-wrap:anywhere;color:#fff;font:var(--display-weight) clamp(3.6rem,13cqi,12rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-way-rail section img{margin-bottom:clamp(18px,2.6cqi,36px)}
+.c-way-rail section p{margin:0 clamp(84px,12cqi,160px) .8em clamp(22px,3.8cqi,58px);max-width:46ch;font-size:clamp(1.125rem,2cqi,1.625rem);font-weight:500;line-height:1.45;letter-spacing:-.01em;text-wrap:pretty}
+.c-way-rail .rail{position:absolute;z-index:1;inset:clamp(22px,4cqi,40px) clamp(6px,2cqi,20px) clamp(22px,4cqi,40px) auto;width:52px;border-radius:99px;background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);cursor:grab;touch-action:none;outline:none;user-select:none;-webkit-user-select:none}
+.c-way-rail .rail::before{content:"";position:absolute;inset:14px 24px;border-radius:99px;background:color-mix(in oklab,var(--ink) 18%,transparent)}
+.c-way-rail .mark{position:absolute;left:21px;top:calc(34px + var(--y)*(100% - 68px));width:10px;height:10px;margin-top:-5px;border-radius:50%;background:color-mix(in oklab,var(--ink) 40%,var(--surface))}
 .c-way-rail .mark.on{background:var(--ink)}
-.c-way-rail .grip{position:absolute;left:8px;top:calc(12px + var(--at,0)*(100% - 24px));width:32px;height:52px;margin-top:-26px;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .3s var(--spring)}
-.c-way-rail .grip::before{content:"";position:absolute;inset:20px 10px;border:solid var(--muted);border-width:1.5px 0;box-shadow:0 0}
+.c-way-rail .grip{position:absolute;left:7px;top:calc(34px + var(--at,0)*(100% - 68px));width:38px;height:54px;margin-top:-27px;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .3s var(--spring)}
+.c-way-rail .grip::before{content:"";position:absolute;inset:21px 12px;border:solid var(--muted);border-width:1.5px 0;box-shadow:0 0}
 .c-way-rail .held{cursor:grabbing}.c-way-rail .held .grip{scale:1.15}
 .c-way-rail .rail:focus-visible .grip{outline:3px solid var(--ink);outline-offset:3px}
-.c-way-rail .say{position:absolute;right:52px;top:calc(12px + var(--at,0)*(100% - 24px));translate:8px -50%;padding:11px 18px;border-radius:min(var(--radius-control),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);font-weight:600;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s,translate .2s var(--ease-out)}
+.c-way-rail .say{position:absolute;right:62px;top:calc(34px + var(--at,0)*(100% - 68px));font-size:1.125rem;translate:8px -50%;padding:11px 18px;border-radius:min(var(--radius-control),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);font-weight:600;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s,translate .2s var(--ease-out)}
 .c-way-rail .say span{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums;margin-left:8px}
 .c-way-rail .rail:is(.held,.moved,:focus-visible) .say{opacity:1;translate:0 -50%}
 @media (hover:hover){.c-way-rail .rail:hover .say{opacity:1;translate:0 -50%}.c-way-rail .rail:hover .grip{box-shadow:var(--soft-over)}}
@@ -31,11 +32,11 @@ picture: your own, one at the head of each part
 </style>
 <div class="c-way-rail">
   <div class="page" id="way-rail-p" tabindex="0" role="region" aria-label="A year at the hut">
-    <section><img src="pictures/place-18.webp" alt="A snow-covered road through a white forest"><h2>January</h2><p>The road is shut and the post comes on skis, on Tuesdays if at all. There is wood for ten weeks if nobody is proud about jumpers.</p><p>It is light from nine to three. We read, we mend, we argue about the stove.</p></section>
-    <section><img src="pictures/place-4.webp" alt="Treetops standing out of fog"><h2>April</h2><p>Everything drips. The path comes out from under the snow in the wrong order, middle first.</p></section>
     <section><img src="pictures/place-3.webp" alt="A turquoise lake in a pine forest, from above"><h2>June</h2><p>The first swim is the fourth of June, whatever the weather, because that is when it was the first year.</p><p>People come up on Saturdays with a cake and leave on Sundays without it. The visitors’ book has eleven drawings of the same duck.</p><p>By the end of the month the water is warm enough to stay in, and the evenings do not finish.</p></section>
     <section><img src="pictures/place-5.webp" alt="A wooden boathouse on a green lake"><h2>September</h2><p>The boats go in. One of them always needs a plank, and it is never the one you thought.</p></section>
     <section><img src="pictures/place-7.webp" alt="A still lake at dusk"><h2>November</h2><p>Two people, no wind, and the mountain twice. Nobody has ever taken a bad picture of it in November.</p><p>Then one morning there is a skin of ice from the jetty to the reeds, and we order the wood.</p></section>
+    <section><img src="pictures/place-18.webp" alt="A snow-covered road through a white forest"><h2>January</h2><p>The road is shut and the post comes on skis, on Tuesdays if at all. There is wood for ten weeks if nobody is proud about jumpers.</p><p>It is light from nine to three. We read, we mend, we argue about the stove.</p></section>
+    <section><img src="pictures/place-4.webp" alt="Treetops standing out of fog"><h2>April</h2><p>Everything drips. The path comes out from under the snow in the wrong order, middle first.</p></section>
   </div>
   <div class="rail" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Where you are" aria-controls="way-rail-p" aria-valuemin="0" aria-valuemax="100"><span class="grip"></span><span class="say" aria-hidden="true"></span></div>
 </div>
@@ -54,7 +55,7 @@ for (const s of document.querySelectorAll('.c-way-rail')) {
   rail.addEventListener('keydown', (e) => { const y = { ArrowDown: page.scrollTop + 60, ArrowRight: page.scrollTop + 60, ArrowUp: page.scrollTop - 60, ArrowLeft: page.scrollTop - 60, Home: 0, End: room }[e.key]; if (y !== undefined) { e.preventDefault(); page.scrollTop = y; } const d = { PageDown: 1, PageUp: -1 }[e.key]; if (d) { e.preventDefault(); part(d); } });
   /* Held on the grip it keeps its distance to the finger; pressed beside it, the page comes to the finger, to a part if one is near. */
   rail.addEventListener('pointerdown', (e) => {
-    if (e.button) return; const r = rail.getBoundingClientRect(), h = r.height - 24, y = e.clientY - r.top - 12, now = page.scrollTop / room * h; rail.setPointerCapture(e.pointerId); rail.classList.add('held');
+    if (e.button) return; const r = rail.getBoundingClientRect(), h = r.height - 68, y = e.clientY - r.top - 34, now = page.scrollTop / room * h; rail.setPointerCapture(e.pointerId); rail.classList.add('held');
     if (Math.abs(y - now) > 28) { const far = (t) => Math.abs(t / room * h - y), best = [...tops, room].reduce((a, t) => (far(t) < far(a) ? t : a)), near = far(best) < 12 ? best : null; page.scrollTop = near ?? y / h * room; } from = { y: e.clientY, top: page.scrollTop, h };
   });
   rail.addEventListener('pointermove', (e) => { if (from) page.scrollTop = from.top + (e.clientY - from.y) / from.h * room; });

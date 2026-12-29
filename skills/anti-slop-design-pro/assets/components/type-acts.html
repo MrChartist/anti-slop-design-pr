@@ -9,15 +9,16 @@ picture: city-5.webp, a lane between two walls
 -->
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap");
-.c-actbox{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);--pad:clamp(16px,3cqi,32px);display:grid;align-content:space-between;gap:36px;min-height:clamp(35rem,60cqi,42rem);padding:var(--pad);color:var(--ink);background:var(--plate);box-shadow:var(--plate-edge)}
-.c-acts{align-self:center;width:fit-content;font:800 clamp(4.4rem,21cqi,14rem)/.86 "Anybody",var(--font-display);margin:0;letter-spacing:-.01em}
+.c-actbox{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);--pad:clamp(16px,3cqi,32px);display:grid;align-content:space-between;gap:36px;min-height:clamp(35rem,66.6cqi,56rem);padding:var(--pad);--plate:#8f2d1f;--ink:#fff;color:#fff;background:radial-gradient(70% 90% at 20% 0,#b8452f,#0000),#8f2d1f}
+.c-acts{align-self:center;width:fit-content;font:800 clamp(4.4rem,23cqi,20rem)/.86 "Anybody",var(--font-display);margin:0;letter-spacing:-.01em}
 .c-acts .line{display:flex;width:fit-content;white-space:nowrap}
 .c-acts .line i{font-style:normal;font-stretch:var(--w,var(--b,100%))}
-.c-actbox p{margin:0;max-width:min(23ch,calc(var(--x,50%) - var(--pad)*2));font-size:1.0625rem;font-weight:500;line-height:1.4;text-wrap:pretty}
+.c-actbox p{margin:0;max-width:min(23ch,calc(var(--x,50%) - var(--pad)*2));font-size:clamp(1.0625rem,1.8cqi,1.5rem);font-weight:500;line-height:1.4;text-wrap:pretty}
 .c-actbox .lane{position:absolute;inset:0 0 0 auto;left:0;overflow:hidden;transform:translateX(var(--x,54%));border-radius:var(--r-m) 0 0 var(--r-m);corner-shape:var(--corner);box-shadow:-22px 0 44px -16px rgb(0 0 0/.5),-1px 0 1px rgb(0 0 0/.3);will-change:transform}.c-actbox .lane img{position:absolute;inset:0 auto 0 0;width:calc(100cqi - var(--x,54%));min-width:62cqi;height:100%;object-fit:cover;object-position:52% 60%}
 .c-actbox .wall{all:unset;position:absolute;inset:0 auto 0 0;width:48px;transform:translateX(calc(var(--x,54%) - 24px));display:grid;place-items:center;cursor:ew-resize;touch-action:none;-webkit-tap-highlight-color:transparent}
 .c-actbox .wall::before{content:"";width:22px;height:92px;border-radius:11px;background:linear-gradient(90deg,#fff,#e4e4e8);box-shadow:inset 0 0 0 .5px rgb(0 0 0/.1),0 1px 2px rgb(0 0 0/.4),0 12px 24px -6px rgb(0 0 0/.6);transition:scale .35s var(--spring)}.c-actbox .wall:active::before{scale:1.1}.c-actbox .wall:focus-visible::before{outline:3px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.c-actbox *{transition:none!important}}
+.c-actbox .wall::before{translate:0 clamp(8.6rem,22cqi,20rem)}
 </style>
 <section class="c-actbox" aria-label="A narrow lane"><p>Number nine. Bring the sofa in through the window.</p><h2 class="c-acts" aria-label="Narrow lane"><span class="line" aria-hidden="true">Narrow</span><span class="line" aria-hidden="true">lane</span></h2><p>Pull the wall. The words make themselves as narrow as they have to.</p><div class="lane"><img src="pictures/city-5.webp" alt="A cobbled lane between two high brick walls, a gas lamp on the right"></div><button type="button" class="wall" role="slider" aria-label="How far the wall stands" aria-valuemin="0" aria-valuemax="100"></button></section>
 <script type="module" async>
