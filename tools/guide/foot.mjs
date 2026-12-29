@@ -16,10 +16,10 @@ const APPS = [
   ['Free tools', 'Calculators for a trade', `${HOME}/tools`, '#8b98a9 #29323e', '<rect x="29" y="24" width="62" height="20" rx="8"/><g class="lo"><circle cx="38.500" cy="61" r="9"/><circle cx="60" cy="61" r="9"/><circle cx="81.500" cy="61" r="9"/><circle cx="38.500" cy="84" r="9"/><circle cx="60" cy="84" r="9"/></g><circle cx="81.500" cy="84" r="9" class="hot"/>'],
   ['Open source', 'Trading tools with open code', `${HOME}/open-source`, '#5fe0e6 #04758f', '<path class="lo" d="M66.300 29.300a5 5 0 0 1 9.600 2.600l-16 59a5 5 0 0 1-9.600-2.600z" transform="translate(-3.100 -.1)"/><path d="M42.700 40.300a5.500 5.500 0 0 1 0 7.800L30.800 60l11.900 11.900a5.500 5.500 0 0 1-7.800 7.800L19.100 63.900a5.500 5.500 0 0 1 0-7.800l15.800-15.800a5.500 5.500 0 0 1 7.800 0zM77.300 40.300a5.500 5.500 0 0 0 0 7.800L89.200 60 77.300 71.900a5.500 5.500 0 0 0 7.800 7.800l15.800-15.800a5.500 5.500 0 0 0 0-7.800L85.100 40.300a5.500 5.500 0 0 0-7.800 0z"/>'],
 ];
-const WAYS = (up) => [
+const WAYS = (up, room = `${up}index.html`) => [
   ['Parts', [['First screens', `${up}parts/first.html`], ['Navbars', `${up}parts/navbar.html`], ['Buttons', `${up}parts/buttons.html`], ['Cards', `${up}parts/cards.html`], ['Clocks', `${up}parts/clocks.html`], ['Dashboards', `${up}parts/dashboards.html`]]],
-  ['Learn', [['Colour, type, motion', `${up}learn.html`], ['Eighteen looks', `${up}index.html#looks`], ['How a page is made', `${up}index.html#how`], ['Compared', `${up}index.html#why`], ['iPhone apps', `${up}index.html#iphone`]]],
-  ['Use it', [['Get it free', `${up}index.html#get`], ['Every command', `${DOCS}docs/COMMANDS.md`], ['Questions', `${REPO}#questions-people-ask`], ['What is new', `${DOCS}CHANGELOG.md`], ['Report a fault', `${REPO}/issues`]]],
+  ['Learn', [['Colour, type, motion', `${up}learn.html`], ['Eighteen looks', `${room}#looks`], ['How a page is made', `${room}#how`], ['Compared', `${room}#why`], ['iPhone apps', `${room}#iphone`]]],
+  ['Use it', [['Get it free', `${room}#get`], ['Every command', `${DOCS}docs/COMMANDS.md`], ['Questions', `${REPO}#questions-people-ask`], ['What is new', `${DOCS}CHANGELOG.md`], ['Report a fault', `${REPO}/issues`]]],
 ];
 // The signs of these places belong to them. The drawings are from Simple Icons (CC0), LinkedIn’s is drawn here.
 const FOLLOW = [
@@ -38,7 +38,7 @@ const NAME = 'M787 0V-493H909V-426Q917 -440 927 -451Q952 -478 985 -490Q1018 -503
 export const foot = ({ up = '', families, here = '' }) => `<footer class="foot">
 <svg width="0" height="0" class="f-defs" aria-hidden="true"><linearGradient id="f-w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient><linearGradient id="f-l" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity=".34"/></linearGradient><linearGradient id="f-n" gradientUnits="userSpaceOnUse" x1="0" y1="-716" x2="0" y2="196"><stop class="n-a"/><stop offset="1" class="n-b"/></linearGradient></svg>
 <div class="f-top"><div class="f-say"><h2>A free design kit for people who build with AI</h2></div>
-<nav class="f-ways" aria-label="More on this site">${WAYS(up).map(([n, l]) => `<div><h3>${n}</h3><ul>${l.map(([w, to]) => `<li><a href="${to}">${w}</a></li>`).join('')}</ul></div>`).join('')}</nav></div>
+<nav class="f-ways" aria-label="More on this site">${WAYS(up, here === 'home' ? '' : undefined).map(([n, l]) => `<div><h3>${n}</h3><ul>${l.map(([w, to]) => `<li><a href="${to}">${w}</a></li>`).join('')}</ul></div>`).join('')}</nav></div>
 <details class="f-all"><summary>All ${families.reduce((n, [, l]) => n + l.length, 0)} kinds of parts${line('M6 9.500l6 6 6-6')}</summary><nav aria-label="Every kind of part" class="kinds">${families.map(([n, l]) => `<div><h3>${n}</h3><ul>${l.map((g) => `<li><a href="${up}parts/${g.id}.html"${g.id === here ? ' aria-current="page"' : ''}>${g.name}</a></li>`).join('')}</ul></div>`).join('')}</nav></details>
 <section class="f-shelf"><header><h3>More from Mr. Chartist</h3><a href="${HOME}/products">All products${line('M7 17 17 7M8.500 7H17v8.500')}</a></header>
 <ul>${APPS.map(([n, say, to, c, art]) => `<li><a href="${to}"><i style="--a:${c.split(' ')[0]};--b:${c.split(' ')[1]}"><svg viewBox="0 0 120 120" aria-hidden="true">${art}</svg></i><b>${n}</b><span>${say}</span></a></li>`).join('')}</ul></section>
