@@ -14,7 +14,7 @@ scene: water over sand, drawn on the graphics card at half size; the words stand
 .c-ground-tidepool :focus-visible{outline:3px solid var(--ring,currentColor);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.c-ground-tidepool *,.c-ground-tidepool ::before,.c-ground-tidepool ::after{transition:none!important;animation:none!important}}
 .c-ground-tidepool{--ink:oklch(from var(--accent) .25 .06 225);--sun:oklch(from var(--accent) .985 .03 100);--sand:oklch(from var(--accent) .895 .045 88);--wet:oklch(from var(--accent) .74 .06 78);--sea:oklch(from var(--accent) .62 .11 205);--star:oklch(from var(--accent) .7 .2 38);--ring:var(--ink);color:var(--ink);background:linear-gradient(120deg,var(--sand) 30%,var(--sea))}
-.c-ground-tidepool .in{position:relative;isolation:isolate;display:grid;align-content:space-between;gap:40px;min-height:clamp(38rem,66.7cqi,42rem);padding:clamp(22px,4cqi,46px)}
+.c-ground-tidepool .in{position:relative;isolation:isolate;display:grid;align-content:space-between;gap:40px;min-height:clamp(34rem,62cqi,40.5rem);padding:clamp(22px,4cqi,46px)}
 .c-ground-tidepool canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 .c-ground-tidepool .say{justify-self:start;pointer-events:none}.c-ground-tidepool h2{--h:clamp(3.1rem,8.6cqi,6rem);max-width:8ch}.c-ground-tidepool p{margin-top:18px;max-width:27ch;font-size:1.1875rem;font-weight:550}
 .c-ground-tidepool .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -56,7 +56,7 @@ float L=net(q/118.+w*.5,t*.55)*.72+net(q/71.+4.-w*.6,-t*.7)*.42;L*=.8+.4*n(p/210
 a=mix(a,a*c[3]*1.62,deep*.92);a=mix(a,c[3],deep*.3);a=mix(a,St*vec3(.93,1.,1.06),Si*.78);a+=c[0]*L*mix(.17,.44,deep)*(1.-.25*deep);a+=c[0]*max(0.,-g.y*.8-g.x*.4)*.42;a-=max(0.,g.y)*.09;a+=c[0]*.05*smoothstep(.62,.8,n(p/vec2(200,60)+t*.09));
 o=vec4(a,1);}`;
 for (const s of document.querySelectorAll('.c-ground-tidepool')) {
-  const cv = s.querySelector('canvas'), gl = cv.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true, powerPreference: 'low-power' }), say = s.querySelector('[role=status]'), go = s.querySelector('.go');
+  const cv = s.querySelector('canvas'), gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' }), say = s.querySelector('[role=status]'), go = s.querySelector('.go');
   go.onclick = () => { const on = go.ariaPressed !== 'true'; go.ariaPressed = String(on); go.textContent = on ? 'A place is kept' : 'Keep me a place'; say.textContent = on ? 'A place is kept for you. Press again to give it back.' : 'Your place is given back.'; const a = go.getBoundingClientRect(); ring?.(a.x + a.width / 2, a.y + a.height / 2); };
   let ring; if (!gl) { cv.remove(); s.querySelectorAll('.touch,.stop').forEach((e) => e.remove()); continue; }
   cv.addEventListener('webglcontextlost', () => { cv.hidden = true; });

@@ -24,9 +24,10 @@ keys: each edge is a slider, arrows five minutes, Page Up and Page Down an hour
 .c-dat-ring-day .l:nth-of-type(1){grid-area:b}.c-dat-ring-day .l:nth-of-type(2){grid-area:d}.c-dat-ring-day .l:nth-of-type(3){grid-area:c}.c-dat-ring-day .l:nth-of-type(4){grid-area:a}.c-dat-ring-day .l:nth-of-type(-n+2){text-align:right}.c-dat-ring-day .l:nth-of-type(-n+2) span{justify-content:flex-end}.c-dat-ring-day .l:nth-of-type(-n+2) b small:last-child{margin-right:0}
 .c-dat-ring-day .l:nth-of-type(1),.c-dat-ring-day .l:nth-of-type(4){align-self:start}.c-dat-ring-day .l:nth-of-type(2),.c-dat-ring-day .l:nth-of-type(3){align-self:end}.c-dat-ring-day .l[aria-pressed=false]{color:oklch(from var(--k) calc(l + .17) c h)}
 @container (max-width:46rem){.c-dat-ring-day .in{grid-template:"r r" auto "a b" auto "c d" auto/1fr 1fr;gap:26px 14px}.c-dat-ring-day .r{width:min(100%,31rem);margin:0 auto}.c-dat-ring-day .m b{font-size:clamp(3.4rem,17cqi,6.2rem)}.c-dat-ring-day .l:nth-of-type(n){text-align:left;align-self:start}.c-dat-ring-day .l:nth-of-type(n) span{justify-content:flex-start}}
-@container (max-width:26rem){.c-dat-ring-day .m em{font-size:.875rem;max-width:18ch}.c-dat-ring-day .m span{margin-top:9px;font-size:.9375rem}.c-dat-ring-day .tk text:nth-child(even){display:none}}
+@container (max-width:26rem){.c-dat-ring-day .m em{font-size:.9375rem;max-width:18ch}.c-dat-ring-day .m span{margin-top:9px;font-size:.9375rem}.c-dat-ring-day .tk text:nth-child(even){display:none}}
 @media (forced-colors:active){.c-dat-ring-day .sg{forced-color-adjust:none}.c-dat-ring-day .e{border:2px solid}}
 @media (prefers-reduced-motion:reduce){.c-dat-ring-day *,.c-dat-ring-day ::before,.c-dat-ring-day ::after{transition:none!important;animation:none!important}}
+.c-dat-ring-day{--text-1:.9375rem}
 </style>
 <section class="c-dat-ring-day" aria-label="Where a day goes"><div class="in"><div class="r"><div class="w"></div><svg class="sh" viewBox="0 0 100 100" aria-hidden="true"></svg><svg class="ma" viewBox="0 0 100 100" aria-hidden="true"></svg><svg class="hl" viewBox="0 0 100 100" aria-hidden="true"></svg><svg class="tk" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="m"><b></b><span></span><em></em></div></div></div><p class="sr" role="status"></p></section>
 <script type="module" async>
