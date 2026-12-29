@@ -60,6 +60,7 @@ ${windows()}` });
 Get the command: \`npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz\` (Node.js 22 or newer)
 Use it in a project: \`on-purpose init\`
 As an MCP server: \`npx -y github:MrChartist/anti-slop-design-pr#kit mcp\`
+As a connector, nothing to install, no account: https://onpurpose.mrchartist.com/mcp
 One part, dressed in your tokens: \`npx github:MrChartist/anti-slop-design-pr#kit component <id>\`, or \`--as react|vue|svelte|solid|astro|element\`
 
 ## The kit

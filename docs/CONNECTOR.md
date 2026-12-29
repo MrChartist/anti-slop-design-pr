@@ -26,11 +26,11 @@ Put it behind https. `/` is the guide, `/mcp` the connector, and `/health` answe
 
 ## Add it
 
-- **claude.ai**: Settings, Connectors, Add custom connector, paste `https://your-host/mcp`.
+- **claude.ai**: Settings, Connectors, Add custom connector, paste `https://onpurpose.mrchartist.com/mcp`, or `https://your-host/mcp` for one of your own.
 - **Claude Code**:
 
 ```bash
-claude mcp add --transport http anti-slop https://your-host/mcp
+claude mcp add --transport http anti-slop https://onpurpose.mrchartist.com/mcp
 ```
 
 ## In the MCP registry

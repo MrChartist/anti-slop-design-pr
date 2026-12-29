@@ -4,14 +4,14 @@ What is done, what comes next, and what only the owner of the repository can pre
 
 ## Only the owner can press these
 
-- [ ] **Put the website and the connector online** at `onpurpose.mrchartist.com`: [four steps in Hostinger](HOSTING.md#hostinger-with-the-connector). Everything in the repository already carries that address. GitHub Pages is then not needed.
+- [x] **Put the website and the connector online.** Done on 29 December 2026: [onpurpose.mrchartist.com](https://onpurpose.mrchartist.com/), on Hostinger. Every push to `main` goes there by itself.
 - [ ] **Let people report a danger in private.** Settings, Advanced Security: “Private vulnerability reporting” on, “Dependabot alerts” on. [SECURITY.md](../SECURITY.md) points there.
 - [ ] **Publish release 1.1.0.** Releases, Draft a new release, tag `v1.1.0` on `main`, text from [CHANGELOG.md](../CHANGELOG.md). A workflow then adds the double-click install for Claude Desktop and the registry entry by itself.
-- [ ] **Say what it is on GitHub.** The gear beside “About”: description “929 working UI parts and a design kit for AI coding agents: skill, MCP server, connector”, the website’s address, topics `design-system`, `ui-components`, `mcp-server`, `agent-skills`, `claude-code`, `cursor`, `anti-slop`.
+- [ ] **Say what it is on GitHub.** The gear beside “About”: description “929 working UI parts and a design kit for AI coding agents: skill, MCP server, connector”, website `https://onpurpose.mrchartist.com`, topics `design-system`, `ui-components`, `mcp-server`, `agent-skills`, `claude-code`, `cursor`, `anti-slop`.
 - [ ] **Link it from mrchartist.com.** Add On Purpose to the open source page there. A link from a site people already visit does more for search than any domain name.
 - [ ] **Take the name on npm.** `on-purpose` was free on 29 December 2026. With an npm account: `npm login`, then the package under that name. Everybody could then type `npx on-purpose init`.
 - [ ] **Enter it in the MCP registry**, after the release: [two commands](CONNECTOR.md#in-the-mcp-registry).
-- [ ] **Tell Google.** In Search Console add the website’s address and hand in `sitemap.xml`.
+- [ ] **Tell Google.** In Search Console add `onpurpose.mrchartist.com` and hand in `https://onpurpose.mrchartist.com/sitemap.xml`.
 - [ ] **Open the iPhone apps in Xcode** and try them on a real iPhone ([ios/](../ios/README.md)).
 
 ## Next

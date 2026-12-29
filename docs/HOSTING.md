@@ -4,14 +4,14 @@ The site is finished files: `index.html`, `learn.html`, `parts/`, `docs/` and `s
 
 ## Hostinger, with the connector
 
-The website and the connector share one address, on a web or cloud hosting plan you may already have: [Hostinger runs Node.js apps](https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/) on all of them, as many as the plan has websites. Ours is meant to stand at `onpurpose.mrchartist.com`.
+The website and the connector share one address, on a web or cloud hosting plan you may already have: [Hostinger runs Node.js apps](https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/) on all of them, as many as the plan has websites. Ours stands at [onpurpose.mrchartist.com](https://onpurpose.mrchartist.com/).
 
 1. **Websites**, **Add website**, **I need a new site**, **Web app**.
 2. Domain: your subdomain, for example `design.example.com`. It has to be a website of its own, not a folder of another one.
 3. **Import your Git repository**, **Connect with GitHub**, pick this repository, **Next**.
-4. Build settings: Framework preset **Other**, Node version **22.x**, Branch `main`, Package manager **npm**, Build command none, Entry file `server.mjs`. **Continue**, **Deploy**.
+4. Build settings: Framework preset **Other**, Node version **22.x**, Branch `main`, Package manager **npm**, Build command none, Entry file `server.mjs`. **Continue**, **Deploy**. Hostinger may fill in `mcp/http.mjs` as the entry file by itself: change it, that one is for your own computer.
 
-No key and no variable is needed. Every push to `main` puts the new version online by itself. If a page does not open, look in **Runtime logs**. We have run the entry file the way such hosts do, on our own machine, not yet on Hostinger.
+No key and no variable is needed. Every push to `main` puts the new version online by itself. If a page does not open, look in **Runtime logs**. On 29 December 2026 we opened all 33 pages and called the connector at our own address there: no fault.
 
 The website is at `/`, the [connector](CONNECTOR.md) at `/mcp`. `/health` answers `{"ok":true}`.
 

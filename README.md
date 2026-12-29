@@ -7,9 +7,11 @@
 **Your AI can build a page in a minute. So can everyone’s, and they all look alike.**<br>
 On Purpose gives it a direction, 929 working parts, and a check that uses the site like a person.
 
+**[See it live: onpurpose.mrchartist.com](https://onpurpose.mrchartist.com/)**
+
 [Start](#start-in-three-steps) · [How it works](#from-one-sentence-to-a-finished-site) · [The parts](#929-parts-that-already-work) · [Does it work?](#does-it-work) · [Every command](#every-command) · [Questions](#questions-people-ask)
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/img/film-still.webp"><img src="docs/img/film.webp" width="1160" alt="Six of the parts in use: a clock behind a mountain that goes from morning to midnight as you drag the hour, four materials to press, an island menu that draws the way to each landing, a shoe that changes its dye, a room that takes on the colours of a record cover, and a glass that pours itself out until both are even"></picture>
+<a href="https://onpurpose.mrchartist.com/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/img/film-still.webp"><img src="docs/img/film.webp" width="1160" alt="Six of the parts in use: a clock behind a mountain that goes from morning to midnight as you drag the hour, four materials to press, an island menu that draws the way to each landing, a shoe that changes its dye, a room that takes on the colours of a record cover, and a glass that pours itself out until both are even"></picture></a>
 
 <sub>Six of the 929, filmed in use. Each is one file with nothing to install, and wears your colours.</sub>
 
@@ -317,7 +319,19 @@ npx skills add MrChartist/anti-slop-design-pr
 <details>
 <summary><b>Connector</b>: for claude.ai and other hosted clients</summary>
 
-It must live at a public address, so host it once: on [Hostinger or any host that runs Node.js](docs/HOSTING.md), [on Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMrChartist%2Fanti-slop-design-pr) as it is, or with the `Dockerfile` anywhere. The same address then serves the guide at `/` and the connector at `/mcp`. Add `https://your-host/mcp` as a custom connector. The hosted form reads no files, stores nothing and needs no account: [docs/CONNECTOR.md](docs/CONNECTOR.md).
+Nothing to install, no account. In claude.ai: Settings, Connectors, Add custom connector, and paste
+
+```text
+https://onpurpose.mrchartist.com/mcp
+```
+
+In Claude Code:
+
+```bash
+claude mcp add --transport http anti-slop https://onpurpose.mrchartist.com/mcp
+```
+
+It reads no files and stores nothing: [docs/CONNECTOR.md](docs/CONNECTOR.md). To run one of your own, use [Hostinger or any host that runs Node.js](docs/HOSTING.md), [Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMrChartist%2Fanti-slop-design-pr) as it is, or the `Dockerfile` anywhere.
 
 </details>
 
@@ -357,7 +371,7 @@ Checked against each assistant’s own documentation on 28 December 2026, and th
 
 The guide shows all 929 parts on one wall. Say what you need, press one, and it runs, in any look and at any width.
 
-**Just look around.** [Download the ZIP](https://github.com/MrChartist/anti-slop-design-pr/archive/refs/heads/main.zip), unpack it and open `index.html`. No install, no server.
+**Just look around.** It is at [onpurpose.mrchartist.com](https://onpurpose.mrchartist.com/). To have it without a connection, [download the ZIP](https://github.com/MrChartist/anti-slop-design-pr/archive/refs/heads/main.zip), unpack it and open `index.html`. No install, no server.
 
 **Or have it at an address of its own.** With [Git](https://git-scm.com/downloads), one line at a time, in PowerShell or a terminal:
 

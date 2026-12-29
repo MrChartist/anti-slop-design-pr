@@ -10,6 +10,8 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 
 **A foot worth reaching.** Every page now ends on one light sheet in the colours of the look you wear: where to go, what else Mr. Chartist makes as eight icons on a glass shelf, who to follow, and all 31 kinds behind one button.
 
+**The website is live**, and so is the connector: [onpurpose.mrchartist.com](https://onpurpose.mrchartist.com/) and `https://onpurpose.mrchartist.com/mcp`. The turning cards of the first screen are now as sharp on a fine screen while they move as when they stand.
+
 **Hosts that start one file.** `server.mjs` runs the website and the connector on Hostinger and hosts like it. Short addresses such as `/learn` and `/parts/clocks` find their page, a wrong one gets the page that helps you on, and where the connector runs, the website offers its address to copy.
 
 **A README that answers everything.** What it is, what to say to it, all eleven steps, the 31 kinds of part, the eighteen looks, every way to install, every command, how to remove it, and the questions people ask, with new pictures made from the working guide.
