@@ -128,7 +128,7 @@ test('references: each lends only the part asked for, and pins still win', async
   const subject = 'A map museum on a river', plain = direct({ subject }), d = direct({ subject, likes }); assert.deepEqual(d.lent, { colour: 'google', motion: 'apple' });
   d.directions.forEach((x, i) => { assert.equal(x.ground.tokens.accent, house('google').light.accent); assert.equal(x.motion.id, 'house-apple'); assert.equal(x.voice.id, plain.directions[i].voice.id); assert.equal(x.shape.id, plain.directions[i].shape.id); });
   assert.deepEqual(direct({ subject, likes, pins: { ground: 'deep' } }).lent, { motion: 'apple' }); assert.deepEqual(direct({ subject, likes, house: 'ibm' }).lent, {});
-  assert.equal(useOf('A trading dashboard for options').id, 'dashboard'); assert.equal(useOf('A shop selling lamps').id, 'product'); assert.equal(useOf('a cat'), null); assert.match(askText(use('video')), /YouTube/);
+  assert.equal(useOf('A trading dashboard for options').id, 'market'); assert.equal(useOf('A dashboard for a bakery').id, 'dashboard'); assert.equal(useOf('A shop selling lamps').id, 'product'); assert.equal(useOf('a cat'), null); assert.match(askText(use('video')), /YouTube/);
   for (const u of USES) { assert.equal(u.ways.length, 3); assert.ok(u.trips.every(([, l]) => /^https:/.test(l)) && u.asks.length >= 3 && u.study.length, u.id); assert.match(useText(u), /first screen/); }
 });
 
