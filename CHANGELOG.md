@@ -4,7 +4,7 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 
 ## 1.1.0, 29 December 2026
 
-**Buyers and sellers in their own two colours.** Say trader, stocks or crypto, and the kit deals `--up` and `--down`: one strong pair for order keys, order book, candles and results, checked for contrast and for people who do not see red and green, turned round for China, Japan, Korea and Taiwan. Nothing else on such a page may wear them. `look` says when the two sides cannot be told apart, or when a change is said by colour only. A trading screen is now a kind of page of its own, the 21st.
+**Buyers and sellers in their own two colours.** Say trader, stocks or crypto, and the kit deals `--up` and `--down`: one strong pair for order keys, order book, candles and results, checked for contrast and for people who do not see red and green, turned round for China, Japan, Korea and Taiwan. Nothing else on such a page may wear them. `look` says when the two sides cannot be told apart, or when a change is said by colour only. A trading screen is now a kind of page of its own, the 21st. A crypto dashboard made with it came first with all three blind judges, on our sixth try ([docs/COMPARE.md](docs/COMPARE.md)).
 
 **The connector speaks for itself.** Reached from claude.ai it no longer sends anybody to a command line or a tool that is not there.
 
@@ -54,7 +54,7 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 
 **Repairs cost a fraction.** `peek` puts any views of a page on one small picture (`antislop peek page.html desktop phone "phone > Book this"`) in place of ten large ones, and `plan give mend` hands the marked faults to a fresh worker who reads nothing else. Ten repairs on a page of ours cost $1.30 that way.
 
-**One thing is the answer.** `idea.md` now asks for the real thing of the subject that can *be* the figure people came for: an island as long as the hours on it, a price that is the dog. Pages made that way were put first by seven of nine blind judges ([docs/COMPARE.md](docs/COMPARE.md) says what is unfair about that).
+**One thing is the answer.** `idea.md` now asks for the real thing of the subject that can *be* the figure people came for: an island as long as the hours on it, a price that is the dog. Pages made that way were put first by all nine blind judges ([docs/COMPARE.md](docs/COMPARE.md) says what is unfair about that).
 
 **Learned from other kits** ([docs/COMPARE.md](docs/COMPARE.md))
 

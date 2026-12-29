@@ -18,15 +18,16 @@ What is done, what comes next, and what only the owner of the repository can pre
 
 ## Next
 
-- [ ] Make a page for less. Ours are the best marked and the dearest: $12 to $35 a page against $3 to $7 for the others. Goal: half, with the marks held.
-- [ ] Win the dashboard. On the crypto page frontend-design is still first, 7.7 to our 7.3.
-- [ ] “Works” and “keeps to the brief”: 8.3 and 8.0, while others reach 8.8 and 9.0.
+- [ ] Make a page for less. Ours are the best marked and the dearest: $10 to $17 a page against $3 to $7 for the others. Goal: half, with the marks held.
+- [ ] Win a dashboard on the first try. On the crypto page we needed six.
+- [ ] “Keeps to the brief”: 8.1, while others reach 9.0.
 - [ ] A blind round judged by people, not only by AI agents.
 - [ ] Our own pictures for the parts, made to order, beside the free ones from museums and archives.
 - [ ] Run the assistants themselves. Their settings files are written from their documentation and tested, but only Claude Code was really used.
 
 ## Done
 
+- [x] The crypto dashboard: first with all three blind judges, 8.7 against 7.3, 7.0 and 5.7 ([how, and what is unfair about it](COMPARE.md))
 - [x] 929 working parts, each opened, pressed and tabbed through, dressed by your colours, in seven frameworks
 - [x] A README with the parts filmed in use and an answer to every question we could think of, and every line it tells you to type typed on Windows before it goes out
 - [x] The guide: every part on one wall, a search that knows what a part does, a page for each of 31 kinds

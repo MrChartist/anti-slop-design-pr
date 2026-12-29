@@ -254,10 +254,10 @@ Three pages, each built from the same wish with the best-known kits, marked by t
 
 | Built with | Score | Came first, of 9 |
 |---|---|---|
-| **On Purpose** | **8.3** | 7 |
-| Anthropic’s frontend-design | 7.1 | 2 |
-| Impeccable | 6.3 | 0 |
-| UI UX Pro Max (two pages) | 5.5 | 0 |
+| **On Purpose** | **8.8** | 9 |
+| Anthropic’s frontend-design | 7.0 | 0 |
+| Impeccable | 6.4 | 0 |
+| UI UX Pro Max (two pages) | 6.2 | 0 |
 
 This is the ferry page, the one that was new for everybody:
 
@@ -265,8 +265,14 @@ This is the ferry page, the one that was new for everybody:
 |---|---|---|
 | <img src="docs/img/proof/ferry-ours.webp" alt="An island in the sea, as long as the hours you have on it, with a boat coming in"> | <img src="docs/img/proof/ferry-impeccable.webp" alt="Pink, green and yellow bands with the crossings drawn as lines"> | <img src="docs/img/proof/ferry-frontend.webp" alt="A cream chart with the crossings in magenta"> |
 
+And this is the crypto dashboard, from one sentence: “Create a dashboard for crypto traders.” Sellers stand above the price, buyers below it, on the same axis as the candles.
+
+| On Purpose, 8.7 | frontend-design, 7.3 | UI UX Pro Max, 7.0 | Impeccable, 5.7 |
+|---|---|---|---|
+| <img src="docs/img/proof/crypto-ours.webp" alt="Candles, red sellers above the price and green buyers below it, a ticket with Buy and Sell, six open positions"> | <img src="docs/img/proof/crypto-frontend.webp" alt="Candles on a blue sea chart of waiting orders, tables below"> | <img src="docs/img/proof/crypto-promax.webp" alt="A dark blue trading terminal with many panels"> | <img src="docs/img/proof/crypto-impeccable.webp" alt="A yellow and blue map of the room to liquidation in white boxes"> |
+
 > [!NOTE]
-> Read it with care. The judges were AI agents, the sample is small, and we wrote the wishes. On the two other pages ours was a later try and theirs the first. On the crypto dashboard frontend-design came first, 7.7 to 7.3. In the round before, Impeccable was ahead of us, 7.7 to 7.4. Ours also cost the most to make: $12 to $35 a page, against $3 to $7.
+> Read it with care. The judges were AI agents, the sample is small, and we wrote the wishes. Only the ferry was new for everybody. On the other two pages ours was a later try, on crypto the sixth, and theirs the first. Three of the five crypto versions before this one lost to frontend-design. In the round before, Impeccable was ahead of us, 7.7 to 7.4. Ours also cost the most to make: $10 to $17 a page, against $3 to $7, and that leaves out our earlier tries.
 
 What each does better than we do, and what we changed because of it: [docs/COMPARE.md](docs/COMPARE.md). Every score and its limits, also the rounds we lost to no kit at all: [eval/RESULTS.md](eval/RESULTS.md). How good each side of this project is by our own count: [docs/SCORECARD.md](docs/SCORECARD.md). Run it yourself, or against us: [eval/blind](eval/blind/).
 

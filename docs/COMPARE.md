@@ -4,41 +4,46 @@ December 2026. The marks out of ten are in [SCORECARD.md](SCORECARD.md). We read
 
 ## The newest blind test: three pages, after we learned from the last one
 
-28 December 2026. Two pages of the round below again, and one nobody had made before. For each page three judges who had not judged before, who saw letters and not names. Nine rankings:
+28 and 29 December 2026. Two pages of the round below again, and one nobody had made before. For each page three judges who had not judged before, who saw letters and not names. Nine rankings:
 
 | Built with | Pages | First | Clear | Own | New | Made | Works | Brief | Would ship |
 |---|---|---|---|---|---|---|---|---|---|
-| **On Purpose** | 3 | 7 of 9 | 8.0 | 9.3 | 8.8 | 7.7 | 8.3 | 8.0 | **8.3** |
-| frontend-design | 3 | 2 of 9 | 8.4 | 7.7 | 6.0 | 7.4 | 8.8 | 8.7 | **7.1** |
-| Impeccable | 3 | 0 of 9 | 7.8 | 7.7 | 5.8 | 7.4 | 8.8 | 9.0 | **6.3** |
-| UI UX Pro Max | 2 | 0 of 6 | 8.3 | 5.0 | 4.0 | 7.8 | 8.8 | 9.0 | **5.5** |
+| **On Purpose** | 3 | 9 of 9 | 8.3 | 9.1 | 8.8 | 8.0 | 8.7 | 8.1 | **8.8** |
+| frontend-design | 3 | 0 of 9 | 8.1 | 7.7 | 5.9 | 7.3 | 8.6 | 8.7 | **7.0** |
+| Impeccable | 3 | 0 of 9 | 7.8 | 7.9 | 5.9 | 7.1 | 8.7 | 8.9 | **6.4** |
+| UI UX Pro Max | 2 | 0 of 6 | 8.5 | 5.5 | 4.5 | 7.8 | 8.8 | 9.0 | **6.2** |
 
 | “Would ship” | Ferry, new for everyone | Dog grooming, again | Crypto, again |
 |---|---|---|---|
-| **On Purpose** | **8.7** | **9.0** | 7.3 |
-| frontend-design | 6.0 | 7.7 | **7.7** |
-| Impeccable | 7.0 | 6.7 | 5.3 |
-| UI UX Pro Max | | 5.3 | 5.7 |
+| **On Purpose** | **8.7** | **9.0** | **8.7** |
+| frontend-design | 6.0 | 7.7 | 7.3 |
+| Impeccable | 7.0 | 6.7 | 5.7 |
+| UI UX Pro Max | | 5.3 | 7.0 |
 
-**Read this before you believe it.** On two of the three pages ours is a later attempt, made after we had read what judges wrote about the one before (on crypto the fourth); the others stood there with the pages they had made the first time. Only the ferry was new for everybody. There ours had more rounds with a reader than the others too, because our way of working asks for them. The judges are AI agents, we wrote the briefs, and the mark “new” asks for something we care about. In “works” and in “keeps to the brief” we were behind all of them.
+**Read this before you believe it.** Only the ferry was new for everybody. On the other two pages ours is a later attempt, made after we had read what judges wrote about the ones before: grooming the second, crypto the sixth. The others stood there with the pages they had made the first time, so on crypto this says what our kit reaches after five rounds of notes, not what it does in one go. Ours also had more rounds with a reader than the others, because our way of working asks for them. The judges are AI agents, we wrote the briefs and ran the test, and the mark “new” asks for something we care about. In “keeps to the brief” we are behind all of them.
 
-It also cost more: list prices of $17, $12 and $35 for our three, against $3 for frontend-design, $7 for Impeccable and $4 for Pro Max for one page. Most of ours went on small changes by the dearest worker, who carried everything it had ever read. The last ten repairs of the grooming page were given to a fresh, middle-sized one instead, with nothing but the list: $1.30 and 24 minutes. It mended all ten, spoiled one picture, and two judges saw it. That is how `antislop details` hands on now.
+It also cost more: list prices of $17, $12 and $10 for our three, against $3 for frontend-design, $7 for Impeccable and $4 for Pro Max for one page. The $10 is the last crypto page alone, 55 minutes and 13 million tokens; the versions before it had cost $35.
 
-**What won, and what did not.** One real thing that is the answer: an island as long as the hours you have on it, a price that is the dog, a position that hangs as high as it is safe. Against us all three crypto judges wrote the same: the real price chart was a press away, while the account total took a quarter of the screen. The rule that came out of it stands in [idea.md](../skills/anti-slop-design-pro/references/idea.md), and the page was changed by it.
+**What won.** One real thing that is the answer: an island as long as the hours you have on it, a price that is the dog, and a price that is the line where buyers and sellers meet. Sellers stand above it in red, buyers below it in green, on the same axis as the candles, and your own stop, target and liquidation run across all of it. “Candles, buyers and sellers, your stop, target and liquidation all share one price axis on a single unscrolled screen”, wrote one judge.
 
-**The crypto page was judged three times in this round, each time by three new judges, against the same three pages.** The tables show the last one, though the first was kinder to us:
+**The crypto page was judged five times against the same three pages, each time by three new judges.** All five, with nothing left out (our very first version came fourth of five, in the round below):
 
-| “Would ship” | A chart one press away | A large chart, but it moved | Large, still and fast |
-|---|---|---|---|
-| **On Purpose** | **8.0** | 6.7 | 7.3 |
-| frontend-design | 7.7 | **7.7** | **7.7** |
-| Pro Max | 5.7 | 6.0 | 5.7 |
-| Impeccable | 6.0 | 5.7 | 5.3 |
+| “Would ship” | 1. No candles at all | 2. A chart one press away | 3. A large chart, but it moved | 4. Large, still and fast | 5. Made new, 29 December |
+|---|---|---|---|---|---|
+| **On Purpose** | **7.7** | **8.0** | 6.7 | 7.3 | **8.7** |
+| frontend-design | 7.3 | 7.7 | **7.7** | **7.7** | 7.3 |
+| UI UX Pro Max | 5.0 | 5.7 | 6.0 | 5.7 | 7.0 |
+| Impeccable | 6.0 | 6.0 | 5.7 | 5.3 | 5.7 |
+| Ours came first with | 2 of 3 | 2 of 3 | 1 of 3 | 1 of 3 | 3 of 3 |
 
-In the second, a panel that opened pressed the chart flat, the positions drifted, and it ran at five pictures a second without a graphics card. In the third nothing moves, and it runs at 56 or more. It is still marked newest, and still not first: two of the three would rather work on the page of frontend-design, which put its one new idea *into* the price chart, where ours stands beside it. That sentence was already in our own [idea.md](../skills/anti-slop-design-pro/references/idea.md) (“the one move sits on what they look at all day”), and our page did not keep it. What the judges found after that, an action that did not say which position it acts on, is mended; no mark counts it.
+(An earlier version of this page counted three of these and forgot the first. The same three pages move by up to two marks from panel to panel, so small differences mean nothing.)
+
+Four times ours was called the newest, and twice it was not the best: its new idea stood *beside* the price chart. frontend-design had put its own *into* it. That rule was already in our [idea.md](../skills/anti-slop-design-pro/references/idea.md) (“the one move sits on what they look at all day”), and our page did not keep it. The fifth was drawn from nothing with that as its first line, and with two colours that belong to buying and selling only, which is now a [chapter of the kit](../skills/anti-slop-design-pro/references/charts.md).
+
+What the judges held against the winner: other coins are behind a menu, the solid red and green outweigh the candles, and the row 25%, 50%, 75%, Most stuck out past the edge of its card. That row is mended since; no mark counts it.
 
 ![The grooming page, four times](img/round9-dogs.webp)
-![The crypto dashboard, four times](img/round9-crypto.webp)
+![The crypto dashboard, four times](img/round10-crypto.webp)
 ![The ferry page, three times](img/round9-ferry.webp)
 
 ## The round before: five pages, Impeccable included

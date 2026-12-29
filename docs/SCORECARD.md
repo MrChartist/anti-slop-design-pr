@@ -14,19 +14,19 @@ Ten points in each column, each for something anybody can check. No points for t
 
 ## Where everyone stands
 
-28 December 2026. Read from the full repositories, file by file; “?” means that we cannot say.
+29 December 2026. Read from the full repositories, file by file; “?” means that we cannot say.
 
 | | Pages | Ready parts | Checks | Reach | Working together |
 |---|---|---|---|---|---|
-| **On Purpose** | **8.3** | **10** | **10** | **8** | **10** |
-| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 5.5 | 2 | 5 | 7 | 6 |
-| [Impeccable](https://github.com/pbakaus/impeccable) | 6.3 | 0 | 8 | 6 | 8 |
+| **On Purpose** | **8.8** | **10** | **10** | **8** | **10** |
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 6.2 | 2 | 5 | 7 | 6 |
+| [Impeccable](https://github.com/pbakaus/impeccable) | 6.4 | 0 | 8 | 6 | 8 |
 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | 5.1 | 7 | 6 | 4 | 6 |
 | [ui-craft](https://github.com/educlopez/ui-craft) | ? | 2 | 6 | 4 | 7 |
 | [hallmark](https://github.com/Nutlope/hallmark) | ? | 3 | 5 | 2 | 5 |
-| [frontend-design](https://github.com/anthropics/skills) | 7.1 | 0 | 0 | ? | 1 |
+| [frontend-design](https://github.com/anthropics/skills) | 7.0 | 0 | 0 | ? | 1 |
 
-In pages we were behind Impeccable a round ago: 7.4 against 7.7, five pages, everybody's first try. The new figures are kinder to us than that: on two of the three pages ours was a later try, after reading what the judges had written, and on the crypto page frontend-design still came first. On the one page that was new for everyone it was 8.7 against 7.0 and 6.0. What cost us marks each time, and what we changed, is in [COMPARE.md](COMPARE.md).
+In pages we were behind Impeccable a round ago: 7.4 against 7.7, five pages, everybody's first try. The new figures are kinder to us than that: on two of the three pages ours was a later try, after reading what the judges had written, and on the crypto page it was the sixth, while the others stood there with their first. On the one page that was new for everyone it was 8.7 against 7.0 and 6.0. What cost us marks each time, and what we changed, is in [COMPARE.md](COMPARE.md).
 
 We wrote the list, so it asks for what we think matters, and that favours us. In Reach two things are still missing: a release on GitHub with its number (1.1.0 is on `main`, not yet released), and a guide to look at without downloading. A full column means that each thing on the list is there. It does not mean that it is perfect, and for the parts and the checks we can show how far from perfect.
 

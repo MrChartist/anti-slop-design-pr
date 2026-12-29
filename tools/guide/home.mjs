@@ -28,7 +28,7 @@ const KITS = { ours: 'On Purpose', frontend: 'frontend-design', impeccable: 'Imp
 const BRIEFS = {
   ferry: { say: 'New for everybody. Ours let the island be as long as the hours you get on it; all three judges put it first.', marks: { ours: 8.7, impeccable: 7, frontend: 6 }, alt: 'the first screen of a ferry company' },
   dogs: { say: 'Ours was a second try, made after reading what the judges said about the first: that one had got 5.7.', marks: { ours: 9, frontend: 7.7, impeccable: 6.7, promax: 5.3 }, alt: 'the first screen of a dog groomer' },
-  crypto: { say: 'Here we lost. frontend-design put its one new idea into the price chart, where a trader looks all day. Ours stood beside it.', marks: { frontend: 7.7, ours: 7.3, promax: 5.7, impeccable: 5.3 }, alt: 'a dashboard for crypto traders' },
+  crypto: { say: 'Sellers above the price, buyers below it, in the chart itself. It took us six tries, and three of them lost to frontend-design. The others show their first.', marks: { ours: 8.7, frontend: 7.3, promax: 7, impeccable: 5.7 }, alt: 'a dashboard for crypto traders' },
 };
 function brief(id) {
   const b = BRIEFS[id], sum = Object.values(b.marks).reduce((a, x) => a + x, 0); for (const x of $$('[data-brief]')) x.ariaPressed = String(x.dataset.brief === id); $('#brief-say').textContent = b.say;
