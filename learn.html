@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" data-root="" data-guide="docs/guide/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI and UX guide: colour, fonts, motion, buttons | On Purpose</title>
+<meta name="description" content="Nine short chapters on interface design you can try in the page: uses, who to study, colour, fonts, buttons, first screens, motion, UX and company styles. Free.">
+<link rel="canonical" href="https://mrchartist.github.io/anti-slop-design-pr/learn.html">
+<link rel="icon" href="docs/img/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="docs/img/brand/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="docs/img/brand/touch.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="On Purpose"><meta property="og:url" content="https://mrchartist.github.io/anti-slop-design-pr/learn.html"><meta property="og:title" content="UI and UX guide: colour, fonts, motion, buttons | On Purpose"><meta property="og:description" content="Nine short chapters on interface design you can try in the page: uses, who to study, colour, fonts, buttons, first screens, motion, UX and company styles. Free."><meta property="og:image" content="https://mrchartist.github.io/anti-slop-design-pr/docs/img/brand/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A wall of small pictures, one for each part, sorted by colour, with a lens over it">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mrchartist.github.io/anti-slop-design-pr/#site","url":"https://mrchartist.github.io/anti-slop-design-pr/","name":"On Purpose","alternateName":"Anti-slop design pro","inLanguage":"en","publisher":{"@id":"https://mrchartist.github.io/anti-slop-design-pr/#maker"}},{"@type":"Organization","@id":"https://mrchartist.github.io/anti-slop-design-pr/#maker","name":"Mr. Chartist","url":"https://mrchartist.com","logo":"https://mrchartist.github.io/anti-slop-design-pr/docs/img/brand/mrchartist.svg"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&amp;display=swap">
+<style id="wear">/* anti-slop-design-pro: direction quiet / daylight / index / type-acts */
+:root {
+  --ground: #f3f6f8;
+  --surface: #ffffff;
+  --ink: #162127;
+  --muted: #4a545a;
+  --line: #c2c9ce;
+  --accent: #0e5caf;
+  --accent-ink: #f8fcff;
+  --field: #cfedff;
+  --field-ink: #010f18;
+  --color-1: #0082b5;
+  --color-1-ink: #000000;
+  --color-1-text: #0077a6;
+  --color-2: #5c5cdc;
+  --color-2-ink: #fbfbff;
+  --color-2-text: #5c5cdc;
+  --good: #137738;
+  --careful: #885700;
+  --wrong: #b32322;
+  --font-display: "Hanken Grotesk", sans-serif;
+  --font-body: "Hanken Grotesk", sans-serif;
+  --display-weight: 560;
+  --display-stretch: 100%;
+  --display-tracking: -0.042em;
+  --display-leading: 0.98;
+  --text-1: 0.875rem;
+  --text-2: 1.0625rem;
+  --text-3: clamp(1.250rem, 0.70vw + 0.5rem, 1.625rem);
+  --text-4: clamp(1.750rem, 2.00vw + 0.5rem, 3.000rem);
+  --text-5: clamp(2.750rem, 6.50vw + 0.5rem, 7.000rem);
+  --radius-control: 999px;
+  --radius-plate: 28px;
+  --border: 0;
+  --r-l: 40px; --r-m: 26px; --r-s: 16px; --corner: round;
+  /* the finish */
+  --glass: linear-gradient(rgb(255 255 255/0.16),rgb(255 255 255/0.04) 45%,rgb(255 255 255/0.1)),rgb(0 0 0/0.3);
+  --glass-ink: #fff;
+  --glass-blur: blur(14px) saturate(1.7) brightness(.72);
+  --glass-edge: inset 0 0 0 .5px rgb(255 255 255/0.34),inset 1px 1.5px .5px -.5px rgb(255 255 255/0.85),inset -1px -1.5px .5px -.5px rgb(255 255 255/0.6),inset 0 -8px 14px -10px rgb(255 255 255/0.5),0 1px 2px rgb(0 0 0/0.16),0 14px 34px -10px rgb(0 0 0/0.42);
+  --frost: color-mix(in oklab,oklch(from var(--surface) min(1,calc(l + .05)) calc(c*.7) h) 78%,transparent);
+  --frost-blur: blur(24px) saturate(1.8);
+  --frost-edge: inset 0 0 0 .5px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 13%,transparent),inset 0 1px 0 oklch(from var(--surface) min(1,calc(l + .05)) calc(c*.7) h),0 2px 4px -1px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 8%,transparent),0 18px 44px -14px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 30%,transparent);
+  --soft: linear-gradient(168deg,oklch(from var(--surface) min(1,calc(l + .05)) calc(c*.7) h),color-mix(in oklab,var(--surface),var(--ink) 3%) 78%);
+  --soft-edge: inset 0 1px 1px oklch(from var(--surface) min(1,calc(l + .05)) calc(c*.7) h),inset 0 -1px 1px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 5%,transparent),0 0 0 .5px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 15%,transparent),0 1px 1px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 12%,transparent),0 4px 6px -1px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 9%,transparent),0 14px 22px -10px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 24%,transparent);
+  --soft-over: inset 0 1px 1px oklch(from var(--surface) min(1,calc(l + .05)) calc(c*.7) h),inset 0 -1px 1px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 4%,transparent),0 0 0 .5px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 17%,transparent),0 1px 1px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 12%,transparent),0 6px 10px -2px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 11%,transparent),0 22px 30px -12px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 30%,transparent);
+  --soft-down: inset 0 2px 4px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 20%,transparent),inset 0 6px 12px -4px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 14%,transparent),0 1px 0 oklch(from var(--surface) min(1,calc(l + .05)) calc(c*.7) h);
+  --well: color-mix(in oklab,var(--surface),var(--ink) 8%);
+  --well-edge: inset 0 1px 2px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 20%,transparent),inset 0 5px 12px -4px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 13%,transparent),0 1px 0 oklch(from var(--surface) min(1,calc(l + .05)) calc(c*.7) h);
+  --plate: var(--surface);
+  --plate-edge: 0 0 0 .5px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 11%,transparent),0 1px 2px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 5%,transparent),0 24px 48px -28px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 26%,transparent);
+  --shine: radial-gradient(90% 90% at 50% -30%,color-mix(in oklab,var(--ink),var(--ground) 42%),transparent 70%),var(--ink);
+  --shine-ink: var(--ground);
+  --shine-edge: inset 0 1px .5px color-mix(in srgb,var(--ground) 46%,transparent),inset 0 -2px 4px rgb(0 0 0/0.36),0 1px 2px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 34%,transparent),0 14px 24px -12px color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) 60%,transparent);
+  --hot: linear-gradient(rgb(255 255 255/0.2),transparent 46%,rgb(0 0 0/0.07)),var(--accent);
+  --hot-ink: var(--accent-ink);
+  --hot-edge: inset 0 1px .5px rgb(255 255 255/0.42),inset 0 -1.5px 2px rgb(0 0 0/0.16),0 1px 2px color-mix(in srgb,var(--accent) 36%,transparent),0 14px 24px -12px color-mix(in oklab,var(--accent) 70%,#000);
+  --dim-down: inset 0 3px 7px rgb(0 0 0/0.46),inset 0 0 0 .5px rgb(0 0 0/0.2);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 20px;
+  --space-5: 32px;
+  --space-6: 52px;
+  --space-7: 84px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  --spring: linear(0, .066, .216, .395, .568, .717, .835, .921, .979, 1.014, 1.032, 1.038, 1.037, 1.032, 1.025, 1.018, 1.012, 1.007, 1);
+  --t-press: 130ms;
+  --t-small: 170ms;
+  --t-panel: 260ms;
+  --t-spring: 380ms;
+  /* buttons: moulded from the page */
+  --btn-clip: none;
+  --btn-in: -1px;
+  --btn-drop: 0px;
+  --btn-sheen: linear-gradient(145deg,rgb(255 255 255/0.14),transparent 40%,transparent 62%,rgb(0 0 0/.1));
+  --btn-rest: inset 1px 1px 1px rgb(255 255 255/0.38),inset -1px -1px 1px rgb(0 0 0/.18),-3px -3px 7px oklch(from var(--surface) min(1,calc(l + 0.075)) c h),4px 5px 10px color-mix(in srgb,color-mix(in oklab,var(--ground) 22%,#000) 30%,transparent);
+  --btn-over: inset 1px 1px 1px rgb(255 255 255/0.46),inset -1px -1px 1px rgb(0 0 0/.18),-4px -4px 9px oklch(from var(--surface) min(1,calc(l + 0.075)) c h),6px 7px 14px color-mix(in srgb,color-mix(in oklab,var(--ground) 22%,#000) 34%,transparent);
+  --btn-down: inset 3px 3px 7px rgb(0 0 0/.34),inset -2px -2px 5px rgb(255 255 255/0.16);
+  --key-bg: color-mix(in oklab,var(--surface),var(--ink) 3%);
+  --key-rest: inset 1px 1px 1px oklch(from var(--surface) min(1,calc(l + 0.12)) c h),-3px -3px 7px oklch(from var(--surface) min(1,calc(l + 0.075)) c h),4px 5px 10px color-mix(in srgb,color-mix(in oklab,var(--ground) 22%,#000) 22%,transparent);
+  --key-over: inset 1px 1px 1px oklch(from var(--surface) min(1,calc(l + 0.16)) c h),-4px -4px 9px oklch(from var(--surface) min(1,calc(l + 0.075)) c h),6px 7px 14px color-mix(in srgb,color-mix(in oklab,var(--ground) 22%,#000) 28%,transparent);
+  --key-down: inset 3px 3px 7px color-mix(in srgb,color-mix(in oklab,var(--ground) 22%,#000) 28%,transparent),inset -3px -3px 6px oklch(from var(--surface) min(1,calc(l + 0.07)) c h);
+  --key-edge: color-mix(in oklab,var(--ink) 12%,transparent);
+  --key-ink: var(--ink);
+}
+@supports (corner-shape: squircle) { :root { --r-l: 68px; --r-m: 44.2px; --r-s: 27.2px; --corner: squircle; } }
+@media (prefers-reduced-transparency: reduce) { :root { --glass: rgb(0 0 0/.84); --glass-blur: none; --frost: var(--surface); --frost-blur: none; } }
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-press: 0ms; --t-small: 0ms; --t-panel: 0ms; --t-spring: 0ms; }
+}
+</style><script>try{const w=localStorage.getItem('wear');if(w)document.getElementById('wear').textContent=w}catch{}</script>
+<link rel="stylesheet" href="docs/guide/site.css">
+<script defer src="docs/guide/items.js"></script><script defer src="docs/guide/site.js"></script>
+</head>
+<body>
+<a class="g-skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="mark" href="index.html"><svg viewBox="0 0 100 100" class="logo" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 50a48 48 0 1 0 96 0a48 48 0 1 0 -96 0zM26.36 43.64a30 30 0 1 0 60 0a30 30 0 1 0 -60 0z"/><circle fill="var(--accent)" cx="56.36" cy="43.64" r="21"/></svg>On Purpose</a>
+  <nav aria-label="The site"><ul><li><a href="index.html#parts">Parts</a></li><li><a href="index.html#looks">Looks</a></li><li><a href="index.html#why">Compared</a></li><li><a href="index.html#how">How it works</a></li><li><a href="index.html#iphone">iPhone</a></li><li><a href="learn.html" aria-current="true">Learn</a></li><li><a href="index.html#get">Get it</a></li></ul></nav>
+  <button type="button" class="find" id="find" aria-label="Find anything" aria-keyshortcuts="Meta+K Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 20.500 20.500"/></svg><span>Find</span></button>
+  <button type="button" class="wearing" id="open-dress" aria-haspopup="dialog"><i id="worn-chips" aria-hidden="true"></i><span id="worn">Look</span></button>
+  <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="sheet" aria-label="Where to"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h16M4 15.500h16"/></svg></button>
+</header>
+<div class="sheet" id="sheet" hidden><ul><li><a href="index.html#parts">Parts</a></li><li><a href="index.html#looks">Looks</a></li><li><a href="index.html#why">Compared</a></li><li><a href="index.html#how">How it works</a></li><li><a href="index.html#iphone">iPhone</a></li><li><a href="learn.html" aria-current="true">Learn</a></li><li><a href="index.html#get">Get it</a></li></ul></div>
+<main id="main" class="learn">
+<section class="l-top" id="learn">
+  <div class="k-top"><h1>Worth knowing</h1><p>Nine chapters on making an interface. You can press, pull or type in every one of them.</p></div>
+  <ul class="l-nine" id="nine"><li class="n-uses"><a href="#uses"><span class="n-pic" aria-hidden="true"><img src="skills/anti-slop-design-pro/assets/pictures/food-5.webp" width="1920" height="1440" loading="lazy" alt=""><em class="n-turn"><q class="on">Are you open now?</q><q>What does it cost?</q><q>How do I book?</q></em></span><b>Uses</b><span class="hush">Who comes, and what the first screen owes them</span></a></li><li class="n-study"><a href="#study"><span class="n-pic" aria-hidden="true"><span class="n-roll"><i>Airbnb</i><i>TradingView</i><i>Zerodha</i><i>Fresha</i><i>OpenTable</i><i>Stripe</i><i>Airbnb</i><i>TradingView</i><i>Zerodha</i></span></span><b>Who to study</b><span class="hush">The sites every trade is held against</span></a></li><li class="n-colour"><a href="#colour"><span class="n-pic" aria-hidden="true"><span class="n-disc"></span></span><b>Colour</b><span class="hush">How many, and what each is for</span></a></li><li class="n-fonts"><a href="#fonts"><span class="n-pic" aria-hidden="true"><span class="n-face">Rg</span></span><b>Fonts</b><span class="hush">How the page speaks</span></a></li><li class="n-materials"><a href="#materials"><span class="n-pic" aria-hidden="true"><span data-make="lit"><span class="c-btn main"><span class="face">Go on air</span></span></span></span><b>Buttons</b><span class="hush">Eight things one can be made of</span></a></li><li class="n-invent"><a href="#invent"><span class="n-pic" aria-hidden="true"><span class="n-peak"><img src="skills/anti-slop-design-pro/assets/pictures/peak.webp" width="1920" height="1281" loading="lazy" alt=""><strong>Here</strong><img src="skills/anti-slop-design-pro/assets/pictures/peak-front.webp" width="1920" height="641" loading="lazy" alt=""></span></span><b>First screens</b><span class="hush">Steps to one nobody has</span></a></li><li class="n-motion"><a href="#motion"><span class="n-pic" aria-hidden="true"><span class="n-horse" style="-webkit-mask-image:url(skills/anti-slop-design-pro/assets/pictures/gallop.webp);mask-image:url(skills/anti-slop-design-pro/assets/pictures/gallop.webp)"></span></span><b>Motion</b><span class="hush">Moves that answer</span></a></li><li class="n-ux"><a href="#ux"><span class="n-pic" aria-hidden="true"><span class="n-undo"><span>Ladder deleted</span><u>Put it back</u></span></span><b>UX</b><span class="hush">Judged for the rest of the year</span></a></li><li class="n-company"><a href="#company"><span class="n-pic" aria-hidden="true"><span class="n-house">Save</span></span><b>Company styles</b><span class="hush">Take the grammar, leave the logo</span></a></li></ul>
+  <button type="button" class="go second l-still" id="still" aria-pressed="false">Hold the tiles still</button>
+</section>
+
+<section class="g-chapter" id="uses">
+  <header class="mid"><h2>What does it owe them first?</h2><p>Before any colour: who comes, and what do they want to know? The first question stands largest.</p></header>
+  <div class="room l-first" id="first-room">
+    <img id="first-pic" alt="" width="1920" height="1280">
+    <div class="l-bar"><h3 id="use-name"></h3><div class="by" id="use-face" role="group" aria-label="What to see of it"><button type="button" aria-pressed="true" data-face="ask">First screen</button><button type="button" aria-pressed="false" data-face="ways">Good ways</button><button type="button" aria-pressed="false" data-face="wrong">Goes wrong</button><button type="button" aria-pressed="false" data-face="best">The best</button></div></div>
+    <div id="kind" class="l-kind" aria-live="polite"></div>
+  </div>
+  <div class="strip l-strip" id="kinds" role="group" aria-label="What are you making?"></div>
+  <div class="l-under"><p><b>Rather be asked?</b> This draws a page of short questions, with every look to click on. Your answers steer all that follows.</p><button type="button" class="copy" data-take="npx github:MrChartist/anti-slop-design-pr ask --out ask.html"><code>npx github:MrChartist/anti-slop-design-pr ask --out ask.html</code><span>Copy</span></button></div>
+</section>
+
+<section class="g-chapter" id="study">
+  <header class="mid"><h2>Who to study</h2><p>In every trade there are a few sites everybody else is held against. Have three of them open before the first line is drawn.</p>
+    <form class="l-dock" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 20.500 20.500"/></svg><label class="hush" for="trade">What are you making?</label><input id="trade" type="search" autocomplete="off" spellcheck="false" placeholder="A charting platform, a bakery" enterkeyhint="search"><label class="l-of"><span class="hush">Kind of trade</span><select id="lands"></select></label></form>
+  </header>
+  <div class="strip l-pills" id="found" role="group" aria-label="Trades"></div>
+  <div class="l-said"><h3 id="trade-name"></h3><div class="by" id="trade-face" role="group" aria-label="What to see of this trade"><button type="button" aria-pressed="true" data-side="sites">Their sites</button><button type="button" aria-pressed="false" data-side="asks">What visitors ask</button></div></div>
+  <div class="l-trade" id="tradebox" aria-live="polite"></div>
+  <div class="l-more"><button type="button" class="go second" aria-expanded="false" aria-controls="how-study">How to look at one</button></div>
+  <ul class="l-plates" id="how-study" hidden>
+    <li><h3>Name what you like</h3><p>One to three sites, apps or pictures: Apple, Google, YouTube, a rival, a poster. Then say which part: the colour, the type, the shapes, the movement, the layout or the feel.</p></li>
+    <li><h3>Take the idea</h3><p>What would you still recognise with the logo covered? That is the part worth learning. The logo, the words and the pictures are theirs.</p></li>
+    <li><h3>One from outside</h3><p>A clinic that studies only clinics becomes another clinic site. Study one from your trade and one from far away.</p></li>
+  </ul>
+</section>
+
+<section class="g-chapter" id="colour">
+  <header class="mid"><h2>One colour or five?</h2><p>Both are right somewhere. First how many, then what each one is for. Pick a number and the whole site follows.</p>
+    <div class="by l-count" id="schemes" role="group" aria-label="How many colours"></div></header>
+  <div class="room l-scene" id="scene">
+    <i class="s-half"></i><i class="s-floor"></i><i class="s-disc"></i>
+    <div class="s-word"><p>Faces in<br>stone</p><span>Open late on Thursdays</span></div>
+    <img src="skills/anti-slop-design-pro/assets/pictures/head-1.webp" width="1002" height="1500" loading="lazy" alt="A Roman marble head with curled hair and a beard">
+    <div class="s-ticket"><b>9 pm</b><span>last way in</span></div>
+  </div>
+  <p class="l-line" id="scheme-say"></p>
+  <ul class="l-inks" id="palette"></ul>
+  <p class="l-line l-small" id="ink-say" aria-live="polite"></p>
+  <div class="l-more"><button type="button" class="go second" aria-expanded="false" aria-controls="how-colour">Three things about colour</button></div>
+  <ul class="l-plates" id="how-colour" hidden>
+    <li><h3>Use them large</h3><p>Three colours as three big shapes is a design. The same three as dots, tags and thin borders is a dashboard template.</p></li>
+    <li><h3>Vary the lightness</h3><p>Five hues at one lightness is a colour picker. One nearly black, one nearly white, one very bright and two between is a palette.</p></li>
+    <li><h3>Never alone</h3><p>Every colour that means something also has its name, a shape or a place. One in twelve men cannot tell your red from your green.</p></li>
+  </ul>
+</section>
+
+<section class="g-chapter" id="fonts">
+  <header class="mid"><h2>How should it speak?</h2><p>Pick the voice first, then test it on your real words. Type them in.</p></header>
+  <div class="room l-voice" id="voice">
+    <div class="v-top"><div><h3 id="v-name"></h3><p id="v-say"></p></div><div class="turn"><button type="button" class="ico" data-voice-step="-1" aria-label="The voice before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button><button type="button" class="ico" data-voice-step="1" aria-label="The next voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button></div></div>
+    <input id="v-word" type="text" aria-label="Your own words, in this typeface" autocomplete="off" spellcheck="false" maxlength="40">
+    <div class="v-foot"><p id="v-text">₹ € £, é ñ ø ş, नमस्ते. Figures that line up:<br><span>1,111.10</span><br><span>8,888.80</span></p><button type="button" class="go" id="v-wear">Speak in it everywhere</button></div>
+  </div>
+  <div class="strip l-faces" id="voices" role="group" aria-label="The voices"></div>
+  <div class="l-more"><button type="button" class="go second" aria-expanded="false" aria-controls="how-fonts">Three things about type</button></div>
+  <ul class="l-plates" id="how-fonts" hidden>
+    <li><h3>Set it large or set it small</h3><p>On a page that persuades, the biggest type is at least five times the text. In a tool, two times is plenty, and weight does the ranking.</p></li>
+    <li><h3>Check your own characters</h3><p>₹ € £, accents, a second script, and figures that line up: 1,111 above 8,888. A face can be lovely and fail all four.</p></li>
+    <li><h3>45 to 75 characters</h3><p>Long lines lose the reader on the way back. Longer lines need more space between them; very large type needs less.</p></li>
+  </ul>
+</section>
+
+<section class="g-chapter" id="materials">
+  <header class="mid"><h2>What is a button made of?</h2><p>Eight materials, worked out from the colours you are wearing. Press them.</p></header>
+  <style>
+/* The button is the target and never moves. Its face, the span, is what goes in, so a press on the very edge still counts. */
+/* Round ends are capped at half the height, so a label on three lines does not turn into an egg. */
+.c-btn{--r:min(var(--radius-control),23px);position:relative;display:inline-grid;max-width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:650;line-height:1.2;text-align:center;border-radius:var(--r);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-btn .face{--edge:transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-width:0;min-height:46px;padding:.4em max(1.1em,var(--space-3));border-radius:inherit;outline:1px solid var(--edge);outline-offset:-1px;clip-path:var(--btn-clip,inset(0 round var(--r)));transition:clip-path var(--t-spring) var(--spring),translate var(--t-spring) var(--spring),outline-offset var(--t-spring) var(--spring),box-shadow var(--t-small) var(--ease-out),background-color var(--t-press),color var(--t-press)}
+.c-btn:is(:active,[aria-busy=true],.is-down):not([aria-disabled=true]) .face{clip-path:var(--btn-clip,inset(2px round var(--r)));outline-offset:var(--btn-in,-3px);translate:0 var(--btn-drop,1px);transition-duration:40ms}
+.c-btn:is(:focus-visible,.is-focus){outline:3px solid currentColor;outline-offset:3px}
+.c-btn svg{flex:none;width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* Levels. What they are made of comes from --btn-… and --key-…, see `antislop buttons`; without those they are printed flat. */
+.c-btn.main .face{background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);backdrop-filter:var(--btn-blur,none)}
+.c-btn.second .face{--edge:var(--key-edge,color-mix(in oklab,currentColor 62%,transparent));color:var(--key-ink,inherit);background:var(--key-sheen,linear-gradient(#0000,#0000)) var(--key-bg,transparent);box-shadow:var(--key-rest,0 0 #0000);backdrop-filter:var(--btn-blur,none)}
+.c-btn:is(.quiet,.destroy) .face{padding-inline:.7em;background:var(--bare-bg,transparent);backdrop-filter:var(--btn-blur,none)}
+.c-btn.destroy .face{color:var(--wrong)}
+.c-btn.main.is-over .face{background-color:color-mix(in oklab,var(--btn-bg,var(--accent)),var(--btn-ink,var(--ink)) 16%);box-shadow:var(--btn-over,0 0 #0000)}
+.c-btn.second.is-over .face{background-color:color-mix(in oklab,var(--key-bg,transparent),currentColor 11%);box-shadow:var(--key-over,0 0 #0000)}
+.c-btn.quiet.is-over .face{background-color:color-mix(in oklab,var(--bare-bg,transparent),currentColor 11%)}
+.c-btn.destroy:is(:active,.is-over,.is-down) .face{background:var(--wrong);color:var(--ground)}
+@media (hover:hover){
+  .c-btn.main:hover:not([aria-disabled=true]) .face{background-color:color-mix(in oklab,var(--btn-bg,var(--accent)),var(--btn-ink,var(--ink)) 16%);box-shadow:var(--btn-over,0 0 #0000)}
+  .c-btn.second:hover:not([aria-disabled=true]) .face{background-color:color-mix(in oklab,var(--key-bg,transparent),currentColor 11%);box-shadow:var(--key-over,0 0 #0000)}
+  .c-btn.quiet:hover:not([aria-disabled=true]) .face{background-color:color-mix(in oklab,var(--bare-bg,transparent),currentColor 11%)}
+  .c-btn.destroy:hover:not([aria-disabled=true]) .face{background:var(--wrong);color:var(--ground)}
+}
+.c-btn.main:is(:active,[aria-busy=true],.is-down) .face{box-shadow:var(--btn-down,0 0 #0000)}
+.c-btn.second:is(:active,[aria-busy=true],.is-down) .face{box-shadow:var(--key-down,0 0 #0000)}
+/* While it works a short line runs along the inside of the lower edge. */
+.c-btn[aria-busy=true] .face::after{content:"";position:absolute;inset:auto 14px 5px;height:2px;background:linear-gradient(currentColor,currentColor) 0/34% 100% no-repeat;border-radius:2px;animation:c-btn-run 1.1s var(--ease-move,ease-in-out) infinite alternate}
+@keyframes c-btn-run{to{background-position:100%}}
+/* Sizes. A small one keeps a full target for a finger. */
+.c-btn.small{font-size:var(--text-1)}
+.c-btn.small .face{min-height:32px;padding:.2em .8em}
+.c-btn.small::after{content:"";position:absolute;inset:-6px 0}
+.c-btn.large{--r:min(var(--radius-control),30px);font-size:var(--text-3)}
+.c-btn.large .face{min-height:60px;padding-inline:min(1.2em,7cqi)}
+.c-btn.icon .face{width:46px;padding:0}
+.c-btn.icon.small .face{width:32px}
+.c-btn.icon.small::after{inset:-6px}
+/* Every label lies in the same place, so the button is as wide as its longest one from the start. */
+.c-btn .say{display:grid;overflow-wrap:break-word}
+.c-btn .say>*{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:.5em;visibility:hidden}
+.c-btn .say>.on{visibility:visible}
+.c-btn[aria-busy=true]{cursor:progress}
+.c-btn[aria-disabled=true]{cursor:not-allowed}
+.c-btn[aria-disabled=true] .face{background:var(--bare-bg,transparent);box-shadow:none;color:var(--muted);outline:1px dashed var(--muted)}
+.c-btn.over .face{background:color-mix(in oklab,var(--good) 8%,transparent);color:var(--good);outline:none}
+.c-btn.over{cursor:default}
+@media (prefers-reduced-motion:reduce){.c-btn .face{transition:none!important}.c-btn[aria-busy=true] .face::after{animation:none;background-size:100%}}
+
+/* The situation */
+/* Here the buttons are made of the finish. Take this block away and they are made of whatever your tokens say. */
+.c-job{--btn-clip:none;--btn-in:-1px;--btn-drop:1.5px;--btn-bg:var(--accent);--btn-ink:var(--hot-ink);--btn-sheen:linear-gradient(rgb(255 255 255/.2),#0000 46%,rgb(0 0 0/.07));--btn-rest:var(--hot-edge);--btn-over:var(--hot-edge);--btn-down:var(--dim-down);--key-bg:var(--surface);--key-ink:var(--ink);--key-edge:#0000;--key-sheen:var(--soft);--key-rest:var(--soft-edge);--key-over:var(--soft-over);--key-down:var(--soft-down);
+  container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-job .all{isolation:isolate;overflow:hidden;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+@container (min-width:48rem){.c-job .all{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}}
+.c-job .c-btn{font-weight:600;letter-spacing:-.01em}
+.c-job .c-btn[aria-disabled=true]:not(.over) .face{background:var(--well);box-shadow:var(--well-edge);outline:none}
+.c-job .c-btn.over .face{box-shadow:none}
+.c-job .line .face{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.32em;text-decoration-color:color-mix(in oklab,currentColor 45%,#0000)}
+.c-job .art{position:relative;display:grid;place-items:center;padding:clamp(24px,4cqi,44px) clamp(16px,3cqi,36px);background:radial-gradient(60% 60% at 38% 14%,color-mix(in oklab,var(--field),#fff 46%),#0000),linear-gradient(var(--field) 46%,color-mix(in oklab,var(--field),var(--field-ink) 9%) 76%,color-mix(in oklab,var(--field),#fff 12%));color:var(--field-ink)}
+.c-job .bike{position:relative;width:min(100%,31rem);transition:opacity .4s,filter .4s}
+.c-job .bike>svg{display:block;width:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.c-job .bike{--blue:oklch(from var(--accent) .56 .16 255)}
+.c-job .bike .edge{stroke:oklch(.32 .11 260);stroke-width:10}.c-job .bike .tube{stroke:var(--blue);stroke-width:7.6}.c-job .bike .shine{stroke:#fff;stroke-width:2.2;opacity:.62}.c-job .bike .far{stroke:oklch(.3 .1 260);stroke-width:6}
+.c-job .bike .edge.guard{stroke-width:7}.c-job .bike .tube.guard{stroke-width:4.6}
+.c-job .bike .tyre{stroke:oklch(.235 .008 250);stroke-width:8}.c-job .bike .wall{stroke:oklch(.72 .08 65);stroke-width:2}.c-job .bike .rim{stroke:url(#job-metal);stroke-width:5}.c-job .bike .gleam{stroke:#fff;stroke-width:1.6;opacity:.34}
+.c-job .bike .spoke{stroke:color-mix(in oklab,var(--field-ink) 62%,#0000);stroke-width:64;stroke-dasharray:.055 .945;stroke-linecap:butt}
+.c-job .bike .metal{stroke:oklch(.76 .013 245)}.c-job .bike .metal.thin{stroke:oklch(.37 .014 250);stroke-width:2;stroke-dasharray:2.4 1.2;stroke-linecap:butt}.c-job .bike .teeth{stroke:oklch(.67 .016 245);stroke-width:4;stroke-dasharray:.55 .45;stroke-linecap:butt}
+.c-job .bike .fall{fill:oklch(from var(--field) calc(l*.32) calc(c*.8) h);opacity:.5;stroke:none}
+.c-job .bike .wire{stroke-width:2.6;stroke-dasharray:3 6;transition:stroke-dasharray .3s}
+.c-job .priced .wire{stroke-dasharray:3 0}
+/* A price hangs on the part it is for. */
+.c-job .tag{position:absolute;display:grid;place-items:center;min-width:42px;height:34px;padding:0 12px;border-radius:min(var(--radius-control),17px);translate:-50% -50%;background:var(--soft);color:var(--ink);box-shadow:var(--soft-over);font-weight:600;font-size:var(--text-1);font-variant-numeric:tabular-nums;transition:scale .4s var(--spring)}
+.c-job .tag.ask{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-job .priced .tag.ask{background:var(--soft);color:var(--ink);box-shadow:var(--soft-over)}
+.c-job .tag.hop{scale:1.2}
+.c-job .side{display:grid;padding:clamp(20px,4cqi,40px) clamp(18px,3.6cqi,38px) clamp(14px,2.4cqi,24px)}
+.c-job .live{display:grid;gap:clamp(16px,2.2cqi,24px);align-content:space-between}
+.c-job .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.c-job h3{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin:0;font:var(--display-weight) clamp(1.9rem,4.4cqi,2.75rem)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-job h3 .c-btn{font-size:1.0625rem}
+.c-job .top p{margin:6px 0 0;color:var(--muted);font-weight:500;text-wrap:balance}
+.c-job ul{list-style:none;margin:0;padding:0}
+.c-job li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:50px;font-weight:500}
+.c-job li>:first-child{flex:1 1 6rem}
+.c-job li>b{font-weight:600;font-variant-numeric:tabular-nums}
+.c-job .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.c-job .pay,.c-job .pay .face{width:100%}
+.c-job .pay{font-size:1.1875rem}
+.c-job .why,.c-job .told{margin:0;color:var(--muted);font-weight:500;font-size:var(--text-1);flex:1 1 9rem;min-height:1.5em}
+.c-job .why{flex-basis:100%;text-align:center}
+.c-job .foot{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;margin-inline:-.7em}
+.c-job .foot .destroy{margin-left:auto}
+.c-job .gone{display:grid;align-content:center;justify-items:start;gap:20px;min-height:20rem}
+.c-job .gone p{margin:0;color:var(--muted);font-weight:500}
+.c-job .ring{width:22px;height:22px;stroke-width:3;rotate:-90deg}
+.c-job .ring circle:last-child{stroke-dasharray:calc(var(--left,1)*100) 100;transition:stroke-dashoffset 1s linear,stroke-dasharray 1s linear}
+.c-job .ring circle:first-child{opacity:.22}
+.c-job .off .bike{opacity:.3;filter:grayscale(1)}
+.c-job [hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.c-job :is(.bike,.wire,.tag,.ring circle){transition:none}}
+</style><div class="room l-bench" id="bench"><div class="l-make flat" data-for="flat" hidden><div data-make="flat"><button class="c-btn main" type="button"><span class="face">Keep my seat</span></button><button class="c-btn second" type="button"><span class="face">See the hall</span></button></div></div><div class="l-make key" data-for="key" hidden><div data-make="key"><span class="g-seg" role="radiogroup" aria-label="When"><label><input type="radio" name="seg-When" checked><span>Dates</span></label><label><input type="radio" name="seg-When"><span>Months</span></label><label><input type="radio" name="seg-When"><span>Flexible</span></label></span><span class="g-row"><button class="c-btn second icon" type="button" aria-label="Share"><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12v8h14v-8"/></svg></span></button><button class="c-btn second" type="button"><span class="face">Save draft</span></button><button class="c-btn main" type="button"><span class="face">Publish</span></button></span></div></div><div class="l-make block" data-for="block" hidden><div data-make="block"><span class="g-till"><button class="c-btn second" type="button"><span class="face">7</span></button><button class="c-btn second" type="button"><span class="face">8</span></button><button class="c-btn second" type="button"><span class="face">9</span></button><button class="c-btn second" type="button"><span class="face">4</span></button><button class="c-btn second" type="button"><span class="face">5</span></button><button class="c-btn second" type="button"><span class="face">6</span></button><button class="c-btn second" type="button"><span class="face">1</span></button><button class="c-btn second" type="button"><span class="face">2</span></button><button class="c-btn second" type="button"><span class="face">3</span></button></span><button class="c-btn main" type="button"><span class="face">Take ₹350</span></button></div></div><div class="l-make lacquer" data-for="lacquer" hidden><div data-make="lacquer"><span class="g-seg" role="radiogroup" aria-label="Plan"><label><input type="radio" name="seg-Plan"><span>Free</span></label><label><input type="radio" name="seg-Plan" checked><span>Monthly</span></label><label><input type="radio" name="seg-Plan"><span>Yearly</span></label></span><span class="g-row"><button class="c-btn main" type="button"><span class="face">Start on Monday</span></button><button class="c-btn second" type="button"><span class="face">Compare them</span></button></span></div></div><div class="l-make glass" data-for="glass"><img src="skills/anti-slop-design-pro/assets/pictures/poppies.webp" width="1920" height="1157" loading="lazy" alt=""><div data-make="glass"><span class="g-row"><button class="c-btn main" type="button"><span class="face">Walk this field</span></button><button class="c-btn second" type="button"><span class="face">Where is it?</span></button><button class="c-btn second icon" type="button" aria-label="Keep it"><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4.500 15.500 4.500 9.800A4 4 0 0 1 12 7.800a4 4 0 0 1 7.500 2C19.500 15.500 12 20 12 20z"/></svg></span></button></span></div></div><div class="l-make lit" data-for="lit" hidden><div data-make="lit"><button class="c-btn main" type="button"><span class="face">Go on air</span></button></div></div><div class="l-make moulded" data-for="moulded" hidden><div data-make="moulded"><span class="g-row"><button class="c-btn second icon" type="button" aria-label="Back"><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6v12L9 12zM6.500 6v12"/></svg></span></button><button class="c-btn main icon" type="button" aria-label="Play"><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13L19 12z"/></svg></span></button><button class="c-btn second icon" type="button" aria-label="Next"><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12l9-6zM17.500 6v12"/></svg></span></button></span></div></div><div class="l-make metal" data-for="metal" hidden><div data-make="metal"><span class="g-row"><button class="c-btn main icon" type="button" aria-label="Power"><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M7 6.500a8 8 0 1 0 10 0"/></svg></span></button><button class="c-btn second" type="button"><span class="face">Low cut</span></button><button class="c-btn second" type="button"><span class="face">Phase</span></button></span></div></div></div>
+<div class="l-mats" id="mats" role="group" aria-label="Materials"><button type="button" data-mat="flat" aria-pressed="false"><i data-make="flat"><i></i></i><span>Printed flat</span></button><button type="button" data-mat="key" aria-pressed="false"><i data-make="key"><i></i></i><span>A key</span></button><button type="button" data-mat="block" aria-pressed="false"><i data-make="block"><i></i></i><span>A block with a side</span></button><button type="button" data-mat="lacquer" aria-pressed="false"><i data-make="lacquer"><i></i></i><span>Lacquer</span></button><button type="button" data-mat="glass" aria-pressed="true"><i data-make="glass"><i></i></i><span>Glass</span></button><button type="button" data-mat="lit" aria-pressed="false"><i data-make="lit"><i></i></i><span>Lit from below</span></button><button type="button" data-mat="moulded" aria-pressed="false"><i data-make="moulded"><i></i></i><span>Moulded from the page</span></button><button type="button" data-mat="metal" aria-pressed="false"><i data-make="metal"><i></i></i><span>Turned metal</span></button></div>
+<div class="l-say"><div><h3 id="make-name"></h3><p id="make-text" aria-live="polite"></p></div><div class="l-do"><div class="by" id="make-face" role="group" aria-label="About this material"><button type="button" aria-pressed="true" data-says="says">What it is</button><button type="button" aria-pressed="false" data-says="use">For</button><button type="button" aria-pressed="false" data-says="fails">Goes wrong</button></div><button type="button" class="go" id="make-wear">Use it everywhere</button></div></div>
+<div class="l-more"><button type="button" class="go second" aria-expanded="false" aria-controls="states">Every state, side by side</button><button type="button" class="go second" aria-expanded="false" aria-controls="how-buttons">What holds for all of them</button></div>
+<div class="room l-states" id="states" hidden><p>In the look and the make you are wearing. The words stay readable in all of them, and you can tell them apart in a black and white print.</p><style>.c-states{overflow-x:auto;padding:4px 4px 12px}
+.c-states td .c-btn{max-width:none}
+.c-states td .c-btn .face{min-width:max-content}
+.c-states table{border-collapse:separate;border-spacing:0 var(--space-3)}
+.c-states :is(th,td){padding:0 var(--space-4) 0 0;text-align:left;vertical-align:middle;white-space:nowrap}
+.c-states thead th{color:var(--muted);font-size:var(--text-1);font-weight:500}
+.c-states tbody th{font-weight:650}
+</style>
+<div class="c-states" role="region" aria-label="Every button in every state" tabindex="0"><table><thead><tr><td></td><th scope="col">Ready</th><th scope="col">Under the pointer</th><th scope="col">Going down</th><th scope="col">Reached by keyboard</th><th scope="col">Working</th><th scope="col">Not yet</th></tr></thead><tbody>
+<tr><th scope="row">Main</th><td><button class="c-btn main" type="button"><span class="face">Take ₹350</span></button></td><td inert><button class="c-btn main is-over" type="button"><span class="face">Take ₹350</span></button></td><td inert><button class="c-btn main is-down" type="button"><span class="face">Take ₹350</span></button></td><td inert><button class="c-btn main is-focus" type="button"><span class="face">Take ₹350</span></button></td><td inert><button class="c-btn main" type="button" aria-busy="true"><span class="face">Taking…</span></button></td><td inert><button class="c-btn main" type="button" aria-disabled="true"><span class="face">Take ₹350</span></button></td></tr>
+<tr><th scope="row">Second</th><td><button class="c-btn second" type="button"><span class="face">Text Asha</span></button></td><td inert><button class="c-btn second is-over" type="button"><span class="face">Text Asha</span></button></td><td inert><button class="c-btn second is-down" type="button"><span class="face">Text Asha</span></button></td><td inert><button class="c-btn second is-focus" type="button"><span class="face">Text Asha</span></button></td><td inert><button class="c-btn second" type="button" aria-busy="true"><span class="face">Sending…</span></button></td><td inert><button class="c-btn second" type="button" aria-disabled="true"><span class="face">Text Asha</span></button></td></tr>
+<tr><th scope="row">Quiet</th><td><button class="c-btn quiet" type="button"><span class="face">Print</span></button></td><td inert><button class="c-btn quiet is-over" type="button"><span class="face">Print</span></button></td><td inert><button class="c-btn quiet is-down" type="button"><span class="face">Print</span></button></td><td inert><button class="c-btn quiet is-focus" type="button"><span class="face">Print</span></button></td><td inert><button class="c-btn quiet" type="button" aria-busy="true"><span class="face">Printing…</span></button></td><td inert><button class="c-btn quiet" type="button" aria-disabled="true"><span class="face">Print</span></button></td></tr>
+<tr><th scope="row">Destroys</th><td><button class="c-btn destroy" type="button"><span class="face">Delete</span></button></td><td inert><button class="c-btn destroy is-over" type="button"><span class="face">Delete</span></button></td><td inert><button class="c-btn destroy is-down" type="button"><span class="face">Delete</span></button></td><td inert><button class="c-btn destroy is-focus" type="button"><span class="face">Delete</span></button></td><td inert><button class="c-btn destroy" type="button" aria-busy="true"><span class="face">Deleting…</span></button></td><td inert><button class="c-btn destroy" type="button" aria-disabled="true"><span class="face">Delete</span></button></td></tr>
+</tbody></table></div></div>
+<ul class="l-plates" id="how-buttons" hidden><li><h3>Make it look pressable</h3><p>In an eye-tracking study with 71 people, pages where clickable things were flat or faint took 22% longer to use than the same pages where they stood out (Nielsen Norman Group, 2017). The tasks were short and wrong clicks were not counted, so take the direction, not the number. The cure is contrast, colour or depth; it does not have to be depth.</p><a href="https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/" target="_blank" rel="noopener" aria-label="Source: Make it look pressable">Source</a></li><li><h3>One make for a page</h3><p>Buttons, switches and thumbs are made of the same thing. Cards, panels and labels are not, or the page says “press me” everywhere.</p></li><li><h3>One main button in a view</h3><p>Second buttons may be several. If two things are both main, the page has not decided.</p></li><li><h3>Name the result</h3><p>“Take ₹350”, not “Submit”. The label also says what is happening while it works and what happened after.</p></li><li><h3>Six states, and you can tell them apart without colour</h3><p>Ready, under the pointer, going down, reached by keyboard, working, not yet. Going down has to show within a tenth of a second.</p><a href="https://www.nngroup.com/articles/button-states-communicate-interaction/" target="_blank" rel="noopener" aria-label="Source: Six states, and you can tell them apart without colour">Source</a></li><li><h3>“Not yet” says why</h3><p>Keep it reachable and readable, and let a press lead to what is missing. Grey on grey with no reason is a dead end.</p><a href="https://baymard.com/learn/button-design" target="_blank" rel="noopener" aria-label="Source: “Not yet” says why">Source</a></li><li><h3>The width does not change</h3><p>Reserve room for the longest label. A button that shrinks while it works moves everything beside it.</p></li><li><h3>Big enough for a thumb</h3><p>About 7 mm, 44px. A small one can look 32px and still catch a 44px press. The floor is 24px.</p><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener" aria-label="Source: Big enough for a thumb">Source</a></li><li><h3>An outline is not required, a readable label is</h3><p>A button that has a label needs no border by the accessibility rules. It needs 4.5 to 1 for the words in every state and 3 to 1 for the focus ring.</p><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html" target="_blank" rel="noopener" aria-label="Source: An outline is not required, a readable label is">Source</a></li><li><h3>An icon helps when it is known, or when there is no room</h3><p>Beside a word it speeds up finding. On its own it needs a name for screen readers, and people have to have learnt it. The same arrow after every label is noise.</p></li><li class="wide"><h3>The ones to leave</h3><p>A violet-to-cyan pill with a coloured glow round it, a paper plane on every “Get started”, a dashed or rainbow outline to make the second button interesting, and a row of six different styles on one page. They look finished in a picture and they say nothing about which one to press.</p></li></ul>
+</section>
+
+<section class="g-chapter" id="invent">
+  <header class="mid"><h2>A first screen nobody has</h2><p>Fourteen ready ideas come with the kit. These are the nine steps to one that is not among them.</p></header>
+  <div class="room l-build" id="build" data-step="1" role="img" aria-label="One first screen, at the step below">
+<div class="b-world" aria-hidden="true"><div class="b-3d"><div class="b-sheet"><img src="skills/anti-slop-design-pro/assets/pictures/peak.webp" width="1920" height="1281" loading="lazy" alt="" class="b-all"></div><div class="b-sheet"><b class="b-word">Kirkjufell</b></div><div class="b-sheet"><img src="skills/anti-slop-design-pro/assets/pictures/peak-front.webp" width="1920" height="641" loading="lazy" alt="" class="b-front"></div></div></div>
+<div class="b-phone" aria-hidden="true"><div class="b-3d"><div class="b-sheet"><img src="skills/anti-slop-design-pro/assets/pictures/peak.webp" width="1920" height="1281" loading="lazy" alt="" class="b-all"></div><div class="b-sheet"><b class="b-word">Kirkjufell</b></div><div class="b-sheet"><img src="skills/anti-slop-design-pro/assets/pictures/peak-front.webp" width="1920" height="641" loading="lazy" alt="" class="b-front"></div></div></div>
+<p class="b-true" aria-hidden="true">Six days on foot, and <em>one mountain</em> that stands on its own reflection.</p>
+<div class="b-find" aria-hidden="true"><img data-src="skills/anti-slop-design-pro/assets/pictures/place-17.webp" width="1920" height="1290" alt=""><img data-src="skills/anti-slop-design-pro/assets/pictures/place-23.webp" width="1920" height="1290" alt=""><img data-src="skills/anti-slop-design-pro/assets/pictures/peak.webp" width="1920" height="1290" alt=""><img data-src="skills/anti-slop-design-pro/assets/pictures/place-12.webp" width="1920" height="1290" alt=""><img data-src="skills/anti-slop-design-pro/assets/pictures/place-24.webp" width="1920" height="1290" alt=""></div>
+<div class="b-three" aria-hidden="true"><span data-thumb="hero-peak"></span><span data-thumb="hero-quiet-type"></span><span data-thumb="hero-ask"></span></div>
+<div class="b-line" aria-hidden="true"><span>Six days on foot, sleeping in farmhouses.</span><i>See the walks</i></div>
+<div class="b-none" aria-hidden="true"><i>Now in version 2.0</i><b>Everything your team needs, in one place</b><span>The platform that helps modern teams do more with less.</span><p><u>Get started</u><u>Learn more</u></p><small>Logo<s></s>Logo<s></s>Logo<s></s>Logo<s></s>Logo</small></div>
+</div>
+<label class="b-near" id="b-near" hidden><span>Come nearer</span><input type="range" min="0" max="100" value="0"></label>
+<div class="l-say l-steps"><ol id="steps"><li><h3>1. Say what is true only here</h3><p>One sentence about this business that would be false for the next one: the stove, the 1669 violin, the room that shuts at two. No sentence, no first screen yet; go back to the research.</p></li><li hidden><h3>2. Name the thing</h3><p>The one physical thing in that sentence. A place, an object, a hand doing something, a plate, a page. If it is software, the thing is where it is used or what it changes, never a glow.</p></li><li hidden><h3>3. Find it, really</h3><p><code>antislop pictures "&lt;the thing&gt;"</code> looks through collections that give their pictures away. Look at twenty, not three. The owner’s own photograph beats all of them; ask for it. A made picture is allowed when it shows no real person, place or product as if it had been photographed, and the page says so where it matters.</p></li><li hidden><h3>4. Write three, far apart</h3><p>Three first screens from three different lines of <code>antislop hero</code>, one sentence each. Cross out the one you thought of first. If two would look alike with the colours removed, they are one.</p></li><li hidden><h3>5. Take it apart</h3><p>Cut the subject from its ground (<code>antislop pictures cut</code>), so something can pass behind. Take the ground colour from the picture. Two layers make depth; five make a mess.</p></li><li hidden><h3>6. Give the visitor one thing to do</h3><p>Turn it, open it, slow it, ask it, come closer. It must show something they could not see before. If it only decorates, leave it out.</p></li><li hidden><h3>7. Set the words last</h3><p>Four words or fewer, very large, or one plain sentence, small, where the picture is quiet. Never middling. Then one line of fact and one action named by its result.</p></li><li hidden><h3>8. Look, at both sizes</h3><p><code>antislop look</code>. On the phone it is a different picture, not a smaller one: crop again, move the words, check nothing covers a face or a whole letter.</p></li><li hidden><h3>9. Ask the hard question</h3><p>Cover the name. Could a competitor use this tomorrow? Then change the thing, not the styling, and go round again. Two rounds is normal.</p></li><li hidden><h3>When nobody chose</h3><p>The one to notice in your own work: a small pill, a centred line of eight words or so, a grey sentence, two buttons side by side, then a row of company logos. About half of the hundred were this, over a different background each time. A good picture carried some of them. It is not forbidden; it is what you get when nobody chose.</p></li></ol><div class="l-do"><span id="step-n">1 of 9</span><div class="turn"><button type="button" class="ico" data-step="-1" aria-label="The step before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button><button type="button" class="ico" data-step="1" aria-label="The next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button></div></div></div>
+<div class="l-more"><button type="button" class="go second" id="nobody" aria-pressed="false">What you get when nobody chose</button><a class="go second" href="parts/first.html">See the ready ideas</a></div>
+</section>
+
+<section class="g-chapter" id="motion">
+  <header class="mid"><h2>Motion is an answer</h2><p>Did it hear me, where did this come from, what changed.</p></header>
+  <div class="strip l-pills" id="moves" role="group" aria-label="Examples of motion"></div>
+  <div class="room l-stage" id="move-room"><div class="l-demo"></div>
+    <div class="by l-side" role="group" aria-label="Which version"><button type="button" aria-pressed="false" data-side="0">What everybody gets</button><button type="button" aria-pressed="true" data-side="1">Better</button></div></div>
+  <div class="l-say"><div><h3 id="move-name"></h3><p id="move-why"></p></div><div class="l-speed"><span id="speed-l">Watch at</span><div class="by" role="group" aria-labelledby="speed-l"><button type="button" aria-pressed="true" data-speed="1">full speed</button><button type="button" aria-pressed="false" data-speed="0.25">a quarter</button><button type="button" aria-pressed="false" data-speed="0.1">a tenth</button></div></div></div>
+</section>
+
+<section class="g-chapter" id="ux">
+  <header class="mid"><h2>Will they like it in a year?</h2><p>Looks are judged in a second. UX is judged for the rest of the year. Try both sides.</p></header>
+  <div class="strip l-pills" id="cases" role="group" aria-label="Examples of UX"></div>
+  <div class="room l-stage l-both" id="ux-room" data-on="1"><div class="l-demo"></div><div class="l-demo"></div>
+    <div class="by l-side" role="group" aria-label="Which version"><button type="button" aria-pressed="false" data-side="0">What everybody gets</button><button type="button" aria-pressed="true" data-side="1">Better</button></div></div>
+  <div class="l-say"><div><h3 id="ux-name"></h3><p id="ux-why"></p></div></div>
+  <div class="l-under"><p><b>Then have every part of it used.</b> When the site is finished, this goes through all its pages at desktop and phone size. It points at, tabs to, presses and fills in every component, follows the links, and hands back a picture of each fault, the worst first.</p><button type="button" class="copy" data-take="npx github:MrChartist/anti-slop-design-pr checkup http://localhost:3000"><code>npx github:MrChartist/anti-slop-design-pr checkup http://localhost:3000</code><span>Copy</span></button></div>
+</section>
+
+<section class="g-chapter" id="company">
+  <header class="mid"><h2>Borrowing from a company</h2><p>Take the grammar: colour, type, corners, motion. Never the logo, the name, the words or the page.</p></header>
+  <div class="room l-house" id="house">
+    <div class="h-say"><h3 id="h-name"></h3><p id="h-says"></p><button type="button" class="d-btn" id="h-wear"></button></div>
+    <div class="h-side">
+      <div class="h-things" aria-hidden="true" inert><ul><li><span><b>Harbour lights</b>on until midnight</span><i class="h-switch"></i></li><li><span><b>Water</b>1.2 m, rising</span><i class="h-switch off"></i></li></ul><p><span class="d-btn">Save</span><span class="d-btn h-two">Not now</span></p></div>
+      <div class="by" id="house-face" role="group" aria-label="How it is copied"><button type="button" aria-pressed="false" data-copy="lazy">The lazy copy</button><button type="button" aria-pressed="true" data-copy="better">Better</button></div>
+      <div id="h-text" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="strip l-pills l-mid" id="houses" role="group" aria-label="Companies"></div>
+</section>
+</main>
+
+<footer class="foot"><p class="big">Was this chosen, or did it just happen?</p>
+<nav aria-label="Every kind of part" class="kinds"><div><h2>Where they arrive</h2><ul><li><a href="parts/first.html">First screens</a></li><li><a href="parts/headers.html">Headers</a></li><li><a href="parts/navbar.html">Navbars for the web</a></li><li><a href="parts/phonebar.html">Navbars for the phone</a></li><li><a href="parts/moving.html">Sub navbars and moving through a page</a></li><li><a href="parts/footers.html">Footers</a></li></ul></div><div><h2>What they touch</h2><ul><li><a href="parts/buttons.html">Buttons</a></li><li><a href="parts/controls.html">Switches and small controls</a></li><li><a href="parts/dropdowns.html">Dropdowns and floating things</a></li><li><a href="parts/filters.html">Filters and search</a></li><li><a href="parts/forms.html">Forms</a></li><li><a href="parts/messages.html">Messages from the page</a></li><li><a href="parts/waiting.html">Fillers</a></li></ul></div><div><h2>What you say</h2><ul><li><a href="parts/features.html">Feature parts</a></li><li><a href="parts/cards.html">Cards</a></li><li><a href="parts/asks.html">Call-to-action parts</a></li><li><a href="parts/people.html">Team, people and proof</a></li><li><a href="parts/blocks.html">Page sections</a></li><li><a href="parts/media.html">Pictures, sound and film</a></li><li><a href="parts/social.html">Share and social</a></li></ul></div><div><h2>What it feels like</h2><ul><li><a href="parts/finish.html">Finish</a></li><li><a href="parts/backgrounds.html">Backgrounds</a></li><li><a href="parts/live.html">Motion</a></li><li><a href="parts/small.html">Small things</a></li><li><a href="parts/clocks.html">Clocks and time</a></li></ul></div><div><h2>What they work with</h2><ul><li><a href="parts/dashboards.html">Dashboards</a></li><li><a href="parts/data.html">Data</a></li><li><a href="parts/chat.html">Chat and assistants</a></li><li><a href="parts/shop.html">Shop</a></li><li><a href="parts/accounts.html">Accounts and settings</a></li><li><a href="parts/pages.html">Whole pages</a></li></ul></div></nav>
+<div class="signed"><p>Free, MIT. Pictures are free to use, their makers are named in <a href="https://github.com/MrChartist/anti-slop-design-pr/blob/main/skills/anti-slop-design-pro/assets/pictures/CREDITS.md">the credits</a>. <a href="https://github.com/MrChartist/anti-slop-design-pr">GitHub</a></p><a class="maker" href="https://mrchartist.com"><svg viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(512,512) scale(0.95) translate(-598,-627)"><path d="M113 419 C128.6 434 145.1 448.3 162 461.8 C299.9 577.9 486.2 594.8 659 599.7 C680.5 601.6 702.1 604.1 723 609.9 C739.1 614.7 756.2 622 765.3 637 C772 648.1 770.2 662.1 764.1 673 C757.5 684.8 747.3 694 737 702.5 C622.2 776.6 493.1 829.6 375 896 L375 963 C515.5 883.7 670.2 822.3 802 726.7 C813.6 716.3 824.3 704.4 830.5 690 C838.8 671.5 839.3 649.4 830.4 631 C820.6 611.2 801.9 597.3 782 588.7 C762 580.1 740.5 575.5 719 572.1 C554.2 557 382 531.3 246 428.9 C217.6 409.4 190 388.4 165 365 L113 419 Z"/><path d="M188 337 C316.8 468.2 496.3 534.6 677 549.4 C696 552 715.1 554.4 734 557.9 C755.5 561.9 776.9 567.1 797 575.8 C818.8 584.9 838.8 599.6 851.3 620 C862.2 638.5 866.1 660.9 861.6 682 C858.2 697.8 850.6 712.5 840.6 725 C831.4 736.4 820.5 746.5 809 755.5 C693.7 834.6 560.9 886.8 440 954 L440 1019 C574.3 945 718.4 882.4 848 798 C858.9 789.9 869.4 781.1 878.5 771 C894.2 753.8 906.6 733.5 912.9 711 C920.4 682.3 918 650.8 904.9 624 C893.9 601.3 875.6 582.8 854 570 C832.8 557.3 809.4 549.1 786 541.8 C766.2 535.8 746.1 531.2 726 526.5 C548.7 496.9 375.2 416.9 258 278 L188 337 Z"/><path d="M290 254 C308.4 274.2 327.2 295.5 348 314 C453.5 424.3 599 483.1 746 513.4 C763.8 517.8 781.4 522.6 799 527.8 C820.5 534.6 842 542 862 552.5 C886.2 565.2 907.4 583.9 922.1 607 C936.2 629.7 943.6 656.3 944 683 C943.5 706 937.4 728.8 926.5 749 C918 764.4 907.3 778.4 895 791 C883.5 802.2 871 812.4 858 821.8 C746.2 894.5 621.5 948.1 505 1010 L504 1076 C632.5 1005.1 771 946.8 897 869.3 C910.8 860 923.6 849.5 936 838.5 C949.7 825.5 962.1 811.1 972 795 C986.2 772 994.9 745.9 997.5 719 C999.9 688.7 995 657.8 982.6 630 C969 599.2 947.2 572 920 552.1 C902.4 539.4 883.1 529 863 520.7 C845.3 513.2 827.1 507 809 500.6 C636.1 454.7 466 356.7 383 193 L290 254 Z"/><path d="M425 170 C433.3 187.3 445 205.8 455.8 223 C533.2 356.6 671.1 441.4 816 484.8 C836.5 491.9 857 499.2 877 507.7 C897.8 516.7 918.2 526.8 937 539.6 C960.9 556.3 981.6 577.9 996.4 603 C1009.9 626.4 1018.8 652.3 1023 679 C1026.7 705.2 1025.9 732.3 1019.1 758 C1013 780.1 1003.5 801.4 990 820 C978.1 836.8 963.3 851.4 948 865.1 C831.4 949.3 692.8 999.8 568 1068 L568 1134 C703.5 1066.2 848.1 1008.1 977 925.9 C993.1 914.1 1008.1 900.8 1021.5 886 C1041 864.2 1057.7 839.5 1068 812 C1078.9 784.1 1083.9 753.9 1083 724 C1082 696.3 1076.1 668.8 1066 643 C1050.9 604.3 1026.6 569.1 995 542.1 C976.5 526.1 955.6 513.4 934 502.2 C918 494 901.5 486.8 885 479.7 C739 425 609.4 318.6 551.4 171 C543.6 154.3 535.3 136.2 529 120 L425 170 Z"/></g></svg><span>Made by Mr. Chartist</span></a></div></footer>
+<dialog id="stage" class="stage" aria-labelledby="s-name">
+  <div class="s-bar"><p id="s-kind"></p><div class="by" role="group" aria-label="How wide"><button type="button" aria-pressed="true" data-wide="full">Desktop</button><button type="button" aria-pressed="false" data-wide="phone">Phone</button></div><button type="button" class="wearing" id="s-dress">Change the look</button><button type="button" class="ico" id="s-shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="s-hold" id="s-hold"></div>
+  <div class="s-note"><h2 id="s-name" tabindex="-1" autofocus></h2><p id="s-for"></p><dl><dt>Not for</dt><dd id="s-not"></dd><dt>What moves</dt><dd id="s-moves"></dd></dl><button type="button" class="copy" id="s-take"><code id="s-cmd"></code><span>Copy</span></button><div class="turn"><button type="button" class="ico" id="s-prev" aria-label="The part before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button><span id="s-count"></span><button type="button" class="ico" id="s-next" aria-label="The next part"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button></div></div>
+</dialog>
+<dialog id="finder" class="finder" aria-label="Find anything"><form role="search" method="dialog"><label for="fq" class="hush">Find a part or a chapter</label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 20.500 20.500"/></svg><input id="fq" type="search" autocomplete="off" spellcheck="false" placeholder="Find a part or a chapter" enterkeyhint="search"><button type="button" class="ico" id="f-shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form><div id="f-out" class="f-out"></div><p id="f-say" class="hush" role="status"></p></dialog>
+<dialog id="dress" class="dress" aria-labelledby="dress-h"><header><h2 id="dress-h">What it wears</h2><button type="button" class="ico" id="d-shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <form class="g-dials" aria-label="Change the look">
+    <label>Look<select id="d-look"></select></label>
+    <label>Hue <output id="hue-out"></output><input type="range" id="d-hue" min="0" max="359" step="1"></label>
+    <label>How many colours<select id="d-colours"></select></label>
+    <label>Ground<select id="d-ground"></select></label>
+    <label>Font<select id="d-voice"></select></label>
+    <label>Corners<select id="d-shape"></select></label>
+    <label>Buttons made of<select id="d-make"></select></label>
+    <div class="g-out"><button type="button" id="roll">Deal me another</button><button type="button" id="copy-css">Copy the tokens</button><button type="button" id="copy-cmd">Copy the command</button></div>
+    <p id="cmd" class="g-cmd"></p>
+  </form></dialog>
+<p id="told" class="g-told" role="status"></p>
+</body>
+</html>

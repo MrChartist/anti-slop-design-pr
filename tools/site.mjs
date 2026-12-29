@@ -1,7 +1,6 @@
 // What a search engine, a link preview or another machine sees of the site: the head of each page, one page for every kind of part,
 // the map of the site and llms.txt. Written by build-guide.mjs, so all of it changes with the parts.
-import { mark } from './brand.mjs';
-import { direct, tokensCss } from '../skills/anti-slop-design-pro/scripts/lib/direct.mjs';
+import { bar, foot, windows } from './guide/shell.mjs';
 
 export const SITE = 'https://mrchartist.github.io/anti-slop-design-pr/', REPO = 'https://github.com/MrChartist/anti-slop-design-pr';
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replaceAll('</', '<\\/')}</script>`;
@@ -21,38 +20,32 @@ export const headOf = ({ path, title, say, up, kind, more = [], picture = 'docs/
 ${ld({ '@context': 'https://schema.org', '@graph': graph })}`;
 };
 
-const look = direct({ subject: 'A guide to interface design', mode: 'persuade', material: ['words', 'data'], count: 1, pins: { voice: 'quiet', ground: 'daylight', hue: 235, accent: 255, colours: 'pair', shape: 'smooth', make: 'moulded' } }).directions[0];
-const CSS = `${tokensCss(look)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--ground);color:var(--ink);font:1.0625rem/1.5 var(--font-body);--side:clamp(18px,4vw,64px)}a{color:inherit}:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:12px}h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}img{display:block;width:100%;height:auto}
-.b{position:sticky;top:10px;z-index:2;display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100% - 20px);margin:10px auto 0;padding:5px;border-radius:99px;background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);font-weight:570;font-size:.9375rem}.b a{display:flex;align-items:center;gap:.5rem;padding:0 1rem;min-height:42px;border-radius:99px;text-decoration:none;white-space:nowrap}.b svg{width:22px;height:22px}.b a:last-child{background:var(--ink);color:var(--ground)}
-main{padding:clamp(48px,8vw,112px) var(--side) 0}h1{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);line-height:1;font-size:clamp(2.75rem,7vw,6.500rem);text-wrap:balance}.l{font-size:clamp(1.125rem,1.6vw,1.4375rem);line-height:1.42;color:var(--muted);max-width:48ch;margin-top:1.1rem;text-wrap:pretty}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(28px,3vw,48px) clamp(16px,1.8vw,28px);margin-top:clamp(36px,5vw,72px)}.g li:first-child{grid-column:1/-1}.g a{text-decoration:none;display:grid;gap:.25rem}.g img{border-radius:20px;margin-bottom:.8rem;box-shadow:0 0 0 .5px color-mix(in oklab,var(--ink) 13%,transparent),0 18px 34px -22px color-mix(in oklab,var(--ink) 55%,transparent);transition:scale .3s}.g a:active img{scale:.985}.g h2{font-size:1.125rem;line-height:1.3;font-weight:620}.g p{color:var(--muted);line-height:1.45;max-width:52ch;text-wrap:pretty}
-@media(min-width:60rem){.g li:first-child a{grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:.35rem 2rem}.g li:first-child img{grid-row:1/3;border-radius:28px;margin:0}.g li:first-child h2{align-self:end;font-size:1.75rem;line-height:1.15;letter-spacing:-.015em}}
-footer{margin-top:clamp(72px,9vw,140px);padding:clamp(36px,5vw,72px) var(--side) 48px;background:var(--ink);color:var(--ground);display:grid;gap:2rem}footer ul{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;max-width:80rem}footer li a{display:inline-block;padding:.3rem 0;text-underline-offset:.25em}footer [aria-current]{font-weight:700;text-decoration:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}`;
-const logo = `<svg viewBox="0 0 100 100" aria-hidden="true">${mark({ small: true, chosen: 'var(--accent)' })}</svg>`;
-
-const kindPage = (g, all, part) => {
-  const path = `parts/${g.id}.html`, n = g.ids.length, title = [`${g.name}: ${n} free HTML parts to copy | On Purpose`, `${g.name}: ${n} free HTML parts | On Purpose`, `${g.name}: ${n} free parts | On Purpose`].find((t) => t.length <= 62) || `${g.name} | On Purpose`, say = `${g.name}: ${n} working parts in plain HTML and CSS, or as React, Vue, Svelte, Solid and Astro components. Free to copy, light and dark.`, pic = (id, i) => `docs/guide/${i ? 'p' : 'lead'}/${id}.avif`;
-  const more = [{ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'On Purpose', item: SITE }, { '@type': 'ListItem', position: 2, name: g.name, item: SITE + path }] }, { '@type': 'CollectionPage', name: g.name, url: SITE + path, isPartOf: { '@id': `${SITE}#site` }, mainEntity: { '@type': 'ItemList', numberOfItems: n, itemListElement: g.ids.map((id, i) => ({ '@type': 'ListItem', position: i + 1, name: part(id).title, url: `${SITE}#part-${id}` })) } }];
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-${headOf({ path, title, say, up: '../', more })}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${esc(look.voice.css)}">
-<style>${CSS}</style></head><body>
-<nav class="b" aria-label="On Purpose"><a href="../index.html">${logo}On Purpose</a><a href="../index.html#${g.id}">Open them live</a></nav>
-<main><h1>${g.name}</h1><p class="l">${g.say}</p>
-<ul class="g">${g.ids.map((id, i) => { const c = part(id); return `<li id="${id}"><a href="../index.html#part-${id}"><img src="../${pic(id, i)}" width="${i ? 640 : 1280}" height="${i ? 427 : 853}"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" alt="${esc(c.scene || c.title)}"><h2>${esc(c.title)}</h2><p>${esc(`For ${c.use.replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase())}.`.replace(/\.\.$/, '.'))}</p></a></li>`; }).join('')}</ul></main>
-<footer><nav aria-label="Every kind of part"><ul>${all.map((o) => `<li><a href="${o.id}.html"${o === g ? ' aria-current="page"' : ''}>${o.name}</a></li>`).join('')}</ul></nav><p>Free, MIT. <a href="${REPO}">GitHub</a>. Made by <a href="https://mrchartist.com">Mr. Chartist</a>.</p></footer>
-</body></html>
-`;
+// A page for one kind: its best part running, then a picture of each, which runs when pressed. The last row is always full.
+const kindPage = (g, { all, part, doc, shows, families }) => {
+  const path = `parts/${g.id}.html`, n = g.ids.length, title = [`${g.name}: ${n} free HTML parts to copy | On Purpose`, `${g.name}: ${n} free HTML parts | On Purpose`, `${g.name}: ${n} free parts | On Purpose`].find((t) => t.length <= 62) || `${g.name} | On Purpose`, say = `${g.name}: ${n} working parts in plain HTML and CSS, or as React, Vue, Svelte, Solid and Astro components. Free to copy, light and dark.`, lead = shows(g), rest = g.ids.filter((id) => id !== lead), k = all.indexOf(g), next = [all[(k + all.length - 1) % all.length], all[(k + 1) % all.length]];
+  const more = [{ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'On Purpose', item: SITE }, { '@type': 'ListItem', position: 2, name: g.name, item: SITE + path }] }, { '@type': 'CollectionPage', name: g.name, url: SITE + path, isPartOf: { '@id': `${SITE}#site` }, mainEntity: { '@type': 'ItemList', numberOfItems: n, itemListElement: g.ids.map((id, i) => ({ '@type': 'ListItem', position: i + 1, name: part(id).title, url: `${SITE}${path}#part-${id}` })) } }];
+  const use = (c) => esc(`For ${c.use.replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase())}.`.replace(/\.\.$/, '.'));
+  return doc({ up: '../', head: headOf({ path, title, say, up: '../', more }), body: `${bar({ up: '../', here: 'kind' })}
+<main id="main" class="kind among">
+<section class="k-top"><h1>${g.name}</h1><p>${g.say}</p></section>
+<div class="room play" id="lead" role="region" aria-label="${esc(part(lead).title)}, running" data-kind="${g.id}" data-shows="${lead}" data-title="${esc(part(lead).title)}" style="background-image:url(../docs/guide/p/${lead}.avif)"></div>
+<div class="p-say"><div><h2>${esc(part(lead).title)}</h2><p>${use(part(lead))}</p></div><div class="p-do"><a class="go" href="#part-${lead}" data-part="${lead}">Open it large</a><button type="button" class="go second" data-take="npx github:MrChartist/anti-slop-design-pr component ${lead}">Copy the command</button></div></div>
+<ul class="tiles r4-${rest.length % 4} r3-${rest.length % 3} r2-${rest.length % 2}">${rest.map((id) => { const c = part(id); return `<li><a href="#part-${id}" data-part="${id}"><img src="../docs/guide/p/${id}.avif" width="640" height="427" loading="lazy" decoding="async" alt="${esc(c.scene || c.title)}"><h3>${esc(c.title)}</h3><p>${use(c)}</p></a></li>`; }).join('')}</ul>
+<nav class="onward" aria-label="Other kinds">${next.map((o, i) => `<a href="${o.id}.html"><img src="../docs/guide/p/${shows(o)}.avif" width="640" height="427" loading="lazy" decoding="async" alt=""><span><small>${i ? 'Next' : 'Before'}</small><b>${o.name}</b></span></a>`).join('')}</nav>
+</main>
+${foot({ up: '../', families, here: g.id })}
+${windows()}` });
 };
 
-export const sitePages = ({ shelves, families, part }) => {
-  const count = shelves.reduce((a, g) => a + g.ids.length, 0), out = Object.fromEntries(shelves.map((g) => [`parts/${g.id}.html`, kindPage(g, shelves, part)]));
+export const sitePages = ({ shelves, families, part, doc, shows, chapters }) => {
+  const count = shelves.reduce((a, g) => a + g.ids.length, 0), out = Object.fromEntries(shelves.map((g) => [`parts/${g.id}.html`, kindPage(g, { all: families.flatMap((f) => f[1]), part, doc, shows, families })]));
   // Old links keep working, with the place in the page they point at.
   out['docs/guide.html'] = `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>On Purpose</title><link rel="canonical" href="${SITE}"><script>location.replace('../index.html' + location.hash)</script><meta http-equiv="refresh" content="1;url=../index.html"></head><body><p><a href="../index.html">The guide has moved to the first page</a></p></body></html>\n`;
-  out['404.html'] = `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Nothing here | On Purpose</title><link rel="icon" href="${SITE}docs/img/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${esc(look.voice.css)}"><style>${CSS}main{min-height:80vh;display:grid;align-content:center;justify-items:start}main a{margin-top:2rem;display:inline-block;padding:.9rem 1.5rem;border-radius:99px;background:var(--ink);color:var(--ground);text-decoration:none;font-weight:600}</style></head><body><main><h1>Nothing was put here</h1><p class="l">Not on purpose, anyway. All ${count} parts are on the first page.</p><a href="${SITE}">See them all</a></main></body></html>\n`;
-  out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...shelves.map((g) => `parts/${g.id}.html`)].map((p) => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`;
+  // Served for any address that does not exist, so its links are whole.
+  out['404.html'] = doc({ up: SITE, head: `<meta name="robots" content="noindex"><title>Nothing here | On Purpose</title><link rel="icon" href="${SITE}docs/img/brand/favicon.svg" type="image/svg+xml">`, body: `${bar({ up: SITE, here: '404' })}
+<main id="main" class="lost"><img src="${SITE}skills/anti-slop-design-pro/assets/pictures/island-1.webp" width="1600" height="1066" alt="A small island, alone in the sea"><div><h1>Nothing was put here</h1><p>Not on purpose, anyway. All ${count} parts are on the first page.</p><a class="go" href="${SITE}">See them all</a></div></main>
+${windows()}` });
+  out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'learn.html', ...shelves.map((g) => `parts/${g.id}.html`)].map((p) => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`;
   out['robots.txt'] = `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`;
   out['site.webmanifest'] = `${JSON.stringify({ name: 'On Purpose', short_name: 'On Purpose', description: 'Interface parts and a design guide', start_url: './index.html', scope: './', display: 'standalone', background_color: '#f2f6f9', theme_color: '#f2f6f9', icons: [{ src: 'docs/img/brand/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'docs/img/brand/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'docs/img/brand/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] })}\n`;
   out['llms.txt'] = `# On Purpose
@@ -69,6 +62,8 @@ One part, dressed in your tokens: \`npx github:MrChartist/anti-slop-design-pr co
 - [README](${REPO}#readme): every command and tool
 - [How it compares](${REPO}/blob/main/docs/COMPARE.md): blind rounds against other kits, the lost ones included
 - [Hosting the connector](${REPO}/blob/main/docs/CONNECTOR.md)
+
+- [What is worth knowing](${SITE}learn.html): ${chapters.map((c) => c[1].toLowerCase().replace('ux', 'UX')).join(', ')}
 
 ## Parts by kind
 

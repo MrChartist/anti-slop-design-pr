@@ -31,11 +31,11 @@ test('parts take every colour and face from the tokens', () => {
 });
 
 test('everything the guide shows or fetches is really there', () => {
-  const docs = new URL('../docs/', import.meta.url), root = new URL('../', docs), page = readFileSync(new URL('index.html', root), 'utf8'), beside = readdirSync(new URL('guide/', docs)).filter((f) => f.startsWith('parts-')), all = page + beside.map((f) => readFileSync(new URL(`guide/${f}`, docs), 'utf8')).join('');
+  const docs = new URL('../docs/', import.meta.url), root = new URL('../', docs), read = (f) => readFileSync(new URL(f, root), 'utf8'), kinds = readdirSync(new URL('parts/', root)).filter((f) => f.endsWith('.html')).map((f) => read(`parts/${f}`)), beside = readdirSync(new URL('guide/', docs), { recursive: true }).filter((f) => /^(?:parts-|show\/|items|site)[\w/-]*\.(?:js|css)$/.test(f)), pages = ['index.html', 'learn.html', '404.html'].map(read), all = [...pages, ...kinds, ...beside.map((f) => read(`docs/guide/${f}`))].join('');
   assert.deepEqual(all.match(/["'(]pictures\/[\w-]+\.webp/g) || [], []);
-  const paths = new Set([...all.match(/\bskills\/[\w/-]+\.webp/g), ...page.match(/\bdocs\/(?:img|guide)\/[\w/-]+\.(?:webp|avif|js)/g)]); assert.ok(paths.size > 900);
+  const paths = new Set([...all.match(/\bskills\/[\w/-]+\.webp/g), ...all.match(/\bdocs\/(?:img|guide)\/[\w/-]+\.(?:webp|avif|js|css)/g)]); assert.ok(paths.size > 900);
   for (const p of paths) assert.ok(existsSync(new URL(p, root)), p);
-  for (const c of components()) { assert.ok(page.includes(`#${c.id}" data-part="${c.id}"`), `${c.id} is on no shelf`); assert.ok(existsSync(new URL(`guide/p/${c.id}.avif`, docs)), `no picture of ${c.id}: node tools/build-thumbs.mjs`); }
+  for (const c of components()) { assert.equal(kinds.filter((k) => k.includes(`<a href="#part-${c.id}" data-part="${c.id}">`) || k.includes(`<a class="go" href="#part-${c.id}" data-part="${c.id}">`)).length, 1, `${c.id} is on no page, or on two`); assert.ok(existsSync(new URL(`guide/p/${c.id}.avif`, docs)), `no picture of ${c.id}: node tools/build-thumbs.mjs`); }
 });
 
 test('a part is found by the word people use for it', () => {

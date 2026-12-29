@@ -13,6 +13,8 @@ One part, dressed in your tokens: `npx github:MrChartist/anti-slop-design-pr com
 - [How it compares](https://github.com/MrChartist/anti-slop-design-pr/blob/main/docs/COMPARE.md): blind rounds against other kits, the lost ones included
 - [Hosting the connector](https://github.com/MrChartist/anti-slop-design-pr/blob/main/docs/CONNECTOR.md)
 
+- [What is worth knowing](https://mrchartist.github.io/anti-slop-design-pr/learn.html): uses, who to study, colour, fonts, buttons, first screens, motion, UX, company styles
+
 ## Parts by kind
 
 - [First screens](https://mrchartist.github.io/anti-slop-design-pr/parts/first.html): 54 parts. A real thing, close up, and a few words that know where to stand. The pictures are photographs, museum objects and one planet, all free to use.

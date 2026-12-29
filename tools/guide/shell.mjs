@@ -1,0 +1,46 @@
+// What every page of the site has in common: the bar, the foot and the three windows (a part live, the finder, the look).
+import { readFileSync } from 'node:fs';
+import { mark } from '../brand.mjs';
+
+const ic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+export const ICON = { find: ic('M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 20.500 20.500'), shut: ic('M6 6l12 12M18 6 6 18'), back: ic('M14.500 5.500 8 12l6.500 6.500'), on: ic('M9.500 5.500 16 12l-6.500 6.500'), wide: ic('M14 4.500h5.500V10M10 19.500H4.500V14M19 5l-5.500 5.500M5 19l5.500-5.500') };
+export const LOGO = `<svg viewBox="0 0 100 100" class="logo" aria-hidden="true">${mark({ small: true, chosen: 'var(--accent)' })}</svg>`;
+const MAKER = readFileSync(new URL('../../docs/img/brand/mrchartist.svg', import.meta.url), 'utf8').match(/<g.*<\/g>/s)[0], REPO = 'https://github.com/MrChartist/anti-slop-design-pr';
+
+// up: the way to the folder the site stands in. here: which of the links is this page.
+const LINKS = [['Parts', 'index.html#parts'], ['Looks', 'index.html#looks'], ['Compared', 'index.html#why'], ['How it works', 'index.html#how'], ['iPhone', 'index.html#iphone'], ['Learn', 'learn.html'], ['Get it', 'index.html#get']];
+const links = (up, here) => LINKS.map(([t, h]) => `<li><a href="${here === 'home' ? h.replace('index.html', '') : up + h}"${(here === 'learn' && t === 'Learn') || (here === 'kind' && t === 'Parts') ? ' aria-current="true"' : ''}>${t}</a></li>`).join('');
+
+export const bar = ({ up = '', here = 'home', skip = '#main' }) => `<a class="g-skip" href="${skip}">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="mark" href="${here === 'home' ? '#top' : `${up}index.html`}">${LOGO}On Purpose</a>
+  <nav aria-label="The site"><ul>${links(up, here)}</ul></nav>
+  <button type="button" class="find" id="find" aria-label="Find anything" aria-keyshortcuts="Meta+K Control+K /">${ICON.find}<span>Find</span></button>
+  <button type="button" class="wearing" id="open-dress" aria-haspopup="dialog"><i id="worn-chips" aria-hidden="true"></i><span id="worn">Look</span></button>
+  <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="sheet" aria-label="Where to">${ic('M4 8.500h16M4 15.500h16')}</button>
+</header>
+<div class="sheet" id="sheet" hidden><ul>${links(up, here)}</ul></div>`;
+
+export const foot = ({ up = '', families, here = '' }) => `<footer class="foot"><p class="big">Was this chosen, or did it just happen?</p>
+<nav aria-label="Every kind of part" class="kinds">${families.map(([n, l]) => `<div><h2>${n}</h2><ul>${l.map((g) => `<li><a href="${up}parts/${g.id}.html"${g.id === here ? ' aria-current="page"' : ''}>${g.name}</a></li>`).join('')}</ul></div>`).join('')}</nav>
+<div class="signed"><p>Free, MIT. Pictures are free to use, their makers are named in <a href="${REPO}/blob/main/skills/anti-slop-design-pro/assets/pictures/CREDITS.md">the credits</a>. <a href="${REPO}">GitHub</a></p><a class="maker" href="https://mrchartist.com"><svg viewBox="0 0 1024 1024" aria-hidden="true">${MAKER}</svg><span>Made by Mr. Chartist</span></a></div></footer>`;
+
+export const windows = () => `<dialog id="stage" class="stage" aria-labelledby="s-name">
+  <div class="s-bar"><p id="s-kind"></p><div class="by" role="group" aria-label="How wide"><button type="button" aria-pressed="true" data-wide="full">Desktop</button><button type="button" aria-pressed="false" data-wide="phone">Phone</button></div><button type="button" class="wearing" id="s-dress">Change the look</button><button type="button" class="ico" id="s-shut" aria-label="Close">${ICON.shut}</button></div>
+  <div class="s-hold" id="s-hold"></div>
+  <div class="s-note"><h2 id="s-name" tabindex="-1" autofocus></h2><p id="s-for"></p><dl><dt>Not for</dt><dd id="s-not"></dd><dt>What moves</dt><dd id="s-moves"></dd></dl><button type="button" class="copy" id="s-take"><code id="s-cmd"></code><span>Copy</span></button><div class="turn"><button type="button" class="ico" id="s-prev" aria-label="The part before">${ICON.back}</button><span id="s-count"></span><button type="button" class="ico" id="s-next" aria-label="The next part">${ICON.on}</button></div></div>
+</dialog>
+<dialog id="finder" class="finder" aria-label="Find anything"><form role="search" method="dialog"><label for="fq" class="hush">Find a part or a chapter</label>${ICON.find}<input id="fq" type="search" autocomplete="off" spellcheck="false" placeholder="Find a part or a chapter" enterkeyhint="search"><button type="button" class="ico" id="f-shut" aria-label="Close">${ICON.shut}</button></form><div id="f-out" class="f-out"></div><p id="f-say" class="hush" role="status"></p></dialog>
+<dialog id="dress" class="dress" aria-labelledby="dress-h"><header><h2 id="dress-h">What it wears</h2><button type="button" class="ico" id="d-shut" aria-label="Close">${ICON.shut}</button></header>
+  <form class="g-dials" aria-label="Change the look">
+    <label>Look<select id="d-look"></select></label>
+    <label>Hue <output id="hue-out"></output><input type="range" id="d-hue" min="0" max="359" step="1"></label>
+    <label>How many colours<select id="d-colours"></select></label>
+    <label>Ground<select id="d-ground"></select></label>
+    <label>Font<select id="d-voice"></select></label>
+    <label>Corners<select id="d-shape"></select></label>
+    <label>Buttons made of<select id="d-make"></select></label>
+    <div class="g-out"><button type="button" id="roll">Deal me another</button><button type="button" id="copy-css">Copy the tokens</button><button type="button" id="copy-cmd">Copy the command</button></div>
+    <p id="cmd" class="g-cmd"></p>
+  </form></dialog>
+<p id="told" class="g-told" role="status"></p>`;
