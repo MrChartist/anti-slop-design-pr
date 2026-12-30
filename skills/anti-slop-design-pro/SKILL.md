@@ -40,7 +40,7 @@ Whatever is opened is carried through every later step. So:
 - **Add to a product**: the research, a neighbouring screen, the tokens, `references/product.md`. Skip step 3.
 - **One page for a small business, or a first try**: the short way. Ask, or assume and say so; open five real sites; the idea; `direct`; build; `look`; `details` once; `checkup`. No outline, no workers.
 - **New site**: every step.
-- **Redesign**: first `antislop needs <address>`: all that today’s site offers. Use it; write down the ten things people come for and the presses each takes. That leads, the look follows. At the end `needs check <new pages>` names what got lost; do and count the ten again.
+- **Redesign**: first `antislop needs <address>`: all that today’s site offers and who they are. Use it; write down the ten things people come for and the presses each takes. That leads, the look follows. It stays them: name, colour, pictures, sections, better. Last, `needs check <new pages>` names what got lost; count the ten again.
 
 A `DESIGN.md` in the project is law; `antislop design-md <their best page>` writes one, `match <new page>` lists what strayed. **A missing fact never stops the work:** build from what is there, leave room, end by asking. Invent nothing.
 
@@ -155,11 +155,11 @@ Hand over briefly: the choice and why, the checkup, what is open.
 - `references/manner.md` ten manners: which type of website wants which
 - `references/now.md` the futuristic manner: what is new, what must stay
 - `references/service.md` government, banks, travel, big shops: professional and easy first
-- `references/idea.md` choosing an idea, using a reference
-- `references/look.md` what makes a page look unfinished
+- `references/idea.md` ideas and references
+- `references/look.md` what looks unfinished
 - `references/checkup.md` what the checkup tries, and its report
 - `references/buttons.md` ten rules, eight materials
-- `references/heroes.md` first screens: fourteen ideas
+- `references/heroes.md` fourteen first screens
 - `references/craft.md` type, colour, space, pictures
 - `references/motion.md` curves, durations, springs
 - `references/feedback.md` what “make it pop”, “cleaner” mean
@@ -170,7 +170,7 @@ Hand over briefly: the choice and why, the checkup, what is open.
 - `references/charts.md` which form for which question; buying and selling
 - `references/frameworks.md` the parts and tokens in React, Vue, Svelte and nine more
 - `references/apple.md` iOS, macOS, SwiftUI (`lint` reads `.swift`); 106 native parts: `ios/Apps/Parts` in the repository
-- `references/houses.md` nine company systems and their lazy copies
+- `references/houses.md` nine company systems
 - `references/critique.md` judging a page that already passes
 - `references/conflicts.md` where good sources disagree
 - `references/tells.md` every rule, why, fix, and when it is fine

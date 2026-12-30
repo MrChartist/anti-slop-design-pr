@@ -143,6 +143,7 @@ const SERVICE = /\b(govern\w*|gov|ministry|municipal\w*|council|public service|p
 export const isService = (text) => SERVICE.test(text) && !/\b(game|poster|exhibition|museum of|short film|art piece|tennis courts?|power bank|food bank)\b/i.test(text);
 export const SERVICE_NOTE = `People depend on this one, so professional and easy is the idea (references/service.md, before anything else):
   - their needs before any drawing: every entry of today's menus written down, the ten things people come for, the presses each takes today; grouped by what people want, two presses to each at most, nothing lost
+  - a redesign is still them: their name, their colour, what their pictures show, every section of their page come back, better; what goes, goes with a reason (antislop needs check)
   - at least half of the first screen is something they can use: one large search, the most used services of each group by name, what is already running, help; what every service needs (state, city, language) asked once
   - calm comes from order, not from hiding and not from boxes: well-set lists, one accent, one grid, air between groups
   - no object as a joke or a costume, no slider for a date or an exact amount, no strong yellow or red as a ground

@@ -10,6 +10,8 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/on-purpos
 
 **Needs first, in a redesign.** `antislop needs <address>` writes down everything today’s site offers, with room for who comes, the ten things they come for and how many presses each takes there. That file leads, the look follows. `needs check <new pages>` names whatever got lost on the way: on our own second try at that transport page it found 132 of 153. The chapter on services now says what we learnt from three tries: calm comes from order, not from hiding things and not from boxes.
 
+**And it stays them.** Our next try had every service in sight and was no longer recognisable. So `needs` also writes down who they are (name, colours, marks, languages, how many pictures) and their page from top to foot, and `needs check` asks “Is it still them?”: a missing name, none of their colours, a section that is gone, 49 pictures that became two.
+
 **A film.** The whole kit in two minutes, with its own music: [onpurpose.mrchartist.com/#film](https://onpurpose.mrchartist.com/#film). Seven buttons under it lead to the place you want. Nothing of it is loaded before you press play.
 
 **The repository has the project’s name.** It is [MrChartist/on-purpose](https://github.com/MrChartist/on-purpose) now. Links and commands with the old name still lead here.
