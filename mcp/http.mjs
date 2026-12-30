@@ -11,13 +11,14 @@ import { toNodeHandler } from '@modelcontextprotocol/node';
 import { handler } from './web.mjs';
 import { site } from './site.mjs';
 
+const MOST = 1_000_000; // bytes in one message
 const LOCAL = ['127.0.0.1', 'localhost', '[::1]'];
 const hostOf = (o) => { try { return new URL(o).hostname; } catch { return ''; } }; // a sandboxed page sends the word null
 const same = (a, b) => timingSafeEqual(createHash('sha256').update(a).digest(), createHash('sha256').update(b).digest());
 
 export function start(port = Number(process.env.PORT) || 8787, host = process.env.HOST || '127.0.0.1') {
   const allowed = (process.env.ALLOWED_HOSTS || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
-  const token = process.env.ANTISLOP_TOKEN; const mcp = toNodeHandler(handler, { maxRequestBodySize: 1_000_000 });
+  const token = process.env.ANTISLOP_TOKEN; const mcp = toNodeHandler(handler, { maxRequestBodySize: MOST });
   const isLocal = LOCAL.includes(host) || host === '::1';
   const http = createHttp(async (req, res) => {
     const send = (code, body, h = {}) => { res.writeHead(code, { 'content-type': 'application/json', ...h }); res.end(JSON.stringify(body)); };
@@ -31,6 +32,9 @@ export function start(port = Number(process.env.PORT) || 8787, host = process.en
     if (req.method === 'GET' && /text\/html/.test(req.headers.accept || '')) { res.writeHead(302, { location: '/#connector', 'cache-control': 'no-store' }); return res.end(); }
     if (isLocal && req.headers.origin &&!LOCAL.includes(hostOf(req.headers.origin))) return send(403, { error: 'Cross-site requests are refused.' });
     if (token && !same(req.headers.authorization || '', `Bearer ${token}`)) return send(401, { error: 'Bearer token required.' }, { 'www-authenticate': 'Bearer' });
+    // Too long: read it away first (up to a limit), then answer. An answer sent while the other side still talks is lost on Windows.
+    const size = Number(req.headers['content-length']) || 0;
+    if (size > MOST) { if (size > 20 * MOST) return req.destroy(); req.resume(); return req.on('end', () => send(413, { error: 'That message is too long: one megabyte at most.' })); }
     try { await mcp(req, res); } catch (e) { console.error(e); if (!res.headersSent) send(500, { error: 'Something failed on the server.' }); }
   });
   http.listen(port, host, () => { const at = `http://${host}:${http.address().port}`; console.error(`On Purpose is running. Open ${at}/ in your browser. The connector is at ${at}/mcp. Ctrl+C stops it.`); });

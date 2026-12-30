@@ -57,7 +57,7 @@ test('http: the connector, without anything that touches the disk', async () => 
     const wrong = await fetch(`${url}/a/wrong/one`, person); assert.equal(wrong.status, 404); assert.match(await wrong.text(), /Nothing was put here/); assert.match(await (await fetch(url)).text(), /<html data-served /);
     for (const origin of ['null', 'nonsense']) assert.equal((await fetch(`${url}/mcp`, { method: 'POST', headers: { origin }, body: '{}' })).status, 403);
     assert.equal((await fetch(`${url}/nothing`)).status, 404); assert.equal((await fetch(`${url}/health`)).status, 200); assert.equal((await fetch(`${url}/mcp`, { method: 'POST', headers: { origin: 'https://evil.example' }, body: '{}' })).status, 403);
-    assert.ok((await fetch(`${url}/mcp`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: `{"a":"${'x'.repeat(1_200_000)}"}` })).status >= 400);
+    assert.equal((await fetch(`${url}/mcp`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: `{"a":"${'x'.repeat(1_200_000)}"}` })).status, 413);
   } finally { http.close(); http.closeAllConnections(); }
 });
 
