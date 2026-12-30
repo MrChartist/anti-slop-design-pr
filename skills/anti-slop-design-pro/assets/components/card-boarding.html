@@ -1,0 +1,76 @@
+<!--
+id: card-boarding
+title: A boarding card on a slab of glass; lift it and the code is there
+use: the last hour before a flight, a ferry or a show, when only four things matter
+not: planning a trip, where people compare times
+motion: the slab leans back at rest; lifted, it stands up and turns with the hand, then settles with a spring; the sky dims so the code reads
+keys: Tab to the slab, Enter lifts it and lays it down; arrows turn it by hand
+scene: a slab of dark glass over the clouds
+picture: a wide sky with a low sun
+-->
+<style>
+.c-card-boarding{--f:0;position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:#fff;background:#000}
+.c-card-boarding::before{content:"";display:block;height:clamp(36rem,66.8cqi,60rem)}
+.c-card-boarding>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 40%;scale:calc(1.02 + var(--f)*.06)}
+.c-card-boarding::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.6),rgb(0 0 0/.5) 16%,#0000 34% 62%,rgb(0 0 0/.5)),rgb(0 0 0/calc(var(--f)*.5))}
+.c-card-boarding .say{position:absolute;inset:2.1rem clamp(20px,4.4cqi,48px) auto;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.c-card-boarding h2{margin:0;font:var(--display-weight) clamp(2.4rem,7cqi,6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-card-boarding p{margin:0;font-weight:500;font-size:clamp(1.0625rem,1.8cqi,1.375rem);text-shadow:0 1px 12px rgb(0 0 0/.5)}
+.c-card-boarding .stage{position:absolute;inset:6.6rem 0 1.6rem;display:grid;place-items:center;perspective:70rem;perspective-origin:50% 20%}
+.c-card-boarding .slab{all:unset;position:relative;--sh:clamp(22.5rem,38cqi,31rem);width:clamp(20rem,82cqi,66rem);height:var(--sh);cursor:grab;touch-action:pan-x;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transform-style:preserve-3d;transform:translateY(calc(var(--f)*-10px)) rotateX(calc((1 - var(--l,0))*24deg - var(--f)*180deg)) rotateZ(calc((1 - var(--l,0))*-2.4deg))}
+.c-card-boarding .slab:active{cursor:grabbing}
+.c-card-boarding .face,.c-card-boarding .slab i{position:absolute;inset:0;border-radius:38px;corner-shape:var(--corner);overflow:hidden}
+@supports (corner-shape:squircle){.c-card-boarding :is(.face,.slab i){border-radius:60px}}
+.c-card-boarding .slab i{background:linear-gradient(90deg,oklch(from var(--accent) .5 .02 250),oklch(from var(--accent) .86 .02 250) 20% 60%,oklch(from var(--accent) .45 .02 250));transform:translateZ(calc(var(--n)*-1px))}
+.c-card-boarding .face{backface-visibility:hidden;-webkit-backface-visibility:hidden;box-sizing:border-box}
+.c-card-boarding .front{display:grid;grid-template:1fr auto/1fr auto auto;gap:0 clamp(24px,5cqi,58px);padding:clamp(22px,3.4cqi,36px);background:radial-gradient(120% 90% at 78% -10%,oklch(from var(--accent) .55 .1 50/.6),#0000 60%),linear-gradient(160deg,oklch(from var(--accent) .3 .05 255),oklch(from var(--accent) .15 .035 262) 65%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2),inset 0 1.5px 1px rgb(255 255 255/.55)}
+.c-card-boarding .front::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgb(255 255 255/.13) 30%,rgb(255 255 255/.03) 30.3% 46%,#0000 46.3%);pointer-events:none}
+.c-card-boarding .min{display:grid;align-content:start}
+.c-card-boarding .min b{font:var(--display-weight) clamp(7rem,21cqi,17rem)/.8 var(--font-display);letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin:.04em 0 .03em -.04em}
+.c-card-boarding .min span,.c-card-boarding .two span{font-weight:500;font-size:clamp(1.0625rem,1.8cqi,1.375rem);color:rgb(255 255 255/.86)}
+.c-card-boarding .two{display:grid;align-content:start}
+.c-card-boarding .two b{font:var(--display-weight) clamp(2.9rem,8cqi,6.6rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-card-boarding .way{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.c-card-boarding .way u{position:relative;height:4px;border-radius:4px;background:rgb(255 255 255/.2);text-decoration:none}
+.c-card-boarding .way u::before{content:"";position:absolute;inset:0 calc(100% - var(--w,0)*100%) 0 0;border-radius:4px;background:oklch(from var(--accent) .84 .13 70)}
+.c-card-boarding .way svg{position:absolute;left:calc(var(--w,0)*100%);top:50%;translate:-50% -50%;width:30px;height:30px;fill:oklch(from var(--accent) .84 .13 70)}
+.c-card-boarding .code{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(20px,4.4cqi,46px);padding:clamp(20px,3cqi,32px);transform:rotateX(180deg) translateZ(12px);background:#fff;color:#000}
+.c-card-boarding .code svg{height:calc(var(--sh) - 2*clamp(20px,3cqi,32px));aspect-ratio:1;fill:#000;display:block}
+.c-card-boarding .code b{display:block;font:var(--display-weight) clamp(2rem,4.8cqi,3.1rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);margin-bottom:12px}
+.c-card-boarding .code span{font-weight:500;font-size:1.0625rem;line-height:1.4}
+.c-card-boarding .slab:focus-visible .face{outline:3px solid #fff;outline-offset:-9px}.c-card-boarding .slab:focus-visible .code{outline-color:#000}
+@container (max-width:44rem){.c-card-boarding::before{height:41rem}.c-card-boarding .say{display:grid;gap:4px;top:1.5rem}.c-card-boarding .stage{inset:7rem 0 1.4rem}.c-card-boarding .slab{height:29rem;width:min(21rem,87cqi)}.c-card-boarding .front{grid-template:1fr auto auto/1fr 1fr;padding:26px 24px;row-gap:22px}.c-card-boarding .min{grid-column:1/-1}.c-card-boarding .min b{font-size:10.5rem}.c-card-boarding .two b{font-size:3.4rem}.c-card-boarding .code{grid-template:auto 1fr/1fr;padding:24px;align-items:start;gap:18px}.c-card-boarding .code svg{height:auto;width:100%}.c-card-boarding .code b{font-size:2rem;margin-bottom:4px}}
+@media (forced-colors:active){.c-card-boarding .face{border:2px solid CanvasText}.c-card-boarding .code{forced-color-adjust:none}}
+</style>
+<section class="c-card-boarding" aria-labelledby="card-boarding-h">
+  <img src="pictures/sky-1.webp" alt="Above the clouds, the sun low on the right">
+  <div class="say"><h2 id="card-boarding-h">Porto</h2><p role="status">Lift the card at the gate.</p></div>
+  <div class="stage"><button class="slab" type="button" aria-pressed="false">
+    <span class="front face"><span class="min"><b></b><span>minutes to boarding</span></span><span class="two"><span>Gate</span><b>B7</b></span><span class="two"><span>Seat</span><b>4A</b></span><span class="way"><time class="from"></time><u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12c0 .9-1 1.6-2.2 1.6h-5L9.6 21H7.7l2.2-7.4H5.6L3.9 16H2.4l1-4-1-4h1.5l1.7 2.4h4.3L7.7 3h1.9l4.8 7.4h5c1.200 0 2.200.7 2.200 1.600Z"/></svg></u><time class="to"></time></span></span>
+    <span class="code face"><svg viewBox="0 0 25 25" shape-rendering="crispEdges" role="img" aria-label="Boarding code"></svg><span><b>Seat 4A, window</b><span class="note"></span></span></span>
+  </button></div>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-card-boarding')) {
+  // A real code, 25 rows of 25 dots: CROSSING 218 PORTO GATE B7 SEAT 4A
+  const CODE = '1fc127f 1050541 1744d5d 174af5d 1756c5d 104e441 1fd557f 8b00 1541412 53b37f 14f0efc 1db59fa 1e54468 1069f5 11d4d0b c8620d 16ed7f1 1f71b 1fc3955 1041114 17577fd 1746264 175ded1 10424b3 1fdd9bd';
+  const $ = (q) => s.querySelector(q), slab = $('.slab'), say = $('p'), num = $('.min b'), calm = matchMedia('(prefers-reduced-motion:reduce)'), MIN = 6e4;
+  $('.code svg').innerHTML = `<path d="${CODE.split(' ').map((r, y) => [...parseInt(r, 16).toString(2).padStart(25, '0')].map((c, x) => c > 0 ? `M${x} ${y}h1v1h-1z` : '').join('')).join('')}"/>`;
+  for (let n = 1; n < 12; n++) { const i = document.createElement('i'); i.style.setProperty('--n', n); slab.prepend(i); }
+  // Sample times, from the clock on this device: boarding on the next five minutes after 35, doors shut 25 minutes later, two hours ten in the air.
+  const open = Date.now(), board = Math.ceil((open + 35 * MIN) / (5 * MIN)) * 5 * MIN, off = board + 25 * MIN, land = off + 130 * MIN, hm = (t) => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), was = board - 90 * MIN;
+  $('.from').textContent = `Boards ${hm(board)}`; $('.to').textContent = `Leaves ${hm(off)}`; $('.note').textContent = `Row 4 boards first. Lands ${hm(land)}.`;
+  let f = 0, v = 0, to = 0, grab, raf = 0, last, up = false, shown;
+  const tick = () => { const left = Math.max(0, Math.ceil((board - Date.now()) / MIN)); if (left !== shown) { shown = left; num.textContent = left || 'Now'; $('.min>span').textContent = left ? `${left === 1 ? 'minute' : 'minutes'} to boarding` : 'Boarding at gate B7'; name(); } s.style.setProperty('--w', Math.max(0, Math.min(1, (Date.now() - was) / (off - was))).toFixed(3)); };
+  const name = () => { slab.ariaLabel = up ? 'Boarding code, facing out. Press to lay the card down' : `Boarding card. Gate B7, seat 4A, ${shown ? `${shown} minutes to boarding` : 'boarding now'}. Press to lift it`; };
+  const paint = () => { s.style.setProperty('--f', Math.max(0, Math.min(1.05, f)).toFixed(4)); s.style.setProperty('--l', Math.min(1, Math.max(0, f) * 3).toFixed(4)); };
+  const run = (t) => { let dt = Math.min(.2, (t - (last ?? t - 16)) / 1000); last = t; for (; dt > 0; dt -= .004) { v += ((to - f) * 95 - v * 15) * .004; f += v * .004; } paint(); if (Math.abs(to - f) > .0004 || Math.abs(v) > .004) raf = requestAnimationFrame(run); else { f = to; paint(); raf = 0; last = undefined; } };
+  const set = (y) => { if (y !== up) { up = y; slab.ariaPressed = String(y); say.textContent = y ? 'Code up. Show it to the reader.' : 'Lift the card at the gate.'; name(); } to = y ? 1 : 0; if (calm.matches) { f = to; paint(); } else raf ||= requestAnimationFrame(run); };
+  slab.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); slab.focus({ preventScroll: true, focusVisible: false }); slab.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); raf = 0; last = undefined; grab = { y: e.clientY, f, v: 0, t: e.timeStamp }; });
+  slab.addEventListener('pointermove', (e) => { if (!grab) return; const d = grab.y - e.clientY; if (Math.abs(d) > 5) grab.moved = true; if (!grab.moved) return; const n = Math.max(-.08, Math.min(1.08, grab.f + d / 300)); grab.v = (n - f) / Math.max(.008, (e.timeStamp - grab.t) / 1000); grab.t = e.timeStamp; f = n; paint(); });
+  const drop = (e) => { const g = grab; grab = undefined; if (!g) return; if (!g.moved) return set(e.type === 'pointerup' ? !up : up); v = Math.max(-5, Math.min(5, g.v)); set(f + v * .15 > .5); };
+  slab.addEventListener('pointerup', drop); slab.addEventListener('pointercancel', drop);
+  slab.onkeydown = (e) => { if (e.repeat) return; const y = { Enter: !up, ' ': !up, ArrowUp: true, ArrowDown: false }[e.key]; if (y === undefined) return; e.preventDefault(); set(y); };
+  tick(); paint(); const timer = setInterval(() => s.isConnected ? tick() : clearInterval(timer), 1000);
+}
+</script>

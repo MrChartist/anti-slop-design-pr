@@ -1,0 +1,68 @@
+<!--
+id: wait-spin
+title: A spinner that waits its turn
+use: a short wait with no way to measure it: asking a server, fetching a few pictures
+not: anything you can measure, which gets a bar, or a page full of content, which gets its shape; never more than one turning where the eye is
+motion: nothing for 400ms, so quick answers never flash; then an arc turns and breathes until the answer is there
+picture: the lake the waits are about, the whole ground
+keys: each request is a button; what is being waited for is said aloud
+-->
+<style>
+.c-wait-spin{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow-wrap:break-word;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--surface);font-family:var(--font-body);line-height:1.45}
+.c-wait-spin *{box-sizing:border-box;min-width:0}.c-wait-spin [hidden]{display:none!important}
+.c-wait-spin :is(button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-wait-spin svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-wait-spin button{font:inherit;font-weight:600;letter-spacing:-.01em;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-wait-spin .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-wait-spin h2{margin:0;font:var(--display-weight) var(--h)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-wait-spin{color:#fff;background:#000}
+.c-wait-spin .bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.c-wait-spin::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgb(4 20 22/.2),rgb(4 20 22/.44))}
+.c-wait-spin .in{display:grid;gap:14px;padding:clamp(12px,3cqi,48px)}
+.c-wait-spin .pics{display:grid;align-content:center;justify-items:start;gap:26px;min-height:20rem;padding:8px}
+.c-wait-spin [data-say=photos]{display:grid;justify-items:start;gap:clamp(18px,2.4cqi,34px);min-height:clamp(12rem,25cqi,24rem);align-content:end;font:var(--display-weight) clamp(2.4rem,5.4cqi,5.4rem)/1 var(--font-display);letter-spacing:-.045em;max-width:9em;text-wrap:balance;text-shadow:0 2px 30px rgb(0 0 0/.5)}
+.c-wait-spin .card{display:grid;align-content:space-between;gap:20px;padding:clamp(20px,2.6cqi,38px);border-radius:min(var(--r-l),52px);corner-shape:var(--corner);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);background:linear-gradient(rgb(4 20 22/.5) 0 0),var(--glass)}
+.c-wait-spin h2{--h:clamp(1.7rem,2.9cqi,2.8rem);letter-spacing:-.04em}
+.c-wait-spin p{margin:0;font-weight:500;font-size:1.0625rem;text-wrap:pretty}.c-wait-spin .card h2+p{margin-top:10px}
+.c-wait-spin .stage{display:grid;align-content:center;justify-items:start;gap:16px;min-height:8.2rem}
+.c-wait-spin .stage b{display:block;font:var(--display-weight) clamp(4rem,8cqi,7.4rem)/.95 var(--font-display);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.c-wait-spin button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 1.5em;border-radius:min(var(--radius-control),99px);transition:scale .35s var(--spring),background-color .18s,color .18s;color:#fff;background:rgb(255 255 255/.18);box-shadow:inset 0 .5px 0 rgb(255 255 255/.5)}.c-wait-spin button:active{scale:.96}
+.c-wait-spin .pics button{color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-wait-spin .check{min-height:56px;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.92));box-shadow:inset 0 -2px 4px rgb(0 0 0/.08),0 2px 4px rgb(0 0 0/.16),0 16px 30px -12px rgb(0 0 0/.5)}
+.c-wait-spin .fast{justify-self:start;min-height:44px;display:flex;align-items:center;gap:12px;padding:0 8px;font-weight:600;text-shadow:0 1px 14px #000;cursor:pointer}.c-wait-spin .fast input{width:24px;height:24px;margin:0;accent-color:#fff}
+.c-wait-spin .spin{width:var(--d,20px);height:var(--d,20px);stroke-width:var(--w,3);animation:c-wait-spin-turn 1.1s linear infinite}
+.c-wait-spin .spin circle:last-child{stroke-dasharray:1 3;animation:c-wait-spin-breathe 1.4s ease-in-out infinite}.c-wait-spin .spin circle:first-child{opacity:.24}
+.c-wait-spin .big{--d:60px;--w:2.2}.c-wait-spin .pics .big{--d:clamp(80px,10cqi,140px);--w:1.7}
+@keyframes c-wait-spin-turn{to{rotate:360deg}}
+@keyframes c-wait-spin-breathe{0%,100%{stroke-dasharray:.08 1;stroke-dashoffset:0}50%{stroke-dasharray:.62 1;stroke-dashoffset:-.18}}
+@container (min-width:46rem){.c-wait-spin .in{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:1.2fr 1fr auto;min-height:clamp(41rem,66.7cqi,74rem)}.c-wait-spin .pics{grid-row:1/3;align-content:end}.c-wait-spin .fast{grid-column:1/-1}}
+@media (forced-colors:active){.c-wait-spin :is(button,.card){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-wait-spin button{transition:none}.c-wait-spin .spin{animation-duration:6s}.c-wait-spin .spin circle:last-child{animation:none;stroke-dasharray:.3 1}}
+</style>
+<section class="c-wait-spin" aria-label="Three short waits"><img class="bg" src="pictures/place-3.webp" alt="A round turquoise lake in a forest">
+  <div class="in">
+    <div class="pics"><div role="status" data-say="photos"></div><button type="button" data-ask="photos">Fetch again</button></div>
+    <div class="card"><h2>Next ferry over</h2><div class="stage" role="status" data-say="ferry"></div><button type="button" data-ask="ferry">Ask again</button></div>
+    <div class="card"><div><h2>Boathouse, two nights</h2><p role="status" data-say="seat">12 to 14 June, two people</p></div><button type="button" class="check" data-ask="seat"><span>Check it is free</span></button></div>
+    <label class="fast"><input type="checkbox">Answers come at once (you should see no spinner)</label>
+  </div>
+</section>
+<script type="module" async>
+const ring = (big) => `<svg class="spin${big ? ' big' : ''}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="10" pathLength="1"/></svg>`;
+for (const r of document.querySelectorAll('.c-wait-spin')) {
+  const at = (n) => r.querySelector(`[data-say=${n}]`), check = r.querySelector('.check'), fast = r.querySelector('.fast input');
+  // What shows while it waits, and what shows when it is there.
+  const PARTS = {
+    photos: { ms: 9000, wait: () => { at('photos').innerHTML = `${ring(true)}<span>Fetching the photographs of the lake</span>`; }, done: () => { at('photos').innerHTML = '<span>24 photographs are here</span>'; }, idle: () => { at('photos').innerHTML = '<span>Looking…</span>'; } },
+    ferry: { ms: 7000, wait: () => { at('ferry').innerHTML = `${ring(true)}<p>Asking the ferry office for times</p>`; }, done: () => { at('ferry').innerHTML = '<div><b>17:40</b><p>From the north jetty, 12 minutes over</p></div>'; }, idle: () => { at('ferry').innerHTML = ''; } },
+    seat: { ms: 6000, wait: () => { check.innerHTML = `${ring()}<span>Asking the diary</span>`; }, done: () => { check.innerHTML = '<span>Check it is free</span>'; at('seat').textContent = 'Free. Held for you for ten minutes.'; }, idle: () => { at('seat').textContent = '12 to 14 June, two people'; } },
+  };
+  const timers = {};
+  const ask = (n) => {
+    const p = PARTS[n], ms = fast.checked ? 200 : p.ms; clearTimeout(timers[n]?.[0]); clearTimeout(timers[n]?.[1]); p.idle(); if (n === 'seat') check.innerHTML = '<span>Check it is free</span>';
+    // Nothing for 400ms: an answer that beats it is simply there.
+    timers[n] = [setTimeout(p.wait, 400), setTimeout(() => { clearTimeout(timers[n][0]); p.done(); }, ms)];
+  };
+  r.addEventListener('click', (e) => { const b = e.target.closest('[data-ask]'); if (b) ask(b.dataset.ask); });
+  ask('photos'); ask('ferry');
+}
+</script>

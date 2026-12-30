@@ -1,0 +1,63 @@
+<!--
+id: card-glass-peel
+title: A photograph under a pane of frosted glass that you lift by its edge
+use: one place, house or print worth a slow look, where the details come first and the picture is the reward
+not: a list of many; or a picture people must see before they can decide anything
+motion: the pane swings up on its top edge under the hand, one to one, and falls open or shut on a spring; the marker lands 200ms after it
+keys: Enter on the pane’s edge lifts it and lowers it, arrows up and down tip it by steps, Escape lays it down
+picture: your own, large and calm at the top; say where in it the thing is
+-->
+<style>
+.c-card-glass-peel{container-type:inline-size;font-family:var(--font-body);color:#fff}
+.c-card-glass-peel .k{position:relative;height:40rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);perspective:1500px;perspective-origin:50% 30%;background:#000}
+.c-card-glass-peel .k>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;user-select:none;-webkit-user-select:none;pointer-events:none}
+.c-card-glass-peel .dim{position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.5),#0000 60%);opacity:calc(1 - var(--o,0));pointer-events:none}
+.c-card-glass-peel .pane{position:absolute;inset:clamp(12px,1.8cqi,20px);display:grid;grid-template-rows:auto 1fr auto;padding:clamp(22px,3.6cqi,40px);transform-origin:50% 0;transform:rotateX(calc(var(--o,0)*77deg));border-radius:calc(var(--r-l)*.74);corner-shape:var(--corner);cursor:grab;touch-action:pan-x;user-select:none;-webkit-user-select:none;
+  background:linear-gradient(170deg,rgb(255 255 255/.26),rgb(255 255 255/.06) 46%,rgb(255 255 255/.16)),rgb(0 0 0/.22);-webkit-backdrop-filter:blur(24px) saturate(1.5) brightness(.8);backdrop-filter:blur(24px) saturate(1.5) brightness(.8);
+  box-shadow:inset 0 0 0 1px rgb(255 255 255/.3),inset 0 2px 1px -.5px rgb(255 255 255/.8),inset 0 -7px 0 -1px rgb(255 255 255/.2),inset 0 -8px 1px -1px rgb(255 255 255/.5),inset 0 -26px 34px -22px rgb(255 255 255/.5),0 calc(10px + var(--o,0)*70px) calc(24px + var(--o,0)*50px) -12px rgb(0 0 0/.55)}
+.c-card-glass-peel .pane:active{cursor:grabbing}
+.c-card-glass-peel .pane>*{opacity:calc(1 - var(--o,0)*1.9)}
+.c-card-glass-peel .top{display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:1.0625rem}
+.c-card-glass-peel h2{align-self:center;margin:0;max-width:10ch;font:var(--display-weight) clamp(3rem,10.4cqi,7.4rem)/.92 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-card-glass-peel .low{display:flex;align-items:end;justify-content:space-between;gap:20px;padding-bottom:26px}
+.c-card-glass-peel .low p{margin:0;font-weight:500;font-size:1.0625rem;line-height:1.4}.c-card-glass-peel .low b{display:block;font:var(--display-weight) 2rem/1.1 var(--font-display);letter-spacing:-.03em}
+.c-card-glass-peel button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;font-weight:600;touch-action:none}
+.c-card-glass-peel .lift{position:absolute;z-index:3;left:50%;top:calc(100% - clamp(12px,1.8cqi,20px) - 50px);width:180px;height:44px;margin-left:-90px;display:grid;justify-items:center;align-content:end;gap:8px;padding-bottom:8px;border-radius:22px;cursor:grab;transform:translateY(calc(var(--y,0)*1px));font-size:var(--text-1);text-shadow:0 1px 6px rgb(0 0 0/.5)}
+.c-card-glass-peel .lift::after{content:"";width:64px;height:6px;border-radius:9px;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.4)}
+.c-card-glass-peel .pin{position:absolute;z-index:1;left:0;top:0;display:grid;justify-items:center;pointer-events:none;opacity:0;scale:.6;transform-origin:50% 100%;transition:opacity .2s,scale .4s var(--spring)}
+.c-card-glass-peel .pin span{display:grid;padding:12px 20px 13px;border-radius:22px;background:rgb(255 255 255/.94);color:#000;font-weight:600;font-size:1.0625rem;line-height:1.25;white-space:nowrap;box-shadow:inset 0 -2px 4px rgb(0 0 0/.08),0 12px 28px -8px rgb(0 0 0/.6)}.c-card-glass-peel .pin small{font-size:var(--text-1);font-weight:500;opacity:.72}
+.c-card-glass-peel .pin i{width:2px;height:34px;background:#fff}.c-card-glass-peel .pin i::after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-9px;width:18px;height:18px;border-radius:50%;box-sizing:border-box;border:4px solid #fff;background:var(--accent);box-shadow:0 2px 6px rgb(0 0 0/.5)}
+.c-card-glass-peel .up .pin{opacity:1;scale:1;transition-delay:.2s}
+.c-card-glass-peel button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c-card-glass-peel .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:39.99rem){.c-card-glass-peel .k>img{object-position:87% 100%}.c-card-glass-peel .low{display:grid;gap:10px;padding-bottom:40px}.c-card-glass-peel .top span:last-child{text-align:right}.c-card-glass-peel h2{font-size:clamp(2.7rem,14.8cqi,5rem)}}
+@media (prefers-reduced-transparency:reduce){.c-card-glass-peel .pane{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(0 0 0/.86)}}
+@media (forced-colors:active){.c-card-glass-peel .pane{border:2px solid CanvasText}.c-card-glass-peel .lift::after{background:ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-card-glass-peel .pin{transition:none}}
+</style>
+<section class="c-card-glass-peel" aria-label="A house to let, sample"><div class="k"><img src="pictures/place-21.webp" alt="Tiled roofs of a hill village at sunset, one small house with green shutters among them, hills and vines beyond"><div class="dim"></div>
+  <div class="pin" aria-hidden="true"><span>This one<small>Green shutters, first floor</small></span><i></i></div>
+  <div class="pane"><div class="top"><span>Room with a roof below</span><span>Free in May</span></div><h2>Four nights over the hills</h2><div class="low"><p><b>€384</b>€96 a night, linen and firewood in it</p><p>Two people, one stair,<br>no television</p></div></div>
+  <button type="button" class="lift" aria-expanded="false">Lift the glass</button><p class="vh" role="status"></p></div></section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-card-glass-peel')) {
+  const $ = (q) => s.querySelector(q), k = $('.k'), pane = $('.pane'), b = $('.lift'), img = $('.k>img'), pin = $('.pin'), calm = matchMedia('(prefers-reduced-motion:reduce)'), AT = [.7125, .9];
+  let o = 0, v = 0, to = 0, t = 0, id = 0, g = null, dragged = false;
+  const H = () => pane.offsetHeight, deg = 77 * Math.PI / 180, clamp = (n) => Math.max(0, Math.min(1, n));
+  // Where the lower edge is on the screen when the pane is tipped by o, seen from 1500 px away with the eye at 30 % of the height.
+  const edge = (o) => { const a = o * deg, y0 = pane.offsetTop - k.offsetHeight * .3, y = y0 + H() * Math.cos(a), z = H() * Math.sin(a); return y * 1500 / (1500 - z) - y0; };
+  const draw = () => { k.style.setProperty('--o', o.toFixed(4)); k.style.setProperty('--y', Math.max(8 - b.offsetTop, edge(o) - H()).toFixed(1)); k.classList.toggle('up', to === 1 && o > .5); };
+  const step = (n) => { let d = Math.min(.2, (n - t) / 1000); t = n; for (; d > 0; d -= .004) { v += ((to - o) * 120 - v * 17) * .004; o += v * .004; if (o < 0) { o = 0; v *= -.28; } } if (Math.abs(to - o) < .001 && Math.abs(v) < .01) { o = to; v = 0; id = 0; } else id = requestAnimationFrame(step); draw(); };
+  const go = (n, say = true) => { to = n; const up = to > .5; b.setAttribute('aria-expanded', String(up)); b.textContent = up ? 'Lay it back' : 'Lift the glass'; if (say) $('[role=status]').textContent = up ? 'The glass is up. The house is the small one with green shutters, low on the right.' : 'The glass is down.'; if (calm.matches) { o = to; draw(); } else if (!id) { t = performance.now(); id = requestAnimationFrame(step); } };
+  const find = (h) => { let a = 0, z = 1; for (let i = 0; i < 18; i++) { const m = (a + z) / 2; edge(m) > h ? a = m : z = m; } return a; };
+  for (const e of [pane, b]) {
+    e.addEventListener('pointerdown', (ev) => { if (ev.button) return; e.setPointerCapture(ev.pointerId); cancelAnimationFrame(id); id = 0; g = { y: ev.clientY, e: edge(o), l: o, t: ev.timeStamp }; dragged = false; });
+    e.addEventListener('pointermove', (ev) => { if (!g) return; const d = ev.clientY - g.y; if (Math.abs(d) > 4) dragged = true; if (!dragged) return; const n = clamp(find(g.e + d)); v = (n - g.l) / Math.max(.008, (ev.timeStamp - g.t) / 1000); g.l = n; g.t = ev.timeStamp; o = n; draw(); });
+    const drop = () => { if (!g) return; g = null; if (dragged) { v = Math.max(-6, Math.min(6, v)); go(o + v * .12 > .42 ? 1 : 0); } else if (e === pane) { v = 0; go(to ? 0 : 1); } }; e.addEventListener('pointerup', drop); e.addEventListener('pointercancel', drop);
+  }
+  b.onclick = () => { if (dragged) { dragged = false; return; } go(to > .5 ? 0 : 1); };
+  b.onkeydown = (e) => { const n = { ArrowUp: .2, ArrowDown: -.2 }[e.key]; if (e.key === 'Escape') go(0); else if (n) { e.preventDefault(); go(clamp(Math.round((to + n) * 5) / 5)); } };
+  const place = () => { const w = k.offsetWidth, h = k.offsetHeight, iw = img.naturalWidth || 1280, ih = img.naturalHeight || 860, f = Math.max(w / iw, h / ih), px = parseFloat(getComputedStyle(img).objectPosition) / 100, x = (w - iw * f) * px + AT[0] * iw * f, y = h - ih * f + AT[1] * ih * f; pin.style.translate = `${x - pin.offsetWidth / 2}px ${y - pin.offsetHeight}px`; draw(); };
+  new ResizeObserver(place).observe(k); img.complete ? place() : img.onload = place;
+}
+</script>

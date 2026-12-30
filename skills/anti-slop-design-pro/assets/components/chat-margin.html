@@ -1,0 +1,60 @@
+<!--
+id: chat-margin
+title: An assistant that puts its thoughts beside your text
+use: help with somebody's own words, where every change is theirs to take or leave
+not: writing the whole text for them, or fixing spelling nobody needs to look at
+motion: a line runs from the edge of the page, level with the words, to the thought beside them; a change that is taken lights up where it lands, one that is left loses its line, 320ms
+keys: Tab from note to note, Take or Leave; the count at the foot follows; Undo is where the note was
+picture: tomatoes, for the soup
+-->
+<style>
+.c-chat-margin{position:relative;isolation:isolate;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);overflow:hidden;overflow:clip;font-family:var(--font-body);color:var(--ink);background:#000}
+.c-chat-margin .far{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;width:138%;left:-8%;max-width:none;scale:-1 1}
+.c-chat-margin::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#0000 50%,rgb(0 0 0/.3))}
+.c-chat-margin .sheet{position:relative;display:grid;grid-template-columns:minmax(0,1fr) min(20.500rem,34cqi);gap:clamp(20px,3.600cqi,42px);box-sizing:border-box;height:clamp(45rem,66.8cqi,60rem);padding:clamp(14px,2.2cqi,24px)}
+.c-chat-margin .text{padding:clamp(20px,4cqi,44px);border-radius:min(var(--r-l),44px);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge),0 40px 60px -30px rgb(0 0 0/.6)}
+.c-chat-margin h2{margin:0 0 1.700rem;font:var(--display-weight) clamp(2.250rem,5.6cqi,5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-chat-margin .body{margin:0;font-weight:450;font-size:clamp(1.1875rem,2.9cqi,2.7rem);line-height:1.58;letter-spacing:-.018em}
+.c-chat-margin .e{border-radius:.3em;padding:.08em .16em .12em;margin:0 -.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:color-mix(in oklab,var(--accent) 15%,#0000);transition:background-color .3s}.c-chat-margin .e:is(.took,.left){background:#0000}.c-chat-margin .e del{text-decoration:none}.c-chat-margin .e ins{text-decoration:none;display:none}
+.c-chat-margin .e.took del{display:none}.c-chat-margin .e.took ins{display:inline;animation:c-chat-margin-ink .5s ease-out}.c-chat-margin .e.left del{color:inherit}
+@keyframes c-chat-margin-ink{from{background:color-mix(in oklab,var(--accent) 34%,#0000)}}
+.c-chat-margin .e.at{background:color-mix(in oklab,var(--accent) 32%,#0000)}
+.c-chat-margin .notes{position:relative;margin:0;padding:0;list-style:none}
+.c-chat-margin .notes li{position:absolute;box-sizing:border-box;left:0;right:0;top:var(--y,0);padding:15px 18px 16px;border-radius:min(var(--r-m),28px);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge),0 20px 30px -20px rgb(0 0 0/.6);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);transition:top .3s var(--ease-out)}
+.c-chat-margin .hint{margin:0;font-weight:550;font-size:1.0625rem;line-height:1.3}
+.c-chat-margin .hint b{display:block;margin-bottom:2px;font:var(--display-weight) 1.6rem/1.12 var(--font-display);letter-spacing:-.02em;color:var(--ink)}
+.c-chat-margin .act{display:flex;gap:8px;margin-top:11px}
+.c-chat-margin button{all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:44px;padding:0 20px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1rem;cursor:pointer;color:var(--ink);transition:scale .3s var(--spring),background-color .2s;-webkit-tap-highlight-color:transparent}
+.c-chat-margin .take{color:var(--shine-ink);background:var(--shine);box-shadow:var(--shine-edge)}
+.c-chat-margin .leave{background:color-mix(in oklab,var(--ink) 9%,#0000)}.c-chat-margin button:active{scale:.95}
+.c-chat-margin li.done{padding-block:6px}.c-chat-margin li.done .act{display:none}.c-chat-margin li:not(.done) .back{display:none}.c-chat-margin li.done .hint{height:0;margin:0;overflow:hidden;visibility:hidden}
+.c-chat-margin .back{display:flex;align-items:center;justify-content:space-between;gap:4px;font-weight:500}.c-chat-margin .back u{text-decoration:none}.c-chat-margin .back button{margin-right:-8px;padding:0 14px}
+.c-chat-margin .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgb(0 0 0/.6))}.c-chat-margin .lines circle{fill:var(--accent);stroke:#fff}
+.c-chat-margin .foot{font-size:1.0625rem;position:absolute;left:calc(clamp(14px,2.2cqi,24px) + clamp(20px,4cqi,44px));bottom:calc(clamp(14px,2.2cqi,24px) + clamp(16px,3cqi,32px));margin:0;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.c-chat-margin button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@container (max-width:46rem){.c-chat-margin .sheet{display:block;height:auto;padding:10px}.c-chat-margin .lines{display:none}.c-chat-margin .text{margin-bottom:8px}.c-chat-margin h2{margin-bottom:1rem}.c-chat-margin .foot{position:static;margin:8px 0 0;padding:14px 20px;border-radius:min(var(--r-m),24px);color:var(--ink);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}.c-chat-margin .notes{height:auto!important;display:grid;gap:8px;margin:0;counter-reset:n}.c-chat-margin .notes li{position:static;counter-increment:n}
+.c-chat-margin .e::after{content:attr(data-n);display:inline-grid;place-items:center;width:1.550em;height:1.550em;margin-left:.300em;border-radius:50%;font:600 .875rem/1 var(--font-body);background:var(--accent);color:var(--accent-ink);vertical-align:.12em}.c-chat-margin .e:is(.took,.left)::after{display:none}.c-chat-margin .hint b::before{content:counter(n) ". "}}
+@media (forced-colors:active){.c-chat-margin :is(button,li){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-chat-margin *{transition:none!important;animation:none!important}}
+</style>
+<section class="c-chat-margin" aria-labelledby="chat-margin-h">
+  <img class="far" src="pictures/tomatoes.webp" alt="Ripe tomatoes on the vine in a glasshouse">
+  <div class="sheet"><div class="text"><h2 id="chat-margin-h">Note for the stairs</h2><p class="body"></p></div><ol class="notes" aria-label="Thoughts beside the text"></ol><svg class="lines" aria-hidden="true"></svg><p class="foot" role="status"></p></div>
+</section>
+<script type="module">
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-chat-margin')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
+  // A string is left alone; a list is [what stands there, what it suggests, why]
+  const TEXT = ['To everyone in the house. On Saturday ', ['we are going to be having', 'we have', 'Shorter, and just as friendly'], ' a few friends over for supper. ', ['It is possible that it might', 'It may', 'Say maybe once'], ' get loud until about eleven. ', ['Please do not hesitate to knock', 'Knock', 'They will believe you'], ' if it is too much, or better, come in and eat with us. There will be soup', ['.', ', and a chair for you.', 'Then it is a real invitation']];
+  const $ = (q) => s.querySelector(q), body = $('.body'), notes = $('.notes'), sheet = $('.sheet'), svg = $('.lines'), foot = $('.foot'), E = TEXT.filter(Array.isArray), done = E.map(() => '');
+  let k = 0; for (const t of TEXT) { if (typeof t === 'string') { body.append(t); continue; } const e = document.createElement('span'); e.className = 'e'; e.dataset.n = ++k; e.innerHTML = '<del></del><ins></ins>'; e.firstChild.textContent = t[0]; e.lastChild.textContent = t[1]; body.append(e); }
+  const marks = [...s.querySelectorAll('.e')], words = (t) => t.trim().split(/\s+/).filter((w) => /\w/.test(w)).length, all = (f) => words(TEXT.map((t) => typeof t === 'string' ? t : f(t, E.indexOf(t))).join('')), before = all((t) => t[0]);
+  notes.innerHTML = E.map(([a, b, why]) => `<li><p class="hint"><b></b><span>${why}</span></p><div class="act"><button class="take" type="button">Take</button><button class="leave" type="button">Leave</button></div><div class="back"><span></span><button type="button"><u>Undo</u></button></div></li>`).join(''); const items = [...notes.children];
+  const lay = () => { const r = sheet.getBoundingClientRect(), wide = getComputedStyle(items[0]).position === 'absolute'; let y = 24, d = ''; items.forEach((li, i) => { const m = [...marks[i].getClientRects()].sort((a, b) => b.right - a.right)[0] ?? r, my = m.bottom - r.top - m.height * .12; if (wide) { y = Math.max(y, my - 60); const full = 5.5 * 16; y = Math.min(y, r.height - 12 - (items.slice(i).reduce((n, l) => n + l.offsetHeight + 12, 0))); li.style.setProperty('--y', `${y - notes.offsetTop}px`); if (!done[i]) { const e = body.parentNode.getBoundingClientRect().right - r.left, x1 = notes.offsetLeft + 1, y1 = y + 34, y0 = m.top - r.top + m.height * .5; d += `<path d="M${e} ${y0}C${e + (x1 - e) * .6} ${y0} ${e + (x1 - e) * .4} ${y1} ${x1} ${y1}"/><circle cx="${e}" cy="${y0}" r="6.5"/>`; } y += li.offsetHeight + 12; } }); svg.innerHTML = d; };
+  const tell = () => { const n = done.filter((x) => x === 'took').length, l = done.filter((x) => x === 'left').length, now = all((t, i) => done[i] === 'took' ? t[1] : t[0]), open = E.length - n - l; foot.textContent = open === E.length ? `Four thoughts. ${before} words, all yours.` : `${n} taken, ${l} left${open ? `, ${open} to go` : ''}. ${before} words${now === before ? '' : ` became ${now}`}.`; };
+  const set = (i, v) => { done[i] = v; marks[i].classList.toggle('took', v === 'took'); marks[i].classList.toggle('left', v === 'left'); marks[i].classList.remove('at'); items[i].classList.toggle('done', !!v); items[i].querySelector('.back span').textContent = v === 'took' ? 'Written in' : 'Left as it was'; tell(); lay(); const next = v ? items.slice(i + 1).concat(items).find((li) => !li.classList.contains('done')) : items[i]; (next?.querySelector('.take') ?? items[i].querySelector('.back button')).focus({ preventScroll: true }); };
+  items.forEach((li, i) => { const [a, b] = E[i]; li.querySelector('b').textContent = b === '.' ? a : b.replace(/^, /, ''); li.querySelector('.take').setAttribute('aria-label', `Take: ${b} instead of ${a === '.' ? 'the full stop' : a}`); li.querySelector('.leave').setAttribute('aria-label', `Leave: ${a === '.' ? 'end after soup' : a}`); li.querySelector('.take').onclick = () => set(i, 'took'); li.querySelector('.leave').onclick = () => set(i, 'left'); li.querySelector('.back button').onclick = () => set(i, ''); li.querySelector('.back button').setAttribute('aria-label', `Undo, change ${i + 1}`);
+    for (const [on, off] of [['pointerenter', 'pointerleave'], ['focusin', 'focusout']]) { li.addEventListener(on, () => { if (!done[i]) marks[i].classList.add('at'); }); li.addEventListener(off, () => marks[i].classList.remove('at')); } });
+  new ResizeObserver(lay).observe(sheet); document.fonts?.ready.then(lay); tell(); lay();
+})();
+</script>

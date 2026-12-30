@@ -1,0 +1,68 @@
+<!--
+id: go-button
+title: Three ways to build the one link that matters
+use: the single invitation on a page or in a section; take one of the three and use it once
+not: every link and card; an arrow on everything points nowhere
+motion: in two pieces the arrow changes ends and the words make room, 380ms; with a coin, the coin opens over the words, they change colour exactly where it passes and the arrow turns; the plain one draws its line out
+keys: they are links: Tab reaches them, Enter follows
+picture: one that already says what the invitation is about
+-->
+<style>
+.c-go{container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-go .all{display:grid;gap:clamp(12px,2cqi,20px)}
+@container (min-width:44rem){.c-go .all{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.c-go .first{grid-column:1/-1}}
+.c-go a{--r:min(var(--radius-control),31px);position:relative;color:inherit;font-size:clamp(1.0625rem,2cqi,1.25rem);font-weight:600;letter-spacing:-.015em;line-height:1.2;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-go a:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:var(--r)}
+.c-go svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c-go .first{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;justify-items:start;gap:20px;min-height:26.75rem;padding:clamp(20px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-go .first img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:62% 58%}
+@container (max-width:43.9rem){.c-go .first{min-height:30rem}.c-go .first img{inset:-30% auto auto 0;height:130%}}
+.c-go .first::after{content:"";position:absolute;inset:44% 0 0;z-index:-1;background:linear-gradient(#0000,rgb(10 5 3/.72) 46%,rgb(10 5 3/.86))}
+.c-go h2{margin:0;font:var(--display-weight) clamp(2.1rem,5cqi,3.5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 40px rgb(0 0 0/.4)}
+.c-go .card{display:grid;align-content:space-between;justify-items:start;gap:28px;padding:clamp(22px,3.4cqi,36px);border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-go .sat{background:var(--plate);box-shadow:var(--plate-edge)}
+.c-go .dip{color:#fff;background:radial-gradient(90% 120% at 86% 0,oklch(from var(--accent) .52 .16 262),#0000),oklch(from var(--accent) .31 .11 264)}.c-go .dip p{color:rgb(255 255 255/.86)}
+.c-go h3{margin:0 0 8px;font:var(--display-weight) clamp(1.6rem,3.8cqi,2.375rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);scroll-margin-top:6rem}
+.c-go p{margin:0;max-width:34ch;font-weight:500;font-size:1.0625rem;line-height:1.45;color:var(--muted);text-wrap:pretty}
+.c-go .first p{max-width:none;color:#fff}
+@container (min-width:44rem){.c-go .first p{position:absolute;right:clamp(20px,3.6cqi,40px);bottom:calc(clamp(20px,3.6cqi,40px) + 18px)}}
+.c-go :is(h3,b):target{text-decoration:underline;text-decoration-thickness:.1em;text-underline-offset:.2em}
+/* In two pieces: there is an arrow at each end, and only one of them has any room. */
+.c-go .two{--e:62px;display:grid;grid-template-columns:0 auto var(--e);transition:grid-template-columns .38s var(--spring)}
+.c-go .two>*{display:grid;place-items:center;min-height:var(--e);overflow:hidden;background:linear-gradient(#fff,rgb(255 255 255/.92));color:#000;border-radius:var(--r);box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -12px rgb(0 0 0/.6)}
+.c-go .two>:nth-child(2){padding:.3em 1.5em}
+.c-go .two>.end{transition:scale .38s var(--spring)}
+.c-go .two>:first-child{scale:0;transform-origin:0 50%}
+.c-go .two>:last-child{transform-origin:100% 50%}
+.c-go .two:is(:hover,:focus-visible){grid-template-columns:var(--e) auto 0}
+.c-go .two:is(:hover,:focus-visible)>:first-child{scale:1}.c-go .two:is(:hover,:focus-visible)>:last-child{scale:0}
+.c-go .two:active{scale:.975;transition:scale .1s}
+/* A coin that opens */
+.c-go .coin{display:inline-grid;border-radius:var(--r);background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);transition:scale .35s var(--spring),box-shadow .2s}
+.c-go .coin>*{grid-area:1/1;display:flex;align-items:center;justify-content:space-between;gap:1.4em;min-height:62px;padding:.3em 19px .3em 1.5em;border-radius:inherit}
+.c-go .coin .over{background:var(--hot-ink);color:var(--accent);clip-path:circle(24px at calc(100% - 31px) 50%);transition:clip-path .36s var(--ease-move)}
+.c-go .coin .over svg{transition:rotate .38s var(--spring) .06s}
+.c-go .coin:is(:hover,:focus-visible) .over{clip-path:circle(150% at calc(100% - 31px) 50%)}
+.c-go .coin:is(:hover,:focus-visible) .over svg{rotate:-45deg}
+.c-go .coin:focus-visible{outline-color:var(--ink)}
+.c-go .coin:active{scale:.97;box-shadow:var(--dim-down)}
+/* Plain */
+.c-go .plain{display:inline-flex;align-items:center;gap:.7em;min-height:62px}
+.c-go .plain span{background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;padding-bottom:4px}
+.c-go .plain svg{width:44px;stroke-dasharray:34 60;stroke-dashoffset:18;transition:stroke-dashoffset .3s var(--ease-out)}
+.c-go .plain svg .tip{stroke-dasharray:none;translate:-18px 0;transition:translate .3s var(--ease-out)}
+.c-go .plain:is(:hover,:focus-visible) svg{stroke-dashoffset:0}
+.c-go .plain:is(:hover,:focus-visible) .tip{translate:0 0}
+@media (hover:none){.c-go .two:hover:not(:focus-visible){grid-template-columns:0 auto var(--e)}.c-go .two:hover:not(:focus-visible)>:first-child{scale:0}.c-go .two:hover:not(:focus-visible)>:last-child{scale:1}.c-go .coin:hover:not(:focus-visible) .over{clip-path:circle(24px at calc(100% - 31px) 50%)}}
+@media (forced-colors:active){.c-go :is(.two,.coin){border:1px solid LinkText}}
+@media (prefers-reduced-motion:reduce){.c-go *{transition:none!important}}
+</style>
+<div class="c-go"><div class="all">
+  <section class="first"><img src="pictures/syndics.webp" alt="A painting of six men in black hats round a table with a red carpet, looking up from their book"><h2>They judged every cloth by touch</h2>
+    <a class="two" href="#looms"><span class="end" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>See the looms working</span><span class="end" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <p><b id="looms">The looms</b> run on weekdays, 10:00 to 13:00.</p></section>
+  <section class="card sat"><div><h3 id="saturday">Saturdays at the vat</h3><p>Six places, two hours, ₹900. You take home what you dye.</p></div>
+    <a class="coin" href="#saturday"><span>Book a Saturday<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="over" aria-hidden="true">Book a Saturday<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></section>
+  <section class="card dip"><div><h3 id="blue">Eleven dips</h3><p>The cloth goes in green and turns blue in the air. Then again, ten times more.</p></div>
+    <a class="plain" href="#blue"><span>How we get this blue</span><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M3 12h34"/><path class="tip" d="M31 6l6 6-6 6"/></svg></a></section>
+</div></div>

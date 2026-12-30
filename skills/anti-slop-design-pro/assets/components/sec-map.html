@@ -1,0 +1,64 @@
+<!--
+id: sec-map
+title: A map made of a photograph, with the places on it
+use: three to twelve places close together, where what matters is how far they are from the door: an island, a park, a campus, an estate
+not: a whole country, or a way to drive; for that link to a real map
+motion: the picture glides to the place you choose, 700ms, and the way there draws itself; it follows the finger and keeps going when thrown. At once for reduced motion
+keys: arrows move the map, plus and minus zoom, 0 shows all of it; places are buttons in the list and on the map
+picture: island-1.webp, an island from the air, with the sea made wider on the left for the list
+-->
+<style>
+.c-sec-map{container-type:inline-size;color:#fff;font:500 1.0625rem/1.35 var(--font-body)}
+.c-sec-map *{box-sizing:border-box}
+.c-sec-map .w{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#041a3e}
+.c-sec-map .map{position:relative;height:clamp(40rem,66.7cqi,72rem);overflow:hidden;touch-action:none;cursor:grab;outline:0;user-select:none;-webkit-user-select:none}.c-sec-map .map:active{cursor:grabbing}.c-sec-map .map:focus-visible::after{content:"";position:absolute;inset:6px;border:3px solid #fff;border-radius:calc(var(--r-l) - 6px);pointer-events:none}
+.c-sec-map .see{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}.c-sec-map .see img{display:block;width:100%;height:100%;pointer-events:none}
+.c-sec-map .see svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#fff;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgb(0 10 20/.7))}
+.c-sec-map .pin{all:unset;position:absolute;z-index:1;display:grid;place-items:center;width:48px;height:48px;margin:-24px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-sec-map .pin i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-style:normal;font-weight:700;font-size:1.0625rem;background:#fff;color:#04264f;box-shadow:0 1px 2px rgb(0 10 30/.4),0 10px 20px -4px rgb(0 10 30/.7);transition:scale .45s var(--spring),background-color .2s,color .2s}
+.c-sec-map .pin[aria-current=true]{z-index:2}.c-sec-map .pin[aria-current=true] i{scale:1.36;background:oklch(.56 .2 34);color:#fff}
+.c-sec-map .pin:focus-visible i{outline:3px solid #fff;outline-offset:3px}@media (hover:hover){.c-sec-map .pin:not([aria-current=true]):hover i{scale:1.14}}
+.c-sec-map .door i{width:22px;height:22px;background:#04264f;border:5px solid #fff}
+.c-sec-map .zoom{position:absolute;z-index:3;right:clamp(12px,1.8cqi,24px);top:clamp(12px,1.8cqi,24px);display:grid;border-radius:26px;background:rgb(4 26 62/.42);box-shadow:inset 0 1px 0 rgb(255 255 255/.3),inset 0 0 0 .5px rgb(255 255 255/.22),0 14px 30px -12px rgb(0 0 0/.6);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.c-sec-map .zoom button{all:unset;display:grid;place-items:center;width:52px;height:52px;cursor:pointer;border-radius:26px}.c-sec-map .zoom button[aria-disabled=true]{opacity:.3;cursor:default}
+.c-sec-map .zoom button:focus-visible{outline:3px solid #fff;outline-offset:-3px}.c-sec-map .zoom svg{width:22px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.c-sec-map .list{position:absolute;z-index:3;left:clamp(12px,1.8cqi,24px);bottom:clamp(12px,1.8cqi,24px);top:clamp(12px,1.8cqi,24px);width:clamp(19rem,34cqi,34rem);display:grid;align-content:space-between;gap:18px;padding:clamp(20px,2.4cqi,40px) clamp(12px,1.2cqi,20px) clamp(12px,1.2cqi,20px);pointer-events:none}
+.c-sec-map h2{margin:0 clamp(8px,1.2cqi,20px);font:var(--display-weight) clamp(2.7rem,6.2cqi,6.6rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-sec-map ol{margin:0;padding:6px;list-style:none;display:grid;gap:2px;pointer-events:auto;border-radius:30px;corner-shape:var(--corner);background:rgb(4 26 62/.46);box-shadow:inset 0 1px 0 rgb(255 255 255/.26),inset 0 0 0 .5px rgb(255 255 255/.18),0 24px 50px -24px rgb(0 0 0/.7);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+.c-sec-map ol button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 14px;align-items:center;width:100%;min-height:clamp(54px,5.6cqi,84px);padding:8px 18px 8px 10px;border-radius:24px;corner-shape:var(--corner);font-size:clamp(1.125rem,1.8cqi,1.7rem);font-weight:600;letter-spacing:-.01em;cursor:pointer;transition:background-color .2s;-webkit-tap-highlight-color:transparent}
+.c-sec-map ol i{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:rgb(255 255 255/.16);font-style:normal;font-weight:700;font-size:.94em}.c-sec-map ol small{font-size:.94em;font-weight:600;font-variant-numeric:tabular-nums;color:rgb(255 255 255/.86)}
+.c-sec-map ol [aria-current=true]{background:#fff;color:#04264f}.c-sec-map ol [aria-current=true] small{color:inherit}.c-sec-map ol [aria-current=true] i{background:oklch(.56 .2 34);color:#fff}.c-sec-map ol button:focus-visible{outline:3px solid #fff;outline-offset:2px}@media (hover:hover){.c-sec-map ol button:not([aria-current=true]):hover{background:rgb(255 255 255/.12)}}
+.c-sec-map .note{position:absolute;z-index:2;right:clamp(16px,2.2cqi,30px);bottom:clamp(14px,2cqi,26px);margin:0;font-size:.9375rem;font-weight:550;text-align:right;text-shadow:0 1px 6px #00122e,0 0 14px #00122e;pointer-events:none}
+@container (max-width:46rem){.c-sec-map .map{height:25rem}.c-sec-map .list{position:static;width:auto;gap:16px;padding:22px 12px 12px;background:#041a3e}.c-sec-map h2{font-size:2.5rem}.c-sec-map ol{background:none;box-shadow:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}.c-sec-map .note{position:static;padding:4px 20px 22px;text-align:left}}
+@media (prefers-reduced-motion:reduce){.c-sec-map *{transition:none!important}}
+</style>
+<section class="c-sec-map" aria-labelledby="sec-map-h"><div class="w">
+  <div class="map" tabindex="0" role="group" aria-label="The island from the air. Arrows move it, plus and minus zoom, 0 shows all"><div class="see"><img src="pictures/island-1.webp" alt="A small green island with a white beach, inside a wide reef" draggable="false"><svg viewBox="0 0 2100 1410" aria-hidden="true"><path pathLength="1"/></svg></div>
+    <div class="zoom"><button type="button" data-z="1" aria-label="Nearer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-z="-1" aria-label="Further"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div></div>
+  <div class="list"><h2 id="sec-map-h">Five walks before lunch</h2><ol></ol></div>
+  <p class="note">Sample walks. Photograph: Lady Elliot Island.</p>
+</div></section>
+<script type="module" async>
+/* Places in dots of the photograph (2100 by 1410): name, minutes on foot, x, y, then the bend in the way there. All of them start at the door. */
+const DOOR = [1068, 566], AT = [['The west beach', 6, 908, 716, 940, 600], ['The old wood', 9, 1300, 430, 1180, 470], ['The east beach', 14, 1482, 574, 1380, 640], ['The lagoon', 18, 760, 660, 900, 540], ['The edge of the reef', 35, 990, 1086, 860, 900]];
+for (const s of document.querySelectorAll('.c-sec-map')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
+  const map = s.querySelector('.map'), see = s.querySelector('.see'), way = s.querySelector('path'), ol = s.querySelector('ol'), calm = matchMedia('(prefers-reduced-motion:reduce)'), IW = 2100, IH = 1410; let W, H, base, z = 1, x = 0, y = 0, at = 0, raf = 0;
+  ol.innerHTML = AT.map(([n, m], i) => `<li><button type="button" value="${i}"><i>${i + 1}</i><span>${n}</span><small>${m} min</small></button></li>`).join(''); map.insertAdjacentHTML('beforeend', `<span class="pin door" style="pointer-events:none"><i></i></span>${AT.map(([n, m], i) => `<button class="pin" type="button" value="${i}" aria-label="${n}, ${m} minutes"><i>${i + 1}</i></button>`).join('')}`);
+  const pins = [...map.querySelectorAll('.pin')], [nearer, further] = map.querySelectorAll('.zoom button'), keep = () => { const k = base * z; x = Math.min(0, Math.max(W - IW * k, x)); y = Math.min(0, Math.max(H - IH * k, y)); };
+  const put = () => { keep(); const k = base * z; see.style.width = `${IW}px`; see.style.height = `${IH}px`; see.style.transform = `translate(${x}px,${y}px) scale(${k})`; way.style.strokeWidth = `${5 / k}px`; nearer.ariaDisabled = String(z > 2.59); further.ariaDisabled = String(z < 1.01); pins.forEach((p, i) => { const [px, py] = i ? AT[i - 1].slice(2) : DOOR; p.style.transform = `translate(${x + px * k}px,${y + py * k}px)`; }); };
+  const glide = (tz, tx, ty) => { cancelAnimationFrame(raf); if (calm.matches) { z = tz; x = tx; y = ty; return put(); } const a = [z, x, y], t0 = performance.now(), f = (n) => { const u = Math.min(1, (n - t0) / 700), e = 1 - (1 - u) ** 4; z = a[0] + (tz - a[0]) * e; x = a[1] + (tx - a[1]) * e; y = a[2] + (ty - a[2]) * e; put(); if (u < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
+  const zoom = (d, cx = W * .6, cy = H / 2) => { const n = Math.min(2.6, Math.max(1, z * d)), r = n / z; glide(n, cx - (cx - x) * r, cy - (cy - y) * r); };
+  const go = (i, still) => { at = i; const [, , px, py, bx, by] = AT[i]; way.setAttribute('d', `M${DOOR} Q${bx} ${by} ${px} ${py}`); [...ol.querySelectorAll('button'), ...pins.slice(1)].forEach((b) => { b.setAttribute('aria-current', +b.value === i); });
+    if (!calm.matches && !still) way.animate([{ strokeDasharray: '0 1' }, { strokeDasharray: '1 0' }], { duration: 800, delay: 250, fill: 'backwards', easing: 'cubic-bezier(.4,0,.2,1)' });
+    const side = W > 736, n = still ? 1 : Math.max(z, side ? 1.35 : 1.5), k = base * n, mx = (px + DOOR[0]) / 2, my = (py + DOOR[1]) / 2, tx = still && side ? 0 : (side ? W * .66 : W / 2) - mx * k, ty = still && side ? 0 : H * .5 - my * k; if (still) { z = n; x = tx; y = ty; put(); } else glide(n, Math.min(0, Math.max(W - IW * k, tx)), Math.min(0, Math.max(H - IH * k, ty))); };
+  s.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.z) zoom(b.dataset.z > 0 ? 1.4 : 1 / 1.4); else if (!pulled) go(+b.value); });
+  map.addEventListener('keydown', (e) => { if (e.target !== map) return; const d = { ArrowLeft: [90, 0], ArrowRight: [-90, 0], ArrowUp: [0, 90], ArrowDown: [0, -90] }[e.key]; if (d) glide(z, x + d[0], y + d[1]); else if (e.key === '+' || e.key === '=') zoom(1.4); else if (e.key === '-') zoom(1 / 1.4); else if (e.key === '0') glide(1, 0, 0); else return; e.preventDefault(); });
+  map.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const r = map.getBoundingClientRect(), n = Math.min(2.6, Math.max(1, z * Math.exp(-e.deltaY * .01))), q = n / z, cx = e.clientX - r.left, cy = e.clientY - r.top; cancelAnimationFrame(raf); x = cx - (cx - x) * q; y = cy - (cy - y) * q; z = n; put(); }, { passive: false });
+  /* One finger moves it, two make it larger. */
+  const on = new Map(); let pulled = false, v = [0, 0], t = 0; map.addEventListener('pointerdown', (e) => { if (e.target.closest('.zoom')) return; cancelAnimationFrame(raf); on.set(e.pointerId, [e.clientX, e.clientY]); pulled = false; v = [0, 0]; t = performance.now(); });
+  addEventListener('pointermove', (e) => { const p = on.get(e.pointerId); if (!p) return; const q = [e.clientX, e.clientY], dx = q[0] - p[0], dy = q[1] - p[1]; if (!pulled && Math.hypot(dx, dy) < 5) return; if (!pulled) { pulled = true; map.setPointerCapture(e.pointerId); } const o = [...on].find(([i]) => i !== e.pointerId)?.[1], n = performance.now();
+    if (o) { const a = Math.hypot(p[0] - o[0], p[1] - o[1]), b = Math.hypot(q[0] - o[0], q[1] - o[1]), r = map.getBoundingClientRect(), nz = Math.min(2.6, Math.max(1, z * b / (a || 1))), k = nz / z, cx = o[0] - r.left, cy = o[1] - r.top; x = cx - (cx - x) * k; y = cy - (cy - y) * k; z = nz; } else { x += dx; y += dy; v = [dx / Math.max(1, n - t), dy / Math.max(1, n - t)]; } t = n; on.set(e.pointerId, q); put(); });
+  const up = (e) => { if (!on.delete(e.pointerId) || !pulled) return; setTimeout(() => { pulled = false; }); if (performance.now() - t < 60 && !calm.matches) glide(z, x + v[0] * 260, y + v[1] * 260); }; addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  new ResizeObserver(() => { if (map.clientWidth === W && map.clientHeight === H) return; W = map.clientWidth; H = map.clientHeight; base = Math.max(W / IW, H / IH); go(at, true); }).observe(map);
+})();
+</script>

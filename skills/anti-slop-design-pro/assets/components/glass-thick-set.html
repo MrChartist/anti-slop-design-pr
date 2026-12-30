@@ -1,0 +1,77 @@
+<!--
+id: glass-thick-set
+title: One glass from a film to a block, and everything that changes with it
+use: choosing how much glass a page can bear: a card, a pill and a round button over a picture, all cut from one pane
+not: over a plain colour; with nothing behind it there is nothing to bend
+motion: edge, bend, shade and shadow follow the slider and the hand one to one; nothing moves by itself
+keys: the slider takes arrows, Page Up and Down, Home and End; Tab to a piece of glass and arrows move it over the picture
+picture: sea-1.webp, or anything with fine lines in it; where a browser cannot bend, the glass is clear and still has its edge
+-->
+<style>
+.c-glass-thick-set{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-glass-thick-set *{box-sizing:border-box}
+.c-glass-thick-set :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-glass-thick-set :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-glass-thick-set :where(p){text-wrap:pretty}
+.c-glass-thick-set button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-glass-thick-set img{display:block;max-width:none}
+.c-glass-thick-set :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-glass-thick-set [hidden]{display:none!important}
+.c-glass-thick-set .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-glass-thick-set{--t:.4;height:45rem;color:#fff;background:oklch(from var(--accent) .42 .09 220)}
+.c-glass-thick-set .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* A piece is three things: its side (seen from a little above), a copy of the picture that is bent, and the light on it. */
+.c-glass-thick-set .g{position:absolute;left:0;top:0;border-radius:var(--q);cursor:grab;touch-action:none;outline:0;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 calc(1px + var(--t)*30px) calc(2px + var(--t)*26px) rgb(0 0 0/.42))}
+.c-glass-thick-set .g:active{cursor:grabbing}
+.c-glass-thick-set .side{position:absolute;inset:0;border-radius:inherit;transform:translateY(calc(var(--t)*20px));background:linear-gradient(90deg,oklch(from var(--accent) .86 .07 190/.75),oklch(from var(--accent) .55 .1 205/.8) 22%,oklch(from var(--accent) .74 .09 195/.75) 60%,oklch(from var(--accent) .5 .1 205/.85));box-shadow:inset 0 -1px 1px rgb(255 255 255/.8);opacity:min(1,calc(var(--t)*9))}
+.c-glass-thick-set .cut{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:oklch(from var(--accent) .5 .1 215)}
+.c-glass-thick-set .bend{position:absolute;inset:-70px}
+.c-glass-thick-set .bend img{position:absolute;object-fit:cover;filter:brightness(calc(.59 - var(--t)*.12)) saturate(calc(1 + var(--t)*.35))}
+.c-glass-thick-set .cut::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(165deg,rgb(255 255 255/calc(.05 + var(--t)*.2)),#0000 38%),oklch(from var(--accent) .55 .1 200/calc(var(--t)*.2));box-shadow:inset 0 0 0 .75px rgb(255 255 255/.5),inset 0 calc(.5px + var(--t)*3px) calc(.5px + var(--t)*3px) calc(var(--t)*-1px) rgb(255 255 255/.92),inset 0 calc(-.5px - var(--t)*3px) calc(1px + var(--t)*5px) calc(var(--t)*-1px) rgb(255 255 255/.7),inset 0 0 calc(var(--t)*34px) calc(var(--t)*3px) oklch(from var(--accent) .92 .06 190/.5)}
+.c-glass-thick-set .g:focus-visible .cut{outline:3px solid #fff;outline-offset:4px}
+.c-glass-thick-set .in{position:relative;display:grid;text-shadow:0 1px 8px rgb(0 0 0/.34)}
+.c-glass-thick-set .card{--q:min(var(--r-l),56px);width:min(24rem,calc(100cqi - 60px))}.c-glass-thick-set .card .in{gap:4px;padding:26px 30px 28px}
+.c-glass-thick-set .card .d{font-size:clamp(4.4rem,11cqi,6.4rem);line-height:.92;font-variant-numeric:tabular-nums;margin:0 0 8px -.03em}
+.c-glass-thick-set .card h2{font-size:1.5rem}
+.c-glass-thick-set .pill{--q:99px}.c-glass-thick-set .pill .in{grid-auto-flow:column;align-items:center;gap:10px;height:60px;padding:0 26px 0 20px;font-weight:600}
+.c-glass-thick-set .disc{--q:50%}.c-glass-thick-set .disc .in{place-items:center;width:84px;height:84px}
+.c-glass-thick-set svg.i{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-glass-thick-set .foot{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto 1fr;align-items:end;gap:6px clamp(24px,5cqi,60px);padding:90px clamp(20px,4cqi,44px) clamp(18px,3cqi,30px);background:linear-gradient(#0000,oklch(from var(--accent) .2 .05 225/.82) 56%)}
+.c-glass-thick-set .foot output{display:block;font-size:clamp(2.6rem,6cqi,4.2rem);line-height:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-glass-thick-set .foot p{grid-row:2;grid-column:1/-1;max-width:none;font-weight:550}
+.c-glass-thick-set input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.c-glass-thick-set input[type=range]:active{cursor:grabbing}
+.c-glass-thick-set input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--fi) calc(var(--p,0)*1%),var(--tr) 0);box-shadow:inset 0 1px 3px rgb(0 0 0/.34)}
+.c-glass-thick-set input[type=range]::-moz-range-track{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--fi) calc(var(--p,0)*1%),var(--tr) 0);box-shadow:inset 0 1px 3px rgb(0 0 0/.34)}
+.c-glass-thick-set input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:32px;margin-top:-10px;border:0;border-radius:99px;background:linear-gradient(#fff,oklch(from var(--accent) .94 .01 h));box-shadow:inset 0 1px 0 #fff,0 1px 2px rgb(0 0 0/.3),0 8px 16px -5px rgb(0 0 0/.45)}
+.c-glass-thick-set input[type=range]::-moz-range-thumb{width:44px;height:32px;border:0;border-radius:99px;background:linear-gradient(#fff,oklch(from var(--accent) .94 .01 h));box-shadow:inset 0 1px 0 #fff,0 1px 2px rgb(0 0 0/.3),0 8px 16px -5px rgb(0 0 0/.45)}
+.c-glass-thick-set input[type=range]:focus-visible{outline-offset:2px;border-radius:14px}
+.c-glass-thick-set .foot input{--fi:#fff;--tr:rgb(255 255 255/.28)}
+@container (max-width:39.99rem){.c-glass-thick-set .foot{grid-template-columns:1fr;padding-top:110px;gap:2px}.c-glass-thick-set .foot p{grid-row:auto;min-height:2.8em}}
+@media (forced-colors:active){.c-glass-thick-set .g{border:2px solid}}
+</style>
+<section class="c-glass-thick-set" aria-labelledby="glass-thick-set-h"><img class="bg" src="pictures/sea-1.webp" alt="Surf running up a beach, seen from straight above">
+  <div class="g card" tabindex="0" role="group" aria-label="Glass card, arrows move it"><div class="in"><p>Low water at the north beach</p><p class="d">14:20</p><h2 id="glass-thick-set-h">Walk out to the bar</h2><p>Be back on the sand by four.</p></div></div>
+  <div class="g pill" tabindex="0" role="group" aria-label="Glass pill, arrows move it"><div class="in"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>North beach</div></div>
+  <div class="g disc" tabindex="0" role="group" aria-label="Round glass, arrows move it"><div class="in"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3 0 3 2 6 2s3-2 6-2 3 2 6 2M3 15c3 0 3 2 6 2s3-2 6-2 3 2 6 2"/></svg></div></div>
+  <div class="foot"><output class="d" for="glass-thick-set-t">7 mm</output><input type="range" id="glass-thick-set-t" min="0" max="100" value="72" aria-label="Thickness of the glass"><p role="status">A table top. The edge begins to pull the foam round. 17.5 kg a square metre.</p></div></section>
+<script type="module" async>
+/* Glass weighs 2.5 kg a square metre for every millimetre. The slider runs finer where glass is thin. */
+const SAY = [[.6, 'A film. It holds a colour and hardly an edge; put it where the picture is calm.'], [3, 'Window glass. A bright rim, and almost no bend.'], [9, 'A table top. The edge begins to pull the foam round.'], [20, 'A shelf. It has a side now, and its own shade of green.'], [99, 'A block. The rim turns the sea over, so one such piece on a page is enough.']];
+let own = 0; const NS = 'http://www.w3.org/2000/svg';
+for (const s of document.querySelectorAll('.c-glass-thick-set')) {
+  const bg = s.querySelector('.bg'), r = s.querySelector('input'), out = s.querySelector('output'), say = s.querySelector('[role=status]'), all = [];
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('width', 0); svg.setAttribute('height', 0); svg.style.position = 'absolute'; svg.ariaHidden = 'true'; s.append(svg); let W = 0, H = 0, t = 0;
+  for (const g of s.querySelectorAll('.g')) { const id = `glass-thick-set-f${++own}`; svg.insertAdjacentHTML('beforeend', `<filter id="${id}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feImage preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" xChannelSelector="R" yChannelSelector="G"/></filter>`); g.insertAdjacentHTML('afterbegin', `<div class="side"></div><div class="cut"><div class="bend"><img src="${bg.getAttribute('src')}" alt=""></div></div>`); const e = g.querySelector('.bend'); all.push({ g, e, im: e.firstChild, id, f: svg.lastChild, x: 0, y: 0, c: document.createElement('canvas'), key: '' }); }
+  /* How far each spot of the pane looks past itself: nothing in the middle, outward and ever more near the rim. */
+  const map = (o) => { const w = o.g.offsetWidth, h = o.g.offsetHeight, k = 3, M = 70, cw = Math.round((w + 2 * M) / k), ch = Math.round((h + 2 * M) / k), rim = 10 + t * 46, key = `${w} ${h} ${Math.round(t * 24)}`; if (key === o.key) return; o.key = key; const rad = Math.min(parseFloat(getComputedStyle(o.g).borderTopLeftRadius) * (o.g.matches('.card') ? .62 : 1) || 0, h / 2, w / 2), R = o.g.matches('.card') ? rad : h / 2; o.c.width = cw; o.c.height = ch; const q = o.c.getContext('2d'), I = q.createImageData(cw, ch), d = I.data;
+    for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { const px = (i + .5) * k - M - w / 2, py = (j + .5) * k - M - h / 2, ax = Math.abs(px) - w / 2 + R, ay = Math.abs(py) - h / 2 + R, out = Math.hypot(Math.max(ax, 0), Math.max(ay, 0)), dist = R - out - Math.min(Math.max(ax, ay), 0); let nx = 0, ny = 0; if (ax > 0 && ay > 0) { nx = ax / out; ny = ay / out; } else if (ax > ay) nx = 1; else ny = 1; const u = Math.max(0, Math.min(1, 1 - dist / rim)), f = u * u * u; const n = (j * cw + i) * 4; d[n] = 127.5 - 127 * f * nx * Math.sign(px); d[n + 1] = 127.5 - 127 * f * ny * Math.sign(py); d[n + 3] = 255; }
+    q.putImageData(I, 0, 0); const a = o.f.firstChild; for (const [n, v] of [['width', w + 2 * M], ['height', h + 2 * M], ['x', 0], ['y', 0]]) a.setAttribute(n, v); a.setAttribute('href', o.c.toDataURL()); o.f.lastChild.setAttribute('scale', (rim * 1.9).toFixed(1)); o.e.style.filter = t > .03 ? `url(#${o.id})` : ''; };
+  const put = (o) => { o.g.style.transform = `translate(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px)`; o.im.style.cssText = `left:${(70 - o.x).toFixed(1)}px;top:${(70 - o.y).toFixed(1)}px;width:${W}px;height:${H}px`; };
+  const move = (o, x, y) => { o.x = Math.max(8, Math.min(W - o.g.offsetWidth - 8, x)); o.y = Math.max(8, Math.min(H - o.g.offsetHeight - 40, y)); put(o); };
+  const set = () => { const v = +r.value, mm = .1 * 400 ** (v / 100), n = mm < 1 ? mm.toFixed(1) : Math.round(mm); t = (v / 100) ** 1.7; s.style.setProperty('--t', t); r.style.setProperty('--p', v); out.textContent = `${n} mm`; const kg = +n * 2.5; r.setAttribute('aria-valuetext', `${n} millimetres`); const w = `${SAY.find(([k]) => mm <= k)[1]} ${kg < 10 ? +kg.toFixed(2) : +kg.toFixed(1)} kg a square metre.`; if (say.textContent !== w) say.textContent = w; all.forEach(map); };
+  const lay = () => { W = s.clientWidth; H = s.clientHeight; const slim = W < 640, [a, b, c] = all; move(a, slim ? (W - a.g.offsetWidth) / 2 : W * .3, slim ? 96 : H * .17); move(b, slim ? a.x : W * .065, slim ? 22 : H * .3); move(c, slim ? W - 84 - a.x : W * .8, slim ? 344 : H * .4); set(); };
+  for (const o of all) { let h = null; o.g.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); o.g.focus({ preventScroll: true, focusVisible: false }); o.g.setPointerCapture(e.pointerId); h = [o.x - e.clientX, o.y - e.clientY]; s.insertBefore(o.g, s.querySelector('.foot')); }; o.g.onpointermove = (e) => { if (h) move(o, e.clientX + h[0], e.clientY + h[1]); }; o.g.onpointerup = o.g.onpointercancel = () => { h = null; }; o.g.onkeydown = (e) => { const d = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key]; if (d) { e.preventDefault(); move(o, o.x + d[0], o.y + d[1]); } }; }
+  r.oninput = set; new ResizeObserver(() => { if (s.clientWidth !== W || s.clientHeight !== H) lay(); }).observe(s); document.fonts?.ready.then(lay);
+}
+</script>

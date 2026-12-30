@@ -1,0 +1,114 @@
+<!--
+id: nav-big-menu
+title: A big menu, one panel that changes
+use: a site with much to offer: a shop, a college, a council
+not: fewer than a dozen places to go; a plain bar shows them all
+motion: unrolls from under the bar in 220ms; switching keeps it open, and only its lower edge moves
+keys: Enter or Space opens; Left and Right walk along the bar; Down goes in; Tab runs through in reading order; Escape closes and returns
+picture: your own, wide, for the page; one small one for each group in the panel
+-->
+<style>
+@property --c-big-h{syntax:"<length>";inherits:true;initial-value:0px}
+.c-big{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge);overflow:hidden;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));background:#000}
+.c-big :is(ul,ol){list-style:none;margin:0;padding:0}
+/* The frost is on ::before: the panels hang from the bar and must not be blurred with it. */
+.c-big nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:clamp(10px,1.6cqi,18px);padding:7px 10px 7px 22px;transition:--c-big-h var(--t-panel) var(--ease-out)}
+.c-big nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:min(var(--radius-control),32px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}
+.c-big .name{display:flex;align-items:center;min-height:46px;margin-right:auto;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:1.375rem;line-height:1.05;color:inherit;text-decoration:none}
+.c-big .top{display:flex;gap:2px}
+.c-big .top>li>:is(a,button){position:relative;display:flex;align-items:center;gap:.5em;min-height:46px;padding:0 13px;border:0;border-radius:min(var(--radius-control),99px);background:none;color:inherit;font:600 1rem/1 var(--font-body);letter-spacing:-.01em;text-decoration:none;cursor:pointer}
+.c-big .top button::after{content:"";width:.42em;height:.42em;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -.15em;transition:rotate var(--t-small) var(--ease-out),translate var(--t-small) var(--ease-out)}
+.c-big .top [aria-expanded=true]::after{rotate:225deg;translate:0 .15em}
+.c-big .top [aria-expanded=true]{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-big .sec{--r:min(var(--radius-plate),30px);position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:calc(40rem - 100% - 8px - 2*clamp(10px,1.6cqi,18px));overflow:hidden auto;scrollbar-width:none;overscroll-behavior:contain;border-radius:var(--r);background:var(--surface);visibility:hidden;clip-path:inset(0 0 calc(100% - var(--c-big-h)) round var(--r));transition:visibility 0s var(--t-panel)}
+.c-big .sec.on{z-index:1;visibility:visible;transition-delay:0s}
+.c-big .veil{position:absolute;inset:0;z-index:1;background:rgb(0 0 0/.3);opacity:0;pointer-events:none;transition:opacity var(--t-small)}
+.c-big nav:has(.sec.on)+.veil{opacity:1;pointer-events:auto}
+.c-big :focus-visible{outline:3px solid var(--ink);outline-offset:-3px}.c-big .top [aria-expanded=true]:focus-visible{outline-offset:2px}
+.c-big .sec h3{margin:0;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:1.5rem;line-height:1.1}
+.c-big .sec a{display:flex;align-items:center;min-height:44px;border-radius:min(var(--radius-control),14px);color:inherit;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+@media (hover:hover){.c-big .top>li>:not([aria-expanded=true]):hover{background:color-mix(in oklab,var(--ink) 8%,transparent)}.c-big .light a:hover,.c-big .goods a:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.28em}.c-big .year li:not(.now) a:hover{background:color-mix(in oklab,var(--ink) 10%,var(--surface))}}
+/* Plants, from the brightest place to the darkest: the same light falls off the pictures as you go along. */
+.c-big .light{display:grid;gap:26px;padding:clamp(12px,1.6cqi,18px)}
+.c-big .light>li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);column-gap:16px;align-content:start;min-width:0}
+.c-big .light img{grid-row:1/3;width:100%;height:5.5rem;object-fit:cover;object-position:50% 38%;border-radius:var(--r-s);corner-shape:var(--corner);filter:brightness(var(--l,1))}.c-big .light>:nth-child(1){--l:1.08}.c-big .light>:nth-child(3){--l:.62}.c-big .light>:nth-child(4){--l:.8}
+.c-big .light h3{align-self:end}.c-big .light p{margin:4px 0 0;font-size:.9375rem;font-weight:500;line-height:1.35;color:var(--muted)}.c-big .light ul{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:6px}.c-big .light ul li:last-child a{color:var(--muted)}
+.c-big .goods{display:grid;gap:28px;padding:clamp(20px,3cqi,34px)}.c-big .goods ul{margin-top:8px}.c-big .goods li+li{border-top:1px solid var(--line)}
+.c-big .goods li a{gap:.8em;min-height:50px;justify-content:space-between}.c-big .goods span{color:var(--muted);font-size:.9375rem;font-weight:500;letter-spacing:0;text-align:right}.c-big .goods b{font-weight:inherit}
+.c-big .year{padding:clamp(18px,2.4cqi,28px) clamp(12px,1.6cqi,18px) clamp(12px,1.6cqi,18px)}.c-big .year h3{padding-inline:8px;text-wrap:balance}
+.c-big .year ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:18px}
+.c-big .year li a{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;height:100%;min-height:80px;padding:12px 16px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);line-height:1.25}
+.c-big .year small{font-size:.9375rem;font-weight:500;letter-spacing:0;color:var(--muted)}.c-big .year .now a{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}.c-big .year .now small{color:inherit}
+.c-big .page{position:absolute;inset:0;z-index:0;display:grid;align-content:end;padding:clamp(22px,4cqi,44px);color:#fff}.c-big .page img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}.c-big .page::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.74))}
+.c-big .page>:not(img){position:relative;z-index:1;margin:0}.c-big .page p{margin-top:14px;max-width:40ch;font-size:1.0625rem;font-weight:500;text-wrap:pretty}
+.c-big h2{max-width:10ch;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:clamp(3rem,10.5cqi,7rem);line-height:.94;text-wrap:balance}
+@container (max-width:43.99rem){.c-big nav{padding:6px 8px 7px 8px}.c-big nav::before{border-radius:min(var(--radius-plate),30px)}.c-big .name{padding-left:12px;width:100%}.c-big .top{width:100%;justify-content:space-between}}
+@container (min-width:44rem){.c-big .top>li>:is(a,button){min-height:48px;padding:0 17px}
+.c-big .light{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6cqi,18px)}.c-big .light>li{grid-template-columns:minmax(0,1fr)}.c-big .light img{grid-row:auto;height:10rem;border-radius:var(--r-m)}.c-big .light :is(h3,p,ul){padding-inline:8px}.c-big .light h3{margin-top:16px}.c-big .light p{min-height:2.7em}.c-big .light ul{grid-template-columns:minmax(0,1fr);margin-top:8px}
+.c-big .goods{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4.5cqi,52px)}.c-big .year ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (forced-colors:active){.c-big .year .now a,.c-big .top [aria-expanded=true]{outline:3px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-big :is(nav,.veil,.sec,.top button::after){transition:none}}
+</style>
+<div class="c-big">
+  <nav aria-label="Main">
+    <a class="name" href="#/">Fernhill Nursery</a>
+    <ul class="top">
+      <li><button type="button" aria-expanded="false" aria-controls="c-big-plants">Plants</button>
+        <div class="sec" id="c-big-plants"><ul class="light">
+          <li><img src="pictures/plate-2.webp" alt="Orange lilies, an old print" loading="lazy"><h3>Full sun</h3><p>Six hours or more of direct light</p><ul><li><a href="#/lavender">Lavender and rosemary</a></li><li><a href="#/roses">Roses</a></li><li><a href="#/tomatoes">Tomatoes and chillies</a></li><li><a href="#/sun">All 214 for sun</a></li></ul></li>
+          <li><img src="pictures/plate-12.webp" alt="Rhododendron flowers, an old print" loading="lazy"><h3>Half shade</h3><p>Sun for the morning or the evening</p><ul><li><a href="#/hydrangeas">Hydrangeas</a></li><li><a href="#/foxgloves">Foxgloves</a></li><li><a href="#/salads">Salads and herbs</a></li><li><a href="#/half">All 162 for half shade</a></li></ul></li>
+          <li><img src="pictures/plate-3.webp" alt="Auriculas, an old print" loading="lazy"><h3>Deep shade</h3><p>Under trees, or a wall facing north</p><ul><li><a href="#/ferns">Ferns</a></li><li><a href="#/hostas">Hostas</a></li><li><a href="#/ivy">Ivy and climbers</a></li><li><a href="#/shade">All 58 for shade</a></li></ul></li>
+          <li><img src="pictures/plate-9.webp" alt="A passion flower, an old print" loading="lazy"><h3>Indoors</h3><p>A step or two from the window</p><ul><li><a href="#/snake">Snake plants</a></li><li><a href="#/zz">ZZ plants</a></li><li><a href="#/lilies">Peace lilies</a></li><li><a href="#/indoor">All 73 for indoors</a></li></ul></li>
+        </ul></div></li>
+      <li><button type="button" aria-expanded="false" aria-controls="c-big-goods">Tools</button>
+        <div class="sec" id="c-big-goods"><div class="goods">
+          <div><h3>To dig and cut</h3><ul><li><a href="#/spades"><b>Spades and forks</b> <span>from £18</span></a></li><li><a href="#/secateurs"><b>Secateurs</b> <span>from £12</span></a></li><li><a href="#/sharpen"><b>Have yours sharpened</b> <span>£6</span></a></li></ul></div>
+          <div><h3>To plant in</h3><ul><li><a href="#/compost"><b>Compost without peat</b> <span>40 litres, £9</span></a></li><li><a href="#/grit"><b>Grit and sand</b> <span>£5 a bag</span></a></li><li><a href="#/pots"><b>Clay pots</b> <span>from £2.50</span></a></li></ul></div>
+          <div><h3>To water</h3><ul><li><a href="#/cans"><b>Cans</b> <span>from £11</span></a></li><li><a href="#/butts"><b>Rain barrels</b> <span>we deliver</span></a></li><li><a href="#/hoses"><b>Hoses and joints</b> <span>cut to length</span></a></li></ul></div>
+        </div></div></li>
+      <li><button type="button" aria-expanded="false" aria-controls="c-big-year">Advice</button>
+        <div class="sec" id="c-big-year"><div class="year"><h3>What to do this month, and the rest</h3><ol>
+          <li><a href="#/1">January <small>Prune apples and pears</small></a></li><li><a href="#/2">February <small>Cut back wisteria</small></a></li><li><a href="#/3">March <small>Sow tomatoes indoors</small></a></li><li><a href="#/4">April <small>Feed the roses</small></a></li><li><a href="#/5">May <small>Watch for late frost</small></a></li><li><a href="#/6">June <small>Water deeply, less often</small></a></li><li><a href="#/7">July <small>Deadhead every week</small></a></li><li><a href="#/8">August <small>Take lavender cuttings</small></a></li><li><a href="#/9">September <small>Plant spring bulbs</small></a></li><li><a href="#/10">October <small>Move shrubs and trees</small></a></li><li><a href="#/11">November <small>Lift the dahlias</small></a></li><li><a href="#/12">December <small>Mulch, then stay inside</small></a></li>
+        </ol></div></div></li>
+      <li><a href="#/visit">Visit</a></li>
+    </ul>
+  </nav>
+  <div class="veil"></div>
+  <div class="page"><img src="pictures/poppies.webp" alt="Red poppies in a field against the sun"><h2>The top field is out</h2><p>Four packets of seed, two summers. Bring the size of your gap and we will find what fills it.</p></div>
+</div>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-big')) {
+  const nav = s.querySelector('nav'), tops = [...s.querySelectorAll('.top>li>:is(a,button)')], btns = tops.filter((x) => x.matches('button')), sec = (b) => b.nextElementSibling;
+  let cur = null, wait, px = 0, py = 0;
+  s.querySelector(`.year li:nth-child(${new Date().getMonth() + 1})`).classList.add('now');
+  const show = (b) => {
+    clearTimeout(wait); if (b === cur) return; cur = b;
+    for (const x of btns) { x.setAttribute('aria-expanded', x === b); sec(x).classList.toggle('on', x === b); }
+    if (b) sec(b).scrollTop = 0; nav.style.setProperty('--c-big-h', b ? `${sec(b).offsetHeight}px` : '0px');
+  };
+  new ResizeObserver(() => { if (cur) nav.style.setProperty('--c-big-h', `${sec(cur).offsetHeight}px`); }).observe(s);
+  s.querySelector('.top').addEventListener('click', (e) => { const b = e.target.closest('.top>li>button'); if (b) show(b === cur ? null : b); });
+  s.querySelector('.veil').addEventListener('click', () => show(null));
+  document.addEventListener('pointerdown', (e) => { if (cur && !s.contains(e.target)) show(null); });
+
+  // Once open, passing over another name changes the panel. A pointer on its way down into the panel only cuts
+  // across that name, so it is left alone unless it stops there.
+  nav.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return; const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
+    const b = e.target.closest('.top>li>button'); if (!cur || !b || b === cur) return clearTimeout(wait);
+    clearTimeout(wait); if (dy > 0 && dy * 3 > Math.abs(dx)) wait = setTimeout(show, 220, b); else if (dx) wait = setTimeout(show, 40, b);
+  });
+  nav.addEventListener('pointerleave', () => clearTimeout(wait));
+
+  nav.addEventListener('keydown', (e) => {
+    const i = tops.indexOf(document.activeElement), to = { ArrowRight: i + 1, ArrowLeft: i - 1 }[e.key];
+    if (e.key === 'Escape' && cur) { const b = cur; show(null); b.focus(); }
+    else if (i >= 0 && to !== undefined) { e.preventDefault(); const t = tops[(to + tops.length) % tops.length]; t.focus(); if (cur && t.matches('button')) show(t); }
+    else if (e.key === 'ArrowDown' && btns.includes(tops[i])) { e.preventDefault(); show(tops[i]); sec(tops[i]).querySelector('a').focus(); }
+  });
+  nav.addEventListener('focusout', (e) => { if (cur && e.relatedTarget && !cur.parentElement.contains(e.relatedTarget) && !tops.includes(e.relatedTarget) && !e.relatedTarget.contains(nav)) show(null); });
+  // Tabbing on from the last link closes the panel behind you instead of leaving it over the page.
+  nav.addEventListener('focusin', (e) => { if (cur && tops.includes(e.target) && e.target !== cur && e.target.matches(':focus-visible') && e.target.matches('a')) show(null); });
+  s.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); show(null); } }); // Demo only: real links load real pages.
+}
+</script>

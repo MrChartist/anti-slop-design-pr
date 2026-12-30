@@ -1,0 +1,47 @@
+<!--
+id: btn-marker
+title: A few words in a sentence, underlined by a real marker
+use: one action inside running text: a letter, an invitation, a story
+not: a row of links, or text full of them; a page marked everywhere is marked nowhere
+motion: the stroke is drawn when it comes into view, 420ms; pressed, the pen goes over the words in three sweeps, 520ms
+keys: Enter marks it, Enter again takes the ink away
+-->
+<style>
+.c-btn-marker{--ink-y:oklch(from var(--accent) .9 .18 105);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:center;min-height:28rem;padding:clamp(24px,6%,72px);border-radius:var(--r-l);corner-shape:var(--corner);color:#000;background:radial-gradient(90% 110% at 20% -10%,#fff,#0000 70%),linear-gradient(160deg,#0000 50%,rgb(0 0 0/.07)),oklch(from var(--accent) .95 .018 90);font-family:var(--font-body)}
+.c-btn-marker h2{position:relative;z-index:1;margin:0;max-width:18ch;font:var(--display-weight) clamp(2.125rem,8.6cqi,6rem)/1.14 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-btn-marker h2 button{all:unset;position:relative;display:inline-block;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.c-btn-marker h2 span{position:relative}
+.c-btn-marker h2 svg{position:absolute;left:-.16em;top:0;width:calc(100% + .32em);height:100%;overflow:visible;fill:none;stroke:var(--ink-y);mix-blend-mode:multiply;pointer-events:none}
+/* A flat tip: each stroke is drawn twice, a hair apart, so its ends are ragged and its middle is darker. */
+.c-btn-marker path{stroke-dasharray:1 1;stroke-dashoffset:1;vector-effect:none}
+.c-btn-marker .line{stroke-width:9;transition:stroke-dashoffset .42s cubic-bezier(.5,.1,.3,1)}
+.c-btn-marker .line+.line{stroke-width:7;transition-delay:.1s;opacity:.6}
+.c-btn-marker .seen .line{stroke-dashoffset:0}
+.c-btn-marker .full{stroke-width:32;stroke-linejoin:round;transition:stroke-dashoffset .3s ease-in}
+.c-btn-marker [aria-pressed=true] .full{stroke-dashoffset:0;transition:stroke-dashoffset .52s cubic-bezier(.4,.1,.4,1)}
+.c-btn-marker h2 button:active span{opacity:.7}
+.c-btn-marker h2 button:focus-visible{outline:3px solid #000;outline-offset:6px;border-radius:8px}
+@media (hover:hover){.c-btn-marker h2 button:hover[aria-pressed=false] .line{stroke-width:14}.c-btn-marker .line{transition:stroke-dashoffset .42s cubic-bezier(.5,.1,.3,1),stroke-width .25s var(--ease-out)}}
+.c-btn-marker p{position:relative;z-index:1;margin:clamp(18px,3cqi,30px) 0 0;max-width:26ch;min-height:3em;text-wrap:balance;font-weight:500;font-size:var(--text-2);color:rgb(0 0 0/.72)}
+/* The pen, lying where the hand left it. */
+.c-btn-marker .pen{position:absolute;right:-1rem;bottom:4.6rem;width:21rem;height:46px;rotate:-24deg;filter:drop-shadow(0 3px 2px rgb(0 0 0/.24)) drop-shadow(-8px 24px 16px rgb(0 0 0/.24));transition:translate .5s var(--spring),rotate .5s var(--spring)}
+.c-btn-marker .pen i{position:absolute;background:linear-gradient(rgb(255 255 255/.75),rgb(255 255 255/.15) 26%,#0000 50%,rgb(0 0 0/.24)),var(--c,#fff)}
+.c-btn-marker .tip{--c:var(--ink-y);left:0;top:15px;width:26px;height:16px;clip-path:polygon(0 20%,100% 0,100% 100%,14% 100%)}
+.c-btn-marker .neck{--c:oklch(from var(--accent) .3 .01 90);left:24px;top:8px;width:42px;height:30px;clip-path:polygon(0 22%,100% 0,100% 100%,0 78%)}
+.c-btn-marker .body{--c:oklch(from var(--accent) .88 .17 103);left:64px;top:0;width:17rem;height:46px;border-radius:7px}
+.c-btn-marker:has([aria-pressed=true]) .pen{translate:-1.5rem 1rem;rotate:-20deg}
+@container (max-width:44rem){.c-btn-marker .pen{scale:.72;right:-6rem;bottom:3rem}}
+@container (max-width:22rem){.c-btn-marker h2{text-wrap:balance}}
+@media (forced-colors:active){.c-btn-marker h2 button{text-decoration:underline}}
+@media (prefers-reduced-motion:reduce){.c-btn-marker *{transition:none!important}}
+</style>
+<section class="c-btn-marker"><h2>The ferry goes at six. <button type="button" aria-pressed="false"><svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path class="full" pathLength="1" d="M6 19C70 15 200 21 284 16L14 34C110 30 210 36 282 31L14 49C90 45 200 51 290 46"/><path class="line" pathLength="1" d="M4 54C60 50 130 57 190 52S270 54 297 50"/><path class="line" pathLength="1" d="M8 57C80 54 160 59 288 53"/></svg><span>Keep me a place</span></button> and I will bring the bread.</h2>
+  <p role="status">Rosa has the list. Two places are open.</p><div class="pen" aria-hidden="true"><i class="tip"></i><i class="neck"></i><i class="body"></i></div>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-btn-marker')) {
+  const b = s.querySelector('button'), say = s.querySelector('p');
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { b.classList.add('seen'); o.disconnect(); } }, { threshold: .6 }).observe(b);
+  b.onclick = () => { const on = b.ariaPressed !== 'true'; b.ariaPressed = String(on); say.textContent = on ? 'You are on the list. One place is still open.' : 'Taken off the list. Two places are open.'; s.dispatchEvent(new CustomEvent('marked', { bubbles: true, detail: on })); };
+}
+</script>

@@ -1,0 +1,50 @@
+<!--
+id: tiny-rating-soft
+title: Five soft stars under one sliding finger, and the word for them
+use: asking one person how one thing was, right after it
+not: showing what others said; this part only asks
+motion: the stars swell round the finger and fill with light as it passes, the word changes with every half, and the whole field warms from night to morning. Without motion they change at once
+keys: one slider in half steps, arrows, Home and End; then the button
+-->
+<style>
+.c-tiny-rating-soft{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font:550 1.0625rem/1.42 var(--font-body)}
+.c-tiny-rating-soft :is(h2,h3){margin:0;font:var(--display-weight) 1em/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-tiny-rating-soft p{margin:0}.c-tiny-rating-soft [hidden]{display:none!important}
+.c-tiny-rating-soft :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-tiny-rating-soft{--h:20;--l:.84;--c:.12;height:32rem;color:oklch(from var(--accent) .25 .07 var(--h));background:radial-gradient(70cqi 22rem at 50% 100%,oklch(from var(--accent) .97 .07 calc(var(--h) + 14)),#0000 78%),oklch(from var(--accent) var(--l) var(--c) var(--h))}
+.c-tiny-rating-soft h3{position:absolute;left:clamp(20px,3.6cqi,40px);top:clamp(20px,3.2cqi,34px);font-size:clamp(1.375rem,2.8cqi,1.875rem);line-height:1.1}
+.c-tiny-rating-soft output{position:absolute;left:0;right:0;top:37%;translate:0 -50%;text-align:center;font:650 clamp(4.2rem,17cqi,12rem)/1 var(--font-display);letter-spacing:-.055em;white-space:nowrap}
+.c-tiny-rating-soft .row{position:absolute;left:50%;bottom:clamp(6.4rem,11cqi,7.2rem);translate:-50%;width:min(38rem,100% - 32px);height:104px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;justify-items:center;border-radius:99px}
+.c-tiny-rating-soft .row:has(:focus-visible){outline:3px solid currentColor;outline-offset:2px}
+.c-tiny-rating-soft .row span{position:relative;width:clamp(50px,11cqi,86px);aspect-ratio:1;transform:translateY(calc(var(--z,0)*-9px)) scale(calc(.8 + var(--z,0)*.34));will-change:transform}
+.c-tiny-rating-soft .row svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.c-tiny-rating-soft .empty{fill:oklch(from var(--accent) .25 .07 var(--h)/.13)}.c-tiny-rating-soft span svg:first-child{filter:drop-shadow(0 1.5px 0 rgb(255 255 255/.55))}
+.c-tiny-rating-soft .full path{clip-path:inset(0 calc(100% - var(--f,0)*100%) 0 0) view-box}.c-tiny-rating-soft .full{filter:drop-shadow(0 8px 9px oklch(from var(--accent) .4 .14 var(--h)/.42))}
+.c-tiny-rating-soft input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;touch-action:pan-y}
+.c-tiny-rating-soft .foot{position:absolute;inset:auto clamp(20px,3.6cqi,40px) clamp(18px,3cqi,30px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.c-tiny-rating-soft .foot button{flex:none;white-space:nowrap;min-height:52px;padding:0 26px;border:0;border-radius:min(var(--radius-control),99px);font:600 1.0625rem/1 var(--font-body);color:#fff;background:linear-gradient(rgb(255 255 255/.2),#0000 60%),oklch(from var(--accent) .27 .08 var(--h));box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 14px 22px -12px rgb(0 0 0/.6);cursor:pointer;transition:scale .35s var(--spring)}.c-tiny-rating-soft .foot button:active{scale:.96}
+@media (prefers-reduced-motion:reduce){.c-tiny-rating-soft .foot button{transition:none}}
+@media (forced-colors:active){.c-tiny-rating-soft .full{fill:Highlight;forced-color-adjust:none}}
+.c-tiny-rating-soft{height:auto;min-height:0}.c-tiny-rating-soft::before{content:"";display:block;height:34rem}@container (min-width:46rem){.c-tiny-rating-soft::before{height:clamp(41rem,66.7cqi,74rem)}}.c-tiny-rating-soft h3{font-size:clamp(1.75rem,3.8cqi,4rem);letter-spacing:-.045em}@container (min-width:46rem){.c-tiny-rating-soft output{font-size:clamp(8rem,21cqi,24rem)}.c-tiny-rating-soft .row{width:min(74cqi,72rem);height:clamp(110px,14cqi,240px);bottom:clamp(6.6rem,14cqi,16rem)}.c-tiny-rating-soft .row span{width:clamp(80px,12cqi,210px)}.c-tiny-rating-soft .foot{font-size:clamp(1.0625rem,1.7cqi,1.7rem)}}
+@container (max-width:45.99rem){.c-tiny-rating-soft output{font-size:clamp(3.8rem,22cqi,11rem)}}
+</style>
+<section class="c-tiny-rating-soft" aria-label="One question about last night"><h3>How did you sleep?</h3><output aria-hidden="true"></output>
+  <div class="row"><input type="range" min="1" max="10" step="1" value="7" aria-label="How did you sleep, in half stars"></div>
+  <div class="foot"><p role="status">Slide along the stars.</p><button type="button">Tell the house</button></div>
+</section>
+<script type="module" async>
+const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
+/* Word for each half star, then the field: hue, light, colour */
+const SAY = [['Not at all', 268, .62, .11], ['Badly', 278, .66, .11], ['Two hours', 296, .7, .11], ['So-so', 322, .75, .11], ['Not bad', 350, .8, .11], ['Fine', 10, .83, .11], ['Well', 34, .85, .12], ['Really well', 58, .87, .135], ['Like a log', 80, .89, .15], ['Till noon', 95, .91, .165]];
+const STAR = 'M50 7c3.500 0 5.500 2.500 7 5.500l9 18.500 20.500 3c7 1 9.500 8 4.500 13L76 61.500l3.500 20.500c1 7-5 11-11 8L50 80.500 31.500 90c-6 3-12-1-11-8L24 61.500 9 47c-5-5-2.500-12 4.500-13L34 31l9-18.500C44.500 9.500 46.500 7 50 7z'; let set = 0;
+for (const s of document.querySelectorAll('.c-tiny-rating-soft')) {
+  const $ = (q) => s.querySelector(q), r = $('input'), row = $('.row'), b = $('.foot button'), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, id = `tiny-rating-soft-${set++}`; let p = 7, v = 0, to = 7, up = 0, uv = 0, held = false, n = 0, sent = false;
+  row.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute;width:0"><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".82"/></linearGradient></svg>${`<span><svg viewBox="0 0 100 100" aria-hidden="true"><path class="empty" d="${STAR}"/></svg><svg viewBox="0 0 100 100" aria-hidden="true" class="full"><path fill="url(#${id})" d="${STAR}"/></svg></span>`.repeat(5)}`); const stars = [...row.querySelectorAll('span')];
+  const mix = (a, b, t) => a + (b - a) * t;
+  const draw = () => { stars.forEach((e, i) => { const c = i * 2 + 1.5; e.style.setProperty('--f', Math.max(0, Math.min(1, p / 2 - i)).toFixed(3)); e.style.setProperty('--z', (up * Math.exp(-(((p + .2 - c) / 2.1) ** 2))).toFixed(3)); }); const x = Math.max(1, Math.min(10, p)) - 1, i = Math.min(8, Math.floor(x)), a = SAY[i], z = SAY[i + 1], t = x - i; let h = z[1] - a[1]; if (h < -180) h += 360; s.style.setProperty('--h', (a[1] + h * t).toFixed(1)); s.style.setProperty('--l', mix(a[2], z[2], t).toFixed(3)); s.style.setProperty('--c', mix(a[3], z[3], t).toFixed(3)); };
+  const run = steps((dt) => { v += ((to - p) * 190 - v * 20) * dt; p += v * dt; const u = held ? 1 : .55; uv += ((u - up) * 170 - uv * 15) * dt; up += uv * dt; if (Math.abs(to - p) + Math.abs(v) + Math.abs(u - up) + Math.abs(uv) < .004) { p = to; up = u; v = uv = 0; return false; } return true; }, draw);
+  const read = () => { to = +r.value; const w = SAY[to - 1][0]; if (to !== n) { n = to; $('output').textContent = w; r.ariaValueText = `${to / 2} of 5, ${w}`; if (sent) { sent = false; b.hidden = false; say.textContent = 'Slide along the stars.'; } if (!calm && n) $('output').animate([{ transform: 'scale(.94)', opacity: .4, filter: 'blur(6px)' }, { transform: 'none', opacity: 1, filter: 'none' }], { duration: 260, easing: 'ease-out' }); } if (calm) { p = to; up = .55; draw(); } else run(); };
+  /* The stars are where they look, not where a slider thinks they are */
+  const point = (e) => { const b = row.getBoundingClientRect(); r.value = Math.max(1, Math.min(10, Math.ceil((e.clientX - b.left) / b.width * 10))); read(); };
+  r.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); r.focus({ preventScroll: true }); r.setPointerCapture(e.pointerId); held = true; point(e); }); r.addEventListener('pointermove', (e) => { if (held) point(e); }); for (const t of ['pointerup', 'pointercancel']) r.addEventListener(t, () => { held = false; if (!calm) run(); });
+  r.addEventListener('input', read); b.addEventListener('click', () => { sent = true; b.hidden = true; r.focus({ preventScroll: true }); say.textContent = `Told them: ${SAY[to - 1][0].toLowerCase()}, ${String(to / 2).replace('.5', '½').replace(/^0/, '')} of 5. Slide to change it.`; }); read(); p = to; up = .55; draw();
+}
+</script>

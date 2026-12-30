@@ -1,0 +1,82 @@
+<!--
+id: soc-save-to
+title: Save a picture into a folder
+use: pictures, recipes, places people want to find again under a name of their own
+not: one flat list of kept things; there a single heart is enough
+motion: the picture shrinks and drops behind the glass front of the folder, which tips open to let it in, 620ms; the next one comes up behind it
+keys: Tab to a folder, Enter saves; on the empty one Enter opens a field, Enter makes the folder, Escape leaves it
+picture: old botanical prints
+-->
+<style>
+.c-soc-save-to{container-type:inline-size;font-family:var(--font-body)}
+.c-soc-save-to .in{position:relative;box-sizing:border-box;display:grid;gap:clamp(22px,4cqi,48px);padding:clamp(18px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:radial-gradient(90% 80% at 24% 0,oklch(from var(--accent) .5 .09 150),#0000 75%),linear-gradient(oklch(from var(--accent) .34 .07 158),oklch(from var(--accent) .24 .05 165))}
+.c-soc-save-to .now{position:relative;z-index:2;display:grid;justify-items:center;gap:16px;align-content:center}
+.c-soc-save-to .pic{position:relative;width:min(100%,clamp(220px,40cqi,440px));aspect-ratio:640/800}
+.c-soc-save-to .pic span{position:absolute;inset:0;overflow:hidden;border-radius:clamp(20px,3cqi,30px);corner-shape:var(--corner);box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 5px rgb(0 0 0/.2),0 40px 60px -28px rgb(0 0 0/.75);transform-origin:50% 50%}
+.c-soc-save-to .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 26%;scale:1.13}
+.c-soc-save-to .pic .nx{scale:.92;translate:0 -4.5%;filter:brightness(.6)}
+.c-soc-save-to h2{margin:0;font:var(--display-weight) clamp(2.25rem,5.4cqi,3.75rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-soc-save-to .side{position:relative;z-index:1;display:grid;gap:clamp(18px,3cqi,30px);align-content:center;min-width:0}
+.c-soc-save-to .side.up{z-index:3}
+.c-soc-save-to .all{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2cqi,22px)}
+.c-soc-save-to button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* A folder: a dark back, what is in it standing up behind, and a front of glass. */
+.c-soc-save-to .f{position:relative;display:block;aspect-ratio:1.24;perspective:620px;transition:scale .4s var(--spring);min-width:0}
+.c-soc-save-to .f:active{scale:.97}
+.c-soc-save-to .back{position:absolute;inset:14% 0 0;border-radius:clamp(16px,2.4cqi,24px);corner-shape:var(--corner);background:linear-gradient(rgb(255 255 255/.16),rgb(255 255 255/.05));box-shadow:inset 0 .5px 0 rgb(255 255 255/.4),0 18px 34px -18px rgb(0 0 0/.7)}
+.c-soc-save-to .f img{position:absolute;left:12%;top:4%;width:60%;height:74%;object-fit:cover;object-position:50% 20%;border-radius:12px;box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 6px 14px -6px rgb(0 0 0/.6);transition:translate .45s var(--spring),rotate .45s var(--spring),scale .45s var(--spring)}
+.c-soc-save-to .f img:nth-last-of-type(1){translate:26% 0;rotate:4deg}.c-soc-save-to .f img:nth-last-of-type(2){translate:4% -3%;rotate:-5deg}.c-soc-save-to .f img:nth-last-of-type(3){translate:14% -7%;rotate:1deg;scale:.94}
+.c-soc-save-to .front{position:absolute;inset:46% 0 0;display:grid;align-content:end;padding:clamp(10px,1.6cqi,18px);border-radius:clamp(16px,2.4cqi,24px);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transform-origin:50% 100%;transition:transform .4s var(--spring);line-height:1.25}
+.c-soc-save-to .front b{font-weight:600;font-size:clamp(1rem,1.8cqi,1.1875rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.c-soc-save-to .front small{font-size:var(--text-1);font-weight:500;color:rgb(255 255 255/.86)}
+.c-soc-save-to .open .front{transform:rotateX(-34deg)}
+.c-soc-save-to .new{position:relative;aspect-ratio:1.24}
+.c-soc-save-to .new:nth-child(odd){grid-column:1/-1;aspect-ratio:auto;height:96px}.c-soc-save-to .new:nth-child(odd)>*{inset:0}.c-soc-save-to .new:nth-child(odd) form{grid-template-columns:1fr auto;align-items:center;align-content:center}.c-soc-save-to .new:nth-child(odd) form button{padding:0 20px}
+.c-soc-save-to .new>*{position:absolute;inset:14% 0 0;border-radius:clamp(16px,2.4cqi,24px);corner-shape:var(--corner)}
+.c-soc-save-to .new button{display:grid;place-content:center;justify-items:center;gap:8px;font-weight:600;background:rgb(0 0 0/.18);box-shadow:inset 0 1px 3px rgb(0 0 0/.4),inset 0 8px 16px -8px rgb(0 0 0/.4),0 1px 0 rgb(255 255 255/.12);transition:background-color .2s}
+.c-soc-save-to .new:nth-child(odd)>button{grid-auto-flow:column;align-items:center}
+.c-soc-save-to svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.c-soc-save-to form{display:grid;align-content:end;gap:8px;padding:clamp(10px,1.4cqi,16px);background:rgb(0 0 0/.24);box-shadow:inset 0 .5px 0 rgb(255 255 255/.3)}
+.c-soc-save-to input{all:unset;box-sizing:border-box;width:100%;min-width:0;min-height:44px;font-weight:600;font-size:clamp(1rem,1.8cqi,1.1875rem);border-bottom:1.500px solid rgb(255 255 255/.6);color:#fff}.c-soc-save-to input::placeholder{color:rgb(255 255 255/.7)}
+.c-soc-save-to form button{position:static;box-shadow:none;min-height:44px;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,rgb(255 255 255/.92));color:#000}
+.c-soc-save-to .foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;min-height:48px;font-weight:500}.c-soc-save-to p{margin:0}
+.c-soc-save-to .undo{min-height:48px;display:grid;place-items:center;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.500px}
+.c-soc-save-to [hidden]{display:none}
+.c-soc-save-to :focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:clamp(16px,2.4cqi,24px)}.c-soc-save-to input:focus-visible{outline:0;border-bottom-color:#fff;border-bottom-width:3px;border-radius:0}
+@container (min-width:40rem){.c-soc-save-to .in{grid-template-columns:minmax(0,.86fr) minmax(0,1fr);min-height:min(42rem,90vh)}}
+@container (max-width:39.99rem){.c-soc-save-to .pic{aspect-ratio:1/1.08}}
+@media (hover:hover){.c-soc-save-to .f:hover .front{transform:rotateX(-14deg)}.c-soc-save-to .f:hover img:last-of-type{translate:26% -6%}.c-soc-save-to .new button:hover{background-color:rgb(0 0 0/.3)}}
+@media (forced-colors:active){.c-soc-save-to :is(.front,.new button){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-soc-save-to *{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-soc-save-to{overflow-wrap:break-word}.c-soc-save-to :where(*){min-width:0}.c-soc-save-to :is(button,a,td,th,label,li){overflow-wrap:anywhere}
+</style>
+<section class="c-soc-save-to" aria-labelledby="soc-save-to-h"><div class="in">
+  <div class="now"><div class="pic"></div></div>
+  <div class="side"><h2 id="soc-save-to-h">Where does this one go?</h2>
+    <div class="all"><div class="new"><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New folder</button><form hidden><input aria-label="Name of the new folder" placeholder="Its name" maxlength="22" autocomplete="off"><button type="submit">Make it</button></form></div></div>
+    <div class="foot"><p role="status">Press a folder.</p><button class="undo" type="button" hidden>Take it out</button></div></div>
+</div></section>
+<script type="module" async>
+const PRINTS = [['pictures/plate-14.webp', 'A pink silk flower with two hummingbirds, an old print'], ['pictures/plate-9.webp', 'Blue passion-flower, an old print'], ['pictures/plate-6.webp', 'Turban lily, plate 7'], ['pictures/plate-7.webp', 'Plums, print of 1806'], ['pictures/plate-3.webp', 'A group of auriculas, print of 1803'], ['pictures/plate-10.webp', 'White Cape Coast lily, print of 1806']];
+const START = [['Kitchen wall', ['pictures/plate-11.webp', 'pictures/plate-13.webp', 'pictures/plate-4.webp']], ['For the cabin', ['pictures/plate-5.webp']], ['Birthday cards', ['pictures/plate-8.webp', 'pictures/plate-2.webp']]];
+for (const s of document.querySelectorAll('.c-soc-save-to')) {
+  const $ = (q) => s.querySelector(q), pic = $('.pic'), side = $('.side'), all = $('.all'), nw = $('.new'), form = $('form'), field = $('input'), say = $('[role=status]'), undo = $('.undo'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 0, last = null, busy = false, going = null, wish = null;
+  const safe = (t) => t.replace(/[<>&"]/g, (c) => `&#${c.charCodeAt()};`), print = (n) => PRINTS[(at + n) % PRINTS.length];
+  const show = () => { pic.innerHTML = `<span class="nx"><img src="${print(1)[0]}" alt=""></span><span class="cur"><img src="${print(0)[0]}" alt="${print(0)[1]}"></span>`; };
+  const cover = (f) => { const l = f.has.slice(-3), n = f.has.length; f.e.querySelectorAll('img').forEach((x) => x.remove()); f.e.querySelector('.back').insertAdjacentHTML('afterend', l.map((x) => `<img src="${x}" alt="">`).join('')); f.e.querySelector('small').textContent = n ? `${n} picture${n === 1 ? '' : 's'}` : 'Empty'; f.e.ariaLabel = `Save to ${f.name}, ${n ? n : 'no'} picture${n === 1 ? '' : 's'} in it`; };
+  const folder = (name, has) => { const e = document.createElement('button'), f = { e, name, has }; e.type = 'button'; e.className = 'f'; e.innerHTML = `<span class="back"></span><span class="front"><b>${safe(name)}</b><small></small></span>`; e.onclick = () => save(f); nw.before(e); cover(f); return f; };
+  /* Another folder pressed during the flight gets the next picture; the same one twice is a slip. */
+  const save = async (f) => {
+    if (busy) { if (f !== going) wish = f; return; } busy = true; going = f; const cur = pic.querySelector('.cur'), src = print(0)[0], name = print(0)[1]; undo.hidden = true;
+    if (!calm.matches) { f.e.classList.add('open'); const a = cur.getBoundingClientRect(), b = f.e.getBoundingClientRect(), z = b.width * .6 / a.width, x = b.left + b.width * .56 - a.left - a.width / 2, y = b.top + b.height * .4 - a.top - a.height / 2;
+      pic.querySelector('.nx').animate([{ scale: .92, translate: '0 -4.5%', filter: 'brightness(.6)' }, { scale: 1, translate: '0 0', filter: 'brightness(1)' }], { duration: 460, delay: 120, fill: 'both', easing: 'cubic-bezier(.2,.8,.2,1)' });
+      await cur.animate([{ transform: 'none' }, { transform: `translate(${x}px,${y - b.height * .62}px) scale(${z * 1.06}) rotate(3deg)`, offset: .66, easing: 'cubic-bezier(.5,0,.8,.6)' }, { transform: `translate(${x}px,${y}px) scale(${z}) rotate(4deg)` }], { duration: 620, easing: 'cubic-bezier(.4,0,.2,1)' }).finished; f.e.classList.remove('open'); }
+    f.has.push(src); cover(f); last = f; at++; show(); busy = false; undo.hidden = false; say.textContent = `${name.split(',')[0]} is in ${f.name}.`; const w = wish; wish = null; if (w) save(w);
+  };
+  undo.onclick = () => { if (!last) return; last.has.pop(); cover(last); at = (at - 1 + PRINTS.length) % PRINTS.length; show(); if (!calm.matches) pic.querySelector('.cur').animate([{ opacity: 0, scale: .8, translate: '30% 0' }, { opacity: 1, scale: 1, translate: '0 0' }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1)' }); say.textContent = `Out of ${last.name} again.`; undo.hidden = true; last.e.focus({ preventScroll: true }); last = null; };
+  const edit = (on) => { form.hidden = !on; nw.firstElementChild.hidden = on; if (on) { field.value = ''; field.focus({ preventScroll: true }); say.textContent = 'Give it a name.'; } else nw.firstElementChild.focus({ preventScroll: true }); };
+  nw.firstElementChild.onclick = () => edit(true); field.onkeydown = (e) => { if (e.key === 'Escape') { edit(false); say.textContent = 'No new folder.'; } };
+  form.onsubmit = (e) => { e.preventDefault(); const name = field.value.trim(); if (!name) { say.textContent = 'It needs a name first.'; field.focus(); return; } const f = folder(name, []); form.hidden = true; nw.firstElementChild.hidden = false; f.e.focus({ preventScroll: true }); if (!calm.matches) f.e.animate([{ scale: .8, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,1.3,.4,1)' }); save(f); };
+  START.forEach(([n, h]) => folder(n, [...h])); show();
+}
+</script>

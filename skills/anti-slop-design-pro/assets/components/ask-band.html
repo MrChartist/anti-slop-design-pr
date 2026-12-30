@@ -1,0 +1,57 @@
+<!--
+id: ask-band
+title: One sentence and one button, right across
+use: the turn in a page where there is one thing left to say and one thing to do; over a picture or, with the class light, over the page’s own light
+not: twice on one page, or with a second button beside the first; then it is a menu
+motion: the picture drifts 6% as the page passes, driven by the scroll; the sentence changes by rising 10px in 260ms when the button has done its work
+keys: one button; Enter or Space does it, and once more takes it back
+picture: your own, wide, with a quiet side for the words
+-->
+<style>
+.c-ask-band{container-type:inline-size;font-family:var(--font-body)}
+.c-ask-band+.c-ask-band{margin-top:var(--space-4)}
+.c-ask-band .in{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;gap:clamp(20px,3cqi,32px);min-height:clamp(22rem,32cqi,34rem);padding:clamp(24px,3.4cqi,60px) clamp(24px,4cqi,64px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-ask-band .bg{position:absolute;inset:-7% 0;z-index:-2;width:100%;height:114%;object-fit:cover;object-position:60% 62%}
+.c-ask-band .in::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 10%,rgb(4 2 20/.2) 44%,rgb(4 2 20/.66)),linear-gradient(90deg,rgb(4 2 20/.62),#0000 66%)}
+.c-ask-band h2{margin:0;font:var(--display-weight) clamp(2.3rem,6.2cqi,6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:15ch;min-height:2em;align-content:end;text-shadow:0 2px 34px rgb(0 0 0/.35)}
+.c-ask-band .do{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.c-ask-band .go{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:linear-gradient(#fff,rgb(255 255 255/.9));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5)}
+.c-ask-band .go:active{scale:.965;box-shadow:inset 0 3px 7px rgb(0 0 0/.24)}.c-ask-band .go:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px rgb(0 0 0/.55)}
+.c-ask-band .go{min-width:12.4em;min-height:58px;font-size:1.0625rem;font-variant-numeric:tabular-nums}
+.c-ask-band .do p{margin:0;font-weight:500;font-size:1.125rem;text-shadow:0 1px 12px rgb(0 0 0/.5)}
+.c-ask-band .new{animation:c-ask-band-in .26s var(--ease-out)}
+@keyframes c-ask-band-in{from{translate:0 10px;opacity:0}}
+/* Over light: the page’s own surface, lit from above, and the thing itself standing in it. */
+.c-ask-band.light .in{color:var(--ink);background:radial-gradient(70% 90% at 76% -10%,oklch(from var(--surface) min(1,calc(l + .05)) c h),#0000 70%),linear-gradient(color-mix(in oklab,var(--surface),var(--ink) 4%) 58%,color-mix(in oklab,var(--surface),var(--ink) 11%) 72%,color-mix(in oklab,var(--surface),var(--ink) 4%))}
+.c-ask-band.light .in::before{background:none}
+.c-ask-band.light :is(h2,.do p){text-shadow:none}
+.c-ask-band.light .bg{inset:auto clamp(-2rem,6cqi,6rem) 7% auto;width:auto;height:86%;object-fit:contain;filter:drop-shadow(0 6px 5px rgb(0 0 0/.3)) drop-shadow(0 34px 26px rgb(0 0 0/.26))}
+.c-ask-band.light .go{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}.c-ask-band.light .go:active{box-shadow:var(--dim-down)}.c-ask-band.light .go:focus-visible{outline-color:var(--ink);box-shadow:var(--shine-edge)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.c-ask-band:not(.light) .bg{animation:c-ask-band-by linear both;animation-timeline:view()}@keyframes c-ask-band-by{from{translate:0 -6%}to{translate:0 6%}}}}
+@container (max-width:36rem){.c-ask-band.light .in{min-height:34rem}.c-ask-band.light .bg{height:54%;top:4%;right:4%}.c-ask-band .go{width:100%}}
+@media (prefers-reduced-motion:reduce){.c-ask-band :is(.go,.new){transition:none;animation:none}}
+</style>
+<section class="c-ask-band" data-hold="600" data-then="Both are yours for the next ten minutes." data-back="Let them go"><div class="in">
+  <img class="bg" src="pictures/place-19.webp" alt="A rocky shore under a violet sky, mountains across the water">
+  <h2>The last boat goes at six. Two seats are free.</h2>
+  <div class="do"><button class="go" type="button">Hold them for me</button><p role="status">Free to hold, €9 each on board.</p></div>
+</div></section>
+<section class="c-ask-band light" data-then="Then it stays where it is. We send the bill." data-back="No, fetch it on Friday"><div class="in">
+  <img class="bg" src="pictures/thing-7.webp" alt="A buttoned green armchair with a gilded frame, made around 1860">
+  <h2>You have sat in it for thirty days.</h2>
+  <div class="do"><button class="go" type="button">Keep the chair</button><p role="status">Otherwise we fetch it on Friday, free.</p></div>
+</div></section>
+<script type="module" async>
+// data-hold is how long it is kept, in seconds; leave it out where nothing runs out.
+for (const s of document.querySelectorAll('.c-ask-band')) {
+  const h = s.querySelector('h2'), go = s.querySelector('.go'), say = s.querySelector('[role=status]'), was = [h, go, say].map((e) => e.textContent), hold = +s.dataset.hold || 0; let on = false, end = 0, tick;
+  const put = (e, t) => { e.textContent = t; e.classList.remove('new'); void e.offsetWidth; e.classList.add('new'); };
+  const left = () => { const n = Math.max(0, Math.ceil((end - Date.now()) / 1000)); if (!n) { set(false); say.textContent = 'The ten minutes are over. They are free again.'; return; } say.querySelector('b').textContent = `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`; };
+  const set = (v) => {
+    on = v; clearInterval(tick); put(h, v ? s.dataset.then : was[0]); go.textContent = v ? s.dataset.back : was[1]; say.textContent = v ? '' : was[2];
+    if (v && hold) { end = Date.now() + hold * 1000; say.innerHTML = 'Kept until the clock runs out: <b aria-hidden="true"></b>'; left(); tick = setInterval(left, 1000); } else if (v) say.textContent = 'Kept. You can still change your mind today.';
+    s.dispatchEvent(new CustomEvent('answer', { bubbles: true, detail: v }));
+  };
+  go.onclick = () => set(!on);
+}
+</script>

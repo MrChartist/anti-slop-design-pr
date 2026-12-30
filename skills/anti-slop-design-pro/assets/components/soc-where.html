@@ -1,0 +1,87 @@
+<!--
+id: soc-where
+title: Share where I am, for a while
+use: letting one or two people follow you until you get there
+not: anything that watches people who did not start it themselves; there is always an end and a way to stop
+motion: the ring round the dot runs down in real time and can be turned by hand; the map slides under the dot at walking pace; stopping closes the ring in 420ms
+keys: Tab to the ring, arrows change it by a minute, Page Up and Down by ten; three choices are radio buttons; Enter stops
+-->
+<style>
+.c-soc-where{container-type:inline-size;font-family:var(--font-body)}
+.c-soc-where .in{--hot-x:oklch(from var(--accent) .8 .155 62);--sea:oklch(from var(--accent) .25 .06 262);--land:oklch(from var(--accent) .35 .055 268);position:relative;isolation:isolate;overflow:hidden;height:clamp(42rem,66cqi,45rem);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:var(--land)}
+.c-soc-where .map{position:absolute;inset:0;width:100%;height:100%;z-index:-1;transition:filter .5s}.c-soc-where .off .map{filter:saturate(.35) brightness(.78)}
+.c-soc-where .sea{fill:var(--sea)}.c-soc-where .riv{fill:none;stroke:var(--sea);stroke-width:74;stroke-linecap:round}
+.c-soc-where .bank{fill:none;stroke:oklch(from var(--accent) .4 .055 262);stroke-width:86;stroke-linecap:round}
+.c-soc-where .park{fill:oklch(from var(--accent) .43 .07 165)}.c-soc-where .tree{fill:oklch(from var(--accent) .5 .08 160)}
+.c-soc-where .b{fill:oklch(from var(--accent) .43 .05 272);stroke:oklch(from var(--accent) .5 .05 272);stroke-width:1}
+.c-soc-where .r1{fill:none;stroke:oklch(from var(--accent) .56 .05 266);stroke-width:9;stroke-linecap:round}.c-soc-where .r2{fill:none;stroke:oklch(from var(--accent) .7 .06 262);stroke-width:18;stroke-linecap:round}
+.c-soc-where .map text{fill:oklch(from var(--accent) .94 .02 262);font:600 17px var(--font-body);paint-order:stroke;stroke:oklch(from var(--accent) .3 .055 268);stroke-width:4px;stroke-linejoin:round}
+.c-soc-where .trail{fill:none;stroke:var(--hot-x);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.75;transition:opacity .4s}.c-soc-where .off .trail{opacity:0}
+.c-soc-where .me{position:absolute;left:var(--cx);top:var(--cy);width:0;height:0}
+.c-soc-where .dot,.c-soc-where .pulse{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%}
+.c-soc-where .dot{background:radial-gradient(circle at 40% 26%,rgb(255 255 255/.8),#0000 44%),var(--hot-x);box-shadow:0 0 0 5px #fff,0 6px 16px rgb(0 0 0/.55);transition:background .3s,scale .4s var(--spring)}
+.c-soc-where .off .dot{background:oklch(from var(--accent) .6 .02 266);scale:.72}
+.c-soc-where .pulse{background:var(--hot-x);animation:c-soc-where-p 2.6s var(--ease-out) infinite}.c-soc-where .off .pulse{display:none}
+@keyframes c-soc-where-p{0%{scale:1;opacity:.55}100%{scale:4.6;opacity:0}}
+.c-soc-where .ring{position:absolute;left:-104px;top:-104px;width:208px;height:208px;overflow:visible;rotate:-90deg;transition:scale .42s var(--spring),opacity .3s;pointer-events:none}.c-soc-where .off .ring{scale:.4;opacity:0}
+.c-soc-where .ring circle{fill:none;stroke-width:13}.c-soc-where .ring .bed{stroke:rgb(0 0 0/.34);stroke-width:17}.c-soc-where .ring .arc{stroke:var(--hot-x);stroke-linecap:round;stroke-dasharray:var(--p) 1;transition:stroke-dasharray .4s var(--ease-out)}.c-soc-where .held .arc{transition:none}
+.c-soc-where .grip{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px;border-radius:50%;cursor:grab;touch-action:none;transform:rotate(calc(var(--p)*360deg)) translateY(-92px);transition:transform .4s var(--ease-out),opacity .2s;-webkit-tap-highlight-color:transparent;outline:0}
+.c-soc-where .held .grip{transition:none;cursor:grabbing}.c-soc-where :is(.off,.ever) .grip{opacity:0;visibility:hidden}
+.c-soc-where .grip::before{content:"";position:absolute;inset:11px;border-radius:50%;background:linear-gradient(#fff,oklch(from var(--accent) .9 .02 266));box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 4px 10px rgb(0 0 0/.5);transition:scale .3s var(--spring)}.c-soc-where .held .grip::before{scale:1.25}
+.c-soc-where .grip:focus-visible::before{outline:3px solid #fff;outline-offset:4px}
+.c-soc-where .sheet{position:absolute;right:clamp(12px,3cqi,32px);bottom:clamp(12px,3cqi,32px);width:min(25rem,calc(100% - 24px));box-sizing:border-box;display:grid;gap:16px;padding:clamp(18px,2.4cqi,26px);border-radius:min(var(--r-l),56px);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:blur(20px) saturate(1.7) brightness(.72);backdrop-filter:blur(20px) saturate(1.7) brightness(.72)}
+.c-soc-where h2{margin:0;font:var(--display-weight) clamp(3.25rem,8cqi,4.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums;white-space:nowrap}.c-soc-where h2.words{font-size:clamp(2rem,4.6cqi,2.625rem);line-height:1.08;white-space:normal;min-height:1.9em;display:grid;align-content:center}
+.c-soc-where .sheet p{margin:0;font-weight:500;line-height:1.45;text-wrap:pretty}
+.c-soc-where fieldset{position:relative;display:grid;grid-template-columns:1fr 1fr 1.25fr;margin:0;padding:4px;border:0;min-width:0;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.28);box-shadow:inset 0 1px 3px rgb(0 0 0/.45),0 .5px 0 rgb(255 255 255/.2)}
+.c-soc-where legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-soc-where label{position:relative;display:grid;place-items:center;min-height:48px;padding:0 4px;text-align:center;line-height:1.15;font-weight:600;font-size:.9375rem;border-radius:min(var(--radius-control),99px);cursor:pointer;transition:background-color .2s}
+.c-soc-where label:has(:checked){background:rgb(255 255 255/.26);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.4),inset 0 1px 1px rgb(255 255 255/.5),0 4px 10px -4px rgb(0 0 0/.4)}
+.c-soc-where input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.c-soc-where .go{all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:58px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;cursor:pointer;background:linear-gradient(#fff,rgb(255 255 255/.92));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring);-webkit-tap-highlight-color:transparent;touch-action:manipulation}.c-soc-where .go:active{scale:.965}
+.c-soc-where :is(.go:focus-visible,label:has(:focus-visible)){outline:3px solid #fff;outline-offset:3px}
+.c-soc-where .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (forced-colors:active){.c-soc-where :is(.sheet,.go,label,.grip::before){border:1px solid ButtonText}.c-soc-where label:has(:checked){background:Highlight;forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-soc-where *{transition:none!important;animation:none!important}.c-soc-where .pulse{scale:2;opacity:.3}}
+</style>
+<section class="c-soc-where" aria-labelledby="soc-where-h"><div class="in">
+  <svg class="map" role="img" aria-label="A drawn map of a small harbour town, with you in the middle"><g class="w"></g></svg>
+  <div class="me"><i class="pulse"></i><svg class="ring" viewBox="-104 -104 208 208" aria-hidden="true"><circle class="bed" r="92"/><circle class="arc" r="92" pathLength="1"/></svg><i class="dot"></i><div class="grip" role="slider" tabindex="0" aria-label="Minutes left" aria-valuemin="1" aria-valuemax="60"></div></div>
+  <div class="sheet"><h2 id="soc-where-h"></h2><p class="who"></p>
+    <fieldset><legend>For how long</legend><label><input type="radio" name="soc-where" value="15">15 min</label><label><input type="radio" name="soc-where" value="60" checked>1 hour</label><label><input type="radio" name="soc-where" value="0">Until I stop</label></fieldset>
+    <button class="go" type="button"></button></div>
+  <p class="sr" role="status"></p>
+</div></section>
+<script type="module" async>
+/* The town: a turned grid of streets, houses inside every block, a river, a sea, a park. The same every time. */
+const TOWN = (() => {
+  let z = 41; const R = () => (z = (z * 16807) % 2147483647) / 2147483647, X = 168, Y = 118, inRiv = (x, y) => { const c = 250 + 90 * Math.sin(y / 330) ; return Math.abs(x - c) < 74; }, sea = (y) => y > 640; let b = '', r = '', t = '';
+  for (let i = -9; i < 11; i++) for (let j = -9; j < 7; j++) { const x = i * X, y = j * Y; if (sea(y + Y)) continue; if (i >= -3 && i < -1 && j >= -2 && j < 0) continue; let q = x + 12; while (q < x + X - 26) { const w = Math.min(26 + R() * 40, x + X - 12 - q), n = R() > .35 ? 2 : 1; for (let k = 0; k < n; k++) { const h = (Y - 24 - (n - 1) * 8) / n, d = R() * 12; if (!inRiv(q + w / 2, y + Y / 2) && !inRiv(q, y + Y / 2) && !inRiv(q + w, y + Y / 2) && R() > .07) b += `<rect class="b" x="${q.toFixed(0)}" y="${(y + 12 + k * (h + 8) + (k ? d : 0)).toFixed(0)}" width="${(w - 5).toFixed(0)}" height="${(h - d).toFixed(0)}" rx="4"/>`; } q += w + 3; } }
+  for (let i = -9; i <= 11; i++) r += `<path class="${i === 0 || i === -6 || i === 5 ? 'r2' : 'r1'}" d="M${i * X} ${-9 * Y}V628"/>`; for (let j = -9; j <= 5; j++) if (j % 2 === 0 || j === 5) r += `<path class="${j === 2 || j === -6 ? 'r2' : 'r1'}" d="M${-9 * X} ${j * Y}H${11 * X}"/>`; else r += `<path class="r1" d="M${-9 * X} ${j * Y}H150M360 ${j * Y}H${11 * X}"/>`;
+  const px = -3 * X + 12, py = -2 * Y + 12; for (let k = 0; k < 26; k++) t += `<circle class="tree" cx="${(px + 14 + R() * 284).toFixed(0)}" cy="${(py + 14 + R() * 184).toFixed(0)}" r="${(6 + R() * 8).toFixed(0)}"/>`;
+  let rv = 'M'; for (let y = -1100; y <= 700; y += 40) rv += `${y > -1100 ? 'L' : ''}${(250 + 90 * Math.sin(y / 330)).toFixed(0)} ${y}`;
+  return `<g transform="rotate(-17)">${b}<path class="bank" d="${rv}"/><path class="riv" d="${rv}"/>${r}<rect class="park" x="${px}" y="${py}" width="312" height="212" rx="22"/>${t}<rect class="sea" x="-1600" y="640" width="3600" height="900"/><path class="trail"/><text x="16" y="242">Mill Lane</text><text x="-392" y="-132">The Green</text><text x="-300" y="6">Rope Walk</text><text x="410" y="242">Quay Street</text><text x="-620" y="622">Harbour front</text><text transform="translate(-164 -96) rotate(90)">Chapel Hill</text><text transform="translate(214 150) rotate(83)">River Anse</text></g>`;
+})(), WALK = [[-168, 60], [-168, 236], [0, 236], [0, 0], [-336, 0], [-336, 236], [-168, 236], [-168, 60]];
+for (const s of document.querySelectorAll('.c-soc-where')) {
+  const $ = (q) => s.querySelector(q), inn = $('.in'), w = $('.w'), grip = $('.grip'), h = $('h2'), who = $('.who'), go = $('.go'), say = $('[role=status]'), radios = [...s.querySelectorAll('input')], calm = matchMedia('(prefers-reduced-motion:reduce)'); w.innerHTML = TOWN; const trail = $('.trail'), clock = (d) => new Date(d).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  let on = true, ends = Date.now() + 47 * 6e4 - 1200, turning = false, gone = 60, was = 0, seen = false, cx = 0, cy = 0; const legs = WALK.slice(1).map((p, i) => Math.hypot(p[0] - WALK[i][0], p[1] - WALK[i][1])), whole = legs.reduce((a, b) => a + b, 0);
+  const spot = (d) => { d = ((d % whole) + whole) % whole; for (let i = 0; i < legs.length; i++) { if (d <= legs[i]) { const k = d / legs[i]; return [WALK[i][0] + (WALK[i + 1][0] - WALK[i][0]) * k, WALK[i][1] + (WALK[i + 1][1] - WALK[i][1]) * k, i]; } d -= legs[i]; } return [...WALK[0], 0]; };
+  const move = () => { const [x, y, i] = spot(gone), a = -17 * Math.PI / 180, X = x * Math.cos(a) - y * Math.sin(a), Y = x * Math.sin(a) + y * Math.cos(a); w.setAttribute('transform', `translate(${(cx - X).toFixed(2)} ${(cy - Y).toFixed(2)})`); let d = 0, pts = [[x, y]]; const back = Math.max(0, gone - 230); for (let e = gone; e > back; e -= 6) pts.push(spot(e)); pts.push(spot(back)); trail.setAttribute('d', `M${pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L')}`); return i; };
+  const room = () => { const W = inn.clientWidth, H = inn.clientHeight, S = $('.sheet'); cx = W >= 720 ? (W - S.offsetWidth - 30) / 2 : W / 2; cy = W >= 720 ? H / 2 : (H - S.offsetHeight - 12) / 2 + 4; inn.style.setProperty('--cx', `${cx}px`); inn.style.setProperty('--cy', `${cy}px`); move(); };
+  const left = () => Math.max(0, ends - Date.now()), ever = () => ends === Infinity;
+  const draw = () => {
+    if (on && !ever() && !left()) { stop('The hour is over. Nobody can see you now.'); return; } const m = left() / 6e4; inn.classList.toggle('off', !on); inn.classList.toggle('ever', ever()); const p = ever() ? 1 : Math.min(1, m / 60); inn.style.setProperty('--p', p.toFixed(4)); h.classList.toggle('words', !on || ever());
+    const sec = Math.ceil(left() / 1000), t = !on ? 'Nobody can see where you are' : ever() ? 'As long as you like' : m >= 59.99 ? '60:00' : `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; if (h.textContent !== t) h.textContent = t; const l = !on ? 'They see it again only when you say so.' : ever() ? 'Runa and Otto see you until you stop.' : `Runa and Otto see you until ${clock(ends)}.`; if (who.textContent !== l) who.textContent = l; const g = on ? 'Stop now' : 'Share where I am'; if (go.textContent !== g) go.textContent = g;
+    if (!ever()) { grip.ariaValueNow = Math.max(1, Math.round(m)); grip.setAttribute('aria-valuetext', `${Math.max(1, Math.round(m))} minutes, until ${clock(ends)}`); }
+  };
+  const set = (min) => { ends = min ? Date.now() + min * 6e4 : Infinity; radios.forEach((r) => { r.checked = +r.value === (min || 0) && (min === 15 || min === 60 || !min); }); draw(); };
+  const stop = (text) => { on = false; draw(); say.textContent = text; };
+  go.onclick = () => { if (on) stop('Stopped. Nobody can see you now.'); else { on = true; set(+(radios.find((r) => r.checked)?.value ?? 60)); say.textContent = ever() ? 'Shared until you stop.' : `Shared until ${clock(ends)}.`; } };
+  radios.forEach((r) => { r.onchange = () => { if (on) { set(+r.value); say.textContent = ever() ? 'Shared until you stop.' : `Shared until ${clock(ends)}.`; } }; });
+  grip.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); grip.focus({ preventScroll: true }); grip.setPointerCapture(e.pointerId); turning = left() / 6e4; inn.classList.add('held'); };
+  grip.onpointermove = (e) => { if (turning === false) return; const r = $('.me').getBoundingClientRect(); let a = Math.atan2(e.clientX - r.left, r.top - e.clientY) / Math.PI * 30; if (a < 0) a += 60; if (turning > 45 && a < 20) a = 60; else if (turning < 15 && a > 40) a = 1; turning = Math.max(1, Math.min(60, a)); set(Math.round(turning)); };
+  grip.onpointerup = grip.onpointercancel = () => { if (turning === false) return; turning = false; inn.classList.remove('held'); say.textContent = `Until ${clock(ends)}.`; };
+  grip.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key], n = e.key === 'Home' ? 1 : e.key === 'End' ? 60 : d ? Math.max(1, Math.min(60, Math.round(left() / 6e4) + d)) : 0; if (n) { e.preventDefault(); set(n); } };
+  const loop = (now) => { if (!seen) return; const dt = Math.min(.2, (now - was) / 1000 || 0); was = now; if (on && !calm.matches) { gone += dt * 7; move(); } requestAnimationFrame(loop); };
+  new ResizeObserver(room).observe(inn); setInterval(() => { if (seen && turning === false) draw(); }, 500); new IntersectionObserver(([e]) => { const v = e.isIntersecting; if (v && !seen) { seen = true; was = performance.now(); requestAnimationFrame(loop); } seen = v; }).observe(s); draw(); radios.forEach((r) => { r.checked = r.value === '60'; }); room(); document.fonts?.ready.then(room);
+}
+</script>

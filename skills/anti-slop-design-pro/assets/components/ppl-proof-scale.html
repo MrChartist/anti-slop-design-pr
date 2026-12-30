@@ -1,0 +1,58 @@
+<!--
+id: ppl-proof-scale
+title: A claim that only fills with ink as far as you can prove it
+use: a page that makes promises, when each promise has papers behind it that people can open
+not: ratings, or claims without a source; those show themselves up here
+motion: every proof laid under the claim fills more of its words, one after the other, 60ms apart. At once for reduced motion
+keys: arrows choose the claim; Tab to a proof, Enter lays it down or takes it away
+picture: headphones on white, large; the product and its papers are examples
+-->
+<style>
+.c-ppl-proof-scale{container-type:inline-size;--k:#101215;color:var(--k);font:500 1.0625rem/1.4 var(--font-body)}
+.c-ppl-proof-scale *{box-sizing:border-box}
+.c-ppl-proof-scale .in{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:space-between;gap:clamp(24px,3.4cqi,56px);min-height:min(66.7cqi,64rem);padding:clamp(24px,4.6cqi,76px);border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(#fff 62%,oklch(from var(--accent) .945 min(c,.014) h))}
+/* The photograph stands on white, so its ground falls away. */
+.c-ppl-proof-scale .pic{position:absolute;z-index:-1;right:0;top:0;height:100%;width:52%;overflow:hidden;mix-blend-mode:multiply}
+.c-ppl-proof-scale .pic img{position:absolute;left:50%;top:50%;width:116cqi;max-width:none;translate:-48.9% -47%}
+.c-ppl-proof-scale .say{display:grid;gap:clamp(18px,2.6cqi,40px);max-width:58cqi;align-content:start}
+.c-ppl-proof-scale h2{margin:0;min-height:2.9em;font:var(--display-weight) clamp(2.9rem,7.8cqi,8.6rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ppl-proof-scale h2 span{color:color-mix(in oklab,var(--k) 47%,#fff);transition:color .35s calc(var(--i)*60ms)}.c-ppl-proof-scale h2 .on{color:var(--k)}
+.c-ppl-proof-scale .st{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0;font-size:clamp(1.125rem,1.85cqi,1.7rem);line-height:1.35;font-weight:600;min-height:4.1em;max-width:min(31em,46cqi)}@container (max-width:44rem){.c-ppl-proof-scale .st{max-width:none}}
+.c-ppl-proof-scale .bar{display:flex;gap:4px;flex:none}.c-ppl-proof-scale .bar i{width:clamp(16px,2.2cqi,32px);height:14px;border-radius:5px;background:oklch(from var(--accent) .9 min(c,.02) h);box-shadow:inset 0 1px 2px rgb(0 0 0/.2);transition:background-color .3s}.c-ppl-proof-scale .bar .on{background:var(--k);box-shadow:none}.c-ppl-proof-scale .ok .bar .on{background:oklch(.55 .15 150)}
+.c-ppl-proof-scale .lay{display:flex;flex-wrap:wrap;gap:10px;min-height:76px;max-width:60cqi}
+.c-ppl-proof-scale button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 14px;min-height:76px;padding:12px 26px 12px 16px;border-radius:26px;corner-shape:var(--corner);background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.1),0 14px 30px -14px rgb(0 0 0/.34);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .2s,color .2s,scale .35s var(--spring)}
+.c-ppl-proof-scale button:active{scale:.97}.c-ppl-proof-scale button:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.c-ppl-proof-scale button b{display:block;font-size:1.125rem;font-weight:650;letter-spacing:-.01em;line-height:1.25}.c-ppl-proof-scale button small{font-size:1rem;font-weight:500;color:#50545c}
+.c-ppl-proof-scale button svg{width:34px;height:34px;padding:7px;border-radius:50%;background:#eceef1;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.c-ppl-proof-scale button .y,.c-ppl-proof-scale [aria-pressed=true] .n{display:none}.c-ppl-proof-scale [aria-pressed=true] .y{display:block}
+.c-ppl-proof-scale [aria-pressed=true]{background:var(--k);color:#fff}.c-ppl-proof-scale [aria-pressed=true] small{color:#c9ccd2}.c-ppl-proof-scale [aria-pressed=true] svg{background:rgb(255 255 255/.18)}
+.c-ppl-proof-scale .none{margin:0;align-self:center;font-size:1.125rem;font-weight:600}
+.c-ppl-proof-scale fieldset{all:unset;display:flex;flex-wrap:wrap;gap:2px;justify-self:start;padding:5px;border-radius:30px;background:oklch(from var(--accent) .92 min(c,.014) h/.85);box-shadow:inset 0 1px 3px rgb(0 0 0/.14)}
+.c-ppl-proof-scale label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:99px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-ppl-proof-scale label input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.c-ppl-proof-scale label:has(:checked){background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.14),0 6px 14px -6px rgb(0 0 0/.3)}.c-ppl-proof-scale label:has(:focus-visible){outline:3px solid var(--k);outline-offset:1px}
+.c-ppl-proof-scale .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container (max-width:44rem){.c-ppl-proof-scale .in{align-content:start;gap:20px;padding:26px 20px}.c-ppl-proof-scale .pic{position:relative;order:-1;width:auto;height:16rem;margin:-6px -20px -8px}.c-ppl-proof-scale .pic img{width:36rem;translate:-48.9% -45%}.c-ppl-proof-scale :is(.say,.lay){max-width:none}.c-ppl-proof-scale h2{min-height:1.95em}.c-ppl-proof-scale .st{min-height:4.2em;align-content:start}.c-ppl-proof-scale .lay{min-height:10.2rem;align-content:start}.c-ppl-proof-scale button{flex:1 1 100%}.c-ppl-proof-scale fieldset{display:grid;grid-template-columns:1fr 1fr;justify-self:stretch}}
+@media (forced-colors:active){.c-ppl-proof-scale .bar .on{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-ppl-proof-scale *{transition:none!important}}
+</style>
+<section class="c-ppl-proof-scale" aria-label="What we claim, and what we can show"><div class="in">
+  <div class="pic"><img src="pictures/made-1.webp" alt="Black headphones, standing upright" draggable="false"></div>
+  <div class="say"><h2></h2><p class="st" role="status"></p></div>
+  <div class="lay" role="group" aria-label="What can be shown for it"></div>
+  <fieldset><legend class="vh">The claim</legend></fieldset>
+</div></section>
+<script type="module" async>
+for (const [n, s] of [...document.querySelectorAll('.c-ppl-proof-scale')].entries()) {
+  // short name, the claim, how much it takes, what can be shown for it [name, where, weight], then what to say when it holds or never can
+  const C = [
+    ['Battery', 'Thirty hours on one charge', 5, [['Played to the end', 'Sheet 2217, 31 hours 10', 3], ['The second pair', 'Same shelf, 30 hours 4', 2]], 'Two pairs played for more than thirty hours. Both sheets are here to read.'],
+    ['Mending', 'We mend them as long as you have them', 4, [['The mending book', '214 pairs last year', 2], ['Pads on the shelf', 'Every size since 2009', 1], ['Printed on the bill', 'So you can hold us to it', 1]], 'The book, the shelf and the bill all say the same thing.'],
+    ['Softness', 'The softest in the world', 9, [['Asked in the shop', 'Six people, one Saturday', 1]], '', 'Six people are not the world. Write: six of us find them soft.'],
+    ['Love', 'Everybody loves them', 7, [], '', 'Nobody has shown this. Leave it out.'],
+  ];
+  const $ = (q) => s.querySelector(q), h = $('h2'), st = $('.st'), lay = $('.lay'), set = $('fieldset'); let at = 0, on = [0];
+  const weigh = () => { const [, , need, E, yes, never] = C[at], have = on.reduce((x, i) => x + E[i][2], 0), ok = have >= need, w = [...h.querySelectorAll('span')]; let n = 0; const all = w.reduce((a, e) => a + e.textContent.length, 0); w.forEach((e) => { n += e.textContent.length; e.classList.toggle('on', n / all <= have / need + .02); });
+    st.classList.toggle('ok', ok); st.innerHTML = `<span class="bar" aria-hidden="true">${Array.from({ length: need }, (_, i) => `<i class="${i < have ? 'on' : ''}"></i>`).join('')}</span><span>${ok ? `It holds. ${yes}` : never && have === E.reduce((x, e) => x + e[2], 0) ? never : `Not yet. It takes ${need}, and ${have ? `${have} ${have > 1 ? 'are' : 'is'}` : 'nothing is'} shown.`}</span>`; lay.querySelectorAll('button').forEach((e, i) => { e.ariaPressed = String(on.includes(i)); }); };
+  const load = (i, first) => { at = i; on = first ? [0] : []; h.innerHTML = C[i][1].split(' ').map((w, k) => `<span style="--i:${k}">${w}</span>`).join(' '); lay.innerHTML = C[i][3].map(([a, b, k]) => `<button type="button" aria-pressed="false" aria-label="${a}, ${b}. Counts for ${k}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="n" d="M10 3v14M3 10h14"/><path class="y" d="M4 10.500 8.200 15 16 5.500"/></svg><span><b>${a}</b><small>${b}</small></span></button>`).join('') || '<p class="none">No sheet, no number, no name.</p>'; [...lay.querySelectorAll('button')].forEach((e, k) => { e.onclick = () => { on = on.includes(k) ? on.filter((x) => x !== k) : [...on, k]; weigh(); }; }); weigh(); };
+  set.insertAdjacentHTML('beforeend', C.map((c, i) => `<label><input type="radio" name="ppl-proof-scale-${n}" value="${i}" aria-label="${c[1]}" ${i ? '' : 'checked'}>${c[0]}</label>`).join('')); set.onchange = (e) => load(+e.target.value); load(0, true);
+}
+</script>

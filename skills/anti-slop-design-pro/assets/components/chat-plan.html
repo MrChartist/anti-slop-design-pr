@@ -1,0 +1,74 @@
+<!--
+id: chat-plan
+title: A plan before it is done: move the steps, leave one out, stop it while it works
+use: an assistant that is about to do several things in somebody's name
+not: one quick thing; then ask once and do it
+motion: steps slide aside for the one you carry, 380ms with a spring; the one being worked on fills as time goes; nothing else moves
+keys: Tab to a step, up and down arrows move it, Delete leaves it out or puts it back; Stop is always one press away
+picture: food-5, a lit counter in a dark restaurant
+-->
+<style>
+.c-chat-plan{--red:oklch(from var(--accent) .56 .21 27);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:#fff;background:#000}
+.c-chat-plan .far{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 60%;filter:saturate(1.1) brightness(1.15)}
+.c-chat-plan::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#0000 60%,rgb(0 0 0/.72) 84%),linear-gradient(90deg,rgb(0 0 0/.6),rgb(0 0 0/.18) 60%,rgb(0 0 0/.3))}
+.c-chat-plan .in{position:relative;height:45rem}
+.c-chat-plan h2{position:absolute;left:clamp(20px,4.2cqi,46px);top:2.600rem;width:43%;margin:0;font:var(--display-weight) clamp(2.6rem,7.6cqi,5.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-chat-plan ol{--g:10px;position:absolute;left:52%;right:clamp(16px,2.8cqi,30px);top:1.900rem;bottom:1.900rem;display:grid;grid-template-rows:repeat(5,1fr);gap:var(--g);margin:0;padding:0;list-style:none}
+.c-chat-plan li{--p:0;position:relative;min-width:0;transform:translateY(calc((var(--i) - var(--k))*(100% + var(--g))));transition:transform .38s var(--spring);touch-action:none;outline:0;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-chat-plan li>div{position:relative;box-sizing:border-box;height:100%;min-height:5.125rem;overflow-wrap:anywhere;display:grid;grid-template-columns:3.250rem minmax(0,1fr) auto;align-content:center;align-items:center;column-gap:10px;padding:8px 1.100rem 8px 1.500rem;overflow:hidden;border-radius:min(var(--r-m),32px);corner-shape:var(--corner);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .3s var(--spring),box-shadow .2s}
+.c-chat-plan li>div::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(255 255 255/.14),rgb(255 255 255/.3));transform-origin:0 50%;scale:var(--p) 1}
+.c-chat-plan li>div>*{position:relative}
+.c-chat-plan li.held{z-index:2;cursor:grabbing;transition:none}.c-chat-plan li.held>div{scale:1.03;box-shadow:var(--glass-edge),0 30px 40px -18px rgb(0 0 0/.8)}
+.c-chat-plan li.now>div{box-shadow:var(--glass-edge),0 0 0 2px #fff}.c-chat-plan li:is(.now,.did){cursor:default}
+.c-chat-plan li b{grid-row:1/3;font:var(--display-weight) 2.700rem/1 var(--font-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.c-chat-plan h3{grid-column:2;margin:0;align-self:end;font:var(--display-weight) clamp(1.250rem,2.300cqi,1.600rem)/1.15 var(--font-display);letter-spacing:-.02em}
+.c-chat-plan li p{grid-column:2;margin:4px 0 0;align-self:start;font-weight:500;font-size:1.0625rem;line-height:1.35}
+.c-chat-plan li:is(.out,.did) b,.c-chat-plan li.out :is(h3,p){opacity:.6}.c-chat-plan li.out h3{text-decoration:line-through 2px}
+.c-chat-plan button{all:unset;box-sizing:border-box;display:grid;place-items:center;font-weight:600;cursor:pointer;transition:scale .3s var(--spring),background-color .2s;-webkit-tap-highlight-color:transparent}
+.c-chat-plan li :is(button,svg){grid-column:3;grid-row:1/3}
+.c-chat-plan li button{min-height:46px;padding:0 18px;border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.18)}.c-chat-plan li:is(.now,.did) button{visibility:hidden}
+.c-chat-plan li svg{justify-self:center;pointer-events:none;width:34px;height:30px;fill:none;stroke:#fff;stroke-width:3.600;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}.c-chat-plan li.did svg{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .3s ease-out}
+.c-chat-plan .foot{position:absolute;left:clamp(20px,4.2cqi,46px);bottom:2.200rem;width:40%;display:grid;justify-items:start;gap:22px}
+.c-chat-plan .say{margin:0;max-width:25em;font-weight:500;font-size:1.1875rem;line-height:1.42;text-wrap:pretty}
+.c-chat-plan .go{min-width:10.500rem;min-height:62px;padding:0 30px;border-radius:min(var(--radius-control),99px);font-size:1.125rem;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.88));box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 1px 2px rgb(0 0 0/.3),0 16px 24px -10px rgb(0 0 0/.6)}
+.c-chat-plan .go.stop{color:#fff;background:linear-gradient(rgb(255 255 255/.24),#0000 50%),var(--red);box-shadow:inset 0 1px .5px rgb(255 255 255/.5),0 1px 2px rgb(0 0 0/.3),0 16px 24px -10px rgb(0 0 0/.6)}
+.c-chat-plan button:active{scale:.95}.c-chat-plan button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-chat-plan li:focus-visible>div{outline:3px solid #fff;outline-offset:3px}
+@media (hover:hover){.c-chat-plan li button:hover{background:rgb(255 255 255/.28)}}
+@container (max-width:50rem){.c-chat-plan .in{box-sizing:border-box;display:grid;gap:1.300rem;height:auto;min-height:47.500rem;padding:1.700rem 14px 1.300rem;overflow-wrap:anywhere}.c-chat-plan::before{background:linear-gradient(rgb(0 0 0/.55),rgb(0 0 0/.25) 40%,rgb(0 0 0/.72))}.c-chat-plan h2{position:static;width:auto;margin:0 6px;font-size:2.600rem}
+.c-chat-plan ol{--g:8px;position:relative;inset:auto}.c-chat-plan li>div{grid-template-columns:2.100rem minmax(0,1fr) auto;padding:8px .800rem 8px 1.150rem}.c-chat-plan li b{font-size:2rem}.c-chat-plan li p{font-size:1rem}.c-chat-plan li button{padding:0 15px;font-size:1rem}
+.c-chat-plan .foot{position:static;align-self:end;width:auto;margin:0 6px;justify-items:stretch;gap:14px}.c-chat-plan .say{font-size:1.0625rem;min-height:2.840em}}
+@media (forced-colors:active){.c-chat-plan :is(li>div,.go){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-chat-plan *{transition:none!important}}
+</style>
+<section class="c-chat-plan" aria-labelledby="chat-plan-h"><img class="far" src="pictures/food-5.webp" alt="A lit glass counter in a dark restaurant"><div class="in">
+  <h2 id="chat-plan-h">Supper moves to Friday</h2><ol aria-label="The plan, in order"></ol>
+  <div class="foot"><p class="say" role="status"></p><button class="go" type="button">Go ahead</button></div>
+</div></section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-chat-plan')) {
+  // [what it will do, how, what it says when done, seconds] — a sample; put your own work where the clock runs
+  const STEPS = [['Ask who is free', 'All six, by message', 'Five can come. Tomasz cannot.', 2.6], ['Move the table', 'Ring the restaurant', 'Friday, 19:30, by the window.', 3.2], ['Tell everyone', 'One message each', 'Sent to all six.', 2.2], ['Change the cake', 'Lemon, for Friday', 'Ready on Friday at 17:00.', 2.8], ['Clear Thursday', 'In your calendar', 'Thursday is empty again.', 1.8]];
+  const $ = (q) => s.querySelector(q), list = $('ol'), say = $('.say'), go = $('.go'), WAY = { did: 'Done', out: 'Left out, will not be done', now: 'Working on it' };
+  let on = false, raf = 0, last, began = 0, spent = 0;
+  list.innerHTML = STEPS.map(([t, how], i) => `<li tabindex="0" style="grid-row:${i + 1};--k:${i}"><div><b aria-hidden="true"></b><h3>${t}</h3><p>${how}</p><button type="button">Leave out</button><svg viewBox="0 0 34 30" aria-hidden="true"><path pathLength="1" d="m4 16 8 9L30 4"/></svg></div></li>`).join('');
+  let order = [...list.children]; order.forEach((li, i) => { li.step = STEPS[i]; li.t = 0; });
+  const is = (li, c) => li.classList.contains(c), free = (li) => !is(li, 'now') && !is(li, 'did'), and = (l) => l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0] ?? '', low = (li) => li.step[0][0].toLowerCase() + li.step[0].slice(1);
+  const name = () => order.forEach((li, i) => { const st = ['did', 'out', 'now'].find((c) => is(li, c)); li.setAttribute('aria-label', `${i + 1} of 5: ${li.step[0]}. ${st ? WAY[st] : 'Arrows move it, Delete leaves it out'}`); li.querySelector('b').textContent = i + 1; if (li.style.getPropertyValue('--i') !== `${i}`) li.style.setProperty('--i', i); li.querySelector('button').setAttribute('aria-label', `${is(li, 'out') ? 'Put back' : 'Leave out'}: ${li.step[0]}`); });
+  const lists = () => [order.filter((li) => is(li, 'did')), order.filter((li) => is(li, 'out')), order.filter((li) => free(li) && !is(li, 'out') || is(li, 'now'))];
+  const report = (why) => { const [did, out, open] = lists(); say.textContent = why === 'plan' ? `${open.length} things, about ${Math.round(open.reduce((n, l) => n + l.step[3] - l.t, 0))} seconds. Move or leave out what you like. Nothing has happened yet.` : why === 'stop' ? `Stopped. ${did.length ? `Done: ${and(did.map(low))}.` : 'Nothing is done.'} Not done: ${and(open.map(low))}.` : `Finished in ${spent.toFixed(0)} seconds: ${and(did.map(low))}.${out.length ? ` I left out: ${and(out.map(low))}.` : ''}`; };
+  const face = () => { const [did, , open] = lists(); go.textContent = on ? 'Stop' : open.length ? (did.length ? 'Go on' : 'Go ahead') : 'Start over'; go.classList.toggle('stop', on); };
+  const next = () => { const li = order.find((l) => free(l) && !is(l, 'out')); if (!li) { on = false; report('end'); face(); name(); return; } if (order.some((l) => l === li)) { li.classList.add('now'); say.textContent = `Working on it: ${low(li)}. You can stop me at any time.`; name(); } };
+  const loop = (t) => { const dt = Math.min(.2, (t - (last ?? t)) / 1000); last = t; const li = order.find((l) => is(l, 'now')); if (li && on) { li.t += dt; spent += dt; li.style.setProperty('--p', Math.min(1, li.t / li.step[3]).toFixed(3)); if (li.t >= li.step[3]) { li.classList.remove('now'); li.classList.add('did'); li.style.setProperty('--p', 0); li.querySelector('p').textContent = li.step[2]; next(); } } raf = on ? requestAnimationFrame(loop) : (last = undefined, 0); };
+  go.onclick = () => { if (on) { on = false; const li = order.find((l) => is(l, 'now')); if (li) { li.classList.remove('now'); li.t = 0; li.style.setProperty('--p', 0); } report('stop'); } else if (!lists()[2].length) { spent = 0; order.forEach((li) => { li.className = ''; li.t = 0; li.querySelector('p').textContent = li.step[1]; li.querySelector('button').textContent = 'Leave out'; }); report('plan'); } else { on = true; next(); raf ||= requestAnimationFrame(loop); } name(); face(); };
+  const strike = (li) => { if (!free(li)) return; const v = li.classList.toggle('out'); li.querySelector('button').textContent = v ? 'Put back' : 'Leave out'; name(); if (on) say.textContent = v ? `I will leave out: ${low(li)}.` : `Back in the plan: ${low(li)}.`; else report(lists()[0].length ? 'stop' : 'plan'); face(); };
+  const floor = () => order.filter((l) => !free(l)).length, put = (li, n) => { const a = order.indexOf(li); n = Math.max(floor(), Math.min(4, n)); if (n === a) return; order.splice(a, 1); order.splice(n, 0, li); };
+  const settle = (li) => { const f = document.activeElement === li; order.forEach((l) => { if (list.children[order.indexOf(l)] !== l) list.insertBefore(l, list.children[order.indexOf(l)]); }); if (f) li.focus({ preventScroll: true }); };
+  for (const li of order) { let g; li.querySelector('button').onclick = () => strike(li);
+    li.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('button') || !free(li)) return; e.preventDefault(); li.focus({ preventScroll: true, focusVisible: false }); li.setPointerCapture(e.pointerId); const r = li.getBoundingClientRect(), tall = r.width > r.height * 1.6; g = { tall, at: tall ? e.clientY : e.clientX, i: order.indexOf(li), size: (tall ? li.offsetHeight + parseFloat(getComputedStyle(list).getPropertyValue('--g')) : li.offsetWidth + 12) }; });
+    li.addEventListener('pointermove', (e) => { if (!g) return; if (!free(li)) { g = undefined; li.classList.remove('held'); return name(); } const d = (g.tall ? e.clientY : e.clientX) - g.at; if (!g.moved && Math.abs(d) < 5) return; g.moved = true; li.classList.add('held'); const n = Math.max(-.2, Math.min(4.2, g.i + d / g.size)); put(li, Math.round(n)); name(); li.style.setProperty('--i', n.toFixed(3)); });
+    for (const n of ['pointerup', 'pointercancel']) li.addEventListener(n, () => { if (!g) return; const m = g.moved; g = undefined; li.classList.remove('held'); name(); if (m) { settle(li); if (!on) say.textContent = `${li.step[0]} is now number ${order.indexOf(li) + 1}.`; } });
+    li.onkeydown = (e) => { if (e.target !== li) return; const d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (d && free(li)) { e.preventDefault(); put(li, order.indexOf(li) + d); name(); settle(li); say.textContent = `${li.step[0]} is now number ${order.indexOf(li) + 1}.`; } if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); strike(li); } }; }
+  name(); report('plan');
+}
+</script>

@@ -1,0 +1,62 @@
+<!--
+id: nav-letters
+title: Hold a key and every place shows its letter
+use: tools and archives used all day by people who keep their hands on the keyboard
+not: as the only way to find the shortcuts; the small key in the bar must stay
+motion: the keys drop out of the bar one after another on a spring, 380ms; the one you press goes down before the page turns
+keys: hold G, or tap it, then the letter; Escape puts the keys away; Tab and Enter work as always
+picture: your own, one for each place
+-->
+<style>
+.c-nav-letters{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-letters .view img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.c-nav-letters .view .on{opacity:1}
+.c-nav-letters .view::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.34),#0000 40%,rgb(0 0 0/.56))}
+.c-nav-letters nav{position:absolute;inset:16px 16px auto;display:flex;align-items:center;gap:12px;height:76px;padding:0 10px 0 28px;border-radius:var(--r-m);corner-shape:var(--corner);color:var(--glass-ink)}
+.c-nav-letters nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;corner-shape:inherit;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+.c-nav-letters nav>b{font:var(--display-weight) 1.375rem/1 var(--font-display);letter-spacing:var(--display-tracking);white-space:nowrap}
+.c-nav-letters ul{flex:1;display:flex;justify-content:center;gap:clamp(0px,1cqi,14px);margin:0;padding:0;list-style:none}
+.c-nav-letters a{position:relative;display:grid;place-items:center;height:56px;min-width:92px;padding:0 10px;color:#fff;text-decoration:none;font-weight:600;font-size:1.125rem;letter-spacing:-.01em;border-radius:var(--r-s);-webkit-tap-highlight-color:transparent}
+.c-nav-letters a::after{content:"";position:absolute;bottom:7px;width:22px;height:3px;border-radius:3px;background:#fff;scale:0 1;transition:scale .3s var(--spring)}.c-nav-letters [aria-current]::after{scale:1}
+.c-nav-letters kbd{display:grid;place-items:center;font:var(--display-weight) 2rem/1 var(--font-display);color:var(--ink);background:var(--soft);border-radius:var(--r-s);corner-shape:var(--corner);box-shadow:inset 0 1px 1px rgb(255 255 255/.7),0 7px 0 -1px color-mix(in oklab,var(--surface),var(--ink) 26%),0 8px 1px -1px rgb(0 0 0/.4),0 24px 30px -8px rgb(0 0 0/.6)}
+.c-nav-letters a kbd{position:absolute;left:50%;top:calc(100% + 26px);width:76px;height:76px;margin-left:-38px;transform:translateY(-84px) scale(.4);opacity:0;visibility:hidden;transition:transform .2s var(--ease-out),opacity .12s,visibility 0s .2s,box-shadow .08s}
+.c-nav-letters .up a kbd{transform:none;opacity:1;visibility:visible;transition:transform .42s var(--spring) calc(var(--i)*32ms),opacity .12s calc(var(--i)*32ms),visibility 0s,box-shadow .08s}
+.c-nav-letters .up a:is(.hit,:active) kbd{transform:translateY(6px);transition:transform .07s;box-shadow:inset 0 1px 1px rgb(255 255 255/.5),0 1px 0 -1px rgb(0 0 0/.5),0 5px 8px -2px rgb(0 0 0/.6)}
+.c-nav-letters button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 8px 0 14px;border-radius:var(--r-s);font-weight:600;font-size:1rem;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-nav-letters button kbd{width:40px;height:36px;margin-top:-4px;font-size:1.125rem;border-radius:min(12px,var(--r-s));box-shadow:inset 0 1px 1px rgb(255 255 255/.7),0 4px 0 -1px color-mix(in oklab,var(--surface),var(--ink) 26%),0 8px 10px -2px rgb(0 0 0/.5);transition:translate .08s,box-shadow .08s}
+.c-nav-letters :is(.up button,button:active) kbd{translate:0 3px;box-shadow:inset 0 1px 1px rgb(255 255 255/.5),0 1px 1px rgb(0 0 0/.5)}
+.c-nav-letters :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.c-nav-letters .is{position:absolute;left:clamp(20px,4cqi,44px);right:20px;bottom:clamp(22px,4cqi,42px)}
+.c-nav-letters h2{margin:0;font:var(--display-weight) clamp(3rem,11cqi,7.5rem)/.92 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 40px rgb(0 0 0/.35)}
+.c-nav-letters .is p{margin:14px 0 0;text-wrap:balance;font-weight:500;font-size:1.0625rem;text-shadow:0 1px 14px rgb(0 0 0/.6)}
+@media (hover:hover){.c-nav-letters :is(a,button):hover{background:rgb(255 255 255/.14)}}
+@container (max-width:52rem){.c-nav-letters nav>b,.c-nav-letters button span{display:none}.c-nav-letters nav{padding-left:10px}.c-nav-letters ul{justify-content:start}}
+/* no keyboard under a thumb, so there the keys are the bar */
+@container (max-width:36rem){.c-nav-letters nav{inset:auto 10px 10px;height:112px;padding:0 8px}.c-nav-letters button{display:none}.c-nav-letters ul{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.c-nav-letters a{height:96px;min-width:0;padding:0;align-items:end;padding-bottom:5px;box-sizing:border-box;font-size:.8125rem;opacity:.86}.c-nav-letters a[aria-current]{opacity:1}.c-nav-letters a::after{display:none}
+.c-nav-letters nav a kbd,.c-nav-letters nav.up a kbd{left:0;right:0;top:4px;width:auto;height:58px;margin:0;font-size:1.625rem;transform:none;opacity:1;visibility:visible;transition:transform .3s var(--spring),box-shadow .1s;box-shadow:inset 0 1px 1px rgb(255 255 255/.7),0 6px 0 -1px color-mix(in oklab,var(--surface),var(--ink) 26%),0 14px 16px -6px rgb(0 0 0/.6)}
+.c-nav-letters nav a:is([aria-current],:active) kbd{transform:translateY(5px);background:var(--hot);color:var(--hot-ink);box-shadow:var(--dim-down)}.c-nav-letters .is{bottom:auto;top:30px}.c-nav-letters .view::after{background:linear-gradient(rgb(0 0 0/.66),rgb(0 0 0/.3) 30%,#0000 50%,rgb(0 0 0/.4))}}
+@media (forced-colors:active){.c-nav-letters kbd{border:1px solid ButtonText}.c-nav-letters a::after{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-nav-letters *,.c-nav-letters a::after{transition:none!important}}
+</style>
+<div class="c-nav-letters">
+  <div class="view"></div>
+  <nav aria-label="Shelves"><b>Loft Negatives</b><ul></ul><button type="button" aria-pressed="false" aria-label="Show the letters. Hold G"><span>Hold</span><kbd>G</kbd></button></nav>
+  <div class="is"><h2></h2><p role="status"></p></div>
+</div>
+<script type="module" async>
+const PLACES = [['Woods', 'Box 4, from the air, the second week of October', 'pictures/place-11.webp'], ['Dunes', 'Box 9, two people for scale', 'pictures/place-2.webp'], ['Nights', 'Box 2, long exposures, handle by the edge', 'pictures/place-26.webp'], ['Tracks', 'Box 7, platforms before the first train', 'pictures/city-3.webp'], ['Fog', 'Box 1, nearly nothing on the negative', 'pictures/place-20.webp']];
+for (const s of document.querySelectorAll('.c-nav-letters')) {
+  const $ = (q) => s.querySelector(q), nav = $('nav'), key = $('button'); let held = 0, off = 0;
+  $('.view').innerHTML = PLACES.map(([, , p]) => `<img src="${p}" alt="">`).join(''); $('ul').innerHTML = PLACES.map(([n], i) => `<li><a href="#/${n.toLowerCase()}" aria-keyshortcuts="G ${n[0]}" style="--i:${i}">${n}<kbd aria-hidden="true">${n[0]}</kbd></a></li>`).join('');
+  const links = [...nav.querySelectorAll('a')], show = (on) => { clearTimeout(off); nav.classList.toggle('up', on); key.ariaPressed = String(on); };
+  const go = (i) => { links.forEach((a, k) => { k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); $('.view').children[k].classList.toggle('on', k === i); }); $('h2').textContent = PLACES[i][0]; $('.is p').textContent = PLACES[i][1]; };
+  links.forEach((a, i) => { a.onclick = (e) => { e.preventDefault(); go(i); show(false); }; }); key.onclick = () => show(!nav.classList.contains('up'));
+  const mine = (e) => { const r = s.getBoundingClientRect(); return s.isConnected && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest?.('input,textarea,select,[contenteditable]') && r.top < innerHeight * .7 && r.bottom > innerHeight * .3; };
+  addEventListener('keydown', (e) => {
+    const up = nav.classList.contains('up'); if (e.key === 'Escape' && up) return show(false); if (!mine(e)) return; const k = e.key.toUpperCase();
+    if (k === 'G') { if (!e.repeat) { held = performance.now(); show(true); } return; } if (!up) return;
+    const i = PLACES.findIndex(([n]) => n[0] === k); if (i < 0) return; e.preventDefault(); links[i].classList.add('hit'); setTimeout(() => { links[i].classList.remove('hit'); go(i); if (!held) show(false); }, 110);
+  });
+  /* Held: the keys go when it is let go. Tapped: they wait three seconds for the letter. */
+  addEventListener('keyup', (e) => { if (e.key.toUpperCase() !== 'G' || !held) return; const tap = performance.now() - held < 260; held = 0; if (tap) off = setTimeout(() => show(false), 3000); else show(false); });
+  addEventListener('blur', () => { held = 0; show(false); }); go(0);
+}
+</script>

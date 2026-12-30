@@ -1,0 +1,80 @@
+<!--
+id: dat-bar
+title: Sorted bars, and the one that means something
+use: amounts of one kind that somebody compares to decide one thing: what to make, buy, mend first
+not: change over time; use a line. More than about ten; show the top and say what the rest come to
+motion: when the day changes the bars grow or shrink and travel to their new place in 460ms, so the eye can follow one
+keys: Tab to the days and to the list; in the list, up and down read one bar after the other, Home and End the ends; Enter on the button does what the answer says
+picture: what is being counted, dark enough to carry the answer
+-->
+<style>
+.c-dat-bar{--a:var(--accent);--b:oklch(from var(--accent) .66 .15 calc(h + 172));--c:color-mix(in oklab,var(--ink) 90%,var(--surface));--t:oklch(from var(--accent) calc(.36 + .61*clamp(0,(.65 - l)*999,1)) calc(.07 - .05*clamp(0,(.65 - l)*999,1)) h);margin:0;container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-dat-bar :is(h2,h3,h4,p,figure,ul,ol,dl,dd){margin:0;padding:0}.c-dat-bar :is(ul,ol){list-style:none}.c-dat-bar [hidden]{display:none!important}.c-dat-bar .off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-dat-bar button{touch-action:manipulation}
+.c-dat-bar .card{position:relative;isolation:isolate;overflow:hidden;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-dat-bar .say{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:end;min-height:22rem;padding:clamp(22px,3.4cqi,36px);color:#fff}
+.c-dat-bar .say img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:30% 50%}.c-dat-bar .say::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 10%,rgb(0 0 0/.62) 46%,rgb(0 0 0/.76) 78%)}
+.c-dat-bar .q{font-weight:500}.c-dat-bar h3{font:var(--display-weight) clamp(2.1rem,5cqi,3.2rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;margin:6px 0 12px}.c-dat-bar .say p+h3+p{max-width:32ch;font-weight:500;min-height:3em}
+.c-dat-bar .do{padding:clamp(18px,3cqi,32px);display:flex;flex-direction:column;min-width:0}
+.c-dat-bar .bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:18px}
+.c-dat-bar .days{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:max-content;max-width:100%;padding:4px;border:0;margin:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);--i:0}
+.c-dat-bar .days::before{content:"";position:absolute;inset-block:4px;left:4px;width:calc((100% - 8px)/var(--n,3));border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);translate:calc(var(--i)*100%);transition:translate .42s var(--spring)}
+.c-dat-bar .days label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 16px;font-weight:600;font-size:var(--text-1);letter-spacing:-.01em;text-align:center;line-height:1.15;cursor:pointer;color:var(--muted);transition:color .2s;-webkit-tap-highlight-color:transparent}.c-dat-bar .days label:has(:checked){color:var(--ink)}
+.c-dat-bar .days input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-dat-bar .days label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:1px;border-radius:min(var(--radius-control),99px)}
+.c-dat-bar .days:has(label:nth-of-type(2) :checked){--i:1}.c-dat-bar .days:has(label:nth-of-type(3) :checked){--i:2}.c-dat-bar .days:has(label:nth-of-type(4) :checked){--i:3}.c-dat-bar .days:has(label:nth-of-type(5) :checked){--i:4}
+.c-dat-bar .as{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 18px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;line-height:1.15;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-dat-bar .as:active{scale:.965;box-shadow:var(--soft-down)}.c-dat-bar .as:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-dat-bar .as:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-dat-bar .as{font-size:var(--text-1);padding:0 16px 0 13px;flex:none}.c-dat-bar .as svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-dat-bar .tbl{overflow:auto;overscroll-behavior:contain;border-radius:12px}.c-dat-bar .tbl:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.c-dat-bar .tbl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:var(--text-1);font-weight:500}.c-dat-bar .tbl caption{text-align:left;color:var(--muted);padding:12px 0 8px}
+.c-dat-bar .tbl :is(th,td){padding:0 10px;height:38px;text-align:right;white-space:nowrap;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,#0000)}.c-dat-bar .tbl :is(th,td):first-child{text-align:left;padding-left:2px}.c-dat-bar .tbl thead th{position:sticky;top:0;background:var(--surface);font-weight:600;color:var(--muted)}.c-dat-bar .tbl tbody th{font-weight:600}
+.c-dat-bar .lead{font-size:var(--text-1);font-weight:500;color:var(--muted);margin-bottom:6px}
+.c-dat-bar .rows{display:grid}
+.c-dat-bar .row{display:grid;grid-template-columns:6.6rem minmax(0,1fr);align-items:center;gap:10px;min-height:46px;padding:0 10px;margin-inline:-10px;border-radius:min(var(--r-s),14px);cursor:default;font-weight:500;position:relative}
+.c-dat-bar .row:is(.on,:focus-visible){background:color-mix(in oklab,var(--ink) 6%,#0000)}.c-dat-bar .row:focus-visible{outline:3px solid var(--ink);outline-offset:-1px}
+.c-dat-bar .row i{display:flex;align-items:center;gap:10px;font-style:normal}.c-dat-bar .row i::before{content:"";flex:none;width:calc(var(--v)*(100% - 3rem));min-width:4px;height:22px;border-radius:3px 7px 7px 3px;background:color-mix(in oklab,var(--ink) 26%,var(--surface));transition:width .46s var(--ease-out)}
+.c-dat-bar .row b{font-weight:600;font-variant-numeric:tabular-nums}.c-dat-bar .row.key{font-weight:700}.c-dat-bar .row.key i::before{background:linear-gradient(rgb(255 255 255/.2),#0000 60%),var(--accent)}
+.c-dat-bar .note{text-wrap:balance;min-height:3em;margin:10px 0 18px;font-size:var(--text-1);font-weight:500;color:var(--muted);line-height:1.5}
+.c-dat-bar .act{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;line-height:1.15;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
+.c-dat-bar .act:active{scale:.965;box-shadow:var(--dim-down)}.c-dat-bar .act:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-dat-bar .act{margin-top:auto;width:100%}.c-dat-bar .act.done{background:var(--well);color:var(--ink);box-shadow:var(--well-edge)}
+@container (max-width:26rem){.c-dat-bar .bar .as{width:44px;padding:0}.c-dat-bar .bar .as span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.c-dat-bar .days label{padding:0 13px}}
+@container (min-width:46rem){.c-dat-bar .card{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.c-dat-bar .say img{object-position:32% 50%}}
+@media (forced-colors:active){.c-dat-bar .row i::before{background:CanvasText;forced-color-adjust:none}.c-dat-bar .row.key i::before{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-dat-bar *,.c-dat-bar ::before{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-dat-bar{overflow-wrap:break-word}.c-dat-bar :where(*){min-width:0}.c-dat-bar :is(button,a,td,th,label,li){overflow-wrap:anywhere}
+.c-dat-bar{--text-1:.9375rem}
+</style>
+<figure class="c-dat-bar"><div class="card">
+  <div class="say"><img src="pictures/food-2.webp" alt="Rolls and a loaf in a paper bag on a floured table"><p class="q">Which bread should we bake more of?</p><h3></h3><p role="status"></p></div>
+  <div class="do"><div class="bar"><fieldset class="days"><legend class="off">Which day</legend><label>Weekday<input type="radio" name="dat-bar-day" value="0"></label><label>Saturday<input type="radio" name="dat-bar-day" value="1" checked></label><label>Sunday<input type="radio" name="dat-bar-day" value="2"></label></fieldset><button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg><span>Table</span></button></div>
+    <div class="fig"><p class="lead">People who asked after the shelf was empty</p><div class="rows" role="group" aria-label="People who asked, most first. Up and down read them."></div><p class="note"></p></div>
+    <div class="tbl" tabindex="0" role="region" aria-label="Breads, as a table" hidden></div>
+    <button class="act" type="button"></button></div>
+</div></figure>
+<script type="module" async>
+const table = (cap, head, rows) => `<table><caption>${cap}</caption><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+const flip = (s, get) => { const b = s.querySelector('.as'), f = s.querySelector('.fig'), t = s.querySelector('.tbl'), draw = () => { if (!t.hidden) t.innerHTML = get(); }; b.onclick = () => { const on = t.hidden; if (on) t.style.height = `${Math.max(f.offsetHeight, 320)}px`; t.hidden = !on; f.hidden = on; b.lastChild.textContent = on ? 'Chart' : 'Table'; draw(); }; return draw; };
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), spring = getComputedStyle(document.documentElement).getPropertyValue('--spring').trim() || 'ease-out';
+// Sample counts. For each day: loaves baked, when the last one went, how many people asked after that.
+const BREAD = { Rye: [[24, '10:20', 17], [36, '9:40', 34], [30, '11:05', 12]], Sourdough: [[40, '12:10', 9], [60, '11:30', 21], [50, '10:15', 26]], Seeded: [[20, '13:00', 6], [30, '11:50', 13], [24, '12:30', 9]], Baguette: [[60, '15:40', 4], [90, '14:20', 8], [70, '13:10', 14]], 'White tin': [[30, '16:30', 2], [36, '15:50', 3], [30, '16:10', 1]], Spelt: [[12, '17:00', 1], [16, '16:20', 2], [12, '15:00', 3]] }, DAY = ['on a weekday', 'on Saturday', 'on Sunday'];
+for (const s of document.querySelectorAll('.c-dat-bar')) {
+  const $ = (q) => s.querySelector(q), rows = $('.rows'), act = $('.act'); let d = 1; const more = {};
+  rows.innerHTML = Object.keys(BREAD).map((n) => `<div class="row" role="img" tabindex="-1" data-n="${n}"><span>${n}</span><i><b></b></i></div>`).join(''); const list = [...rows.children];
+  const order = () => list.toSorted((a, b) => BREAD[b.dataset.n][d][2] - BREAD[a.dataset.n][d][2]), lot = (n) => Math.ceil(BREAD[n][d][2] / 6) * 6;
+  const note = (r) => { for (const x of list) { x.classList.toggle('on', x === r); x.tabIndex = x === (r || rows.firstElementChild) ? 0 : -1; } const [b, t, a] = BREAD[(r || rows.firstElementChild).dataset.n][d]; $('.note').textContent = `${(r || rows.firstElementChild).dataset.n}: ${b} baked, the last one sold at ${t}, then ${a} ${a === 1 ? 'person' : 'people'} asked for it.`; };
+  const button = () => { const n = rows.firstElementChild.dataset.n, k = n + d; act.classList.toggle('done', !!more[k]); act.textContent = more[k] ? `${BREAD[n][d][0] + lot(n)} ${n.toLowerCase()} written down. Undo` : `Bake ${lot(n)} more ${n.toLowerCase()} ${DAY[d]}`; };
+  const draw = flip(s, () => table(`Six breads ${DAY[d]}, most asked for first.`, ['Bread', 'Baked', 'Last sold', 'Asked after'], order().map((r) => [r.dataset.n, ...BREAD[r.dataset.n][d]])));
+  const paint = () => {
+    const was = new Map(list.map((r) => [r, r.offsetTop])), o = order(), top = BREAD[o[0].dataset.n][d][2], all = o.reduce((t, r) => t + BREAD[r.dataset.n][d][2], 0); rows.append(...o);
+    o.forEach((r, i) => { const [b, t, a] = BREAD[r.dataset.n][d]; r.classList.toggle('key', !i); r.style.setProperty('--v', a / 34); r.querySelector('b').textContent = a; r.ariaLabel = `${r.dataset.n}: ${a} asked. ${b} baked, last one sold at ${t}.`; if (!calm.matches && was.get(r) !== r.offsetTop) r.animate([{ translate: `0 ${was.get(r) - r.offsetTop}px` }, { translate: '0 0' }], { duration: 460, easing: spring }); });
+    const n = o[0].dataset.n; $('h3').textContent = `${n}. It was gone by ${BREAD[n][d][1]}.`; $('h3+p').textContent = `${top} people left without one ${DAY[d]}. That is ${Math.round(top / all * 100)}% of everybody we sent away.`; note(); button(); draw();
+  };
+  s.addEventListener('change', (e) => { if (e.target.type === 'radio') { d = +e.target.value; paint(); } });
+  act.onclick = () => { const k = rows.firstElementChild.dataset.n + d; more[k] = !more[k]; button(); };
+  rows.addEventListener('pointerover', (e) => { const r = e.target.closest('.row'); if (r) note(r); }); rows.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && note()); rows.addEventListener('focusin', (e) => note(e.target)); rows.addEventListener('focusout', () => note());
+  rows.addEventListener('keydown', (e) => { const l = [...rows.children], i = l.indexOf(e.target), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: l.length - 1 }[e.key]; if (l[to]) { e.preventDefault(); l[to].focus(); } });
+  paint();
+}
+</script>

@@ -1,0 +1,61 @@
+<!--
+id: nav-hello
+title: A greeting that changes its language, and the bar with it
+use: an airline, a hotel, a museum, a city: people arrive who read different scripts
+not: a site in one language, or a switch in a corner for the few who need it
+motion: the letters rise out of the cloud one after another in 600ms; the bar's own words fly across to their mirrored places on a spring
+keys: Tab goes along the languages, Enter chooses; the page keeps its place
+picture: your own, with something low that letters can stand in: cloud, grass, sea, snow
+-->
+<style>
+.c-nav-hello{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:42rem;aspect-ratio:3/2;max-height:max(42rem,min(100svh,64rem));overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .45 .06 245);color:#fff;font-family:var(--font-body)}
+.c-nav-hello .sky{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.c-nav-hello .top{position:absolute;z-index:2;inset:16px 16px auto;display:flex;align-items:center;gap:4px;height:68px;padding:0 10px;padding-inline-start:28px;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+.c-nav-hello .top b{margin-inline-end:auto;font:var(--display-weight) 1.375rem/1 var(--font-display);letter-spacing:-.035em}
+.c-nav-hello .top a{display:grid;place-items:center;height:48px;padding:0 18px;border-radius:99px;color:inherit;text-decoration:none;font-weight:600;font-size:1.0625rem;white-space:nowrap}.c-nav-hello .top .go{padding:0 22px;margin-inline-start:8px;background:rgb(255 255 255/.94);color:#000;box-shadow:inset 0 1px 0 #fff,0 8px 18px -8px rgb(0 0 0/.6)}
+/* The word stands in the cloud: its feet fade, and so do its letters on their way up. */
+.c-nav-hello h2{position:absolute;z-index:-1;inset:auto 0 calc(38% - .02em);height:17.5rem;margin:0;display:grid;align-items:end;justify-items:center;white-space:nowrap;text-align:center;background:linear-gradient(#0000,rgb(16 30 52/.42) 42% 66%,#0000);filter:drop-shadow(0 2px 22px rgb(0 0 0/.45))}
+.c-nav-hello h2 span{display:block;padding:0 .04em;-webkit-mask:linear-gradient(#000 48%,rgb(0 0 0/.6) 68%,rgb(0 0 0/.06) 88%);mask:linear-gradient(#000 48%,rgb(0 0 0/.6) 68%,rgb(0 0 0/.06) 88%);font:var(--display-weight) var(--s,16rem)/1.25 var(--font-display),sans-serif;letter-spacing:-.05em;font-stretch:var(--display-stretch)}.c-nav-hello h2 :is([lang=ar],[lang=hi],[lang=ja]){letter-spacing:0;font-weight:600}.c-nav-hello h2 i{display:inline-block;font-style:normal}
+.c-nav-hello :lang(ja){word-break:auto-phrase}
+.c-nav-hello .say{position:absolute;inset:auto 24px 176px;margin:0 auto;max-width:34rem;text-align:center;text-wrap:balance;font-weight:500;font-size:1.25rem;line-height:1.45;text-shadow:0 1px 20px rgb(0 0 0/.55)}
+.c-nav-hello .tongues{position:absolute;inset:auto 16px 28px;display:flex;justify-content:center;gap:8px}
+.c-nav-hello .tongues button{position:relative;flex:1;max-width:9.6rem;height:92px;border:0;padding:0;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);color:#fff;font:600 1.125rem/1.2 var(--font-body),sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:height .38s var(--spring),margin .38s var(--spring),background .2s,color .2s}
+.c-nav-hello .tongues [aria-pressed=true]{height:108px;margin-top:-16px;background:rgb(255 255 255/.95);color:#000;box-shadow:inset 0 1px 0 #fff,0 22px 34px -14px rgb(0 0 0/.6)}
+.c-nav-hello :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (hover:hover){.c-nav-hello .top a:not(.go):hover{background:rgb(255 255 255/.16)}}
+@container (max-width:38rem){.c-nav-hello .top{flex-wrap:wrap;height:auto;gap:2px 0;padding:8px;padding-inline-start:8px;border-radius:36px}.c-nav-hello .top b{flex:1 1 42%;padding-inline-start:14px}.c-nav-hello .top a:not(.go){order:2;flex:1 1 28%;padding:0 6px;font-size:1rem}.c-nav-hello .tongues{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;bottom:16px}.c-nav-hello .tongues button{height:60px;max-width:none;border-radius:20px}.c-nav-hello .tongues [aria-pressed=true]{height:60px;margin:0}.c-nav-hello h2{bottom:44%;height:12rem}.c-nav-hello .say{bottom:176px;font-size:1.125rem}}
+@media (forced-colors:active){.c-nav-hello .tongues [aria-pressed=true]{background:Highlight;color:HighlightText;forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-nav-hello .tongues button{transition:none}}
+</style>
+<div class="c-nav-hello" lang="en" dir="ltr">
+  <img class="sky" src="pictures/sky-1.webp" alt="A deck of cloud from above, in low sun">
+  <nav class="top" aria-label="Main"><b translate="no" lang="en">Nimbo</b><a href="#/a">Flights</a><a href="#/b">Baggage</a><a href="#/c">Help</a><a class="go" href="#/d">Check in</a></nav>
+  <h2><span lang="en">Hello</span></h2>
+  <p class="say" role="status">You are above the clouds. What can we do for you?</p>
+  <div class="tongues" role="group" aria-label="Language"></div>
+</div>
+<script type="module" async>
+const TONGUES = [
+  ['en', 'English', 'Hello', ['Flights', 'Baggage', 'Help', 'Check in'], 'You are above the clouds. What can we do for you?'],
+  ['fr', 'Français', 'Bonjour', ['Vols', 'Bagages', 'Aide', 'S’enregistrer'], 'Vous êtes au-dessus des nuages. Que pouvons-nous faire pour vous ?'],
+  ['es', 'Español', 'Hola', ['Vuelos', 'Equipaje', 'Ayuda', 'Facturar'], 'Estás por encima de las nubes. ¿Qué podemos hacer por ti?'],
+  ['ja', '日本語', 'こんにちは', ['フライト', '手荷物', 'ヘルプ', 'チェックイン'], '雲の上へようこそ。ご用件は何でしょうか。'],
+  ['ar', 'العربية', 'مرحبًا', ['الرحلات', 'الأمتعة', 'المساعدة', 'تسجيل الوصول'], 'أنت فوق الغيوم. كيف يمكننا مساعدتك؟'],
+  ['hi', 'हिन्दी', 'नमस्ते', ['उड़ानें', 'सामान', 'सहायता', 'चेक-इन'], 'आप बादलों के ऊपर हैं। हम आपके लिए क्या कर सकते हैं?'],
+];
+for (const s of document.querySelectorAll('.c-nav-hello')) {
+  const $ = (q) => s.querySelector(q), top = $('.top'), h = $('h2'), group = $('.tongues'), links = [...top.querySelectorAll('a')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 0;
+  group.innerHTML = TONGUES.map(([l, n]) => `<button type="button" lang="${l}">${n}</button>`).join(''); const keys = [...group.children];
+  /* As large as the page allows, whatever the script. */
+  const fit = () => { const w = h.lastElementChild; w.style.setProperty('--s', '100px'); const r = w.getBoundingClientRect(); w.style.setProperty('--s', `${Math.min(s.clientWidth * .92 / r.width * 100, s.clientWidth * .3, 272).toFixed(1)}px`); };
+  const go = (i) => {
+    const [l, , hi, names, line] = TONGUES[i], rtl = l === 'ar', items = [...top.children], was = items.map((e) => e.getBoundingClientRect()), first = i === at; at = i; keys.forEach((k, n) => k.setAttribute('aria-pressed', n === i)); if (first) return fit();
+    s.lang = l; s.dir = rtl ? 'rtl' : 'ltr'; links.forEach((a, n) => { a.textContent = names[n]; }); $('.say').textContent = line;
+    /* Latin and kana rise letter by letter; Arabic and Devanagari are joined, so their words rise whole. */
+    const w = document.createElement('span'); w.lang = l; const whole = rtl || l === 'hi'; if (whole) w.textContent = hi; else { w.setAttribute('aria-label', hi); w.role = 'img'; for (const c of hi) { const e = document.createElement('i'); e.textContent = c; e.ariaHidden = 'true'; w.append(e); } } h.replaceChildren(w); fit(); if (calm.matches) return;
+    const up = whole ? [w] : [...w.children]; up.forEach((e, n) => e.animate([{ translate: '0 75%', opacity: 0 }, { opacity: 1, offset: .5 }, { translate: '0 0', opacity: 1 }], { duration: 620, delay: n * 45, fill: 'backwards', easing: 'cubic-bezier(.2,.9,.25,1)' }));
+    items.forEach((e, n) => { const b = e.getBoundingClientRect(); if (!b.width) return; e.animate([{ transform: `translateX(${was[n].left + was[n].width / 2 - b.left - b.width / 2}px)` }, { transform: 'none' }], { duration: 560, delay: n * 20, fill: 'backwards', easing: getComputedStyle(s).getPropertyValue('--spring').trim() || 'ease-out' }); }); $('.say').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 180, fill: 'backwards' });
+  };
+  keys.forEach((k, i) => { k.onclick = () => go(i); }); links.forEach((a) => { a.onclick = (e) => e.preventDefault(); }); go(0); new ResizeObserver(fit).observe(s); document.fonts?.ready.then(fit);
+}
+</script>

@@ -1,0 +1,62 @@
+<!--
+id: soc-photo-post
+title: A post that is nearly all photograph, with its words and actions on glass
+use: a page or app where people come for the pictures: a photographer, a trip, a club
+not: news, or a post whose words matter more than the picture
+motion: the heart springs up under the finger on two quick presses, 700ms; one press clears the glass away and brings it back, 250ms; the words open upward in 380ms
+keys: Tab to each action, Enter or Space gives it and takes it back; Undo stands beside the news for seven seconds; Escape shuts the words
+picture: place-19.webp, the photograph itself, as large as there is room
+-->
+<style>
+.c-soc-photo-post{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-soc-photo-post *{box-sizing:border-box}
+.c-soc-photo-post :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-soc-photo-post :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-soc-photo-post :where(p){text-wrap:pretty}
+.c-soc-photo-post button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-soc-photo-post img{display:block;max-width:none}
+.c-soc-photo-post :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-soc-photo-post [hidden]{display:none!important}
+.c-soc-photo-post .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-soc-photo-post{height:45rem;color:#fff;background:oklch(from var(--accent) .3 .07 290);user-select:none;-webkit-user-select:none}
+.c-soc-photo-post .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.c-soc-photo-post .tap{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;outline-offset:-6px}
+.c-soc-photo-post .g{color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);transition:opacity .25s,translate .35s var(--ease-out)}
+.c-soc-photo-post .who{position:absolute;left:clamp(12px,2.4cqi,24px);top:clamp(12px,2.4cqi,24px);display:flex;align-items:center;gap:12px;height:60px;padding:0 24px 0 8px;border-radius:99px;line-height:1.2;pointer-events:none}
+.c-soc-photo-post .who img{width:44px;height:44px;border-radius:50%;object-fit:cover}.c-soc-photo-post .who b{display:block;font-weight:650}.c-soc-photo-post .who small{font-size:.9375rem}
+.c-soc-photo-post .do{position:absolute;right:clamp(12px,2.4cqi,24px);bottom:clamp(12px,2.4cqi,24px);display:grid;gap:4px;padding:8px;border-radius:44px}
+.c-soc-photo-post .do button{display:grid;justify-items:center;align-content:center;gap:3px;width:68px;height:74px;border-radius:36px;font-weight:600;font-size:.9375rem;font-variant-numeric:tabular-nums;transition:background .2s,scale .3s var(--spring)}
+.c-soc-photo-post .do button:active{scale:.93}.c-soc-photo-post .do button[aria-pressed=true]{background:rgb(255 255 255/.2)}
+.c-soc-photo-post svg.i{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-soc-photo-post .do svg.i{width:27px;height:27px;transition:scale .4s var(--spring)}.c-soc-photo-post .do [aria-pressed=true] svg.i{fill:currentColor}.c-soc-photo-post .do .like[aria-pressed=true] svg.i{color:oklch(from var(--accent) .72 .2 20)}
+@media (hover:hover){.c-soc-photo-post .do button:hover{background:rgb(255 255 255/.14)}}
+.c-soc-photo-post .txt{position:absolute;left:clamp(12px,2.4cqi,24px);bottom:clamp(12px,2.4cqi,24px);width:min(27rem,calc(100% - 128px));padding:22px 26px 10px;border-radius:min(var(--r-l),46px);corner-shape:var(--corner)}
+.c-soc-photo-post .txt h2{font-size:clamp(1.75rem,3.8cqi,2.5rem)}
+.c-soc-photo-post .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s var(--ease-out)}.c-soc-photo-post .more>div{overflow:hidden;visibility:hidden;transition:visibility .38s}.c-soc-photo-post .more p{padding-top:12px}.c-soc-photo-post .open .more{grid-template-rows:1fr}.c-soc-photo-post .open .more>div{visibility:visible}
+.c-soc-photo-post .txt button{min-height:44px;font-weight:650;opacity:.92}
+.c-soc-photo-post .news{position:absolute;left:50%;top:clamp(12px,2.4cqi,24px);translate:-50% 0;display:flex;align-items:center;gap:6px;height:60px;padding:0 8px 0 24px;border-radius:99px;font-weight:600;white-space:nowrap}.c-soc-photo-post .news.off{opacity:0;translate:-50% -14px;pointer-events:none;visibility:hidden;transition:opacity .25s,translate .35s,visibility .25s}
+.c-soc-photo-post .news button{height:44px;padding:0 18px;border-radius:99px;background:#fff;color:oklch(from var(--accent) .2 .05 290);font-weight:650}
+.c-soc-photo-post .heart{position:absolute;left:0;top:0;width:150px;height:150px;margin:-75px;pointer-events:none;opacity:0;filter:drop-shadow(0 14px 22px rgb(0 0 0/.4))}.c-soc-photo-post .heart svg{width:100%;height:100%;fill:oklch(from var(--accent) .7 .21 20)}
+.c-soc-photo-post.bare .g:not(.news){opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+@container (max-width:39.99rem){.c-soc-photo-post .news{top:84px}.c-soc-photo-post .txt{padding:18px 20px 6px;width:calc(100% - 118px)}}
+@media (prefers-reduced-motion:reduce){.c-soc-photo-post *,.c-soc-photo-post ::before,.c-soc-photo-post ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-soc-photo-post" aria-labelledby="soc-photo-post-h"><img class="bg" src="pictures/place-19.webp" alt="Stones and weed on a pale beach, dark mountains with snow across the water, a violet sky">
+  <button class="tap" type="button" aria-label="Only the photograph" aria-pressed="false"></button>
+  <div class="g who"><img src="pictures/place-13.webp" alt=""><span><b>North by foot</b><small>Tuesday, a quarter past four</small></span></div>
+  <div class="g txt"><h2 id="soc-photo-post-h">The tide left ten minutes for this</h2><div class="more"><div><p>We walked round the last stones with wet boots and no plan. Then the sky did this, and nobody said anything for a while.</p><p>Black Cuillin Beach. Photograph: Ian Campbell.</p></div></div><button class="open-it" type="button" aria-expanded="false">Read on</button></div>
+  <div class="g do"><button class="like" type="button" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.600-7.5-10.200A4.300 4.300 0 0 1 12 7.200a4.300 4.300 0 0 1 7.5 2.600C19.5 15.400 12 20 12 20Z"/></svg><span>311</span></button><button class="keep" type="button" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-4.300L6 20V5.5a1 1 0 0 1 1-1Z"/></svg><span>Keep</span></button><button class="send" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg><span>Send</span></button></div>
+  <div class="g news off"><span role="status"></span><button type="button">Undo</button></div><div class="heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.600-7.5-10.200A4.300 4.300 0 0 1 12 7.200a4.300 4.300 0 0 1 7.5 2.600C19.5 15.400 12 20 12 20Z"/></svg></div></section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-soc-photo-post')) {
+  const $ = (q) => s.querySelector(q), like = $('.like'), keep = $('.keep'), news = $('.news'), said = news.firstChild, undo = news.lastChild, txt = $('.txt'), more = $('.open-it'), tap = $('.tap'), heart = $('.heart'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let n = 311, on = false, kept = false, away = 0, one = -1e9, back = null, from = null;
+  const show = () => { like.ariaPressed = String(on); like.lastChild.textContent = n + on; like.setAttribute('aria-label', `Like, ${n + on} like it`); keep.ariaPressed = String(kept); keep.lastChild.textContent = kept ? 'Kept' : 'Keep'; };
+  const hide = () => { const f = news.contains(document.activeElement); news.classList.add('off'); if (f) from?.focus({ preventScroll: true }); }, tell = (t, f, by) => { said.textContent = t; back = f; from = by; undo.hidden = !f; news.style.paddingRight = f ? '' : '24px'; news.classList.remove('off'); clearTimeout(away); away = setTimeout(function go() { if (news.matches(':focus-within,:hover')) away = setTimeout(go, 1500); else hide(); }, 7000); };
+  const setLike = (v, x, y) => { if (v && x !== undefined && !calm.matches) { heart.style.translate = `${x}px ${y}px`; heart.animate([{ opacity: 0, scale: .2, rotate: '-18deg' }, { opacity: 1, scale: 1.16, rotate: '4deg', offset: .28 }, { opacity: 1, scale: 1, rotate: '-6deg', offset: .5 }, { opacity: 1, scale: 1.02, rotate: '-6deg', offset: .7 }, { opacity: 0, scale: 1.3, rotate: '-6deg' }], { duration: 760, easing: 'ease-out' }); } if (v === on) return; on = v; show(); tell(on ? 'You like this' : 'Not any more', () => { on = !on; show(); hide(); }, like); };
+  like.onclick = () => setLike(!on); keep.onclick = () => { kept = !kept; show(); tell(kept ? 'Kept for later' : 'No longer kept', () => { kept = !kept; show(); hide(); }, keep); }; undo.onclick = () => back?.();
+  $('.send').onclick = async () => { const d = { title: $('h2').textContent, url: location.href }; if (navigator.share) try { await navigator.share(d); return; } catch (e) { if (e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(d.url); tell('The link is copied', null, $('.send')); } catch { tell('Copy the address of this page', null, $('.send')); } };
+  /* Two presses close together like it. One alone, once it is sure to be alone, clears the glass away. */
+  tap.onclick = (e) => { const now = performance.now(); if (e.detail === 0) return bare(); if (now - one < 320) { one = 0; clearTimeout(tap.w); const b = s.getBoundingClientRect(); setLike(true, e.clientX - b.left, e.clientY - b.top); } else { one = now; tap.w = setTimeout(bare, 330); } }; const bare = () => { const v = s.classList.toggle('bare'); tap.ariaPressed = String(v); };
+  more.onclick = () => { const v = txt.classList.toggle('open'); more.ariaExpanded = String(v); more.textContent = v ? 'Less' : 'Read on'; }; s.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (txt.classList.contains('open')) { more.click(); more.focus({ preventScroll: true }); } else if (s.classList.contains('bare')) bare(); }); show();
+}
+</script>

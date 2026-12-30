@@ -1,0 +1,57 @@
+<!--
+id: sec-before-hold
+title: One place, two hours: hold it and the evening spreads from your finger
+use: a before and an after that share one view: a room and its lamps, a street and its trees, a shop by day and by night
+not: two different places, or a change so small that people would have to hunt for it
+motion: the other state opens as a circle from where you hold, growing for a second and a half, and draws back to the finger when you let go; a short press leaves it as it is. Without motion one press changes it
+keys: the button takes Space and Enter: hold it to look, press it shortly to stay; the picture itself is for hands
+picture: room-1.webp, used twice: as it is, and turned down to evening with the light of its own lamp laid over it. Two real photographs from one tripod are better
+-->
+<style>
+.c-sec-before-hold{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-sec-before-hold *{box-sizing:border-box}
+.c-sec-before-hold :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-sec-before-hold :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-sec-before-hold :where(p){text-wrap:pretty}
+.c-sec-before-hold button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-sec-before-hold img{display:block;max-width:none}
+.c-sec-before-hold :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-sec-before-hold [hidden]{display:none!important}
+.c-sec-before-hold .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-sec-before-hold{height:clamp(43rem,66.7cqi,64rem);background:oklch(from var(--accent) .85 .01 220);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.c-sec-before-hold .v{position:absolute;inset:0;overflow:hidden;isolation:isolate;container-type:size}
+/* Three by two, as the photograph is, and always covering: so the light lies where the lamp stands. */
+.c-sec-before-hold .sc{--w:max(100cqw,150cqh);position:absolute;top:calc((100cqh - var(--w)/1.5)*.7);left:calc((100cqw - var(--w))*.33);width:var(--w);aspect-ratio:3/2;pointer-events:none}.c-sec-before-hold .sc img{position:absolute;inset:0;width:100%;height:100%}
+.c-sec-before-hold .day{color:oklch(from var(--accent) .24 .03 240)}.c-sec-before-hold .day .sc img{filter:brightness(1.04) saturate(1.06)}
+.c-sec-before-hold .eve{color:#fff;clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,50%))}
+.c-sec-before-hold .eve .sc>img{filter:brightness(.4) contrast(1.12) saturate(.6)}
+.c-sec-before-hold .eve .sc::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,oklch(.42 .07 262),oklch(.36 .06 268) 58%,oklch(.5 .1 262));mix-blend-mode:multiply}
+/* Lamp light is the same photograph made warm, seen only as far as the lamp reaches. So it lies on the real curtain, the real wall, the real bed. */
+.c-sec-before-hold .lamp{position:absolute;inset:0;z-index:2;-webkit-mask:var(--m);mask:var(--m);--m:radial-gradient(38% 50% at 40% 50%,#000,rgb(0 0 0/.72) 30%,rgb(0 0 0/.26) 66%,#0000)}
+.c-sec-before-hold .lamp img{filter:sepia(.62) saturate(2) hue-rotate(-9deg) brightness(.86) contrast(1.08)}
+.c-sec-before-hold .sc::after{content:none}.c-sec-before-hold .eve .sc::after{content:"";position:absolute;z-index:3;inset:0;mix-blend-mode:screen;background:radial-gradient(6.6% 7.4% at 39.6% 49.6%,rgb(255 226 160),rgb(255 190 96/.62) 52%,#0000),radial-gradient(22% 28% at 39.6% 50%,rgb(255 170 80/.4),#0000)}
+.c-sec-before-hold h2{position:absolute;z-index:3;left:0;right:0;top:clamp(56px,8.4cqi,92px);text-align:center;font-size:clamp(6.2rem,24cqi,16.5rem);line-height:.8;letter-spacing:-.06em}
+.c-sec-before-hold .day::after{content:"";position:absolute;inset:auto 0 0;height:15rem;background:linear-gradient(#0000,rgb(0 0 0/.62))}
+.c-sec-before-hold .eve::after{content:"";position:absolute;inset:auto 0 0;z-index:2;height:12rem;background:linear-gradient(#0000,rgb(0 0 0/.6))}
+.c-sec-before-hold .v p{position:absolute;z-index:3;left:clamp(20px,4cqi,44px);bottom:clamp(20px,3.6cqi,40px);width:min(20rem,46%);font-size:clamp(1.1875rem,2cqi,1.8rem);font-weight:600;text-wrap:balance}
+.c-sec-before-hold .day p{color:#fff;text-shadow:0 1px 12px rgb(0 0 0/.5)}
+.c-sec-before-hold .go{position:absolute;z-index:4;right:clamp(16px,3.4cqi,38px);bottom:clamp(16px,3.2cqi,36px);height:64px;padding:0 30px;border-radius:99px;font-weight:650;color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);transition:scale .35s var(--spring)}.c-sec-before-hold.on .go{scale:.96}
+.c-sec-before-hold .edge{position:absolute;left:0;top:0;z-index:4;width:2px;height:2px;border-radius:50%;pointer-events:none}
+@container (max-width:39.99rem){.c-sec-before-hold .day::after{height:19rem;background:linear-gradient(#0000,rgb(0 0 0/.52) 45%,rgb(0 0 0/.76))}.c-sec-before-hold .v p{bottom:100px;width:auto;right:20px}.c-sec-before-hold .go{left:16px;right:16px}}
+</style>
+<section class="c-sec-before-hold" aria-labelledby="sec-before-hold-h"><div class="v day"><div class="sc"><img src="pictures/room-1.webp" alt="A white bedroom with tied curtains, a standing lamp and a bed, in full daylight"></div><h2 id="sec-before-hold-h">Noon</h2><p>The sun does the work. Nobody looks at the lamp.</p></div>
+  <div class="v eve" aria-hidden="true"><div class="sc"><img src="pictures/room-1.webp" alt=""><div class="lamp"><img src="pictures/room-1.webp" alt=""></div></div><h2>Nine</h2><p>One lamp by the bed. Eleven watts, and the room is another room.</p></div>
+  <button class="go" type="button" aria-pressed="false">Hold for the evening</button><p class="sr" role="status"></p></section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-sec-before-hold')) {
+  const eve = s.querySelector('.eve'), day = s.querySelector('.day'), go = s.querySelector('.go'), st = s.querySelector('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let r = 0, x = 0, y = 0, full = 1, to = 0, stay = false, down = 0, raf = 0, last = 0, moved = null;
+  const draw = () => eve.style.setProperty('--r', `${(r * full).toFixed(1)}px`);
+  const tick = (n) => { const dt = Math.min(.1, (n - last) / 1000); last = n; r = to > r ? Math.min(to, r + dt * (.12 + r * 1.7)) : Math.max(to, r - dt * (.5 + r * 3)); draw(); raf = r === to ? 0 : requestAnimationFrame(tick); };
+  const run = (v) => { to = v; s.classList.toggle('on', !!v); if (calm.matches) { r = v; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const from = (a, b) => { if (r > .02 && r < 1) return; const W = s.clientWidth, H = s.clientHeight; x = a; y = b; full = Math.hypot(Math.max(a, W - a), Math.max(b, H - b)) + 4; eve.style.setProperty('--x', `${a}px`); eve.style.setProperty('--y', `${b}px`); };
+  const keep = (v) => { stay = v; go.ariaPressed = String(v); go.textContent = v ? 'Back to noon' : 'Hold for the evening'; eve.ariaHidden = String(!v); day.ariaHidden = String(v); st.textContent = v ? 'Nine in the evening. The lamp is on.' : 'Noon.'; run(v ? 1 : 0); };
+  const start = () => { down = performance.now(); run(stay ? 0 : 1); }, end = (go2) => { if (!down) return; const t = performance.now() - down; down = 0; if (go2 && t < 260) keep(!stay); else run(stay ? 1 : 0); };
+  s.addEventListener('pointerdown', (e) => { if (e.button) return; const b = s.getBoundingClientRect(); moved = [e.clientX, e.clientY]; from(e.clientX - b.left, e.clientY - b.top); start(); }); addEventListener('pointerup', () => end(true)); addEventListener('pointercancel', () => end(false)); addEventListener('blur', () => end(false)); s.addEventListener('contextmenu', (e) => { if (down) e.preventDefault(); });
+  go.addEventListener('keydown', (e) => { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); if (e.repeat) return; from(go.offsetLeft + go.offsetWidth / 2, go.offsetTop + 32); start(); }); go.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') end(true); }); go.addEventListener('click', (e) => { if (!e.detail && !down && e.isTrusted && performance.now() - (go.k || 0) > 500) { go.k = performance.now(); keep(!stay); } }); go.addEventListener('keyup', () => { go.k = performance.now(); });
+}
+</script>

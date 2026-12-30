@@ -1,0 +1,62 @@
+<!--
+id: ctl-stars
+title: Stars that say what they mean
+use: asking one person how something was, once, after they have had it
+not: showing the average of many; or a question with a real answer, where yes, no or a number says more
+motion: the gold follows the finger exactly and settles on the nearest half, 260ms; the words change with it
+keys: it is a slider: arrows go half a star, Page Up and Down a whole one, Home clears it, End gives all five
+picture: the thing being asked about, cut out
+-->
+<style>
+.c-ctl-stars{--gold:oklch(from var(--accent) .8 .155 82);--v:0;container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-ctl-stars .all{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:end;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-ctl-stars .seat{position:relative;display:grid;place-items:end center;align-self:stretch;min-height:20rem;padding:28px 20px 0;overflow:hidden;background:radial-gradient(70% 60% at 50% 34%,color-mix(in oklab,var(--field),#fff 40%),#0000),linear-gradient(var(--field) 46%,color-mix(in oklab,var(--field),var(--field-ink) 13%) 80%,color-mix(in oklab,var(--field),var(--field-ink) 6%))}
+.c-ctl-stars .seat img{position:relative;height:clamp(17rem,40cqi,29rem);max-width:100%;object-fit:contain;margin-bottom:7%;filter:drop-shadow(0 18px 14px rgb(0 0 0/.34))}
+.c-ctl-stars .ask{display:grid;gap:clamp(14px,2cqi,22px);padding:clamp(22px,4.4cqi,48px)}
+@container (min-width:46rem){.c-ctl-stars .all{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}.c-ctl-stars .ask{align-self:center}}
+.c-ctl-stars h2{margin:0;font:var(--display-weight) clamp(1.9rem,4.6cqi,2.9rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ctl-stars .row{position:relative;width:min(30rem,100%);margin-left:-3px;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-stars .row div{display:grid;grid-template-columns:repeat(5,1fr)}
+.c-ctl-stars .row svg{display:block;width:100%;padding:3px;overflow:visible;stroke-width:2.2;stroke-linejoin:round}
+.c-ctl-stars .off svg{fill:color-mix(in oklab,var(--gold) 20%,var(--surface));stroke:color-mix(in oklab,var(--gold) 50%,var(--ink));stroke-width:1.1;filter:drop-shadow(0 1px 0 #fff0)}
+/* The gold lies over the empty ones and is cut where the finger is. */
+.c-ctl-stars .on{position:absolute;inset:0;clip-path:inset(-10px calc(100% - var(--v)*20%) -10px -10px);transition:clip-path .26s var(--ease-out)}
+.c-ctl-stars .on svg{fill:url(#ctl-stars-gold);stroke:url(#ctl-stars-gold);filter:drop-shadow(0 3px 4px rgb(0 0 0/.24))}
+.c-ctl-stars .held .on{transition:none}
+.c-ctl-stars .row svg{transition:scale .34s var(--spring)}.c-ctl-stars .row .near{scale:1.12}
+.c-ctl-stars input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.c-ctl-stars .row:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px;border-radius:var(--r-s)}
+.c-ctl-stars .means{display:grid;gap:2px;margin:0;min-height:4.6em}
+.c-ctl-stars .means b{font-weight:600;font-size:clamp(1.25rem,2.7cqi,1.6rem);line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.c-ctl-stars .means span{color:var(--muted);font-weight:500}
+.c-ctl-stars .send{all:unset;box-sizing:border-box;justify-self:start;display:grid;place-items:center;min-width:12rem;min-height:56px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;color:var(--shine-ink);background:var(--shine);box-shadow:var(--shine-edge);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring),opacity .2s}
+.c-ctl-stars .send:active{scale:.965;box-shadow:var(--dim-down)}
+.c-ctl-stars .send:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.c-ctl-stars .send[aria-disabled=true]{color:var(--muted);background:var(--well);box-shadow:var(--well-edge);cursor:default}
+@media (forced-colors:active){.c-ctl-stars .on svg{fill:Highlight;stroke:Highlight}.c-ctl-stars .send{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-ctl-stars *{transition:none!important}}
+</style>
+<section class="c-ctl-stars" aria-labelledby="ctl-stars-h"><div class="all">
+  <div class="seat"><img src="pictures/thing-7.webp" alt="A deep-buttoned green velvet armchair with a gilt rope frame"></div>
+  <div class="ask"><h2 id="ctl-stars-h">Two weeks in the green chair. How is it?</h2>
+    <div class="row"><svg width="0" height="0" aria-hidden="true" style="position:absolute;padding:0"><linearGradient id="ctl-stars-gold" x2="0" y2="1"><stop offset="0" stop-color="oklch(from var(--gold) calc(l + .08) c h)"/><stop offset="1" stop-color="oklch(from var(--gold) calc(l - .09) c calc(h - 14))"/></linearGradient></svg><div class="off" aria-hidden="true"></div><div class="on" aria-hidden="true"></div><input type="range" min="0" max="5" step="0.5" value="0" aria-label="Stars for the green chair" aria-valuetext="No stars yet"></div>
+    <p class="means" role="status"><b>Slide along, or press one</b><span>Half a star counts too</span></p>
+    <button class="send" type="button" aria-disabled="true">Choose first</button></div>
+</div></section>
+<script type="module" async>
+// What each half star says, from 0.5 up. Write these for your own thing: a number alone means something else to everybody.
+const MEANS = ['I stood up and stayed up', 'It hurt', 'With two cushions, perhaps', 'For a short visit', 'It is a chair', 'Good for an hour', 'I forgot about my back', 'I read a whole book in it', 'Somebody had to come and fetch me', 'I am not giving it back'];
+const STAR = '<svg viewBox="0 0 24 24"><path d="M12 3.300l2.700 5.500 6 .87-4.350 4.240 1.030 6L12 17.080 6.620 19.900l1.030-6L3.300 9.670l6-.87z"/></svg>';
+for (const s of document.querySelectorAll('.c-ctl-stars')) {
+  const row = s.querySelector('.row'), key = s.querySelector('input'), [big, small] = s.querySelector('.means').children, send = s.querySelector('.send'), first = [big.textContent, small.textContent]; for (const d of row.querySelectorAll('div')) d.innerHTML = STAR.repeat(5); const on = [...row.querySelectorAll('.on svg')], off = [...row.querySelectorAll('.off svg')]; let from = null, sent = false;
+  const count = (v) => `${v} ${v === 1 ? 'star' : 'stars'} of 5`, near = (v) => [on, off].forEach((l) => l.forEach((x, i) => x.classList.toggle('near', i === Math.ceil(v) - 1)));
+  const set = (v) => { v = Math.max(0, Math.min(5, Math.round(v * 2) / 2)); if (v !== +key.value || !v) sent = false; key.value = v; s.style.setProperty('--v', v); big.textContent = v ? MEANS[v * 2 - 1] : first[0]; small.textContent = v ? count(v) : first[1]; key.setAttribute('aria-valuetext', v ? `${count(v)}: ${MEANS[v * 2 - 1]}` : 'No stars yet'); send.ariaDisabled = String(!v || sent); send.textContent = v ? 'Send it' : 'Choose first'; };
+  const at = (e) => { const r = row.getBoundingClientRect(); return Math.max(0, Math.min(5, (e.clientX - r.left) / r.width * 5)); };
+  // The gold is exactly under the finger; what is counted is the half star the finger is in.
+  row.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); from = e.clientX; row.setPointerCapture(e.pointerId); key.focus({ focusVisible: false, preventScroll: true }); const v = at(e); set(Math.max(.5, Math.ceil(v * 2) / 2)); near(v); });
+  row.addEventListener('pointermove', (e) => { if (from === null || Math.abs(e.clientX - from) < 4) return; from = -1e4; row.classList.add('held'); const v = at(e); set(Math.ceil(v * 2) / 2); s.style.setProperty('--v', v.toFixed(3)); near(v); });
+  for (const t of ['pointerup', 'pointercancel']) row.addEventListener(t, () => { if (from === null) return; from = null; row.classList.remove('held'); near(0); s.style.setProperty('--v', key.value); });
+  key.addEventListener('input', () => set(+key.value)); key.addEventListener('keydown', (e) => { const by = { PageUp: 1, PageDown: -1 }[e.key]; if (by) { e.preventDefault(); set(+key.value + by); } });
+  send.addEventListener('click', () => { if (send.ariaDisabled === 'true') { if (!sent) key.focus(); return; } sent = true; send.ariaDisabled = 'true'; send.textContent = 'Sent'; small.textContent = `${count(+key.value)}, sent. Slide again to change it.`; s.dispatchEvent(new CustomEvent('rated', { bubbles: true, detail: +key.value })); });
+}
+</script>

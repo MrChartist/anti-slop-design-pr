@@ -1,0 +1,56 @@
+<!--
+id: btn-chain
+title: A pull cord that lights the room
+use: one light, or one big setting such as day and night, that people like to play with
+not: settings in a list; a cord needs room to swing
+motion: the wooden end follows the hand and the cord stretches; it clicks when pulled far enough, then swings until it hangs still
+keys: Tab to the cord, Enter or Space pulls it
+picture: a room with its own lamps burning; it is shown as it is when lit, and darkened by the part when not
+-->
+<style>
+.c-btn-chain{position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:inline-size;--px:72%;height:28rem;color:#fff;background:#000;touch-action:pan-y}
+.c-btn-chain .room,.c-btn-chain .room>*{position:absolute;inset:0;width:100%;height:100%}
+.c-btn-chain .room>img{object-fit:cover;object-position:46% 30%}
+/* Dark, but not black: what is left is the moon, and it is blue. */
+.c-btn-chain .dim{filter:brightness(.3) saturate(.2) contrast(.8)}.c-btn-chain .blue{background:oklch(from var(--accent) .42 .1 258);mix-blend-mode:color;opacity:.8}
+.c-btn-chain .lit{opacity:0;transition:opacity .1s;filter:brightness(1.24) saturate(1.35) hue-rotate(-5deg)}.c-btn-chain.on .lit{opacity:1;transition:opacity .16s}
+.c-btn-chain .veil{position:absolute;inset:0;background:linear-gradient(#0000 46%,rgb(0 0 0/.5) 74%,rgb(0 0 0/.82))}
+.c-btn-chain .cord{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;filter:drop-shadow(0 2px 3px rgb(0 0 0/.6))}
+.c-btn-chain .cord path{stroke:oklch(from var(--accent) .86 .05 82);stroke-width:4.5}.c-btn-chain .cord .twist{stroke:rgb(0 0 0/.36);stroke-width:4.5;stroke-dasharray:1.5 4;stroke-linecap:butt}
+.c-btn-chain .pull{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:absolute;left:0;top:0;width:76px;height:104px;margin:-12px 0 0 -38px;border-radius:38px;cursor:grab;touch-action:none;will-change:transform}
+.c-btn-chain .pull:active{cursor:grabbing}
+.c-btn-chain .pull svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 7px rgb(0 0 0/.55))}
+.c-btn-chain .pull:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+.c-btn-chain .say{position:absolute;inset:auto clamp(20px,4cqi,56px) clamp(20px,3.6cqi,44px)}
+.c-btn-chain h2{margin:0;font:var(--display-weight) var(--h,clamp(2.5rem,8cqi,6.5rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 24px rgb(0 0 0/.55)}
+.c-btn-chain p{margin:12px 0 0;font-weight:600;font-size:clamp(1.0625rem,2.4cqi,1.5rem);text-shadow:0 1px 10px rgb(0 0 0/.75)}
+@media (forced-colors:active){.c-btn-chain .pull{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-chain *,.c-btn-chain ::before,.c-btn-chain ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-btn-chain on" aria-labelledby="btn-chain-h">
+  <div class="room"><img class="dim" src="pictures/work-2.webp" alt="A woodworker’s shop: a bench under a lamp, tools on the wall, shavings on the floor"><i class="blue"></i><img class="lit" src="pictures/work-2.webp" alt=""></div><div class="veil"></div>
+  <svg class="cord" aria-hidden="true"><path/><path class="twist"/></svg>
+  <button class="pull" type="button" aria-pressed="true" aria-label="The light"><svg viewBox="0 0 76 104" aria-hidden="true"><defs><linearGradient id="btn-chain-w"><stop stop-color="#000" stop-opacity=".3"/><stop offset=".34" stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient></defs><g><path d="M33 10H43Q45 22 47 26C60 32 62 48 58 64C54 80 46 90 38 90S22 80 18 64C14 48 16 32 29 26Q31 22 33 10Z" fill="oklch(from var(--accent) .72 .11 68)"/><path d="M33 10H43Q45 22 47 26C60 32 62 48 58 64C54 80 46 90 38 90S22 80 18 64C14 48 16 32 29 26Q31 22 33 10Z" fill="url(#btn-chain-w)"/><path d="M16.5 46Q38 53 59.5 46M17 52Q38 59 59 52" fill="none" stroke="rgb(0 0 0/.3)" stroke-width="1.5"/></g></svg></button>
+  <div class="say"><h2 id="btn-chain-h">One more hour</h2><p role="status">Pull the cord and go home.</p></div>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-btn-chain')) {
+  s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
+  const $ = (q) => s.querySelector(q), b = $('.pull'), lines = s.querySelectorAll('.cord path'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, LONG = 210, CLICK = 36; let ax = 0, ay = -14, x = 0, y = 0, vx = 0, vy = 0, held = null, raf = 0, last = 0, armed = true, tug = 0;
+  const flip = () => { const on = s.classList.toggle('on'); b.ariaPressed = String(on); $('p').textContent = on ? 'There. The chair still needs a leg.' : 'Dark. It will all be here tomorrow.'; s.dispatchEvent(new CustomEvent('light', { bubbles: true, detail: { on } })); };
+  const draw = () => { const d = Math.hypot(x - ax, y - ay), slack = Math.max(0, LONG - d), a = Math.atan2(x - ax, y - ay) * -57.3; lines.forEach((l) => l.setAttribute('d', `M${ax.toFixed(1)} ${ay}Q${((x + ax) / 2 + slack * .4 - vx * .02).toFixed(1)} ${((y + ay) / 2 + slack * .3).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`)); b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${a.toFixed(1)}deg)`; b.style.transformOrigin = '38px 12px'; };
+  // The wood hangs on a cord that can stretch but not push: gravity, one spring, a little air.
+  const step = (dt) => { if (held) { x += (held.x - x) * .24; y += (held.y - y) * .24; } else { const dx = x - ax, dy = y - ay, d = Math.hypot(dx, dy) || 1, f = d > LONG ? (d - LONG) * 620 : 0; vx += (-dx / d * f - vx * (d > LONG ? 1.5 : .5)) * dt; vy += (2300 + tug - dy / d * f - vy * (d > LONG ? 9 : .5)) * dt; x += vx * dt; y += vy * dt; } };
+  const pulled = () => { const far = Math.hypot(x - ax, y - ay) - LONG; if (armed && far > CLICK) { armed = false; flip(); } else if (far < CLICK * .45) armed = true; };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; for (; dt > 0; dt -= .003) { step(.003); if (held) pulled(); } draw(); const still = !held && !tug && Math.hypot(vx, vy) < 3 && Math.abs(x - ax) < .5; raf = still || !s.isConnected ? 0 : requestAnimationFrame(tick); };
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const at = (e) => { const r = s.getBoundingClientRect(), X = e.clientX - r.left - held.dx, Y = e.clientY - r.top - held.dy, d = Math.hypot(X - ax, Y - ay) || 1, max = LONG + 74 * (1 - Math.exp(-Math.max(0, d - LONG) / 74)), k = d > LONG ? max / d : 1; held.x = ax + (X - ax) * k; held.y = Math.max(ay + 60, ay + (Y - ay) * k); };
+  b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); b.focus({ preventScroll: true, focusVisible: false }); b.setPointerCapture(e.pointerId); const r = s.getBoundingClientRect(); held = { dx: e.clientX - r.left - x, dy: e.clientY - r.top - y, x, y, x0: e.clientX, y0: e.clientY, was: s.classList.contains('on') }; at(e); wake(); });
+  b.addEventListener('pointermove', (e) => { if (held) { const px = held.x, py = held.y; at(e); vx = vx * .5 + (held.x - px) * 22; vy = vy * .5 + (held.y - py) * 22; } });
+  // A tap that does not pull is still meant: the cord is tugged for you.
+  const nudge = () => { flip(); if (calm) return; tug = 26000; vx += 60; wake(); setTimeout(() => { tug = 0; }, 90); };
+  const drop = (e) => { if (!held) return; const h = held; held = null; armed = true; vx = Math.max(-900, Math.min(900, vx)); vy = Math.max(-500, Math.min(500, vy)); if (e.type === 'pointerup' && Math.hypot(e.clientX - h.x0, e.clientY - h.y0) < 6 && h.was === s.classList.contains('on')) nudge(); if (calm) { x = ax; y = ay + LONG; vx = vy = 0; } wake(); };
+  b.addEventListener('pointerup', drop); b.addEventListener('pointercancel', drop); b.addEventListener('click', (e) => { if (!e.detail) nudge(); });
+  new ResizeObserver(() => { const was = ax; ax = s.clientWidth * parseFloat(getComputedStyle(s).getPropertyValue('--px')) / 100; if (!raf || !was) { x = ax; y = ay + LONG; draw(); } else wake(); }).observe(s);
+}
+</script>

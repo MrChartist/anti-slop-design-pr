@@ -1,0 +1,62 @@
+<!--
+id: nav-either-hand
+title: A string of glass beads for either thumb
+use: an app or a phone site used with one hand, outdoors, with three to five places people open again and again
+not: a site people visit once; the order means nothing before there is a habit
+motion: flicked, the beads cross to the other hand one after another on springs and settle with the largest under the thumb; a bead that has been used more often slides past its neighbour
+keys: Tab goes along the beads, the arrows left and right move the string to that hand
+picture: your own, high and wide, one for each place
+-->
+<style>
+.c-nav-either-hand{--u:1;container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:42rem;aspect-ratio:3/2;max-height:max(42rem,min(100svh,64rem));overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body);user-select:none;-webkit-user-select:none}
+.c-nav-either-hand .view img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.c-nav-either-hand .view .on{opacity:1}
+.c-nav-either-hand::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 72% 62% at 12% 34%,rgb(0 0 0/.42),#0000),linear-gradient(rgb(0 0 0/.6),rgb(0 0 0/.3) 38%,#0000 66%)}
+.c-nav-either-hand .is{position:absolute;inset:clamp(24px,4.4cqi,48px) clamp(22px,4.4cqi,48px) auto;display:grid;gap:12px}.c-nav-either-hand :is(h2,p){margin:0}
+.c-nav-either-hand h2{max-width:8ch;font:var(--display-weight) clamp(3.9rem,14cqi,9.5rem)/.86 var(--font-display);letter-spacing:-.065em;font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 40px rgb(0 0 0/.25)}.c-nav-either-hand .is p{margin-top:clamp(4px,1.4cqi,16px);max-width:24rem;font-weight:500;font-size:1.125rem;line-height:1.4;text-shadow:0 1px 14px rgb(0 0 0/.6)}
+.c-nav-either-hand nav{position:absolute;inset:0;pointer-events:none}
+/* Every bead is drawn at its largest and made smaller, so its glass and its word shrink together. */
+.c-nav-either-hand .bead{position:absolute;left:0;top:0;width:var(--d);height:var(--d);margin:calc(var(--d)/-2);display:grid;place-content:center;justify-items:center;gap:5px;padding:0;border:0;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);color:#fff;font:600 calc(var(--d)*.144)/1 var(--font-body);letter-spacing:-.01em;cursor:grab;pointer-events:auto;touch-action:pan-y;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}.c-nav-either-hand .held .bead{cursor:grabbing}
+.c-nav-either-hand .bead svg{width:calc(var(--d)*.29);height:calc(var(--d)*.29)}.c-nav-either-hand svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c-nav-either-hand .bead[aria-current]{background:radial-gradient(90% 80% at 40% 0,#fff,rgb(255 255 255/.86));color:#000}
+.c-nav-either-hand .hand{position:absolute;bottom:26px;left:0;display:flex;align-items:center;gap:10px;height:52px;padding:0 20px 0 14px;border:0;border-radius:99px;background:rgb(0 0 0/.34);color:#fff;font:600 1.0625rem/1 var(--font-body);cursor:pointer;pointer-events:auto;text-shadow:0 1px 10px rgb(0 0 0/.8);filter:drop-shadow(0 1px 5px rgb(0 0 0/.5));-webkit-tap-highlight-color:transparent}.c-nav-either-hand .hand svg{width:26px}.c-nav-either-hand .right .hand{left:14px}.c-nav-either-hand .left .hand{left:auto;right:14px;flex-direction:row-reverse;padding:0 14px 0 20px}
+.c-nav-either-hand :is(.bead,.hand):focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:36rem){.c-nav-either-hand .hand{bottom:20px}.c-nav-either-hand .hand span{display:none}.c-nav-either-hand .hand{padding:0!important;width:52px;justify-content:center;background:rgb(0 0 0/.34)}}
+@media (forced-colors:active){.c-nav-either-hand .bead[aria-current]{background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.c-nav-either-hand :is(.view img,.bead){transition:none}}
+</style>
+<div class="c-nav-either-hand">
+  <div class="view"></div><div class="is"><h2></h2><p></p></div>
+  <nav class="right" aria-label="Main"><button class="hand" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V12m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-4.6-2.2L4.6 15a1.6 1.6 0 0 1 2.3-2.2L8 14"/></svg><span></span></button></nav>
+  <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
+</div>
+<script type="module" async>
+/* Name, how often it was opened this week, drawing, picture, what the page says. In a real app the count comes from the phone it runs on. */
+const PLACES = [
+  ['Map', 14, 'M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7zM9 4v13M15 7v13', 'pictures/place-12.webp', '3.2 km to go', 'Down to the beach by the steps, then keep the sea on your right.'],
+  ['Tides', 13, 'M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2', 'pictures/sea-2.webp', 'Low at 14:10', 'You can walk round the point from one until a quarter past three.'],
+  ['Notes', 6, 'M6 3h12v18H6zM9.5 8h5M9.5 12h5M9.5 16h3', 'pictures/place-19.webp', 'The gate sticks', 'Lift it, then push. You wrote that on Tuesday.'],
+  ['Wind', 3, 'M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7', 'pictures/sky-3.webp', 'Rain by four', 'West, thirty-five an hour on the headland. Take the low path home.'],
+];
+for (const s of document.querySelectorAll('.c-nav-either-hand')) {
+  const $ = (q) => s.querySelector(q), nav = $('nav'), hand = $('.hand'), calm = matchMedia('(prefers-reduced-motion:reduce)'), used = PLACES.map((p) => p[1]); let at = 0, side = 1, order = [], W = 0, H = 0, D = 0, raf = 0, last = 0, held = null, moved = false;
+  $('.view').innerHTML = PLACES.map(([, , , p]) => `<img src="${p}" alt="">`).join('');
+  const beads = PLACES.map(([n, , d], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'bead'; b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}`; Object.assign(b, { x: 0, y: 0, k: 1, v: [0, 0, 0] }); b.onclick = (e) => { if (!moved || !e.detail) open(i); }; return b; });
+  /* A thumb turns about the corner of the phone: near it the beads are large and low, further off smaller and a little higher. On a phone they stand round the first one. */
+  const spot = (r) => { if (W < 577) { const k = [1, .8, .75, .72][r], c = D * .62, a = (r - 1) * Math.PI / 4, R = D * .985; const x = c + (r ? Math.cos(a) * R : 0), y = H - c - (r ? Math.sin(a) * R : 0); return [side ? W - x : x, y, k]; } const size = [1, .87, .76, .68], gap = D * .06; let from = D * .16; for (let i = 0; i < r; i++) from += D * size[i] + gap; const x = from + D * size[r] / 2, y = H - D * .16 - D / 2 - D * .075 * r * r + D * (1 - size[r]) * .28; return [side ? W - x : x, y, size[r]]; };
+  const put = (b) => { const q = Math.min(.14, Math.abs(b.v[0]) / 9000); b.style.transform = `translate(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px) scale(${(b.k * (1 + q)).toFixed(3)},${(b.k * (1 - q)).toFixed(3)})`; };
+  const aim = (b, r) => { const [x, y, k] = spot(r); return [x + (held ? held.dx * (1 - r * .05) : 0), y, k]; };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000), rest = true; last = now; for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); order.forEach((i, r) => { const b = beads[i], to = aim(b, r), k = (held ? 640 : 170) - r * (held ? 110 : 26), c = held ? 38 : 19 - r * .8; ['x', 'y', 'k'].forEach((n, j) => { b.v[j] += ((to[j] - b[n]) * k - b.v[j] * c) * h; b[n] += b.v[j] * h; }); }); } order.forEach((i, r) => { const b = beads[i], to = aim(b, r); if (Math.abs(to[0] - b.x) + Math.abs(to[1] - b.y) > .3 || Math.abs(b.v[0]) > 4 || Math.abs(to[2] - b.k) > .002) rest = false; else { [b.x, b.y, b.k] = to; b.v = [0, 0, 0]; } put(b); }); raf = rest || !s.isConnected ? 0 : requestAnimationFrame(tick); };
+  const jump = () => order.forEach((i, r) => { const b = beads[i]; [b.x, b.y, b.k] = aim(b, r); b.v = [0, 0, 0]; put(b); }), wake = () => { if (calm.matches) jump(); else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const sort = () => { const was = order.join(); order = beads.map((_, i) => i).sort((a, b) => used[b] - used[a] || order.indexOf(a) - order.indexOf(b)); if (order.join() === was) return false; const f = document.activeElement; nav.append(...order.map((i) => beads[i])); if (beads.includes(f)) f.focus({ preventScroll: true }); return true; };
+  const page = (i) => { at = i; beads.forEach((b, n) => { n === i ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); b.setAttribute('aria-label', `${PLACES[n][0]}, opened ${used[n]} times this week`); $('.view').children[n].classList.toggle('on', n === i); }); $('h2').textContent = PLACES[i][4]; $('.is p').textContent = PLACES[i][5]; };
+  const open = (i) => { if (i !== at) used[i]++; const up = sort(); page(i); $('[role=status]').textContent = `${PLACES[i][4]}. ${PLACES[i][5]}${up ? ` ${PLACES[order[0]][0]} is now the one you open most, so it is nearest your thumb.` : ''}`; wake(); };
+  const lean = (r) => { const news = r !== side; side = r; nav.className = r ? 'right' : 'left'; hand.lastElementChild.textContent = r ? 'For the left hand' : 'For the right hand'; hand.setAttribute('aria-label', hand.lastElementChild.textContent); if (news) $('[role=status]').textContent = `The bar is under your ${r ? 'right' : 'left'} thumb`; wake(); };
+  hand.onclick = () => lean(side ? 0 : 1);
+  nav.addEventListener('pointerdown', (e) => { moved = false; const b = e.target.closest('.bead'); if (!b || e.button) return; held = { x0: e.clientX, dx: 0, id: e.pointerId, t: e.timeStamp, v: 0, x: e.clientX }; });
+  nav.addEventListener('pointermove', (e) => { if (!held) return; const dx = e.clientX - held.x0; if (!moved && Math.abs(dx) > 7) { moved = true; nav.setPointerCapture(held.id); nav.classList.add('held'); } if (!moved) return; held.v = held.v * .5 + (e.clientX - held.x) / Math.max(4, e.timeStamp - held.t) * .5; held.x = e.clientX; held.t = e.timeStamp; held.dx = dx; wake(); });
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { if (!held) return; const go = held.dx + held.v * 260; held = null; if (!moved) return; lean(side ? (go < -W * .22 ? 0 : 1) : go > W * .22 ? 1 : 0); });
+  nav.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); lean(+(e.key === 'ArrowRight')); } });
+  const fit = () => { W = s.clientWidth; H = s.clientHeight; D = W < 577 ? 118 : Math.min(136, W * .16 + 20); s.style.setProperty('--d', `${D}px`); if (!raf) jump(); };
+  sort(); fit(); page(0); lean(1); new ResizeObserver(fit).observe(s);
+}
+</script>

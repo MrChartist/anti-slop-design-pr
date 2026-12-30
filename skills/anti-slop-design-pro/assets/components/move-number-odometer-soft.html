@@ -1,0 +1,49 @@
+<!--
+id: move-number-odometer-soft
+title: A number as wide as the page that changes with rolling light
+use: one large number people change themselves: a distance, a price, a saving
+not: numbers that change by themselves all day, or a row of three
+motion: only the figures that changed roll, each on its own spring, and light up while they are on the way. Without motion they change at once
+keys: one slider: arrows, Page Up and Page Down, Home and End
+picture: place-6.webp, somebody small on foot under the number
+-->
+<style>
+.c-move-number-odometer-soft{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font:550 1.0625rem/1.42 var(--font-body)}
+.c-move-number-odometer-soft :is(h2,h3){margin:0;font:var(--display-weight) 1em/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-move-number-odometer-soft p{margin:0}.c-move-number-odometer-soft [hidden]{display:none!important}
+.c-move-number-odometer-soft :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-move-number-odometer-soft .hid{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-move-number-odometer-soft{height:clamp(37rem,66.6cqi,64rem);color:#0a3442;background:#cfe6ea}
+.c-move-number-odometer-soft>.ph{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 84%}
+.c-move-number-odometer-soft h2{position:absolute;left:clamp(22px,4cqi,44px);top:clamp(20px,3.2cqi,34px);font-size:clamp(1.5rem,3.2cqi,3rem);line-height:1.1}
+.c-move-number-odometer-soft .num{position:absolute;left:0;right:0;top:28.5%;translate:0 -50%;display:flex;justify-content:center;align-items:baseline;height:1.16em;font:650 clamp(7rem,28cqi,30rem)/1.16 var(--font-display);letter-spacing:0;font-variant-numeric:tabular-nums;-webkit-mask:linear-gradient(#0000,#000 14% 97%,#0000);mask:linear-gradient(#0000,#000 14% 97%,#0000)}
+.c-move-number-odometer-soft .num>span{position:relative;display:block;height:1.16em;width:var(--w,.58em);transition:width .5s var(--ease-out),opacity .3s}.c-move-number-odometer-soft .num>span.sep{width:var(--w,.2em)}.c-move-number-odometer-soft .num>span.off{width:0;opacity:0}
+.c-move-number-odometer-soft .num b{position:absolute;left:50%;top:0;font-weight:inherit;translate:-50%;will-change:transform,opacity}
+/* the light that comes with a figure on the move */
+.c-move-number-odometer-soft .num b{color:color-mix(in oklab,#0a3442,oklch(from var(--accent) .66 .19 45) calc(var(--g,0)*90%));text-shadow:0 0 .3em rgb(255 255 255/calc(var(--g,0)*.8))}
+.c-move-number-odometer-soft .foot{position:absolute;inset:auto clamp(22px,4cqi,44px) clamp(22px,3.4cqi,36px);display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);align-items:center;gap:14px 34px}
+.c-move-number-odometer-soft .foot p{font-size:1.1875rem;font-weight:600}.c-move-number-odometer-soft .foot p b{display:block;font-size:1.625rem;letter-spacing:-.02em;line-height:1.2;font-weight:600}
+.c-move-number-odometer-soft label{position:relative;display:block;height:64px;border-radius:99px;background:rgb(120 52 20/.34);box-shadow:inset 0 2px 5px rgb(70 24 4/.5),0 1px 0 rgb(255 255 255/.5)}
+.c-move-number-odometer-soft label i{position:absolute;inset:6px auto 6px 6px;width:calc(52px + (100% - 64px)*var(--at,.3));border-radius:99px;background:linear-gradient(90deg,rgb(255 255 255/.5),#fff);box-shadow:inset 0 1px 0 rgb(255 255 255/.25)}
+.c-move-number-odometer-soft label i::after{content:"";position:absolute;right:0;top:0;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 40% 22%,#fff,oklch(from var(--accent) .9 .05 60) 78%);box-shadow:inset 0 -3px 5px rgb(0 0 0/.12),0 2px 4px rgb(0 0 0/.3),0 12px 20px -6px rgb(0 0 0/.6);transition:scale .35s var(--spring)}.c-move-number-odometer-soft label:active i::after{scale:1.08}
+.c-move-number-odometer-soft input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;touch-action:pan-y}.c-move-number-odometer-soft label:has(:focus-visible){outline:3px solid currentColor;outline-offset:4px}
+@container (max-width:40rem){.c-move-number-odometer-soft .foot{grid-template-columns:1fr}.c-move-number-odometer-soft .num{top:26%}.c-move-number-odometer-soft>.ph{object-position:50% 100%}}
+@media (prefers-reduced-motion:reduce){.c-move-number-odometer-soft *{transition:none!important}}
+.c-move-number-odometer-soft .foot::before{content:"";position:absolute;z-index:-1;inset:-40px auto -60px -60px;width:30rem;background:radial-gradient(closest-side,rgb(255 226 204/.9),#0000)}
+</style>
+<section class="c-move-number-odometer-soft" aria-label="How far you walk in a year"><img class="ph" src="pictures/place-6.webp" alt=""><h2>Kilometres on foot, in one year</h2>
+  <div class="num" aria-hidden="true"></div><p class="hid" role="status"></p>
+  <div class="foot"><p><b></b>of 70 cm, every day</p><label><i></i><input type="range" min="2000" max="20000" step="500" value="7500" aria-label="Steps a day"></label></div>
+</section>
+<script type="module" async>
+const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
+for (const s of document.querySelectorAll('.c-move-number-odometer-soft')) {
+  const $ = (q) => s.querySelector(q), num = $('.num'), r = $('input'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, fmt = (n) => n.toLocaleString('en-GB'); let late;
+  /* thousands, comma, hundreds, tens, ones; every figure keeps its own place on an endless drum */
+  num.innerHTML = '<span></span><span class="sep"><b>,</b></span><span></span><span></span><span></span>'; const cols = [...num.querySelectorAll('span:not(.sep)')].map((e, i) => { e.innerHTML = '<b></b><b></b><b></b>'; return { e, b: [...e.children], y: 0, v: 0, to: 0, w: 1 - i * .14 }; });
+  const draw = () => { for (const c of cols) { const g = Math.min(1, Math.abs(c.v) / 7), n = Math.round(c.y); c.b.forEach((b, k) => { const d = n + k - 1, off = d - c.y, t = String(((d % 10) + 10) % 10); if (b.textContent !== t) b.textContent = t; b.style.transform = `translateY(${(off * .92).toFixed(4)}em) scaleY(${(1 - Math.min(.3, Math.abs(off) * .3)).toFixed(3)})`; b.style.opacity = Math.max(0, 1 - Math.abs(off) * 1.12).toFixed(3); b.style.setProperty('--g', g.toFixed(3)); }); } };
+  const run = steps((dt) => { let more = false; for (const c of cols) { c.v += ((c.to - c.y) * 90 * c.w - c.v * 14.5) * dt; c.y += c.v * dt; if (Math.abs(c.to - c.y) + Math.abs(c.v) < .002) { c.y = c.to; c.v = 0; } else more = true; } return more; }, draw);
+  const set = (n, quick) => { const d = String(n).padStart(4, '0'); cols.forEach((c, i) => { let k = +d[i] - (((c.to % 10) + 10) % 10); if (k > 5) k -= 10; if (k < -5) k += 10; c.to += k; }); num.firstChild.classList.toggle('off', n < 1000); num.children[1].classList.toggle('off', n < 1000); if (quick || calm) { for (const c of cols) { c.y = c.to; c.v = 0; } draw(); } else run(); };
+  const read = (quick) => { const n = +r.value, km = Math.round(n * .7 * 365 / 1000); s.style.setProperty('--at', (n - 2000) / 18000); $('.foot b').textContent = `${fmt(n)} steps`; r.ariaValueText = `${fmt(n)} steps a day, ${fmt(km)} kilometres a year`; set(km, quick); clearTimeout(late); if (!quick) late = setTimeout(() => { $('[role=status]').textContent = `${fmt(km)} kilometres`; }, 500); };
+  r.addEventListener('input', () => read()); read(true);
+}
+</script>

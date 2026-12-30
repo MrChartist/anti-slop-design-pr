@@ -1,0 +1,64 @@
+<!--
+id: toast-undo
+title: Done, and you can take it back
+use: anything reversible, in place of "Are you sure?"
+not: errors people must act on, or money that has left
+motion: rises from the edge, leaves quicker than it came; a ring runs down with the time left and stands still while the clock does
+keys: Ctrl or Command Z undoes the latest; the clock stops while it is hovered or focused, or the page is out of sight
+picture: work-3.webp, the desk the orders are looked at on
+-->
+<style>
+.c-toast-undo{container-type:inline-size;padding:clamp(18px,5cqi,48px) clamp(10px,4cqi,48px) 0;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#fff;color:var(--ink);font-family:var(--font-body)}
+.c-toast-undo>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:0 50%}
+.c-toast-undo .desk{max-width:36rem;margin:0 auto;padding:clamp(18px,3cqi,28px) 8px 8px;border-radius:var(--r-l);corner-shape:var(--corner);--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:56rem){.c-toast-undo .desk{margin-right:0;width:34rem}}
+.c-toast-undo h2{margin:0 14px 18px;font:var(--display-weight) clamp(2rem,6cqi,2.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-toast-undo .c-list{list-style:none;margin:0;padding:6px;border-radius:calc(var(--r-l) - 8px);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--soft-edge);min-height:15.5rem}
+.c-toast-undo .c-list:empty::after{content:"Nothing open. Undo brings one back.";display:grid;place-items:center;min-height:14.75rem;padding:0 16px;text-align:center;color:var(--muted);font-weight:500}
+.c-toast-undo .c-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:5rem;padding:0 8px 0 14px}
+.c-toast-undo .c-list li+li{border-top:1px solid color-mix(in oklab,var(--ink) 8%,#0000)}
+.c-toast-undo .c-list span{font-weight:600;letter-spacing:-.01em}.c-toast-undo .c-list small{display:block;font-weight:500;font-size:.875rem;color:var(--muted)}
+.c-toast-undo button{flex:none;min-height:44px;padding:0 1.2em;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);font:600 .9375rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring),box-shadow .18s}
+.c-toast-undo button:active{scale:.95;box-shadow:var(--soft-down)}
+@media (hover:hover){.c-toast-undo .c-list button:hover{box-shadow:var(--soft-over)}}
+.c-toast-undo button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-toast-undo .c-toasts{position:sticky;z-index:5;bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:5.5rem;margin:8px 0 12px;padding:0;list-style:none;pointer-events:none}
+.c-toast-undo .c-toasts li{pointer-events:auto;flex:none;display:flex;align-items:center;gap:14px;max-width:100%;box-sizing:border-box;padding:8px 8px 8px 14px;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);border-radius:min(var(--radius-control),99px);font-weight:600;opacity:1;translate:0 0;transition:opacity 220ms var(--ease-out),translate 320ms var(--ease-out)}
+@starting-style{.c-toast-undo .c-toasts li{opacity:0;translate:0 120%}}
+.c-toast-undo .c-toasts li.bye{opacity:0;translate:0 40%;transition-duration:140ms}
+.c-toast-undo .c-toasts svg{flex:none;width:26px;height:26px;rotate:-90deg;fill:none;stroke:currentColor;stroke-width:3}.c-toast-undo circle:first-child{opacity:.25}
+.c-toast-undo circle+circle{stroke-linecap:round;stroke-dasharray:1 1;animation:c-toast-undo-run var(--ms) linear forwards}.c-toast-undo li.held circle+circle{animation-play-state:paused}
+@keyframes c-toast-undo-run{to{stroke-dashoffset:1}}
+.c-toast-undo .c-toasts button{background:color-mix(in oklab,var(--shine-ink) 16%,#0000);box-shadow:inset 0 0 0 .5px color-mix(in oklab,var(--shine-ink) 34%,#0000);color:inherit}
+.c-toast-undo .c-toasts button:focus-visible{outline-color:currentColor;outline-offset:-3px}
+@container (min-width:56rem){.c-toast-undo .c-toasts{margin-left:auto;width:34rem}}
+@media (forced-colors:active){.c-toast-undo :is(button,.c-toasts li){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-toast-undo .c-toasts li{transition:opacity 120ms linear;translate:none!important}.c-toast-undo button{transition:none}}
+.c-toast-undo .c-list li+li{border:0}.c-toast-undo .c-list small{font-size:1rem}.c-toast-undo .c-list span{font-size:1.125rem}.c-toast-undo button{font-size:1rem;min-height:48px}.c-toast-undo h2{letter-spacing:-.05em}
+@container (min-width:46rem){.c-toast-undo .desk{width:min(100%,42rem);max-width:none;box-sizing:border-box;margin-right:0}.c-toast-undo h2{font-size:clamp(2.75rem,5.4cqi,4.4rem);margin:6px 18px 22px}.c-toast-undo .c-list li{min-height:6.6rem;padding:0 14px 0 22px}.c-toast-undo .c-list{min-height:20.5rem}.c-toast-undo .c-list span{font-size:1.25rem}.c-toast-undo .c-toasts{margin-left:auto;width:42rem;max-width:100%}}
+</style>
+<section class="c-toast-undo" aria-label="Open orders"><img class="bg" src="pictures/work-3.webp" alt="A laptop, a phone and a cup of coffee on a wooden desk">
+  <div class="desk"><h2>Open orders</h2>
+    <ul class="c-list"><li><span>Order 8841, Hallam<small>Two crates of jars</small></span><button type="button" aria-label="Archive order 8841">Archive</button></li><li><span>Order 8852, Okafor<small>Flour, 25 kg</small></span><button type="button" aria-label="Archive order 8852">Archive</button></li><li><span>Order 8860, Lindqvist<small>Seed trays and soil</small></span><button type="button" aria-label="Archive order 8860">Archive</button></li></ul></div>
+  <ol class="c-toasts" role="status" aria-live="polite"></ol>
+</section>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-toast-undo')) {
+  const box = r.querySelector('.c-toasts'), list = r.querySelector('.c-list'), stack = [];
+  /* Do the thing first, then offer the way back. `undo` must restore exactly what was there. */
+  const toast = (message, undo, ms = 8000) => {
+    const li = document.createElement('li'); li.style.setProperty('--ms', `${ms}ms`);
+    li.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9" pathLength="1"/></svg><span></span><button type="button">Undo</button>'; li.querySelector('span').textContent = message;
+    let left = ms, since = 0, timer = 0, over = false, inside = false, gone = false;
+    const it = {}, bye = () => { if (gone) return; gone = true; clearTimeout(timer); document.removeEventListener('visibilitychange', sync); stack.splice(stack.indexOf(it), 1); li.classList.add('bye'); setTimeout(() => li.remove(), 160); };
+    // One clock, many reasons to stop it: it runs only when none of them holds.
+    const sync = () => { if (gone) return; const held = over || inside || document.hidden; li.classList.toggle('held', held); if (held && timer) { clearTimeout(timer); timer = 0; left -= performance.now() - since; } else if (!held && !timer) { since = performance.now(); timer = setTimeout(bye, left); } };
+    it.undo = () => { if (gone) return; bye(); undo(); }; it.bye = bye; li.querySelector('button').onclick = it.undo;
+    li.onpointerenter = () => { over = true; sync(); }; li.onpointerleave = () => { over = false; sync(); };
+    li.addEventListener('focusin', () => { inside = true; sync(); }); li.addEventListener('focusout', (e) => { if (li.contains(e.relatedTarget)) return; inside = false; sync(); });
+    document.addEventListener('visibilitychange', sync); stack.push(it); box.append(li); while (stack.length > 3) stack[0].bye(); sync();
+  };
+  addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && stack.length && !e.defaultPrevented && !e.target.closest?.('input,textarea,[contenteditable]')) { e.preventDefault(); stack.at(-1).undo(); } });
+  list.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const li = b.closest('li'), next = li.nextElementSibling, name = li.querySelector('span').firstChild.textContent; li.remove(); (next || list.lastElementChild)?.querySelector('button').focus({ preventScroll: true }); toast(`${name} archived`, () => { list.insertBefore(li, next?.isConnected ? next : null); b.focus({ preventScroll: true }); }); });
+}
+</script>

@@ -1,0 +1,63 @@
+<!--
+id: ppl-word-faces
+title: Press a word, and the people who know about it come forward
+use: a place where people ask for a subject before they ask for a name: a workshop, a library, a town office
+not: ten people who all do the same thing
+motion: the faces that belong to the word glide to the front in 700ms on a spring; the others step back and lose focus. Nothing moves until a word is pressed
+keys: the words are buttons, Tab goes through them, Enter picks one and lets it go again
+picture: person-wing, person-duke, person-lynch, person-london, person-kwint and person-paint.webp, photographs by Howard Hollem and Jack Delano, 1942 and 1943. What is said about each person is in the caption of the photograph
+-->
+<style>
+.c-ppl-word-faces{container-type:inline-size;position:relative;isolation:isolate;font:500 1.0625rem/1.42 var(--font-body)}
+.c-ppl-word-faces *{box-sizing:border-box}
+.c-ppl-word-faces :where(h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-ppl-word-faces :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ppl-word-faces :where(p){text-wrap:pretty}
+.c-ppl-word-faces button{font:inherit;color:inherit}
+.c-ppl-word-faces button{padding:0;border:0;background:none;text-align:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-ppl-word-faces a{color:inherit;-webkit-tap-highlight-color:transparent}
+.c-ppl-word-faces img{display:block;max-width:none}
+.c-ppl-word-faces :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-ppl-word-faces [hidden]{display:none!important}
+.c-ppl-word-faces{--k:oklch(from var(--accent) .24 .11 300);overflow:hidden;padding:clamp(20px,3cqi,34px) clamp(18px,4cqi,44px) clamp(26px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--k);text-align:center;background:radial-gradient(70cqi 30rem at 50% 0,#fff,#0000),linear-gradient(oklch(from var(--accent) .93 .04 310),oklch(from var(--accent) .82 .09 300))}
+.c-ppl-word-faces .stage{position:relative;height:21.5rem}
+.c-ppl-word-faces figure{position:absolute;left:50%;top:0;width:11rem;margin-left:-5.5rem;transform:translate(var(--x),var(--y)) scale(var(--s));transition:transform .75s cubic-bezier(.3,1.25,.4,1),filter .5s,opacity .5s}
+.c-ppl-word-faces .f{position:relative;width:11rem;height:11rem;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 26px 44px -20px oklch(from var(--accent) .3 .14 300/.8)}
+.c-ppl-word-faces .f::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.55),inset 0 4px 4px -1px rgb(255 255 255/.8),inset 0 -12px 18px -8px rgb(255 255 255/.45)}
+.c-ppl-word-faces .f img{position:absolute;filter:brightness(1.2) saturate(.95)}
+.c-ppl-word-faces figure.back{filter:blur(2.5px) saturate(.6);opacity:.55}
+.c-ppl-word-faces figcaption{position:absolute;top:calc(11rem + 14px);left:50%;width:min(16rem,28cqi);translate:-50%;opacity:0;visibility:hidden;font-weight:600;line-height:1.32;font-size:1rem;transition:opacity .15s}
+.c-ppl-word-faces figcaption b{display:block;font-size:1.3rem;line-height:1.15;margin-bottom:4px;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ppl-word-faces .on figcaption{opacity:1;visibility:visible;transition:opacity .35s .3s}
+.c-ppl-word-faces h2{font-size:1.0625rem;letter-spacing:0;font-weight:600;font-family:var(--font-body);min-height:1.5em}
+.c-ppl-word-faces .c{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(16px,3cqi,34px);max-width:58rem;margin:6px auto 0}
+.c-ppl-word-faces .c button{position:relative;min-height:44px;font-size:clamp(2.6rem,8cqi,5.6rem);line-height:1.12;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);transition:opacity .3s,scale .4s var(--spring)}
+.c-ppl-word-faces .c button::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.07em;border-radius:9px;background:currentColor;scale:0 1;transform-origin:0 50%;transition:scale .4s var(--ease-out)}
+.c-ppl-word-faces .c button[aria-pressed=true]::after{scale:1}
+.c-ppl-word-faces .c:has([aria-pressed=true]) button[aria-pressed=false]{opacity:.42}
+.c-ppl-word-faces .c button:active{scale:.97}
+.c-ppl-word-faces .c button:focus-visible{border-radius:12px;opacity:1!important}
+@media (hover:hover){.c-ppl-word-faces .c button:hover{opacity:.8!important}}
+@container (max-width:39.99rem){.c-ppl-word-faces .stage{height:29.5rem}.c-ppl-word-faces figcaption{width:max(9.7rem,24cqi);font-size:.9rem}.c-ppl-word-faces figcaption b{font-size:1.05rem}}
+@media (prefers-reduced-motion:reduce){.c-ppl-word-faces *,.c-ppl-word-faces ::before,.c-ppl-word-faces ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-ppl-word-faces" aria-labelledby="ppl-word-faces-h"><div class="stage"></div><h2 id="ppl-word-faces-h" role="status">What is it about? Press a word</h2><div class="c"></div></section>
+<script type="module" async>
+/* name, picture, words for it, middle of the face across and down, how large the picture lies in the circle, shape of the picture; then what each word brings out of them */
+const ALL = [['James Lynch', 'pictures/person-lynch.webp', 'A man in round glasses and a cap with goggles, looking up', .4, .43, 1.42, 1.25, { trains: 'Works in the roundhouse at Proviso yard', Chicago: 'Proviso yard, winter of 1942' }], ['Irma Lee McElroy', 'pictures/person-wing.webp', 'A dark-haired woman in white, painting a star on a wing', .52, .23, 3.3, .768, { paint: 'Paints the star on the wings, by hand', aeroplanes: 'Naval Air Base, Corpus Christi' }], ['William London', 'pictures/person-london.webp', 'A man with coal dust on his face and goggles on his cap', .5, .28, 2.5, 1.25, { trains: 'Twenty-five years on the railway', Chicago: 'Proviso yard, winter of 1942' }], ['Doris Duke', 'pictures/person-duke.webp', 'A woman with pinned-up hair, looking closely at what is in her hands', .5, .32, 1.75, 1.25, { aeroplanes: 'Makes old spark plugs good again', sparks: 'Naval Air Base, Corpus Christi, 1942' }], ['The man from the laboratory', 'pictures/person-paint.webp', 'A man in a grey coat comparing coloured samples on a shelf', .6, .27, 3.1, 1.25, { paint: 'Compares samples. Nobody wrote down his name', trains: 'The railway’s own paint laboratory', Chicago: '40th Street yard' }], ['Angeline Kwint', 'pictures/person-kwint.webp', 'A woman in a blue cap crouching beside a large tyre', .38, .23, 2.6, 1.25, { tyres: 'Checks the tyres of trailers, Milwaukee, 1943' }]];
+const WORDS = ['paint', 'trains', 'tyres', 'aeroplanes', 'sparks', 'Chicago'], NUM = ['', 'One person knows', 'Two people know', 'Three people know'];
+for (const s of document.querySelectorAll('.c-ppl-word-faces')) {
+  const stage = s.querySelector('.stage'), c = s.querySelector('.c'), h = s.querySelector('h2'); let now = '';
+  stage.innerHTML = ALL.map(([n, src, alt, x, y, z, r]) => `<figure><div class="f"><img src="${src}" alt="${alt}" draggable="false" style="width:${z * 100}%;left:${50 - x * z * 100}%;top:${50 - y * z * r * 100}%"></div><figcaption><b>${n}</b><span></span></figcaption></figure>`).join('');
+  c.innerHTML = WORDS.map((w) => `<button type="button" aria-pressed="false">${w}</button>`).join(''); const figs = [...stage.children], keys = [...c.children];
+  const put = () => { const W = stage.clientWidth, slim = W < 600, H = stage.clientHeight, on = ALL.map((p, i) => i).filter((i) => ALL[i][7][now]), off = ALL.map((p, i) => i).filter((i) => !on.includes(i)), set = (i, x, y, k, z) => { const e = figs[i]; e.style.setProperty('--x', `${x.toFixed(0)}px`); e.style.setProperty('--y', `${y.toFixed(0)}px`); e.style.setProperty('--s', k.toFixed(3)); e.style.zIndex = z; };
+    /* Nobody asked for: all six stand in a loose half circle, or in two rows on a phone. */
+    if (!now) ALL.forEach((p, i) => { const n = slim ? 3 : 6, j = i % n, t = (j - (n - 1) / 2) / ((n - 1) / 2), k = slim ? Math.min(.72, W / 560) : Math.min(1, W / 1010) * (.86 + (i % 2) * .16); set(i, t * (slim ? W * .335 : W * .415), slim ? 20 + (i > 2 ? H * .44 : 0) + (j % 2) * 26 : 96 * (1 - t * t) + 14 - (i % 2) * 22, k, 1); });
+    else { const n = on.length, two = slim && n > 1, k = slim ? (n > 2 ? .62 : .84) : 1.08; on.forEach((i, j) => { const t = j - (n - 1) / 2; set(i, slim && n > 2 ? (j === 2 ? 0 : (j - .5) * W * .48) : t * (slim ? W * .5 : Math.min(272, W * .31)), slim && n > 2 ? (j === 2 ? H * .43 : -20) : slim ? 40 : 16, k, 3); figs[i].style.setProperty('--c', 1 / k); });
+      off.forEach((i, j) => { const m = off.length, side = j % 2 ? 1 : -1, row = j >> 1; slim ? (on.length > 2 ? set(i, side * W * .4, H * .36 + row * 68, .34, 1) : set(i, (j - (m - 1) / 2) * W * .2, H - 128, .34, 1)) : set(i, side * (W * .5 - 12), 10 + row * 92, .5, 1); }); }
+    figs.forEach((e, i) => { const y = on.includes(i); e.classList.toggle('on', y); e.classList.toggle('back', !!now && !y); e.querySelector('span').textContent = ALL[i][7][now] || ''; e.querySelector('figcaption').style.scale = y ? 1 / parseFloat(e.style.getPropertyValue('--s')) : 1; e.querySelector('figcaption').style.transformOrigin = '50% 0'; });
+    keys.forEach((b) => { b.ariaPressed = String(b.textContent === now); }); return on; };
+  c.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; now = now === b.textContent ? '' : b.textContent; const on = put(); h.textContent = now ? `${NUM[on.length]} about ${now}: ${on.map((i) => ALL[i][0].replace('The', 'the')).join(', ').replace(/, ([^,]*)$/, ' and $1')}` : 'What is it about? Press a word'; });
+  new ResizeObserver(put).observe(stage); put();
+}
+</script>

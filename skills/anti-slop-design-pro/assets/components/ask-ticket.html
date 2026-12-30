@@ -1,0 +1,50 @@
+<!--
+id: ask-ticket
+title: A ticket that tears when you take it
+use: one event with a place and an hour, where the yes gives people something to keep
+not: a sale, a newsletter, or a ticket shape around something nobody is admitted to
+motion: the stub tears off along the holes and turns three degrees, 420ms; giving it back closes the gap
+keys: one button takes the seat, then the calendar link and the way back follow it
+-->
+<style>
+.c-ticket{container-type:inline-size;font-family:var(--font-body)}
+.c-ticket .t{--h:13px;--r:clamp(20px,3cqi,30px);display:grid;filter:drop-shadow(0 1px 1px rgb(0 0 0/.25)) drop-shadow(0 22px 22px rgb(0 0 0/.24))}
+.c-ticket .t>*{min-width:0}
+.c-ticket .show{position:relative;display:grid;min-height:clamp(25rem,60cqi,54rem);border-radius:var(--r) var(--r) 0 0;overflow:clip;color:#fff;background:radial-gradient(50% 80% at 76% 46%,oklch(from var(--accent) .5 calc(c*.75) h),#0000 72%),linear-gradient(150deg,oklch(from var(--accent) .32 calc(c*.7) h),oklch(from var(--accent) .17 calc(c*.5) h));--m:radial-gradient(circle at 0 100%,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--h),#000 calc(var(--h) + .5px)) 100% 0/51% 100% no-repeat;mask:var(--m)}
+.c-ticket .show::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(116deg,#0000 34%,rgb(255 255 255/.1) 46%,rgb(255 255 255/.02) 54%,#0000 60%);box-shadow:inset 0 1.5px 1px -.5px rgb(255 255 255/.6);pointer-events:none}
+.c-ticket .words{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;max-width:min(62%,38rem);padding:clamp(20px,4.6cqi,64px);font-size:clamp(1rem,1.75cqi,1.375rem)}
+.c-ticket h3{margin:0;font:var(--display-weight) clamp(2.1rem,7.4cqi,6.4rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;line-height:.96}
+.c-ticket p{margin:0;font-weight:500}.c-ticket .when{margin-top:auto;font-weight:600;line-height:1.45}
+.c-ticket .show img{position:absolute;right:5%;top:50%;height:104%;width:auto;translate:0 -50%;rotate:11deg;filter:drop-shadow(-16px 26px 18px rgb(0 0 0/.55))}
+.c-ticket .stub{position:relative;display:grid;align-content:center;gap:14px;padding:clamp(24px,4cqi,34px);color:var(--ink);background:radial-gradient(120% 90% at 20% 0,oklch(from var(--surface) min(1,calc(l + .06)) c h),#0000 70%),color-mix(in oklab,var(--surface),var(--ink) 3%);border-radius:0 0 var(--r) var(--r);transform-origin:0 0;transition:translate .42s var(--ease-move),rotate .42s var(--ease-move);--m:radial-gradient(circle at 0 0,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--h),#000 calc(var(--h) + .5px)) 100% 0/51% 100% no-repeat;mask:var(--m)}
+.c-ticket .stub::before{content:"";position:absolute;inset:-1.5px 24px auto;border-top:3px dotted color-mix(in srgb,var(--ink) 45%,transparent)}
+.c-ticket .seat{margin:0;font:var(--display-weight) 4rem/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;line-height:.95}.c-ticket .stub [role=status]{color:var(--muted);text-wrap:balance}
+.c-ticket .torn .stub{translate:6px 14px;rotate:2deg}
+.c-ticket :is(.take,.cal){all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-ticket :is(.take,.cal):active{scale:.965;box-shadow:var(--dim-down)}.c-ticket :is(.take,.cal):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-ticket :is(.take,.cal,.back){justify-self:start}
+.c-ticket .back{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-ticket .back:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.c-ticket [hidden]{display:none}
+@container (max-width:43.99rem){.c-ticket .show img{right:-3%;height:92%}.c-ticket .stub :is(.take,.cal){justify-self:stretch}.c-ticket .words p:not(.when){max-width:20ch}.c-ticket .when{max-width:16ch}}
+@container (min-width:44rem){
+  .c-ticket .t{grid-template-columns:minmax(0,1fr) clamp(17rem,27cqi,24rem);margin-right:28px}
+  .c-ticket .stub{font-size:clamp(1rem,1.75cqi,1.375rem);align-content:end}.c-ticket .stub .seat{margin-bottom:auto;font-size:clamp(4rem,9cqi,8rem)}.c-ticket :is(.take,.cal){min-height:60px;justify-self:stretch}
+  .c-ticket .show{border-radius:var(--r) 0 0 var(--r);--m:radial-gradient(circle at 100% 0,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 0/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 100%/100% 51% no-repeat}
+  .c-ticket .stub{border-radius:0 var(--r) var(--r) 0;transform-origin:0 100%;--m:radial-gradient(circle at 0 0,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 0/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 100%/100% 51% no-repeat}
+  .c-ticket .stub::before{inset:24px auto 24px -1.5px;border-top:0;border-left:3px dotted color-mix(in srgb,var(--ink) 45%,transparent)}.c-ticket .torn .stub{translate:16px 4px;rotate:3deg}
+}
+@media (prefers-reduced-motion:reduce){.c-ticket :is(.stub,.take,.cal){transition:none}}
+</style>
+<div class="c-ticket"><div class="t">
+  <div class="show"><div class="words"><h3>A violin from 1669, played again</h3><p>Bach and Biber, fifty minutes, no interval.</p><p class="when">Saturday 9 January, 20:00<br>Old Corn Hall, north door</p></div><img src="pictures/thing-1.webp" alt="A violin with a dark red varnish, made by Nicolò Amati in 1669"></div>
+  <div class="stub"><p class="seat">Free</p><p role="status">62 of 90 seats are still open.</p><button class="take">Keep me a seat</button><a class="cal" download="violin.ics" hidden>Add to calendar</a><button class="back" hidden>Give the seat back</button></div>
+</div></div>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-ticket')) {
+  const $ = (s) => r.querySelector(s), t = $('.t'), seat = $('.seat'), say = $('[role=status]'), was = [seat.textContent, say.textContent];
+  const text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//violin//EN', 'BEGIN:VEVENT', 'UID:violin-20270109', 'DTSTAMP:20261227T120000Z', 'DTSTART:20270109T200000', 'DTEND:20270109T205000', 'SUMMARY:A violin from 1669', 'LOCATION:Old Corn Hall\\, north door\\, seat C 14', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  $('.cal').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(text);
+  const set = (on) => { t.classList.toggle('torn', on); $('.take').hidden = on; $('.cal').hidden = $('.back').hidden = !on; [seat.textContent, say.textContent] = on ? ['C 14', 'Third row, on the aisle. Show this at the door.'] : was; $(on ? '.cal' : '.take').focus({ preventScroll: true }); };
+  $('.take').onclick = () => set(true); $('.back').onclick = () => set(false);
+}
+</script>

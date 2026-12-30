@@ -1,0 +1,73 @@
+<!--
+id: ppl-org-soft
+title: Who works with whom, as round photographs that gather about the one you press
+use: a house of six to twelve people where it matters who talks to whom, more than who is above whom
+not: a company of two hundred, or a chart of ranks
+motion: each photograph hangs on a spring: pressed, it comes to the middle and those it works with roll up to it; the rest make room. They can be pushed by hand
+keys: Tab goes from disc to disc, Enter gathers, Escape lets go; the same as a plain list behind the second switch
+scene: nine round photographs on a quiet pale ground: a kitchen, a garden, an oven, boats, bicycles
+-->
+<style>
+.c-ppl-org-soft{container-type:inline-size;position:relative;isolation:isolate;font:500 1.0625rem/1.42 var(--font-body)}
+.c-ppl-org-soft *{box-sizing:border-box}
+.c-ppl-org-soft :where(h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-ppl-org-soft :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ppl-org-soft :where(p){text-wrap:pretty}
+.c-ppl-org-soft button{font:inherit;color:inherit}
+.c-ppl-org-soft button{padding:0;border:0;background:none;text-align:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-ppl-org-soft a{color:inherit;-webkit-tap-highlight-color:transparent}
+.c-ppl-org-soft img{display:block;max-width:none}
+.c-ppl-org-soft :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-ppl-org-soft [hidden]{display:none!important}
+.c-ppl-org-soft{--k:oklch(from var(--accent) .22 min(c,.03) h);overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--k);background:radial-gradient(70cqi 40rem at 50% 20%,#fff,#0000),linear-gradient(oklch(from var(--accent) .965 min(c,.012) h),oklch(from var(--accent) .9 min(c,.022) h))}
+.c-ppl-org-soft .top{position:absolute;z-index:3;inset:clamp(22px,3.6cqi,40px) clamp(20px,4cqi,44px) auto;display:flex;justify-content:space-between;align-items:start;gap:16px;pointer-events:none}
+.c-ppl-org-soft .top>*{pointer-events:auto}
+.c-ppl-org-soft h2{font-size:clamp(2.5rem,6cqi,4.3rem);line-height:.94;max-width:7em;pointer-events:none}
+.c-ppl-org-soft .sw{display:flex;flex:none;padding:5px;border-radius:min(var(--radius-control),99px);background:oklch(from var(--accent) .84 min(c,.025) h);box-shadow:inset 0 2px 4px oklch(from var(--accent) .3 min(c,.05) h/.22),0 1px 0 #fff}
+.c-ppl-org-soft .sw button{min-height:44px;padding:0 20px;border-radius:min(var(--radius-control),99px);font-weight:600;transition:background-color .2s}
+.c-ppl-org-soft .sw [aria-pressed=true]{background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.16),0 8px 14px -8px rgb(0 0 0/.5)}
+.c-ppl-org-soft .st{position:relative;height:clamp(43rem,66.7cqi,48rem);touch-action:pan-y}
+.c-ppl-org-soft .st button{position:absolute;left:0;top:0;width:12rem;height:12rem;margin:-6rem;border-radius:50%;display:grid;align-items:end;justify-items:center;overflow:hidden;text-align:center;font:650 1.5rem/1.05 var(--font-body);letter-spacing:-.015em;padding-bottom:1.9rem;color:#fff;background:oklch(from var(--accent) .3 min(c,.03) h);box-shadow:0 2px 4px oklch(from var(--accent) .2 min(c,.05) h/.2),0 34px 44px -22px oklch(from var(--accent) .2 min(c,.05) h/.55);transition:opacity .35s;will-change:transform;user-select:none;-webkit-user-select:none}
+.c-ppl-org-soft .st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%);scale:var(--z,1);border-radius:50%;pointer-events:none}
+.c-ppl-org-soft .st button::before{content:"";position:absolute;z-index:1;inset:0;border-radius:50%;background:linear-gradient(#0000 38%,rgb(0 0 0/.34) 62%,rgb(0 0 0/.72));box-shadow:inset 0 2px 3px rgb(255 255 255/.5),inset 0 -2px 6px rgb(0 0 0/.3)}
+.c-ppl-org-soft .st span{position:relative;z-index:2;text-shadow:0 1px 6px rgb(0 0 0/.5)}
+.c-ppl-org-soft .st .far{opacity:.5}
+.c-ppl-org-soft .st .hub{z-index:2}
+.c-ppl-org-soft .st button:focus-visible{outline-offset:4px}
+.c-ppl-org-soft .say{position:absolute;z-index:3;inset:auto clamp(20px,4cqi,44px) clamp(20px,3.4cqi,36px);display:grid;justify-items:center;text-align:center;font-weight:600;pointer-events:none;min-height:3em;align-content:end}
+.c-ppl-org-soft .say b{font-size:clamp(1.35rem,2.6cqi,1.75rem);line-height:1.15;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ppl-org-soft .li{padding:clamp(11rem,22cqi,13.4rem) clamp(20px,4cqi,44px) clamp(24px,4cqi,44px);min-height:41rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:0 40px;align-content:start}
+.c-ppl-org-soft .li li{padding:14px 0;border-top:1px solid oklch(from var(--accent) .25 min(c,.03) h/.14);font-weight:550}
+.c-ppl-org-soft .li b{display:block;font-size:1.375rem;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+@container (max-width:39.99rem){.c-ppl-org-soft .top{flex-direction:column}.c-ppl-org-soft .st{height:49rem}.c-ppl-org-soft .st button{font-size:1.85rem}}
+@media (forced-colors:active){.c-ppl-org-soft .st button{border:2px solid ButtonText}.c-ppl-org-soft .st .hub{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-ppl-org-soft *,.c-ppl-org-soft ::before,.c-ppl-org-soft ::after{transition:none!important;animation:none!important}}
+/* A very long word breaks and stays in its box */
+.c-ppl-org-soft{overflow-wrap:break-word}
+</style>
+<section class="c-ppl-org-soft" aria-labelledby="ppl-org-soft-h"><div class="top"><h2 id="ppl-org-soft-h">Who talks to whom</h2><div class="sw" role="group" aria-label="Show as"><button type="button" aria-pressed="true">Round</button><button type="button" aria-pressed="false">List</button></div></div><div class="st"></div><ul class="li" hidden></ul><p class="say" role="status"></p></section>
+<script type="module" async>
+/* A small inn by a lake. Each desk: its name, its photograph, where to look in it. Then who works with whom, and on what. */
+const WHO = [['Kitchen', 'pictures/food-6.webp', '62% 50%', 1.1], ['Garden', 'pictures/work-4.webp', '40% 60%', 1], ['Oven', 'pictures/food-2.webp', '58% 40%', 1.25], ['Coffee', 'pictures/food-1.webp', '46% 50%', 1.05], ['Rooms', 'pictures/room-3.webp', '50% 78%', 1], ['Boats', 'pictures/place-1.webp', '10% 100%', 1.5], ['Bicycles', 'pictures/made-8.webp', '78% 80%', 1], ['Workshop', 'pictures/work-2.webp', '50% 50%', 1.15], ['Office', 'pictures/work-3.webp', '12% 40%', 1.1]];
+const WITH = [[0, 1, 'what is ripe today'], [0, 2, 'bread by seven'], [0, 3, 'who is out of milk'], [0, 4, 'early breakfasts'], [0, 8, 'what it may cost'], [4, 7, 'the tap in room six'], [4, 8, 'who arrives when'], [4, 5, 'guests who want to row'], [5, 7, 'one small leak'], [5, 6, 'who is still out at dusk'], [6, 7, 'brakes'], [2, 3, 'who opens up'], [1, 7, 'the mower'], [6, 8, 'how many are lent']];
+for (const s of document.querySelectorAll('.c-ppl-org-soft')) {
+  const st = s.querySelector('.st'), li = s.querySelector('.li'), say = s.querySelector('.say'), [round, list] = s.querySelectorAll('.sw button'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let hub = -1, raf = 0, last = 0, W = 0, H = 0, grab = null;
+  const of = (i) => WITH.filter((w) => w[0] === i || w[1] === i).map((w) => [w[0] === i ? w[1] : w[0], w[2]]), and = (l) => l.join(', ').replace(/, ([^,]*)$/, ' and $1');
+  st.innerHTML = WHO.map(([n, p, at, z]) => `<button type="button" aria-pressed="false" style="--at:${at};--z:${z}"><img src="${p}" alt="" draggable="false"><span>${n}</span></button>`).join(''); li.innerHTML = WHO.map(([n], i) => `<li><b>${n}</b>${and(of(i).map(([j, w]) => `${WHO[j][0].toLowerCase()} on ${w}`))}</li>`).join('');
+  const el = [...st.children], P = WHO.map(() => ({ x: 0, y: 0, vx: 0, vy: 0, r: 60, tr: 60 }));
+  /* Where each one would like to be. Discs that touch push each other off, so the rest arranges itself. */
+  const want = () => { const slim = W < 600, cx = W / 2, cy = H * (slim ? .52 : .5), base = slim ? W * .135 : Math.min(86, W * .08), near = hub < 0 ? [] : of(hub).map((o) => o[0]); P.forEach((p, i) => { if (hub < 0) { const n = P.length, inn = i < 1, a = slim ? (i - 1) / (n - 1) * Math.PI * 2 - 1.9 : (i - 1) / (n - 2) * 5.16 - 1.72; p.tx = inn ? cx : cx + Math.cos(a) * (slim ? W * .33 : Math.min(W * .36, 430)); p.ty = inn ? cy : cy + Math.sin(a) * (slim ? H * .25 : H * .29); p.tr = base * (.8 + of(i).length * .085); } else if (i === hub) { p.tx = cx; p.ty = cy; p.tr = base * 1.38; } else { const k = near.indexOf(i); if (k >= 0) { const a = Math.atan2(p.y - cy, p.x - cx), d = base * 2.55; p.tx = cx + Math.cos(a) * d; p.ty = cy + Math.sin(a) * d; p.tr = base * 1.08; } else { const l = i % 2 ? -1 : 1; p.tx = cx + l * (W / 2 - base * .5); p.ty = H * (slim ? (i > 4 ? .74 : .3) : .3 + (i % 5) * .11); p.tr = base * (slim ? .6 : .66); } } }); };
+  const step = (dt) => { let e = 0; const near = hub < 0 ? [] : of(hub).map((o) => o[0]); if (hub >= 0) want(); for (const p of P) { if (p === grab) continue; const f = 42, c = 9.5; p.vx += ((p.tx - p.x) * f - p.vx * c) * dt; p.vy += ((p.ty - p.y) * f - p.vy * c) * dt; p.r += (p.tr - p.r) * (1 - Math.exp(-dt * 9)); p.x += p.vx * dt; p.y += p.vy * dt; e += Math.abs(p.vx) + Math.abs(p.vy) + Math.abs(p.tr - p.r); }
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const a = P[i], b = P[j], dx = b.x - a.x || .1, dy = b.y - a.y || .1, d = Math.hypot(dx, dy), o = a.r + b.r + 5 - d; if (o <= 0) continue; const ma = a === grab || i === hub ? 0 : b === grab || j === hub ? 1 : .5, k = .36, ux = dx / d, uy = dy / d; a.x -= ux * o * ma * k; a.y -= uy * o * ma * k; b.x += ux * o * (1 - ma) * k; b.y += uy * o * (1 - ma) * k; } for (const p of P) { p.x = Math.max(p.r * .3, Math.min(W - p.r * .3, p.x)); p.y = Math.max(p.r + (W >= 600 && p.x - p.r < 340 ? 178 : 6), Math.min(H - p.r - (W < 600 ? 128 : 92), p.y)); } return e; };
+  const draw = () => P.forEach((p, i) => { el[i].style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) scale(${(p.r / 96).toFixed(3)})`; });
+  const tick = (t) => { let dt = Math.min(.2, (t - last) / 1000 || .016), e = 0; last = t; for (; dt > 0; dt -= .008) e = step(Math.min(.008, dt)); draw(); raf = e > 1.2 || grab ? requestAnimationFrame(tick) : 0; }, go = () => { if (calm) { for (let i = 0; i < 900; i++) step(.008); draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const pick = (i) => { hub = hub === i ? -1 : i; const near = hub < 0 ? [] : of(hub); el.forEach((b, k) => { b.ariaPressed = String(k === hub); b.classList.toggle('hub', k === hub); b.classList.toggle('far', hub >= 0 && k !== hub && !near.some((n) => n[0] === k)); }); want(); say.innerHTML = hub < 0 ? '<b>Press one to see who it talks to</b>' : `<b>${WHO[hub][0]}, with ${near.length === 1 ? 'one' : ['two', 'three', 'four', 'five', 'six'][near.length - 2]} of the others</b><span>${near.map(([j, w]) => `${WHO[j][0]}: ${w}`).join('. ')}</span>`; go(); };
+  let from, moved = false; el.forEach((b, i) => { b.addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY, P[i].x, P[i].y]; moved = false; b.setPointerCapture(e.pointerId); }); b.addEventListener('pointermove', (e) => { if (!b.hasPointerCapture(e.pointerId)) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; if (!moved && Math.hypot(dx, dy) < 6) return; moved = true; grab = P[i]; grab.x = from[2] + dx; grab.y = from[3] + dy; grab.vx = grab.vy = 0; go(); }); for (const n of ['pointerup', 'pointercancel']) b.addEventListener(n, () => { grab = null; go(); }); b.onclick = (e) => { if (moved && e.detail) { moved = false; return; } pick(i); }; });
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && hub >= 0) pick(hub); });
+  const show = (l) => { round.ariaPressed = String(!l); list.ariaPressed = String(l); st.hidden = l; say.hidden = l; li.hidden = !l; }; round.onclick = () => show(false); list.onclick = () => show(true);
+  /* A heading that runs past its two lines (long words, another language) pushes the discs and the list down, so it never lies on them. */
+  const top = s.querySelector('.top'), h = s.querySelector('h2'), sw = round.parentElement;
+  new ResizeObserver(() => { const tall = h.offsetHeight - parseFloat(getComputedStyle(h).lineHeight) * 2 - 4, wide = sw.offsetHeight - 68, more = Math.ceil(getComputedStyle(top).flexDirection === 'column' ? Math.max(0, tall) + Math.max(0, wide) : Math.max(0, tall, wide)); st.style.marginTop = li.style.marginTop = more ? `${more}px` : ''; }).observe(top);
+  new ResizeObserver(() => { if (!st.clientWidth) return; const first = !W; W = st.clientWidth; H = st.clientHeight; want(); if (first) { P.forEach((p) => { p.x = p.tx; p.y = p.ty; p.r = p.tr; }); for (let i = 0; i < 260; i++) step(.008); draw(); } go(); }).observe(st); hub = 0; pick(0);
+}
+</script>

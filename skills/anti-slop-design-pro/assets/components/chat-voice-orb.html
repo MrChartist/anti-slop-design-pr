@@ -1,0 +1,79 @@
+<!--
+id: chat-voice-orb
+title: Talk to a glass ball with light in it
+use: talking with an assistant where nothing has to be read, by the bed, in a car or in a shop window
+not: anything that must be read back or copied; give the words too
+motion: the light moves with the loudness of whoever speaks, sixty times a second; between states it changes colour in 400ms
+keys: Tab to the big button, Enter or Space starts and stops; the microphone is a switch beside it
+scene: a glass ball on a jetty at dawn
+picture: a calm place with a horizon; the ball turns it upside down, as glass does
+-->
+<style>
+.c-chat-voice-orb{--lev:0;--ink:#fff;position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:var(--ink)}
+.c-chat-voice-orb .in{--d:22rem;--bx:73%;--by:6.300rem;position:relative;height:36rem;overflow:hidden;border-radius:inherit;corner-shape:inherit}
+.c-chat-voice-orb .far{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.c-chat-voice-orb .in::before{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(#0000 55%,rgb(0 0 0/.45)),linear-gradient(90deg,rgb(0 0 0/.58),rgb(0 0 0/.42) 34%,#0000 60%)}
+.c-chat-voice-orb .cast{position:absolute;left:calc(var(--bx) - var(--d)*.62);top:calc(var(--by) + var(--d)*.86);width:calc(var(--d)*1.24);height:calc(var(--d)*.26);border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.75) 34%,#0000)}
+.c-chat-voice-orb .cast::after{content:"";position:absolute;inset:14% 24% 22%;border-radius:50%;background:radial-gradient(closest-side,var(--hue),#0000);opacity:calc(.35 + var(--lev)*.65);filter:blur(5px)}
+.c-chat-voice-orb .ball{position:absolute;left:calc(var(--bx) - var(--d)/2);top:var(--by);width:var(--d);height:var(--d);border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 0 .5px rgb(255 255 255/.5),0 0 calc(40px + var(--lev)*70px) oklch(from var(--hue) l c h/calc(.12 + var(--lev)*.4))}
+.c-chat-voice-orb .ball img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;object-position:62% 50%;transform:rotate(180deg);filter:brightness(.52) contrast(1.3) saturate(1.2)}
+.c-chat-voice-orb canvas{position:absolute;inset:0;width:100%;height:100%}
+.c-chat-voice-orb .ball::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(34% 20% at 34% 13%,rgb(255 255 255/.95),rgb(255 255 255/.25) 60%,#0000),radial-gradient(12% 5% at 68% 90%,rgb(255 255 255/.75),#0000),radial-gradient(#0000 58%,rgb(0 0 0/.42) 82%,rgb(255 255 255/.35) 98%);box-shadow:inset 0 2px 3px rgb(255 255 255/.8),inset 0 -14px 26px -8px rgb(255 255 255/.5),inset 0 0 60px rgb(0 0 0/.35)}
+.c-chat-voice-orb .words{position:absolute;left:clamp(20px,4.2cqi,46px);top:2.300rem;width:min(27rem,44cqi)}
+.c-chat-voice-orb h2{margin:0;font:var(--display-weight) clamp(3rem,8.4cqi,6rem)/.92 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch)}
+.c-chat-voice-orb .said{margin:1.100rem 0 0;min-height:4.200em;font:560 1.2rem/1.42 var(--font-body);letter-spacing:-.01em;text-wrap:balance}
+.c-chat-voice-orb .said i{font-style:normal;opacity:.5;transition:opacity .2s}.c-chat-voice-orb .said .on{opacity:1}
+.c-chat-voice-orb .hand{position:absolute;left:clamp(18px,3.8cqi,42px);bottom:2.100rem;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.c-chat-voice-orb button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:11px;min-height:58px;padding:0 26px;border-radius:99px;font-weight:620;cursor:pointer;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .3s var(--spring);-webkit-tap-highlight-color:transparent}
+.c-chat-voice-orb .talk{min-width:9.500rem;justify-content:center;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.88));box-shadow:inset 0 -2px 4px rgb(0 0 0/.1),0 1px 2px rgb(0 0 0/.3),0 16px 28px -10px #000}
+.c-chat-voice-orb button:active{scale:.95}.c-chat-voice-orb button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-chat-voice-orb .mic[aria-checked=true]{background:oklch(from var(--accent) .55 .2 27);-webkit-backdrop-filter:none;backdrop-filter:none}
+.c-chat-voice-orb button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px rgb(0 0 0/.6)}
+@container (max-width:58rem){.c-chat-voice-orb .in{--d:38cqi;--by:9rem}}
+@container (max-width:44rem){.c-chat-voice-orb .in::before{background:linear-gradient(#0000 55%,rgb(0 0 0/.45)),linear-gradient(rgb(0 0 0/.62),rgb(0 0 0/.5) 22%,#0000 46%)}.c-chat-voice-orb .in{--d:min(17.500rem,72cqi);--bx:50%;--by:14.600rem;height:42rem}.c-chat-voice-orb .far{object-position:62% 50%}.c-chat-voice-orb .words{left:20px;right:20px;width:auto;top:1.600rem}.c-chat-voice-orb h2{font-size:3.200rem}.c-chat-voice-orb .said{margin-top:.6rem;font-size:1.08rem}.c-chat-voice-orb .hand{left:16px;right:16px;bottom:1.100rem}.c-chat-voice-orb button{flex:1;justify-content:center;padding:0 14px}.c-chat-voice-orb .talk{min-width:0;flex:0 1 6.500rem}.c-chat-voice-orb .mic{white-space:nowrap}}
+@media (forced-colors:active){.c-chat-voice-orb :is(button,.ball){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-chat-voice-orb *{transition:none!important}}
+</style>
+<section class="c-chat-voice-orb" aria-labelledby="chat-voice-orb-h"><div class="in">
+  <img class="far" src="pictures/place-1.webp" alt="A red canoe on a wooden jetty by a still mountain lake">
+  <div class="cast"></div><div class="ball" aria-hidden="true"><img src="pictures/place-1.webp" alt=""><canvas></canvas></div>
+  <div class="words"><h2 id="chat-voice-orb-h" role="status"></h2><p class="said"></p></div>
+  <div class="hand"><button class="talk" type="button"></button><button class="mic" type="button" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg><span>Use my microphone</span></button></div>
+</div></section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-chat-voice-orb')) {
+  const $ = (q) => s.querySelector(q), title = $('h2'), said = $('.said'), talk = $('.talk'), mic = $('.mic'), calm = matchMedia('(prefers-reduced-motion:reduce)'), C = $('canvas');
+  const C2 = (l, c, h) => `oklch(from var(--accent) ${l} ${c} ${h})`, LOOK = { ready: ['Say it', C2(.86, .07, 215), C2(.95, .03, 90), .22], listening: ['Listening', C2(.82, .11, 215), C2(.97, .05, 180), 1], thinking: ['Thinking', C2(.86, .15, 85), C2(.97, .09, 100), .55], speaking: ['Speaking', C2(.72, .19, 38), C2(.93, .12, 75), 1], stopped: ['Stopped', C2(.7, .02, 230), C2(.9, .01, 230), .12] };
+  const ASK = 'How cold is the water this morning?', ANSWER = 'Eleven degrees. Go in from the end of the jetty, the stones by the shore are slippery.', HEARD = 'I heard how loud you were, not what you said. This page listens for nothing else and keeps nothing.';
+  let state = 'ready', since = performance.now(), lev = 0, turn = 0, stream, an, data, ctx, loudest = 0, quiet = 0, words = [];
+  // colours come from the tokens, so they are read back as numbers for the light
+  const px = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), rgb = (c) => { const e = document.createElement('i'); e.style.color = c; s.append(e); px.fillStyle = getComputedStyle(e).color; e.remove(); px.fillRect(0, 0, 1, 1); return [...px.getImageData(0, 0, 1, 1).data].slice(0, 3).map((n) => n / 255); };
+  const RGB = Object.fromEntries(Object.entries(LOOK).map(([k, v]) => [k, [rgb(v[1]), rgb(v[2])]])); let A = RGB.ready[0].slice(), B = RGB.ready[1].slice(), swirl = 0;
+  const gl = C.getContext('webgl', { premultipliedAlpha: true, antialias: true }); let U;
+  if (gl) { const FRAG = `precision highp float;varying vec2 p;uniform float t,v,w;uniform vec3 a,b;
+float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5);}
+float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float m(vec2 q){return .5*n(q)+.25*n(q*2.1+3.)+.13*n(q*4.3+7.);}
+void main(){float r=length(p);if(r>1.){gl_FragColor=vec4(0);return;}float z=sqrt(1.-r*r);vec2 q=p*(.72+.5*z);float s=w*(1.6-r)*2.2;q=mat2(cos(s),-sin(s),sin(s),cos(s))*q;
+float g=0.;for(int i=0;i<5;i++){float k=float(i),y=sin(q.x*(2.1+k*.5)+t*(1.1+k*.33)+k*1.7)*(.05+v*.42)*(1.-r*r)+(m(q*1.7+vec2(t*.22+k,k*3.))-.44)*(.35+v*.7);g+=(.017+v*.030)/(abs(q.y-y+(k-2.)*.045)+.022+.017*k)*(1.-.12*k);}
+float c=exp(-r*r*(6.-v*3.4))*(.24+v*.72),f=m(q*2.4+vec2(t*.3,-t*.21));vec3 col=a*(g*.62+c*(.5+f))+b*(g*g*.2+c*c*.5);float e=smoothstep(1.,.86,r);col*=e;float rim=pow(r,9.)*.55;col+=a*rim*(.25+v);float al=clamp(max(col.r,max(col.g,col.b)),0.,1.);gl_FragColor=vec4(min(col,vec3(1.)),al*.92);}`;
+    const P = gl.createProgram(); for (const [type, src] of [[gl.VERTEX_SHADER, 'attribute vec2 q;varying vec2 p;void main(){p=q;gl_Position=vec4(q,0,1);}'], [gl.FRAGMENT_SHADER, FRAG]]) { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); gl.attachShader(P, o); } gl.linkProgram(P); gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const l = gl.getAttribLocation(P, 'q'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); U = (n) => gl.getUniformLocation(P, n); U = Object.fromEntries(['t', 'v', 'w', 'a', 'b'].map((n) => [n, U(n)])); }
+  // The demo voice: syllables, words and a breath, as loud as a real sentence would be
+  const voice = (t) => Math.max(0, Math.abs(Math.sin(t * 8.3)) ** 1.5 * (.55 + .45 * Math.sin(t * 2.1 + 1)) * (Math.sin(t * 1.15 + .4) > -.72 ? 1 : .05));
+  const lines = (text, who) => { said.innerHTML = ''; words = text.split(' ').map((w) => { const i = document.createElement('i'); i.textContent = `${w} `; said.append(i); return i; }); said.setAttribute('aria-label', `${who}: ${text}`); };
+  const to = (k) => { state = k; since = performance.now(); quiet = loudest = 0; title.textContent = LOOK[k][0]; s.style.setProperty('--hue', LOOK[k][1]); talk.textContent = k === 'ready' || k === 'stopped' ? (stream ? 'Talk' : 'Show me') : 'Stop'; };
+  const flow = async () => { const my = ++turn, wait = (n) => new Promise((r) => setTimeout(r, n)), gone = () => my !== turn; to('listening'); if (stream) { said.textContent = 'Say something, then pause.'; while (!gone() && quiet < 1.1) await wait(80); } else { lines(ASK, 'You, in this example'); await wait(3100); } if (gone()) return; to('thinking'); await wait(2000); if (gone()) return; lines(stream ? HEARD : ANSWER, 'Answer'); to('speaking'); await wait(words.length * 330); if (gone()) return; words.forEach((w) => w.classList.add('on')); await wait(600); if (gone()) return; if (stream) flow(); else to('ready'); };
+  const stop = () => { turn++; to('stopped'); };
+  talk.onclick = () => { if (state === 'ready' || state === 'stopped') flow(); else stop(); };
+  const hush = () => { stream?.getTracks().forEach((t) => t.stop()); stream = an = undefined; ctx?.close(); ctx = undefined; mic.setAttribute('aria-checked', 'false'); mic.lastChild.textContent = 'Use my microphone'; };
+  mic.onclick = async () => { if (stream) { hush(); stop(); said.textContent = 'The microphone is off.'; return; } try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); ctx = new AudioContext(); an = ctx.createAnalyser(); an.fftSize = 1024; data = new Float32Array(1024); ctx.createMediaStreamSource(stream).connect(an); mic.setAttribute('aria-checked', 'true'); mic.lastChild.textContent = 'Microphone on'; flow(); } catch { stream = undefined; said.textContent = 'The browser did not give the microphone. The example still works.'; } };
+  let seen = true, last = 0, time = 0;
+  const frame = (now) => { if (!seen) return; const dt = Math.min(.1, (now - last) / 1000), t = (now - since) / 1000; last = now; let want = LOOK[state][3];
+    if (state === 'listening') { if (an) { an.getFloatTimeDomainData(data); want = Math.min(1, Math.sqrt(data.reduce((n, x) => n + x * x, 0) / 1024) * 7); loudest = Math.max(loudest, want); if (loudest > .12 && want < .07) quiet += dt; else quiet = 0; } else { want = voice(t); words.forEach((w, i) => w.classList.toggle('on', t > i * 3 / words.length)); } } else if (state === 'speaking') { want = .12 + voice(t * 1.07 + 4) * .88; words.forEach((w, i) => w.classList.toggle('on', t > i * .33)); } else if (state === 'thinking') want = .34 + .1 * Math.sin(t * 5); else want *= .8 + .2 * Math.sin(now / 900);
+    lev += (want - lev) * (1 - Math.exp(-dt * (want > lev ? 22 : 8))); const k = 1 - Math.exp(-dt * 7); A = A.map((n, i) => n + (RGB[state][0][i] - n) * k); B = B.map((n, i) => n + (RGB[state][1][i] - n) * k); swirl += ((state === 'thinking' ? 1 : 0) - swirl) * k; time += dt * (calm.matches ? .12 : .5 + lev * .9); s.style.setProperty('--lev', lev.toFixed(3));
+    if (gl) { gl.viewport(0, 0, C.width, C.height); gl.uniform1f(U.t, time + 9); gl.uniform1f(U.v, lev); gl.uniform1f(U.w, swirl * (1 + Math.sin(time * 1.4) * .3)); gl.uniform3fv(U.a, A); gl.uniform3fv(U.b, B); gl.drawArrays(gl.TRIANGLES, 0, 3); } requestAnimationFrame(frame); };
+  new ResizeObserver(() => { const d = Math.min(2, devicePixelRatio || 1); C.width = C.height = Math.round(C.clientWidth * d); }).observe(C);
+  new IntersectionObserver(([e]) => { const y = e.isIntersecting; if (y && !seen) { seen = y; requestAnimationFrame(frame); } seen = y; }).observe(s);
+  to('ready'); said.textContent = 'An example of a voice, without sound. Your own microphone only opens when you ask it to.'; requestAnimationFrame(frame);
+}
+</script>

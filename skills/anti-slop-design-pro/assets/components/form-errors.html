@@ -1,0 +1,75 @@
+<!--
+id: form-errors
+title: Mistakes said where they are, and once at the top
+use: longer forms, where a mistake can be out of sight when the button is pressed
+not: a form of one or two fields; say it at the field and stop there
+motion: the summary drops in from above, 260ms; a field it sends you to is scrolled to and focused
+keys: Enter sends; the summary takes focus and each line in it is a link to its field
+picture: place-12.webp, the whole ground, with the form on frosted glass over it
+-->
+<style>
+.c-form-errors{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
+.c-form-errors *{box-sizing:border-box}
+.c-form-errors [hidden]{display:none!important}
+.c-form-errors :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-form-errors svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-form-errors button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-form-errors .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-form-errors .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-form-errors h2{margin:0;font:var(--display-weight) clamp(1.6rem,6.4cqi,2.15rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-form-errors .sub{margin:6px 0 0;color:var(--muted);font-weight:500;text-wrap:pretty}
+.c-form-errors .l{display:block;margin:0 0 8px;font-weight:600}
+.c-form-errors .well{display:flex;align-items:center;gap:10px;min-width:0;min-height:56px;padding:0 16px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);transition:box-shadow var(--t-small),background-color var(--t-small)}
+.c-form-errors .well:has(input:focus-visible,textarea:focus-visible,select:focus-visible){outline:3px solid var(--ink);outline-offset:2px;background:var(--plate)}
+.c-form-errors .well :is(input,textarea,select){flex:1;min-width:0;width:100%;min-height:52px;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:500;font-size:max(16px,1.0625rem);outline:0!important}
+.c-form-errors .well ::placeholder{color:var(--muted);opacity:1;font-weight:400}
+.c-form-errors .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 1.6em;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-form-errors .go:active{scale:.97;box-shadow:var(--dim-down);transition-duration:var(--t-press)}
+.c-form-errors .card{width:min(100%,30rem);gap:14px}
+.c-form-errors .sum{padding:16px 18px 10px;border-radius:var(--r-m);corner-shape:var(--corner);background:color-mix(in oklab,var(--surface),var(--wrong) 9%);box-shadow:inset 0 0 0 1.5px var(--wrong);transition:translate .26s var(--ease-out),opacity .26s}
+@starting-style{.c-form-errors .sum{translate:0 -10px;opacity:0}}
+.c-form-errors .sum h3{margin:0;font:700 var(--text-2)/1.3 var(--font-body)}
+.c-form-errors .sum ul{margin:4px 0 0;padding:0;list-style:none}
+.c-form-errors .sum a{display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.c-form-errors .sum a::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--wrong)}
+.c-form-errors .sum a:focus-visible{outline:3px solid var(--ink);outline-offset:-2px;border-radius:6px}
+.c-form-errors .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@container (max-width:26rem){.c-form-errors .two{grid-template-columns:minmax(0,1fr)}}
+.c-form-errors .err{margin:6px 0 0;color:var(--wrong);font-weight:600;font-size:var(--text-1)}
+.c-form-errors .err:empty{display:none}
+.c-form-errors .bad .well{box-shadow:inset 0 0 0 2px var(--wrong),var(--well-edge)}
+.c-form-errors{isolation:isolate;background:none}
+.c-form-errors>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:80% 50%}
+.c-form-errors .card{--muted:color-mix(in oklab,var(--ink) 90%,#0000);background:linear-gradient(color-mix(in oklab,var(--surface) 35%,#0000) 0 0),var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-form-errors .card{justify-self:start;margin-inline:clamp(0px,3cqi,36px)}}
+.c-form-errors .hd p{margin:4px 0 0;color:var(--muted);font-weight:500}
+@media (prefers-reduced-motion:reduce){.c-form-errors *,.c-form-errors *::before,.c-form-errors *::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-form-errors :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
+@media (forced-colors:active){.c-form-errors .sum{border:1px solid ButtonText}}
+</style>
+<form class="c-form-errors" novalidate><img class="bg" src="pictures/place-12.webp" alt="A sandy beach and a rock arch in a blue sea, from the air">
+  <div class="card">
+    <div class="hd"><h2>A table by the water</h2><p>The ferry house, Friday and Saturday</p></div>
+    <div class="sum" tabindex="-1" role="alert" hidden><h3></h3><ul></ul></div>
+    <div class="f"><label class="l" for="form-errors-n">Name for the table</label><div class="well"><input id="form-errors-n" name="who" autocomplete="name" aria-describedby="form-errors-ne" data-label="Name"></div><p class="err" id="form-errors-ne"></p></div>
+    <div class="f"><label class="l" for="form-errors-m">Email</label><div class="well"><input id="form-errors-m" name="mail" type="email" autocomplete="email" aria-describedby="form-errors-me" data-label="Email"></div><p class="err" id="form-errors-me"></p></div>
+    <div class="two">
+      <div class="f"><label class="l" for="form-errors-p">People</label><div class="well"><input id="form-errors-p" name="people" inputmode="numeric" aria-describedby="form-errors-pe" data-label="People"></div><p class="err" id="form-errors-pe"></p></div>
+      <div class="f"><label class="l" for="form-errors-t">Time</label><div class="well"><input id="form-errors-t" name="time" placeholder="19:30" autocomplete="off" aria-describedby="form-errors-te" data-label="Time"></div><p class="err" id="form-errors-te"></p></div>
+    </div>
+    <button class="go">Ask for the table</button>
+    <p class="vh" role="status"></p>
+  </div>
+</form>
+<script type="module" async>
+// Each rule returns what to do about it, not what is wrong with the person.
+const RULES = { who: (v) => (v ? '' : 'Give a name for the table.'), mail: (v) => (!v ? 'Give an email, so we can confirm.' : /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) ? '' : 'The email needs an @ and an ending, like .com.'), people: (v) => (!v ? 'Say how many are coming.' : !/^\d+$/.test(v) || +v < 1 ? 'Write the number of people in figures.' : +v > 8 ? 'Eight at most here. Ring us for more.' : ''), time: (v) => { const m = /^(\d{1,2})[:.h]?(\d\d)?$/.exec(v); return !v ? 'Give a time.' : !m || +(m[2] || 0) > 59 ? 'Write the time like 19:30.' : +m[1] < 18 || +m[1] > 21 ? 'The kitchen takes tables from 18:00 to 21:59.' : ''; } };
+for (const f of document.querySelectorAll('.c-form-errors')) {
+  const sum = f.querySelector('.sum'), h = sum.querySelector('h3'), ul = sum.querySelector('ul'), live = f.querySelector('[role=status]'), go = f.querySelector('.go'), fields = [...f.querySelectorAll('input')]; let tried = false;
+  const check = (i) => { const msg = RULES[i.name](i.value.trim()), box = i.closest('.f'); box.querySelector('.err').textContent = msg; box.classList.toggle('bad', !!msg); i.setAttribute('aria-invalid', !!msg); return msg; };
+  const list = () => { const bad = fields.map((i) => [i, i.closest('.f').querySelector('.err').textContent]).filter((x) => x[1]); sum.hidden = !bad.length; h.textContent = bad.length === 1 ? 'One thing to put right' : `${bad.length} things to put right`; ul.textContent = ''; for (const [i, m] of bad) { const li = document.createElement('li'), a = Object.assign(document.createElement('a'), { href: `#${i.id}`, textContent: m }); a.onclick = (e) => { e.preventDefault(); i.focus({ preventScroll: true }); i.closest('.f').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }; li.append(a); ul.append(li); } return bad.length; };
+  // Before the first try nothing is judged; after it, each correction clears its own line at once.
+  f.addEventListener('input', (e) => { go.textContent = 'Ask for the table'; if (!tried) return; const was = e.target.getAttribute('aria-invalid') === 'true'; if (was && !check(e.target)) { list(); live.textContent = `${e.target.dataset.label} is right now`; } });
+  f.addEventListener('submit', (e) => { e.preventDefault(); tried = true; fields.forEach(check); if (list()) return sum.focus(); /* send new FormData(f) here */ go.textContent = 'Asked. We will email you'; live.textContent = go.textContent; });
+}
+</script>

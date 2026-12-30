@@ -1,0 +1,81 @@
+<!--
+id: float-corner-player
+title: A film window you throw into any corner
+use: a film, a call or a map that stays with people while they read on
+not: a film that is the page itself, or a window that opens by itself with sound
+motion: the window goes where it is thrown and lands on a spring with a small give, about 500ms; its size follows the handle one to one
+keys: Tab to the window, arrows send it to a corner, plus and minus change its size, space plays, Escape puts it back into the text
+picture: earth.mp4 (0.8 MB, no sound) and earth.webp before it
+-->
+<style>
+.c-float-corner-player{--ink:oklch(from var(--accent) .23 .045 262);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:32rem;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:linear-gradient(oklch(from var(--accent) .915 .035 236),oklch(from var(--accent) .84 .06 246));font-family:var(--font-body)}
+.c-float-corner-player .page{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;padding:clamp(24px,4.6cqi,52px) clamp(20px,5cqi,56px) 5rem;outline:0}
+.c-float-corner-player h2{margin:0 0 clamp(1.2rem,3cqi,2.2rem);font:var(--display-weight) clamp(2.7rem,9.4cqi,6.4rem)/.92 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-float-corner-player .cols{max-width:min(25rem,39cqi);font-size:1.125rem;line-height:1.62}.c-float-corner-player .cols p{margin:0 0 1em;text-wrap:pretty}
+.c-float-corner-player .seat{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin:0 0 1em;padding:0 20px 0 7px;border:0;border-radius:min(var(--radius-control),99px);background:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.14),0 1px 2px rgb(0 0 0/.12),0 10px 18px -10px oklch(from var(--ink) l c h/.55);color:var(--ink);font:600 1rem var(--font-body);cursor:pointer}.c-float-corner-player .seat img{width:46px;height:34px;object-fit:cover;border-radius:min(calc(var(--radius-control)*.6),17px)}.c-float-corner-player .seat[aria-expanded=true]{background:none;box-shadow:inset 0 0 0 1.5px oklch(from var(--ink) l c h/.3)}.c-float-corner-player .seat[aria-expanded=true] img{opacity:.35}
+.c-float-corner-player :is(.seat,.page):focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+@container (max-width:44rem){.c-float-corner-player .cols{max-width:none}.c-float-corner-player .seat{white-space:nowrap}}
+/* Four places it can land; the one it would reach now is the strong one. */
+.c-float-corner-player .port{position:absolute;box-sizing:border-box;width:var(--w);height:calc(var(--w)*.5625);border:2px dashed oklch(from var(--ink) l c h/.3);border-radius:22px;corner-shape:var(--corner);opacity:0;pointer-events:none;transition:opacity .2s,background .15s,border-color .15s}.c-float-corner-player.fly .port{opacity:1}.c-float-corner-player .port.next{background:oklch(from var(--ink) l c h/.1);border:2px solid oklch(from var(--ink) l c h/.75)}
+.c-float-corner-player .win{position:absolute;left:0;top:0;z-index:2;width:var(--w);height:calc(var(--w)*.5625);transform:translate(var(--x),var(--y)) scale(var(--sx,1),var(--sy,1));border-radius:24px;corner-shape:var(--corner);background:#000;color:#fff;cursor:grab;touch-action:none;outline:0;user-select:none;-webkit-user-select:none;box-shadow:0 1px 2px rgb(0 0 0/.4),0 calc(16px + var(--lift,0)*18px) calc(30px + var(--lift,0)*26px) -12px oklch(from var(--ink) .15 c h/.75);transition:opacity .2s,visibility .2s,box-shadow .3s}
+.c-float-corner-player .win.away{opacity:0;visibility:hidden}.c-float-corner-player .win:active{cursor:grabbing}
+.c-float-corner-player .film{position:absolute;inset:0;overflow:hidden;border-radius:inherit;corner-shape:inherit}.c-float-corner-player video{width:100%;height:100%;object-fit:cover;pointer-events:none}.c-float-corner-player .film::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;background:linear-gradient(rgb(0 0 0/.3),#0000 34%,#0000 56%,rgb(0 0 0/.62));box-shadow:inset 0 0 0 .5px rgb(255 255 255/.4),inset 0 1px .5px rgb(255 255 255/.5)}
+.c-float-corner-player .win button{position:absolute;display:grid;place-items:center;width:44px;height:44px;border:0;padding:0;border-radius:50%;background:none;color:#fff;cursor:pointer}.c-float-corner-player .win svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgb(0 0 0/.6))}
+.c-float-corner-player .play{left:8px;bottom:6px}.c-float-corner-player .play svg{fill:currentColor;stroke:none}.c-float-corner-player .out{top:4px;right:4px}.c-float-corner-player .win:is(.tl,.bl) .out{right:4px}.c-float-corner-player .win.bl .out{right:auto;left:4px}
+.c-float-corner-player .bar{position:absolute;left:56px;right:64px;bottom:26px;height:4px;border-radius:4px;background:rgb(255 255 255/.36);overflow:hidden}.c-float-corner-player .bar::before{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(var(--p,0));transform-origin:0 0}
+.c-float-corner-player .t{position:absolute;right:20px;bottom:17px;font-size:.875rem;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgb(0 0 0/.8)}
+.c-float-corner-player .size{position:absolute;width:44px;height:44px;touch-action:none}.c-float-corner-player .size::before{content:"";position:absolute;inset:9px;border:solid #fff;border-width:3.5px 0 0 3.5px;border-radius:15px 0 0;filter:drop-shadow(0 1px 2px rgb(0 0 0/.7))}
+.c-float-corner-player .br .size{left:-3px;top:-3px;cursor:nwse-resize}.c-float-corner-player .bl .size{right:-3px;top:-3px;cursor:nesw-resize;rotate:90deg}.c-float-corner-player .tl .size{right:-3px;bottom:-3px;cursor:nwse-resize;rotate:180deg}.c-float-corner-player .tr .size{left:-3px;bottom:-3px;cursor:nesw-resize;rotate:270deg}
+.c-float-corner-player .tl .t{right:44px}.c-float-corner-player .tl .bar{right:92px}.c-float-corner-player .tr .play{left:36px}.c-float-corner-player .tr .bar{left:84px}
+.c-float-corner-player .win:focus-visible,.c-float-corner-player .win button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-float-corner-player .win button:focus-visible{outline-color:#fff;outline-offset:-5px}
+@container (max-width:44rem){.c-float-corner-player .cols{columns:1;font-size:1.0625rem}}
+@media (forced-colors:active){.c-float-corner-player .win{border:2px solid ButtonText}.c-float-corner-player .port.next{border-color:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-float-corner-player :is(.win,.port){transition:none}}
+/* The words go out softly at the foot, so no line is sliced. */
+.c-float-corner-player::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4rem;z-index:1;pointer-events:none;background:linear-gradient(#0000,oklch(from var(--accent) .84 .06 246))}
+@media (hover:hover){.c-float-corner-player .size{opacity:0;transition:opacity .2s}.c-float-corner-player .win:is(:hover,:focus-within) .size{opacity:1}}
+</style>
+<section class="c-float-corner-player" aria-label="An article with a film">
+  <div class="page" tabindex="0" role="region" aria-label="The article"><h2>Round in<br>ninety-two</h2><div class="cols">
+    <p>The station goes once round in about ninety-two minutes. It has no engine running while it does. It is falling, and it keeps missing the ground.</p>
+    <button type="button" class="seat" aria-expanded="true"><img src="pictures/earth.webp" alt="">Watch while you read</button>
+    <p>So a day up there has some sixteen mornings. You do not get up for all of them. You pull the shutter and go by the clock on the wall.</p>
+    <p>What people talk about afterwards is how thin the air is. From below it is the whole sky. From the side it is a blue line, about as thick as the skin on an apple.</p>
+    <p>Clouds have height from there, and shadows. A storm looks slow and tidy. Cities only show at night, and then you see that they are mostly roads.</p>
+    <p>There is one good window, and it looks down. Somebody is nearly always in it.</p></div></div>
+  <i class="port"></i><i class="port"></i><i class="port"></i><i class="port"></i>
+  <div class="win br" role="group" tabindex="0" aria-label="Film window. Arrows move it, plus and minus size it"><div class="film"><video src="pictures/earth.mp4" poster="pictures/earth.webp" muted loop playsinline preload="metadata" aria-label="Clouds and coast passing below, filmed from the space station"></video></div>
+    <button type="button" class="play" aria-label="Play"></button><span class="bar"></span><span class="t" aria-hidden="true"></span><button type="button" class="out" aria-label="Put the film back into the text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button><span class="size"></span></div>
+  <p class="live" role="status" style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)"></p>
+</section>
+<script type="module" async>
+const PLACE = ['tl', 'tr', 'bl', 'br'], WORDS = ['top left', 'top right', 'bottom left', 'bottom right'];
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-float-corner-player')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
+  const $ = (q) => s.querySelector(q), win = $('.win'), vid = $('video'), play = $('.play'), seat = $('.seat'), size = $('.size'), live = $('.live'), ports = [...s.querySelectorAll('.port')], calm = matchMedia('(prefers-reduced-motion:reduce)');
+  let at = 3, w = 0, x = 0, y = 0, vx = 0, vy = 0, hit = 0, vh = 0, raf = 0, last = 0, held = null, grip = null, out = true; const M = 14;
+  const lim = () => [Math.min(208, s.clientWidth - 2 * M), Math.min(s.clientWidth - 2 * M, 520, (s.clientHeight - 2 * M) / .5625 * .82)];
+  const spot = (i) => [i % 2 ? s.clientWidth - w - M : M, i > 1 ? s.clientHeight - w * .5625 - M : M];
+  const draw = () => { const S = win.style; S.setProperty('--x', `${x.toFixed(1)}px`); S.setProperty('--y', `${y.toFixed(1)}px`); S.setProperty('--sx', (1 + hit * .35).toFixed(4)); S.setProperty('--sy', (1 - hit).toFixed(4)); };
+  const wide = (n) => { const [a, b] = lim(); w = Math.max(a, Math.min(b, n)); s.style.setProperty('--w', `${w}px`); ports.forEach((p, i) => { const [a, b] = spot(i); p.style.translate = `${a}px ${b}px`; p.style.left = p.style.top = 0; }); };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; const [a, b] = spot(at); for (; dt > 0; dt -= .004) { const was = [x, y]; vx += (190 * (a - x) - 23 * vx) * .004; vy += (190 * (b - y) - 23 * vy) * .004; x += vx * .004; y += vy * .004; if ((was[0] - a) * (x - a) < 0 && Math.abs(vx) > 60) vh += Math.abs(vx) * .0006; if ((was[1] - b) * (y - b) < 0 && Math.abs(vy) > 60) vh += Math.abs(vy) * .0009; vh += (-420 * hit - 24 * vh) * .004; hit += vh * .004; } if (Math.hypot(a - x, b - y) < .2 && Math.hypot(vx, vy) < 4 && Math.abs(hit) < .0005) { x = a; y = b; hit = vx = vy = vh = 0; raf = 0; draw(); return; } draw(); raf = requestAnimationFrame(step); };
+  const go = (i, say) => { at = i; PLACE.forEach((c, k) => win.classList.toggle(c, k === i)); if (calm.matches) { [x, y] = spot(i); hit = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } if (say) live.textContent = `Film ${WORDS[i]}`; };
+  /* Where it would come to rest if nothing caught it: the corner nearest to that. */
+  const aim = () => { const px = x + vx * .22 + w / 2, py = y + vy * .22 + w * .28; return (px > s.clientWidth / 2 ? 1 : 0) + (py > s.clientHeight / 2 ? 2 : 0); };
+  const face = () => { const p = vid.paused; play.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p ? 'M8 5.500v13a.8.8 0 0 0 1.200.7l10.300-6.500a.8.8 0 0 0 0-1.400L9.200 4.800A.8.8 0 0 0 8 5.500Z' : 'M7 5h3.500v14H7ZM13.500 5H17v14h-3.500Z'}"/></svg>`; play.setAttribute('aria-label', p ? 'Play' : 'Pause'); };
+  const time = () => { const d = vid.duration || 16; s.style.setProperty('--p', vid.currentTime / d); $('.t').textContent = `0:${String(Math.floor(vid.currentTime)).padStart(2, '0')}`; };
+  const toggle = () => (vid.paused ? vid.play().catch(() => {}) : vid.pause());
+  const set = (o, back) => { out = o; win.classList.toggle('away', !o); seat.setAttribute('aria-expanded', o); if (o) { const r = seat.getBoundingClientRect(), b = s.getBoundingClientRect(); if (back) { x = r.left - b.left; y = r.top - b.top; vx = vy = 0; } go(at); vid.play().catch(() => {}); } else vid.pause(); if (back) (o ? win : seat).focus({ preventScroll: true }); };
+  play.onclick = toggle; vid.onplay = vid.onpause = face; vid.ontimeupdate = time; $('.out').onclick = () => set(false, true); seat.onclick = () => set(!out, true);
+  win.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('button,.size')) return; e.preventDefault(); win.focus({ preventScroll: true, focusVisible: false }); win.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); raf = 0; vx = vy = hit = vh = 0; held = { dx: e.clientX - x, dy: e.clientY - y, t: e.timeStamp, far: 0, sx: e.clientX, sy: e.clientY }; });
+  win.addEventListener('pointermove', (e) => { const h = held; if (!h) return; const nx = e.clientX - h.dx, ny = e.clientY - h.dy, dt = Math.max(8, e.timeStamp - h.t) / 1000; vx = vx * .5 + (nx - x) / dt * .5; vy = vy * .5 + (ny - y) / dt * .5; x = nx; y = ny; h.t = e.timeStamp; h.far = Math.max(h.far, Math.hypot(e.clientX - h.sx, e.clientY - h.sy)); if (h.far > 6) { s.classList.add('fly'); win.style.setProperty('--lift', 1); const n = aim(); ports.forEach((p, i) => p.classList.toggle('next', i === n)); } draw(); });
+  for (const n of ['pointerup', 'pointercancel']) win.addEventListener(n, (e) => { const h = held; if (!h) return; held = null; s.classList.remove('fly'); win.style.setProperty('--lift', 0); if (e.timeStamp - h.t > 90) vx = vy = 0; vx = Math.max(-4000, Math.min(4000, vx)); vy = Math.max(-4000, Math.min(4000, vy)); go(h.far > 6 ? aim() : at, h.far > 6); });
+  /* The free corner is the handle; the corner it sits in stays put. */
+  size.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); size.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); raf = 0; hit = 0; grip = { x: e.clientX, y: e.clientY, w }; });
+  size.addEventListener('pointermove', (e) => { if (!grip) return; const a = (at % 2 ? -1 : 1) * (e.clientX - grip.x), b = (at > 1 ? -1 : 1) * (e.clientY - grip.y) / .5625; wide(grip.w + (Math.abs(a) > Math.abs(b) ? a : b)); [x, y] = spot(at); draw(); });
+  for (const n of ['pointerup', 'pointercancel']) size.addEventListener(n, () => { grip = null; });
+  win.addEventListener('keydown', (e) => { if (e.target !== win) return; const k = { ArrowLeft: at & 2, ArrowRight: at | 1, ArrowUp: at & 1, ArrowDown: at | 2 }[e.key]; if (k !== undefined) { e.preventDefault(); go(k, true); } else if (e.key === ' ') { e.preventDefault(); toggle(); } else if ('+=-'.includes(e.key)) { wide(w + (e.key === '-' ? -40 : 40)); [x, y] = spot(at); draw(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && out && win.contains(document.activeElement)) set(false, true); });
+  new ResizeObserver(() => { wide(w || (s.clientWidth > 704 ? 400 : 232)); [x, y] = spot(at); draw(); }).observe(s); face(); time(); if (!calm.matches) new IntersectionObserver((l, o) => { if (l[0].isIntersecting) { o.disconnect(); if (out) vid.play().catch(() => {}); } }).observe(s);
+})();
+</script>

@@ -1,0 +1,87 @@
+<!--
+id: nav-tab-make
+title: Middle button that raises a glass dome of three things to make
+use: a phone app where people make things, and most often one of three kinds
+not: one thing to make (use a plain button), or more than three
+motion: the dome swells out of the button, 380ms on a spring; press, slide and let go is one movement, and what is made grows out of the bar into its place
+keys: Enter opens it, left and right lean, Enter makes, Escape shuts it and keeps the focus
+picture: your own; a colour and a word are shown on one too, so that nothing on the wall is flat
+-->
+<style>
+.c-nav-tab-make{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-nav-tab-make .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,24.5rem);height:46rem;margin:clamp(34px,5cqi,58px) 0;border-radius:4.1rem;corner-shape:var(--corner);font-family:var(--font-body);box-shadow:0 0 0 1px oklch(.1 0 0),0 0 0 9px oklch(.17 .004 260),0 0 0 10px oklch(.34 .006 260),0 0 0 12.5px oklch(.62 .012 75),0 0 0 13.5px oklch(.86 .012 80),0 0 0 14px oklch(.4 .01 70),0 60px 90px -30px rgb(0 0 0/.75),0 18px 36px -8px rgb(0 0 0/.45)}
+@container (max-width:34rem){.c-nav-tab-make .phone{width:100%;margin:0;border-radius:var(--r-l);box-shadow:none}}
+.c-nav-tab-make .phone{background:var(--surface);color:var(--ink)}
+.c-nav-tab-make svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-nav-tab-make .page{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;padding:30px 12px 8rem}
+.c-nav-tab-make h2{margin:0 12px 18px;font-size:3.1rem;line-height:.98;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-nav-tab-make .wall{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:92px;gap:8px;grid-auto-flow:dense;margin:0;padding:0;list-style:none}
+.c-nav-tab-make .wall li{position:relative;isolation:isolate;overflow:hidden;grid-row:span 2;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-nav-tab-make .wall li:nth-last-child(4n+1){grid-row:span 3}.c-nav-tab-make .wall li:nth-last-child(4n+4){grid-row:span 3}
+.c-nav-tab-make .wall img{display:block;width:100%;height:100%;object-fit:cover}
+.c-nav-tab-make .wall li::after{content:"";position:absolute;inset:0;pointer-events:none}.c-nav-tab-make .wall li:has(b)::after{background:linear-gradient(rgb(0 0 0/.56),#0000 60%)}.c-nav-tab-make .wall li:has(.word)::after{background:rgb(0 0 0/.26)}
+.c-nav-tab-make .wall b{position:absolute;z-index:1;inset:14px 16px auto;color:#fff;font-size:1.1875rem;line-height:1.1;font-weight:600}
+/* The colour as a bead of paint, lying on the place it was taken from. */
+.c-nav-tab-make .wall i{position:absolute;z-index:1;left:50%;top:56%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 36% 26%,rgb(255 255 255/.8),rgb(255 255 255/0) 34%),radial-gradient(circle at 50% 40%,#0000 40%,rgb(0 0 0/.28)),var(--c);box-shadow:0 0 0 3px rgb(255 255 255/.92),0 14px 22px -4px rgb(0 0 0/.6)}
+.c-nav-tab-make .wall .word{inset:0;display:grid;align-items:center;justify-items:center;font-size:min(6rem,(100cqi - 26px)/var(--z)*1.08);line-height:.9;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);white-space:nowrap}.c-nav-tab-make .wall li:has(.word){container-type:inline-size}
+.c-nav-tab-make .dome{position:absolute;left:50%;bottom:-150px;width:396px;height:396px;margin-left:-198px;border-radius:50%;color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);transform-origin:50% calc(100% - 200px);scale:.16;opacity:0;visibility:hidden;transition:scale .38s var(--spring),opacity .16s,visibility 0s .25s;touch-action:none}
+.c-nav-tab-make .open .dome{scale:1;opacity:1;visibility:visible;transition-delay:0s}
+/* One light that swings round under the three. */
+.c-nav-tab-make .dome::before{content:"";position:absolute;inset:7px;border-radius:50%;background:conic-gradient(from -30deg at 50% 50%,rgb(255 255 255/.34) 60deg,#0000 0);-webkit-mask:radial-gradient(circle,#0000 78px,#000 79px);mask:radial-gradient(circle,#0000 78px,#000 79px);rotate:calc(var(--lean,0)*60deg);transition:rotate .32s var(--spring),opacity .15s;opacity:var(--lit,0)}
+.c-nav-tab-make .dome button{position:absolute;left:50%;top:50%;display:grid;justify-items:center;gap:6px;width:92px;height:84px;margin:-42px -46px;padding:8px 0;border:0;background:none;color:#fff;font:600 1rem/1 var(--font-body);cursor:pointer;border-radius:24px;transform:rotate(calc(var(--a)*60deg)) translateY(-138px) rotate(calc(var(--a)*-60deg));transition:scale .3s var(--spring)}.c-nav-tab-make .dome button svg{width:34px;height:34px;stroke-width:1.6}.c-nav-tab-make .dome .lean{scale:1.12}
+.c-nav-tab-make nav{position:absolute;inset:auto 14px 16px;height:70px;border-radius:min(var(--radius-control),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);transition:opacity .2s}
+.c-nav-tab-make ul.tabs{display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;height:100%;margin:0;padding:5px;box-sizing:border-box;list-style:none}.c-nav-tab-make .tabs li{display:grid}.c-nav-tab-make .tabs li:nth-child(3){grid-column:4}
+.c-nav-tab-make .tabs a{display:grid;place-content:center;justify-items:center;gap:3px;color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:600;line-height:1.2;border-radius:min(var(--radius-control),99px);-webkit-tap-highlight-color:transparent}.c-nav-tab-make .tabs a[aria-current]{color:var(--ink);background:color-mix(in oklab,var(--ink) 9%,transparent)}
+.c-nav-tab-make .plus{position:absolute;left:50%;bottom:19px;z-index:2;display:grid;place-items:center;width:64px;height:64px;margin-left:-32px;padding:0;border:0;border-radius:50%;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;transition:scale .3s var(--spring)}.c-nav-tab-make .plus:active{scale:.94}
+.c-nav-tab-make .plus svg{width:30px;height:30px;stroke-width:2.2;transition:rotate .38s var(--spring)}.c-nav-tab-make .open .plus svg{rotate:135deg}
+.c-nav-tab-make .plus::after{content:"";position:absolute;inset:-6px}
+.c-nav-tab-make :is(a,.plus):focus-visible{outline:3px solid var(--accent);outline-offset:-2px}.c-nav-tab-make .plus:focus-visible{outline-offset:3px}.c-nav-tab-make .dome button:focus-visible{outline:3px solid #fff}
+@container (max-width:24rem){.c-nav-tab-make .open .dome{scale:.79}.c-nav-tab-make .dome button{font-size:1.125rem}}
+@media (forced-colors:active){.c-nav-tab-make :is(nav,.dome,.plus){border:1px solid}.c-nav-tab-make .dome .lean{outline:3px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-nav-tab-make :is(.dome,.dome *,.plus,.plus svg){transition:none}.c-nav-tab-make .dome::before{transition:none}}
+.c-nav-tab-make .tabs a:not([aria-current]){color:color-mix(in srgb,var(--ink) 50%,var(--muted))}
+.c-nav-tab-make .air{position:absolute;inset:-6%;z-index:-1;width:112%;height:112%;object-fit:cover;object-position:50% 50%}
+@container (max-width:34rem){.c-nav-tab-make .air{display:none}}
+</style>
+<div class="c-nav-tab-make"><img class="air" src="pictures/place-11.webp" alt=""><div class="phone">
+  <div class="page"><h2></h2><ul class="wall"></ul></div><p role="status" style="position:absolute;clip-path:inset(50%)"></p>
+  <nav aria-label="The wall"><ul class="tabs">
+    <li><a href="#/all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="2"/><rect x="13.500" y="4" width="6.500" height="5.500" rx="2"/><rect x="4" y="15.500" width="7" height="4.500" rx="2"/><rect x="13.500" y="12" width="6.500" height="8" rx="2"/></svg>Wall</a></li>
+    <li><a href="#/colours"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.500" cy="10" r="5.500"/><circle cx="14.500" cy="14" r="5.500"/></svg>Colours</a></li>
+    <li><a href="#/words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.500V5h14v2.500M12 5v14M9.500 19h5"/></svg>Words</a></li>
+    <li><a href="#/pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="m4 16.500 4.500-4.500 4 4 2.500-2.500 5 4.500"/></svg>Pictures</a></li></ul></nav>
+  <div class="dome" id="nav-tab-make-d" role="group" aria-label="What to make" inert>
+    <button type="button" data-k="0" style="--a:-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.500" cy="10" r="5.500"/><circle cx="14.500" cy="14" r="5.500"/></svg>Colour</button><button type="button" data-k="1" style="--a:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.500V5h14v2.500M12 5v14M9.500 19h5"/></svg>Word</button><button type="button" data-k="2" style="--a:1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="m4 16.500 4.500-4.500 4 4 2.500-2.500 5 4.500"/></svg>Picture</button></div>
+  <button class="plus" type="button" aria-label="Make something" aria-expanded="false" aria-controls="nav-tab-make-d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div></div>
+<script type="module" async>
+// colours as light, strength and hue; words; pictures with what is in them
+const STOCK = [[['Clay', .63, .15, 40, 'pictures/city-5.webp'], ['Moss', .5, .11, 128, 'pictures/green-2.webp'], ['Sea glass', .72, .1, 190, 'pictures/sea-1.webp'], ['Ink', .32, .08, 270, 'pictures/sky-4.webp'], ['Apricot', .78, .12, 50, 'pictures/sky-2.webp'], ['Poppy', .6, .22, 27, 'pictures/poppy-close.webp'], ['Plum', .42, .12, 310, 'pictures/place-7.webp']], [['Slow', 'pictures/place-26.webp'], ['Loose', 'pictures/sea-2.webp'], ['Warm', 'pictures/place-25.webp'], ['Enough', 'pictures/made-5.webp'], ['Outside', 'pictures/green-3.webp'], ['Again', 'pictures/place-9.webp']], [['Red desert', 'pictures/place-14.webp'], ['Coneflower', 'pictures/green-4.webp'], ['Tuscan roofs', 'pictures/place-21.webp'], ['Waterfall', 'pictures/place-10.webp'], ['Haze', 'pictures/place-4.webp'], ['Sun on cloth', 'pictures/room-2.webp']]], NAMES = ['The hall', 'Colours', 'Words', 'Pictures'];
+for (const s of document.querySelectorAll('.c-nav-tab-make')) {
+  const $ = (q) => s.querySelector(q), phone = $('.phone'), wall = $('.wall'), dome = $('.dome'), plus = $('.plus'), opts = [...dome.children], links = [...s.querySelectorAll('a')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let tab = 0, made = [0, 0, 0], tiles = [], lean = null, held = null;
+  const next = (k) => ({ k, v: STOCK[k][made[k]++ % STOCK[k].length] });
+  // about how many ems a word is, so that it fills its tile and never leaves it
+  const wide = (v) => [...v].reduce((n, c) => n + (/[MWmw]/.test(c) ? .86 : /[A-Z]/.test(c) ? .7 : /[ijlt]/.test(c) ? .32 : .57), 0).toFixed(2);
+  const html = ({ k, v }) => `<li><img src="${v.at(-1)}" alt="${k === 2 ? v[0] : ''}">${k === 0 ? `<i style="--c:oklch(from var(--accent) ${v.slice(1, 4).join(' ')})"></i><b>${v[0]}</b>` : k === 1 ? `<b class="word" style="--z:${wide(v[0])}">${v[0]}</b>` : ''}</li>`;
+  const draw = (fresh) => { const was = [...wall.children].map((e) => [e.offsetLeft, e.offsetTop]); wall.innerHTML = tiles.filter((t) => !tab || t.k === tab - 1).map(html).join(''); $('h2').textContent = NAMES[tab]; links.forEach((a, i) => (i === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    if (!fresh || calm.matches) return; [...wall.children].forEach((e, i) => { if (!i) { const w = phone.clientWidth, x = w / 2 - e.offsetLeft - e.offsetWidth / 2, y = phone.clientHeight - 60 + $('.page').scrollTop - e.offsetTop - e.offsetHeight / 2; e.style.zIndex = 1; e.animate([{ translate: `${x}px ${y}px`, scale: .2 }, { translate: '0px 0px', scale: 1 }], { duration: 480, easing: 'cubic-bezier(.3,1.25,.4,1)' }); } else if (was[i - 1]) e.animate([{ translate: `${was[i - 1][0] - e.offsetLeft}px ${was[i - 1][1] - e.offsetTop}px` }, { translate: '0px 0px' }], { duration: 420, easing: 'cubic-bezier(.3,1.15,.4,1)' }); }); };
+  const to = (k) => { lean = k; dome.style.setProperty('--lit', k === null ? 0 : 1); if (k !== null) dome.style.setProperty('--lean', k - 1); opts.forEach((o, i) => o.classList.toggle('lean', i === k)); };
+  const isOpen = () => phone.classList.contains('open'), open = (v) => { phone.classList.toggle('open', v); dome.inert = !v; plus.ariaExpanded = String(v); plus.ariaLabel = v ? 'Not now' : 'Make something'; to(null); };
+  const make = (k) => { const t = next(k); tiles.unshift(t); tab = 0; $('.page').scrollTop = 0; open(false); draw(true); $('[role=status]').textContent = `${['Colour', 'Word', 'Picture'][k]} on the wall: ${t.v[0]}`; };
+  // Which third of the dome is under the finger, measured from its middle
+  const under = (e) => { const r = dome.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, d = Math.hypot(x, y); return d < 74 || d > 260 || Math.abs(Math.atan2(x, -y)) > 1.75 ? null : Math.max(0, Math.min(2, Math.round(Math.atan2(x, -y) / (Math.PI / 3)) + 1)); };
+  let byHand = false;
+  plus.addEventListener('pointerdown', (e) => { if (e.button) return; byHand = true; plus.setPointerCapture(e.pointerId); held = { was: isOpen(), slid: false }; if (!held.was) open(true); });
+  plus.addEventListener('pointermove', (e) => { if (!held) return; const k = under(e); if (k !== null) held.slid = true; if (k !== lean) to(k); });
+  plus.addEventListener('pointerup', () => { if (!held) return; const h = held; held = null; if (lean !== null) make(lean); else if (h.was || h.slid) open(false); });
+  plus.addEventListener('pointercancel', () => { held = null; open(false); });
+  plus.addEventListener('click', () => { if (byHand) { byHand = false; return; } const v = !isOpen(); open(v); if (v) { opts[1].focus({ preventScroll: true }); to(1); } });
+  dome.addEventListener('pointermove', (e) => { if (isOpen() && !held) to(under(e)); }); dome.addEventListener('pointerleave', () => { if (!held) to(null); });
+  dome.addEventListener('click', (e) => { const b = e.target.closest('button'), k = b ? +b.dataset.k : under(e); if (k !== null) { make(k); plus.focus({ preventScroll: true }); } });
+  opts.forEach((o, i) => o.addEventListener('focus', () => { if (o.matches(':focus-visible')) to(i); }));
+  phone.addEventListener('keydown', (e) => { if (!isOpen()) return; const k = opts.indexOf(document.activeElement); if (e.key === 'Escape') { e.preventDefault(); open(false); plus.focus({ preventScroll: true }); } else if (/^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); opts[Math.max(0, Math.min(2, (k < 0 ? 1 : k) + (e.key === 'ArrowLeft' ? -1 : 1)))].focus(); } });
+  phone.addEventListener('pointerdown', (e) => { if (isOpen() && !dome.contains(e.target) && !plus.contains(e.target)) open(false); });
+  links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); tab = i; $('.page').scrollTop = 0; draw(); }));
+  tiles = [2, 0, 1, 0, 2, 2, 0, 1].map(next); draw();
+}
+</script>

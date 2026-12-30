@@ -1,0 +1,56 @@
+<!--
+id: ask-number
+title: Make yours on the card
+use: anything people order with their own name, number or size on it: signs, labels, cakes, shirts, stamps
+not: a product nobody can judge from a drawing, or a drawing that flatters what arrives
+motion: a new figure presses in from above, 180ms; the colour changes at once
+keys: type in the field, arrows change the colour, Enter orders
+picture: any cut-out plant; only its shadow is seen
+-->
+<style>
+.c-number{container-type:inline-size;font-family:var(--font-body)}
+.c-number form{display:grid;padding:12px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge)}
+/* A lime wall in morning light: the grain is lit from the same side as the sign, and something in the garden throws a shadow on it. */
+.c-number .wall{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-height:21rem;padding:2rem 1rem;border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);background:radial-gradient(90% 80% at 26% 8%,rgb(255 255 255/.5),#0000 70%),linear-gradient(150deg,#0000 50%,rgb(0 0 0/.24)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .035' numOctaves='5' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='2.4'%3E%3CfeDistantLight azimuth='225' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23a)'/%3E%3C/svg%3E") 0 0/400px,color-mix(in oklab,var(--color-3,var(--accent)) 16%,oklch(from var(--accent) .88 .025 80));background-blend-mode:soft-light,normal,multiply,normal}
+.c-number .wall img{position:absolute;z-index:-1;left:-12%;bottom:-34%;width:124%;max-width:none;filter:brightness(0) blur(7px);opacity:.26;transform:skewX(-14deg);pointer-events:none}
+.c-number .sign{--bg:oklch(from var(--accent) .38 max(c,.1) h);--fg:#fff;position:relative;display:grid;place-items:center;min-width:10rem;max-width:88%;height:10rem;padding:0 1.8rem;border-radius:16px;color:var(--fg);background:linear-gradient(118deg,#0000 30%,rgb(255 255 255/.16) 34% 44%,#0000 47%),radial-gradient(110% 80% at 24% 0,rgb(255 255 255/.5),#0000 52%),radial-gradient(120% 60% at 60% 112%,rgb(255 255 255/.22),#0000 60%),var(--bg);box-shadow:inset 0 0 0 8px var(--bg),inset 0 0 0 11px var(--fg),inset 0 2px 1px rgb(255 255 255/.75),inset 0 -3px 4px rgb(0 0 0/.35),2px 2px 1px rgb(0 0 0/.35),8px 12px 12px -3px rgb(0 0 0/.42),20px 30px 40px -8px rgb(0 0 0/.4)}
+.c-number .sign::before,.c-number .sign::after{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:linear-gradient(135deg,#0000 42%,rgb(0 0 0/.65) 43% 57%,#0000 58%),radial-gradient(circle at 34% 26%,#fff,rgb(0 0 0/.3) 60%,rgb(0 0 0/.5)),linear-gradient(#fff,#fff);box-shadow:0 1px 2px rgb(0 0 0/.6);left:18px}.c-number .sign::after{left:auto;right:18px}
+.c-number output{display:flex;padding:0 .12em;font:var(--display-weight) 6.6rem/1 var(--font-display);font-stretch:var(--display-stretch);font-variant-numeric:lining-nums;text-box:trim-both cap alphabetic;white-space:pre}
+.c-number .long output{font-size:min(5rem,17cqi)}.c-number output b{font-weight:inherit;transition:translate .18s var(--ease-out),opacity .12s linear}@starting-style{.c-number output b{translate:0 -.12em;opacity:0}}
+.c-number .s1{--bg:oklch(from var(--accent) .32 .06 165);--fg:#fff}.c-number .s2{--bg:oklch(from var(--accent) .9 .1 92);--fg:#000}.c-number .s3{--bg:#fff;--fg:#000}
+.c-number .side{display:grid;align-content:center;gap:20px;padding:clamp(22px,4cqi,44px) clamp(12px,4cqi,44px) clamp(14px,4cqi,44px)}
+.c-number h3{margin:0;font:var(--display-weight) clamp(1.85rem,4.4cqi,2.75rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-number p{margin:0;font-weight:500;color:var(--muted)}
+.c-number .n{display:grid;gap:8px;font-weight:600;justify-items:start}.c-number .n input{width:6.5em;min-height:54px;padding:0 18px;border:0;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:inherit;font-size:max(16px,var(--text-3));font-variant-numeric:tabular-nums}
+.c-number fieldset{margin:0;padding:0;border:0;display:flex;gap:8px}.c-number legend{padding:0;margin-bottom:8px;font-weight:600}.c-number .dot{--bg:oklch(from var(--accent) .38 max(c,.1) h);position:relative;width:48px;height:48px;border-radius:50%;background:radial-gradient(70% 50% at 38% 16%,rgb(255 255 255/.75),#0000),var(--bg);background-clip:content-box;padding:5px;-webkit-tap-highlight-color:transparent}.c-number .dot::before{content:"";position:absolute;inset:5px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(0 0 0/.16),inset 0 -3px 5px rgb(0 0 0/.25),0 1px 2px rgb(0 0 0/.3),0 6px 9px -4px rgb(0 0 0/.4)}.c-number .dot{box-sizing:border-box}.c-number .s1.dot{--bg:oklch(from var(--accent) .32 .06 165)}.c-number .s2.dot{--bg:oklch(from var(--accent) .9 .1 92)}.c-number .s3.dot{--bg:#fff}.c-number .dot input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-number .dot:has(:checked){outline:2px solid var(--ink);outline-offset:0}.c-number .n input:focus-visible,.c-number .dot:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.c-number .go{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-number .go:active{scale:.965;box-shadow:var(--dim-down)}.c-number .go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-number .go{justify-self:start;font-variant-numeric:tabular-nums}
+@container (max-width:26rem){.c-number .go{justify-self:stretch}}
+@container (min-width:44rem){.c-number form{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.c-number .wall{min-height:29rem}.c-number .sign{transform:scale(1.22)}}
+@media (forced-colors:active){.c-number .dot{forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-number :is(output b,.go){transition:none}}
+</style>
+<div class="c-number"><form>
+  <div class="wall"><img src="pictures/poppies-front.webp" alt=""><div class="sign" aria-hidden="true"><output></output></div></div>
+  <div class="side"><h3>Your number, in enamel</h3>
+    <label class="n">House number<input value="27" maxlength="5" required autocomplete="off" pattern="[0-9A-Za-z\-\/ ]+"></label>
+    <fieldset><legend>Colour</legend><label class="dot"><input type="radio" name="c" value="" checked aria-label="House colour"></label><label class="dot s1"><input type="radio" name="c" value="s1" aria-label="Bottle green"></label><label class="dot s2"><input type="radio" name="c" value="s2" aria-label="Butter"></label><label class="dot s3"><input type="radio" name="c" value="s3" aria-label="Black on white"></label></fieldset>
+    <p role="status"></p><button class="go"></button></div>
+</form></div>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-number')) {
+  const form = r.querySelector('form'), n = r.querySelector('.n input'), sign = r.querySelector('.sign'), out = r.querySelector('output'), say = r.querySelector('[role=status]'), go = r.querySelector('.go'), lang = document.documentElement.lang || undefined;
+  const money = (v) => v.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  // Nine working days: made, fired twice, sent.
+  const day = new Date(); for (let k = 9; k;) { day.setDate(day.getDate() + 1); if (day.getDay() % 6) k--; }
+  const when = day.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' });
+  const draw = () => {
+    const t = n.value.trim(), had = [...out.children]; sign.className = `sign ${form.elements.c.value} ${t.length > 3 ? 'long' : ''}`;
+    [...t].forEach((ch, i) => { if (had[i]?.textContent !== ch) { const b = document.createElement('b'); b.textContent = ch; had[i] ? had[i].replaceWith(b) : out.append(b); } }); while (out.children.length > t.length) out.lastChild.remove();
+    say.textContent = t ? `On your wall by ${when}. Two screws come with it.` : 'Type the number on your door.'; go.textContent = t ? `Make ${t}, ${money(32 + 6 * Math.max(1, t.replace(/\W/g, '').length))}` : 'Make it';
+  };
+  form.oninput = draw; draw();
+  form.onsubmit = (e) => { e.preventDefault(); say.textContent = `Number ${n.value.trim()} is in your basket.`; };
+}
+</script>

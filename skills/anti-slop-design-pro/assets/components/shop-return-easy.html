@@ -1,0 +1,65 @@
+<!--
+id: shop-return-easy
+title: Sending it back in three presses, written out as one large sentence
+use: a shop that takes things back and has nothing to hide about it
+not: where every return needs a photograph and a reason of forty words
+motion: each press writes the next part of the sentence on the wall above the shoes, half a second; the photograph stays where it is; taking it back is one press too
+keys: three rows of buttons, one after the other, the focus goes on by itself; every written part can be pressed to change it
+picture: made-4.webp, a pair of white canvas shoes on a dark table before a plain wall; yours needs the same quiet wall above the thing for the words
+-->
+<style>
+.c-shop-return-easy{container-type:inline-size;position:relative;isolation:isolate;font:500 1.0625rem/1.42 var(--font-body)}
+.c-shop-return-easy *{box-sizing:border-box}
+.c-shop-return-easy :where(h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-shop-return-easy :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-shop-return-easy :where(p){text-wrap:pretty}
+.c-shop-return-easy button{font:inherit;color:inherit}
+.c-shop-return-easy button{padding:0;border:0;background:none;text-align:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-shop-return-easy a{color:inherit;-webkit-tap-highlight-color:transparent}
+.c-shop-return-easy img{display:block;max-width:none}
+.c-shop-return-easy :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-shop-return-easy [hidden]{display:none!important}
+.c-shop-return-easy .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-shop-return-easy{--k:#15171b;overflow:hidden;min-height:clamp(38rem,66.7cqi,72rem);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--k);display:grid;grid-template-rows:1fr auto;background:#fff}
+/* White all round, so the thing stands in the part itself. */
+.c-shop-return-easy .ph{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#fff}.c-shop-return-easy .ph img{position:absolute;left:20cqi;top:-6.4cqi;width:110cqi;height:auto}
+.c-shop-return-easy .ph::after{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(#0000,oklch(from var(--accent) .9 .022 250) 88%)}
+.c-shop-return-easy .t{padding:clamp(24px,4cqi,54px) clamp(20px,4.4cqi,60px) 10px;font-size:clamp(2.125rem,5.2cqi,5.25rem);line-height:1.06;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);max-width:10.6em;text-wrap:pretty;min-height:4.8em}
+.c-shop-return-easy .t [role=button]{cursor:pointer;padding-block:.1em;color:oklch(from var(--accent) .4 .13 h);border-radius:.18em;text-decoration:underline;text-decoration-thickness:.045em;text-underline-offset:.13em;text-decoration-color:oklch(from var(--accent) .4 .13 h/.42);transition:text-decoration-color .2s;letter-spacing:inherit;font:inherit}
+.c-shop-return-easy .t span{display:inline}
+.c-shop-return-easy .t .new{animation:c-shop-return-easy-in .5s cubic-bezier(.2,1,.3,1)}
+@keyframes c-shop-return-easy-in{from{opacity:0}}
+.c-shop-return-easy .b{padding:12px clamp(16px,4.4cqi,60px) clamp(18px,3.4cqi,44px);display:grid;gap:14px;align-content:end}
+.c-shop-return-easy .b h3{font-size:clamp(1.25rem,2.1cqi,1.9rem);letter-spacing:-.01em;font-weight:600}
+.c-shop-return-easy .o{display:flex;flex-wrap:wrap;gap:10px}
+.c-shop-return-easy .o button{min-height:clamp(58px,6cqi,86px);padding:8px clamp(22px,2.6cqi,38px);border-radius:min(var(--radius-control),99px);color:#1d1c1a;font-weight:600;font-size:clamp(1.125rem,1.85cqi,1.7rem);line-height:1.2;background:linear-gradient(168deg,#fff,#eef1f5);box-shadow:inset 0 1px 1px #fff,0 1px 2px rgb(0 0 0/.2),0 14px 24px -14px rgb(10 30 70/.6);transition:scale .35s var(--spring)}
+.c-shop-return-easy .o button:active{scale:.96}
+.c-shop-return-easy .o small{display:block;font-size:clamp(1rem,1.5cqi,1.35rem);font-weight:500}
+.c-shop-return-easy .o button.lo{background:#0000;box-shadow:inset 0 0 0 1.5px rgb(20 30 50/.5)}.c-shop-return-easy .o [data-x=send]{color:#fff;background:linear-gradient(#3b3f47,#15171b);box-shadow:inset 0 1px 0 rgb(255 255 255/.3),0 14px 24px -14px rgb(10 30 70/.8)}
+.c-shop-return-easy .hap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;padding:20px 26px 22px;border-radius:var(--r-m);corner-shape:var(--corner);background:rgb(255 255 255/.72);box-shadow:inset 0 0 0 .5px rgb(255 255 255),0 18px 30px -20px rgb(10 30 70/.5);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.c-shop-return-easy .hap li{position:relative;padding-top:20px;font-weight:550;line-height:1.35;text-wrap:balance}.c-shop-return-easy .nb{white-space:nowrap}
+.c-shop-return-easy .hap li::before{content:"";position:absolute;left:0;right:-22px;top:5px;height:2px;background:rgb(20 30 50/.24)}
+.c-shop-return-easy .hap li:last-child::before{right:0}
+.c-shop-return-easy .hap li::after{content:"";position:absolute;left:0;top:-2px;width:15px;height:15px;border-radius:50%;background:var(--k)}
+.c-shop-return-easy .hap b{display:block;font-size:clamp(1.25rem,1.9cqi,1.7rem);font-weight:650;line-height:1.25}
+@media (hover:hover){.c-shop-return-easy .t [role=button]:hover{text-decoration-color:currentColor}}
+@container (max-width:39.99rem){.c-shop-return-easy .ph img{width:168cqi;left:-33cqi;top:4.4rem}.c-shop-return-easy .ph::after{inset:48% 0 0;background:linear-gradient(#0000,oklch(from var(--accent) .9 .022 250) 50%)}.c-shop-return-easy.end .b{padding-top:15.6rem}.c-shop-return-easy.end .ph img{top:12.6rem}.c-shop-return-easy .t{min-height:0;font-size:9.4cqi;max-width:none}.c-shop-return-easy .b{gap:10px;padding-top:16rem}.c-shop-return-easy .o button{flex:1 1 100%;text-align:left;border-radius:min(var(--radius-control),31px)}.c-shop-return-easy .hap{grid-template-columns:minmax(0,1fr);gap:14px}.c-shop-return-easy .hap li{padding:0 0 0 30px}.c-shop-return-easy .hap li::before{left:6px;right:auto;top:8px;bottom:-20px;height:auto;width:3px}.c-shop-return-easy .hap li:last-child::before{display:none}.c-shop-return-easy .hap li::after{top:4px}}
+@media (prefers-reduced-motion:reduce){.c-shop-return-easy *,.c-shop-return-easy ::before,.c-shop-return-easy ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-shop-return-easy" aria-label="Send something back, a sample order"><div class="ph"><img src="pictures/made-1.webp" alt="Black headphones standing on a white table"></div><p class="t">The headphones <span class="z"></span></p><div class="b"></div><span class="sr" role="status"></span></section>
+<script type="module" async>
+/* The thing and what was paid. For each answer: the key, what goes into the sentence. For a way: its price, and days on the road. */
+const PAID = 64, WHY = [['They pinch', 'pinch'], ['Too heavy', 'are too heavy'], ['Not what I thought', 'are not what I thought'], ['I would rather not say', 'have to go back']], HOW = [['Somebody fetches them', 'Somebody fetches them', 0, 1, 'between 9 and 13'], ['I take them to the post', 'I take them to the post', 0, 2, 'any time that day'], ['I bring them to the shop', 'I bring them to the shop', 0, 0, 'until 18:00']], BANK = 3;
+for (const s of document.querySelectorAll('.c-shop-return-easy')) {
+  const t = s.querySelector('.t'), b = s.querySelector('.b'), sr = s.querySelector('.sr'); let a = [null, null, null], done = false, fresh = -1;
+  /* Working days only: neither the van nor the bank moves on a Saturday or a Sunday. */
+  const work = (d, n) => { const x = new Date(d); while (n > 0) { x.setDate(x.getDate() + 1); if (x.getDay() % 6) n--; } return x; }, say = (d, o = 'long') => d.toLocaleDateString('en-GB', { weekday: o, day: 'numeric', month: o === 'long' ? 'long' : 'short' }), near = (d) => say(d).replace(/\d+ \S+$/, '<span class="nb">$&</span>'), days = [1, 2, 3].map((n) => work(new Date(), n)), there = () => HOW[a[1]][3] ? work(days[a[2]], HOW[a[1]][3]) : days[a[2]], money = () => work(there(), BANK);
+  const part = (i, w) => `<span role="button" tabindex="0" data-i="${i}" class="${fresh === i ? 'new' : ''}">${w}</span>`;
+  const put = (focus) => { const n = a.indexOf(null); s.classList.toggle('end', n < 0); t.querySelector('.z').innerHTML = `${a[0] === null ? 'go back.' : `${part(0, WHY[a[0]][1])}.`} ${a[1] === null ? '' : `${part(1, HOW[a[1]][1])}`}${a[2] === null ? (a[1] === null ? '' : '.') : ` on ${part(2, near(days[a[2]]))}. <span class="${fresh === 2 ? 'new' : ''}">€${PAID} are back by ${near(money())}.</span>`}`;
+    const row = (h, l) => `<h3>${h}</h3><div class="o">${l.map(([x, y], i) => `<button type="button" data-o="${i}">${x}${y ? `<small>${y}</small>` : ''}</button>`).join('')}</div>`;
+    if (n === 0) b.innerHTML = row('Why?', WHY.map((w) => [w[0]])); else if (n === 1) b.innerHTML = row('How do they go back? All three cost nothing.', HOW.map((h) => [h[0]])); else if (n === 2) b.innerHTML = row('Which day?', days.map((d) => [say(d), HOW[a[1]][4]]));
+    else b.innerHTML = `<ol class="hap"><li><b>${say(days[a[2]], 'short')}</b>${['Wait for the bell, no box needed', 'Any box, we send the label', 'No box, no paper'][a[1]]}</li><li><b>${say(there(), 'short')}</b>We look at them that day</li><li><b>${say(money(), 'short')}</b>€${PAID} on your card</li><li><b>Until then</b>One press, you keep them</li></ol><div class="o">${done ? '<button type="button" data-x="undo">I will keep them after all</button>' : '<button type="button" data-x="send">Yes, send them back</button><button type="button" class="lo" data-x="undo">I will keep them after all</button>'}</div>`;
+    if (done) b.querySelector('.o').insertAdjacentHTML('beforebegin', '<h3>Agreed. This is a sample, so nobody comes.</h3>'); if (focus) (b.querySelector('.o button')).focus({ preventScroll: true }); sr.textContent = n < 0 ? `€${PAID} are back by ${say(money())}.` : ''; fresh = -1; };
+  s.addEventListener('click', (e) => { const x = e.target.closest('button,[role=button]'); if (!x) return; if (x.dataset.o) { const n = a.indexOf(null); a[n] = +x.dataset.o; fresh = n; put(true); } else if (x.dataset.i) { a = a.map((v, i) => i < +x.dataset.i ? v : null); done = false; put(true); } else if (x.dataset.x === 'send') { done = true; put(true); } else { a = [null, null, null]; done = false; put(true); sr.textContent = 'Good. They stay with you, nothing is sent back.'; } }); s.addEventListener('keydown', (e) => { if (e.target.dataset?.i && /^( |Enter)$/.test(e.key)) { e.preventDefault(); e.target.click(); } }); put();
+}
+</script>

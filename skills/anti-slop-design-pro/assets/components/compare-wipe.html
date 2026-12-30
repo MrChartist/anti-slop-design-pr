@@ -1,0 +1,41 @@
+<!--
+id: compare-wipe
+title: Before and after, one divider
+use: two states of the same object, framed the same way, that a sentence cannot show
+not: two different things; put them side by side
+motion: follows the finger exactly; no easing while dragging
+keys: arrows move the divider, Home and End show one side (it is a range input)
+picture: two from the same place in the same light
+-->
+<style>
+.c-wipe{--at:50%;position:relative;margin:0;container-type:inline-size;font-family:var(--font-body)}
+.c-wipe .frame{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:3/2;max-height:60rem;width:100%;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;touch-action:pan-y}
+.c-wipe .side{position:absolute;inset:0}.c-wipe .side+.side{clip-path:inset(0 0 0 var(--at))}
+.c-wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+/* The left one is the same file with its light and colour taken down. With two photographs of your own, take this rule out. */
+.c-wipe .raw{filter:contrast(.6) saturate(.4) brightness(1.02) sepia(.12)}
+.c-wipe .side b{position:absolute;bottom:clamp(14px,2.4cqi,30px);left:clamp(14px,2.4cqi,30px);padding:12px 22px;font-size:1.0625rem;border-radius:min(var(--radius-control),99px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600;line-height:1.3}
+.c-wipe .side+.side b{left:auto;right:clamp(14px,2.4cqi,30px)}
+.c-wipe .line{position:absolute;inset:0 auto 0 var(--at);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgb(0 0 0/.5);pointer-events:none}
+.c-wipe .grip{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:72px;height:72px;translate:-50% -50%;border-radius:50%;background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .35s var(--spring)}
+.c-wipe .grip svg{width:32px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.c-wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.c-wipe input:active~.line .grip{scale:.9}
+.c-wipe .frame:has(input:focus-visible) .grip{outline:3px solid #fff;outline-offset:3px}
+.c-wipe .frame::after{content:"";position:absolute;inset:0 0 58%;background:linear-gradient(rgb(0 0 0/.66),rgb(0 0 0/.4) 46%,#0000);pointer-events:none}
+.c-wipe figcaption{position:absolute;z-index:1;left:clamp(20px,4cqi,56px);top:clamp(20px,3.8cqi,52px);max-width:min(23em,86cqi);color:#fff;font:var(--display-weight) clamp(1.25rem,2.9cqi,2.5rem)/1.14 var(--font-display);letter-spacing:-.03em;text-wrap:balance;text-shadow:0 1px 14px rgb(0 0 0/.4);pointer-events:none}
+@container (max-width:40rem){.c-wipe .frame{aspect-ratio:4/5.4}.c-wipe .side b{bottom:14px;left:14px;padding:9px 15px;font-size:1rem}.c-wipe .side+.side b{right:14px}}
+@media (prefers-reduced-motion:reduce){.c-wipe .grip{transition:none}}
+</style>
+<figure class="c-wipe">
+  <div class="frame">
+    <div class="side"><img class="raw" src="pictures/place-24.webp" alt="A cove between dark rocks, flat and grey, as it came out of the camera"><b>From the camera</b></div>
+    <div class="side"><img src="pictures/place-24.webp" alt="The same picture, with bright green water and warm rock"><b>Four minutes later</b></div>
+    <input type="range" min="0" max="100" value="50" step="1" aria-label="Move the divider between before and after" aria-valuetext="50% after">
+    <span class="line"><span class="grip"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M9 4L3 10l6 6M21 4l6 6-6 6"/></svg></span></span>
+  </div>
+  <figcaption>The shadows opened, the green put back in the water, the sky left alone. Nothing was put in and nothing taken out.</figcaption>
+</figure>
+<script type="module" async>
+for (const f of document.querySelectorAll('.c-wipe')) { const i = f.querySelector('input'); i.addEventListener('input', () => { f.style.setProperty('--at', `${i.value}%`); i.setAttribute('aria-valuetext', `${100 - i.value}% after`); }); }
+</script>

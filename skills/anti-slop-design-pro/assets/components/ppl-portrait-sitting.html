@@ -1,0 +1,61 @@
+<!--
+id: ppl-portrait-sitting
+title: One painted face, and you may come as close as you like
+use: a person who is long dead or a work that hangs somewhere: true facts, each at the place in the picture it is about
+not: a living person who did not ask to be looked at this closely
+motion: you walk up to the picture in under a second, and back; the slider takes you there at the speed of your hand
+keys: Tab to a point and Enter goes there, Escape steps back; arrows on the slider change the distance
+picture: Vincent van Gogh by himself, 1887, vincent.webp
+-->
+<style>
+.c-ppl-portrait-sitting{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-ppl-portrait-sitting *{box-sizing:border-box}.c-ppl-portrait-sitting [hidden]{display:none!important}
+.c-ppl-portrait-sitting h2{margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,5.4cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ppl-portrait-sitting p{margin:0;font-weight:500;text-wrap:pretty}
+.c-ppl-portrait-sitting .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ppl-portrait-sitting .k{all:unset;box-sizing:border-box;display:inline-grid;place-content:center;min-height:50px;padding:6px 26px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;line-height:1.2;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .25s,background-color .25s}
+.c-ppl-portrait-sitting .k:active{scale:.96}
+@media (prefers-reduced-motion:reduce){.c-ppl-portrait-sitting *,.c-ppl-portrait-sitting ::before,.c-ppl-portrait-sitting ::after{transition:none!important;animation:none!important}}
+.c-ppl-portrait-sitting{color:oklch(from var(--accent) .28 .07 300);background:radial-gradient(60% 80% at 70% 18%,rgb(255 255 255/.7),#0000),linear-gradient(oklch(from var(--accent) .86 .045 300),oklch(from var(--accent) .76 .065 298))}
+.c-ppl-portrait-sitting .in{position:relative;height:clamp(38rem,66.7cqi,52rem)}
+.c-ppl-portrait-sitting .view{position:absolute;inset:0;overflow:hidden}
+.c-ppl-portrait-sitting .man{position:absolute;left:0;top:0;width:1220px;height:1500px;transform-origin:0 0;will-change:transform;filter:drop-shadow(30px 26px 40px rgb(50 20 80/.35))}
+.c-ppl-portrait-sitting .man img{display:block;width:100%;height:100%}
+.c-ppl-portrait-sitting .pt{all:unset;position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;display:grid;place-items:center;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .25s}
+.c-ppl-portrait-sitting .pt::before{content:"";width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgb(255 255 255/.36),0 2px 7px rgb(30 0 50/.7);transition:scale .3s var(--spring)}
+.c-ppl-portrait-sitting .pt[aria-pressed=true]::before{scale:1.3;background:oklch(from var(--accent) .42 .15 300);box-shadow:0 0 0 4px #fff,0 3px 9px rgb(30 0 50/.8)}
+@media (hover:hover){.c-ppl-portrait-sitting .pt:hover::before{scale:1.3}}
+.c-ppl-portrait-sitting .side{position:absolute;z-index:2;left:0;top:0;bottom:0;width:41%;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(20px,4.4cqi,48px) 0 clamp(20px,3.8cqi,40px) clamp(20px,4.4cqi,48px);pointer-events:none}.c-ppl-portrait-sitting .side>*{pointer-events:auto}
+.c-ppl-portrait-sitting .side::before{content:"";position:absolute;inset:0 -22% 0 0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,oklch(from var(--accent) .85 .047 300) 66%,oklch(from var(--accent) .85 .047 300/0));opacity:var(--n,0)}
+.c-ppl-portrait-sitting h2{--h:clamp(2.75rem,7cqi,5rem)}
+.c-ppl-portrait-sitting .fact{align-self:center;max-width:23em;font-size:1.125rem}.c-ppl-portrait-sitting .fact b{display:block;margin-bottom:8px;font:var(--display-weight) clamp(1.5rem,2.7cqi,1.9rem)/1.12 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+.c-ppl-portrait-sitting .walk label{display:flex;justify-content:space-between;max-width:20rem;font-weight:600}
+.c-ppl-portrait-sitting input{appearance:none;-webkit-appearance:none;display:block;width:100%;max-width:20rem;height:44px;margin:0;background:none;cursor:pointer}
+.c-ppl-portrait-sitting input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:rgb(50 10 90/.2);box-shadow:inset 0 1px 3px rgb(40 0 80/.4),0 1px 0 rgb(255 255 255/.6)}.c-ppl-portrait-sitting input::-moz-range-track{height:8px;border-radius:4px;background:rgb(50 10 90/.24)}
+.c-ppl-portrait-sitting input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:linear-gradient(#fff,oklch(from var(--accent) .93 .02 300));box-shadow:0 0 0 .5px rgb(40 0 80/.3),0 6px 12px -2px rgb(40 0 80/.5)}.c-ppl-portrait-sitting input::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:#fff;box-shadow:0 6px 12px -2px rgb(40 0 80/.5)}
+.c-ppl-portrait-sitting .src{font-size:.9375rem;max-width:27em}.c-ppl-portrait-sitting .src a{color:inherit;text-underline-offset:3px}
+.c-ppl-portrait-sitting :is(.pt,input):focus-visible{outline:3px solid oklch(from var(--accent) .36 .15 300);outline-offset:2px;border-radius:99px}.c-ppl-portrait-sitting a:focus-visible{outline:3px solid oklch(from var(--accent) .36 .15 300);outline-offset:3px}
+@container (max-width:44rem){.c-ppl-portrait-sitting .in{height:auto;display:flex;flex-direction:column}.c-ppl-portrait-sitting .view{position:relative;inset:auto;order:-1;height:27rem;flex:none}.c-ppl-portrait-sitting .side{position:static;width:auto;padding:20px;gap:14px;background:oklch(from var(--accent) .8 .057 299);grid-template-rows:none}.c-ppl-portrait-sitting .side::before{display:none}.c-ppl-portrait-sitting .fact{min-height:10.5em;align-self:start;font-size:1.0625rem}.c-ppl-portrait-sitting .fact b{font-size:1.4375rem}.c-ppl-portrait-sitting .walk label,.c-ppl-portrait-sitting input{max-width:none}.c-ppl-portrait-sitting h2{--h:2.6rem}}
+</style>
+<section class="c-ppl-portrait-sitting" aria-labelledby="ppl-portrait-sitting-h"><div class="in">
+  <div class="view"><div class="man"><img src="pictures/vincent.webp" alt="Painted portrait of a man with short red hair, a red beard and green eyes, in a brown coat full of coloured dabs"></div></div>
+  <div class="side"><h2 id="ppl-portrait-sitting-h">Vincent, by himself</h2><p class="fact" role="status"></p><div class="walk"><label for="ppl-portrait-sitting-r"><span>You stand</span><output></output></label><input id="ppl-portrait-sitting-r" type="range" min="0" max="100" value="0"><p class="src">Vincent van Gogh, Self-Portrait, 1887. <a href="https://www.artic.edu/artworks/80607">The Art Institute of Chicago</a>. The painted background is cut away here.</p></div></div>
+</div></section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-ppl-portrait-sitting')) {
+  // Where it is in the picture, how near to go, the place in a word, and what is known about it.
+  const F = [[628, 1010, 0, 'From across the room', 'In Paris he was his own sitter', 'He made at least twenty-four portraits of himself in two years there. This is an early one, painted in 1887.'], [640, 494, .72, 'Eyes', 'Green, and looking back', 'He wrote to his brother Theo: “I prefer painting people’s eyes to cathedrals.”'], [462, 890, .74, 'Beard', 'No single red', 'Orange, yellow and brick lie side by side in short strokes. From further back your eye mixes them for you.'], [770, 1240, .7, 'Coat', 'A brown coat with little brown in it', 'Dabs of red, green and blue. He had seen how Seurat built a picture out of dots, and made his own dots faster.'], [930, 580, .62, 'Ear', 'Both ears are still whole', 'He hurt the left one in Arles in December 1888, the year after this was painted.'], [600, 1330, .4, 'Board', 'Smaller than it looks', 'The whole picture is 41 by 32.5 centimetres, in oil on artist’s board and not on canvas.']];
+  const $ = (q) => s.querySelector(q), view = $('.view'), man = $('.man'), r = $('input'), out = $('output'), fact = $('.fact'), side = $('.side'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let at = 0, n = 0, fx = F[0][0], fy = F[0][1], raf = 0;
+  F.slice(1).forEach((f) => { const b = document.createElement('button'); b.className = 'pt'; b.type = 'button'; b.ariaLabel = `${f[3]}: go closer`; b.ariaPressed = 'false'; view.append(b); }); const P = [...view.querySelectorAll('.pt')];
+  // Far away the whole man stands in his part of the room; near, the chosen place comes to the middle of it.
+  const cam = () => { const W = view.clientWidth, H = view.clientHeight, small = s.clientWidth < 704, k0 = small ? H / 1340 : H / 1225, x0 = small ? Math.max(W * .5, W - 515 * k0) : W * .745, k = k0 * (4.6 ** n), e = Math.min(1, n / .4), q = e * e * (3 - 2 * e), cx = x0 + ((small ? W * .5 : W * .71) - x0) * q, home = [x0 - 655 * k, small ? 18 : H * .045], near = [cx - fx * k, H * .5 - fy * k]; return [home[0] + (near[0] - home[0]) * q, home[1] + (near[1] - home[1]) * q, k]; };
+  const draw = () => { const [x, y, k] = cam(), W = view.clientWidth, H = view.clientHeight, small = s.clientWidth < 704, z = view.offsetLeft + 0 * k; man.style.transform = `translate(${x}px,${y}px) scale(${k})`; side.style.setProperty('--n', Math.min(1, n * 3).toFixed(2)); P.forEach((b, i) => { const X = x + F[i + 1][0] * k, Y = y + F[i + 1][1] * k, off = X < (small ? 14 : W * .43) || X > W - 14 || Y < 14 || Y > H - 14; b.style.transform = `translate(${X + z}px,${Y}px)`; b.style.visibility = off ? 'hidden' : ''; });
+    // The picture is 41 cm high: from its size on the screen, at arm's length, comes the distance.
+    const m = 2.6 / 4.6 ** (n * 1.72); out.textContent = m >= 1 ? `${m.toFixed(1)} metres away` : `${Math.max(5, Math.round(m * 20) * 5)} centimetres away`; r.value = Math.round(n * 100); r.setAttribute('aria-valuetext', out.textContent); };
+  const tell = (i) => { if (i === at && fact.firstChild) return; at = i; fact.replaceChildren(Object.assign(document.createElement('b'), { textContent: F[i][4] }), F[i][5]); P.forEach((b, k) => { b.ariaPressed = String(k + 1 === i); }); };
+  const walk = (i, to) => { cancelAnimationFrame(raf); tell(i); const a = n, x = fx, y = fy, [X, Y] = i ? F[i] : [fx, fy], t0 = performance.now(), T = 850; if (calm) { n = to; fx = X; fy = Y; return draw(); } const f = (now) => { const t = Math.min(1, (now - t0) / T), e = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2; n = a + (to - a) * e; fx = x + (X - x) * e; fy = y + (Y - y) * e; draw(); if (t < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
+  P.forEach((b, i) => { b.onclick = () => at === i + 1 ? walk(0, 0) : walk(i + 1, F[i + 1][2]); });
+  r.oninput = () => { cancelAnimationFrame(raf); n = r.value / 100; if (!at && n > .12) { tell(1); } if (at && n < .06) tell(0); if (at) { [fx, fy] = F[at]; } draw(); };
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && n > 0) walk(0, 0); }); tell(0); at = 0; new ResizeObserver(draw).observe(view); draw();
+}
+</script>

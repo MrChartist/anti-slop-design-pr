@@ -1,0 +1,61 @@
+<!--
+id: btn-liquid
+title: A button that fills with water while the work goes on
+use: work with a known end, where waiting should feel like getting something: a download, an upload, a backup, a top up
+not: work whose end nobody knows, or that is over in a second
+motion: water pours in and the surface moves with it, higher by exactly as much as is done; the surface settles by itself when it is full
+keys: Enter or Space opens the tap and shuts it; full, the same press drinks it
+picture: somewhere dry
+-->
+<style>
+.c-btn-liquid{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:inline-size;height:28rem;color:#fff;background:#000}
+.c-btn-liquid>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.c-btn-liquid::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.6) 0 34%,rgb(0 0 0/.06) 70%,rgb(0 0 0/.3))}
+.c-btn-liquid .in{display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:clamp(22px,3.8cqi,42px) clamp(20px,4cqi,44px)}
+.c-btn-liquid h2{margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,6.4cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:12em;text-shadow:0 2px 30px rgb(0 0 0/.35)}
+.c-btn-liquid p{margin:12px 0 0;font-weight:600;font-size:1.0625rem;text-shadow:0 1px 10px rgb(0 0 0/.6)}
+/* The bottle, lying on its side: thick glass, so it has an outer rim, a wall and an inner edge. */
+.c-btn-liquid .fill{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:relative;align-self:center;width:min(37rem,100%);height:13rem;margin-right:22px;border-radius:min(var(--radius-control)*9,5.5rem);background:linear-gradient(rgb(255 255 255/.3),rgb(255 255 255/.07) 40%,rgb(255 255 255/.16));box-shadow:inset 0 0 0 1px rgb(255 255 255/.5),inset 0 2px 2px rgb(255 255 255/.9),inset 0 -2px 3px rgb(255 255 255/.7),0 30px 40px -14px rgb(0 0 0/.6);-webkit-backdrop-filter:blur(3px) brightness(.82);backdrop-filter:blur(3px) brightness(.82);transition:scale .4s var(--spring)}
+.c-btn-liquid .fill:active{scale:.982}
+.c-btn-liquid .fill:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.c-btn-liquid .fill::before{content:"";position:absolute;z-index:-1;right:-26px;top:50%;width:46px;height:5.25rem;translate:0 -50%;border-radius:10px 14px 14px 10px;background:repeating-linear-gradient(#0000 0 5px,rgb(0 0 0/.22) 5px 7px),linear-gradient(oklch(from var(--accent) .86 .02 230),oklch(from var(--accent) .5 .03 235) 60%,oklch(from var(--accent) .34 .03 240));box-shadow:inset 0 1px 1px #fff,0 14px 16px -4px rgb(0 0 0/.5)}
+.c-btn-liquid .room{position:absolute;inset:8px;border-radius:calc(min(var(--radius-control)*9,5.5rem) - 8px);overflow:hidden;box-shadow:inset 0 0 0 1px rgb(255 255 255/.22);background:rgb(0 0 0/.12)}
+.c-btn-liquid .room svg{position:absolute;inset:0;width:100%;height:100%}
+.c-btn-liquid .back{fill:oklch(from var(--accent) .72 .1 215/.6)}.c-btn-liquid .front{fill:url(#btn-liquid-w)}.c-btn-liquid .top{fill:none;stroke:rgb(255 255 255/.8);stroke-width:2}
+.c-btn-liquid stop:first-child{stop-color:oklch(from var(--accent) .7 .13 222/.82)}.c-btn-liquid stop:last-child{stop-color:oklch(from var(--accent) .38 .12 245/.94)}
+.c-btn-liquid .jet{position:absolute;left:74%;top:-4px;width:17px;height:calc(var(--gap,0)*1px + 14px);border-radius:0 0 9px 9px;background:linear-gradient(90deg,rgb(255 255 255/.75),oklch(from var(--accent) .72 .12 222/.75) 34%,oklch(from var(--accent) .84 .08 215/.85) 70%,rgb(255 255 255/.5));transform-origin:50% 0;transform:scale(0,1);opacity:0;transition:transform .2s,opacity .2s}
+.c-btn-liquid.on .jet{transform:none;opacity:1}
+.c-btn-liquid .shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(46% 12% at 36% 11%,rgb(255 255 255/.9),#0000),linear-gradient(#0000 84%,rgb(255 255 255/.24))}
+.c-btn-liquid .t{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-shadow:0 1px 12px rgb(0 0 0/.5)}
+.c-btn-liquid .t b{font:var(--display-weight) clamp(3.5rem,11cqi,5.5rem)/.9 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-btn-liquid .t span{font-weight:600;font-size:1.125rem;letter-spacing:-.01em}
+@media (forced-colors:active){.c-btn-liquid .fill{border:2px solid ButtonText}.c-btn-liquid .front{fill:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-btn-liquid *,.c-btn-liquid ::before,.c-btn-liquid ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-btn-liquid" aria-labelledby="btn-liquid-h">
+  <img src="pictures/place-9.webp" alt="Dunes in low sun, one behind the other to the horizon">
+  <div class="in"><div><h2 id="btn-liquid-h">Nine kilometres to water</h2><p role="status">The bottle is empty.</p></div>
+    <button class="fill" type="button" aria-label="Fill the bottle"><span class="room" aria-hidden="true"><svg preserveAspectRatio="none"><defs><linearGradient id="btn-liquid-w" x2="0" y2="1"><stop/><stop offset="1"/></linearGradient></defs><path class="back"/></svg><i class="jet"></i><svg preserveAspectRatio="none"><path class="front"/><path class="top"/></svg></span><span class="shine"></span><span class="t" aria-hidden="true"><b>0.0</b><span>Fill the bottle</span></span></button></div>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-btn-liquid')) {
+  s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
+  const $ = (q) => s.querySelector(q), b = $('.fill'), room = $('.room'), say = $('p'), num = $('.t b'), word = $('.t>span'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, N = 44, FULL = 2; let done = 0, want = 0, state = 'empty', raf = 0, last = 0, t = 0, told = 0; const h = Array(N).fill(0), v = Array(N).fill(0);
+  const line = (list, H, top) => list.map((y, i) => `${i ? 'L' : 'M'}${(i / (N - 1) * W).toFixed(1)} ${(top - y).toFixed(1)}`).join('') ; let W = 1, H = 1;
+  const draw = () => { W = room.clientWidth; H = room.clientHeight; const top = H * (1 - done), deep = done > .002, edge = line(h, H, top), far = line(h.map((_, i) => h[(i + 9) % N] * -.7 + (calm || state !== 'on' ? 2 : 3 + Math.sin(i * .4 + t * 3) * 1.5)), H, top), shut = `L${W} ${H + 2}L0 ${H + 2}Z`; $('.front').setAttribute('d', deep ? edge + shut : ''); $('.back').setAttribute('d', deep ? far + shut : ''); $('.top').setAttribute('d', deep && done < .995 ? edge : ''); s.style.setProperty('--gap', top.toFixed(1)); num.textContent = (done * FULL).toFixed(1); };
+  // The surface is a row of small columns, each pulled level and dragged along by its neighbours.
+  const step = (dt) => { if (state === 'on') { done = Math.min(want, done + dt * .15); const j = Math.round(N * .755); for (let k = -1; k < 2; k++) v[j + k] -= (190 + Math.random() * 260) * dt * (k ? .6 : 1); } if (state === 'drink') { done = Math.max(0, done - dt * 1.5); for (let i = 0; i < N; i++) v[i] += (i / N - .5) * 260 * dt; } for (let i = 0; i < N; i++) v[i] += (-h[i] * 34 - v[i] * 2.2 + ((h[i - 1] ?? h[i]) + (h[i + 1] ?? h[i]) - 2 * h[i]) * 900) * dt; for (let i = 0; i < N; i++) h[i] = Math.max(-13, Math.min(13, h[i] + v[i] * dt)); };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; t += dt; for (; dt > 0; dt -= .004) step(.004); if (calm) { h.fill(0); v.fill(0); }
+    if (state === 'on' && done >= 1) set('full'); if (state === 'drink' && done <= 0) set('empty'); const q = Math.floor(done * 4); if (state === 'on' && q !== told) { told = q; say.textContent = ['', 'Past a quarter.', 'Past half way.', 'Nearly full.'][q]; }
+    draw(); raf = s.isConnected && (state === 'on' || state === 'drink' || Math.max(...h.map(Math.abs), ...v.map((x) => Math.abs(x) / 9)) > .12) ? requestAnimationFrame(tick) : 0; if (!raf) { h.fill(0); draw(); } };
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const WORDS = { empty: ['Fill the bottle', 'The bottle is empty.'], on: ['Stop there', 'The tap is running.'], held: ['Go on filling', ''], full: ['Drink it', 'Full. Two litres is enough for the walk.'], drink: ['', 'Down in one.'] };
+  const set = (to) => { state = to; s.classList.toggle('on', to === 'on'); word.textContent = WORDS[to][0]; b.ariaLabel = WORDS[to][0] || 'Fill the bottle'; say.textContent = WORDS[to][1] || `${(done * FULL).toFixed(1)} litres. It will not get you there.`; if (to === 'empty') told = 0; if (to === 'full') s.dispatchEvent(new CustomEvent('filled', { bubbles: true })); wake(); };
+  // `want` is how much of the work is really done, from 0 to 1. Set it from your own download; here it is simply all there.
+  want = 1;
+  const poke = (x) => { const j = Math.max(1, Math.min(N - 2, Math.round(x * N))); for (let k = -3; k < 4; k++) if (v[j + k] !== undefined) v[j + k] -= 130 * Math.exp(-k * k / 4); wake(); };
+  b.addEventListener('pointerdown', (e) => { const r = b.getBoundingClientRect(); poke((e.clientX - r.left) / r.width); });
+  b.onclick = () => { if (state === 'on') set('held'); else if (state === 'full') set('drink'); else if (state !== 'drink') set('on'); };
+  new ResizeObserver(draw).observe(room); draw();
+}
+</script>

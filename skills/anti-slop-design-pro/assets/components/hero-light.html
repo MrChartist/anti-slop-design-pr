@@ -1,0 +1,48 @@
+<!--
+id: hero-light
+title: One object, and a lamp you move round it
+use: one made thing worth looking at: glass, metal, a watch, a bottle, an instrument
+not: a row of products; a glow that belongs to nothing
+motion: the lamp follows the pointer with a little weight; the glass, the shadow and the wall all answer the same lamp. Left alone, it stands still
+keys: arrows move the lamp once the stage has it
+picture: vase.webp, one object with its background cut away
+-->
+<style>
+.c-light{--x:.68;--y:.24;--from:calc((var(--x) - .5)*-1);position:relative;isolation:isolate;container-type:inline-size;display:grid;grid-template-rows:auto 1fr auto;height:clamp(42rem,100svh,60rem);padding:clamp(18px,2.4cqi,32px);overflow:clip;color:#ffeef1;font-family:var(--font-body);background:radial-gradient(circle 74cqi at calc(var(--x)*100%) calc(var(--y)*100%),#c22a4b,#7a1230 34%,#38081a 66%,#1b040d);touch-action:pan-y}
+.c-light::before{content:"";position:absolute;inset:78% 0 0;z-index:-2;background:linear-gradient(rgb(30 0 12/.3),rgb(16 0 6/.5) 30%,rgb(0 0 0/.55))}
+.c-light .lamp{position:absolute;left:calc(var(--x)*100%);top:calc(var(--y)*100%);z-index:-1;width:clamp(96px,12cqi,180px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#fff 34%,#ffd9c4 52%,#ff9f8c 68%,#ff6d78);opacity:.96}
+/* The light round the lamp is a gradient that runs out by itself. A shadow this wide is cut off square. */
+.c-light .lamp::before{content:"";position:absolute;inset:-190%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#0000 20%,rgb(255 214 196/.95) 20.6%,rgb(255 150 140/.66) 25%,rgb(255 110 116/.4) 36%,rgb(250 80 100/.2) 54%,rgb(240 70 96/.07) 76%,#0000)}
+.c-light header{display:flex;justify-content:space-between;gap:16px;align-items:center;font-weight:600}.c-light header nav{display:flex;gap:26px}.c-light a{color:inherit}.c-light header a{display:grid;place-items:center;min-height:44px;text-decoration:none}
+.c-light h1{position:absolute;inset:0;z-index:-1;margin:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(12rem,27cqi,26rem);padding:0 2cqi 6cqi;font:var(--display-weight) clamp(3rem,9.6cqi,10rem)/.9 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-light h1 span:first-child{text-align:right}
+.c-light .thing{position:absolute;left:50%;bottom:11%;height:68%;aspect-ratio:682/1200;translate:-50% 0}
+.c-light .thing>*{position:absolute;inset:0;width:100%;height:100%}
+.c-light .thing .on{filter:brightness(calc(.9 - var(--y)*.24)) contrast(1.06)}
+/* The same picture twice more: once bright and seen only near the lamp, once deep and seen only on the far side. */
+.c-light .thing .thru{filter:brightness(1.5) saturate(1.25) contrast(1.12);--m:radial-gradient(circle at calc(50% - var(--from)*200%) calc(var(--y)*120% - 14%),#000 6%,rgb(0 0 0/.5) 34%,#0000 68%);-webkit-mask:var(--m);mask:var(--m)}
+.c-light .thing .hot{mix-blend-mode:screen;filter:brightness(1.3) saturate(1.7);--m:radial-gradient(circle at calc(50% - var(--from)*200%) calc(var(--y)*120% - 14%),#000,#0000 44%);-webkit-mask:var(--m);mask:var(--m)}
+.c-light .thing .dark{filter:brightness(.34) saturate(1.5);--m:linear-gradient(90deg,rgb(0 0 0/calc(max(0,var(--x) - .5)*2.4)),#0000 62%),linear-gradient(-90deg,rgb(0 0 0/calc(max(0,.5 - var(--x))*2.4)),#0000 62%);-webkit-mask:var(--m);mask:var(--m)}
+.c-light .fall{position:absolute;left:50%;bottom:11%;z-index:-1;width:min(46cqi,44rem);height:clamp(34px,5cqi,60px);translate:calc(-50% + var(--from)*30cqi) 34%;border-radius:50%;filter:blur(16px);rotate:calc(var(--from)*-7deg);background:radial-gradient(closest-side,rgb(20 0 8/.86),rgb(120 10 40/.5) 60%,#0000)}
+.c-light .under{position:absolute;left:50%;bottom:11%;height:68%;aspect-ratio:682/1200;translate:-50% 99%;transform:scaleY(-1);opacity:.3;filter:blur(5px);-webkit-mask:linear-gradient(#0000 78%,#000);mask:linear-gradient(#0000 78%,#000)}
+.c-light .foot{grid-row:3;display:flex;justify-content:space-between;align-items:end;gap:20px}.c-light .foot p{margin:0;max-width:27ch;text-wrap:balance;font-size:var(--text-3);line-height:1.36;text-shadow:0 1px 18px rgb(40 0 14/.8)}
+.c-light .foot a{display:grid;place-items:center;min-height:58px;padding:0 28px;border-radius:99px;background:linear-gradient(#fff,#ffe9e6);color:#4a0a1f;font-weight:600;text-decoration:none;box-shadow:inset 0 -2px 4px rgb(80 0 20/.16),0 12px 28px -8px rgb(20 0 8/.7);transition:scale .35s var(--spring)}.c-light .foot a:active{scale:.96}
+.c-light:focus-visible{outline:3px solid #fff;outline-offset:-8px}.c-light a:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:99px}
+@container (max-width:44rem){.c-light h1{grid-template-columns:1fr;align-content:start;gap:0;padding:84px 0 0;text-align:center}.c-light h1 span:first-child{text-align:center}.c-light h1{font-size:15cqi}.c-light .lamp{width:92px}.c-light .thing,.c-light .under{height:52%;bottom:23%}.c-light .fall{bottom:23%;width:70cqi}.c-light::before{inset:70% 0 0}.c-light header nav a:not(:last-child){display:none}.c-light .foot{display:grid;gap:14px}.c-light .foot p{max-width:none}}
+</style>
+<section class="c-light" tabindex="0" role="group" aria-label="A vase and a lamp. Arrow keys move the lamp.">
+  <header><b>Hearth Glass</b><nav><a href="#/vases">Vases</a><a href="#/fire">The furnace</a><a href="#/visit">Visit</a></nav></header>
+  <h1><span>Held to</span> <span>the light</span></h1><i class="lamp"></i><i class="fall"></i><img class="under" src="pictures/vase.webp" alt="">
+  <div class="thing"><img class="on" src="pictures/vase.webp" alt="A pink glass vase with a woven pattern inside the glass, after 1885"><img class="dark" src="pictures/vase.webp" alt=""><img class="thru" src="pictures/vase.webp" alt=""><img class="hot" src="pictures/vase.webp" alt=""></div>
+  <div class="foot"><p>Air is trapped in the glass in a net of diamonds. Move the lamp and look for it.</p><a href="#/vase">See how it is made</a></div>
+</section>
+<script type="module" async>
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-light')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
+  const calm = matchMedia('(prefers-reduced-motion:reduce)'); let x = .68, y = .24, tx = x, ty = y, raf = 0, last = 0;
+  const step = (now) => { const k = calm.matches ? 1 : 1 - Math.exp(-Math.min(.2, (now - last) / 1000) * 9); last = now; x += (tx - x) * k; y += (ty - y) * k; s.style.setProperty('--x', x.toFixed(4)); s.style.setProperty('--y', y.toFixed(4)); raf = Math.abs(tx - x) + Math.abs(ty - y) > .0008 ? requestAnimationFrame(step) : 0; };
+  const to = (a, b) => { tx = Math.max(.04, Math.min(.96, a)); ty = Math.max(.08, Math.min(.7, b)); if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  if (s.clientWidth < 700) { ty = y = .46; tx = x = .84; s.style.setProperty('--x', x); s.style.setProperty('--y', y); }
+  s.addEventListener('pointermove', (e) => { const r = s.getBoundingClientRect(); to((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
+  s.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-.06, 0], ArrowRight: [.06, 0], ArrowUp: [0, -.06], ArrowDown: [0, .06] }[e.key]; if (d && e.target === s) { e.preventDefault(); to(tx + d[0], ty + d[1]); } });
+})();
+</script>

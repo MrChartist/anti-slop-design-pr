@@ -1,0 +1,41 @@
+<!--
+id: feature-sides
+title: Pictures that stand in front of their frames
+use: two or three things worth a whole screen each, told in turn, left and right
+not: more than four, or pictures without something that can be cut out to stand in front
+motion: the scroll moves the far part 5% against the near part, and nothing plays by itself; with a mouse the near part also leans a few pixels towards you
+keys: nothing to operate but the links; the words are all there from the start
+picture: each as two files, the whole and its near part cut out
+-->
+<style>
+.c-feature-sides{container-type:inline-size;display:grid;gap:clamp(56px,10cqi,120px);font-family:var(--font-body);color:var(--ink)}
+.c-feature-sides article{--t:0;--mx:0;--my:0;display:grid;gap:clamp(24px,4cqi,64px);align-items:center}
+.c-feature-sides .see{container-type:inline-size;position:relative;aspect-ratio:5/4;margin-top:clamp(44px,7cqi,72px)}
+/* The far part stays inside its frame, the near part is let out at the top, through a window that is only taller. Both hang on the same measures, and the near part only ever moves towards you over the far one: the other way the seam would show twice. */
+.c-feature-sides .see>span{position:absolute;inset:0;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;box-shadow:0 30px 40px -30px rgb(0 0 0/.5)}
+.c-feature-sides .see .near{background:none;box-shadow:none;top:-32cqi;border-radius:0 0 var(--r-l) var(--r-l)}
+.c-feature-sides img{position:absolute;left:var(--x);top:var(--y);width:var(--w);max-width:none;height:auto}
+.c-feature-sides .far img{translate:calc(var(--mx)*-6px) calc(var(--t)*4% + var(--my)*-4px);scale:1.1}
+.c-feature-sides .near img{top:calc(32cqi + var(--y) + var(--w)*var(--off));translate:calc(var(--mx)*9px) calc(var(--w)*(max(0,var(--t))*.0267 + max(0,-1*var(--t))*.02 + .008) + var(--lift,0%) + var(--my)*-4px + max(var(--my),-1*var(--my))*4px);scale:1.06;transform-origin:50% 100%;mask:var(--m,none)}
+.c-feature-sides .say{display:grid;gap:16px;justify-items:start}
+.c-feature-sides h2{margin:0;font:var(--display-weight) clamp(2rem,5.4cqi,3.6rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:12ch}
+.c-feature-sides p{margin:0;max-width:36ch;font-size:1.125rem;line-height:1.5;text-wrap:pretty}
+.c-feature-sides dl{display:flex;gap:clamp(20px,3cqi,36px);margin:4px 0 0}.c-feature-sides dt{font-size:1rem;font-weight:500;color:var(--muted)}.c-feature-sides dd{margin:0;font:var(--display-weight) clamp(1.5rem,3cqi,2rem)/1.15 var(--font-display);letter-spacing:-.035em;font-variant-numeric:lining-nums}.c-feature-sides dl div{display:grid;grid-template-rows:auto auto}
+@container (min-width:46rem){.c-feature-sides article{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.c-feature-sides article:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.c-feature-sides .see{aspect-ratio:1/1.03}.c-feature-sides article:first-child .see{--w:190cqi!important;--x:-45cqi!important;--y:-24cqi!important}.c-feature-sides article:nth-child(2) .see{--w:195cqi!important;--x:-19cqi!important;--y:-15cqi!important}.c-feature-sides article:nth-child(even) .see{order:2}}
+@media (prefers-reduced-motion:reduce){.c-feature-sides img{translate:none!important}}
+</style>
+<section class="c-feature-sides">
+  <article><div class="see" style="--w:162cqi;--x:-31cqi;--y:-22cqi;--off:.0668"><span class="far"><img src="pictures/peak.webp" alt="A steep green mountain on its own, mirrored in still water"></span><span class="near" aria-hidden="true"><img src="pictures/peak-front.webp" alt=""></span></div>
+    <div class="say"><h2>First you walk round it</h2><p>An easy morning on the shore path, with the hill on your left hand all the way. By noon you know which side you want to go up.</p><dl><div><dt>Round</dt><dd>7 km</dd></div><div><dt>Up</dt><dd>40 m</dd></div><div><dt>Boots</dt><dd>No</dd></div></dl></div></article>
+  <article><div class="see" style="--w:160cqi;--x:-7cqi;--y:-13cqi;--off:.0297"><span class="far"><img src="pictures/poppies.webp" alt="Red poppies against a blue sky with the sun behind them"></span><span class="near" aria-hidden="true"><img src="pictures/poppies-front.webp" alt=""></span></div>
+    <div class="say"><h2>Then lunch in the poppies</h2><p>The field is the farmer’s and he knows we are there. Sit at the edge, eat what you carried, and leave the flowers standing.</p><dl><div><dt>In flower</dt><dd>June</dd></div><div><dt>Rest</dt><dd>1 hour</dd></div><div><dt>Shade</dt><dd>None</dd></div></dl></div></article>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-feature-sides')) {
+  const calm = matchMedia('(prefers-reduced-motion:reduce)'), all = [...s.querySelectorAll('article')]; let asked = false;
+  const set = () => { asked = false; if (calm.matches) return; for (const a of all) { const r = a.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) continue; a.style.setProperty('--t', Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight * 1.4)).toFixed(3)); } };
+  const ask = () => { if (!asked) { asked = true; requestAnimationFrame(set); } }; addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); new ResizeObserver(ask).observe(document.body); set();
+  for (const a of all) { const see = a.querySelector('.see'); let to = [0, 0], at = [0, 0], run = 0; const step = () => { at = at.map((v, i) => v + (to[i] - v) * .12); a.style.setProperty('--mx', at[0].toFixed(3)); a.style.setProperty('--my', at[1].toFixed(3)); run = Math.hypot(to[0] - at[0], to[1] - at[1]) > .003 ? requestAnimationFrame(step) : 0; }; const go = (x, y) => { if (calm.matches) return; to = [x, y]; run ||= requestAnimationFrame(step); };
+    see.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = see.getBoundingClientRect(); go((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); }); see.addEventListener('pointerleave', () => go(0, 0)); }
+}
+</script>

@@ -1,0 +1,58 @@
+<!--
+id: find-chips
+title: Chips that know what is behind them
+use: up to three questions with a few answers each, over something people look at
+not: twenty answers to a question; give that a list with a search
+motion: what stays slides to its new place in 260ms, what goes is gone at once
+picture: fourteen plates from old books of plants, all of them on one wall
+keys: every chip is a button that is in or out; the count is read with it; one button puts everything back
+-->
+<style>
+.c-chips{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow-wrap:break-word;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--surface);font-family:var(--font-body);line-height:1.45}
+.c-chips *{box-sizing:border-box;min-width:0}.c-chips [hidden]{display:none!important}
+.c-chips :is(button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-chips svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-chips button{font:inherit;font-weight:600;letter-spacing:-.01em;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-chips .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-chips h2{margin:0;font:var(--display-weight) var(--h)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-chips{background:radial-gradient(80% 80% at 30% -10%,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 80%),color-mix(in oklab,var(--surface),var(--ink) 5%)}
+.c-chips .in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;min-height:clamp(38rem,66.7cqi,74rem);padding:clamp(18px,3.6cqi,56px)}
+.c-chips h2{--h:clamp(2.4rem,6.4cqi,5.6rem);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.c-chips .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;min-height:50px;margin-bottom:18px}
+.c-chips .all{min-height:48px;padding:0 1.4em;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);white-space:nowrap}
+.c-chips .ask{display:grid;gap:4px;margin-bottom:clamp(14px,2cqi,28px)}
+.c-chips .q{display:flex;gap:8px;margin:0 -18px;padding:6px 18px 10px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.c-chips .q button{display:flex;align-items:center;gap:.5em;flex:none;min-height:46px;padding:0 1.1em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring),background-color .12s linear,color .12s linear}
+.c-chips .q small{font-size:.9375rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted)}
+.c-chips .q [aria-pressed=true]{background:var(--ink);color:var(--ground);box-shadow:var(--shine-edge)}.c-chips .q [aria-pressed=true] small{color:inherit}
+.c-chips .q [aria-disabled=true]{color:var(--muted);background:var(--well);box-shadow:var(--well-edge);cursor:default}
+.c-chips .q button:active:not([aria-disabled=true]){scale:.95}
+.c-chips .has{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;margin:0;padding:0;list-style:none;min-height:18rem;align-content:start}
+.c-chips .has li{font-weight:600;font-size:1rem;line-height:1.25;letter-spacing:-.01em}
+.c-chips .has img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:10px;border-radius:var(--r-s);corner-shape:var(--corner);box-shadow:0 1px 2px rgb(0 0 0/.2),0 18px 26px -18px rgb(0 0 0/.6)}
+@container (min-width:30rem){.c-chips .has{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (min-width:56rem){.c-chips .ask{display:flex;flex-wrap:wrap;gap:8px 24px}.c-chips .q{margin:0;padding:0;overflow:visible}.c-chips .q button{min-height:44px;padding:0 .85em;font-size:1rem}.c-chips .has{grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(14px,1.6cqi,26px) clamp(10px,1.2cqi,20px)}.c-chips .has li{font-size:max(.9375rem,1.2cqi)}.c-chips .has img{aspect-ratio:3/4}}
+@media (forced-colors:active){.c-chips .q [aria-pressed=true]{background:Highlight;color:HighlightText}.c-chips .q button{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-chips *,.c-chips ::before,.c-chips ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-chips" aria-label="Plants on paper"><div class="in"><div class="top"><h2 aria-live="polite"></h2><button type="button" class="all" hidden>Show all</button></div><div class="ask"></div><ul class="has"></ul></div></section>
+<script type="module" async>
+const ASK = { What: ['Flowers', 'Fruit'], Colour: ['Red', 'Purple', 'White', 'Orange'], Behind: ['Hills', 'Leaves', 'Bare paper', 'Brown'] };
+const HAS = [['Dragon arum', 'pictures/plate-1.webp', 'Flowers Purple Hills'], ['Orange lily', 'pictures/plate-2.webp', 'Flowers Orange Bare paper'], ['Auriculas', 'pictures/plate-3.webp', 'Flowers Red Orange Hills'], ['Peaches', 'pictures/plate-4.webp', 'Fruit Orange Brown'], ['American cowslip', 'pictures/plate-5.webp', 'Flowers Purple Hills'], ['Turban lily', 'pictures/plate-6.webp', 'Flowers Red Bare paper'], ['Plums', 'pictures/plate-7.webp', 'Fruit Purple Brown'], ['Marigolds', 'pictures/plate-8.webp', 'Flowers Red Bare paper'], ['Passion flower', 'pictures/plate-9.webp', 'Flowers White Leaves'], ['White lily', 'pictures/plate-10.webp', 'Flowers White Bare paper'], ['Melon', 'pictures/plate-11.webp', 'Fruit Orange Brown'], ['Rhododendron', 'pictures/plate-12.webp', 'Flowers Purple Hills'], ['Cherries', 'pictures/plate-13.webp', 'Fruit Red Brown'], ['Sensitive plant', 'pictures/plate-14.webp', 'Flowers Red Hills']];
+for (const r of document.querySelectorAll('.c-chips')) {
+  const ask = r.querySelector('.ask'), ul = r.querySelector('.has'), h = r.querySelector('h2'), all = r.querySelector('.all'), on = Object.fromEntries(Object.keys(ASK).map((q) => [q, new Set()]));
+  ask.innerHTML = Object.entries(ASK).map(([q, l]) => `<div class="q" role="group" aria-label="${q}" data-q="${q}">${l.map((a) => `<button type="button" aria-pressed="false" value="${a}">${a} <small></small></button>`).join('')}</div>`).join('');
+  ul.innerHTML = HAS.map(([n, i]) => `<li><img src="${i}" alt="" loading="lazy">${n}</li>`).join(''); const li = [...ul.children];
+  // Two answers to one question mean either. Two questions mean both.
+  const fits = (x, but, a) => Object.entries(on).every(([q, s]) => { const w = q === but ? new Set([...s, a]) : s; return !w.size || [...w].some((v) => x[2].includes(v)); });
+  const show = (move) => {
+    const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, was = new Map(li.filter((e) => !e.hidden).map((e) => [e, e.getBoundingClientRect()])); li.forEach((e, i) => { e.hidden = !fits(HAS[i]); });
+    if (move && !calm) for (const [e, a] of was) if (!e.hidden) { const b = e.getBoundingClientRect(), x = a.x - b.x, y = a.y - b.y; if (x || y) e.animate([{ translate: `${x}px ${y}px` }, { translate: '0 0' }], { duration: 260, easing: 'cubic-bezier(.3,.8,.3,1)' }); }
+    const n = li.filter((e) => !e.hidden).length, some = Object.values(on).some((s) => s.size); h.textContent = some ? `${n} of ${HAS.length}` : `${HAS.length} plants on paper`; all.hidden = !some;
+    // The number says how many it brings, with the other questions as they are. Nothing behind it: it says so and does nothing.
+    for (const b of ask.querySelectorAll('button')) { const q = b.parentElement.dataset.q, c = HAS.filter((x) => x[2].includes(b.value) && fits(x, q, b.value)).length; b.lastElementChild.textContent = c; b.setAttribute('aria-pressed', on[q].has(b.value)); b.setAttribute('aria-disabled', !c && !on[q].has(b.value)); b.setAttribute('aria-label', `${b.value}, ${c}`); }
+  };
+  ask.onclick = (e) => { const b = e.target.closest('button'); if (!b || b.ariaDisabled === 'true') return; const s = on[b.parentElement.dataset.q]; s.has(b.value) ? s.delete(b.value) : s.add(b.value); show(true); };
+  all.onclick = () => { for (const s of Object.values(on)) s.clear(); show(true); ask.querySelector('button').focus({ preventScroll: true }); }; show();
+}
+</script>

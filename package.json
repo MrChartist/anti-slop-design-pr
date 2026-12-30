@@ -1,0 +1,71 @@
+{
+  "name": "anti-slop-design-pro",
+  "version": "1.1.0",
+  "description": "On Purpose: a design kit for people who build with AI. A skill, an MCP server, a connector and a project kit, with 929 working parts and a check that uses the finished site like a person would.",
+  "homepage": "https://onpurpose.mrchartist.com/",
+  "type": "module",
+  "license": "MIT",
+  "author": "MrChartist",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MrChartist/on-purpose.git"
+  },
+  "bin": {
+    "on-purpose": "skills/anti-slop-design-pro/scripts/cli.mjs",
+    "anti-slop-design-pro": "skills/anti-slop-design-pro/scripts/cli.mjs",
+    "antislop": "skills/anti-slop-design-pro/scripts/cli.mjs"
+  },
+  "files": [
+    "skills",
+    "mcp",
+    "api",
+    "hooks",
+    ".claude-plugin",
+    "agents",
+    "NOTICE.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.3"
+  },
+  "scripts": {
+    "build": "node tools/build-references.mjs && node tools/build-guide.mjs && node tools/build-list.mjs && node tools/build-sites.mjs && esbuild mcp/stdio.mjs --bundle --platform=node --format=esm --target=node20 --outfile=mcp/stdio.bundle.mjs --preserve-symlinks --external:playwright --banner:js=\"import{createRequire as __cr}from'node:module';const require=__cr(import.meta.url);\" --log-level=warning",
+    "test": "node tools/build-references.mjs --check && node tools/build-thumbs.mjs --check && node tools/build-guide.mjs --check && node tools/build-list.mjs --check && node --test test/*.test.mjs",
+    "test:parts": "node test/parts/run.mjs",
+    "test:fit": "node tools/check-parts.mjs",
+    "test:late": "node test/parts/late.mjs",
+    "test:keys": "node test/parts/keys.mjs",
+    "test:fonts": "node tools/check-fonts.mjs",
+    "start": "node mcp/http.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.1",
+    "@modelcontextprotocol/server": "^2.3.1",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.3.1",
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "design",
+    "ui",
+    "ux",
+    "mcp",
+    "mcp-server",
+    "claude",
+    "skill",
+    "ai-slop",
+    "linter",
+    "frontend"
+  ]
+}

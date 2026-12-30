@@ -1,0 +1,68 @@
+<!--
+id: drop-map-pick
+title: A list and a real island that answer each other
+use: choosing one of a few places where it matters how they lie: jetties, branches, pick-up points, campsites
+not: an address people know by heart, or fifty shops; then search first
+motion: the list grows out of the field in 300ms; the landing you point at lights up on a spring and the boat's way draws itself in 450ms
+keys: Enter opens, arrows go through the list and the island follows, Enter takes the place, Escape closes
+picture: island-1.webp, a reef island from the air. Your own picture: put its corners in SHORE and RING
+-->
+<style>
+.c-drop-map-pick{--sea:oklch(from var(--accent) .24 .085 258);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:var(--sea);font-family:var(--font-body)}
+.c-drop-map-pick *{box-sizing:border-box}.c-drop-map-pick .in{position:relative;isolation:isolate;height:clamp(37rem,66cqi,48rem)}
+.c-drop-map-pick .map{position:absolute;inset:0;z-index:-1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-drop-map-pick .map svg{display:block;width:100%;height:100%}.c-drop-map-pick .map rect{fill:oklch(from var(--accent) .16 .07 258/.24)}
+.c-drop-map-pick .top{position:absolute;left:clamp(18px,4cqi,64px);top:clamp(22px,3.8cqi,60px);width:21rem;max-width:calc(100% - 36px);display:grid;gap:20px;pointer-events:none}.c-drop-map-pick .top>*{pointer-events:auto}
+.c-drop-map-pick h2{margin:0;font:var(--display-weight) clamp(2.2rem,5.2cqi,5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);white-space:nowrap}
+.c-drop-map-pick .btn{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;align-items:center;gap:4px 12px;width:100%;min-height:58px;padding:6px 20px 6px 24px;border:0;border-radius:min(var(--radius-control),99px);background:#fff;box-shadow:inset 0 -1.5px 2px rgb(0 0 0/.08),0 1px 2px rgb(0 0 0/.3),0 16px 28px -12px rgb(0 0 0/.6);color:var(--sea);font:600 1.1875rem/1.2 var(--font-body);letter-spacing:-.015em;text-align:left;overflow-wrap:anywhere;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring)}
+.c-drop-map-pick .btn:active{scale:.98}.c-drop-map-pick small{font-size:1rem;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}.c-drop-map-pick .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .35s var(--spring)}.c-drop-map-pick .btn[aria-expanded=true] svg{rotate:180deg}
+.c-drop-map-pick :is(.btn,ul):focus-visible{outline:3px solid #fff;outline-offset:4px}
+.c-drop-map-pick .pan{padding:8px;margin-top:-8px;border-radius:var(--r-m);corner-shape:var(--corner);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transform-origin:50% 0;transition:opacity .18s,scale .34s var(--spring),translate .34s var(--spring),visibility .2s}
+.c-drop-map-pick .pan.shut{opacity:0;visibility:hidden;scale:.94;translate:0 -18px}
+.c-drop-map-pick ul{display:grid;margin:0;padding:0;list-style:none;border-radius:calc(var(--r-m) - 8px);corner-shape:var(--corner)}
+.c-drop-map-pick li{display:flex;align-items:center;justify-content:space-between;gap:4px 14px;min-height:46px;padding:6px 16px;border-radius:calc(var(--r-m) - 8px);corner-shape:var(--corner);font-weight:600;font-size:1.0625rem;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere;cursor:pointer;transition:background .15s,color .15s}
+.c-drop-map-pick li.at{background:#fff;color:var(--sea);box-shadow:0 1px 2px rgb(0 0 0/.24),0 8px 14px -8px rgb(0 0 0/.6)}
+/* What was chosen, once the list is away */
+.c-drop-map-pick .in::after{content:attr(data-to);position:absolute;left:clamp(18px,4cqi,64px);bottom:clamp(20px,3.4cqi,56px);max-width:44%;white-space:pre-line;font:var(--display-weight) clamp(1.75rem,3.2cqi,3.2rem)/1.08 var(--font-display);letter-spacing:var(--display-tracking);pointer-events:none;opacity:0;translate:0 14px;transition:opacity .3s,translate .5s var(--spring)}.c-drop-map-pick .in:has(.pan.shut)::after{opacity:1;translate:0 0}
+.c-drop-map-pick .way{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:.1 3.6}.c-drop-map-pick .hide{fill:none;stroke:#fff;stroke-width:6;stroke-dasharray:1;stroke-dashoffset:var(--off,0)}
+.c-drop-map-pick .hide.go{animation:c-drop-map-pick-go .45s var(--ease-out)}@keyframes c-drop-map-pick-go{from{stroke-dashoffset:1}}
+.c-drop-map-pick .dot{fill:#fff;stroke:rgb(0 0 0/.34);stroke-width:.5}.c-drop-map-pick .pin{transform-box:view-box;transition:scale .4s var(--spring);scale:0}.c-drop-map-pick .pin.at{scale:1}.c-drop-map-pick .halo{fill:rgb(255 255 255/.3);stroke:#fff;stroke-width:.7}.c-drop-map-pick .core{fill:var(--sea);stroke:#fff;stroke-width:2.2}
+.c-drop-map-pick text{fill:#fff;font:600 7px var(--font-body);letter-spacing:-.01em}
+@container (max-width:63rem){.c-drop-map-pick .in{display:grid;grid-template:auto auto minmax(auto,1fr) auto/minmax(0,1fr);height:auto;gap:14px;padding:22px 16px 16px}.c-drop-map-pick .top{display:contents}.c-drop-map-pick h2{font-size:clamp(2.1rem,8cqi,3.6rem);white-space:normal}.c-drop-map-pick .map{position:relative;order:1;aspect-ratio:auto;min-height:55cqi;width:calc(100% + 32px);margin:-8px -16px;-webkit-mask:linear-gradient(#0000,#000 14% 86%,#0000);mask:linear-gradient(#0000,#000 14% 86%,#0000)}.c-drop-map-pick .pan{order:2;margin:0;transform-origin:50% 100%}.c-drop-map-pick .pan.shut{position:absolute;inset:auto 16px 16px}.c-drop-map-pick ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.c-drop-map-pick li{font-size:1rem;flex-wrap:wrap}.c-drop-map-pick li small{font-size:.9375rem}.c-drop-map-pick .in::after{display:none;position:static;order:3;max-width:none;padding:0 6px 10px;font-size:clamp(1.9rem,6cqi,3rem)}.c-drop-map-pick .in:has(.pan.shut)::after{display:block}.c-drop-map-pick text{font-size:11px}.c-drop-map-pick .dot{r:3.6px}}
+@container (max-width:30rem){.c-drop-map-pick li{display:grid;align-content:center;gap:0;min-height:54px;padding:6px 14px}.c-drop-map-pick text{font-size:16px;translate:0 8px}.c-drop-map-pick .dot{r:4.6px}.c-drop-map-pick .way{stroke-width:2.6;stroke-dasharray:.1 6}.c-drop-map-pick .halo{r:15px}.c-drop-map-pick .core{r:6px}}
+@media (forced-colors:active){.c-drop-map-pick li.at{outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-drop-map-pick .in::after,.c-drop-map-pick *{transition:none!important;animation:none!important}}
+</style>
+<section class="c-drop-map-pick" aria-label="Boat to the island">
+  <div class="in"><div class="map" aria-hidden="true"><svg viewBox="-54 48 509 262" preserveAspectRatio="xMaxYMid slice"><image href="pictures/island-1.webp" x="-54" width="509" height="341.700"/><rect x="-54" width="509" height="342"/></svg></div>
+  <div class="top"><h2>Put me ashore at</h2><button type="button" class="btn" aria-haspopup="listbox" aria-expanded="true"><span></span><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="pan"><ul role="listbox" tabindex="0" aria-label="Landing places"></ul></div></div></div>
+</section>
+<script type="module" async>
+// Everything in the measure of the picture, 455 wide. RING is deep water, clockwise round the reef; each landing has the place on the ring it is reached from.
+const RING = [[246, 60], [306, 72], [348, 108], [376, 152], [390, 204], [366, 252], [306, 274], [238, 282], [165, 285], [95, 256], [48, 206], [52, 150], [108, 104], [176, 70]], YOU = [400, 266], GATE = 5;
+const LAND = [['North Slip', 0, 238, 85], ['Seal Rocks', 13, 190, 109], ['Chapel Steps', 7, 201, 175], ['Low Beach', 6, 250, 174], ['Pump House', 4, 290, 159], ['East Stage', 3, 306, 125]];
+for (const [n, s] of document.querySelectorAll('.c-drop-map-pick').entries()) {
+  const $ = (q) => s.querySelector(q), btn = $('.btn'), pan = $('.pan'), ul = $('ul'), map = $('.map'), svg = $('.map svg'), id = `drop-map-pick-${n}`, K = RING.length;
+  const smooth = (p) => { const at = (i) => p[Math.max(0, Math.min(p.length - 1, i))]; let d = `M${p[0]}`; for (let i = 0; i < p.length - 1; i++) { const [a, b, c, e] = [at(i - 1), at(i), at(i + 1), at(i + 2)]; d += `C${[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map((v) => v.toFixed(1))}`; } return d; };
+  /* The boat keeps off the reef: round it on the shorter side, then in. The minutes are the length of that way. */
+  const way = ([, k, x, y]) => { let d = k - GATE; if (d > K / 2) d -= K; if (d < -K / 2) d += K; const p = [YOU]; for (let i = 0; i <= Math.abs(d); i++) p.push(RING[(GATE + Math.sign(d) * i + K) % K]); return smooth([...p, [x, y]]); };
+  svg.insertAdjacentHTML('beforeend', `<defs><mask id="${id}-m" maskUnits="userSpaceOnUse" x="0" y="0" width="455" height="342"><path class="hide" pathLength="1"/></mask></defs><g mask="url(#${id}-m)"><path class="way"/></g><circle cx="${YOU[0]}" cy="${YOU[1]}" r="3.2" style="fill:var(--sea);stroke:#fff;stroke-width:1.6"/><text x="${YOU[0]}" y="${YOU[1] + 14}" text-anchor="middle">You</text>${LAND.map(([, , x, y]) => `<circle class="dot" cx="${x}" cy="${y}" r="2.300"/>`).join('')}${LAND.map(([, , x, y]) => `<g class="pin" style="transform-origin:${x}px ${y}px"><circle class="halo" cx="${x}" cy="${y}" r="10"/><circle class="core" cx="${x}" cy="${y}" r="4"/></g>`).join('')}`);
+  const pathEl = $('.way'), hide = $('.hide'), pins = [...s.querySelectorAll('.pin')], mins = LAND.map((l) => { pathEl.setAttribute('d', way(l)); return Math.round(pathEl.getTotalLength() / 14); });
+  ul.innerHTML = LAND.map(([t], i) => `<li role="option" id="${id}-${i}"><span>${t}</span><small>${mins[i]} min</small></li>`).join('');
+  const li = [...ul.children]; let is = 2, at = -1, open = true;
+  const point = (i) => { if (i === at) return; at = i; li.forEach((e, k) => e.classList.toggle('at', k === i)); pins.forEach((e, k) => e.classList.toggle('at', k === i)); ul.setAttribute('aria-activedescendant', li[i].id); const d = way(LAND[i]); pathEl.setAttribute('d', d); hide.setAttribute('d', d); hide.classList.remove('go'); hide.getBoundingClientRect(); hide.classList.add('go'); };
+  const show = () => { li.forEach((e, k) => e.setAttribute('aria-selected', k === is)); $('.btn span').textContent = LAND[is][0]; $('.btn small').textContent = `${mins[is]} min`; $('.in').dataset.to = `${mins[is]} minutes\nto ${LAND[is][0]}`; };
+  const set = (o, back) => { open = o; pan.classList.toggle('shut', !o); btn.setAttribute('aria-expanded', o); point(is); if (back) (o ? ul : btn).focus({ preventScroll: true }); };
+  const take = (i) => { is = i; show(); set(false, true); };
+  btn.onclick = () => set(!open, true);
+  ul.addEventListener('keydown', (e) => { const k = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: li.length - 1 }[e.key]; if (k !== undefined) { e.preventDefault(); point((k + li.length) % li.length); } if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); take(at); } });
+  ul.addEventListener('pointermove', (e) => { const i = li.indexOf(e.target.closest('li')); if (i >= 0) point(i); }); ul.addEventListener('click', (e) => { const i = li.indexOf(e.target.closest('li')); if (i >= 0) take(i); });
+  /* Anywhere on the picture answers with the nearest landing, whether the list is open or not. */
+  const near = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return LAND.map(([, , x, y], i) => [Math.hypot(x - p.x, y - p.y), i]).sort((a, b) => a[0] - b[0])[0][1]; };
+  map.addEventListener('pointermove', (e) => point(near(e))); map.addEventListener('pointerleave', () => { if (!open) point(is); }); map.addEventListener('click', (e) => take(near(e)));
+  document.addEventListener('keydown', (e) => { const a = document.activeElement; if (e.key === 'Escape' && open && (s.contains(a) || a === document.body)) set(false, s.contains(a)); });
+  document.addEventListener('pointerdown', (e) => { if (open && !pan.contains(e.target) && !btn.contains(e.target) && !map.contains(e.target)) set(false); });
+  show(); point(is);
+}
+</script>

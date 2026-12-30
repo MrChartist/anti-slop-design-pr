@@ -1,0 +1,65 @@
+<!--
+id: ppl-hands
+title: Five pairs of hands, wall to wall, and the words come along with yours
+use: showing the work instead of the faces: a workshop, a kitchen, a school of crafts
+not: when people need to be recognised or reached
+motion: the words glide after the pointer and lean into the turn; the picture under them lights up in a quarter of a second
+keys: Tab from picture to picture; the words go to each
+picture: hands at work from the kit: work-1, person-kwint, person-duke, person-wing, person-paint
+-->
+<style>
+.c-ppl-hands{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-ppl-hands *{box-sizing:border-box}.c-ppl-hands [hidden]{display:none!important}
+.c-ppl-hands h2{margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,5.4cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ppl-hands p{margin:0;font-weight:500;text-wrap:pretty}
+.c-ppl-hands .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ppl-hands .k{all:unset;box-sizing:border-box;display:inline-grid;place-content:center;min-height:50px;padding:6px 26px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;line-height:1.2;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .25s,background-color .25s}
+.c-ppl-hands .k:active{scale:.96}
+@media (prefers-reduced-motion:reduce){.c-ppl-hands *,.c-ppl-hands ::before,.c-ppl-hands ::after{transition:none!important;animation:none!important}}
+.c-ppl-hands{color:#fff;background:#000}
+.c-ppl-hands .in{position:relative;display:grid;grid-template:minmax(0,1.24fr) minmax(0,1fr)/minmax(0,1.32fr) minmax(0,1.1fr) minmax(0,1.06fr) minmax(0,1.12fr);height:clamp(37rem,66.7cqi,52rem);gap:5px}
+.c-ppl-hands .h{all:unset;position:relative;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;background:#000}
+.c-ppl-hands .h img{position:absolute;max-width:none;height:auto;width:var(--w);left:var(--x);top:var(--y);transition:filter .28s,scale .6s var(--ease-out);filter:brightness(calc(var(--b)*.74)) saturate(.7);transform-origin:var(--o,50% 50%)}
+.c-ppl-hands .h img:not([style]){visibility:hidden}.c-ppl-hands .h.on img{filter:brightness(var(--b)) saturate(1.05);scale:1.035}
+.c-ppl-hands .h:nth-of-type(1){grid-area:1/1/2/3}.c-ppl-hands .h:nth-of-type(2){grid-area:1/3}.c-ppl-hands .h:nth-of-type(3){grid-area:1/4/3/5}.c-ppl-hands .h:nth-of-type(4){grid-area:2/2/3/3}.c-ppl-hands .h:nth-of-type(5){grid-area:2/3}
+.c-ppl-hands .title{grid-area:2/1;display:grid;align-content:space-between;padding:clamp(16px,2.6cqi,30px);color:oklch(from var(--accent) .27 .06 45);background:linear-gradient(150deg,rgb(255 255 255/.3),#0000 60%),oklch(from var(--accent) .77 .14 58)}
+.c-ppl-hands h2{--h:clamp(2.1rem,4.9cqi,3.5rem)}.c-ppl-hands .title p{font-size:1rem;max-width:18em}
+.c-ppl-hands .tag{position:absolute;left:0;top:0;z-index:2;width:21rem;padding:18px 22px 20px;border-radius:var(--r-s);corner-shape:var(--corner);pointer-events:none;color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);will-change:transform}
+.c-ppl-hands .tag b{display:block;font:var(--display-weight) 1.5rem/1.12 var(--font-display);letter-spacing:-.02em;text-wrap:balance}.c-ppl-hands .tag span{display:block;margin-top:8px;font-weight:500;font-size:.9375rem;line-height:1.4}
+.c-ppl-hands .h:focus-visible{outline:4px solid #fff;outline-offset:-7px}.c-ppl-hands .h:focus-visible::after{content:"";position:absolute;inset:3px;z-index:1;border:4px solid #fff;box-shadow:0 0 0 2px rgb(0 0 0/.6)}
+@container (max-width:44rem){.c-ppl-hands .in{grid-template:auto 15rem 13rem 17rem/1fr 1fr;height:auto}.c-ppl-hands .title{grid-area:1/1/2/3;gap:14px;padding:26px 20px}.c-ppl-hands .title h2{max-width:7em}.c-ppl-hands .h:nth-of-type(1){grid-area:2/1/3/3}.c-ppl-hands .h:nth-of-type(2){grid-area:3/1}.c-ppl-hands .h:nth-of-type(4){grid-area:3/2}.c-ppl-hands .h:nth-of-type(3){grid-area:4/1}.c-ppl-hands .h:nth-of-type(5){grid-area:4/2}.c-ppl-hands .tag{width:17rem;padding:14px 18px 16px}.c-ppl-hands .tag b{font-size:1.25rem}.c-ppl-hands .tag span{font-size:.9375rem}}
+@media (prefers-reduced-transparency:reduce){.c-ppl-hands .tag{background:rgb(0 0 0/.86);-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+<section class="c-ppl-hands" aria-labelledby="ppl-hands-h"><div class="in">
+  <div class="title"><h2 id="ppl-hands-h">Look at the hands</h2><p>Five photographs, and what is being made in each.</p></div>
+  <button class="h" type="button"><img width="960" height="640" src="pictures/work-1.webp" alt="Two hands measuring a round turned piece of wood with steel calipers"></button>
+  <button class="h" type="button"><img width="640" height="800" src="pictures/person-kwint.webp" alt="A hand holding a gauge at the valve of a large tyre"></button>
+  <button class="h" type="button"><img width="640" height="800" src="pictures/person-duke.webp" alt="A woman in a blue work shirt holds a small part up to the light with both hands"></button>
+  <button class="h" type="button"><img width="926" height="711" src="pictures/person-wing.webp" alt="A hand with a short brush paints the edge of a white star on a yellow wing"></button>
+  <button class="h" type="button"><img width="640" height="800" src="pictures/person-paint.webp" alt="A hand takes one strip of brown paint from a wall of samples"></button>
+  <p class="tag" aria-hidden="true"><b></b><span></span></p><p class="vh" role="status"></p>
+</div></section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-ppl-hands')) {
+  // What is made, and only what the picture's own record says; then where the hands are in it: x, y, and how near, wide and small.
+  const W = [
+    ['Is it round? Ask the steel', 'A turned piece of wood in the jaws of a caliper. The record of the picture does not name the maker. Photograph: James Frid.', [.47, .5, 1.12, 1.14, 1.08]],
+    ['Enough air for the road', 'Mrs. Angeline Kwint checks the tires at the Heil Company, Milwaukee, February 1943. Photograph: Howard R. Hollem.', [.29, .68, 1.8, 1.8, 2.1]],
+    ['Spark plugs that spark again', 'Mrs. Doris Duke at the Naval Air Base, Corpus Christi, August 1942. Photograph: Howard R. Hollem.', [.74, .42, 1.4, 1.5, 1.2]],
+    ['A white star for a wing', 'Mrs. Irma Lee McElroy paints the insignia, Naval Air Base, Corpus Christi, August 1942. Photograph: Howard R. Hollem.', [.3, .5, 2.4, 2.4, 1]],
+    ['One brown out of a wall of them', 'A laboratory worker looks through paint samples, 40th Street yard, Chicago, December 1942. His name is not on record. Photograph: Jack Delano.', [.36, .43, 1.9, 1.9, 1.7]],
+  ];
+  const box = s.querySelector('.in'), all = [...s.querySelectorAll('.h')], tag = s.querySelector('.tag'), live = s.querySelector('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let at = -1, x = 0, y = 0, tx = 0, ty = 0, vx = 0, vy = 0, raf = 0, last = 0;
+  // Each picture is cut so that the hands stand in the middle of its field.
+  const cut = () => all.forEach((b, i) => { const img = b.firstElementChild, [px, py, wide, small, lit] = W[i][2], w = b.clientWidth, h = b.clientHeight, r = img.getAttribute('height') / img.getAttribute('width'), k = Math.max(w * (s.clientWidth < 704 ? small : wide), h / r), c = (v, m) => Math.min(0, Math.max(m, v)); img.style.cssText = `--b:${lit};--w:${k}px;--x:${c(w / 2 - px * k, w - k)}px;--y:${c(h / 2 - py * k * r, h - k * r)}px;--o:${px * 100}% ${py * 100}%`; });
+  const draw = () => { tag.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${Math.max(-7, Math.min(7, vx * .006)).toFixed(2)}deg)`; };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; for (; dt > 0; dt -= .004) { vx += ((tx - x) * 170 - vx * 22) * .004; vy += ((ty - y) * 170 - vy * 22) * .004; x += vx * .004; y += vy * .004; } draw(); raf = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(vx) / 20 > .4 ? requestAnimationFrame(tick) : 0; };
+  const to = (X, Y, jump) => { const w = tag.offsetWidth, h = tag.offsetHeight; tx = Math.max(12, Math.min(box.clientWidth - w - 12, X + (X + w + 34 > box.clientWidth ? -w - 22 : 22))); ty = Math.max(12, Math.min(box.clientHeight - h - 12, Y + (Y + h + 30 > box.clientHeight ? -h - 14 : 20))); if (jump || calm) { x = tx; y = ty; vx = vy = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const pick = (i, say) => { if (i === at) return; at = i; all.forEach((b, k) => b.classList.toggle('on', k === i)); tag.firstChild.textContent = W[i][0]; tag.lastChild.textContent = W[i][1]; if (say) live.textContent = W[i][0]; };
+  const mid = (i, jump) => { const b = all[i]; to(b.offsetLeft + b.offsetWidth * .5, b.offsetTop + b.offsetHeight * .56, jump); };
+  all.forEach((b, i) => { b.ariaLabel = `${b.firstElementChild.alt}. ${W[i][0]}. ${W[i][1]}`; b.onfocus = () => { if (b.matches(':focus-visible')) { pick(i); mid(i); } }; b.onclick = (e) => { pick(i, 1); const r = box.getBoundingClientRect(); if (e.detail) to(e.clientX - r.left, e.clientY - r.top); else mid(i); }; });
+  box.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const i = all.findIndex((b) => b.contains(e.target)), r = box.getBoundingClientRect(); if (i >= 0) { pick(i); to(e.clientX - r.left, e.clientY - r.top); } });
+  pick(0); const fit = () => { cut(); mid(at, 1); }; all.forEach((b) => { const i = b.firstElementChild; if (!i.complete) i.addEventListener('load', fit, { once: true }); }); new ResizeObserver(fit).observe(box);
+}
+</script>

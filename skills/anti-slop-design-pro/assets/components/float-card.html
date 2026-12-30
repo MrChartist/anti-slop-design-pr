@@ -1,0 +1,58 @@
+<!--
+id: float-card
+title: A card that shows who or what a link means
+use: names and works mentioned in running text, where a glance saves a journey
+not: the only way to anything; the link still goes to the full page
+motion: after a third of a second of resting it rises into place, 300ms; it waits while you move into it
+keys: focusing the link shows it, Tab goes into it, Escape shuts it; on a phone a press shows it first
+picture: your own, one for each thing linked
+-->
+<style>
+.c-float-card{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(60% 80% at 84% 40%,var(--surface),#0000),linear-gradient(120deg,var(--surface),color-mix(in oklab,var(--accent) 22%,var(--surface)));color:var(--ink);padding:clamp(24px,5cqi,54px)}
+/* The man himself stands in the last column; the words keep clear of him. */
+.c-float-card>.who{display:block;width:min(78%,20rem);height:auto;margin:var(--space-3) calc(-1*clamp(24px,5cqi,54px)) calc(-1*clamp(24px,5cqi,54px)) auto;-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}@container (min-width:46rem){.c-float-card>.who{position:absolute;z-index:-1;right:-2%;bottom:0;width:auto;height:94%;margin:0}.c-float-card.c-float-card>:is(h2,p){margin-right:41%}}
+
+.c-float-card h2{margin:0 0 var(--space-4);max-width:16ch;font:var(--display-weight) clamp(2.3rem,7.6cqi,4.8rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-float-card>p{margin:0 0 1em;max-width:36em;font-size:var(--text-3);line-height:1.6;text-wrap:pretty}
+.c-float-card>p>a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.22em;padding:.6em 0;border-radius:4px;-webkit-touch-callout:none}
+.c-float-card a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-float-card [popover]{position:fixed;inset:auto;margin:0;box-sizing:border-box;width:min(20rem,calc(100vw - 24px));padding:8px;border:0;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--frost-edge);font:400 var(--text-2)/1.45 var(--font-body);text-align:left;transition:opacity .2s,translate .3s var(--spring)}
+.c-float-card [popover]:popover-open{display:block}
+@starting-style{.c-float-card [popover]:popover-open{opacity:0;translate:0 10px}}
+.c-float-card [popover] img{display:block;width:100%;height:11rem;object-fit:cover;border-radius:calc(var(--r-m) - 8px);corner-shape:var(--corner);background:var(--well)}
+.c-float-card [popover] img.whole{object-fit:contain;padding-top:8px;box-sizing:border-box}
+.c-float-card [popover]>span{display:block;padding:0 10px}.c-float-card [popover] b{display:block;margin-top:.7rem;font:var(--display-weight) var(--text-3)/1.15 var(--font-display)}.c-float-card [popover] small{display:block;color:var(--muted);font-size:.9375rem}
+.c-float-card [popover] a{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);font-weight:600;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.c-float-card [popover]{transition:none}}
+</style>
+<article class="c-float-card">
+  <h2>Three rooms, one wet afternoon</h2>
+  <p>We went in for the <a id="float-card-vincent" href="#float-card-vincent" data-card="float-card-c1">self-portrait by Vincent van Gogh</a> and stayed by it longer than we meant to, close enough to count the strokes in the beard.</p>
+  <p>Upstairs hangs <a id="float-card-cole" href="#float-card-cole" data-card="float-card-c2">Thomas Cole’s view of Niagara</a>, painted before the hotels came. In the last room, <a id="float-card-muybridge" href="#float-card-muybridge" data-card="float-card-c3">Eadweard Muybridge</a> takes a galloping horse apart, one picture at a time.</p>
+  <img class="who" src="pictures/vincent.webp" alt="" width="1220" height="1500">
+  <span popover="manual" id="float-card-c1" role="group" aria-label="Vincent van Gogh"><img class="whole" src="pictures/vincent.webp" alt="Van Gogh’s painted self-portrait"><span><b>Vincent van Gogh</b><small>Dutch painter, 1853 to 1890</small>Short, separate strokes of colour that still seem to move.<a href="#float-card-vincent">Open his page</a></span></span>
+  <span popover="manual" id="float-card-c2" role="group" aria-label="Thomas Cole"><img src="pictures/painting.webp" alt="A wide painting of the falls among autumn trees"><span><b>Distant View of Niagara Falls</b><small>Thomas Cole, 1830</small>He left out what was already built there and kept the autumn.<a href="#float-card-cole">Open the painting</a></span></span>
+  <span popover="manual" id="float-card-c3" role="group" aria-label="Eadweard Muybridge"><img src="pictures/gallop.webp" alt="A strip of photographs of a horse and rider galloping"><span><b>Eadweard Muybridge</b><small>English photographer, 1830 to 1904</small>Many cameras in a row, to see what an eye is too slow for.<a href="#float-card-muybridge">Open his page</a></span></span>
+</article>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-float-card')) {
+  let at = null, card = null, open, shut, touch = false, quiet = false;
+  const hide = () => { clearTimeout(open); clearTimeout(shut); if (!at) return; at.removeAttribute('aria-expanded'); card.hidePopover(); at = card = null; };
+  const show = (a) => { clearTimeout(open); clearTimeout(shut); if (at === a) return; hide(); at = a; card = r.querySelector(`#${a.dataset.card}`); a.setAttribute('aria-expanded', true); card.showPopover(); place(); };
+  const place = () => { if (!at) return; const q = at.getClientRects()[0], w = card.offsetWidth, h = card.offsetHeight, up = q.bottom + h + 12 > innerHeight && q.top > h + 12; card.style.left = `${Math.max(12, Math.min(q.left, innerWidth - w - 12))}px`; card.style.top = `${up ? q.top - h - 8 : Math.max(8, Math.min(q.bottom + 8, innerHeight - h - 8))}px`; };
+  const later = () => { clearTimeout(open); shut = setTimeout(hide, 250); };
+  for (const a of r.querySelectorAll('[data-card]')) {
+    const c = r.querySelector(`#${a.dataset.card}`); a.after(c); a.setAttribute('aria-describedby', c.id);
+    a.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(shut); open = setTimeout(() => show(a), 350); });
+    a.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') later(); }); c.addEventListener('pointerenter', () => clearTimeout(shut)); c.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') later(); });
+    a.addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; }); a.addEventListener('focus', () => { if (!touch && !quiet) show(a); });
+    // A finger cannot rest over a link, so the first press shows the card and the card holds the way on.
+    a.addEventListener('click', (e) => { if (touch) { e.preventDefault(); at === a ? hide() : show(a); } });
+    for (const x of [a, c]) x.addEventListener('focusout', (e) => { if (!touch && e.relatedTarget !== a && !c.contains(e.relatedTarget)) hide(); });
+    c.addEventListener('click', (e) => { if (e.target.closest('a')) hide(); });
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && at) { e.stopPropagation(); const a = at, back = card.contains(document.activeElement); hide(); if (back) { quiet = true; a.focus(); quiet = false; } } }, true);
+  document.addEventListener('pointerdown', (e) => { if (at && !card.contains(e.target) && !at.contains(e.target)) hide(); });
+  addEventListener('scroll', () => at && place(), { passive: true, capture: true });
+}
+</script>

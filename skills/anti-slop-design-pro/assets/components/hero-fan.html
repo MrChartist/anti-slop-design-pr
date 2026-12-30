@@ -1,0 +1,44 @@
+<!--
+id: hero-fan
+title: A hand of cards, turned like a wheel
+use: a handful of equal things worth holding: places, prints, records, dishes, seasons
+not: more than a dozen; people stop turning
+motion: the fan turns under the finger and keeps its speed when let go, then settles with one card upright; the middle card stands up on a spring
+keys: arrows turn it by one card; Enter opens the card in the middle
+picture: nine tall pictures
+-->
+<style>
+.c-fan{--w:clamp(178px,21cqi,300px);position:relative;isolation:isolate;container-type:inline-size;display:grid;grid-template-rows:auto auto 1fr;justify-items:center;height:clamp(42rem,100svh,58rem);padding:clamp(18px,2.4cqi,32px);overflow:clip;color:var(--ink);background:radial-gradient(70% 60% at 50% 100%,color-mix(in oklab,var(--surface),#fff 60%),transparent),var(--ground);font-family:var(--font-body)}
+.c-fan header{justify-self:stretch;display:flex;justify-content:space-between;align-items:center;font-weight:600}.c-fan header a{display:grid;place-items:center;min-height:44px;color:inherit;text-decoration:none}
+.c-fan h1{margin:clamp(20px,4cqi,54px) 0 0;text-align:center;font:var(--display-weight) clamp(3rem,8.4cqi,7.5rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-fan .say{margin:16px 0 0;min-height:1.4em;text-align:center;font-size:var(--text-3);font-weight:500}
+.c-fan .wheel{position:absolute;inset:36% 0 0;cursor:grab;touch-action:pan-y;outline:0;user-select:none;-webkit-user-select:none}.c-fan .wheel:active{cursor:grabbing}
+.c-fan .wheel a{--r:calc(var(--w)*3.5);position:absolute;left:50%;top:clamp(20px,4cqi,60px);width:var(--w);aspect-ratio:3/4.1;margin-left:calc(var(--w)/-2);transform-origin:50% var(--r);transform:rotate(calc(var(--a)*1deg)) translateY(calc(var(--up,0)*-34px)) scale(calc(1 + var(--up,0)*.08));border-radius:30px;corner-shape:var(--corner);overflow:hidden;background:var(--surface);box-shadow:0 0 0 7px var(--surface),0 0 0 7.5px rgb(0 0 0/.12),0 24px 40px -14px rgb(0 0 0/.5);will-change:transform}
+.c-fan .wheel img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.c-fan .wheel:focus-visible a[aria-current]{outline:3px solid var(--ink);outline-offset:12px}.c-fan header a:focus-visible,.c-fan .wheel a:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:12px}
+@container (max-width:44rem){.c-fan h1{font-size:14cqi}.c-fan .wheel{inset:41% 0 0}}
+@media (max-width:44rem){.c-fan{--w:clamp(200px,62vw,270px);height:clamp(38rem,100svh,44rem)}}
+</style>
+<section class="c-fan" aria-label="Nine places">
+  <header><b>Far Post</b><a href="#/all">All ninety</a></header>
+  <h1>Pick a card, go there</h1><p class="say" role="status"></p>
+  <div class="wheel" tabindex="0" role="group" aria-roledescription="wheel of cards" aria-label="Nine places. Arrow keys turn it, Enter opens."></div>
+</section>
+<script type="module" async>
+const CARDS = [['pictures/place-14.webp', 'A desert with one car in it', '50% 70%'], ['pictures/place-1.webp', 'Two canoes, still wet', '30% 60%'], ['pictures/place-25.webp', 'Wheat at half past five', '60% 50%'], ['pictures/place-5.webp', 'The boathouse, first frost', '72% 60%'], ['pictures/place-24.webp', 'A cove the colour of a pool', '50% 50%'], ['pictures/place-10.webp', 'Dusk that takes an hour', '50% 50%'], ['pictures/place-23.webp', 'A wood that is still asleep', '50% 60%'], ['pictures/place-18.webp', 'The last snow', '50% 50%'], ['pictures/place-2.webp', 'Two walkers, three kilometres off', '50% 50%']];
+for (const s of document.querySelectorAll('.c-fan')) {
+  const wheel = s.querySelector('.wheel'), say = s.querySelector('.say'), N = CARDS.length, calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 3, v = 0, to = 3, raf = 0, hold, hist = [], now = -1, moved = false;
+  wheel.innerHTML = CARDS.map(([p, t, o]) => `<a href="#/place" tabindex="-1" draggable="false" aria-label="${t}"><img src="${p}" alt="" style="object-position:${o}"></a>`).join('');
+  const el = [...wheel.children], STEP = () => (s.clientWidth < 700 ? 15 : 14), wrap = (d) => ((d + N / 2) % N + N) % N - N / 2;
+  const draw = () => { const st = STEP(); el.forEach((e, i) => { const d = wrap(i - at), up = Math.max(0, 1 - Math.abs(d) * 1.4); e.style.setProperty('--a', (d * st).toFixed(3)); e.style.setProperty('--up', (up * up * (3 - 2 * up)).toFixed(3)); e.style.zIndex = 100 - Math.round(Math.abs(d) * 10); e.style.visibility = Math.abs(d) > 4.4 ? 'hidden' : ''; }); const n = ((Math.round(at) % N) + N) % N; if (n !== now) { el[now]?.removeAttribute('aria-current'); el[now = n].setAttribute('aria-current', 'true'); if (!raf || Math.abs(v) < 3) say.textContent = CARDS[n][1]; } };
+  const go = (t, speed = 0) => { cancelAnimationFrame(raf); to = t; v = speed; if (calm.matches) { at = to; raf = 0; draw(); say.textContent = CARDS[now][1]; return; } let last = performance.now(); const step = (n) => { let dt = Math.min(.2, (n - last) / 1000); last = n; for (; dt > 0; dt -= .005) { const h = Math.min(.005, dt); v += (-150 * (at - to) - 21 * v) * h; at += v * h; } if (Math.abs(at - to) < .002 && Math.abs(v) < .02) { at = to; raf = 0; } draw(); if (raf) raf = requestAnimationFrame(step); else say.textContent = CARDS[now][1]; }; raf = requestAnimationFrame(step); };
+  const per = () => wheel.querySelector('a').offsetWidth * 4.05 * STEP() * Math.PI / 180;
+  wheel.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); wheel.focus({ preventScroll: true }); cancelAnimationFrame(raf); raf = 0; moved = false; hold = { x: e.clientX, at }; hist = [[e.timeStamp, at]]; });
+  addEventListener('pointermove', (e) => { if (!hold) return; if (!moved && Math.abs(e.clientX - hold.x) > 6) { moved = true; wheel.setPointerCapture?.(e.pointerId); } if (!moved) return; at = hold.at - (e.clientX - hold.x) / per(); draw(); hist.push([e.timeStamp, at]); while (hist.length > 2 && e.timeStamp - hist[0][0] > 80) hist.shift(); });
+  const up = (e) => { if (!hold) return; hold = null; if (!moved) { if (raf === 0 && at !== Math.round(at)) go(Math.round(at)); return; } const [t, a] = hist[0], dt = (e.timeStamp - t) / 1000, sp = dt > .008 && e.timeStamp - hist.at(-1)[0] < 60 ? (at - a) / dt : 0; go(Math.round(at + Math.max(-3, Math.min(3, sp * .28))), sp); }; addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  /* Pressing a card at the side brings it to the middle; pressing the middle one opens it */
+  wheel.addEventListener('click', (e) => { const a = e.target.closest('a'); if (moved) { moved = false; return e.preventDefault(); } if (!a) return; const d = wrap(el.indexOf(a) - Math.round(at)); if (d) { e.preventDefault(); go(Math.round(at) + d); } });
+  wheel.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); go(Math.round(raf ? to : at) + d, v); } else if (e.key === 'Enter' && e.target === wheel) el[now].click(); });
+  new ResizeObserver(draw).observe(s); draw();
+}
+</script>

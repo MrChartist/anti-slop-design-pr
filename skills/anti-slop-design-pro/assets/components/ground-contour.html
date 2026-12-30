@@ -1,0 +1,44 @@
+<!--
+id: ground-contour
+title: A map that makes room for the words
+use: walks, land, water, weather, travel; anything with a place in it
+not: behind small text or a form; or where nobody will ever go outside
+motion: still. A new valley fades in, 300ms, when somebody asks for it
+keys: one button; the map itself is decoration and is not read out
+-->
+<style>
+.c-gcontour{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);--land:var(--color-1,var(--field));--on:var(--color-1-ink,var(--field-ink));display:grid;align-items:center;min-height:clamp(37rem,62cqi,44rem);padding:clamp(20px,4cqi,56px);background:radial-gradient(70% 80% at 24% 40%,color-mix(in oklab,var(--land),oklch(from var(--on) calc(1.1 - l) 0 0) 19%),color-mix(in oklab,var(--land),#000 6%));color:var(--on)}
+.c-gcontour svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+/* Cut from board and stacked: every ten metres is one sheet, paler the nearer it comes to the light, with its own short shadow and one bright edge */
+.c-gcontour path{fill:color-mix(in oklab,var(--land),#fff calc(var(--t)*92%));fill-rule:evenodd;stroke:color-mix(in oklab,var(--land),#fff calc(30% + var(--t)*70%));stroke-width:1;filter:url(#ground-contour-lift)}
+.c-gcontour text{fill:color-mix(in oklab,var(--land),#000 72%);font:600 12px var(--font-body);font-variant-numeric:tabular-nums;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:color-mix(in oklab,var(--land),#fff 70%);stroke-width:7px;stroke-linejoin:round}
+.c-gcontour .say{justify-self:start;max-width:min(100%,30rem)}.c-gcontour h2{margin:0;font:var(--display-weight) clamp(3rem,8.6cqi,6.6rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:7ch}.c-gcontour p{margin:18px 0 26px;max-width:31ch;font-size:var(--text-3);font-weight:500;line-height:1.36}
+.c-gcontour button{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:54px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring);background:linear-gradient(rgb(255 255 255/.18),#0000 60%),color-mix(in oklab,var(--land),#000 74%);color:#fff;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 14px 24px -12px rgb(0 0 0/.7)}.c-gcontour button:active{scale:.965}.c-gcontour button:focus-visible{outline:3px solid var(--on);outline-offset:3px}
+.c-gcontour g.new{animation:c-gcontour-in .3s linear}@keyframes c-gcontour-in{from{opacity:0}}@media (prefers-reduced-motion:reduce){.c-gcontour g.new{animation:none}.c-gcontour *{transition:none!important}}
+@container (max-width:34rem){.c-gcontour h2{font-size:15cqi}.c-gcontour .say{max-width:100%;align-self:start}.c-gcontour p{font-size:var(--text-2)}}
+</style>
+<section class="c-gcontour" aria-label="Walks above the tree line"><svg aria-hidden="true"></svg><div class="say"><h2>Go up before noon</h2><p>Every step is ten metres. Where they stand close it is steep; where there are none, sit down.</p><button type="button">Another valley</button></div></section>
+<script type="module">
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const r of document.querySelectorAll('.c-gcontour')) (async () => { if (!r.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (r.clientWidth) { o.disconnect(); go(); } }).observe(r));
+  const svg = r.querySelector('svg'), say = r.querySelector('.say'); let seed = 11;
+  const draw = (fresh) => {
+    const W = r.clientWidth, H = r.clientHeight, S = 11, nx = Math.ceil(W / S) + 7, ny = Math.ceil(H / S) + 7; if (!W) return; let q = seed * 7919 % 2147483647; const rnd = () => (q = q * 16807 % 2147483647) / 2147483647;
+    const hills = Array.from({ length: 9 + Math.round(W / 160) }, () => [rnd() * W, rnd() * H, 70 + rnd() * 190, (rnd() - .3) * 130, .6 + rnd() * .9]), a = say.getBoundingClientRect(), b = r.getBoundingClientRect(), box = [a.left - b.left - 10, a.top - b.top - 10, a.right - b.left + 16, a.bottom - b.top + 14], mx = (box[0] + box[2]) / 2, my = (box[1] + box[3]) / 2, rx = (box[2] - box[0]) * .66, ry = (box[3] - box[1]) * .66;
+    // The land is flat where the words are, and rises away from them. So no line ever crosses a letter.
+    const at = (x, y) => { let h = 40; for (const [cx, cy, s, k, e] of hills) h += k * Math.exp(-((x - cx) ** 2 + ((y - cy) * e) ** 2) / (2 * s * s)); const n = ((Math.abs(x - mx) / rx) ** 2.6 + (Math.abs(y - my) / ry) ** 2.6) ** (1 / 2.6), a = Math.atan2((y - my) / ry, (x - mx) / rx), t = Math.max(0, Math.min(1, (n - 1) / (.75 + .4 * Math.sin(a * 2 + seed) + .22 * Math.sin(a * 5 + seed * 2)))); return 5 + (h + 26 * t) * t * t * (3 - 2 * t); };
+    const g = Array.from({ length: ny }, (_, j) => Array.from({ length: nx }, (_, i) => at((i - 3) * S, (j - 3) * S))), flat = g.flat(), max = Math.max(...flat), min = Math.min(...flat); /* the land ends outside the page, so every step is a closed shape and can be filled */ g.forEach((l, j) => l.forEach((_, i) => { if (!i || !j || i === nx - 1 || j === ny - 1) l[i] = -1e3; })); const put = []; let out = '', marks = '', step = 0; const all = Math.floor((max - min) / 10) || 1;
+    for (let L = Math.ceil(min / 10) * 10; L < max; L += 10) {
+      // Walk every square, note where the level cuts its sides, then join the pieces into long lines.
+      const next = new Map(), key = (p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`, add = (p, o) => { for (const [m, n] of [[p, o], [o, p]]) { const k = key(m); (next.get(k) || next.set(k, []).get(k)).push(n); } };
+      for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) { const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], v = c.map(([x, y]) => g[y][x]), cut = []; for (let k = 0; k < 4; k++) { const m = (k + 1) % 4; if ((v[k] > L) !== (v[m] > L)) { const t = (L - v[k]) / (v[m] - v[k]); cut.push([(c[k][0] + (c[m][0] - c[k][0]) * t - 3) * S, (c[k][1] + (c[m][1] - c[k][1]) * t - 3) * S]); } } for (let k = 0; k + 1 < cut.length; k += 2) add(cut[k], cut[k + 1]); }
+      let d = ''; const five = L % 50 === 0, take = (p) => { const l = next.get(key(p)); if (!l?.length) return null; const n = l.pop(), b = next.get(key(n)), i = b.findIndex((z) => key(z) === key(p)); if (i >= 0) b.splice(i, 1); return n; };
+      // Open lines begin at the edge of the page, so those ends go first.
+      for (const k of [...[...next].filter((e) => e[1].length === 1), ...next].map((e) => e[0])) while (next.get(k)?.length) { let p = k.split(',').map(Number); const pts = [p]; for (let n; (n = take(p));) { pts.push(n); p = n; } if (pts.length < 6) continue; const mid = (u, w) => [(u[0] + w[0]) / 2, (u[1] + w[1]) / 2].map((z) => z.toFixed(1)); d += `M${pts[0].map((z) => z.toFixed(1))}` + pts.slice(1, -1).map((u, i) => `Q${u.map((z) => z.toFixed(1))} ${mid(u, pts[i + 2])}`).join('') + 'Z'; if (five && pts.length > 26) { const free = [.5, .3, .7, .15, .85].map((z) => pts[Math.floor(pts.length * z)]).find(([x, y]) => x > 22 && x < W - 22 && y > 16 && y < H - 16 && put.every(([u, v]) => Math.hypot(u - x, v - y) > 62)); if (free) { const [x, y] = free; put.push(free); marks += `<text x="${x}" y="${y}">${1200 + L}</text>`; } } }
+      out += `<path${five ? ' class="five"' : ''} style="--t:${((++step / all) ** .75).toFixed(3)}" d="${d}"/>`;
+    }
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = `<defs><filter id="ground-contour-lift" x="-5%" y="-5%" width="110%" height="115%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="7" stdDeviation="6" style="flood-color:color-mix(in srgb,color-mix(in oklab,var(--land),#000 72%) 50%,#0000)"/><feDropShadow dx="0" dy="1" stdDeviation="1" style="flood-color:color-mix(in srgb,color-mix(in oklab,var(--land),#000 72%) 36%,#0000)"/></filter></defs><g${fresh === 1 ? ' class="new"' : ''}>${out + marks}</g>`;
+  };
+  r.querySelector('button').onclick = () => { seed += 1; draw(1); }; let t; new ResizeObserver(() => { cancelAnimationFrame(t); t = requestAnimationFrame(() => draw()); }).observe(r); document.fonts?.ready.then(() => draw());
+})();
+</script>

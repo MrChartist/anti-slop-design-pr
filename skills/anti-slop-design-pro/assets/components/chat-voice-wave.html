@@ -1,0 +1,55 @@
+<!--
+id: chat-voice-wave
+title: Talking, with light that rises when you do
+use: the speaking mode of an assistant, hands free or with one button to hold
+not: a quiet room, or an answer with numbers people must copy; write those down
+motion: the light at the foot of the screen stands as high as the voice is loud, warm for you, cool for the answer; words come one by one as they are said, and all of it sinks the moment you cut in
+keys: Tab to the button, hold Space to talk and let go to be answered; while it answers, Space cuts in
+-->
+<style>
+.c-chat-voice-wave{--w:oklch(from var(--accent) .97 .012 85);--i:oklch(from var(--accent) .25 .045 40);container-type:inline-size;font-family:var(--font-body);color:var(--i)}
+.c-chat-voice-wave .k{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:1fr auto;justify-items:center;height:45rem;padding:clamp(26px,4.6cqi,52px) clamp(22px,5cqi,60px) clamp(22px,3.6cqi,38px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--w);box-shadow:var(--plate-edge)}
+.c-chat-voice-wave canvas{position:absolute;left:-12%;bottom:-14%;z-index:-1;width:124%;height:104%;filter:blur(26px) saturate(1.25)}
+.c-chat-voice-wave .t{align-self:start;margin:0;min-height:3.9em;text-align:center;max-width:17ch;font:var(--display-weight) clamp(2.75rem,8.4cqi,5.5rem)/1 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);text-wrap:balance}
+.c-chat-voice-wave .t span{display:inline-block;white-space:pre}.c-chat-voice-wave .t.cut span{opacity:.32;transition:opacity .25s}
+.c-chat-voice-wave .f{display:grid;justify-items:center;gap:16px}
+.c-chat-voice-wave .f p{margin:0;font-weight:600;font-size:var(--text-2);text-align:center}
+.c-chat-voice-wave button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:min(20rem,78cqi);height:84px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;font:var(--display-weight) 1.375rem/1 var(--font-display);letter-spacing:-.02em;border-radius:min(var(--radius-control),99px);background:linear-gradient(rgb(255 255 255/.72),rgb(255 255 255/.34));box-shadow:inset 0 0 0 1px rgb(255 255 255/.75),inset 0 2px 1px -.5px #fff,inset 0 -10px 18px -12px rgb(255 255 255/.8),0 2px 4px rgb(0 0 0/.06),0 24px 40px -18px rgb(0 0 0/.4);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);transition:scale .4s var(--spring),box-shadow .2s}
+.c-chat-voice-wave .hold button{scale:.96;box-shadow:inset 0 0 0 1px rgb(255 255 255/.6),inset 0 3px 10px rgb(0 0 0/.2),0 6px 14px -8px rgb(0 0 0/.3)}
+.c-chat-voice-wave button:focus-visible{outline:3px solid var(--i);outline-offset:5px}
+@container (max-width:39.99rem){.c-chat-voice-wave .t{font-size:clamp(2.75rem,13.4cqi,4rem)}}
+@media (forced-colors:active){.c-chat-voice-wave button{border:2px solid ButtonText}.c-chat-voice-wave canvas{display:none}}
+@media (prefers-reduced-motion:reduce){.c-chat-voice-wave button,.c-chat-voice-wave .t.cut span{transition:none}}
+</style>
+<section class="c-chat-voice-wave" aria-label="Talk to it, a sample without a microphone"><div class="k">
+  <canvas width="160" height="100" aria-hidden="true"></canvas>
+  <p class="t" aria-live="polite"></p>
+  <div class="f"><button type="button">Hold and talk</button><p class="s"></p></div>
+</div></section>
+<script type="module" async>
+/* A sample talk. No microphone is opened: the level is worked out from the words. */
+const TALK = [['Will the washing dry outside today?', 'Until four, yes. After that the wind turns and brings rain.'], ['And if I am only home at six?', 'Then hang it under the stairs. It takes a night longer, that is all.'], ['Remind me at half past three.', 'At half past three. I will say washing, and nothing else.']];
+for (const s of document.querySelectorAll('.c-chat-voice-wave')) {
+  const $ = (q) => s.querySelector(q), k = $('.k'), c = $('canvas'), x = c.getContext('2d'), b = $('button'), t = $('.t'), say = $('.s'), calm = matchMedia('(prefers-reduced-motion:reduce)'), W = 160, H = 100;
+  let is = 'ready', turn = 0, words = [], n = 0, next = 0, level = .06, vl = 0, warm = 1, time = 0, raf = 0, last = 0, wait;
+  /* The hue of each light, in CSS words, worked out from the page's accent so it changes with the look. */
+  const probe = document.createElement('i'); probe.hidden = true; k.append(probe); const col = (v) => { probe.style.color = v; const q = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); q.canvas.width = q.canvas.height = 1; q.fillStyle = getComputedStyle(probe).color; q.fillRect(0, 0, 1, 1); return [...q.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  const ME = ['oklch(from var(--accent) .8 .15 62)', 'oklch(from var(--accent) .72 .19 34)', 'oklch(from var(--accent) .84 .12 12)'].map(col), IT = ['oklch(from var(--accent) .82 .11 175)', 'oklch(from var(--accent) .68 .14 235)', 'oklch(from var(--accent) .86 .12 135)'].map(col);
+  const draw = () => {
+    x.clearRect(0, 0, W, H); for (let i = 2; i >= 0; i--) { const q = ME[i].map((m, j) => Math.round(m * warm + IT[i][j] * (1 - warm))), top = H - H * (.33 + i * .05 + level * (.4 + i * .06)); x.fillStyle = `rgb(${q.join(' ')}/${[.95, .8, .62][i]})`; x.beginPath(); x.moveTo(0, H); for (let a = 0; a <= W; a += 4) { const u = a / W, e = Math.sin(Math.PI * u) ** 1.2; x.lineTo(a, H - (H - top) * (.32 + .68 * e) - (Math.sin(u * (5 + i * 2.3) + time * (1.1 + i * .5) + i * 2) + Math.sin(u * (11 - i * 2) - time * (1.7 - i * .3))) * (1.5 + level * 9)); } x.lineTo(W, H); x.fill(); }
+  };
+  const word = () => { const e = document.createElement('span'); e.textContent = words[n] + (n < words.length - 1 ? ' ' : ''); t.append(e, document.createElement('wbr')); if (!calm.matches) e.animate([{ opacity: 0, translate: '0 .3em', filter: 'blur(8px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' }); n++; };
+  const step = (now) => {
+    let dt = Math.min(.2, (now - last) / 1000 || .016); last = now; if (!calm.matches) time += dt; const talks = is === 'you' || is === 'it'; next -= dt; if (talks && next <= 0 && n < words.length) { const w = words[n]; word(); next = .13 + w.length * .045 + (/[.,?]/.test(w) ? .3 : 0); } else if (is === 'it' && next < -.5) set('ready');
+    const want = talks && (n < words.length || is === 'you' && next > 0) ? .5 + .3 * Math.abs(Math.sin(now / 137)) + .2 * Math.sin(now / 61) : is === 'think' ? .16 + .06 * Math.sin(now / 320) : is === 'you' ? .22 : .07, tone = is === 'it' || is === 'think' ? 0 : 1; for (let d = dt; d > 0; d -= .004) { vl += ((calm.matches ? talks ? .55 : .1 : want) - level) * .55 - vl * .13; level = Math.max(.02, level + vl * .024); warm += (tone - warm) * .012; } draw(); raf = is !== 'ready' || level > .09 || Math.abs(tone - warm) > .02 ? requestAnimationFrame(step) : 0;
+  };
+  const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const set = (v) => { clearTimeout(wait); is = v; k.classList.toggle('hold', v === 'you'); if (v === 'you' || v === 'it') { t.innerHTML = ''; t.classList.remove('cut'); words = TALK[turn % TALK.length][+(v === 'it')].split(' '); n = 0; next = v === 'you' ? .12 : .1; }
+    b.textContent = { ready: 'Hold and talk', you: 'Let go to send', think: 'Take it back', it: 'Cut in' }[v]; say.textContent = { ready: turn ? 'Your turn. Ask the next thing' : 'A sample: no microphone is opened', you: 'You are talking', think: 'One moment', it: 'It is talking' }[v]; if (v === 'think') wait = setTimeout(() => set('it'), 900); if (v === 'ready') turn++; run(); };
+  const down = () => { if (is === 'it') { is = 'cut'; t.classList.add('cut'); clearTimeout(wait); turn++; } if (is === 'think') { clearTimeout(wait); is = 'ready'; t.classList.add('cut'); b.textContent = 'Hold and talk'; say.textContent = 'Taken back. Nothing was asked'; return; } if (is === 'ready' || is === 'cut') { const cut = is === 'cut'; set('you'); if (cut) say.textContent = 'It stopped. You are talking'; } };
+  const up = () => { if (is !== 'you') return; if (n < 2) { is = 'ready'; k.classList.remove('hold'); t.textContent = 'Say it slowly'; b.textContent = 'Hold and talk'; say.textContent = 'Hold it down for as long as you talk'; return; } while (n < words.length && n < 99) word(); set('think'); };
+  b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); b.focus({ preventScroll: true }); try { b.setPointerCapture(e.pointerId); } catch { /* a pointer that is already gone */ } down(); }); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', (e) => e.preventDefault());
+  b.addEventListener('keydown', (e) => { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); if (!e.repeat) down(); }); b.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); up(); } }); b.addEventListener('blur', up);
+  t.textContent = 'What do you want to know?'; say.textContent = 'A sample: no microphone is opened'; level = .22; draw();
+}
+</script>

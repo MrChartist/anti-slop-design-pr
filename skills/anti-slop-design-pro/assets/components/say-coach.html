@@ -1,0 +1,62 @@
+<!--
+id: say-coach
+title: A pointer to the real thing, one at a time
+use: two or three controls people miss, the first time they meet them
+not: to excuse a screen that needs a manual, or before people have looked round; never more than three
+motion: the ring and the note travel from one control to the next on a spring
+keys: Escape leaves; Next moves on; using the control moves on too; once left, it stays away
+picture: your own, the thing being worked on
+-->
+<style>
+.c-say-coach{container-type:inline-size;font-family:var(--font-body)}
+.c-say-coach .scene{position:relative;isolation:isolate;overflow:clip;display:grid;grid-template-rows:auto 1fr auto;gap:14px;min-height:38rem;padding:clamp(10px,3cqi,24px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-say-coach .photo{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;filter:brightness(var(--lit,1)) saturate(var(--sat,1));transition:filter .3s,inset .4s var(--spring),border-radius .4s,width .4s var(--spring),height .4s var(--spring)}
+.c-say-coach .square .photo{inset:12% auto auto 50%;translate:-50% 0;width:min(84%,26rem);height:auto;aspect-ratio:1;border-radius:var(--r-m)}
+.c-say-coach header{display:flex;justify-content:space-between;align-items:center;gap:10px}.c-say-coach h2{margin:0;padding:10px 20px;border-radius:99px;font:600 1rem var(--font-body);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-say-coach button{min-height:44px;border:0;border-radius:min(var(--radius-control),99px);font:600 .875rem var(--font-body);cursor:pointer;color:inherit;transition:scale .35s var(--spring)}.c-say-coach button:active{scale:.95}
+.c-say-coach .replay{padding:0 18px;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-say-coach .tools{grid-row:3;justify-self:center;display:flex;gap:4px;padding:6px;border-radius:99px;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-say-coach .tools button{display:grid;justify-items:center;gap:3px;min-width:clamp(64px,18cqi,88px);min-height:60px;padding:9px 6px;background:none;border-radius:99px}.c-say-coach .tools [aria-pressed=true]{background:#fff;color:#000}
+.c-say-coach svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-say-coach button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c-say-coach .ring{position:absolute;z-index:2;left:0;top:0;width:var(--w);height:var(--h);translate:var(--x) var(--y);border-radius:99px;box-shadow:0 0 0 3px #fff,0 0 0 7px rgb(0 0 0/.35);pointer-events:none;transition:translate .42s var(--spring),width .42s var(--spring)}
+.c-say-coach .note{position:absolute;z-index:3;left:0;bottom:var(--b);width:min(19rem,calc(100% - 24px));box-sizing:border-box;translate:var(--nx) 0;padding:18px 18px 12px;border-radius:var(--r-m);corner-shape:var(--corner);color:var(--ink);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);transition:translate .42s var(--spring)}
+.c-say-coach .note::after{content:"";position:absolute;left:var(--tip);bottom:-8px;width:18px;height:9px;margin-left:-9px;background:var(--frost);clip-path:polygon(0 0,100% 0,50% 100%);transition:left .42s var(--spring)}
+.c-say-coach .note h3{margin:0 0 4px;font:700 1.0625rem var(--font-body)}.c-say-coach .note p{margin:0;font-weight:500;color:var(--muted);line-height:1.4}
+.c-say-coach .note div{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.c-say-coach .note span{font-size:.8125rem;font-weight:600;color:var(--muted);margin-right:auto}
+.c-say-coach .leave{padding:0 12px;background:none}.c-say-coach .next{padding:0 20px;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}.c-say-coach .note button:focus-visible{outline-color:var(--ink)}
+.c-say-coach [hidden]{display:none}
+@media (forced-colors:active){.c-say-coach :is(.tools,.note,.next,h2,.replay){border:1px solid ButtonText}.c-say-coach .ring{border:3px solid Highlight}.c-say-coach .tools [aria-pressed=true]{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-say-coach :is(.photo,.ring,.note,button),.c-say-coach .note::after{transition:none}}
+.c-say-coach .note span{font-size:1rem}.c-say-coach button{font-size:1rem}.c-say-coach h2{font-size:1.0625rem}.c-say-coach .note h3{font-size:1.1875rem}.c-say-coach .note{width:min(22rem,calc(100% - 24px))}
+@container (min-width:46rem){.c-say-coach .scene{min-height:clamp(41rem,66.7cqi,74rem)}.c-say-coach .tools button{min-width:104px;min-height:72px}}
+</style>
+<section class="c-say-coach" aria-label="Photograph editor"><div class="scene">
+  <img class="photo" src="pictures/poppy-close.webp" alt="A red poppy against deep green">
+  <header><h2>poppy.jpg</h2><button type="button" class="replay">Show the tips</button></header>
+  <div class="tools" role="toolbar" aria-label="Edit the photograph">
+    <button type="button" data-t="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.4 1.4M18.400 5.600 17 7M7 17l-1.400 1.4"/></svg>Lighten</button>
+    <button type="button" data-t="square" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v14h14M3 7h14v14"/></svg>Square</button>
+    <button type="button" data-t="mono" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17M12 7l5 2M12 12l8 1M12 17l5-1"/></svg>Mono</button>
+  </div>
+  <div class="ring" aria-hidden="true" hidden></div>
+  <div class="note" role="dialog" aria-labelledby="say-coach-h" aria-describedby="say-coach-p" hidden><h3 id="say-coach-h"></h3><p id="say-coach-p"></p><div><span></span><button type="button" class="leave">Leave</button><button type="button" class="next">Next</button></div></div>
+</div></section>
+<script type="module" async>
+const TIPS = [['light', 'Too dark? One press', 'Lifts the whole picture a little. Press again to put it back.'], ['square', 'For the noticeboard', 'Trims to a square. The corners are kept, only hidden.'], ['mono', 'Printing without colour', 'See how it will look on the black and white printer.']];
+for (const r of document.querySelectorAll('.c-say-coach')) {
+  const $ = (q) => r.querySelector(q), scene = $('.scene'), note = $('.note'), ring = $('.ring'), next = $('.next'), KEY = 'say-coach-done'; let i = -1;
+  const place = () => {
+    if (i < 0) return; const t = $(`[data-t=${TIPS[i][0]}]`).getBoundingClientRect(), s = scene.getBoundingClientRect(), x = t.left - s.left, y = t.top - s.top, mid = x + t.width / 2, w = note.offsetWidth, nx = Math.max(12, Math.min(s.width - w - 12, mid - w / 2));
+    for (const [k, v] of Object.entries({ x, y, w: t.width, h: t.height })) ring.style.setProperty(`--${k}`, `${v}px`); note.style.setProperty('--nx', `${nx}px`); note.style.setProperty('--b', `${s.height - y + 22}px`); note.style.setProperty('--tip', `${mid - nx}px`);
+  };
+  const show = (k, move) => { i = k; ring.hidden = note.hidden = false; $('h3').textContent = TIPS[k][1]; $('#say-coach-p').textContent = TIPS[k][2]; $('.note span').textContent = `${k + 1} of ${TIPS.length}`; next.textContent = k === TIPS.length - 1 ? 'Done' : 'Next'; $('.leave').hidden = k === TIPS.length - 1; place(); if (move) next.focus({ preventScroll: true }); };
+  const leave = () => { const had = note.contains(document.activeElement), at = TIPS[i]?.[0]; i = -1; ring.hidden = note.hidden = true; try { localStorage.setItem(KEY, '1'); } catch { /* private window */ } if (had) $(`[data-t=${at}]`).focus({ preventScroll: true }); };
+  const on = (move) => i === TIPS.length - 1 ? leave() : show(i + 1, move);
+  next.onclick = () => on(true); $('.leave').onclick = leave; $('.replay').onclick = () => show(0, true);
+  r.addEventListener('keydown', (e) => { if (e.key === 'Escape' && i >= 0) leave(); });
+  $('.tools').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const is = b.ariaPressed !== 'true', t = b.dataset.t; b.ariaPressed = String(is); if (t === 'light') scene.style.setProperty('--lit', is ? 1.3 : 1); if (t === 'mono') scene.style.setProperty('--sat', is ? 0 : 1); if (t === 'square') scene.classList.toggle('square', is); if (i >= 0 && TIPS[i][0] === t) on(false); };
+  new ResizeObserver(place).observe(scene);
+  let done; try { done = localStorage.getItem(KEY); } catch { /* none */ } if (!done) show(0);
+}
+</script>

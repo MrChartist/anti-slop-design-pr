@@ -1,0 +1,61 @@
+<!--
+id: foot-dusk
+title: An evening that ends as the page does
+use: a place by the water, a pool, a ferry, a hotel: anything people come to at the end of the day
+not: a footer people hurry through to find a policy; here the links stand still but the light does not
+motion: the light goes down exactly as far as you scroll, the lamps on the bridge come on one after the other, and the sheet of links catches the last of it; nothing runs on a timer
+keys: Tab goes along the links and brings the night with it, the arrows scroll
+picture: city-4.webp, a picture with its horizon low and its sky empty
+-->
+<style>
+.c-foot-dusk{--p:0;container-type:inline-size;position:relative;isolation:isolate;height:clamp(41rem,66.7cqi,48rem);overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:var(--surface);color:var(--ink);font-family:var(--font-body)}
+.c-foot-dusk:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-foot-dusk .last{margin:0;padding:clamp(20px,3cqi,30px) clamp(22px,4.6cqi,52px);font-weight:500;font-size:1.125rem;line-height:1.5;text-wrap:pretty}
+.c-foot-dusk .long{height:65rem}
+/* --ih is the height the photograph has when it covers the stage; the horizon lies 15% above its foot. */
+.c-foot-dusk footer{--ih:max(41rem,75cqi);position:sticky;top:0;height:clamp(41rem,66.7cqi,48rem);overflow:clip;color:#fff;background:#0b1230}
+.c-foot-dusk :is(footer>img,.lamps){position:absolute;left:0;bottom:var(--foot,0px);width:100%;height:calc(100% - var(--foot,0px));object-fit:cover;object-position:50% 100%}
+.c-foot-dusk .deep,.c-foot-dusk .glow{position:absolute;inset:0;pointer-events:none}
+.c-foot-dusk .deep{background:linear-gradient(#10183f,#1b2150 48%,#4b2f55 78%,#2a2046);mix-blend-mode:multiply;opacity:min(1,calc(var(--p)*1.15))}
+.c-foot-dusk .glow{background:linear-gradient(#070c22 10%,#0a102c99 55%,#0a102c33 80%,#070c22cc);opacity:max(0,calc(var(--p)*1.8 - .85))}
+.c-foot-dusk .lamps{pointer-events:none}.c-foot-dusk .lamps circle{opacity:calc((var(--p) - var(--at))*14)}.c-foot-dusk .lamps line{opacity:min(.34,calc((var(--p) - var(--at))*5))}
+.c-foot-dusk h2{position:absolute;left:clamp(20px,4.2cqi,46px);top:clamp(22px,3.6cqi,40px);display:grid;grid-template-columns:auto 1fr;gap:0 .2em;margin:0;font:var(--display-weight) 15.6cqi/.86 var(--font-display);letter-spacing:-.062em;font-stretch:var(--display-stretch)}
+.c-foot-dusk h2 span:nth-child(n+2){grid-area:1/2;justify-self:start}.c-foot-dusk .eve{opacity:calc(1 - (var(--p) - .3)*4)}.c-foot-dusk .nite{opacity:calc((var(--p) - .55)*4)}
+/* One sheet of glass, standing on the line where the water begins. */
+.c-foot-dusk .sheet{position:absolute;right:clamp(16px,4.4cqi,48px);bottom:calc(var(--ih)*.15 - 6px);width:min(54cqi,34rem);padding:18px clamp(20px,2.8cqi,32px) 14px;box-sizing:border-box;border-radius:var(--r-m) var(--r-m) 8px 8px;corner-shape:var(--corner);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-foot-dusk .sheet::after{content:"";position:absolute;inset:calc(100% + 1px) 0 auto;height:74px;border-radius:0 0 40px 40px;background:linear-gradient(rgb(255 255 255/.2),#0000);opacity:calc(1 - var(--p)*.6);filter:blur(1.5px);-webkit-mask:repeating-linear-gradient(#000 0 5px,rgb(0 0 0/.55) 7px 9px);mask:repeating-linear-gradient(#000 0 5px,rgb(0 0 0/.55) 7px 9px)}
+.c-foot-dusk nav{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.c-foot-dusk nav a{display:grid;align-items:center;min-height:54px;color:inherit;text-decoration:none;font:var(--display-weight) clamp(1.25rem,2.5cqi,1.5625rem)/1.1 var(--font-display);letter-spacing:-.03em}
+.c-foot-dusk .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;margin:8px 0 0;border-top:1px solid rgb(255 255 255/.22);padding-top:6px;font-weight:550;font-size:1rem}.c-foot-dusk .fine>*{display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+@media (hover:hover){.c-foot-dusk footer a:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.24em}}
+.c-foot-dusk footer a:focus-visible{outline:3px solid #fff;outline-offset:0;border-radius:12px}
+.c-foot-dusk .say{position:absolute;opacity:0;pointer-events:none}
+@container (max-width:42rem){.c-foot-dusk footer{--foot:8rem;background:linear-gradient(#0000 70%,#c98f7f 79%,#8d6f7d)}.c-foot-dusk footer>img{object-position:40% 100%}.c-foot-dusk nav{gap:0 12px;grid-template-columns:1fr 1.1fr}.c-foot-dusk nav a{font-size:1.1875rem}.c-foot-dusk .sheet{inset:auto 12px 12px;width:auto;padding:12px 18px 8px;border-radius:var(--r-m)}.c-foot-dusk .sheet::after{display:none}.c-foot-dusk h2{display:block;font-size:clamp(5rem,25cqi,9rem)}.c-foot-dusk h2 span{display:block}.c-foot-dusk .nite{margin-top:-.86em}}
+@media (prefers-reduced-transparency:reduce){.c-foot-dusk .sheet{background:rgb(14 18 44/.92);-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+<div class="c-foot-dusk" tabindex="0" role="region" aria-label="The end of the page">
+  <p class="last">The water is warmest at the end of the day, when the stones give it back.</p>
+  <div class="long"><footer aria-label="Foot of the page">
+    <img src="pictures/city-4.webp" alt="A long bridge over still water under an evening sky">
+    <span class="deep"></span><span class="glow"></span><svg class="lamps" viewBox="0 0 960 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <h2><span>Good</span> <span class="eve">evening</span><span class="nite" aria-hidden="true">night</span></h2>
+    <div class="sheet"><nav aria-label="Foot of the page"><a href="#/night-swims">Night swims</a><a href="#/today">The water today</a><a href="#/prices">What it costs</a><a href="#/the-steps">Find the steps</a><a href="#/cold">If you are cold</a><a href="#/towels">Lost towels</a></nav>
+      <p class="fine"><span class="c">Ninth Pier Swimming</span><a href="tel:01632960187">01632 960 187</a><a href="#/privacy">Privacy</a></p></div>
+    <span class="say" role="status"></span>
+  </footer></div>
+</div>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-foot-dusk')) {
+  const $ = (q) => s.querySelector(q), svg = $('.lamps'), img = $('footer img'), deck = [[57, 590], [232, 556], [412, 538], [640, 512], [960, 486]], put = [];
+  $('.c').textContent = `Ninth Pier Swimming © ${new Date().getFullYear()}`;
+  /* Lamps along the deck of the bridge, the near side first, each with its streak in the water; then a few stars. */
+  for (let x = 74, i = 0; x < 958; x += 13 + i * 1.05, i++) { const k = deck.findIndex((d) => d[0] > x), [a, b] = [deck[k - 1], deck[k]], y = a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]) - 5 - i * .16, at = (.34 + x / 960 * .4).toFixed(3); put.push(`<g style="--at:${at}"><circle cx="${x}" cy="${y}" r="${1.6 + i * .05}" fill="#ffe2ae"/><circle cx="${x}" cy="${y}" r="${7 + i * .25}" fill="url(#foot-dusk-l)"/><line x1="${x}" x2="${x}" y1="${620 + i * .6}" y2="${668 + i}" stroke="#ffc98a" stroke-width="${3 + i * .1}" stroke-linecap="round" stroke-dasharray="${9 + i % 4} 4 5 5 3 7 2 9"/></g>`); }
+  for (const [x, y] of [[372, 403], [411, 410]]) put.push(`<g style="--at:.7"><circle cx="${x}" cy="${y}" r="2" fill="#ff6a55"/></g>`);
+  for (let i = 0; i < 70; i++) { const r = (n) => (Math.sin(i * 91.7 + n * 47.3) * 43758.5 % 1 + 1) % 1; put.push(`<circle style="--at:${(.72 + r(3) * .2).toFixed(2)}" cx="${r(1) * 960 | 0}" cy="${r(2) ** 1.5 * 430 | 0}" r="${(.5 + r(4) * .8).toFixed(2)}" fill="#fff"/>`); }
+  svg.innerHTML = `<defs><radialGradient id="foot-dusk-l"><stop stop-color="#ffd08a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient></defs>${put.join('')}`;
+  const draw = () => { const p = Math.min(1, s.scrollTop / Math.max(1, s.scrollHeight - s.clientHeight)); s.style.setProperty('--p', p.toFixed(4)); const night = p > .6; $('.eve').ariaHidden = night; $('.nite').ariaHidden = !night; };
+  s.addEventListener('scroll', draw, { passive: true }); new ResizeObserver(draw).observe(s); draw();
+  $('footer').addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) s.scrollTo({ top: s.scrollHeight, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
+  s.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a) { e.preventDefault(); $('.say').textContent = `Opening: ${a.textContent}`; } });
+}
+</script>

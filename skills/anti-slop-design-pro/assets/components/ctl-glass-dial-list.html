@@ -1,0 +1,52 @@
+<!--
+id: ctl-glass-dial-list
+title: Two wheels under one lens, geared together: hours of sleep and when you wake
+use: two values that hang together, where people know sometimes the one and sometimes the other
+not: one value alone, or anything with fewer than ten steps
+motion: a wheel is flicked, runs on and settles on a step; the other turns with it. In the lens the numbers are larger and so run faster. Without motion it goes from step to step
+keys: each wheel is a slider: up and down ten minutes, Page Up and Page Down an hour, Home and End the ends
+picture: sky-1.webp, evening cloud from above
+set: it counts from the reader's own clock; data-now="22:40" shows another evening
+-->
+<style>
+.c-ctl-glass-dial-list{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-ctl-glass-dial-list *{box-sizing:border-box}
+.c-ctl-glass-dial-list :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-ctl-glass-dial-list :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-ctl-glass-dial-list :where(p){text-wrap:pretty}
+.c-ctl-glass-dial-list button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-ctl-glass-dial-list img{display:block;max-width:none}
+.c-ctl-glass-dial-list :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-ctl-glass-dial-list [hidden]{display:none!important}
+.c-ctl-glass-dial-list .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ctl-glass-dial-list{color:#fff;background:oklch(from var(--accent) .38 .05 235)}
+.c-ctl-glass-dial-list .in{position:relative;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);height:45rem;overflow:hidden}
+.c-ctl-glass-dial-list .in>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72) saturate(1.15)}
+.c-ctl-glass-dial-list .wh{--row:4.6rem;--big:10.5rem;position:relative;grid-area:1/1;margin:0 clamp(12px,3cqi,34px);display:grid;grid-template-columns:1fr 1.12fr;-webkit-mask:linear-gradient(#0000,#000 26%,#000 74%,#0000);mask:linear-gradient(#0000,#000 26%,#000 74%,#0000)}
+.c-ctl-glass-dial-list .w{position:relative;touch-action:none;cursor:grab;outline:0;user-select:none;-webkit-user-select:none}.c-ctl-glass-dial-list .w:active{cursor:grabbing}
+.c-ctl-glass-dial-list .w i{position:absolute;left:0;right:0;top:50%;height:var(--row);margin-top:calc(var(--row)/-2);display:grid;place-items:center;font-style:normal;font-family:var(--font-display);font-weight:var(--display-weight);font-size:clamp(1.9rem,4.6cqi,2.9rem);letter-spacing:-.03em;font-variant-numeric:tabular-nums;will-change:transform;text-shadow:0 1px 14px oklch(from var(--accent) .25 .05 240/.5)}
+.c-ctl-glass-dial-list .lens{position:relative;grid-area:1/1;align-self:center;margin:0 clamp(12px,3cqi,34px);height:10.5rem;border-radius:5.25rem;overflow:hidden;pointer-events:none;display:grid;grid-template-columns:1fr 1.12fr;background:var(--glass);box-shadow:var(--glass-edge),0 26px 44px -18px oklch(from var(--accent) .18 .05 245/.75);-webkit-backdrop-filter:blur(18px) saturate(1.4) brightness(.96);backdrop-filter:blur(18px) saturate(1.4) brightness(.96)}
+.c-ctl-glass-dial-list .lens div{position:relative}.c-ctl-glass-dial-list .lens i{position:absolute;left:0;right:0;top:50%;height:10.5rem;margin-top:-5.25rem;display:grid;place-items:center;font-style:normal;font-family:var(--font-display);font-weight:var(--display-weight);font-size:clamp(3.05rem,15.4cqi,9.4rem);line-height:1;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap;will-change:transform}.c-ctl-glass-dial-list .lens i small{font-size:.3em;letter-spacing:-.02em;margin-left:.4em;font-weight:inherit}.c-ctl-glass-dial-list .lens i span{display:block}
+.c-ctl-glass-dial-list .lens::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(rgb(255 255 255/.34),#0000 16%,#0000 84%,rgb(255 255 255/.16))}
+.c-ctl-glass-dial-list .in:has(.w:first-child:focus-visible) .lens div:first-child,.c-ctl-glass-dial-list .in:has(.w:last-child:focus-visible) .lens div:last-child{outline:3px solid #fff;outline-offset:-9px;border-radius:5rem}
+.c-ctl-glass-dial-list .f{position:relative;grid-area:2/1;margin:14px clamp(20px,4.4cqi,50px) clamp(20px,3.6cqi,38px);min-height:4.4rem;display:grid;align-content:end;justify-items:center;text-align:center;text-shadow:0 1px 14px oklch(from var(--accent) .2 .05 240/.7)}.c-ctl-glass-dial-list .f h2{font-size:clamp(1.5rem,3.4cqi,2.2rem);line-height:1.1;text-wrap:balance}.c-ctl-glass-dial-list .f p{font-weight:600;margin-top:4px}
+</style>
+<section class="c-ctl-glass-dial-list" aria-labelledby="ctl-glass-dial-list-h"><div class="in"><img src="pictures/sky-1.webp" alt=""><div class="wh"><div class="w" role="slider" tabindex="0" aria-label="Hours of sleep" aria-orientation="vertical"></div><div class="w" role="slider" tabindex="0" aria-label="Wake at" aria-orientation="vertical"></div></div><div class="lens" aria-hidden="true"><div></div><div></div></div><div class="f"><h2 id="ctl-glass-dial-list-h"></h2><p></p></div></div></section>
+<script type="module" async>
+const STEP = 10, LOW = 240, HIGH = 660, ROWS = 6, two = (n) => String(n).padStart(2, '0');
+for (const s of document.querySelectorAll('.c-ctl-glass-dial-list')) {
+  const W = [...s.querySelectorAll('.w')], G = [...s.querySelectorAll('.lens div')], h = s.querySelector('h2'), p = s.querySelector('.f p'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let pos = 480 / STEP, v = 0, aim = null, raf = 0, last = 0, rest = -1;
+  const down = () => { const [a, b] = s.dataset.now ? s.dataset.now.split(':').map(Number) : [new Date().getHours(), new Date().getMinutes()]; return a * 60 + b; }, wake = (m) => { const t = (down() + m) % 1440; return `${t / 60 | 0}:${two(t % 60)}`; }, len = (m) => m % 60 ? `${m / 60 | 0}:${two(m % 60)}` : `${m / 60}`, SAY = [len, wake];
+  const N = ROWS * 2 + 1, S = W.map((w) => { w.innerHTML = '<i></i>'.repeat(N); return [...w.children]; }), B = G.map((g) => { g.innerHTML = '<i><span></span></i>'.repeat(3); return [...g.children]; }), rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
+  /* Few rows, used again and again: each shows the step nearest to its place. */
+  const draw = () => { const c = Math.round(pos), d = pos - c, R = rem(), H = W[0].clientHeight / 2 - 1.4 * R; S.forEach((L, k) => L.forEach((e, i) => { const j = i - ROWS, n = (c + j) * STEP, y = (j - d) * 4.6 * R; e.style.transform = `translateY(${y + Math.sign(y) * Math.min(1, Math.abs(y) / (4.6 * R)) * 3.1 * R}px)`; e.style.opacity = n < LOW || n > HIGH || Math.abs(y) + 3.1 * R > H ? 0 : Math.max(0, Math.min(1, Math.abs(y) / (4 * R) - .1)); const t = SAY[k](n); if (e.textContent !== t) e.textContent = t; })); B.forEach((L, k) => L.forEach((e, i) => { const n = (c + i - 1) * STEP; e.style.transform = `translateY(${(i - 1 - d) * 10.5 * R}px)`; e.style.visibility = n < LOW || n > HIGH ? 'hidden' : ''; const t = `${SAY[k](n)}${k ? '' : '<small>hours</small>'}`; if (e.t !== t) { e.t = t; e.firstChild.innerHTML = t; } }));
+    const m = Math.max(LOW, Math.min(HIGH, c * STEP)); W[0].ariaValueText = `${m / 60 | 0} hours ${m % 60 ? `${m % 60} minutes` : ''}`.trim(); W[1].ariaValueText = wake(m); W.forEach((w) => { w.ariaValueMin = LOW; w.ariaValueMax = HIGH; w.ariaValueNow = m; }); if (c !== rest) { rest = c; h.textContent = m < 330 ? 'Enough for one night, not for two.' : m < 420 ? 'You will feel it after lunch.' : m <= 540 ? 'That is a proper night.' : 'Somebody has the day off.'; p.textContent = `If you are asleep at ${wake(0)}`; } };
+  const A = LOW / STEP, Z = HIGH / STEP, hold = (x) => Math.max(A, Math.min(Z, x)), stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  /* Where a flick would run out is worked out first; then it is drawn there, so it always lands on a step. */
+  const go = (x) => { aim = hold(Math.round(x)); if (calm.matches) { pos = aim; v = 0; stop(); draw(); return; } if (raf) return; last = performance.now(); const f = (n) => { let dt = Math.min(.2, (n - last) / 1000); last = n; const far = Math.abs(aim - pos) > 3; while (dt > 0) { const q = Math.min(.004, dt); v += ((aim - pos) * (far ? 60 : 150) - v * (far ? 15 : 21)) * q; pos += v * q; dt -= q; } if (Math.abs(aim - pos) < .002 && Math.abs(v) < .02) { pos = aim; v = 0; raf = 0; } else raf = requestAnimationFrame(f); draw(); }; raf = requestAnimationFrame(f); };
+  W.forEach((w) => { let g = null; w.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); w.focus({ preventScroll: true }); w.setPointerCapture(e.pointerId); stop(); v = 0; g = { y: e.clientY, p: pos, n: performance.now(), q: e.clientY, v: 0, y0: e.clientY }; });
+    w.addEventListener('pointermove', (e) => { if (!g) return; const R = 6.6 * rem(), n = performance.now(); if (n > g.n) g.v = g.v * .4 + (g.q - e.clientY) / R / (n - g.n) * 600; g.n = n; g.q = e.clientY; const x = g.p + (g.y - e.clientY) / R, k = hold(x); pos = k + (x - k) * .3; draw(); }); const up = (e) => { if (!g) return; const tap = Math.abs(e.clientY - g.y0) < 5, sp = performance.now() - g.n > 80 ? 0 : g.v, b = w.getBoundingClientRect(), y = (e.clientY - b.top - b.height / 2) / rem(); g = null; if (tap && Math.abs(y) > 5.25) { go(pos + Math.sign(y) * Math.max(1, Math.round((Math.abs(y) - 3.1) / 4.6))); return; } v = sp; go(pos + sp * .32); }; w.addEventListener('pointerup', up); w.addEventListener('pointercancel', up);
+    w.addEventListener('wheel', (e) => { e.preventDefault(); go((aim ?? pos) + Math.sign(e.deltaY)); }, { passive: false }); w.addEventListener('keydown', (e) => { const b = aim ?? pos, x = { ArrowDown: b + 1, ArrowRight: b + 1, ArrowUp: b - 1, ArrowLeft: b - 1, PageDown: b + 6, PageUp: b - 6, Home: A, End: Z }[e.key]; if (x === undefined) return; e.preventDefault(); go(x); }); });
+  aim = pos; draw(); { const o = new ResizeObserver(draw); o.observe(s); o.observe(W[0]); } setInterval(() => { if (s.isConnected && !raf) { rest = -1; draw(); } }, 15000);
+}
+</script>

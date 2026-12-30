@@ -1,0 +1,75 @@
+<!--
+id: float-drawer
+title: A drawer from the side
+use: a basket, a filter or a list you glance at while the page waits behind
+not: a whole task with steps; give it a page
+motion: slides in on a spring, 450ms, while the page steps back; drag it away and it keeps the speed of your hand
+keys: Tab stays inside, Escape or Close shuts it and goes back to the button
+picture: your own, behind the shop window
+-->
+<style>
+.c-float-drawer{container-type:inline-size}
+.c-float-drawer .page{position:relative;isolation:isolate;overflow:clip;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-4);min-height:clamp(38rem,66.8cqi,62rem);box-sizing:border-box;padding:clamp(16px,4cqi,56px);border-radius:var(--r-l);corner-shape:var(--corner);background:rgb(14 8 4);color:#fff;transition:scale .45s var(--spring),filter .3s}
+.c-float-drawer .page.back{scale:.95;filter:brightness(.7)}
+.c-float-drawer .page>img{position:absolute;left:4%;bottom:0;z-index:-2;width:128%;height:112%;max-width:none;object-fit:cover}
+.c-float-drawer .page::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(14 8 4) 4.5%,rgb(14 8 4/.62) 34%,#0000 58%),linear-gradient(#0000 60%,rgb(14 8 4/.7))}
+.c-float-drawer header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+.c-float-drawer h2{margin:0;font:var(--display-weight) clamp(3rem,9.4cqi,9rem)/.94 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-float-drawer button{font:600 1rem var(--font-body);min-height:46px;border:0;cursor:pointer;border-radius:min(var(--radius-control),99px);transition:scale .35s var(--spring)}.c-float-drawer button:active{scale:.94}
+.c-float-drawer button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.c-float-drawer .page button:focus-visible{outline-color:#fff}
+@container (max-width:44rem){.c-float-drawer .page>img{left:-22%;width:150%;height:78%}.c-float-drawer .page::before{background:linear-gradient(rgb(14 8 4) 22.5%,rgb(14 8 4/.4) 38%,#0000 50%,rgb(14 8 4/.86))}.c-float-drawer header{flex-wrap:nowrap}}
+.c-float-drawer .glassy{display:flex;align-items:center;gap:.6rem;min-height:52px;padding:0 1.3rem;font-size:1.0625rem;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:#fff}
+.c-float-drawer .glassy b{display:grid;place-items:center;min-width:28px;height:28px;border-radius:14px;background:#fff;color:#000;font-size:1rem;font-variant-numeric:tabular-nums}
+.c-float-drawer .menu{display:flex;flex-wrap:wrap;gap:10px}
+.c-float-drawer dialog{position:fixed;inset:8px 8px 8px auto;box-sizing:border-box;display:none;flex-direction:column;margin:0;width:min(26rem,calc(100vw - 16px));max-width:none;height:calc(100dvh - 16px);max-height:none;padding:0;border:0;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--frost-edge);translate:calc(100% + 16px) 0;transition:translate .45s var(--spring),overlay .45s allow-discrete,display .45s allow-discrete;touch-action:pan-y}
+.c-float-drawer dialog[open]{display:flex;translate:var(--drag,0px) 0}@starting-style{.c-float-drawer dialog[open]{translate:calc(100% + 16px) 0}}
+.c-float-drawer dialog.held{transition:none;user-select:none}
+.c-float-drawer dialog::backdrop{background:rgb(0 0 0/.24);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.c-float-drawer .top{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 8px 26px;cursor:grab;touch-action:none}
+.c-float-drawer h3{margin:0;font:var(--display-weight) var(--text-4)/1.1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-float-drawer .x{width:46px;background:var(--well);color:var(--ink);font-size:1.3rem}
+.c-float-drawer ul{flex:1;min-height:0;overflow:auto;margin:0;padding:8px 20px;list-style:none}
+.c-float-drawer li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.c-float-drawer li img[src*=loaf]{object-fit:contain}.c-float-drawer li img{width:64px;height:64px;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner)}.c-float-drawer li b{display:block;line-height:1.25}.c-float-drawer li small{color:var(--muted)}
+.c-float-drawer .step{display:flex;align-items:center;gap:2px;padding:3px;border-radius:99px;background:var(--well);box-shadow:var(--well-edge)}.c-float-drawer .step button{width:44px;min-height:44px;padding:0;background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);font-size:1.2rem}.c-float-drawer .step span{min-width:1.8ch;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.c-float-drawer .empty{color:var(--muted);padding:24px 0;border:0;display:block}
+.c-float-drawer .sum{padding:18px 26px 26px}.c-float-drawer .sum p{display:flex;justify-content:space-between;margin:0 0 14px;font:600 var(--text-3) var(--font-body);font-variant-numeric:tabular-nums}
+.c-float-drawer .go{width:100%;min-height:54px;background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}.c-float-drawer .go:disabled{opacity:.5;cursor:default}
+.c-float-drawer output{display:block;margin-top:10px;color:var(--muted);text-align:center;min-height:1.4em}
+@media (prefers-reduced-motion:reduce){.c-float-drawer .page,.c-float-drawer dialog,.c-float-drawer button{transition:none}.c-float-drawer .page.back{scale:1}}
+</style>
+<div class="c-float-drawer">
+  <div class="page"><img src="pictures/food-1.webp" alt="A flat white on a wooden counter">
+    <header><h2>Order<br>ahead,<br>skip the<br>queue</h2><button type="button" class="glassy open" aria-haspopup="dialog">Basket <b>1</b></button></header>
+    <div class="menu"><button type="button" class="glassy" data-add="0">Add a flat white</button><button type="button" class="glassy" data-add="1">Add a sourdough</button><button type="button" class="glassy" data-add="2">Add an avocado roll</button></div>
+  </div>
+  <dialog aria-labelledby="float-drawer-h">
+    <div class="top"><h3 id="float-drawer-h">Your basket</h3><button type="button" class="x" aria-label="Close the basket">×</button></div>
+    <ul></ul>
+    <div class="sum"><p>Total <span></span></p><button type="button" class="go">Order for 08:30</button><output></output></div>
+  </dialog>
+</div>
+<script type="module" async>
+// name, price in cents, picture
+const ITEMS = [['Flat white', 340, 'pictures/food-1.webp'], ['Sourdough loaf', 520, 'pictures/loaf.webp'], ['Avocado roll', 610, 'pictures/food-3.webp']];
+for (const r of document.querySelectorAll('.c-float-drawer')) {
+  const $ = (s) => r.querySelector(s), d = $('dialog'), page = $('.page'), ul = $('ul'), n = [1, 0, 0];
+  const money = (c) => (c / 100).toLocaleString(document.documentElement.lang || undefined, { style: 'currency', currency: 'EUR' });
+  const draw = () => {
+    ul.innerHTML = n.map((q, i) => q ? `<li><img src="${ITEMS[i][2]}" alt=""><span><b>${ITEMS[i][0]}</b><small>${money(ITEMS[i][1] * q)}</small></span><span class="step" role="group" aria-label="${ITEMS[i][0]}"><button type="button" data-i="${i}" data-by="-1" aria-label="One less ${ITEMS[i][0]}">−</button><span>${q}</span><button type="button" data-i="${i}" data-by="1" aria-label="One more ${ITEMS[i][0]}">+</button></span></li>` : '').join('') || '<li class="empty">Nothing in it yet.</li>';
+    $('.sum span').textContent = money(n.reduce((s, q, i) => s + q * ITEMS[i][1], 0)); const all = n.reduce((a, b) => a + b); $('.open b').textContent = all; $('.open').setAttribute('aria-label', `Basket, ${all} thing${all === 1 ? '' : 's'}`); $('.go').disabled = !all;
+  };
+  const open = () => { $('output').textContent = ''; d.showModal(); page.classList.add('back'); $('.x').focus({ preventScroll: true }); };
+  $('.open').onclick = open; $('.x').onclick = () => d.close(); d.addEventListener('close', () => { page.classList.remove('back'); d.style.removeProperty('--drag'); });
+  $('.menu').onclick = (e) => { const b = e.target.closest('[data-add]'); if (b) { n[b.dataset.add]++; draw(); open(); } };
+  ul.onclick = (e) => { const b = e.target.closest('[data-by]'); if (!b) return; const i = +b.dataset.i; n[i] = Math.max(0, n[i] + +b.dataset.by); draw(); (ul.querySelector(`[data-i="${i}"][data-by="${b.dataset.by}"]`) || $('.x')).focus(); };
+  $('.go').onclick = () => { $('output').textContent = 'A sample shop: nothing was sent or charged.'; };
+  d.addEventListener('click', (e) => { if (e.target === d && e.detail) { const q = d.getBoundingClientRect(); if (e.clientX < q.left) d.close(); } });
+  // Pull it sideways to put it away. A small wobble while scrolling the list is not a pull.
+  let from = null, seen = [];
+  d.addEventListener('pointerdown', (e) => { if (e.target.closest('button') || e.button) return; from = [e.clientX, e.clientY, false]; seen = [[e.timeStamp, e.clientX]]; });
+  d.addEventListener('pointermove', (e) => { if (!from) return; const dx = e.clientX - from[0]; if (!from[2]) { if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - from[1])) return; from[2] = true; d.setPointerCapture(e.pointerId); d.classList.add('held'); } seen.push([e.timeStamp, e.clientX]); if (seen.length > 30) seen.shift(); d.style.setProperty('--drag', `${dx > 0 ? dx : dx / 8}px`); });
+  const end = (e) => { if (!from) return; const [x0, , held] = from; from = null; if (!held) return; const dx = e.clientX - x0, was = seen.findLast((s) => e.timeStamp - s[0] >= 80) || seen[0], v = (e.clientX - was[1]) / Math.max(16, Math.min(96, e.timeStamp - was[0])); d.classList.remove('held'); if (dx > d.offsetWidth * 0.4 || (v > 0.4 && dx > 24)) d.close(); else d.style.removeProperty('--drag'); };
+  d.addEventListener('pointerup', end); d.addEventListener('pointercancel', end);
+  draw();
+}
+</script>

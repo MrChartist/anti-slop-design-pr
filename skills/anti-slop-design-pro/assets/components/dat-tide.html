@@ -1,0 +1,72 @@
+<!--
+id: dat-tide
+title: The day’s tide as real water
+use: one level that rises and falls through a day, with a height that matters: a tide, a river, a tank
+not: several places at once, or a level that hardly moves
+motion: the water goes up and down with the hour you choose and carries its number with it; small waves run all the time
+keys: the hour is a slider: arrows ten minutes, Page Up and Page Down two hours, Home and End the ends of the day
+picture: sea water from just under its surface; it hangs from the water line
+-->
+<style>
+.c-dat-tide{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);font-weight:500;line-height:1.4}
+.c-dat-tide *{box-sizing:border-box}.c-dat-tide [hidden]{display:none!important}.c-dat-tide :is(h2,p){margin:0}
+.c-dat-tide button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.c-dat-tide :focus-visible{outline:3px solid var(--fo,#fff);outline-offset:3px}
+.c-dat-tide .in{--p:clamp(20px,4cqi,72px);--fo:currentColor;position:relative;isolation:isolate;height:max(40rem,62cqi);color:oklch(from var(--accent) .24 .04 235);background:linear-gradient(oklch(from var(--accent) .9 .03 228) 34%,oklch(from var(--accent) .3 .09 245) 60%)}
+/* The photograph hangs from the water line and goes up and down with it; the air is painted over it down to the waves. */
+.c-dat-tide .sea{position:absolute;z-index:-2;inset:0 0 auto;width:100%;height:auto;min-height:100%;object-fit:cover;object-position:50% 0;will-change:transform}
+.c-dat-tide .in::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#0000 55%,oklch(from var(--accent) .24 .08 250/.78))}
+.c-dat-tide .air{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}.c-dat-tide .air path{fill:none}.c-dat-tide .air .a{fill:url(#dat-tide-a)}
+.c-dat-tide .air .e{stroke:#fff;stroke-width:2.5}.c-dat-tide .air .g{stroke:rgb(255 255 255/.24);stroke-width:13}
+.c-dat-tide .say{position:absolute;left:var(--p);right:var(--p);top:clamp(24px,3.8cqi,64px);padding-right:8rem}
+.c-dat-tide h2{font:var(--display-weight) clamp(2.2rem,6.4cqi,6.5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-dat-tide .say p{margin-top:14px;max-width:34em;font-size:clamp(1.0625rem,1.6cqi,1.5rem);text-wrap:pretty}
+.c-dat-tide .as{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px 0 16px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1rem;line-height:1.15;color:var(--ink);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring)}.c-dat-tide .as:active{scale:.96}.c-dat-tide .as svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.c-dat-tide .in>.as{position:absolute;right:var(--p);top:clamp(24px,3.8cqi,64px)}
+.c-dat-tide .m{position:absolute;left:calc(var(--p) - .04em);top:0;color:#fff;font:var(--display-weight) clamp(5.5rem,17cqi,17rem)/.9 var(--font-display);letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;will-change:transform}.c-dat-tide .m small{margin-left:.12em;font-size:.36em;letter-spacing:-.02em}
+/* the height that matters */
+.c-dat-tide .need{position:absolute;right:var(--p);translate:0 -50%;padding:7px 14px 8px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1rem;line-height:1.2;color:#fff;background:oklch(from var(--accent) .27 .06 245/.86);pointer-events:none}
+.c-dat-tide .need::before{content:"";position:absolute;right:100%;top:calc(50% - 1px);width:clamp(28px,9cqi,130px);height:2px;background:linear-gradient(90deg,#0000,oklch(from var(--accent) .27 .06 245/.86))}
+.c-dat-tide .day{position:absolute;left:var(--p);right:var(--p);bottom:clamp(20px,2.6cqi,44px);height:70px;color:#fff}
+.c-dat-tide .bar{position:absolute;inset:16px 0 auto;height:12px;border-radius:9px;background:rgb(255 255 255/.26);overflow:hidden}.c-dat-tide .bar i{position:absolute;inset-block:0;background:#fff}
+.c-dat-tide .day span{position:absolute;top:46px;translate:-50%;font-size:1rem;font-variant-numeric:tabular-nums}.c-dat-tide .day span:first-of-type{translate:0}.c-dat-tide .day span:last-of-type{translate:-100%}
+.c-dat-tide input{position:absolute;z-index:2;inset:0 -18px auto;width:calc(100% + 36px);height:44px;margin:0;appearance:none;background:none;cursor:grab;touch-action:pan-y;border-radius:22px}.c-dat-tide input:active{cursor:grabbing}
+.c-dat-tide input::-webkit-slider-thumb{appearance:none;width:36px;height:36px;border:0;border-radius:50%;background:linear-gradient(#fff,#e9edf0);box-shadow:0 0 0 .5px rgb(0 0 0/.2),0 0 0 5px oklch(from var(--accent) .3 .08 245/.5),0 6px 14px rgb(0 0 0/.4)}
+.c-dat-tide input::-moz-range-thumb{width:36px;height:36px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 5px oklch(from var(--accent) .3 .08 245/.5),0 6px 14px rgb(0 0 0/.4)}
+.c-dat-tide .tb{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;padding:clamp(18px,3cqi,34px);background:var(--surface);color:var(--ink);--fo:var(--ink)}
+.c-dat-tide .tb header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;font-weight:600;font-size:1.125rem;line-height:1.25}.c-dat-tide .tb header .as{position:static;margin:0;color:inherit;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 18px;background:var(--soft);box-shadow:var(--soft-edge)}
+.c-dat-tide .tb div{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}.c-dat-tide .tb table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9375rem}
+.c-dat-tide .tb :is(th,td){height:38px;padding:0 10px;text-align:right;border-bottom:1px solid color-mix(in srgb,var(--ink) 13%,#0000)}.c-dat-tide .tb :is(th,td):first-child{text-align:left;padding-left:2px}.c-dat-tide .tb thead th{position:sticky;top:0;background:var(--surface);color:var(--muted);font-weight:600}.c-dat-tide .tb tbody th{font-weight:600}
+@container (max-width:40rem){.c-dat-tide .in{height:42rem}.c-dat-tide .say{padding:0}.c-dat-tide .in>.as{top:auto;bottom:18px}.c-dat-tide .day{bottom:80px}.c-dat-tide .say p{margin-top:10px}}
+@container (max-width:22rem){.c-dat-tide .day span:nth-of-type(even){display:none}}
+@media (forced-colors:active){.c-dat-tide .bar,.c-dat-tide .bar i,.c-dat-tide input::-webkit-slider-thumb{forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-dat-tide *,.c-dat-tide ::before,.c-dat-tide ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-dat-tide" aria-labelledby="dat-tide-h"><div class="in">
+  <img class="sea" src="pictures/water-under.webp" alt=""><svg class="air" aria-hidden="true"><defs><linearGradient id="dat-tide-a" x2="0" y2="1"><stop style="stop-color:oklch(from var(--accent) .97 .012 230)"/><stop offset=".6" style="stop-color:oklch(from var(--accent) .88 .035 225)"/></linearGradient></defs><path class="g"/><path class="a"/><path class="e"/></svg>
+  <div class="say"><h2 id="dat-tide-h" role="status"></h2><p></p></div>
+  <div class="need"></div><div class="m" aria-hidden="true"></div>
+  <button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg>Table</button>
+  <div class="day"><div class="bar"></div><input type="range" min="0" max="1440" step="10" aria-label="Hour of the day"><span>0:00</span><span style="left:25%">6:00</span><span style="left:50%">12:00</span><span style="left:75%">18:00</span><span style="left:100%">24:00</span></div>
+</div><div class="tb" hidden></div></section>
+<script type="module" async>
+const sheet = (s, get) => { const b = s.querySelector('.as'), t = s.querySelector('.tb'), i = s.querySelector('.in'), shut = () => { t.hidden = true; i.inert = false; b.focus(); }; t.onkeydown = (e) => e.key === 'Escape' && shut();
+  b.onclick = () => { const [cap, head, rows] = get(); t.innerHTML = `<header>${cap}<button class="as" type="button">Back</button></header><div tabindex="0" role="region" aria-label="${cap}"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, n) => n ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`; t.hidden = false; i.inert = true; t.querySelector('button').onclick = shut; t.querySelector('button').focus(); }; };
+// Sample tide for a small harbour: minutes from midnight, metres. Between two turns the water follows half a cosine, as it does.
+const TURN = [[-68, 5], [308, .9], [680, 5.1], [1052, 1.2], [1426, 4.9], [1800, 1]], NOW = 850, NEED = 2.1;
+const at = (m) => { const i = TURN.findIndex((t) => t[0] > m), [a, x] = TURN[i - 1], [b, y] = TURN[i]; return (x + y) / 2 + (x - y) / 2 * Math.cos((m - a) / (b - a) * Math.PI); }, hm = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+const swap = []; for (let m = 1; m <= 1440; m++) if (at(m) >= NEED !== at(m - 1) >= NEED) swap.push(m);
+for (const s of document.querySelectorAll('.c-dat-tide')) {
+  const $ = (q) => s.querySelector(q), box = $('.in'), pick = $('input'), num = $('.m'), sea = $('.sea'), air = ['.g', '.a', '.e'].map($), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let W = 0, H = 0, hi = 0, lo = 0, want = at(NOW), h = want, seen = false, run = 0, old = 0;
+  const y = (v) => lo - (v - .9) / 4.2 * (lo - hi), edges = [0, ...swap, 1440]; $('.bar').innerHTML = edges.slice(0, -1).map((a, i) => at((a + edges[i + 1]) / 2) >= NEED ? `<i style="left:${a / 14.4}%;width:${(edges[i + 1] - a) / 14.4}%"></i>` : '').join('');
+  // The water has the room between the words above and its own number and the hours below.
+  const build = () => { W = box.clientWidth; H = box.clientHeight; if (!W) return; hi = $('.say').offsetTop + $('.say').offsetHeight + 34; lo = Math.max(hi + 40, $('.day').offsetTop - num.offsetHeight - 40); $('.air').setAttribute('viewBox', `0 0 ${W} ${H}`); $('.need').style.top = `${y(NEED)}px`; draw(0); };
+  const draw = (t) => { const l = y(h); let d = ''; for (let x = 0; x <= W + 12; x += 12) d += `${x ? 'L' : 'M'}${x} ${(l + Math.sin(x / 83 + t * 1.1) * 3 + Math.sin(x / 37 - t * 1.6) * 1.6).toFixed(1)}`; air[0].setAttribute('d', d); air[2].setAttribute('d', d); air[1].setAttribute('d', `${d}V0H0z`); sea.style.transform = `translateY(${(l - sea.offsetHeight * .09).toFixed(1)}px)`; num.style.transform = `translateY(${(l + 26).toFixed(1)}px)`; num.firstChild.data = h.toFixed(1); };
+  const tick = (t) => { t /= 1000; let dt = Math.min(.2, t - old); old = t; for (; dt > 0; dt -= .01) h += (want - h) * .06; draw(t); run = seen ? requestAnimationFrame(tick) : 0; };
+  const show = () => { const m = +pick.value, v = at(m), up = v >= NEED, next = swap.find((x) => x > m); want = v; if (calm) { h = v; if (W) draw(0); }
+    $('h2').textContent = up ? next ? `Afloat until ${hm(next)}` : 'Afloat until after midnight' : `On the mud until ${hm(next)}`;
+    const turn = TURN.find((t) => t[0] > m), down = turn[1] < v; $('.say p').textContent = `${m === NOW ? `Now, ${hm(m)},` : `At ${hm(m)}`} the water is ${down ? 'falling' : 'rising'}. ${down ? 'Low' : 'High'}, ${turn[1].toFixed(1)}\u00a0m, ${turn[0] > 1440 ? 'after midnight' : `at ${hm(turn[0])}`}.`; pick.setAttribute('aria-valuetext', `${hm(m)}, ${v.toFixed(1)} metres, ${up ? 'afloat' : 'on the mud'}`); };
+  num.innerHTML = '0.0<small>m</small>'; $('.need').textContent = `She floats at ${NEED} m`; pick.value = NOW; pick.oninput = show; show(); h = want; new ResizeObserver(build).observe(box); document.fonts?.ready.then(build);
+  if (!calm) new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !run) { old = performance.now() / 1000; run = requestAnimationFrame(tick); } }).observe(s);
+  sheet(s, () => ['Water today, sample tide', ['Hour', 'Metres', 'The boat'], [...Array.from({ length: 25 }, (_, i) => i * 60), ...TURN.slice(1, 5).map((t) => t[0])].sort((a, b) => a - b).map((m) => { const t = TURN.find((x) => x[0] === m); return [hm(m) + (t ? t[1] > 3 ? ', high' : ', low' : ''), at(m).toFixed(1), at(m) >= NEED ? 'afloat' : 'on the mud']; })]);
+}
+</script>

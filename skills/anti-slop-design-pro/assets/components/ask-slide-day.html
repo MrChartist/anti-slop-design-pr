@@ -1,0 +1,63 @@
+<!--
+id: ask-slide-day
+title: One long day on the water that you slide to the hour you want
+use: a visit, a boat, a table with a view: the hour changes what people get, and they can see how
+not: when only two or three times are free; show those as buttons
+motion: the day follows the finger one to one, runs on with its speed and settles on the half hour; past midnight the next day begins
+keys: the day is a slider: arrows half an hour, Page Up and Page Down a whole day, Home the first morning
+picture: your own place at dawn, noon, dusk and night; here they are four different waters
+-->
+<style>
+.c-ask-slide-day{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;width:100%;aspect-ratio:3/2;max-height:60rem;min-height:42rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-ask-slide-day .day{position:absolute;inset:0;isolation:isolate;overflow:hidden;cursor:grab;touch-action:pan-y;outline:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}.c-ask-slide-day .day:active{cursor:grabbing}
+.c-ask-slide-day .day img{position:absolute;top:0;left:0;height:100%;object-fit:cover;pointer-events:none;-webkit-mask:linear-gradient(90deg,#0000,#000 var(--m,30%));mask:linear-gradient(90deg,#0000,#000 var(--m,30%));will-change:transform}
+.c-ask-slide-day .day::after{content:"";position:absolute;inset:0;z-index:9;background:linear-gradient(rgb(0 0 0/.12),#0000 26%,rgb(0 0 0/.1) 48%,rgb(0 0 0/.66))}
+.c-ask-slide-day .day:focus-visible::before{content:"";position:absolute;z-index:10;inset:12px;border:3px solid #fff;border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner)}
+.c-ask-slide-day .on{position:absolute;inset:auto 0 0;display:grid;justify-items:center;padding:0 16px clamp(18px,3.6cqi,48px);pointer-events:none;text-align:center}
+.c-ask-slide-day h2{margin:0;font:600 clamp(1.25rem,2.8cqi,2.125rem)/1.2 var(--font-display);letter-spacing:-.03em;text-shadow:0 1px 24px rgb(0 0 0/.6)}
+.c-ask-slide-day output{display:block;font:500 clamp(7rem,24cqi,15rem)/.86 var(--font-display);letter-spacing:-.065em;font-variant-numeric:lining-nums tabular-nums;text-shadow:0 6px 60px rgb(0 0 0/.3);margin:.05em 0 .1em}
+/* The needle never moves; the half hours run past under it. */
+.c-ask-slide-day .rule{position:relative;width:100%;height:30px;margin-bottom:18px;-webkit-mask:linear-gradient(90deg,#0000,#000 30%,#000 70%,#0000);mask:linear-gradient(90deg,#0000,#000 30%,#000 70%,#0000);background:repeating-linear-gradient(90deg,rgb(255 255 255/.95) 0 1.5px,#0000 1.5px var(--h)) calc(50% + var(--at) - .75px + var(--h)*200) 100%/calc(var(--h)*400) 18px repeat-x,repeating-linear-gradient(90deg,rgb(255 255 255/.55) 0 1.5px,#0000 1.5px calc(var(--h)/2)) calc(50% + var(--at) - .75px + var(--h)*200) 100%/calc(var(--h)*400) 9px repeat-x}
+.c-ask-slide-day .rule::after{content:"";position:absolute;left:50%;bottom:0;width:4px;height:30px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 12px rgb(0 0 0/.5)}
+.c-ask-slide-day .bar{display:flex;align-items:center;gap:6px;padding:8px;border-radius:99px;pointer-events:auto;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+.c-ask-slide-day button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 20px;border:0;border-radius:99px;background:none;color:#fff;font:600 1.0625rem/1.15 var(--font-body);letter-spacing:-.01em;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring),background .2s,opacity .2s}.c-ask-slide-day button:active{scale:.95}.c-ask-slide-day button:disabled{opacity:.35;cursor:default}
+.c-ask-slide-day .go{min-width:18.5rem;padding:0 28px;background:linear-gradient(#fff,rgb(255 255 255/.9));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 10px 24px -8px rgb(0 0 0/.6)}
+.c-ask-slide-day button:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-ask-slide-day svg{width:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.c-ask-slide-day .step:not(:disabled):hover{background:rgb(255 255 255/.16)}}
+.c-ask-slide-day.kept .day{cursor:default}.c-ask-slide-day.kept .step{display:none}
+@container (max-width:40rem){.c-ask-slide-day output{font-size:33cqi}.c-ask-slide-day .on{padding:0 12px 14px}.c-ask-slide-day .bar{align-self:stretch;width:100%;display:grid;grid-template-columns:1fr 1fr;border-radius:36px}.c-ask-slide-day .go{grid-column:1/-1;grid-row:1;min-width:0}.c-ask-slide-day .step{min-height:46px}.c-ask-slide-day.kept .bar{display:block}.c-ask-slide-day.kept .go{width:100%}}
+@media (prefers-reduced-motion:reduce){.c-ask-slide-day button{transition:none}}
+</style>
+<section class="c-ask-slide-day" aria-label="Two hours in a rowing boat">
+  <div class="day" role="slider" tabindex="0" aria-label="When the boat goes"></div>
+  <div class="on"><h2></h2><output aria-hidden="true"></output><div class="rule" aria-hidden="true"></div>
+    <div class="bar"><button class="step" type="button" data-d="-1"></button><button class="go" type="button"></button><button class="step" type="button" data-d="1"></button></div></div>
+  <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
+</section>
+<script type="module" async>
+// Six hours each, in the order of the day; the first is at its best at half past six.
+const LIGHTS = [['pictures/sea-3.webp', '78% 50%'], ['pictures/peak.webp', '50% 60%'], ['pictures/place-7.webp', '50% 50%'], ['pictures/place-26.webp', '50% 50%']], DAY = 1440, DAYS = 7;
+const two = (n) => String(n).padStart(2, '0'), time = (m) => `${Math.floor(m / 60)}:${two(m % 60)}`, mod = (a, n) => ((a % n) + n) % n;
+const mood = (m) => (m < 270 || m >= 1290 ? 'Lanterns on board, and a blanket each' : m < 540 ? 'Mist on the water, nobody about' : m < 960 ? 'Clear to the bottom, warm enough to swim' : m < 1140 ? 'The sun is low and so is the wind' : 'Everything goes violet, then very quiet'), price = (m) => (m < 270 || m >= 1290 ? 32 : m < 540 ? 18 : 24);
+for (const s of document.querySelectorAll('.c-ask-slide-day')) {
+  const $ = (q) => s.querySelector(q), day = $('.day'), steps = [...s.querySelectorAll('.step')], go = $('.go'), calm = matchMedia('(prefers-reduced-motion:reduce)'), t = new Date(), date = (d) => new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1 + d), name = (d) => new Intl.DateTimeFormat('en-GB', { weekday: 'long' }).format(date(d)), short = (d) => new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric' }).format(date(d));
+  /* x is minutes since the first midnight; to is where it is going. */
+  let x = 19 * 60 + 30, v = 0, to = x, held = null, raf = 0, last = 0, W = 0, seg = 0, kept = false, told = '', wait; const MAX = DAY * DAYS - 30;
+  day.innerHTML = LIGHTS.map(([p, at]) => `<img src="${p}" alt="" style="object-position:${at}">`).join(''); const pics = [...day.children]; day.ariaValueMin = 0; day.ariaValueMax = MAX;
+  const paint = () => {
+    const px = seg / 360, whole = seg * 4; pics.map((e, i) => [e, mod(((i * 360 + 390) - mod(x, DAY)) * px + whole / 2, whole) - whole / 2]).sort((a, b) => a[1] - b[1]).forEach(([e, c], z) => { e.style.zIndex = z; e.style.transform = `translate3d(${(W / 2 + c - seg / 2 - seg * .3).toFixed(1)}px,0,0)`; });
+    s.style.setProperty('--at', `${-(x % 60) / 60 * seg / 6}px`); const m = Math.max(0, Math.min(MAX, Math.round(x / 30) * 30)), d = Math.floor(m / DAY), h = m % DAY, key = `${m}${kept}`; if (key === told) return; told = key;
+    $('output').textContent = time(h); $('h2').textContent = kept ? `Down at the boats by ${time(mod(h - 10, DAY))}. Not coming? Give it back.` : mood(h); day.ariaValueNow = m; day.ariaValueText = `${name(d)} ${time(h)}, €${price(h)}. ${mood(h)}`; go.textContent = kept ? `Give ${name(d)} ${time(h)} back` : `Keep ${name(d)} ${time(h)}, €${price(h)}`;
+    steps.forEach((b, i) => { const n = d + (i ? 1 : -1), off = n < 0 || n >= DAYS; b.disabled = off; b.innerHTML = i ? `${off ? 'The end' : short(n)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>${off ? 'Today is full' : short(n)}`; });
+  };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; for (; dt > 0; dt -= .004) { const [k, c] = held ? [1400, 74] : [46, 13]; v += ((to - x) * k - v * c) * .004; x += v * .004; } if (Math.abs(to - x) < .15 && Math.abs(v) < 2) { x = to; v = 0; } paint(); raf = x === to || !s.isConnected ? 0 : requestAnimationFrame(tick); };
+  const run = () => { if (calm.matches) { x = to; v = 0; paint(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }, set = (m) => { if (kept) return; to = Math.max(0, Math.min(MAX, Math.round(m / 30) * 30)); run(); };
+  day.addEventListener('pointerdown', (e) => { if (e.button || kept) return; e.preventDefault(); day.focus({ preventScroll: true, focusVisible: false }); day.setPointerCapture(e.pointerId); held = [e.clientX, x]; });
+  day.addEventListener('pointermove', (e) => { if (!held) return; to = Math.max(-40, Math.min(MAX + 40, held[1] - (e.clientX - held[0]) * 360 / seg)); run(); });
+  for (const n of ['pointerup', 'pointercancel']) day.addEventListener(n, () => { if (!held) return; held = null; set(x + v * .22); });
+  day.addEventListener('keydown', (e) => { const by = { ArrowRight: 30, ArrowUp: 30, ArrowLeft: -30, ArrowDown: -30, PageUp: DAY, PageDown: -DAY }[e.key]; if (by) { e.preventDefault(); set(to + by); } else if (e.key === 'Home') { e.preventDefault(); set(390); } });
+  steps.forEach((b) => b.addEventListener('click', () => set(Math.round(to / 30) * 30 + b.dataset.d * DAY)));
+  go.addEventListener('click', () => { x = to; v = 0; kept = !kept; s.classList.toggle('kept', kept); day.setAttribute('aria-disabled', kept); paint(); const m = to % DAY; $('[role=status]').textContent = kept ? `Kept: ${name(Math.floor(to / DAY))} ${time(m)}, two hours, €${price(m)}, paid at the boats.` : 'Given back.'; });
+  new ResizeObserver(() => { W = s.clientWidth; seg = Math.max(W * .82, 460); for (const e of pics) { e.style.width = `${seg * 1.32}px`; e.style.setProperty('--m', '24%'); } s.style.setProperty('--h', `${seg / 6}px`); paint(); }).observe(s);
+}
+</script>

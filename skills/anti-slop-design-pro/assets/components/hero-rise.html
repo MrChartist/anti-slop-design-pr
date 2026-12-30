@@ -1,0 +1,53 @@
+<!--
+id: hero-rise
+title: The real screen comes up out of the landscape
+use: software: a planner, a ledger, a map, a studio tool; show it working, at a size people can read
+not: a picture of a screen. This one can be used where it stands
+motion: the window lies back and stands up as the page is scrolled, exactly as far as the finger goes; still for reduced motion
+keys: every control in the window is a real one
+picture: place-7.webp behind; place-1, 2, 5, 8 inside
+-->
+<style>
+.c-rise{--up:0;position:relative;isolation:isolate;container-type:inline-size;display:grid;justify-items:center;padding:clamp(14px,2cqi,26px) clamp(14px,3cqi,44px) 0;overflow:clip;color:#fff;background:#2b2443;font-family:var(--font-body)}
+.c-rise>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 30%}.c-rise::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(30 20 60/.56),rgb(30 20 60/.57) 40%,rgb(14 10 34/.7))}
+.c-rise .pane{background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-rise header{display:flex;align-items:center;gap:4px;padding:6px 6px 6px 22px;border-radius:99px;font-weight:600;font-size:clamp(1rem,1.3cqi,1.2rem)}.c-rise header b{margin-right:18px}.c-rise header a{display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:99px;color:inherit;text-decoration:none}.c-rise header a:last-child{background:#fff;color:#1b1533}
+.c-rise h1{margin:clamp(44px,7cqi,96px) 0 0;max-width:13ch;text-align:center;font:var(--display-weight) clamp(2.9rem,8.6cqi,8rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-rise>p{margin:18px 0 0;text-shadow:0 1px 12px rgb(14 10 34/.7);max-width:42ch;text-align:center;font-size:clamp(1.2rem,1.75cqi,1.6rem);line-height:1.4;text-wrap:balance}
+.c-rise .go{display:grid;place-items:center;min-height:58px;margin:26px 0 clamp(36px,5cqi,64px);padding:0 28px;border-radius:99px;background:linear-gradient(#fff,#eceaf4);color:#1b1533;font-weight:600;font-size:clamp(1rem,1.3cqi,1.2rem);text-decoration:none;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 14px 30px -10px rgb(0 0 0/.7);transition:scale .35s var(--spring)}.c-rise .go:active{scale:.96}
+.c-rise .hold{width:min(100%,68rem);perspective:1500px;perspective-origin:50% 0}
+.c-rise .app{display:grid;grid-template-columns:clamp(15rem,21cqi,19rem) minmax(0,1fr);height:clamp(25rem,46cqi,36rem);transform-origin:50% 100%;transform:rotateX(calc(26deg*(1 - var(--up)))) scale(calc(.94 + .06*var(--up)));border-radius:26px 26px 0 0;corner-shape:var(--corner);overflow:hidden;background:#fbfafc;color:#1d1a28;box-shadow:0 0 0 7px rgb(255 255 255/.22),inset 0 1px 0 #fff,0 -30px 90px -20px rgb(10 5 30/.7)}
+.c-rise .list{display:grid;align-content:start;gap:4px;margin:0;padding:20px 12px;border:0;min-width:0;background:#efedf3}.c-rise .list legend{display:contents}.c-rise .list legend>span{padding:4px 12px 12px;font-weight:600}
+.c-rise .list label{position:relative;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:8px;border-radius:16px;corner-shape:var(--corner);cursor:pointer;font-weight:600;font-size:clamp(1rem,1.35cqi,1.25rem);line-height:1.25}.c-rise .list small{display:block;font-size:clamp(.9375rem,1.15cqi,1.0625rem);font-weight:500;color:#5d5870}
+.c-rise .list img{width:44px;height:44px;border-radius:12px;object-fit:cover}.c-rise .list input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
+.c-rise .list label:has(:checked){background:#fff;box-shadow:0 0 0 .5px rgb(40 30 80/.12),0 1px 2px rgb(40 30 80/.12),0 8px 18px -8px rgb(40 30 80/.3)}
+.c-rise :is(label:has(:focus-visible),.day:focus-visible){outline:3px solid #1d1a28;outline-offset:2px}.c-rise a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.c-rise .main{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:16px;padding:18px}
+.c-rise .pic{position:relative;border-radius:18px;corner-shape:var(--corner);overflow:hidden;color:#fff}.c-rise .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c-rise .pic::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.72))}.c-rise .pic h2{position:absolute;z-index:1;left:20px;bottom:16px;margin:0;font:var(--display-weight) clamp(1.6rem,3.4cqi,2.6rem)/1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-rise .week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.c-rise .day{all:unset;box-sizing:border-box;display:grid;justify-items:center;align-content:center;gap:3px;height:66px;border-radius:16px;corner-shape:var(--corner);cursor:pointer;background:#efedf3;font-weight:600;font-variant-numeric:tabular-nums;transition:scale .3s var(--spring),background-color .15s;user-select:none;-webkit-user-select:none}.c-rise .day small{font-size:.9375rem;font-weight:500;color:#5d5870}
+.c-rise .day:active{scale:.94}.c-rise .day[aria-pressed=true]{background:#4b3a8f;color:#fff;box-shadow:inset 0 1px 0 rgb(255 255 255/.3),0 8px 16px -8px #4b3a8f}.c-rise .day[aria-pressed=true] small{color:#e5deff}.c-rise .day[disabled]{color:#6e6980;background:repeating-linear-gradient(-45deg,#efedf3 0 5px,#e4e1eb 5px 10px);cursor:default}
+.c-rise .sum{margin:0;display:flex;justify-content:space-between;gap:12px;padding:2px 4px 6px;font-weight:500}.c-rise .sum b{font-weight:600;font-variant-numeric:tabular-nums}
+@container (max-width:46rem){.c-rise header{justify-self:stretch;justify-content:space-between}.c-rise header a:not(:last-child){display:none}.c-rise .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:33rem}.c-rise .list{display:flex;gap:6px;padding:10px;overflow-x:auto;scrollbar-width:none}.c-rise .list legend{display:none}.c-rise .list label{flex:none;padding-right:14px}.c-rise .week{gap:4px}.c-rise .day{height:58px;border-radius:13px}.c-rise .main{padding:12px}.c-rise h1{font-size:13cqi}}
+@media (prefers-reduced-motion:reduce){.c-rise .app{transform:none}.c-rise *{transition:none!important}}
+</style>
+<section class="c-rise" aria-label="Hut Book">
+  <img src="pictures/place-7.webp" alt="A mountain lake at dusk, purple sky">
+  <header class="pane"><b>Hut Book</b><a href="#/huts">Huts</a><a href="#/wardens">For wardens</a><a href="#/start">Sign in</a></header>
+  <h1>Every bunk on the ridge</h1><p>Thirty-one mountain huts, one book. Wardens see who is walking up, walkers see who has a bed.</p><a class="go" href="#/plan">Plan three nights</a>
+  <div class="hold"><div class="app">
+    <fieldset class="list"><legend><span>Huts</span></legend><label><input type="radio" name="rise-hut" value="0" checked><img src="pictures/place-8.webp" alt=""><span>North Col<small>2,410 m</small></span></label><label><input type="radio" name="rise-hut" value="1"><img src="pictures/place-5.webp" alt=""><span>Boathouse<small>1,490 m</small></span></label><label><input type="radio" name="rise-hut" value="2"><img src="pictures/place-1.webp" alt=""><span>Canoe Dock<small>1,730 m</small></span></label><label><input type="radio" name="rise-hut" value="3"><img src="pictures/place-23.webp" alt=""><span>Fog End<small>980 m</small></span></label></fieldset>
+    <div class="main"><div class="pic"><img alt=""><h2></h2></div><div class="week" role="group" aria-label="Nights"></div><p class="sum" role="status"></p></div></div></div>
+</section>
+<script type="module" async>
+const HUTS = [['North Col', 'pictures/place-8.webp', [6, 4, 0, 2, 9, 0, 3], 34], ['Boathouse', 'pictures/place-5.webp', [2, 2, 1, 0, 2, 2, 0], 60], ['Canoe Dock', 'pictures/place-1.webp', [8, 5, 5, 3, 0, 1, 6], 28], ['Fog End', 'pictures/place-23.webp', [12, 11, 9, 0, 4, 7, 12], 22]], DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+for (const s of document.querySelectorAll('.c-rise')) {
+  const week = s.querySelector('.week'), sum = s.querySelector('.sum'), app = s.querySelector('.app'), calm = matchMedia('(prefers-reduced-motion:reduce)'), kept = HUTS.map(() => new Set()); kept[0].add(0).add(1); let h = 0;
+  const total = () => { const n = kept.reduce((a, k) => a + k.size, 0), eur = kept.reduce((a, k, i) => a + k.size * HUTS[i][3], 0); sum.innerHTML = `<span>${n ? `${n} ${n === 1 ? 'night' : 'nights'}, one bed` : 'Press a night to keep a bed'}</span><b>${n ? `€${eur}` : ''}</b>`; };
+  const show = () => { const [name, pic, free] = HUTS[h]; s.querySelector('.pic img').src = pic; s.querySelector('h2').textContent = name; week.innerHTML = free.map((f, i) => `<button type="button" class="day" data-i="${i}" aria-pressed="${kept[h].has(i)}"${f ? '' : ' disabled'} aria-label="${DAYS[i]}, ${f ? `${f} beds free` : 'full'}"><small>${DAYS[i]}</small>${f || 'Full'}</button>`).join(''); total(); };
+  s.querySelector('.list').addEventListener('change', (e) => { h = +e.target.value; show(); });
+  week.addEventListener('click', (e) => { const b = e.target.closest('.day'); if (!b || b.disabled) return; const i = +b.dataset.i, k = kept[h]; k.has(i) ? k.delete(i) : k.add(i); b.ariaPressed = String(k.has(i)); total(); });
+  /* How far the window has come into view decides how upright it stands */
+  let due = 0; const set = () => { due = 0; const r = app.parentElement.getBoundingClientRect(); s.style.setProperty('--up', calm.matches ? 1 : Math.max(0, Math.min(1, (innerHeight - r.top) / Math.min(innerHeight * .8, r.height + 40))).toFixed(3)); }, ask = () => { due ||= requestAnimationFrame(set); };
+  addEventListener('scroll', ask, { passive: true, capture: true }); addEventListener('resize', ask); set(); show();
+}
+</script>

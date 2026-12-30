@@ -1,0 +1,55 @@
+<!--
+id: menu
+title: A menu that belongs to its button
+use: three to nine actions on one thing
+not: one or two actions; show them
+motion: springs out of the corner nearest the button, 300ms; closes at once
+picture: your own; the button sits on it
+keys: Enter or Down opens on the first item; arrows, Home, End and letters move; Escape returns to the button
+-->
+<style>
+.c-menu{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;min-height:36rem;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:var(--space-3);padding:clamp(16px,4cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-menu>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 50%;filter:brightness(1.18) saturate(1.1)}
+.c-menu::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 90% at 0 20%,rgb(8 5 3/.84),rgb(8 5 3/.56) 46%,#0000 80%)}@container (max-width:40rem){.c-menu::before{background:linear-gradient(rgb(8 5 3/.84) 22%,rgb(8 5 3/.3) 46%,#0000 66%)}.c-menu>img{object-position:47% 50%}}
+.c-menu h2{margin:0;font:var(--display-weight) clamp(2.2rem,8cqi,4.8rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-menu output{display:block;min-height:1.5em;max-width:36ch;font-size:var(--text-3);font-weight:500;line-height:1.4}
+.c-menu>button{display:inline-flex;align-items:center;gap:.7rem;min-height:52px;padding:0 1.4rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font:600 1.05rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring)}
+.c-menu>button svg{width:1.1rem;height:1.1rem;transition:rotate .3s var(--spring)}.c-menu>button[aria-expanded=true] svg{rotate:180deg}
+.c-menu>button:active{scale:.96}.c-menu>button[aria-expanded=true]{background:rgb(0 0 0/.55)}
+.c-menu>button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-menu [popover]{position:fixed;inset:auto;margin:0;min-width:16.5rem;padding:7px;border:0;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);color:var(--ink);opacity:0;scale:.86;transition:opacity 150ms var(--ease-out),scale 300ms var(--spring)}
+.c-menu [popover]:popover-open{opacity:1;scale:1}
+@starting-style{.c-menu [popover]:popover-open{opacity:0;scale:.86}}
+.c-menu [role=menuitem]{display:flex;gap:.8rem;align-items:center;width:100%;min-height:46px;padding:0 .8rem;border:0;border-radius:var(--r-s);corner-shape:var(--corner);background:none;color:inherit;font:500 1rem var(--font-body);text-align:left;cursor:pointer;outline:0}
+.c-menu [role=menuitem] svg{width:1.25rem;height:1.25rem;flex:none}
+.c-menu [role=menuitem]:focus{background:var(--hot);color:var(--hot-ink)}
+@media (hover:hover){.c-menu [role=menuitem]:hover{background:var(--hot);color:var(--hot-ink)}}
+.c-menu [role=menuitem]:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.c-menu hr{border:0;border-top:1px solid var(--line);margin:6px .8rem}
+@media (prefers-reduced-motion:reduce){.c-menu [popover],.c-menu>button,.c-menu>button svg{transition:none}}
+@media (forced-colors:active){.c-menu [role=menuitem]:focus{outline:2px solid}}
+</style>
+<div class="c-menu">
+  <img src="pictures/food-2.webp" alt="Baguettes and rolls on a floured table">
+  <h2>Two dozen rolls<br>for the school</h2>
+  <output>Order 8841 leaves on the 16:00 truck.</output>
+  <button type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="order-menu">Order 8841 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg></button>
+  <div popover role="menu" id="order-menu" aria-label="Order 8841">
+    <button role="menuitem" tabindex="-1" data-say="Order 8841 leaves on the 18:30 truck."><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a1.5 1.5 0 100-3M17 19a1.5 1.5 0 100-3"/></svg>Move to a later truck</button><button role="menuitem" tabindex="-1" data-say="Order 8841 is Meera’s to pick."><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7M5 20c1-4 4-5 7-5s6 1 7 5"/></svg>Assign to a picker</button><button role="menuitem" tabindex="-1" data-say="The pick list is printing by bay 3."><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M6 17H4v-6h16v6h-2M7 14h10v6H7z"/></svg>Print the pick list</button>
+    <hr><button role="menuitem" tabindex="-1" data-say="Order 8841 is cancelled. The school is told now."><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Cancel the order</button>
+  </div>
+</div>
+<script type="module" async>
+for (const m of document.querySelectorAll('.c-menu')) {
+  const b = m.querySelector('button'), p = m.querySelector('[popover]'), items = [...p.querySelectorAll('[role=menuitem]')], go = (i) => items[(i + items.length) % items.length].focus();
+  const place = () => { const r = b.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight, up = r.bottom + h + 8 > innerHeight && r.top > h, end = r.left + w > innerWidth - 8; p.style.left = `${Math.max(8, end ? r.right - w : r.left)}px`; p.style.top = `${up ? r.top - h - 6 : r.bottom + 6}px`; p.style.transformOrigin = `${up ? 'bottom' : 'top'} ${end ? 'right' : 'left'}`; };
+  const open = (i = 0) => { p.showPopover(); place(); go(i); };
+  // Pressing the button already dismisses the menu, so remember what was true before the press.
+  let was = false; b.addEventListener('pointerdown', () => { was = p.matches(':popover-open'); });
+  b.addEventListener('click', () => { if (!was) open(); else if (p.matches(':popover-open')) p.hidePopover(); was = false; });
+  b.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(e.key === 'ArrowUp' ? -1 : 0); } });
+  p.addEventListener('toggle', (e) => { b.setAttribute('aria-expanded', e.newState === 'open'); if (e.newState === 'closed' && (p.contains(document.activeElement) || document.activeElement === document.body)) b.focus(); });
+  p.addEventListener('keydown', (e) => { const i = items.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: -1 }[e.key]; if (to !== undefined) { e.preventDefault(); go(to); } else if (e.key === 'Tab') p.hidePopover(); else if (e.key.length === 1 && /\S/.test(e.key)) { const n = [...items.slice(i + 1), ...items.slice(0, i + 1)].find((x) => x.textContent.trim().toLowerCase().startsWith(e.key.toLowerCase())); n?.focus(); } });
+  p.addEventListener('click', (e) => { const i = e.target.closest('[role=menuitem]'); if (i) { m.querySelector('output').textContent = i.dataset.say; p.hidePopover(); } }); addEventListener('scroll', () => p.matches(':popover-open') && place(), { passive: true, capture: true });
+}
+</script>

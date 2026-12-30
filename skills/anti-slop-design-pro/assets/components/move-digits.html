@@ -1,0 +1,47 @@
+<!--
+id: move-digits
+title: Only the digits that change, roll
+use: a price that answers a choice, a count, a score, minutes left
+not: a number that nobody changed, or a large figure counting up from nought on arrival
+motion: each wheel turns on its own spring, up when there is more and down when there is less; pressed again on the way it keeps its speed
+keys: plus and minus are buttons; the sum is read out once, whole, when it has settled
+picture: food-1.webp
+-->
+<style>
+.c-mdigits{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);display:grid;align-content:space-between;gap:40px;min-height:clamp(37rem,62cqi,44rem);padding:clamp(18px,3cqi,32px);color:#fff;background:#1a0f08}
+.c-mdigits>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.c-mdigits::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(20 10 4/.74),rgb(20 10 4/.2) 40%,rgb(20 10 4/.34) 58%,rgb(20 10 4/.9))}
+.c-mdigits h2{margin:0;font:var(--display-weight) clamp(2.2rem,7cqi,6rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:13ch}
+.c-mdigits .foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.c-mdigits .sum{display:flex;align-items:flex-start;margin:0 0 -.06em 0;font:var(--display-weight) clamp(5.4rem,18.4cqi,13rem)/.86 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
+.c-mdigits .cur{font-size:.42em;line-height:1.1;margin-right:.1em}
+.c-mdigits .num{display:flex;will-change:transform}.c-mdigits .num i{position:relative;display:block;width:1ch;height:1.04em;margin-block:-.09em;font-style:normal;overflow:clip;overflow-clip-margin:.02em;-webkit-mask:linear-gradient(#0000,#000 9% 91%,#0000);mask:linear-gradient(#0000,#000 9% 91%,#0000)}.c-mdigits .num .dot{width:.24em;-webkit-mask:none;mask:none;overflow:visible}
+.c-mdigits .num b{position:absolute;inset:0;display:grid;place-items:center;font-weight:inherit;line-height:1.04;visibility:hidden}.c-mdigits .num .dot b{visibility:visible}
+.c-mdigits .set{display:grid;gap:10px;width:21.5rem;max-width:100%}.c-mdigits .pane{display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:5px;border-radius:99px;text-align:center;font-weight:600;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-mdigits .pane button{all:unset;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;cursor:pointer;background:rgb(255 255 255/.2);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.36),inset 0 1px 0 rgb(255 255 255/.5);transition:scale .35s var(--spring);-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}.c-mdigits .pane button:active{scale:.9}.c-mdigits .pane button:disabled{opacity:.4;cursor:default}.c-mdigits .pane svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.c-mdigits label.pane{grid-template-columns:1fr auto;padding:5px 8px 5px 22px;min-height:62px;box-sizing:border-box;text-align:left;cursor:pointer}.c-mdigits label input{appearance:none;width:60px;height:36px;margin:0;border-radius:99px;cursor:inherit;background:rgb(0 0 0/.36);box-shadow:inset 0 1px 3px rgb(0 0 0/.6);transition:background-color .2s}.c-mdigits label input::before{content:"";display:block;width:30px;height:30px;margin:3px;border-radius:50%;background:linear-gradient(#fff,#e4e4e8);box-shadow:0 2px 6px rgb(0 0 0/.5);transition:translate .4s var(--spring)}.c-mdigits label input:checked{background:#fff}.c-mdigits label input:checked::before{translate:24px 0;background:linear-gradient(#5a3a22,#2c190c)}
+.c-mdigits :is(button,input):focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:99px}.c-mdigits .say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container (max-width:44rem){.c-mdigits .foot{grid-template-columns:1fr}.c-mdigits .set{width:100%}.c-mdigits .sum{font-size:27cqi}}
+@media (prefers-reduced-motion:reduce){.c-mdigits *,.c-mdigits *::before{transition:none!important}}
+</style>
+<section class="c-mdigits" aria-label="Coffee for the table"><img src="pictures/food-1.webp" alt="A flat white in a glass on a white saucer">
+  <h2>Coffee for the whole table</h2>
+  <div class="foot"><div class="sum" aria-hidden="true"><span class="cur">€</span><span class="num"></span></div>
+    <div class="set"><div class="pane"><button type="button" data-d="-1" aria-label="One less"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="many"></span><button type="button" data-d="1" aria-label="One more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div><label class="pane">Oat milk, 40 cents a cup<input type="checkbox" role="switch"></label></div></div>
+  <p class="say" role="status"></p>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-mdigits')) {
+  const num = s.querySelector('.num'), many = s.querySelector('.many'), say = s.querySelector('.say'), oat = s.querySelector('input'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let n = 4, shown = '', was = 0, wheels = [], slide = { x: 0, v: 0 }, raf = 0, last = 0, t;
+  const wheel = (d) => { const e = document.createElement('i'); e.innerHTML = Array.from({ length: 10 }, (_, i) => `<b>${i}</b>`).join(''); const w = { e, f: [...e.children], x: d, v: 0, to: d, seen: 1 }; paint(w); return w; };
+  /* Only the two or three figures in the window are drawn; the wheel has no end */
+  const paint = (w) => w.f.forEach((b, i) => { const o = ((i - w.x) % 10 + 15) % 10 - 5, on = Math.abs(o) < 1; b.style.visibility = on ? 'visible' : ''; if (on) b.style.transform = `translateY(${(o * 96).toFixed(2)}%)`; });
+  const push = (o, to, dt) => { for (; dt > 0; dt -= .004) { o.v += ((to - o.x) * 190 - o.v * 25) * .004; o.x += o.v * .004; } };
+  const step = (now) => { const dt = Math.min(.1, (now - last) / 1000); last = now; let busy = false; for (const w of wheels) { if (!w || (w.x === w.to && !w.v)) continue; push(w, w.to, dt); if (Math.abs(w.to - w.x) < .002 && Math.abs(w.v) < .02) { w.x = w.to = ((w.to % 10) + 10) % 10; w.v = 0; } else busy = true; paint(w); } push(slide, 0, dt); if (Math.abs(slide.x) < .2 && Math.abs(slide.v) < 2) slide.x = slide.v = 0; else busy = true; num.style.transform = slide.x ? `translateX(${slide.x.toFixed(2)}px)` : ''; raf = busy ? requestAnimationFrame(step) : 0; };
+  /* Wheels are counted from the right, so tens stay tens when a number gets longer */
+  const show = (sum) => { const text = sum.toFixed(2), up = sum >= was; was = sum; if (text === shown) return; const grow = text.length - (shown.length || text.length), next = [...text].reverse().map((c, i) => { let w = wheels[i]; if (c === '.') { if (!w && !wheels[i]) { const e = document.createElement('i'); e.className = 'dot'; e.innerHTML = '<b>.</b>'; num.prepend(e); return { e, f: [], x: 0, v: 0, to: 0 }; } return w; } const d = +c; if (!w) { w = wheel(up ? 0 : d); num.prepend(w.e); } const at = ((w.to % 10) + 10) % 10; if (at !== d) w.to += up ? (d - at + 10) % 10 : -((at - d + 10) % 10); return w; }); for (const w of wheels.slice(next.length)) w.e.remove(); wheels = next; if (grow && shown) slide.x -= grow * num.querySelector('i:not(.dot)').offsetWidth; shown = text;
+    if (calm.matches) { slide.x = 0; for (const w of wheels) { w.x = w.to = ((w.to % 10) + 10) % 10; w.v = 0; paint(w); } num.style.transform = ''; } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const set = () => { const sum = n * (3.8 + (oat.checked ? .4 : 0)); show(sum); many.textContent = `${n} flat white${n > 1 ? 's' : ''}`; s.querySelector('[data-d="-1"]').disabled = n < 2; s.querySelector('[data-d="1"]').disabled = n > 40; clearTimeout(t); t = setTimeout(() => { say.textContent = `${many.textContent}${oat.checked ? ' with oat milk' : ''}, €${sum.toFixed(2)}`; }, 500); };
+  s.addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) { n = Math.max(1, Math.min(41, n + +b.dataset.d)); set(); } }); oat.addEventListener('change', set); set();
+}
+</script>

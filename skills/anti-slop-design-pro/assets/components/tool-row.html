@@ -1,0 +1,94 @@
+<!--
+id: tool-row
+title: Small tools in a row, and the thing they change
+use: an editor, a camera, a label or a ticket: many small settings used again and again on one thing in view
+not: settings that are changed once; those are a form
+picture: food-3.webp, two avocados on dark cloth, with room above them for the words
+motion: the thing itself changes at once, and the words give a small nod when they are changed for good; a tool that is on stays lit; holding plus or minus runs on, faster after a second
+keys: Tab goes from tool to tool, arrows inside alignment and colour; the size can be typed; Ctrl or Cmd Z takes back
+-->
+<style>
+.c-tools{--rt:min(var(--radius-control),31px);--in:max(0px,var(--rt) - 6px);container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-tools .all{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#1d0d0c}
+/* The photograph is the poster, and the words are lettered straight on to it. */
+.c-tools .wall{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;height:45rem;padding:clamp(22px,4cqi,44px) clamp(22px,4.4cqi,48px);background:#1d0d0c}
+.c-tools .wall>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.c-tools .wall::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(112deg,rgb(30 8 6/.72),rgb(30 8 6/.3) 34%,#0000 54%),linear-gradient(#0000 72%,rgb(30 8 6/.5))}
+.c-tools .hang{width:100%;transform-origin:0 0}
+.c-tools .sign{color:var(--i);border-radius:12px}
+.c-tools .c1{--i:#fff}.c-tools .c2{--i:oklch(from var(--accent) .92 .17 116)}.c-tools .c3{--i:oklch(from var(--accent) .88 .1 78)}.c-tools .c4{--i:oklch(from var(--accent) .84 .1 22)}
+.c-tools .sign p{margin:0;font-family:var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-size:min(calc(var(--size)*1px),13.4cqi);line-height:1;font-weight:400;overflow-wrap:break-word;text-shadow:0 1px 2px rgb(0 0 0/.3),0 6px 30px rgb(0 0 0/.4);outline:none}
+.c-tools .sign:focus-within{outline:3px solid #fff;outline-offset:10px}
+.c-tools .wall:fullscreen{height:100vh;padding:7vh 6vw}.c-tools .wall:fullscreen p{font-size:min(calc(var(--size)*.11vw),13.4cqi)}
+.c-tools .row{position:absolute;z-index:2;inset:auto 0 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:clamp(14px,2.4cqi,26px);color:#fff}
+.c-tools .top{position:absolute;z-index:2;right:clamp(16px,3cqi,32px);top:clamp(16px,3cqi,32px);display:flex;gap:10px;color:#fff}
+/* Joined tools lie in one piece of glass; tools that stand alone have a piece of their own. */
+.c-tools :is(.tray,.apart){background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-tools .tray{display:inline-flex;align-items:center;gap:2px;margin:0;padding:6px;border:0;min-width:0;border-radius:var(--rt)}
+.c-tools :is(button,label){position:relative;display:grid;place-items:center;min-width:50px;height:50px;margin:0;padding:0 .4em;border:0;border-radius:var(--in);background:none;color:inherit;font:inherit;font-weight:600;letter-spacing:-.01em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring)}
+.c-tools :is(button,label)>*{transition:scale .35s var(--spring)}
+.c-tools :is(button,label):active>svg{scale:.86;transition-duration:40ms}
+.c-tools :is([aria-pressed=true],label:has(:checked):not(.dot)){background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.3),0 6px 12px -4px rgb(0 0 0/.4);color:#2a1210}
+.c-tools :is(button,label):has(:focus-visible),.c-tools :is(button,.size input):focus-visible{outline:3px solid var(--ink);outline-offset:1px;z-index:1}
+.c-tools label input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
+.c-tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.c-tools .size input{appearance:textfield;width:3.6ch;height:50px;margin:0;padding:0;border:0;border-radius:min(var(--in),12px);background:none;color:inherit;font:inherit;font-weight:600;font-size:1.125rem;text-align:center;font-variant-numeric:tabular-nums}
+.c-tools .size input::-webkit-inner-spin-button{display:none}
+.c-tools [aria-disabled=true]{cursor:not-allowed}.c-tools [aria-disabled=true]>svg{opacity:.62}
+.c-tools [aria-disabled=true] svg{stroke-dasharray:2 4}
+.c-tools .dot::before{content:"";width:28px;height:28px;border-radius:50%;background:linear-gradient(rgb(255 255 255/.24),#0000 55%,rgb(0 0 0/.1)),var(--i);box-shadow:inset 0 1px 1px rgb(255 255 255/.5),0 2px 4px rgb(0 0 0/.3);transition:scale .4s var(--spring)}
+.c-tools .dot:has(:checked)::before{scale:1.18}
+.c-tools .dot svg{position:absolute;inset:0;margin:auto;color:#2a1210;opacity:0;stroke-width:3;width:18px}
+.c-tools .dot:has(:checked) svg{opacity:1}
+.c-tools .apart{width:58px;height:58px;padding:0;border-radius:var(--rt)}
+.c-tools .apart:not([aria-disabled=true]):active{scale:.95}
+.c-tools .sign p{white-space:pre-line}
+.c-tools .hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-tools [hidden]{display:none}
+@container (max-width:62rem){.c-tools .wall{padding-top:clamp(92px,12cqi,112px)}}
+@container (max-width:44rem){.c-tools .wall{height:38rem}.c-tools .wall>img{object-position:58% 50%}.c-tools .wall::after{background:linear-gradient(rgb(30 8 6/.7),rgb(30 8 6/.34) 36%,#0000 52% 68%,rgb(30 8 6/.55))}.c-tools .row{gap:8px;padding:14px 8px}}
+@container (max-width:30rem){.c-tools .tray{padding:5px}.c-tools .tray :is(button,label){min-width:44px;height:46px;padding:0}.c-tools .size input{width:3ch}}
+@media (hover:hover){.c-tools :is(button,label):not([aria-pressed=true],[aria-disabled=true],.dot,.apart,:has(:checked)):hover{background:rgb(255 255 255/.16)}.c-tools .apart:not([aria-disabled=true]):hover{background:rgb(255 255 255/.24)}}
+@media (forced-colors:active){.c-tools :is([aria-pressed=true],label:has(:checked)){outline:2px solid Highlight}.c-tools :is(.tray,.apart){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-tools *,.c-tools ::before{transition:none!important}}
+.c-tools :is(button,label:has(input)):is(:focus-visible,:has(:focus-visible)){outline:3px solid #fff;outline-offset:2px}
+</style>
+<div class="c-tools"><div class="all">
+  <div class="wall"><img src="pictures/food-3.webp" alt="Two avocados on dark woven cloth, one cut open"><div class="hang"><div class="sign c1" style="--size:112"><p contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="What the poster says" spellcheck="false">Avocados,
+₹80 each</p></div></div></div>
+  <div class="row">
+    <div class="tray" role="group" aria-label="Letters"><button type="button" aria-pressed="true" data-do="bold" aria-label="Bold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h6a3.500 3.500 0 0 1 0 7H7zM7 12h7a3.500 3.500 0 0 1 0 7H7z"/></svg></button><button type="button" aria-pressed="false" data-do="slant" aria-label="Slanted"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5h8M6 19h8M14.500 5l-5 14"/></svg></button><button type="button" aria-pressed="false" data-do="caps" aria-label="Capitals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 18 7 6l4.500 12M4 14h6M13.500 18 18 6l4.500 12M15 14h6"/></svg></button></div>
+    <div class="tray size" role="group" aria-label="Size"><button type="button" data-step="-4" aria-label="Smaller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><input type="number" inputmode="numeric" min="40" max="140" value="112" aria-label="Size of the letters"><button type="button" data-step="4" aria-label="Larger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div>
+    <fieldset class="tray"><legend class="hid">Where the words stand</legend><label><input type="radio" name="c-tools-a" value="left" aria-label="Left" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h9M4 18h13"/></svg></label><label><input type="radio" name="c-tools-a" value="center" aria-label="Middle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7.500 12h9M5.500 18h13"/></svg></label><label><input type="radio" name="c-tools-a" value="right" aria-label="Right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M11 12h9M7 18h13"/></svg></label></fieldset>
+    <fieldset class="tray"><legend class="hid">Colour of the words</legend><label class="dot c1"><input type="radio" name="c-tools-c" value="c1" aria-label="White" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg></label><label class="dot c2"><input type="radio" name="c-tools-c" value="c2" aria-label="Lime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg></label><label class="dot c3"><input type="radio" name="c-tools-c" value="c3" aria-label="Butter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg></label><label class="dot c4"><input type="radio" name="c-tools-c" value="c4" aria-label="Rose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg></label></fieldset>
+  </div>
+  <div class="top"><button class="apart back" type="button" aria-disabled="true" aria-label="Take back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10H9"/></svg></button><button class="apart up" type="button" aria-label="Show it on the whole screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+</div></div>
+<script type="module" async>
+for (const t of document.querySelectorAll('.c-tools')) {
+  const sign = t.querySelector('.sign'), words = sign.querySelector('p'), size = t.querySelector('.size input'), back = t.querySelector('.back'), past = [], $ = (s) => t.querySelector(s), min = +size.min, max = +size.max;
+  const read = () => ({ bold: $('[data-do=bold]').ariaPressed, slant: $('[data-do=slant]').ariaPressed, caps: $('[data-do=caps]').ariaPressed, size: sign.style.getPropertyValue('--size'), side: $('[name$="-a"]:checked').value, colour: $('[name$="-c"]:checked').value, text: words.textContent });
+  const show = (v) => { for (const k of ['bold', 'slant', 'caps']) $(`[data-do=${k}]`).ariaPressed = v[k]; sign.style.setProperty('--size', v.size); size.value = v.size; $(`[value=${v.side}]`).checked = true; $(`[value=${v.colour}]`).checked = true; if (words.textContent !== v.text) words.textContent = v.text; paint(); };
+  const paint = () => { const v = read(); words.style.fontWeight = v.bold === 'true' ? 'var(--display-weight)' : '400'; words.style.fontSynthesis = 'style weight'; words.style.fontStyle = v.slant === 'true' ? 'italic' : ''; words.style.textTransform = v.caps === 'true' ? 'uppercase' : ''; words.style.textAlign = v.side; sign.className = `sign ${v.colour}`; for (const b of t.querySelectorAll('[data-step]')) b.ariaDisabled = String(+b.dataset.step < 0 ? +v.size <= min : +v.size >= max); back.ariaDisabled = String(!past.length); };
+  let was = read(); const keep = () => { const v = read(); if (JSON.stringify(v) === JSON.stringify(was)) return; past.push(was); if (past.length > 50) past.shift(); was = v; paint(); swing(); };
+  const hang = $('.hang'), wall = $('.wall'), up = $('.up'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const swing = () => { if (!calm.matches) hang.animate([{ rotate: '0deg' }, { rotate: '.5deg' }, { rotate: '-.25deg' }, { rotate: '.1deg' }, { rotate: '0deg' }], { duration: 480, easing: 'ease-out' }); };
+  // The poster alone on the whole screen, to show it across a counter. Escape comes back.
+  up.hidden = !wall.requestFullscreen; up.addEventListener('click', () => wall.requestFullscreen().catch(() => {}));
+  const undo = () => { if (!past.length) return; was = past.pop(); show(was); };
+  t.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) { b.ariaPressed = String(b.ariaPressed !== 'true'); paint(); keep(); } }); back.addEventListener('click', undo);
+  t.addEventListener('change', (e) => { if (e.target === size) set(+size.value || min); paint(); keep(); });
+  t.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'z' && (e.ctrlKey || e.metaKey) && !e.shiftKey && document.activeElement !== size) { e.preventDefault(); undo(); } });
+  words.addEventListener('blur', keep); words.addEventListener('beforeinput', () => { if (read().text === was.text) keep(); });
+  const set = (n) => { n = Math.max(min, Math.min(max, n)); sign.style.setProperty('--size', n); size.value = n; paint(); };
+  // One press is one step. Holding runs on, and everything up to letting go is taken back together.
+  for (const b of t.querySelectorAll('[data-step]')) {
+    let timer, n = 0, touched = false; const go = () => set(+size.value + +b.dataset.step), stop = () => { clearTimeout(timer); timer = 0; keep(); }, run = () => { n++; go(); timer = setTimeout(run, n > 8 ? 35 : 90); };
+    b.addEventListener('pointerdown', (e) => { if (e.button) return; touched = true; n = 0; go(); timer = setTimeout(run, 420); });
+    for (const x of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(x, () => timer && stop());
+    b.addEventListener('contextmenu', (e) => e.preventDefault()); b.addEventListener('click', () => { if (!touched) { go(); keep(); } touched = false; });
+  }
+  paint();
+}
+</script>

@@ -1,0 +1,156 @@
+<!--
+id: buttons
+title: Buttons that stay down while they work
+use: every action on a page: one main, a few second, the rest quiet, and the one that destroys set apart
+not: going to another page; that is a link
+picture: made-8.webp, a black bicycle against a white wall; the price of each repair hangs on the part it is for
+motion: the face goes in at once, as deep as what it is made of allows, comes up on a spring, and stays in for as long as the work takes
+keys: Enter and Space press; a blocked button can still be reached, and pressing it leads to what is missing
+-->
+<style>
+/* The button is the target and never moves. Its face, the span, is what goes in, so a press on the very edge still counts. */
+/* Round ends are capped at half the height, so a label on three lines does not turn into an egg. */
+.c-btn{--r:min(var(--radius-control),23px);position:relative;display:inline-grid;max-width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:650;line-height:1.2;text-align:center;border-radius:var(--r);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-btn .face{--edge:transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-width:0;min-height:46px;padding:.4em max(1.1em,var(--space-3));border-radius:inherit;outline:1px solid var(--edge);outline-offset:-1px;clip-path:var(--btn-clip,inset(0 round var(--r)));transition:clip-path var(--t-spring) var(--spring),translate var(--t-spring) var(--spring),outline-offset var(--t-spring) var(--spring),box-shadow var(--t-small) var(--ease-out),background-color var(--t-press),color var(--t-press)}
+.c-btn:is(:active,[aria-busy=true],.is-down):not([aria-disabled=true]) .face{clip-path:var(--btn-clip,inset(2px round var(--r)));outline-offset:var(--btn-in,-3px);translate:0 var(--btn-drop,1px);transition-duration:40ms}
+.c-btn:is(:focus-visible,.is-focus){outline:3px solid currentColor;outline-offset:3px}
+.c-btn svg{flex:none;width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* Levels. What they are made of comes from --btn-… and --key-…, see `antislop buttons`; without those they are printed flat. */
+.c-btn.main .face{background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);backdrop-filter:var(--btn-blur,none)}
+.c-btn.second .face{--edge:var(--key-edge,color-mix(in oklab,currentColor 62%,transparent));color:var(--key-ink,inherit);background:var(--key-sheen,linear-gradient(#0000,#0000)) var(--key-bg,transparent);box-shadow:var(--key-rest,0 0 #0000);backdrop-filter:var(--btn-blur,none)}
+.c-btn:is(.quiet,.destroy) .face{padding-inline:.7em;background:var(--bare-bg,transparent);backdrop-filter:var(--btn-blur,none)}
+.c-btn.destroy .face{color:var(--wrong)}
+.c-btn.main.is-over .face{background-color:color-mix(in oklab,var(--btn-bg,var(--accent)),var(--btn-ink,var(--ink)) 16%);box-shadow:var(--btn-over,0 0 #0000)}
+.c-btn.second.is-over .face{background-color:color-mix(in oklab,var(--key-bg,transparent),currentColor 11%);box-shadow:var(--key-over,0 0 #0000)}
+.c-btn.quiet.is-over .face{background-color:color-mix(in oklab,var(--bare-bg,transparent),currentColor 11%)}
+.c-btn.destroy:is(:active,.is-over,.is-down) .face{background:var(--wrong);color:var(--ground)}
+@media (hover:hover){
+  .c-btn.main:hover:not([aria-disabled=true]) .face{background-color:color-mix(in oklab,var(--btn-bg,var(--accent)),var(--btn-ink,var(--ink)) 16%);box-shadow:var(--btn-over,0 0 #0000)}
+  .c-btn.second:hover:not([aria-disabled=true]) .face{background-color:color-mix(in oklab,var(--key-bg,transparent),currentColor 11%);box-shadow:var(--key-over,0 0 #0000)}
+  .c-btn.quiet:hover:not([aria-disabled=true]) .face{background-color:color-mix(in oklab,var(--bare-bg,transparent),currentColor 11%)}
+  .c-btn.destroy:hover:not([aria-disabled=true]) .face{background:var(--wrong);color:var(--ground)}
+}
+.c-btn.main:is(:active,[aria-busy=true],.is-down) .face{box-shadow:var(--btn-down,0 0 #0000)}
+.c-btn.second:is(:active,[aria-busy=true],.is-down) .face{box-shadow:var(--key-down,0 0 #0000)}
+/* While it works a short line runs along the inside of the lower edge. */
+.c-btn[aria-busy=true] .face::after{content:"";position:absolute;inset:auto 14px 5px;height:2px;background:linear-gradient(currentColor,currentColor) 0/34% 100% no-repeat;border-radius:2px;animation:c-btn-run 1.1s var(--ease-move,ease-in-out) infinite alternate}
+@keyframes c-btn-run{to{background-position:100%}}
+/* Sizes. A small one keeps a full target for a finger. */
+.c-btn.small{font-size:var(--text-1)}
+.c-btn.small .face{min-height:32px;padding:.2em .8em}
+.c-btn.small::after{content:"";position:absolute;inset:-6px 0}
+.c-btn.large{--r:min(var(--radius-control),30px);font-size:var(--text-3)}
+.c-btn.large .face{min-height:60px;padding-inline:min(1.2em,7cqi)}
+.c-btn.icon .face{width:46px;padding:0}
+.c-btn.icon.small .face{width:32px}
+.c-btn.icon.small::after{inset:-6px}
+/* Every label lies in the same place, so the button is as wide as its longest one from the start. */
+.c-btn .say{display:grid;overflow-wrap:break-word}
+.c-btn .say>*{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:.5em;visibility:hidden}
+.c-btn .say>.on{visibility:visible}
+.c-btn[aria-busy=true]{cursor:progress}
+.c-btn[aria-disabled=true]{cursor:not-allowed}
+.c-btn[aria-disabled=true] .face{background:var(--bare-bg,transparent);box-shadow:none;color:var(--muted);outline:1px dashed var(--muted)}
+.c-btn.over .face{background:color-mix(in oklab,var(--good) 8%,transparent);color:var(--good);outline:none}
+.c-btn.over{cursor:default}
+@media (prefers-reduced-motion:reduce){.c-btn .face{transition:none!important}.c-btn[aria-busy=true] .face::after{animation:none;background-size:100%}}
+
+/* The situation */
+/* Here the buttons are made of the finish. Take this block away and they are made of whatever your tokens say. */
+.c-job{--btn-clip:none;--btn-in:-1px;--btn-drop:1.5px;--btn-bg:var(--accent);--btn-ink:var(--hot-ink);--btn-sheen:linear-gradient(rgb(255 255 255/.2),#0000 46%,rgb(0 0 0/.07));--btn-rest:var(--hot-edge);--btn-over:var(--hot-edge);--btn-down:var(--dim-down);--key-bg:var(--surface);--key-ink:var(--ink);--key-edge:#0000;--key-sheen:var(--soft);--key-rest:var(--soft-edge);--key-over:var(--soft-over);--key-down:var(--soft-down);
+  container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-job .all{position:relative;isolation:isolate;overflow:hidden;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(100deg,rgb(213 209 210),rgb(226 223 223) 45%)}
+@container (min-width:48rem){.c-job .all{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}}
+.c-job .c-btn{font-weight:600;letter-spacing:-.01em}
+.c-job .c-btn[aria-disabled=true]:not(.over) .face{background:var(--well);box-shadow:var(--well-edge);outline:none}
+.c-job .c-btn.over .face{box-shadow:none}
+.c-job .line .face{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.32em;text-decoration-color:color-mix(in oklab,currentColor 45%,#0000)}
+/* The wall of the photograph goes on upwards in its own colour, so the bicycle can stand on the floor of the part. */
+.c-job .art{position:relative;min-height:62cqi;color:#1d1c1c}
+.c-job .bike{position:absolute;right:0;bottom:0;width:calc(100%/.755);aspect-ratio:3/2;transition:opacity .4s,filter .4s}
+.c-job .bike img{display:block;width:100%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(#0000,#000 22%);mask:linear-gradient(#0000,#000 22%)}
+@container (min-width:48rem){.c-job .art{min-height:40rem}.c-job .bike{right:-14%;width:141%}}
+/* A price hangs on the part it is for. */
+.c-job .tag{position:absolute;display:grid;place-items:center;min-width:44px;height:38px;padding:0 12px;border-radius:min(var(--radius-control),17px);translate:-50% -50%;background:var(--soft);color:var(--ink);box-shadow:var(--soft-over);font-weight:600;font-size:var(--text-1);font-variant-numeric:tabular-nums;transition:scale .4s var(--spring)}
+.c-job .tag.ask{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-job .priced .tag.ask{background:var(--soft);color:var(--ink);box-shadow:var(--soft-over)}
+.c-job .tag.hop{scale:1.2}
+.c-job .side{position:relative;display:grid;margin-top:-26px;border-radius:26px 26px 0 0;padding:clamp(20px,4cqi,40px) clamp(18px,3.6cqi,38px) clamp(14px,2.4cqi,24px);background:var(--plate);box-shadow:0 0 0 .5px rgb(0 0 0/.06),0 0 50px rgb(40 30 25/.24)}
+@container (min-width:48rem){.c-job .side{margin:0;border-radius:var(--r-l) 0 0 var(--r-l)}}
+.c-job .live{display:grid;gap:clamp(16px,2.2cqi,24px);align-content:space-between}
+.c-job .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.c-job h3{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin:0;font:var(--display-weight) clamp(1.9rem,4.4cqi,2.75rem)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-job h3 .c-btn{font-size:1.0625rem}
+.c-job .top p{margin:6px 0 0;color:var(--muted);font-weight:500;text-wrap:balance}
+.c-job ul{list-style:none;margin:0;padding:0}
+.c-job li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:50px;font-weight:500}
+.c-job li>:first-child{flex:1 1 6rem}
+.c-job li>b{font-weight:600;font-variant-numeric:tabular-nums}
+.c-job .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.c-job .pay,.c-job .pay .face{width:100%}
+.c-job .pay{font-size:1.1875rem}
+.c-job .why,.c-job .told{margin:0;color:var(--muted);font-weight:500;font-size:var(--text-1);flex:1 1 9rem;min-height:1.5em}
+.c-job .why{flex-basis:100%;text-align:center}
+.c-job .foot{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;margin-inline:-.7em}
+.c-job .foot .destroy{margin-left:auto}
+.c-job .gone{display:grid;align-content:center;justify-items:start;gap:20px;min-height:20rem}
+.c-job .gone p{margin:0;color:var(--muted);font-weight:500}
+.c-job .ring{width:22px;height:22px;stroke-width:3;rotate:-90deg}
+.c-job .ring circle:last-child{stroke-dasharray:calc(var(--left,1)*100) 100;transition:stroke-dashoffset 1s linear,stroke-dasharray 1s linear}
+.c-job .ring circle:first-child{opacity:.22}
+.c-job .off .bike{opacity:.35}
+.c-job [hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.c-job :is(.bike,.wire,.tag,.ring circle){transition:none}}
+</style>
+<div class="c-job"><div class="all">
+  <div class="art"><div class="bike"><img src="pictures/made-8.webp" alt="A black road bicycle against a white wall. The front brake and the rear cable are marked.">
+    <span class="tag" style="left:46.5%;top:52%" aria-hidden="true">₹260</span><span class="tag ask" style="left:81%;top:38%" aria-hidden="true">?</span></div></div>
+  <div class="side"><div class="live">
+    <div class="top">
+      <div><h3>Ticket 2217<button class="c-btn icon small quiet" type="button" data-copy="2217" aria-label="Copy the ticket number"><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></span></button></h3><p><span>Asha Menon’s black road bike,</span> <span class="when">ready since 14:10</span></p></div>
+      <button class="c-btn icon second call" type="button" aria-label="Call Asha Menon"><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></span></button>
+    </div>
+    <ul>
+      <li><span>Brake pads, front pair</span><b>₹260</b></li>
+      <li class="open"><span>Rear cable</span><button class="c-btn small second" type="button" data-price="90"><span class="face">Charge the usual ₹90</span></button><b hidden>₹90</b></li>
+      <li class="less" hidden><span>A tenth off, for a regular</span><b></b></li>
+    </ul>
+    <div class="acts">
+      <button class="c-btn main large pay" type="button" aria-disabled="true" aria-describedby="c-job-why"><span class="face"><span class="say"><span class="on">Take payment</span><span>Waiting for the card…</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>Paid</span></span></span></button>
+      <p class="why" id="c-job-why" role="status">The rear cable has no price yet.</p>
+    </div>
+    <div class="acts">
+      <button class="c-btn second text" type="button"><span class="face"><span class="say"><span class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Text Asha</span><span>Sending…</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>Sent</span></span></span></button>
+      <p class="told" role="status">She has not been told yet.</p>
+    </div>
+    <div class="foot">
+      <button class="c-btn quiet line cut" type="button" aria-pressed="false"><span class="face">Take a tenth off</span></button><button class="c-btn destroy" type="button"><span class="face">Delete ticket</span></button>
+    </div>
+  </div>
+  <div class="gone" hidden><div><h3>Ticket 2217</h3><p class="left" role="status"></p></div><button class="c-btn second" type="button"><span class="face"><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9" pathLength="100"/></svg>Put it back</span></button></div></div>
+</div></div>
+<script type="module" async>
+// Press, stay down until `work` settles, say the result, then become ready again (or stay finished, if it can only happen `once`).
+// Labels in order: rest, busy, done.
+async function run(b, work, once) {
+  if (b.ariaBusy === 'true') return; const l = [...b.querySelectorAll('.say>*')], say = (n) => l.forEach((x, i) => x.classList.toggle('on', i === n));
+  clearTimeout(b.back); b.ariaBusy = 'true'; say(1);
+  try { await work(); say(2); if (!once) b.back = setTimeout(() => say(0), 2200); return true; } catch { say(0); return false; } finally { b.ariaBusy = 'false'; }
+}
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), clock = () => new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
+for (const job of document.querySelectorAll('.c-job')) {
+  const $ = (s) => job.querySelector(s), all = $('.all'), pay = $('.pay'), price = $('[data-price]'), why = $('.why'), live = $('.live'), gone = $('.gone'), cut = $('.cut'), tag = $('.tag.ask');
+  const sum = () => { const off = cut.ariaPressed === 'true' ? 35 : 0; $('.less').hidden = !off; $('.less b').textContent = `−₹${off}`; if (price.hidden) { pay.querySelector('.say>*').textContent = `Take ₹${350 - off}`; why.textContent = `Two parts, fitting included${off ? ', a tenth taken off' : ''}.`; } return 350 - off; };
+  price.addEventListener('click', () => { price.hidden = true; price.nextElementSibling.hidden = false; pay.ariaDisabled = 'false'; all.classList.add('priced'); tag.textContent = '₹90'; tag.classList.add('hop'); setTimeout(() => tag.classList.remove('hop'), 160); sum(); pay.focus(); });
+  cut.addEventListener('click', () => { const on = cut.ariaPressed !== 'true'; cut.ariaPressed = String(on); sum(); });
+  // Blocked is not dead: it leads to the thing that unblocks it.
+  pay.addEventListener('click', async () => { if (pay.matches('.over')) return; if (pay.ariaDisabled === 'true') return price.focus({ focusVisible: true }); cut.hidden = true; if (await run(pay, () => wait(1600), true)) { pay.classList.add('over'); pay.ariaDisabled = 'true'; why.textContent = `₹${sum()} by card at ${clock()}.`; } else cut.hidden = false; });
+  $('.text').addEventListener('click', async (e) => { const ok = await run(e.currentTarget, () => wait(1100)); $('.told').textContent = ok ? `She was told at ${clock()}.` : 'That did not go out. Try once more.'; });
+  $('.call').addEventListener('click', () => { $('.told').textContent = 'Calling on the shop phone. Pick it up.'; });
+  $('[data-copy]').addEventListener('click', async (e) => { const b = e.currentTarget, p = b.querySelector('path'), was = (b.was ??= p.getAttribute('d')); try { await navigator.clipboard.writeText(b.dataset.copy); } catch { return; } p.setAttribute('d', 'M5 12.500l4.500 4.500L19 7'); b.ariaLabel = 'Copied'; clearTimeout(b.back); b.back = setTimeout(() => { p.setAttribute('d', was); b.ariaLabel = 'Copy the ticket number'; }, 1600); });
+  // Deleting waits eight seconds before it means it. The ring is the time that is left, and the same button takes it all back.
+  const left = $('.left'), ring = $('.ring'), WAIT = 8; let tick;
+  const swap = (off) => { live.hidden = off; gone.hidden = !off; all.classList.toggle('off', off); clearInterval(tick); if (off) { let n = WAIT; const say = () => { ring.style.setProperty('--left', n / WAIT); }; ring.style.display = ''; say(); left.textContent = `Goes in ${WAIT} seconds.`; tick = setInterval(() => { n--; say(); if (n < 1 || !job.isConnected) { clearInterval(tick); ring.style.display = 'none'; left.textContent = 'Deleted. It lies in the bin for thirty days.'; job.dispatchEvent(new CustomEvent('deleted', { bubbles: true })); } }, 1000); } (off ? gone.querySelector('button') : $('.destroy')).focus(); };
+  $('.destroy').addEventListener('click', () => swap(true)); gone.querySelector('button').addEventListener('click', () => swap(false));
+}
+</script>

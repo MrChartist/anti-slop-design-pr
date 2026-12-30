@@ -1,0 +1,55 @@
+<!--
+id: move-text-swap-melt
+title: One word in the headline melts into the next
+use: a sentence that stays true with four to seven different words in it: what you mend, where you go, who it is for
+not: words of very different length on a narrow page, or a sentence people must read in one go
+motion: every three seconds the letters run together and come out as the next word, the line closes up on a spring and the field takes the word's colour. It stops with the button, or when a hand or the focus is on it. Without motion it changes only when pressed
+keys: the word is a button for the next one; the round button stops and starts
+picture: one cut-out for each word (thing-9, thing-4, thing-7, thing-1, thing-8); the thing changes with its word
+-->
+<style>
+.c-move-text-swap-melt{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font:550 1.0625rem/1.42 var(--font-body)}
+.c-move-text-swap-melt :is(h2,h3){margin:0;font:var(--display-weight) 1em/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-move-text-swap-melt p{margin:0}.c-move-text-swap-melt [hidden]{display:none!important}
+.c-move-text-swap-melt :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-move-text-swap-melt{height:clamp(36rem,66.6cqi,56rem);color:oklch(from var(--accent) .2 .05 var(--h));background:radial-gradient(80cqi 60cqi at 50% -10%,oklch(from var(--accent) .95 .1 var(--h)),#0000 72%),oklch(from var(--accent) var(--l) var(--c) var(--h));--h:92;--l:.86;--c:.17}
+.c-move-text-swap-melt .veil{position:absolute;inset:0;z-index:-1;background:radial-gradient(80cqi 60cqi at 50% -10%,oklch(from var(--accent) .95 .1 var(--h)),#0000 72%),oklch(from var(--accent) var(--l) var(--c) var(--h));opacity:0}.c-move-text-swap-melt .veil.on{opacity:1;transition:opacity .8s}
+.c-move-text-swap-melt h2{position:absolute;left:0;right:0;top:7.4%;text-align:center;font-size:clamp(3.3rem,10.4cqi,11rem);font-weight:620;line-height:1.02;letter-spacing:-.045em;white-space:nowrap;text-wrap:nowrap}
+.c-move-text-swap-melt h2 span{display:block}.c-move-text-swap-melt h2>span+span{display:inline}
+/* The word wears a soft hollow of its own; the hollow follows the width of the word. */
+.c-move-text-swap-melt .word{all:unset;position:relative;display:inline-block;vertical-align:baseline;height:1.14em;line-height:1.14;width:var(--w,auto);padding:0 .2em;margin:.02em -.04em .1em .06em;border-radius:.42em;corner-shape:var(--corner);cursor:pointer;background:oklch(from var(--accent) .2 .05 var(--h)/.1);box-shadow:inset 0 .02em .05em oklch(from var(--accent) .2 .05 var(--h)/.34),inset 0 .09em .16em -.06em oklch(from var(--accent) .2 .05 var(--h)/.24),0 1.5px 0 rgb(255 255 255/.55);-webkit-tap-highlight-color:transparent}
+.c-move-text-swap-melt .word:focus-visible{outline:4px solid currentColor;outline-offset:4px}.c-move-text-swap-melt .word:active{background:oklch(from var(--accent) .2 .05 var(--h)/.16)}
+.c-move-text-swap-melt .melt{position:absolute;inset:0;filter:url(#move-text-swap-melt-f)}.c-move-text-swap-melt .melt.still{filter:none}
+.c-move-text-swap-melt .melt b{position:absolute;left:50%;top:0;font-weight:inherit;line-height:1.14;translate:-50%;white-space:nowrap}
+/* The thing itself stands under its word: the old one sinks, the new one comes up on a spring */
+.c-move-text-swap-melt .its{position:absolute;inset:44% 22% 5%}.c-move-text-swap-melt .its img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;translate:0 26px;scale:.94;transform-origin:50% 100%;filter:drop-shadow(0 3px 3px rgb(0 0 0/.34)) drop-shadow(0 22px 20px rgb(0 0 0/.3));transition:opacity .28s,translate .3s,scale .3s}.c-move-text-swap-melt .its img.on{opacity:1;translate:none;scale:1;transition:opacity .35s .22s,translate .75s .22s var(--spring),scale .75s .22s var(--spring)}
+.c-move-text-swap-melt .foot{position:absolute;inset:auto clamp(22px,4cqi,44px) clamp(22px,3.4cqi,36px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}.c-move-text-swap-melt .foot p{max-width:14.5rem;font-size:1.1875rem;line-height:1.36}
+.c-move-text-swap-melt .hush{display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;color:inherit;background:linear-gradient(rgb(255 255 255/.75),rgb(255 255 255/.35));box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgb(0 0 0/.12),0 14px 22px -12px rgb(0 0 0/.5);cursor:pointer;transition:scale .35s var(--spring)}.c-move-text-swap-melt .hush:active{scale:.94}.c-move-text-swap-melt .hush svg{width:22px;fill:currentColor}.c-move-text-swap-melt .hush[aria-pressed=true] .a,.c-move-text-swap-melt .hush:not([aria-pressed=true]) .b{display:none}
+@container (max-width:40rem){.c-move-text-swap-melt h2 span:first-child{display:grid;justify-items:center}.c-move-text-swap-melt .word{margin:.04em 0 .1em}.c-move-text-swap-melt{height:40rem}.c-move-text-swap-melt h2{font-size:clamp(2.6rem,13.6cqi,6.4rem);top:6%}.c-move-text-swap-melt h2 span+span{display:inline}.c-move-text-swap-melt .its{inset:40% 6% 20%}}
+@media (prefers-reduced-motion:reduce){.c-move-text-swap-melt *{transition:none!important}}
+.c-move-text-swap-melt .foot p{text-wrap:pretty}
+</style>
+<section class="c-move-text-swap-melt" aria-label="The mending room"><div class="veil"></div>
+  <h2><span>Your <button type="button" class="word">&#8203;<span class="melt still" aria-hidden="true"><b></b><b></b></span></button></span><span>is not dead </span><span>yet.</span></h2>
+  <div class="its" aria-hidden="true"><img src="pictures/thing-9.webp" alt=""><img src="pictures/thing-4.webp" alt=""><img src="pictures/thing-7.webp" alt=""><img src="pictures/thing-1.webp" alt=""><img src="pictures/thing-8.webp" alt=""></div>
+  <div class="foot"><p></p><button type="button" class="hush" aria-pressed="false" aria-label="Stop the words"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M8.6 5.4v13.200M15.4 5.4v13.200" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path class="b" d="M8.4 5.9v12.2c0 .8.8 1.3 1.5.9l9.8-6.1c.7-.4.7-1.4 0-1.8L9.900 5c-.7-.4-1.500.1-1.500.9z"/></svg></button></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="move-text-swap-melt-f" x="-20%" y="-20%" width="140%" height="140%"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 24 -9.500"/></filter></svg>
+</section>
+<script type="module" async>
+const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
+/* The word, what is said about it, then the field: hue, light, colour */
+const WORDS = [['teapot', 'Teapots: a new knob, a chip filled. €14, back on Friday.', 92, .86, .17], ['watch', 'Watches: cleaned, oiled, set to the station clock. From €35.', 192, .82, .09], ['armchair', 'Armchairs: springs, webbing, one new leg. From €60, and we fetch it.', 22, .78, .13], ['violin', 'Violins: pegs, a crack, a new bridge. From €40, played before it leaves.', 155, .84, .12], ['fan', 'Fans: one rib at a time, €4 a rib.', 300, .83, .09]];
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-move-text-swap-melt')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
+  const $ = (q) => s.querySelector(q), word = $('.word'), melt = $('.melt'), [a, b] = melt.children, veil = $('.veil'), hush = $('.hush'), say = $('.foot p'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let at = 0, m = 1, w = 0, v = 0, to = 0, off = calm, over = false, seen = false, timer;
+  const one = (e, k) => { e.style.filter = k > .995 ? 'none' : `blur(${Math.min(.5, .045 * (1 / Math.max(.01, k) - 1)).toFixed(3)}em)`; e.style.opacity = k < .01 ? 0 : k ** .42; };
+  const draw = () => { word.style.setProperty('--w', `${w.toFixed(1)}px`); one(a, 1 - m); one(b, m); melt.classList.toggle('still', m >= 1); };
+  const run = steps((dt) => { v += ((to - w) * 150 - v * 17) * dt; w += v * dt; m = Math.min(1, m + dt / .62); if (m >= 1 && Math.abs(to - w) + Math.abs(v) < .05) { w = to; v = 0; return false; } return true; }, draw);
+  const tint = (e, [, , h, l, c]) => { e.style.setProperty('--h', h); e.style.setProperty('--l', l); e.style.setProperty('--c', c); };
+  const its = [...s.querySelectorAll('.its img')], show = (i, quick) => { its.forEach((e, n) => e.classList.toggle('on', n === i)); const old = WORDS[at]; at = i; const n = WORDS[i]; a.textContent = quick ? '' : old[0]; b.textContent = n[0]; to = b.offsetWidth; word.ariaLabel = `${n[0]}. Another one?`; say.textContent = n[1]; if (quick) { m = 1; w = to; v = 0; tint(s, n); draw(); return; } tint(s, old); veil.classList.remove('on'); tint(veil, n); void veil.offsetWidth; veil.classList.add('on'); for (const e of [$('h2'), $('.foot')]) e.style.color = `oklch(from var(--accent) .2 .05 ${n[2]})`; m = 0; run(); };
+  const next = () => show((at + 1) % WORDS.length, calm), tick = () => { clearInterval(timer); if (!off) timer = setInterval(() => { if (!over && seen && !document.hidden) next(); }, 3000); };
+  word.addEventListener('click', () => { say.setAttribute('role', 'status'); next(); tick(); });
+  word.addEventListener('pointerenter', (e) => { over = e.pointerType === 'mouse'; }); word.addEventListener('pointerleave', () => { over = false; }); word.addEventListener('focus', () => { over = word.matches(':focus-visible'); }); word.addEventListener('blur', () => { over = false; });
+  hush.addEventListener('click', () => { off = !off; hush.ariaPressed = String(off); hush.ariaLabel = off ? 'Let the words run' : 'Stop the words'; tick(); }); if (calm) hush.hidden = true;
+  const fit = () => { if (m < 1) return; to = w = b.offsetWidth; draw(); }; show(0, true); tick(); new ResizeObserver(fit).observe(s); new ResizeObserver(fit).observe(b); new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(s);
+})();
+</script>

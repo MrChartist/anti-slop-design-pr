@@ -1,0 +1,53 @@
+<!--
+id: sec-price-talk
+title: The price told in sentences, each with its own amount, and the sum at the end
+use: work whose price depends on a few plain things: cleaning, moving, a photographer, lessons
+not: fixed plans side by side, or a price you would rather not explain
+motion: a sentence opens where it belongs in 380ms and its amount goes into the sum, which counts there in 500ms
+keys: Tab through the pills, Space says yes or no; the rooms have minus and plus, or arrows
+picture: room-3.webp, a room that is done
+-->
+<style>
+.c-sec-price-talk{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-sec-price-talk *{box-sizing:border-box}
+.c-sec-price-talk :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-sec-price-talk :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-sec-price-talk :where(p){text-wrap:pretty}
+.c-sec-price-talk button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-sec-price-talk img{display:block;max-width:none}
+.c-sec-price-talk :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-sec-price-talk [hidden]{display:none!important}
+.c-sec-price-talk .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-sec-price-talk{color:oklch(from var(--accent) .22 .03 265);background:linear-gradient(#fff,oklch(from var(--accent) .965 .012 250))}
+.c-sec-price-talk .in{display:grid;min-height:min(66.7cqi,74rem)}
+.c-sec-price-talk .say{display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-width:0;padding:clamp(24px,4.4cqi,76px)}
+.c-sec-price-talk .talk{font-size:clamp(1.65rem,3.5cqi,3.9rem);line-height:1.2;letter-spacing:-.026em;font-family:var(--font-display);font-weight:var(--display-weight);text-wrap:pretty}
+/* What you pay for, already done: the room, and the sum in it. */
+.c-sec-price-talk .room{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:end;min-height:23rem;padding:clamp(22px,3.4cqi,60px);color:#fff}.c-sec-price-talk .room img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 66%}.c-sec-price-talk .room::after{content:"";position:absolute;z-index:-1;inset:34% 0 0;background:linear-gradient(#0000,rgb(9 14 22/.66) 52%,rgb(9 14 22/.88))}
+.c-sec-price-talk .talk .l{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .38s var(--ease-out),opacity .3s;visibility:hidden}.c-sec-price-talk .talk .l.on{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .38s var(--ease-out),opacity .4s .1s}.c-sec-price-talk .talk .l>div{overflow:hidden}.c-sec-price-talk .talk p{padding-bottom:.34em}.c-sec-price-talk .talk .l:first-child p{padding-top:6px}
+.c-sec-price-talk .talk b{font-weight:inherit;white-space:nowrap;color:oklch(from var(--accent) .52 .22 262);font-variant-numeric:tabular-nums}.c-sec-price-talk .talk b.less{color:oklch(from var(--accent) .5 .14 155)}
+.c-sec-price-talk .rooms{display:inline-flex;align-items:center;vertical-align:middle;margin-block:-4px;height:52px;border-radius:99px;background:oklch(from var(--accent) .92 .015 255);box-shadow:inset 0 2px 5px oklch(from var(--accent) .4 .05 260/.3),inset 0 -1px 0 #fff;font-size:.82em}
+.c-sec-price-talk .rooms button{width:44px;height:44px;margin:4px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.16),0 5px 10px -4px rgb(0 0 0/.34);font-size:1.5rem;line-height:1;transition:scale .3s var(--spring)}.c-sec-price-talk .rooms button:active{scale:.92}.c-sec-price-talk .rooms button:disabled{opacity:.45;box-shadow:none}.c-sec-price-talk .rooms output{min-width:5.4em;padding:0 .3em;text-align:center;letter-spacing:-.02em}
+.c-sec-price-talk .pills{display:flex;flex-wrap:wrap;gap:10px;max-width:34rem}
+.c-sec-price-talk .pills button{height:52px;padding:0 24px;border-radius:99px;font-weight:600;background:#fff;box-shadow:inset 0 -2px 3px oklch(from var(--accent) .7 .03 255/.3),0 1px 2px oklch(from var(--accent) .4 .05 260/.24),0 9px 16px -8px oklch(from var(--accent) .4 .07 260/.5);transition:box-shadow .2s,background .25s,color .25s,scale .3s var(--spring)}.c-sec-price-talk .pills button:active{scale:.97}.c-sec-price-talk .pills [aria-pressed=true]{background:oklch(from var(--accent) .52 .22 262);color:#fff;box-shadow:inset 0 2px 5px rgb(0 0 0/.32)}
+.c-sec-price-talk .sum .d{display:block;font-size:clamp(6.6rem,19cqi,21rem);line-height:.76;letter-spacing:-.065em;font-variant-numeric:tabular-nums;margin-left:-.04em}.c-sec-price-talk .sum span{display:block;margin-bottom:clamp(14px,1.8cqi,30px);font-weight:650;font-size:clamp(1.1875rem,1.9cqi,2rem)}
+@container (min-width:52rem){.c-sec-price-talk .in{grid-template-columns:minmax(0,1fr) 43cqi}}
+@media (prefers-reduced-motion:reduce){.c-sec-price-talk *,.c-sec-price-talk ::before,.c-sec-price-talk ::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-sec-price-talk .pills [aria-pressed=true]{outline:3px solid Highlight}}
+</style>
+<section class="c-sec-price-talk" aria-label="What it costs to have us clean"><div class="in"><div class="say"><div class="talk"></div><div class="pills" role="group" aria-label="What else"></div></div><div class="room"><img src="pictures/room-3.webp" alt="A made bed between two lamps, in a room lined with wood"><div class="sum"><span></span><strong class="d" aria-hidden="true"></strong></div></div><p class="sr" role="status"></p></div></section>
+<script type="module" async>
+const WORD = ['', 'one room', 'two rooms', 'three rooms', 'four rooms', 'five rooms', 'six rooms'], NUM = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen'], CASH = (n) => `€${n}`;
+/* Each line: key, pill, how much it adds to the visit (given rooms and what stands so far), how it is said. */
+const LINE = [['oven', 'The oven too', () => 12, () => ['The oven takes half an hour, ', '.']], ['glass', 'Windows', (r) => (2 * r + 1) * 4, (r) => [`You have ${NUM[2 * r + 1]} windows, inside and out at €4 each, `, '.']], ['dog', 'There is a dog', () => 0, () => ['The dog adds hair and ', '. We like dogs.']], ['often', 'Every other week', (r, so) => -Math.round(so * .15), () => ['Every other week it stays nice, so ', '.']]];
+for (const s of document.querySelectorAll('.c-sec-price-talk')) {
+  const $ = (q) => s.querySelector(q), talk = $('.talk'), pills = $('.pills'), big = $('.sum .d'), cap = $('.sum span'), st = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)'), on = new Set(['oven', 'often']); let r = 2, shown = 0, raf = 0;
+  talk.innerHTML = `<div class="l on"><div><p>We clean <span class="rooms" role="group" aria-label="Rooms"><button type="button" aria-label="One room less">−</button><output></output><button type="button" aria-label="One room more">+</button></span> and the kitchen, bring our own things and are gone by noon, <b></b>.</p></div></div>${LINE.map(([k]) => `<div class="l" data-k="${k}"><div><p></p></div></div>`).join('')}`; pills.innerHTML = LINE.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="false">${t}</button>`).join('');
+  const [less, more] = talk.querySelectorAll('.rooms button'), out = talk.querySelector('output'), first = talk.querySelector('b');
+  const draw = (say) => { const base = 30 + 9 * r; let sum = base; out.textContent = WORD[r]; first.textContent = CASH(base); less.disabled = r === 1; more.disabled = r === 6;
+    for (const [k, , f, w] of LINE) { const v = f(r, sum), e = talk.querySelector(`[data-k=${k}]`), y = on.has(k), [a, b] = w(r); if (y) sum += v; e.classList.toggle('on', y); e.querySelector('p').innerHTML = `${a}<b${v < 0 ? ' class="less"' : ''}>${v ? v < 0 ? `${CASH(-v)} off` : CASH(v) : 'nothing'}</b>${b}`; pills.querySelector(`[data-k=${k}]`).ariaPressed = String(y); }
+    cap.textContent = on.has('often') ? 'Every other week' : 'For one visit'; cancelAnimationFrame(raf); const a = shown, t0 = performance.now(), f = (n) => { const u = Math.min(1, (n - t0) / 500); shown = Math.round(a + (sum - a) * (1 - (1 - u) ** 3)); big.textContent = CASH(shown); if (u < 1) raf = requestAnimationFrame(f); }; if (calm.matches || !say) { shown = sum; big.textContent = CASH(sum); } else raf = requestAnimationFrame(f); if (say) st.textContent = `€${sum} a visit.`; };
+  less.onclick = () => { r--; draw(true); if (less.disabled) more.focus(); }; more.onclick = () => { r++; draw(true); if (more.disabled) less.focus(); }; talk.querySelector('.rooms').onkeydown = (e) => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d && WORD[r + d]) { e.preventDefault(); r += d; draw(true); } };
+  pills.onclick = (e) => { const k = e.target.closest('button')?.dataset.k; if (!k) return; if (!on.delete(k)) on.add(k); draw(true); }; draw();
+}
+</script>

@@ -1,0 +1,84 @@
+<!--
+id: move-assemble-scroll
+title: A nest box puts itself together as you scroll
+use: how a thing is made or built, step by step: a kit, a piece of furniture, a machine, a recipe with layers
+not: more than eight parts, or a thing nobody has to understand
+motion: at first the box hangs apart, every board straight out from its place; one after the other they close up; the scroll moves it one to one and a short glide takes the steps out of the wheel. Stop and it stops, scroll back and it comes apart. The whole box turns a little, so that every joint is seen once
+keys: Tab to the steps, arrow and Page keys scroll them, Home and End go to the ends
+scene: six boards cut from the photograph work-3.webp, stood up in three dimensions in one light
+-->
+<style>
+.c-move-assemble-scroll{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:clamp(38rem,66.6cqi,56rem);border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-move-assemble-scroll *{box-sizing:border-box}.c-move-assemble-scroll [hidden]{display:none!important}
+.c-move-assemble-scroll h2{margin:0;font:var(--display-weight) var(--h,clamp(2.5rem,6cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-move-assemble-scroll p{margin:0;font-weight:500;font-size:1.0625rem;text-wrap:pretty}
+.c-move-assemble-scroll{--ink:oklch(from var(--accent) .22 .05 150);color:var(--ink);background:oklch(from var(--accent) .88 .06 140)}
+.c-move-assemble-scroll .far{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;object-position:60% 50%;filter:blur(5px);pointer-events:none}.c-move-assemble-scroll .far+i{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgb(255 255 255/.86),rgb(255 255 255/.7) 40%,rgb(255 255 255/0) 68%)}
+.c-move-assemble-scroll .roll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior-y:auto;scrollbar-width:none;outline:0}.c-move-assemble-scroll .roll::-webkit-scrollbar{display:none}
+.c-move-assemble-scroll .roll:focus-visible~.ring{outline:3px solid var(--ink);outline-offset:-8px;border-radius:inherit}.c-move-assemble-scroll .ring{position:absolute;inset:0;border-radius:var(--r-l);corner-shape:var(--corner);pointer-events:none}
+.c-move-assemble-scroll .stage{position:sticky;top:0;height:calc(100% - 1900px);overflow:hidden;perspective:1300px;perspective-origin:50% 30%;pointer-events:none}
+.c-move-assemble-scroll .box{position:absolute;left:73%;top:52%;width:0;height:0;scale:var(--z,1.32);transform-style:preserve-3d}
+.c-move-assemble-scroll .p{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.c-move-assemble-scroll .p>i{position:absolute;overflow:hidden;background-color:oklch(from var(--accent) .74 .085 72);backface-visibility:visible}
+.c-move-assemble-scroll .p>i::before{content:"";position:absolute;left:50%;top:50%;width:var(--gl);height:calc(var(--gw) + 2px);translate:-50% -50%;rotate:var(--turn);background:var(--wood) var(--at)/760px auto oklch(.86 .085 74);background-blend-mode:multiply;filter:contrast(1.14) saturate(1.2) brightness(1.1)}
+.c-move-assemble-scroll .p>i::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgb(255 244 220/.16),#0000 46%),rgb(44 20 4/var(--d,0));box-shadow:inset 0 0 0 .6px rgb(255 240 214/.34)}
+.c-move-assemble-scroll .dark{background:rgb(0 0 0/.75)!important;border-radius:50%}
+.c-move-assemble-scroll .floor{position:absolute;left:73%;top:52%;width:420px;height:80px;margin:calc(103px*var(--z,1.32)) 0 0 -210px;scale:calc(var(--z,1.32)/1.32);border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.42),rgb(0 0 0/.14) 60%,#0000)}
+.c-move-assemble-scroll .way{height:calc(100% + 1900px)}
+.c-move-assemble-scroll .steps{list-style:none;margin:0;padding:0;position:absolute;inset:clamp(22px,4cqi,40px) clamp(20px,4cqi,44px)}
+.c-move-assemble-scroll li{position:absolute;inset:0;width:44%;display:grid;align-content:center;opacity:0;translate:0 26px;transition:opacity .16s,translate .45s var(--ease-out)}.c-move-assemble-scroll li.on{opacity:1;translate:none;transition:opacity .3s .12s,translate .5s .08s var(--ease-out)}.c-move-assemble-scroll li.on~li{translate:0 -26px}
+.c-move-assemble-scroll h2{--h:clamp(2.7rem,7.8cqi,8rem)}.c-move-assemble-scroll li p{margin-top:16px;max-width:29ch;font-size:clamp(1.125rem,1.75cqi,1.6rem)}
+.c-move-assemble-scroll .bar{position:absolute;left:clamp(20px,4cqi,44px);bottom:clamp(22px,3.6cqi,36px);display:flex;gap:7px;pointer-events:none}.c-move-assemble-scroll .bar i{width:26px;height:5px;border-radius:3px;background:oklch(from var(--ink) l c h/.2);overflow:hidden}.c-move-assemble-scroll .bar i::after{content:"";display:block;height:100%;background:var(--ink);border-radius:3px;transform:translateX(calc(var(--f,0)*100% - 100%))}
+@container (max-width:40rem){.c-move-assemble-scroll .stage :is(.box,.floor){left:50%;top:63%}.c-move-assemble-scroll .far+i{background:linear-gradient(rgb(255 255 255/.88),rgb(255 255 255/.7) 34%,rgb(255 255 255/0) 58%)}.c-move-assemble-scroll li{width:auto;align-content:start}.c-move-assemble-scroll li p{margin-top:10px;font-size:1.0625rem;max-width:none}.c-move-assemble-scroll h2{--h:10.4cqi}}
+@media (prefers-reduced-motion:reduce){.c-move-assemble-scroll li,.c-move-assemble-scroll li.on{transition:opacity .2s;translate:none!important}}
+@media (scripting:none){.c-move-assemble-scroll,.c-move-assemble-scroll .stage,.c-move-assemble-scroll .way{height:auto}.c-move-assemble-scroll :is(.roll,.stage,.steps,li){position:static;overflow:visible}.c-move-assemble-scroll .steps{display:grid;gap:28px;padding:clamp(22px,4cqi,40px) clamp(20px,4cqi,44px)}.c-move-assemble-scroll li{width:auto;opacity:1;translate:none}.c-move-assemble-scroll :is(.box,.floor,.bar,.ring){display:none}}
+@media (forced-colors:active){.c-move-assemble-scroll .p>i{border:1px solid}}
+</style>
+<section class="c-move-assemble-scroll" aria-label="How the nest box goes together">
+  <img class="far" src="pictures/green-3.webp" alt=""><i></i>
+  <div class="roll" tabindex="0" role="region" aria-label="Six steps, scroll to build">
+    <div class="way"><div class="stage"><div class="floor"></div><div class="box" aria-hidden="true"></div>
+    <ol class="steps">
+      <li class="on"><h2>One plank, six boards</h2><p>A nest box for the wall of a shed. Scroll, and it builds itself. Stop, and it waits.</p></li>
+      <li><h2>The back</h2><p>The longest board. The two ends that stick out are where the nails go.</p></li>
+      <li><h2>Two sides</h2><p>Cut on a slant, high at the back, so that rain runs off to the front.</p></li>
+      <li><h2>The floor</h2><p>Set a finger’s width up from the edge, where it stays dry.</p></li>
+      <li><h2>The front</h2><p>A hole of 32 mm lets in sparrows and great tits, and keeps a starling out.</p></li>
+      <li><h2>Then the roof</h2><p>One screw, not glue. It has to come off every autumn to clean the box.</p></li>
+    </ol></div></div></div>
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><i class="ring"></i>
+</section>
+<script type="module" async>
+// Sizes in tenths of a hand: across, deep, high in front, high at the back, and how thick a board is.
+const WOOD = 'pictures/work-3.webp', W = 132, D = 118, F = 158, B = 190, T = 11, SL = Math.atan2(B - F, D) * 180 / Math.PI;
+// One face: width, height, how it stands, its share of light, the way of the grain, and its outline.
+const face = (w, h, t, dir = '90deg', clip = '', d) => `<i data-n="${d}" style="width:${w}px;height:${h}px;margin:${-h / 2}px 0 0 ${-w / 2}px;transform:${t};--gl:${dir === '90deg' ? h : w}px;--gw:${dir === '90deg' ? w : h}px;--turn:${dir === '90deg' ? 90 : 0}deg;--at:${-(352 + ((w * 7 + h * 13) % 97) / 97 * Math.max(0, 292 - (dir === '90deg' ? h : w))).toFixed(0)}px ${-(122 + ((w * 11 + h * 5) % 89) / 89 * Math.max(0, 380 - (dir === '90deg' ? w : h))).toFixed(0)}px;${clip}"></i>`;
+const board = (w, h, d, clip = '', extra = '') => face(w, h, `translateZ(${d / 2}px)`, '90deg', clip, '0 0 1') + face(w, h, `rotateY(180deg) translateZ(${d / 2}px)`, '90deg', clip, '0 0 -1') + face(d, h, `rotateY(90deg) translateZ(${w / 2}px)`, '90deg', '', '1 0 0') + face(d, h, `rotateY(-90deg) translateZ(${w / 2}px)`, '90deg', '', '-1 0 0') + face(w, d, `rotateX(90deg) translateZ(${h / 2}px)`, '0deg', '', '0 -1 0') + face(w, d, `rotateX(-90deg) translateZ(${h / 2}px)`, '0deg', '', '0 1 0') + extra;
+const hole = `-webkit-mask:radial-gradient(circle at 50% 31%,#0000 21px,#000 21.6px);mask:radial-gradient(circle at 50% 31%,#0000 21px,#000 21.6px)`, slope = (B - F), sideH = B;
+const slant = (m) => `clip-path:polygon(${m ? `0 ${slope}px,100% 0` : `0 0,100% ${slope}px`},100% 100%,0 100%)`;
+const side = (x) => face(D, sideH, `rotateY(90deg) translateZ(${T / 2}px)`, '90deg', slant(1), '1 0 0') + face(D, sideH, `rotateY(-90deg) translateZ(${T / 2}px)`, '90deg', slant(0), '-1 0 0') + face(T, F, `translate3d(0,${slope / 2}px,${D / 2}px)`, '90deg', '', '0 0 1') + face(T, B, `translateZ(${-D / 2}px) rotateY(180deg)`, '90deg', '', '0 0 -1') + face(T, Math.hypot(D, slope), `translateY(${-B / 2 + slope / 2}px) rotateX(${90 - SL}deg)`, '0deg', '', '0 -1 .3') + face(T, D, `translateY(${B / 2}px) rotateX(-90deg)`, '0deg', '', '0 1 0');
+// Board: what it is made of, where it belongs [x, y, z, turn x], how far off it waits, straight out from its place [x, y, z, turns], and the step it moves in.
+const PARTS = [
+  [board(W, B + 62, T), [0, 0, -D / 2 - T / 2, 0], [0, 0, -92, 0, 0, 0], 0],
+  [side(), [-W / 2 + T / 2, 0, 0, 0], [-74, 0, 0, 0, 0, 0], 1],
+  [side(), [W / 2 - T / 2, 0, 0, 0], [74, 0, 0, 0, 0, 0], 1.22],
+  [board(W - T * 2, D, T), [0, B / 2 - 20, 0, 90], [0, 74, 0, 0, 0, 0], 2],
+  [board(W, F, T, hole, '<i class="dark" style="width:44px;height:44px;margin:-52px 0 0 -22px;transform:translateZ(-12px)"></i>'), [0, slope / 2, D / 2 + T / 2, 0], [0, 0, 128, 0, 0, 0], 3],
+  [board(W + 34, Math.hypot(D, slope) + 46, T), [0, -B / 2 + slope / 2 - T / 2 - 3, 12, 90 - SL], [0, -62, 0, 0, 0, 0], 4]];
+for (const s of document.querySelectorAll('.c-move-assemble-scroll')) {
+  const roll = s.querySelector('.roll'), box = s.querySelector('.box'), li = [...s.querySelectorAll('li')], bar = s.querySelectorAll('.bar i'), calm = matchMedia('(prefers-reduced-motion:reduce)'), cl = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, x) => a + (b - a) * x;
+  box.style.setProperty('--wood', `url("${new URL(WOOD, document.baseURI).href}")`); box.innerHTML = PARTS.map((p) => `<div class="p">${p[0]}</div>`).join(''); const P = [...box.children].map((e, i) => ({ e, f: [...e.querySelectorAll('[data-n]')].map((x) => [x, x.dataset.n.split(' ').map(Number), '']), at: PARTS[i][1], from: PARTS[i][2], s: PARTS[i][3] })); let t = 0, v = 0, want = 0, on = 0;
+  // Light from above on the left, for every face of every board as it turns.
+  const turn = ([x, y, z], [ax, ay, az]) => { const R = Math.PI / 180; let c = Math.cos(az * R), n = Math.sin(az * R); [x, y] = [x * c - y * n, x * n + y * c]; c = Math.cos(ay * R); n = Math.sin(ay * R); [x, z] = [x * c + z * n, z * c - x * n]; c = Math.cos(ax * R); n = Math.sin(ax * R); [y, z] = [y * c - z * n, y * n + z * c]; return [x, y, z]; };
+  const draw = () => {
+    const ry = -34 + t * 5.4 - Math.sin(cl((t - 3.4) / 1.6) * Math.PI) * 6, rx = -14 - Math.sin(cl(t / 5) * Math.PI) * 6; box.style.transform = `scale3d(${[1, 1, 1].fill((.84 + cl(t / 4.6) * .2).toFixed(3))}) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    for (const p of P) { const x = cl((t - p.s) / .78), a = 1 - Math.pow(1 - x, 2.4) * (1 - x * .4), b = 1 - a, [fx, fy, fz, ax, ay, az] = p.from, [X, Y, Z, A] = p.at, lift = Math.sin(a * Math.PI) * 6, r = [mix(A + ax, A, a), ay * b, az * b];
+      p.e.style.transform = `translate3d(${(X + fx * b).toFixed(1)}px,${(Y + fy * b - lift).toFixed(1)}px,${(Z + fz * b).toFixed(1)}px) rotateX(${r[0].toFixed(2)}deg) rotateY(${r[1].toFixed(2)}deg) rotateZ(${r[2].toFixed(2)}deg)`;
+      for (const f of p.f) { const n = turn(turn(f[1], r), [rx, ry, 0]), d = Math.max(0, Math.min(.62, .36 - (-n[0] * .34 - n[1] * .62 + n[2] * .5) * .4)).toFixed(2); if (d !== f[2]) f[0].style.setProperty('--d', f[2] = d); } }
+    s.querySelector('.floor').style.opacity = cl(t / 2).toFixed(2); bar.forEach((b, i) => b.style.setProperty('--f', cl((t - i) / .9).toFixed(3))); };
+  const step = (dt) => { v += ((want - t) * 190 - v * 26) * dt; t += v * dt; if (Math.abs(want - t) < .0006 && Math.abs(v) < .004) { t = want; v = 0; return false; } return true; };
+  let raf = 0, last = 0; const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }, tick = (now) => { let dt = Math.min(.2, (now - last) / 1000), on = true; last = now; for (; dt > 0 && on; dt -= .004) on = step(Math.min(dt, .004)); draw(); raf = on ? requestAnimationFrame(tick) : 0; };
+  const read = () => { const max = roll.scrollHeight - roll.clientHeight; want = max > 0 ? cl(roll.scrollTop / max) * 5 : 0; const n = Math.round(want + (want > on ? .12 : -.12)); const k = Math.max(0, Math.min(5, n)); if (k !== on) { li[on].classList.remove('on'); li[on = k].classList.add('on'); } if (calm.matches) { t = Math.round(want); draw(); } else run(); };
+  roll.addEventListener('scroll', read, { passive: true }); new ResizeObserver(() => { const w = roll.clientWidth; s.style.setProperty('--z', w < 640 ? .98 : Math.min(1.7, w / 720, roll.clientHeight / 440).toFixed(3)); read(); }).observe(roll); t = want; draw();
+}
+</script>

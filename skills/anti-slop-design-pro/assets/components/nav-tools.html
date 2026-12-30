@@ -1,0 +1,118 @@
+<!--
+id: nav-tools
+title: A tray of tools over a canvas
+use: marking something up together: a plan, a photograph, a map, a page
+not: a form or a list; or an editor that needs thirty tools
+motion: the chosen tool rises out of the tray on a spring, 420ms; drawing and moving follow the hand with no delay
+keys: H, P, N, S, C and Z take a tool; on the canvas the arrows move, plus and minus zoom, Enter puts a note or a shape in the middle, Control Z takes back
+picture: your own, wide: what is being talked about
+-->
+<style>
+/* Lightness and hue are said outright: a red pen is red and a note is yellow in every look. */
+.c-nav-tools{--c:var(--c1);--c1:oklch(from var(--accent) .6 .2 27);--c2:oklch(from var(--accent) .55 .17 255);--c3:oklch(from var(--accent) .82 .165 88);--c4:oklch(from var(--accent) .58 .13 155);--c5:oklch(from var(--accent) .22 .03 h);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);background:#000;font-family:var(--font-body)}
+.c-nav-tools .desk{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:var(--cur,grab);user-select:none;-webkit-user-select:none}
+.c-nav-tools .desk:focus-visible{outline:3px solid var(--accent);outline-offset:-6px;border-radius:var(--r-l)}
+.c-nav-tools .world{position:absolute;left:0;top:0;width:1100px;height:733px;transform-origin:0 0}
+.c-nav-tools .world>img,.c-nav-tools .ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.c-nav-tools .ink{overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.c-nav-tools .note{position:absolute;width:158px;min-height:148px;padding:16px 15px;background:linear-gradient(170deg,rgb(255 255 255/.4),#0000 60%),oklch(from var(--accent) .9 .12 97);color:rgb(0 0 0/.88);box-shadow:0 1px 1px rgb(0 0 0/.16),0 16px 20px -12px rgb(0 0 0/.46);border-radius:3px 3px 22px 3px/3px 3px 9px 3px;font-weight:600;font-size:1.125rem;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere;transform-origin:50% 0;cursor:grab}
+.c-nav-tools .note:focus{outline:2.5px solid var(--accent);outline-offset:3px;cursor:text;user-select:text;-webkit-user-select:text}
+.c-nav-tools .note:empty::before{content:"Write here";opacity:.6}
+.c-nav-tools button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-nav-tools nav{position:absolute;z-index:2;left:50%;bottom:clamp(12px,2.2cqi,22px);translate:-50% 0;color:var(--ink)}
+.c-nav-tools .tray{display:flex;height:96px;padding:0 24px;border-radius:min(var(--radius-control),32px);corner-shape:var(--corner);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}
+.c-nav-tools .tray button{position:relative;width:88px;height:96px;clip-path:inset(-60px -8px 0)}
+.c-nav-tools .tray svg{position:absolute;left:50%;top:16px;width:74px;height:111px;margin-left:-37px;filter:drop-shadow(0 2px 2px rgb(0 0 0/.2)) drop-shadow(0 8px 8px rgb(0 0 0/.18));transition:translate .42s var(--spring)}
+.c-nav-tools .tray [aria-pressed=true] svg{translate:0 -42px}
+.c-nav-tools .rack{position:absolute;left:50%;bottom:calc(100% + 46px);translate:-50% 0;display:flex;align-items:center;gap:4px;padding:7px;border-radius:min(var(--radius-control),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);transform-origin:50% 130%;transition:opacity .18s,scale .3s var(--spring),visibility .18s}
+.c-nav-tools .rack:not(.on){opacity:0;scale:.8;visibility:hidden;transition-duration:.12s}
+.c-nav-tools .rack button{display:grid;place-items:center;min-width:48px;height:48px;border-radius:min(var(--radius-control),99px);font-weight:600;font-variant-numeric:tabular-nums}
+.c-nav-tools .rack svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c-nav-tools .rack [aria-pressed=true]{background:color-mix(in oklab,var(--ink) 11%,transparent)}
+.c-nav-tools .dab{width:32px;height:32px;border-radius:50%;background:var(--d);box-shadow:inset 0 2px 3px rgb(255 255 255/.45),inset 0 -2px 4px rgb(0 0 0/.2),0 1px 3px rgb(0 0 0/.3)}
+.c-nav-tools .rack .pc{padding:0 10px;min-width:4.600rem}
+.c-nav-tools .back{position:absolute;z-index:1;right:clamp(12px,2.2cqi,22px);top:clamp(12px,2.2cqi,22px);display:flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 17px;border-radius:min(var(--radius-control),99px);background:linear-gradient(color-mix(in oklab,var(--surface) 34%,transparent),color-mix(in oklab,var(--surface) 34%,transparent)),var(--frost);color:var(--ink);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);font-weight:600;letter-spacing:-.01em}
+.c-nav-tools .back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.c-nav-tools .back[aria-disabled=true]{color:var(--muted);cursor:default}
+.c-nav-tools button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.c-nav-tools .tray button:focus-visible{outline-offset:-5px;border-radius:20px}
+.c-nav-tools .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (hover:hover){.c-nav-tools .tray button:not([aria-pressed=true]):hover svg{translate:0 -8px}}
+@container (max-width:36rem){.c-nav-tools .tray{height:84px;padding:0 8px}.c-nav-tools .tray [aria-pressed=true] svg{translate:0 -32px}.c-nav-tools .tray button{height:84px;width:clamp(44px,14.800cqi,64px);clip-path:inset(-44px 0 0)}.c-nav-tools .tray svg{width:52px;height:78px;margin-left:-26px;top:16px}}
+@media (forced-colors:active){.c-nav-tools :is(.tray,.rack,.back){border:1px solid ButtonText}.c-nav-tools .rack [aria-pressed=true]{outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-nav-tools *{transition:none!important}}
+</style>
+<div class="c-nav-tools">
+  <div class="desk" tabindex="0" role="application" aria-label="Bedroom, second try. A canvas to draw and write on"><div class="world"><img src="pictures/room-1.webp" alt="A white bedroom with a tall window, a floor lamp and a single bed"><svg class="ink" viewBox="0 0 1100 733" aria-hidden="true"><g style="stroke:var(--c1);stroke-width:5.500"><path d="M452 303c-58-10-108 16-112 54-4 40 46 62 100 58 52-4 92-30 86-66-6-34-52-54-104-44"/><path d="M536 372c60-46 128-44 176 22m2-34-1 35-34-9"/></g></svg><div class="note" role="textbox" aria-label="Note" style="left:592px;top:124px;rotate:2.500deg">Lamp on this side, for reading</div></div></div>
+  <button class="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5 4 9.500 8.500 14M4.500 9.500H14a5.500 5.500 0 0 1 0 11h-3"/></svg>Undo</button>
+  <nav aria-label="Tools"><div class="rack"></div><div class="tray"></div></nav><p class="sr" role="status"></p>
+</div>
+<script type="module" async>
+let seed = 0;
+/* The tools are drawn as things, each 60 by 90, so what rises out of the tray is the thing itself. */
+const G = (n, a, b, x = 1, y = 0) => `<linearGradient id="nav-tools-${n}" x2="${x}" y2="${y}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`, U = (n) => `url(#nav-tools-${n})`;
+const arrow = 'M17 16.500q-1-4 2.500-2.200l32 17.500q3.200 2-.4 3.300l-12.600 4.200 8.600 17q1.200 2.600-1.300 4l-5.600 2.900q-2.700 1.200-4-1.300l-8.600-17-9.300 9.400q-2.600 2.300-2.800-1.200z';
+const THINGS = {
+  hand: ['Move', 'h', () => `<path d="${arrow}" fill="${U('w')}" stroke="rgb(0 0 0/.16)"/><path d="${arrow}" fill="${U('s')}"/>`],
+  pen: ['Pen', 'p', () => `<path d="M21 30 27.500 8q2.500-5 5 0L39 30z" fill="${U('w')}"/><path d="M26 13.500 27.500 8q2.500-5 5 0l1.500 5.500z" style="fill:var(--c)"/><path d="M19 32q0-3 3-3h16q3 0 3 3v60H19z" fill="${U('w')}"/><path d="M19 42h22v9H19z" style="fill:var(--c)"/><path d="M19 32q0-3 3-3h16q3 0 3 3v60H19z" fill="none" stroke="rgb(0 0 0/.16)"/>`],
+  note: ['Note', 'n', () => `<rect x="11" y="20" width="42" height="60" rx="3" style="fill:oklch(from var(--accent) .8 .12 97)" transform="rotate(6 32 50)"/><path d="M8 19q0-3 3-3h36q3 0 3 3v44q-9 2-12 15H11q-3 0-3-3z" style="fill:oklch(from var(--accent) .91 .12 97)"/><path d="M50 63q-9 2-12 15 3-10 12-15z" fill="rgb(0 0 0/.24)"/><path d="M16 30h26M16 39h26M16 48h16" stroke="rgb(0 0 0/.42)" stroke-width="2.600" stroke-linecap="round"/>`],
+  shape: ['Shape', 's', () => `<rect x="21" y="34" width="34" height="34" rx="7" style="fill:var(--c)"/><rect x="21" y="34" width="34" height="34" rx="7" fill="${U('s')}"/><circle cx="23" cy="32" r="17.500" fill="${U('w')}" stroke="rgb(0 0 0/.14)"/>`],
+  colour: ['Colour', 'c', () => `<circle cx="30" cy="38" r="22" style="fill:var(--c)"/><circle cx="30" cy="38" r="22" fill="${U('b')}"/><ellipse cx="24" cy="26.500" rx="9" ry="5" fill="#fff" fill-opacity=".55" transform="rotate(-28 24 26.500)"/>`],
+  zoom: ['Zoom', 'z', () => `<path d="M25.500 46h9v44h-9z" style="fill:oklch(from var(--accent) .28 .03 h)"/><path d="M25.500 46h3v44h-3z" fill="rgb(255 255 255/.24)"/><circle cx="30" cy="30" r="19" fill="${U('g')}" stroke="${U('m')}" stroke-width="5.500"/><path d="M19 27a12 12 0 0 1 9-8.500" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`],
+};
+const W = 1100, H = 733, NS = 'http://www.w3.org/2000/svg', INK = ['c1', 'c2', 'c3', 'c4', 'c5'], INKS = ['Red', 'Blue', 'Yellow', 'Green', 'Black'], KINDS = { ring: 'M12 5.500c5 0 8.500 2.800 8.500 6.500S17 18.500 12 18.500 3.500 15.700 3.500 12 7 5.500 12 5.500Z', box: 'M4 6h16v12H4z', line: 'M5 18 19 6' };
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-nav-tools')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
+  const $ = (q) => s.querySelector(q), desk = $('.desk'), world = $('.world'), ink = $('.ink'), tray = $('.tray'), rack = $('.rack'), back = $('.back'), say = $('.sr'), calm = matchMedia('(prefers-reduced-motion:reduce)'), done = []; let tool = '', kind = 'ring', col = 'c1', base = 1, x = 0, y = 0, k = 1, id = 0, act = null;
+  tray.innerHTML = Object.entries(THINGS).map(([n, [w, key, art]], i) => `<button type="button" data-tool="${n}" aria-pressed="false" aria-label="${w}" aria-keyshortcuts="${key}" title="${w} (${key.toUpperCase()})"><svg viewBox="0 0 60 90" aria-hidden="true">${i || seed++ ? '' : `<defs>${G('w', '#fff', 'oklch(.86 0 0)')}${G('m', 'oklch(.95 0 0)', 'oklch(.7 0 0)')}${G('s', 'rgb(255 255 255/.4)', 'rgb(0 0 0/.12)', 1, 1)}${G('g', 'rgb(255 255 255/.8)', 'rgb(255 255 255/.24)', 1, 1)}${G('b', 'rgb(255 255 255/.3)', 'rgb(0 0 0/.34)', 0, 1)}</defs>`}${art()}</svg></button>`).join('');
+  /* The view: the picture always covers the canvas, so 100% is the whole of it. */
+  const put = () => { const w = desk.clientWidth, h = desk.clientHeight; k = Math.max(base, Math.min(base * 4, k)); x = Math.min(0, Math.max(w - W * k, x)); y = Math.min(0, Math.max(h - H * k, y)); world.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${k.toFixed(4)})`; const e = rack.querySelector('.pc'); if (e) e.textContent = `${Math.round(k / base * 100)}%`; };
+  const zoom = (by, px = desk.clientWidth / 2, py = desk.clientHeight / 2) => {
+    cancelAnimationFrame(id); const a = k, b = Math.max(base, Math.min(base * 4, by ? k * by : base)), wx = (px - x) / k, wy = (py - y) / k, t0 = performance.now(), at = (q) => { k = a * (b / a) ** q; x = px - wx * k; y = py - wy * k; put(); }; say.textContent = `Zoom ${Math.round(b / base * 100)}%`;
+    if (calm.matches) return at(1); const step = (t) => { const q = Math.min(1, Math.max(0, t - t0) / 320); at(1 - (1 - q) ** 4); if (q < 1) id = requestAnimationFrame(step); }; id = requestAnimationFrame(step);
+  };
+  const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const take = (n) => {
+    tool = n; for (const b of tray.children) b.setAttribute('aria-pressed', b.dataset.tool === n); desk.style.setProperty('--cur', n === 'hand' ? 'grab' : n === 'zoom' ? 'zoom-in' : 'crosshair');
+    const html = n === 'colour' ? INK.map((c, i) => `<button type="button" data-col="${c}" aria-label="${INKS[i]}" aria-pressed="${c === col}"><span class="dab" style="--d:var(--${c})"></span></button>`).join('') : n === 'shape' ? Object.entries(KINDS).map(([q, d]) => `<button type="button" data-kind="${q}" aria-label="${{ ring: 'Round', box: 'Box', line: 'Line' }[q]}" aria-pressed="${q === kind}">${svg(d)}</button>`).join('') : n === 'zoom' ? `<button type="button" data-zoom="0.667" aria-label="Zoom out">${svg('M6 12h12')}</button><button class="pc" type="button" data-zoom="0" title="Show all of it"></button><button type="button" data-zoom="1.500" aria-label="Zoom in">${svg('M6 12h12M12 6v12')}</button>` : '';
+    if (html) rack.innerHTML = html; rack.classList.toggle('on', !!html); put();
+  };
+  const keep = (e, what) => { done.push(e); back.ariaDisabled = 'false'; say.textContent = what; };
+  const undo = () => { const e = done.pop(); if (!e) return; e.remove(); back.ariaDisabled = String(!done.length); say.textContent = `Taken back. ${done.length} left`; };
+  const spot = (e) => { const r = desk.getBoundingClientRect(); return [(e.clientX - r.left - x) / k, (e.clientY - r.top - y) / k]; };
+  const mark = (t) => { const e = document.createElementNS(NS, t); e.setAttribute('style', `stroke:var(--${col});stroke-width:${(5.5 * base / k).toFixed(2)}`); ink.append(e); return e; };
+  const note = (a, b) => {
+    const e = document.createElement('div'); e.className = 'note'; e.setAttribute('role', 'textbox'); e.setAttribute('aria-label', 'Note'); e.style.cssText = `left:${a - 79}px;top:${b - 20}px;rotate:${done.length % 2 ? 2 : -2}deg`; world.append(e); keep(e, 'A note. Write in it.'); take('hand'); write(e); if (!calm.matches) e.animate([{ scale: 1.16, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+  };
+  const write = (e) => { e.contentEditable = 'true'; e.focus({ preventScroll: true }); const r = document.createRange(); r.selectNodeContents(e); r.collapse(false); getSelection().removeAllRanges(); getSelection().addRange(r); e.onblur = () => { e.contentEditable = 'false'; desk.scrollTo(0, 0); }; };
+  const form = (e, [a, b], [c, d]) => { for (const [q, v] of Object.entries(kind === 'ring' ? { cx: (a + c) / 2, cy: (b + d) / 2, rx: Math.abs(c - a) / 2, ry: Math.abs(d - b) / 2 } : kind === 'box' ? { x: Math.min(a, c), y: Math.min(b, d), width: Math.abs(c - a), height: Math.abs(d - b), rx: 6 } : { x1: a, y1: b, x2: c, y2: d })) e.setAttribute(q, v.toFixed(1)); };
+  const TAG = { ring: 'ellipse', box: 'rect', line: 'line' };
+  desk.addEventListener('pointerdown', (e) => {
+    const n = e.target.closest('.note'); if (e.button || act || n?.isContentEditable) return; e.preventDefault(); if (document.activeElement?.isContentEditable) document.activeElement.blur(); desk.focus({ preventScroll: true }); desk.setPointerCapture(e.pointerId); cancelAnimationFrame(id);
+    const p = spot(e); act = { id: e.pointerId, p, sx: e.clientX, sy: e.clientY, x, y, moved: false, n, t: e.timeStamp, vx: 0, vy: 0, lx: e.clientX, ly: e.clientY };
+    if (n) { act.nx = n.offsetLeft; act.ny = n.offsetTop; } else if (tool === 'pen' || tool === 'colour') { act.pts = [p]; act.e = mark('path'); act.e.setAttribute('d', `M${p[0].toFixed(1)} ${p[1].toFixed(1)}h.1`); } else if (tool === 'shape') { act.e = mark(TAG[kind]); form(act.e, p, p); }
+  });
+  desk.addEventListener('pointermove', (e) => {
+    if (!act || act.id !== e.pointerId) return; const p = spot(e), dx = e.clientX - act.sx, dy = e.clientY - act.sy; if (Math.hypot(dx, dy) > 4) act.moved = true;
+    if (act.n) { act.n.style.left = `${act.nx + dx / k}px`; act.n.style.top = `${act.ny + dy / k}px`; } else if (act.pts) { /* a curve through the middles of the points: smooth, and never ahead of the hand */
+      for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) act.pts.push(spot(q)); const f = (v) => v.toFixed(1), P = act.pts; act.e.setAttribute('d', `M${f(P[0][0])} ${f(P[0][1])}${P.slice(1).map((q, i) => `Q${f(P[i][0])} ${f(P[i][1])} ${f((P[i][0] + q[0]) / 2)} ${f((P[i][1] + q[1]) / 2)}`).join('')}L${f(p[0])} ${f(p[1])}`);
+    } else if (act.e) form(act.e, act.p, p); else if (tool === 'hand' || tool === 'zoom') { x = act.x + dx; y = act.y + dy; put(); const dt = Math.max(1, e.timeStamp - act.t); act.vx = act.vx * .5 + (e.clientX - act.lx) / dt * .5; act.vy = act.vy * .5 + (e.clientY - act.ly) / dt * .5; act.t = e.timeStamp; act.lx = e.clientX; act.ly = e.clientY; }
+  });
+  const drop = (e) => {
+    if (!act || act.id !== e.pointerId) return; const a = act, r = desk.getBoundingClientRect(); act = null; if (e.type === 'pointercancel') { a.e?.remove(); return; }
+    if (a.n) { if (!a.moved) write(a.n); } else if (a.pts) keep(a.e, 'A line'); else if (a.e) { if (!a.moved) form(a.e, [a.p[0] - 60, a.p[1] - 44], [a.p[0] + 60, a.p[1] + 44]); keep(a.e, 'A shape'); } else if (tool === 'note') note(...a.p); else if (tool === 'zoom' && !a.moved) zoom(e.shiftKey || e.altKey ? 1 / 1.5 : 1.5, e.clientX - r.left, e.clientY - r.top);
+    else if (a.moved && !calm.matches && e.timeStamp - a.t < 80) { let { vx, vy } = a, t = performance.now(); const go = (n) => { const dt = Math.min(200, Math.max(0, n - t)), f = .996 ** dt; t = n; x += vx * dt; y += vy * dt; vx *= f; vy *= f; put(); if (Math.hypot(vx, vy) > .02) id = requestAnimationFrame(go); }; id = requestAnimationFrame(go); }
+  };
+  desk.addEventListener('pointerup', drop); desk.addEventListener('pointercancel', drop);
+  desk.addEventListener('wheel', (e) => { if (!e.ctrlKey) return; e.preventDefault(); const r = desk.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, wx = (px - x) / k, wy = (py - y) / k; k = Math.max(base, Math.min(base * 4, k * Math.exp(-e.deltaY * .01))); x = px - wx * k; y = py - wy * k; put(); }, { passive: false });
+  tray.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) take(b.dataset.tool); });
+  rack.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.zoom) zoom(+b.dataset.zoom); if (b.dataset.kind) { kind = b.dataset.kind; take('shape'); rack.querySelector(`[data-kind=${kind}]`).focus(); } if (b.dataset.col) { col = b.dataset.col; s.style.setProperty('--c', `var(--${col})`); say.textContent = `${b.ariaLabel} pen`; take('pen'); tray.querySelector('[data-tool=pen]').focus({ preventScroll: true }); } });
+  back.onclick = undo;
+  s.addEventListener('keydown', (e) => {
+    if (e.target.isContentEditable) { if (e.key === 'Escape') { e.target.blur(); desk.focus({ preventScroll: true }); } return; } if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); return undo(); } if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const n = Object.keys(THINGS).find((t) => THINGS[t][1] === e.key.toLowerCase()); if (n) { e.preventDefault(); return take(n); } if (e.key === '+' || e.key === '=') zoom(1.5); if (e.key === '-') zoom(1 / 1.5); if (e.target !== desk) return;
+    const d = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[e.key]; if (d) { e.preventDefault(); x += d[0]; y += d[1]; put(); }
+    if (e.key === 'Enter') { const c = [(desk.clientWidth / 2 - x) / k, (desk.clientHeight / 2 - y) / k]; e.preventDefault(); if (tool === 'note') note(...c); if (tool === 'shape') { const m = mark(TAG[kind]); form(m, [c[0] - 60, c[1] - 44], [c[0] + 60, c[1] + 44]); keep(m, 'A shape'); } }
+  });
+  done.push(...ink.firstElementChild.children, $('.note')); let first = true;
+  new ResizeObserver(() => { const was = k / base, w = desk.clientWidth, h = desk.clientHeight; base = Math.max(w / W, h / H); k = base * was; if (first) { x = w / 2 - 550 * k; y = 0; first = false; } put(); }).observe(desk); take('pen');
+})();
+</script>

@@ -1,0 +1,70 @@
+<!--
+id: live-answer
+title: The headline answers
+use: one to three inputs change what the visitor would pay, save or wait
+not: the sum needs an explanation before it means anything; explain first
+motion: only the digits that changed roll, in the direction the number moved, 220ms; the bars fill under the thumb at once
+keys: native range inputs, so arrows go one step and Home and End the ends; the hours have two thumbs, each with its own name
+-->
+<style>
+.c-live{container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-live .all{display:grid;gap:clamp(28px,5cqi,56px);padding:clamp(24px,5cqi,60px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(60% 70% at 18% -10%,color-mix(in oklab,var(--accent) 9%,#0000),#0000),var(--plate);box-shadow:var(--plate-edge)}
+.c-live h2{margin:0;max-width:12ch;font:var(--display-weight) clamp(2.6rem,10cqi,6.75rem)/.98 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-live .n{display:inline-flex;overflow:clip;vertical-align:bottom;line-height:1.3;margin-block:-.16em;font-variant-numeric:tabular-nums;color:var(--accent)}
+.c-live .n i{font-style:normal;display:inline-block}
+.c-live .rows{display:grid;gap:clamp(20px,3cqi,30px) clamp(24px,4cqi,48px)}
+@container (min-width:44rem){.c-live .rows{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.c-live .q{display:grid;gap:12px;min-width:0;font-weight:600;letter-spacing:-.01em}
+.c-live .q>span{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.c-live output{white-space:nowrap;font-size:clamp(1.25rem,2.4cqi,1.5rem);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+/* A well with one bar for each: people, meetings, hours. What is counted can be counted. */
+.c-live .well{--t:34px;position:relative;height:72px;border-radius:min(var(--radius-control),24px);background:var(--well);box-shadow:var(--well-edge)}
+.c-live .bars{position:absolute;inset:16px calc(var(--t)/2 + 4px);background:linear-gradient(90deg,#0000 calc(var(--from,0)*100%),var(--accent) 0 calc(var(--to)*100%),#0000 0),color-mix(in oklab,var(--ink) 24%,#0000);-webkit-mask:linear-gradient(90deg,#000 54%,#0000 0) 0 0/calc(100%/var(--of)) 100%;mask:linear-gradient(90deg,#000 54%,#0000 0) 0 0/calc(100%/var(--of)) 100%}
+.c-live .bars.free{background:linear-gradient(90deg,var(--good) calc(min(var(--to),5/60)*100%),#0000 0),linear-gradient(90deg,var(--accent) calc(var(--to)*100%),#0000 0),color-mix(in oklab,var(--ink) 24%,#0000)}
+.c-live input{appearance:none;position:absolute;inset:0 4px;width:calc(100% - 8px);height:100%;margin:0;background:none;border-radius:inherit;touch-action:pan-y;cursor:grab;-webkit-tap-highlight-color:transparent}
+.c-live input::-webkit-slider-thumb{appearance:none;width:var(--t);height:58px;border:0;border-radius:min(var(--radius-control),17px);background:linear-gradient(90deg,#0000 calc(50% - 1.5px),color-mix(in oklab,var(--ink) 34%,#0000) 0 calc(50% + 1.5px),#0000 0) 50%/100% 20px no-repeat,var(--soft);box-shadow:var(--soft-edge);transition:box-shadow .2s;pointer-events:auto}
+.c-live input::-moz-range-thumb{width:var(--t);height:58px;border:0;border-radius:min(var(--radius-control),17px);background:var(--soft);box-shadow:var(--soft-edge);pointer-events:auto}
+.c-live input:active{cursor:grabbing}.c-live input:active::-webkit-slider-thumb{box-shadow:var(--soft-over)}
+.c-live input:focus-visible{outline:none}
+.c-live input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--ink);outline-offset:3px}
+.c-live input:focus-visible::-moz-range-thumb{outline:3px solid var(--ink);outline-offset:3px}
+.c-live .two input{pointer-events:none}
+.c-live .rule{margin:0;max-width:62ch;color:var(--muted);font-weight:500;text-wrap:pretty}
+.c-live .hush{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (forced-colors:active){.c-live .well{border:1px solid ButtonText}.c-live .bars{forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-live input::-webkit-slider-thumb{transition:none}}
+/* A very long word breaks and stays in its box */
+.c-live{overflow-wrap:break-word}
+</style>
+<section class="c-live" aria-labelledby="c-live-h"><div class="all">
+  <h2 id="c-live-h">You would pay <span class="n">$72</span> a month.</h2>
+  <div class="rows">
+    <div class="q"><span><label for="c-people">People</label> <output for="c-people">6</output></span><div class="well"><div class="bars" style="--of:40"></div><input id="c-people" type="range" min="1" max="40" value="6" data-k="people"></div></div>
+    <div class="q"><span><label for="c-meet">Meetings a month</label> <output for="c-meet">8</output></span><div class="well"><div class="bars free" style="--of:60"></div><input id="c-meet" type="range" min="1" max="60" value="8" data-k="meetings"></div></div>
+    <div class="q" role="group" aria-label="Help between which hours"><span><span>Help between</span> <output for="c-from c-till">9 to 17</output></span><div class="well two"><div class="bars" style="--of:24"></div><input id="c-from" type="range" min="0" max="24" value="9" data-k="from" aria-label="From"><input id="c-till" type="range" min="0" max="24" value="17" data-k="till" aria-label="Until"></div></div>
+  </div>
+  <p class="rule">Five meetings a month are free. After that it is $12 a person, and $2 more for each if you begin before 8 or end after 18.</p>
+  <p class="hush" role="status"></p>
+</div></section>
+<script type="module" async>
+// The one line to change: turn the inputs into the figure.
+const answer = ({ people, meetings, from, till }) => (meetings <= 5 ? 0 : people * (12 + (from < 8 || till > 18 ? 2 : 0))), money = (n) => `$${n.toLocaleString('en-US')}`;
+for (const root of document.querySelectorAll('.c-live')) {
+  const box = root.querySelector('.n'), live = root.querySelector('[role=status]'), calm = matchMedia('(prefers-reduced-motion: reduce)'), all = Object.fromEntries([...root.querySelectorAll('[data-k]')].map((e) => [e.dataset.k, e])), { from, till } = all; let was = 72, timer;
+  const roll = (to) => { const a = money(was).split(''), b = money(to).split(''), up = to > was ? 1 : -1; was = to;
+    box.replaceChildren(...b.map((ch, i) => { const e = document.createElement('i'); e.textContent = ch; const old = a[a.length - b.length + i];
+      if (!calm.matches && old !== ch) e.animate([{ transform: `translateY(${60 * up}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, delay: (b.length - i) * 18, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' });
+      return e; })); };
+  const show = () => { const v = Object.fromEntries(Object.entries(all).map(([k, e]) => [k, +e.value]));
+    for (const e of [all.people, all.meetings]) { e.closest('.q').querySelector('output').textContent = e.value; e.previousElementSibling.style.setProperty('--to', e.value / e.max); }
+    const h = from.closest('.q'); h.querySelector('output').textContent = `${v.from} to ${v.till}`; const b = h.querySelector('.bars').style; b.setProperty('--from', v.from / 24); b.setProperty('--to', v.till / 24); from.ariaValueText = `${v.from} o’clock`; till.ariaValueText = `${v.till} o’clock`; return v; };
+  root.addEventListener('input', (e) => {
+    // Two thumbs on one line never pass each other; an hour always lies between them.
+    if (e.target === from) from.value = Math.min(+from.value, +till.value - 1); if (e.target === till) till.value = Math.max(+till.value, +from.value + 1);
+    const n = answer(show()); if (n !== was) roll(n);
+    // Once it settles the figure is plain text again, so it can be read aloud, copied and found.
+    clearTimeout(timer); timer = setTimeout(() => { box.textContent = money(n); live.textContent = `You would pay ${money(n)} a month.`; }, 500);
+  });
+  show();
+}
+</script>

@@ -1,0 +1,50 @@
+<!--
+id: foot-question
+title: The last question
+use: help pages, guides, anything people came to with a question; the page ends by asking whether it worked
+not: a survey, stars, or a question nobody reads the answers to
+motion: the side you choose takes the whole width on a spring, 480ms, and carries what comes next
+keys: two buttons; after Yes the field has the focus, Escape takes the answer back
+-->
+<style>
+.c-flast{--ink:oklch(from var(--accent) .21 .02 h);--deep:oklch(from var(--accent) .3 min(c,.09) h);--pw:calc(100cqi + 34px);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;padding:clamp(10px,1.4cqi,16px);border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:oklch(from var(--accent) .9 .008 90);color:var(--ink);font-family:var(--font-body)}
+/* The kitchen itself. It keeps its shape at every width, so the drop always leaves the tap at the same place. */
+.c-flast .tap{position:absolute;z-index:-1;top:calc(var(--pw)*-.085);left:50%;width:var(--pw);aspect-ratio:3/2;translate:-50% 0;mask:linear-gradient(#000 80%,#0000)}.c-flast .tap img{display:block;width:100%;height:100%;object-fit:cover}.c-flast .tap::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(255 255 255/.5),#0000 46%)}
+.c-flast .tap i{position:absolute;z-index:1;left:51.6%;top:67.6%;width:calc(var(--pw)*.0075);height:calc(var(--pw)*.0105);border-radius:50%/64% 64% 36% 36%;background:linear-gradient(120deg,#fff 30%,oklch(.72 .03 235));box-shadow:0 0 0 .5px rgb(40 60 70/.4);opacity:0;animation:c-flast-drip 1.9s .6s 4 cubic-bezier(.6,0,.9,.5)}@keyframes c-flast-drip{0%{opacity:1;scale:.2}45%{opacity:1;scale:1;translate:0 0}72%{opacity:1;scale:.9 1.25;translate:0 calc(var(--pw)*.103)}73%,to{opacity:0;translate:0 calc(var(--pw)*.103)}}
+/* Say it has stopped, and it has. */
+.c-flast:has(.yes-on) .tap i{animation:none}
+.c-flast .q{box-sizing:border-box;min-height:calc(var(--pw)*.43);margin:0;padding:clamp(26px,4cqi,48px) 12px 26px;text-align:center;font:var(--display-weight) clamp(2.6rem,9cqi,6.4rem)/.98 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-flast .two{display:grid;grid-template-columns:1fr 1fr;transition:grid-template-columns .48s var(--spring);min-height:clamp(9.500rem,15cqi,13rem)}
+.c-flast .two>div{min-width:0;margin:0 clamp(3px,.5cqi,6px);overflow:clip;position:relative;display:grid;border-radius:calc(var(--r-l)*.76);corner-shape:var(--corner);background:linear-gradient(#fff,rgb(255 255 255/.93));box-shadow:inset 0 1px 0 #fff,inset 0 -2px 5px rgb(0 0 0/.07),0 1px 2px rgb(0 0 0/.16),0 22px 34px -18px rgb(0 0 0/.45);transition:margin .48s var(--spring)}.c-flast .two>.no{background:linear-gradient(rgb(255 255 255/.16),#0000 50%),var(--deep);color:#fff}
+.c-flast .yes-on>.no,.c-flast .no-on>.yes{margin:0;visibility:hidden}
+.c-flast .two button.pick{display:grid;place-items:center;padding:20px;border:0;border-radius:inherit;corner-shape:inherit;background:none;color:inherit;font:var(--display-weight) clamp(3.2rem,9.5cqi,6.6rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);cursor:pointer;transition:scale .35s var(--spring)}
+.c-flast .pick:focus-visible{outline:4px solid currentColor;outline-offset:-12px}.c-flast .pick:active{scale:.94}@media (hover:hover){.c-flast .two>div:has(.pick:hover){filter:brightness(1.04)}}
+.c-flast .yes-on{grid-template-columns:1fr 0fr}.c-flast .no-on{grid-template-columns:0fr 1fr}
+.c-flast .then{display:grid;gap:20px;align-content:center;padding:clamp(22px,4.4cqi,48px);min-width:min(84cqi,20rem)}.c-flast .two [hidden]{display:none!important}
+.c-flast .then>p{margin:0;max-width:20ch;font:var(--display-weight) clamp(1.8rem,4.6cqi,3.1rem)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-flast .then>p:focus{outline:0;text-decoration:underline .05em;text-underline-offset:.16em}
+.c-flast .then form{display:grid;gap:10px;max-width:38rem}.c-flast label{font-weight:600}.c-flast .line{display:flex;gap:8px;flex-wrap:wrap}.c-flast input{flex:1 1 14rem;min-width:0;height:56px;padding:0 24px;border:0;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.3);box-shadow:inset 0 2px 5px rgb(0 0 0/.5),0 1px 0 rgb(255 255 255/.16);color:inherit;font:500 1.0625rem var(--font-body)}
+.c-flast .send{height:56px;padding:0 28px;border:0;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,rgb(255 255 255/.9));color:var(--deep);box-shadow:0 12px 24px -12px #000;font:600 1.0625rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring)}.c-flast .send:active{scale:.96}
+.c-flast .back{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 1rem var(--font-body);text-decoration:underline;text-underline-offset:.3em;cursor:pointer}.c-flast :is(input,.send,.back):focus-visible{outline:3px solid currentColor;outline-offset:3px}.c-flast .send:focus-visible{outline-color:#fff}
+.c-flast .base{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;padding:18px 12px 10px;font-weight:500}.c-flast .base a{display:flex;align-items:center;min-height:44px;color:inherit;text-align:center;text-decoration-color:var(--muted);text-underline-offset:.3em}.c-flast .base a:focus-visible{outline:3px solid currentColor;border-radius:10px}
+@container (max-width:40rem){.c-flast :is(.tap,.q){--pw:156cqi}.c-flast .q{padding-top:22px}}
+@media (prefers-reduced-motion:reduce){.c-flast .tap i{animation:none}.c-flast .two,.c-flast .two>div,.c-flast button{transition:none!important}}
+</style>
+<footer class="c-flast">
+  <div class="tap"><img src="pictures/room-4.webp" alt="A white kitchen, the tap standing in front of a bright window"><i aria-hidden="true"></i></div>
+  <h2 class="q">Is the tap still dripping?</h2>
+  <div class="two">
+    <div class="yes"><button type="button" class="pick" data-on="yes">No</button><div class="then" hidden><p tabindex="-1">Good. Keep the old washer; the next one is the same size.</p><button type="button" class="back">It started again</button></div></div>
+    <div class="no"><button type="button" class="pick" data-on="no">Yes</button><div class="then" hidden><p tabindex="-1">Then this page is wrong somewhere.</p><form><label for="foot-q">Where did you get stuck?</label><span class="line"><input id="foot-q" required maxlength="300" autocomplete="off"><button class="send">Tell us</button></span></form><button type="button" class="back">Back</button></div></div>
+  </div>
+  <div class="base"><a href="tel:01632960155"><span>Ring a plumber who answers: <span style="white-space:nowrap">01632&nbsp;960&nbsp;155</span></span></a><a href="#/all">All repairs</a></div>
+</footer>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-flast')) {
+  const two = r.querySelector('.two'), form = r.querySelector('form'), first = r.querySelector('.no .then p'), was = first.textContent;
+  const go = (k) => { two.className = `two ${k ? `${k}-on` : ''}`; for (const d of two.children) { const on = d.classList.contains(k); d.querySelector('.pick').hidden = !!k; d.querySelector('.then').hidden = !on; } };
+  two.addEventListener('click', (e) => { const b = e.target.closest('.pick'); if (b) { go(b.dataset.on); (b.dataset.on === 'no' ? form.querySelector('input') : b.parentElement.querySelector('.then p')).focus({ preventScroll: true }); } if (e.target.closest('.back')) undo(); });
+  const undo = () => { const k = two.className.includes('no-on') ? 'no' : 'yes'; go(''); form.hidden = false; first.textContent = was; two.querySelector(`[data-on=${k}]`).focus({ preventScroll: true }); };
+  two.addEventListener('keydown', (e) => { if (e.key === 'Escape' && two.className.includes('-on')) undo(); });
+  form.onsubmit = (e) => { e.preventDefault(); form.reset(); form.hidden = true; first.textContent = 'Thank you. Whoever wrote this page reads it tomorrow and mends it.'; first.focus({ preventScroll: true }); };
+}
+</script>

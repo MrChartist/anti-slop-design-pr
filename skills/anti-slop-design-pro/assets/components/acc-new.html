@@ -1,0 +1,64 @@
+<!--
+id: acc-new
+title: Make an account, one question at a time
+use: a new account that needs only a few things, asked so none of them feels like a form
+not: a long application; show people the whole of it first
+motion: each question rises in, 400ms, and the picture walks a little further; nothing waits for it
+keys: Enter goes on, Back goes back, Tab reaches everything
+picture: your own, a path or a place that can be moved along
+-->
+<style>
+.c-acc-new{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);background:#cfdce6;box-shadow:var(--plate-edge);--ink:#10231a;--muted:#1f3529;--wrong:#9c1420;--good:#16703a;--well:rgb(255 255 255/.55);--well-edge:inset 0 0 0 .5px rgb(255 255 255/.9),inset 0 1px 3px rgb(20 50 30/.22);--soft:#fff;color:var(--ink)}
+.c-acc-new .view{position:absolute;inset:0;z-index:-1;overflow:hidden}.c-acc-new .view::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(255 255 255/.34),rgb(255 255 255/.5) 40%,rgb(255 255 255/.12) 66%,#0000)}.c-acc-new .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1;transition:scale 1.2s var(--ease-out),object-position 1.2s var(--ease-out);transform-origin:62% 70%}
+.c-acc-new .side{display:flex;flex-direction:column;min-height:clamp(40rem,66.6cqi,58rem);width:min(46rem,100%);margin-inline:auto;box-sizing:border-box;padding:clamp(24px,5.4cqi,64px) clamp(18px,3cqi,32px) clamp(20px,4cqi,44px);text-align:center}
+.c-acc-new .dots{display:flex;justify-content:center;gap:6px;margin:0 0 var(--space-4);padding:0;list-style:none}.c-acc-new .dots li{width:28px;height:6px;border-radius:3px;background:var(--well);box-shadow:var(--well-edge);transition:background .3s}.c-acc-new .dots li.on{background:var(--accent)}
+.c-acc-new form{display:flex;flex:1;flex-direction:column;gap:var(--space-3)}.c-acc-new [hidden]{display:none!important}
+.c-acc-new .q{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);animation:c-acc-new-in .4s var(--spring) both}@keyframes c-acc-new-in{from{opacity:0;translate:0 18px}}
+.c-acc-new h2{margin:0;font:var(--display-weight) clamp(2.7rem,8.6cqi,7rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-acc-new h2 label{display:block}.c-acc-new h2:focus{outline:0}
+.c-acc-new p{margin:0;color:var(--muted);line-height:1.5;font-size:clamp(1.0625rem,1.9cqi,1.5rem);font-weight:500}
+.c-acc-new .box{display:flex;align-items:center;width:min(32rem,100%);box-sizing:border-box;margin-inline:auto;border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.86);box-shadow:inset 0 0 0 .5px #fff,0 1px 2px rgb(10 40 20/.2),0 26px 44px -22px rgb(10 40 20/.6);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}.c-acc-new .box:focus-within{outline:3px solid var(--accent);outline-offset:1px}
+.c-acc-new input{flex:1;min-width:0;height:72px;padding:0 28px;border:0;background:none;color:inherit;font:600 1.375rem var(--font-body);text-align:center;outline:0}
+.c-acc-new button{font:600 1rem var(--font-body);min-height:58px;padding:0 1.8rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);cursor:pointer;transition:scale .35s var(--spring)}.c-acc-new button:active{scale:.97;box-shadow:var(--soft-down)}
+.c-acc-new button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-acc-new .next{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);min-width:12rem}
+.c-acc-new .show{min-height:44px;margin-right:6px;padding:0 1rem;font-size:var(--text-1)}
+.c-acc-new .meter{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(30rem,100%);margin-inline:auto}.c-acc-new .meter i{height:6px;border-radius:3px;background:var(--well);box-shadow:var(--well-edge);transition:background .25s}.c-acc-new .meter i.on{background:var(--accent)}.c-acc-new .meter.good i.on{background:var(--good)}
+.c-acc-new .err{color:var(--wrong);font-weight:600;min-height:1.5em}
+.c-acc-new .nav{display:flex;justify-content:center;gap:12px;margin-top:auto}
+.c-acc-new small{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.c-acc-new .view img,.c-acc-new button,.c-acc-new i,.c-acc-new li{transition:none}.c-acc-new .q{animation:none}}
+@media (forced-colors:active){.c-acc-new .dots li.on,.c-acc-new .meter i.on{background:CanvasText}}
+/* A very long word breaks and stays in its box */
+.c-acc-new{overflow-wrap:break-word}
+.c-acc-new{--text-1:.9375rem}
+</style>
+<div class="c-acc-new">
+  <div class="view"><img src="pictures/green-3.webp" alt="A track through a field to a lone tree in mist"></div>
+  <div class="side">
+    <ol class="dots" aria-hidden="true"><li class="on"></li><li></li><li></li></ol>
+    <form novalidate>
+      <div class="q"><h2><label for="acc-new-n">What should we call you?</label></h2><p>A first name is plenty.</p><div class="box"><input id="acc-new-n" autocomplete="given-name" aria-describedby="acc-new-err"></div></div>
+      <div class="q" hidden><h2><label for="acc-new-e">Where shall we write?</label></h2><p>Your walk notes go here, and nothing else.</p><div class="box"><input id="acc-new-e" type="email" autocomplete="email" inputmode="email" aria-describedby="acc-new-err"></div></div>
+      <div class="q" hidden><h2><label for="acc-new-p">Make a password</label></h2><div class="box"><input id="acc-new-p" type="password" autocomplete="new-password" aria-describedby="acc-new-help acc-new-err"><button type="button" class="show" aria-pressed="false" aria-label="Show the password">Show</button></div><div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="acc-new-help" aria-live="polite">Twelve letters or more. Three words you like work well.</p></div>
+      <div class="q done" hidden><h2 tabindex="-1"></h2><p>This is a sample: no account was made and nothing left your screen.</p></div>
+      <span class="err" id="acc-new-err" role="status"></span>
+      <div class="nav"><button type="button" class="back" hidden>Back</button><button class="next">Continue</button></div>
+    </form>
+  </div>
+</div>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-acc-new')) {
+  const $ = (s) => r.querySelector(s), qs = [...r.querySelectorAll('.q')], [name, mail, pw] = r.querySelectorAll('input'), f = $('form'), back = $('.back'), next = $('.next'), err = $('.err'), img = $('.view img'), help = $('#acc-new-help'), meter = $('.meter'); let at = 0;
+  const why = () => at === 0 ? (name.value.trim() ? '' : 'Type any name you like.') : at === 1 ? (/^\S+@\S+\.\S+$/.test(mail.value.trim()) ? '' : 'That does not look like an address yet: name@example.com') : (pw.value.length >= 12 ? '' : `${12 - pw.value.length} more to go.`);
+  const go = (i) => {
+    at = i; qs.forEach((q, k) => { q.hidden = k !== i; }); r.querySelectorAll('.dots li').forEach((d, k) => d.classList.toggle('on', k <= i)); err.textContent = ''; back.hidden = i === 0 || i === 3; next.textContent = i === 2 ? 'Make my account' : i === 3 ? 'Start again' : 'Continue'; img.style.scale = 1 + i * 0.18;
+    if (i === 3) { qs[3].querySelector('h2').textContent = `Welcome, ${name.value.trim()}. The path is yours.`; pw.value = ''; qs[3].querySelector('h2').focus({ preventScroll: true }); } else qs[i].querySelector('input').focus({ preventScroll: true });
+  };
+  // Length is what makes a password hard to guess, so length is what is counted. No rules about signs.
+  pw.addEventListener('input', () => { const n = pw.value.length, k = n >= 16 ? 4 : n >= 12 ? 3 : n >= 7 ? 2 : n ? 1 : 0; [...meter.children].forEach((x, i) => x.classList.toggle('on', i < k)); meter.classList.toggle('good', n >= 12); help.textContent = !n ? 'Twelve letters or more. Three words you like work well.' : n < 12 ? `A good start. ${12 - n} more.` : n < 16 ? 'That will do nicely.' : 'Long and strong. Keep it somewhere safe.'; });
+  for (const i of [name, mail, pw]) i.addEventListener('input', () => { if (err.textContent) err.textContent = why(); });
+  $('.show').onclick = (e) => { const on = pw.type === 'password'; pw.type = on ? 'text' : 'password'; e.target.textContent = on ? 'Hide' : 'Show'; e.target.setAttribute('aria-pressed', on); };
+  back.onclick = () => go(at - 1);
+  f.onsubmit = (e) => { e.preventDefault(); if (at === 3) { f.reset(); pw.dispatchEvent(new Event('input')); return go(0); } const w = why(); if (w) { err.textContent = w; return qs[at].querySelector('input').focus(); } go(at + 1); };
+}
+</script>

@@ -1,0 +1,5 @@
+{
+  "allow": {},
+  "ignore": [],
+  "limit": { "default": 7, "costume": 7, "total": 10 }
+}

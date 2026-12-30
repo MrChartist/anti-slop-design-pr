@@ -1,0 +1,119 @@
+<!--
+id: page-letter
+title: A long letter, set to be read: notes in the margin, a voice, and how much is left
+use: one long text from one person to another: a founder's letter, an essay, a goodbye
+not: news, help pages, or anything people search instead of read
+motion: the line round the button closes as you read; when it is read aloud the sentence in turn is lit and the page keeps it in the middle
+keys: the page is one scrolling field; play, pace and the size of the type are buttons in the glass; a press on a sentence reads on from there
+picture: sea-3.webp, a jetty in the evening; the letter, the island and the people in it are invented
+-->
+<style>
+.c-page-letter{container-type:inline-size;position:relative;isolation:isolate;font:500 1.0625rem/1.42 var(--font-body)}
+.c-page-letter *{box-sizing:border-box}
+.c-page-letter :where(h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-page-letter :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-page-letter :where(p){text-wrap:pretty}
+.c-page-letter button{font:inherit;color:inherit}
+.c-page-letter button{padding:0;border:0;background:none;text-align:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-page-letter a{color:inherit;-webkit-tap-highlight-color:transparent}
+.c-page-letter img{display:block;max-width:none}
+.c-page-letter :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-page-letter [hidden]{display:none!important}
+.c-page-letter .go{display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}
+.c-page-letter .go:active{scale:.96}
+/* It scrolls inside a frame 46rem high. On a page of its own give the root height:100svh. */
+.c-page-letter{--k:oklch(from var(--accent) .27 .07 225);--fs:1.3125rem;overflow:hidden;height:44.9rem;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--k);background:oklch(from var(--accent) .955 .025 215)}
+.c-page-letter .sc{position:absolute;inset:0;overflow:hidden auto;scroll-behavior:smooth;scrollbar-width:none;--p:clamp(20px,5cqi,60px)}
+.c-page-letter .sc:focus-visible{outline-offset:-6px;border-radius:inherit}
+.c-page-letter .hi{position:relative;height:clamp(25.5rem,40cqi,29rem);overflow:hidden;color:#fff;isolation:isolate;padding:0 var(--p) clamp(28px,4cqi,46px);display:grid;align-content:end}
+.c-page-letter .hi img{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;object-position:60% 72%;will-change:transform}
+.c-page-letter .hi::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 16%,oklch(from var(--accent) .24 .07 240/.62) 62%,oklch(from var(--accent) .24 .07 240/.86))}
+.c-page-letter h2{font-size:clamp(4.2rem,16cqi,11.4rem);line-height:.82;margin-left:-.04em}
+.c-page-letter .hi p{font-size:1.375rem;font-weight:600;margin-bottom:18px}
+.c-page-letter .tx{display:grid;grid-template-columns:minmax(0,34rem) clamp(11rem,22cqi,15rem);justify-content:center;gap:0 clamp(28px,5cqi,64px);padding:clamp(30px,3.6cqi,48px) var(--p) 0}
+.c-page-letter .tx>p{grid-column:1;font-size:var(--fs);line-height:1.62;letter-spacing:-.005em;margin-bottom:1.15em;font-weight:450;text-wrap:pretty}
+.c-page-letter .tx>.one{font-size:calc(var(--fs)*1.7);line-height:1.24;letter-spacing:-.025em;font-weight:500;text-wrap:balance}
+.c-page-letter .tx>h3{grid-column:1/-1;font-size:clamp(2.6rem,7.4cqi,4.9rem);line-height:.95;margin:.5em 0 .5em;max-width:10em}
+.c-page-letter .tx span{border-radius:.3em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .3s,box-shadow .3s;cursor:pointer}
+.c-page-letter .tx span.on{background:oklch(from var(--accent) .9 .085 200);box-shadow:0 0 0 .22em oklch(from var(--accent) .9 .085 200)}
+.c-page-letter .tx aside{grid-column:2;font-size:1.0625rem;line-height:1.42;height:0;overflow:visible;transition:opacity .4s}
+.c-page-letter .tx aside b{display:block;font-size:1.25rem;font-weight:650;line-height:1.2;margin-bottom:5px}
+.c-page-letter .tx aside div{padding-top:.4rem}
+.c-page-letter .tx sup{font-size:.62em;font-weight:700;line-height:0;margin-left:.12em}
+.c-page-letter .tx>.by{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:clamp(3rem,9cqi,5.4rem);line-height:1;font-weight:var(--display-weight);margin:.1em 0 0}
+.c-page-letter .re{margin:clamp(60px,9cqi,110px) var(--p) 0;padding:clamp(28px,5cqi,56px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:radial-gradient(40cqi 22rem at 90% 0,oklch(from var(--accent) .6 .13 215),#0000),oklch(from var(--accent) .37 .1 232);display:grid;gap:18px}
+.c-page-letter .re h3{font-size:clamp(2.2rem,6.4cqi,4.2rem);line-height:.95}
+.c-page-letter .re textarea{width:100%;min-height:9rem;resize:vertical;padding:18px 22px;border:0;border-radius:var(--r-m);corner-shape:var(--corner);font:500 1.1875rem/1.5 var(--font-body);color:#fff;background:rgb(255 255 255/.14);box-shadow:inset 0 1px 3px rgb(0 0 0/.35),0 1px 0 rgb(255 255 255/.2)}
+.c-page-letter .re textarea::placeholder{color:rgb(255 255 255/.8)}
+.c-page-letter .re div{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;font-weight:600}
+.c-page-letter .re .go{color:#000;background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -12px rgb(0 0 0/.55)}
+.c-page-letter .ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;padding:26px var(--p) 8.4rem}
+.c-page-letter .ft p{max-width:32em}
+.c-page-letter .ft button{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.c-page-letter::after{content:"";position:absolute;z-index:1;inset:auto 0 0;height:7.6rem;pointer-events:none;background:linear-gradient(oklch(from var(--accent) .955 .025 215/0),oklch(from var(--accent) .955 .025 215/.94) 70%)}
+.c-page-letter .bar{position:absolute;z-index:2;left:50%;translate:-50%;bottom:clamp(12px,2cqi,20px);display:flex;align-items:center;gap:6px 14px;padding:8px 14px 8px 8px;border-radius:min(var(--radius-control),44px);color:#000;background:linear-gradient(rgb(255 255 255/.94),rgb(255 255 255/.84));box-shadow:inset 0 0 0 .5px rgb(255 255 255/.8),inset 0 2px 1px rgb(255 255 255/.95),0 24px 44px -18px oklch(from var(--accent) .2 .08 230/.75),0 2px 8px oklch(from var(--accent) .2 .08 230/.16);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.c-page-letter .pl{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center}
+.c-page-letter .pl svg{grid-area:1/1}
+.c-page-letter .pl .rg{width:64px;rotate:-90deg;fill:none;stroke-width:5;stroke-linecap:round}
+.c-page-letter .rg circle{stroke:rgb(0 0 0/.16)}
+.c-page-letter .rg circle+circle{stroke:#000;stroke-dasharray:1 2}
+.c-page-letter .pl .ic{width:26px;fill:#000}
+.c-page-letter .pl[aria-pressed=true] .a,.c-page-letter .pl:not([aria-pressed=true]) .b{display:none}
+.c-page-letter .lf{font-weight:600;line-height:1.25;white-space:nowrap;min-width:7.6em}
+.c-page-letter .gr{display:flex;align-items:center;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.08)}
+.c-page-letter .gr button{min-width:48px;height:48px;padding:0 13px;border-radius:min(var(--radius-control),99px);font-weight:650;text-align:center;font-variant-numeric:tabular-nums}
+.c-page-letter .gr button:first-child{font-size:1rem}
+.c-page-letter .gr button:last-child{font-size:1.4rem}
+.c-page-letter .gr.pc button{font-size:1.0625rem;min-width:4.4em}
+.c-page-letter .gr [disabled]{opacity:.35}
+@container (max-width:45.99rem){.c-page-letter .tx{grid-template-columns:minmax(0,34rem)}.c-page-letter .tx aside{grid-column:1;height:auto;margin:0 0 1.6em;padding:16px 20px;border-radius:var(--r-m);corner-shape:var(--corner);background:oklch(from var(--accent) .9 .05 210)}.c-page-letter .tx aside div{border:0;padding:0}}
+@container (max-width:39.99rem){.c-page-letter{--fs:1.1875rem}.c-page-letter .bar{left:10px;right:10px;translate:none;gap:6px;justify-content:space-between;padding-right:10px}.c-page-letter .lf{min-width:0;font-size:1rem}.c-page-letter .lf br+*{display:none}.c-page-letter .gr button{padding:0 8px;min-width:44px}.c-page-letter .gr.pc button{min-width:3.4em}.c-page-letter .hi{height:26rem}.c-page-letter .ft{padding-bottom:7.4rem}}
+@media (forced-colors:active){.c-page-letter .tx span.on{outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-page-letter .sc{scroll-behavior:auto}}
+@media (prefers-reduced-transparency:reduce){.c-page-letter .bar{background:#fff}}
+@media (prefers-reduced-motion:reduce){.c-page-letter *,.c-page-letter ::before,.c-page-letter ::after{transition:none!important;animation:none!important}}
+/* A very long word breaks and stays in its box */
+.c-page-letter .go{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}
+</style>
+<div class="c-page-letter"><div class="sc" tabindex="0" role="region" aria-label="A letter, a page to scroll"><header class="hi"><img src="pictures/sea-3.webp" alt="A wooden jetty running out into still blue water in the evening"><p>From the island, the last week of October</p><h2>Dear Ines,</h2></header>
+<article class="tx">
+<p class="one">The ferry did not come on Tuesday, and nobody here thought that was worth mentioning.</p>
+<p>You asked me what it is like, and I have written three answers and burned all of them. They sounded like a brochure. So I will tell you about Tuesday instead.</p>
+<aside><div><b>The ferry</b>Twice a day when the wind is under seven. The timetable is kept in pencil.</div></aside>
+<p>I stood on the jetty with my bag at ten to eight, because that is what I do: I arrive early and I look at my watch.<sup>1</sup> There was no boat, no sign and no announcement. There was a man painting the inside of a rowing boat, green, very slowly. I asked him when it would come. He looked at the water for a good while, the way you would look at a cake, and said: tomorrow, I should think.</p>
+<p>In the city I would have been angry by then. I would have had somebody to be angry with. Here there was only the wind, and it is hard to stay cross with a wind that has no office.</p>
+<h3>What I did with the day</h3>
+<p>I went back up the hill and lit the stove. I read half of the book you gave me two birthdays ago, and you were right about it. I repaired the gate, badly. At three the light came in flat under the clouds and the whole kitchen went the colour of apricots for eleven minutes. I know it was eleven because I still had the watch on.</p>
+<aside><div><b>Apricots</b>In October the sun is so low at three that it gets in under the cloud. It works on perhaps one day in five.</div></aside>
+<p>Then I took it off.<sup>2</sup> I would like to say that I threw it into the sea, but it was my father's, so I put it in the drawer with the string.</p>
+<p class="one">Nothing happened, all day, and I could tell you every hour of it.</p>
+<p>That is the thing I had wanted to explain and could not. At home the weeks were full and I remember none of them. I could not tell you one single thing I did in March. But I could draw you that gate.</p>
+<h3>How to come</h3>
+<p>Take the early train and do not book anything after it. Bring boots, and the kind of cheese that travels. Leave a day free at each end, for the wind.<sup>3</sup> If you stand on the jetty and there is no boat, there will be a man with a green brush, and he will tell you tomorrow, and he will be right about half of the time.</p>
+<aside><div><b>A day at each end</b>Everyone tells you this. Everyone who visits thinks it is about the weather.</div></aside>
+<p>The other half you come up the hill again, and I will have lit the stove.</p>
+<p class="by">Yours, Tom</p></article>
+<section class="re"><h3>Write back</h3><textarea aria-label="Your answer" placeholder="Dear Tom,"></textarea><div><button class="go" type="button">Fold it and close it</button><span role="status"></span></div></section>
+<footer class="ft"><p>Tom, Ines and the island are invented, and nothing you write here is sent.</p><button type="button" class="up">Back to the first line</button></footer></div>
+<div class="bar"><button class="pl" type="button" aria-pressed="false" aria-label="Read it to me"><svg class="rg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="29" pathLength="1"/></svg><svg class="ic a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2a1 1 0 0 0 1.5.8l10.6-6.6a1 1 0 0 0 0-1.6L9.5 4.6A1 1 0 0 0 8 5.4Z"/></svg><svg class="ic b" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1.5"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.5"/></svg></button><p class="lf"></p><div class="gr pc"><button type="button" aria-label="Pace"></button></div><div class="gr"><button type="button" data-z="-1" aria-label="Smaller type">A</button><button type="button" data-z="1" aria-label="Larger type">A</button></div></div></div>
+<script type="module" async>
+const PACE = [[1, 'calm'], [1.25, 'brisk'], [.8, 'slow']], SIZE = [1.0625, 1.1875, 1.3125, 1.5, 1.75];
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-page-letter')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
+  const $ = (q) => s.querySelector(q), sc = $('.sc'), tx = $('.tx'), play = $('.pl'), voice = window.speechSynthesis, calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let on = false, at = 0, pace = 0, size = s.clientWidth < 640 ? 1 : 2, timer = 0, tick = 0, loud = false;
+  /* Every sentence becomes a span, so that it can be lit and pressed. The marks for the notes stay with theirs. */
+  const say = []; for (const p of tx.querySelectorAll(':scope>p,:scope>h3')) { p.innerHTML = p.innerHTML.split(/(?<=[.?!](?:<sup>\d<\/sup>)?)\s+/).map((x) => `<span>${x}</span>`).join(' '); say.push(...p.querySelectorAll('span')); } const text = (e) => { const c = e.cloneNode(true); c.querySelectorAll('sup').forEach((x) => x.remove()); return c.textContent; }, words = say.map((e) => text(e).trim().split(/\s+/).length), all = words.reduce((a, b) => a + b, 0), wpm = () => 175 * PACE[pace][0];
+  const share = () => { const a = tx.offsetTop - sc.clientHeight * .7, b = tx.offsetTop + tx.offsetHeight - sc.clientHeight * .75; return Math.max(0, Math.min(1, (sc.scrollTop - a) / (b - a))); };
+  const put = () => { tick = 0; const k = on ? words.slice(0, at).reduce((a, b) => a + b, 0) / all : share(), m = Math.ceil((1 - k) * all / wpm()); $('.rg circle+circle').style.strokeDasharray = `${k} 2`; $('.rg circle+circle').style.opacity = +(k > .004); $('.lf').innerHTML = k > .97 ? 'That was<br><span>the letter</span>' : `${m} ${m === 1 ? 'minute' : 'minutes'}<br><span>${on ? loud ? 'read to you' : 'read by the light' : 'to the end'}</span>`; $('.hi img').style.transform = calm ? '' : `translateY(${Math.min(sc.scrollTop, 560) * .3}px)`; $('.pc button').textContent = PACE[pace][1]; $('.pc button').setAttribute('aria-label', `Pace: ${PACE[pace][1]}`); };
+  const light = () => say.forEach((e, i) => e.classList.toggle('on', on && i === at)), stop = () => { on = false; clearTimeout(timer); voice?.cancel(); play.setAttribute('aria-pressed', 'false'); play.setAttribute('aria-label', 'Read it to me'); light(); put(); };
+  const next = () => { if (at + 1 < say.length) { at++; speak(); } else { stop(); at = 0; } };
+  /* With no voice in the browser the light goes on alone, at the same pace. */
+  const speak = () => { clearTimeout(timer); voice?.cancel(); light(); put(); const e = say[at], y = e.getBoundingClientRect().top - sc.getBoundingClientRect().top; if (y < 90 || y > sc.clientHeight * .6) sc.scrollTo({ top: sc.scrollTop + y - sc.clientHeight * .36 }); const mine = at; loud = !!voice?.getVoices().length; if (loud) { const u = new SpeechSynthesisUtterance(text(e)); u.lang = 'en'; u.rate = PACE[pace][0] * .95; u.onend = () => { if (on && at === mine) timer = setTimeout(next, e.matches(':last-child') ? 420 : 90); }; voice.speak(u); } else timer = setTimeout(next, words[at] / wpm() * 60000 + 350); };
+  const start = () => { on = true; play.setAttribute('aria-pressed', 'true'); play.setAttribute('aria-label', 'Stop reading'); speak(); };
+  play.onclick = () => { if (on) return stop(); const top = sc.getBoundingClientRect().top + 90, i = say.findIndex((e) => e.getBoundingClientRect().top > top); at = share() < .01 || i < 0 || share() > .97 ? 0 : i; start(); };
+  tx.addEventListener('click', (e) => { const i = say.indexOf(e.target.closest('span')); if (i >= 0 && !String(getSelection())) { at = i; start(); } }); $('.pc button').onclick = () => { pace = (pace + 1) % PACE.length; put(); if (on) speak(); };
+  const type = (d) => { const a = share(); size = Math.max(0, Math.min(SIZE.length - 1, size + d)); s.style.setProperty('--fs', `${SIZE[size]}rem`); s.querySelectorAll('[data-z]').forEach((b) => { b.disabled = size === (+b.dataset.z < 0 ? 0 : SIZE.length - 1); }); if (d && a > .01) { const A = tx.offsetTop - sc.clientHeight * .7; sc.scrollTo({ top: A + a * (tx.offsetHeight - sc.clientHeight * .05), behavior: 'instant' }); } put(); }; s.querySelectorAll('[data-z]').forEach((b) => { b.onclick = () => type(+b.dataset.z); });
+  $('.re .go').onclick = () => { const n = $('textarea').value.trim().split(/\s+/).filter(Boolean).length; $('.re span').textContent = n ? `Closed, ${n} ${n === 1 ? 'word' : 'words'}. This is a sample, so it stays on your table.` : 'There is nothing on the paper yet.'; if (!n) $('textarea').focus(); }; $('.up').onclick = () => { stop(); sc.scrollTo({ top: 0 }); sc.focus({ preventScroll: true }); };
+  sc.addEventListener('scroll', () => { tick ||= requestAnimationFrame(put); }, { passive: true }); addEventListener('pagehide', () => voice?.cancel()); new ResizeObserver(put).observe(s); type(0);
+})();
+</script>

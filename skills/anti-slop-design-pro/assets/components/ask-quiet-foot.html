@@ -1,0 +1,51 @@
+<!--
+id: ask-quiet-foot
+title: One last question, on glass, that takes no for an answer
+use: the very end of a long page, for the one thing a reader who got this far may want
+not: in the middle of reading, or for something that has to be answered
+motion: the glass rises 24px into place in 500ms once the last picture is well in view; closed, it draws together into one line of text
+keys: Tab reaches it in its place at the end of the page; Escape inside it closes it for good; the line that is left can bring it back
+picture: your own last picture, with something quiet along its lower edge
+-->
+<style>
+.c-ask-quiet-foot{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .7 .13 65);color:oklch(from var(--accent) .27 .07 45);font-family:var(--font-body)}
+.c-ask-quiet-foot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 100%;z-index:-2}
+.c-ask-quiet-foot::after{content:"";position:absolute;inset:auto 0 0;height:15rem;z-index:-1;background:linear-gradient(#0000,rgb(0 0 0/.5))}
+.c-ask-quiet-foot::before{content:"";position:absolute;inset:0 0 40%;z-index:-1;background:radial-gradient(70% 90% at 50% 20%,oklch(from var(--accent) .96 .06 85/.62),#0000)}
+.c-ask-quiet-foot h2{margin:0;padding:clamp(30px,5.4cqi,60px) clamp(22px,5cqi,56px) 0;text-align:center;font:var(--display-weight) clamp(2.9rem,9.2cqi,6.25rem)/.98 var(--font-display);letter-spacing:-.055em;font-stretch:var(--display-stretch)}
+.c-ask-quiet-foot .bar{position:absolute;left:50%;bottom:clamp(14px,2.6cqi,28px);translate:-50% 0;width:min(100% - 24px,46rem);color:#fff;border-radius:42px;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);overflow:clip;transition:translate .55s var(--ease-out),opacity .35s,visibility .35s,width .45s var(--ease-move)}
+.c-ask-quiet-foot:not(.here) .bar{translate:-50% 34px;opacity:0;visibility:hidden}
+.c-ask-quiet-foot .row{display:flex;align-items:center;gap:10px;min-height:76px;padding:10px 10px 10px 30px}.c-ask-quiet-foot .row[hidden]{display:none}
+.c-ask-quiet-foot .row p{flex:1;margin:0;font-weight:550;font-size:1.125rem;line-height:1.3;text-wrap:balance}
+.c-ask-quiet-foot button{flex:none;min-height:56px;border:0;border-radius:99px;font:600 1.0625rem/1.1 var(--font-body);letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring),background .2s}.c-ask-quiet-foot button:active{scale:.95}.c-ask-quiet-foot :is(button,input):focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c-ask-quiet-foot .main{padding:0 26px;background:linear-gradient(#fff,rgb(255 255 255/.9));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 10px 20px -8px rgb(0 0 0/.6)}
+.c-ask-quiet-foot .x{display:grid;place-items:center;width:56px;padding:0;background:none;color:#fff}.c-ask-quiet-foot .x svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (hover:hover){.c-ask-quiet-foot .x:hover{background:rgb(255 255 255/.16)}}
+.c-ask-quiet-foot form.row{padding-left:10px}.c-ask-quiet-foot input{flex:1;min-width:0;height:56px;padding:0 24px;border:0;border-radius:99px;background:rgb(0 0 0/.34);box-shadow:inset 0 2px 5px rgb(0 0 0/.4),0 1px 0 rgb(255 255 255/.2);color:#fff;font:500 1.125rem/1 var(--font-body)}.c-ask-quiet-foot input::placeholder{color:rgb(255 255 255/.8)}.c-ask-quiet-foot input[aria-invalid=true]{box-shadow:inset 0 0 0 2.5px #fff}
+.c-ask-quiet-foot .left{position:absolute;inset:auto 16px clamp(14px,2.6cqi,28px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 12px;margin:0;color:#fff;font-weight:550;font-size:1.0625rem;text-align:center;text-wrap:balance;text-shadow:0 1px 12px rgb(0 0 0/.7)}.c-ask-quiet-foot .left button{padding:0 10px;min-height:48px;background:none;color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.26em;text-shadow:inherit}.c-ask-quiet-foot [hidden]{display:none}
+@container (max-width:36rem){.c-ask-quiet-foot h2{font-size:15.6cqi}.c-ask-quiet-foot .row{flex-wrap:wrap;padding:20px 12px 12px}.c-ask-quiet-foot .row p{flex:1 1 60%;padding-left:14px}.c-ask-quiet-foot .bar{border-radius:40px}.c-ask-quiet-foot .main{flex:1 1 100%}.c-ask-quiet-foot .ask .x{order:0;margin:-14px -4px 0 0}.c-ask-quiet-foot .ask .main{order:2}.c-ask-quiet-foot form.row{padding:12px}.c-ask-quiet-foot input{flex:1 1 60%}.c-ask-quiet-foot form .main{order:2}}
+@media (prefers-reduced-transparency:reduce){.c-ask-quiet-foot .bar{background:rgb(0 0 0/.86)}}
+@media (prefers-reduced-motion:reduce){.c-ask-quiet-foot :is(.bar,button){transition:none}}
+</style>
+<section class="c-ask-quiet-foot" aria-labelledby="ask-quiet-foot-h"><img src="pictures/place-25.webp" alt="Ears of wheat against a low, warm sun">
+  <h2 id="ask-quiet-foot-h">That was<br>the last page</h2>
+  <div class="bar" role="group" aria-label="One question">
+    <div class="row ask"><p>Shall we write once, the week the field is cut?</p><button class="main yes" type="button">Yes, once</button><button class="x" type="button" aria-label="No, and do not ask again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <form class="row" novalidate hidden><input type="email" name="ask-quiet-foot-mail" autocomplete="email" aria-label="Your email address" placeholder="you@example.com"><button class="main" type="submit">Write to me</button><button class="x" type="button" aria-label="No, and do not ask again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+  </div>
+  <p class="left" hidden><span role="status"></span><button type="button">Ask me again</button></p>
+</section>
+<script type="module" async>
+// What was answered is kept on this device alone, so the question truly comes once.
+const KEY = 'ask-quiet-foot', store = { get: () => { try { return localStorage.getItem(KEY); } catch { return null; } }, set: (v) => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch { /* it then lasts as long as the page */ } } };
+for (const s of document.querySelectorAll('.c-ask-quiet-foot')) {
+  const $ = (q) => s.querySelector(q), ask = $('.ask'), form = $('form'), mail = $('input'), left = $('.left'), say = $('[role=status]'), again = left.querySelector('button'); let over = false;
+  const end = (how, move) => { over = true; store.set(how); s.classList.remove('here'); left.hidden = false; again.textContent = how === 'yes' ? 'Take it back' : 'Ask me again'; requestAnimationFrame(() => { say.textContent = how === 'yes' ? 'Good. One letter, the week the field is cut.' : 'Closed for good. It will not come up again here.'; }); if (move) { again.focus({ preventScroll: true }); s.dispatchEvent(new CustomEvent('answer', { bubbles: true, detail: how })); } };
+  if (store.get()) end(store.get());
+  new IntersectionObserver(([e]) => { if (!over && e.intersectionRatio > .55) s.classList.add('here'); }, { threshold: [.55, .6, .8] }).observe(s);
+  for (const x of s.querySelectorAll('.x')) x.addEventListener('click', () => end('no', 1)); $('.bar').addEventListener('keydown', (e) => { if (e.key === 'Escape') end('no', 1); });
+  $('.yes').addEventListener('click', () => { ask.hidden = true; form.hidden = false; mail.focus({ preventScroll: true }); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = !mail.value.trim() || !mail.checkValidity(); mail.setAttribute('aria-invalid', bad); if (bad) { mail.setAttribute('aria-label', 'Your email address, for example you@example.com'); mail.focus(); } else end('yes', 1); });
+  again.addEventListener('click', () => { over = false; store.set(''); left.hidden = true; say.textContent = ''; form.hidden = true; ask.hidden = false; s.classList.add('here'); $('.yes').focus({ preventScroll: true }); });
+}
+</script>

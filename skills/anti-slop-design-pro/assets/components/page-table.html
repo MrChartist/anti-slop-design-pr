@@ -1,0 +1,106 @@
+<!--
+id: page-table
+title: A restaurant page about tonight
+use: a small restaurant, a wine bar, a supper club: a place whose menu changes and whose tables are few
+not: a chain with one menu everywhere, or a kitchen that only delivers
+motion: the board turns under the hand and settles with a spring, so that the fork points at the hour like the hand of a clock; dishes that are not for you step back
+keys: Tab reaches the time, arrow keys turn the board to the next table that is free; the number of people is two buttons; what you do not eat is a row of check boxes
+picture: food-4.webp (a round board seen from above; give its centre and size in the style), food-6.webp, food-2.webp, plate-7.webp, work-4.webp, city-5.webp
+-->
+<style>
+.c-page-table{--pad:clamp(18px,5cqi,72px);--dark:#170d1d;--burnt:#2a1203;container-type:inline-size;position:relative;overflow:clip;background:var(--ground);color:var(--ink);font-family:var(--font-body)}
+.c-page-table :is(h1,h2){margin:0;font-family:var(--font-display);font-weight:var(--display-weight);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-page-table h2{font-size:clamp(2.3rem,7cqi,5.4rem);line-height:1}.c-page-table :is(p,ul,fieldset){margin:0;padding:0;border:0;list-style:none}.c-page-table a{color:inherit}
+.c-page-table :is(a,button,input):focus-visible,.c-page-table label:has(:focus-visible){outline:3px solid currentColor;outline-offset:3px}
+.c-page-table img{display:block;object-fit:cover}.c-page-table input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+/* tonight */
+.c-page-table .eve{--R:58cqi;--cx:70cqi;--cy:calc(4.6rem + var(--R)*.88);position:relative;isolation:isolate;overflow:clip;display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;padding:0 var(--pad) calc(var(--pad) + 14px);background:var(--dark);color:#fff}
+.c-page-table .cloth,.c-page-table .turn{position:absolute;z-index:-2;width:calc(var(--R)*2.768);aspect-ratio:4/3;left:calc(var(--cx) - var(--R)*1.691);top:calc(var(--cy) - var(--R)*1.036)}
+.c-page-table .cloth{-webkit-mask:linear-gradient(90deg,#0000,#000 24%),linear-gradient(#0000,#000 9% 88%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 24%) intersect,linear-gradient(#0000,#000 9% 88%,#0000)}
+.c-page-table .turn{z-index:-1;clip-path:circle(calc(var(--R)*.992) at 61.1% 49.9%);touch-action:pan-y;cursor:grab}.c-page-table .turn img{width:100%;height:100%;transform-origin:61.1% 49.9%;rotate:calc(var(--a)*1deg - 49.6deg);transition:rotate .7s var(--spring);pointer-events:none;-webkit-user-select:none;user-select:none}.c-page-table .held .turn{cursor:grabbing}.c-page-table .held .turn img{transition:none}
+.c-page-table .top{grid-column:1/-1;display:flex;gap:28px;height:4.6rem;align-items:center;font-weight:600}.c-page-table .top a{display:flex;align-items:center;min-height:48px;text-decoration:none}.c-page-table .top b{font:max(var(--display-weight),600) 1.25rem var(--font-display);letter-spacing:var(--display-tracking)}
+.c-page-table .dial{position:absolute;left:var(--cx);top:var(--cy);width:0;height:0;color:var(--burnt)}
+.c-page-table .dial label{position:absolute;left:-26px;top:-26px;display:grid;place-items:center;width:52px;height:52px;transform:rotate(calc(var(--t)*1deg - 180deg)) translateY(calc(var(--R)*.915));font-weight:600;font-size:clamp(.9rem,1.7cqi,1.15rem);font-variant-numeric:tabular-nums;cursor:pointer}.c-page-table .dial span{padding:2px 8px;border-radius:99px;transition:background-color .2s,color .2s}
+.c-page-table .dial label:has(:disabled){opacity:.62;font-weight:500;text-decoration:line-through}.c-page-table .dial :disabled{cursor:default}.c-page-table .dial :checked+span{background:var(--burnt);color:#fff}
+.c-page-table .dial label:has(:focus-visible){outline:0}.c-page-table .dial :focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.c-page-table .eve h1{grid-column:1/-1;margin-top:calc(var(--R)*1.86);font-size:clamp(4.6rem,24cqi,8rem);line-height:.84;margin-left:-.04em}
+.c-page-table .many{display:flex;align-items:center;gap:4px;grid-column:1/-1;font-weight:600}.c-page-table .many button{display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.14);box-shadow:inset 0 1px 1px rgb(255 255 255/.24),0 6px 14px -8px #000;color:#fff;cursor:pointer;transition:scale .35s var(--spring)}.c-page-table .many button:active{scale:.9}.c-page-table .many button:disabled{opacity:.4}.c-page-table .many output{min-width:6.4em;text-align:center;font-size:var(--text-3)}.c-page-table svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.c-page-table .got{display:grid;gap:14px;grid-column:1/-1;justify-items:start}.c-page-table .got p{max-width:28ch;font-size:var(--text-3);line-height:1.35;font-weight:500;min-height:2.7em}
+.c-page-table .go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 1.8rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--hot);box-shadow:var(--hot-edge);color:var(--hot-ink);font:600 1rem var(--font-body);text-decoration:none;cursor:pointer;transition:scale .35s var(--spring)}.c-page-table .go:active{scale:.97}
+.c-page-table .own{display:none;max-width:13.4rem;font-size:var(--text-3);line-height:1.4;font-weight:500}
+/* the menu */
+.c-page-table .menu{display:grid;gap:clamp(56px,9cqi,120px) 0;padding:clamp(4.5rem,10cqi,9rem) var(--pad) clamp(4.5rem,10cqi,9rem)}
+.c-page-table .menu header{display:grid;gap:26px}.c-page-table .not{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.c-page-table legend{display:contents}.c-page-table legend>span{margin-right:10px;padding:0;font-weight:600;line-height:48px}
+.c-page-table .not label{position:relative;display:flex;align-items:center;min-height:48px;padding:0 1.15rem;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600}.c-page-table .not label:has(:checked){background:var(--shine);box-shadow:var(--shine-edge);color:var(--shine-ink);text-decoration:line-through}.c-page-table .not label:has(:focus-visible){outline-color:var(--ink)}
+.c-page-table .say{color:var(--muted);max-width:44ch}.c-page-table .course{display:grid;gap:clamp(26px,3.6cqi,42px);align-content:start}
+.c-page-table .dish{display:grid;grid-template-columns:1fr auto;gap:6px 20px;transition:opacity .35s,translate .45s var(--spring)}.c-page-table .dish :is(h3,b){margin:0;font:var(--display-weight) clamp(1.7rem,3.9cqi,2.9rem)/1.06 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-page-table .dish b{font-variant-numeric:tabular-nums}.c-page-table .dish p{grid-column:1/-1;max-width:44ch;color:var(--muted);line-height:1.5}.c-page-table .dish em{font-style:normal;font-weight:600;color:var(--ink)}
+.c-page-table .dish.no{translate:14px 0;color:var(--muted)}.c-page-table .dish.no :is(h3,b){font-weight:400;text-decoration:line-through;text-decoration-thickness:1.5px}.c-page-table .dish.no em{color:inherit}
+.c-page-table .pic{border-radius:var(--r-l);corner-shape:var(--corner);box-shadow:0 0 0 .5px rgb(0 0 0/.14),0 44px 60px -36px rgb(0 0 0/.6)}
+.c-page-table .soup{width:calc(100% + var(--pad));aspect-ratio:1.25;border-start-end-radius:0;border-end-end-radius:0;object-position:100% 50%}.c-page-table .bread{width:62%;aspect-ratio:.9}.c-page-table .plum{width:72%;aspect-ratio:.73;margin-left:auto}
+/* the crate */
+.c-page-table .crate{position:relative;isolation:isolate;display:grid;align-content:end;min-height:clamp(40rem,66cqi,54rem);padding:var(--pad);background:#10130f;color:#fff}.c-page-table .crate img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-position:46% 50%}.c-page-table .crate::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(200deg,#0000 45%,rgb(6 10 4/.86) 88%)}
+.c-page-table .crate a{position:absolute;left:var(--x);top:var(--y);display:flex;align-items:center;min-height:46px;padding:0 1.1rem;translate:-50% -50%;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600;white-space:nowrap;text-decoration:none}
+/* the door */
+.c-page-table .door{display:grid;background:var(--ground)}.c-page-table .door>img{width:100%;aspect-ratio:1;object-position:52% 60%}.c-page-table .door>div{display:grid;gap:var(--space-5);align-content:end;padding:clamp(2.6rem,6cqi,5rem) var(--pad) var(--pad)}.c-page-table .door h2{font-size:clamp(3.4rem,11cqi,8.6rem);line-height:.9}.c-page-table .door p{max-width:30ch;font-size:var(--text-3);line-height:1.45}.c-page-table .door small{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;font-size:var(--text-1);color:var(--muted)}.c-page-table .door small a{display:inline-flex;align-items:center;min-height:44px}
+@media (hover:hover){.c-page-table .not label:hover:not(:has(:checked)){box-shadow:var(--soft-over)}.c-page-table .many button:hover{background:rgb(255 255 255/.24)}}
+@container (min-width:52rem){
+.c-page-table .eve{--R:min(30cqi,30rem);--cx:calc(100cqi - var(--pad) - var(--R)*.72);--cy:calc(var(--R)*.62);min-height:clamp(40rem,66.6cqi,64rem);grid-template-rows:4.6rem auto 1fr auto;grid-template-columns:auto minmax(10rem,1fr);gap:0 40px}
+.c-page-table .eve h1{grid-area:4/1;margin-top:0;font-size:clamp(8rem,16.4cqi,14rem)}.c-page-table .own{display:block;grid-area:2/1;padding-top:12px}.c-page-table .many{grid-area:3/1;align-self:start;padding-top:26px}
+.c-page-table .got{grid-area:4/2;width:100%;max-width:23rem;justify-self:end;min-width:0;padding-bottom:4px}
+.c-page-table .menu{grid-template-columns:repeat(12,1fr)}.c-page-table .menu header{grid-column:1/-1;grid-template-columns:1fr auto;gap:36px 40px;align-items:center}.c-page-table .menu h2{grid-column:1/-1}.c-page-table .say{grid-area:2/2;max-width:26ch}.c-page-table .first{grid-column:1/7}.c-page-table .soup{grid-column:8/13;height:100%;min-height:32rem;aspect-ratio:auto}.c-page-table .then{grid-column:6/13;grid-row:3}.c-page-table .bread{grid-column:1/5;grid-row:3;width:100%;margin-top:-3rem}.c-page-table .last{grid-column:1/7;grid-row:4;align-content:center}.c-page-table .plum{grid-column:8/12;grid-row:4;width:100%}
+.c-page-table .crate h2{max-width:62cqi}.c-page-table .door{grid-template-columns:5fr 7fr}.c-page-table .door>img{height:100%;min-height:44rem;aspect-ratio:auto}}
+@media (prefers-reduced-motion:reduce){.c-page-table *{transition:none!important}}
+.c-page-table{--text-1:.9375rem}
+</style>
+<div class="c-page-table">
+  <section class="eve" aria-label="A table"><img class="cloth" src="pictures/food-4.webp" alt="From above: a blue patterned plate on a round wooden board, on dark cloth with cherry tomatoes"><div class="turn"><img src="pictures/food-4.webp" alt="" draggable="false"></div>
+    <div class="top"><b>Low Door</b><a href="#page-table-menu">The menu</a></div>
+    <p class="own">Twenty chairs and one stove. Turn the board until the fork points at your hour.</p>
+    <fieldset class="dial" aria-label="When"></fieldset>
+    <h1></h1>
+    <div class="many"><button type="button" aria-label="One fewer"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><output></output><button type="button" aria-label="One more"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div>
+    <div class="got"><p role="status"></p><button class="go" type="button"></button></div></section>
+  <section class="menu" id="page-table-menu" aria-labelledby="page-table-count"><header><h2 id="page-table-count" role="status"></h2><p class="say"></p><fieldset class="not"><legend><span>I do not eat</span></legend></fieldset></header>
+    <div class="course first"></div><img class="pic soup" src="pictures/food-6.webp" alt="Red soup with fried bread in a white bowl, two slices of bread and spilled lentils" loading="lazy">
+    <div class="course then"></div><img class="pic bread" src="pictures/food-2.webp" alt="Loaves and a paper bag on a floured dark table" loading="lazy">
+    <div class="course last"></div><img class="pic plum" src="pictures/plate-7.webp" alt="Four kinds of plum on the branch, painted in 1806" loading="lazy"></section>
+  <section class="crate" aria-labelledby="page-table-crate"><img src="pictures/work-4.webp" alt="A market crate full of leeks, greens and carrots in the sun" loading="lazy"><a href="#page-table-d5" style="--x:32%;--y:17%">Carrots</a><a href="#page-table-d1" style="--x:70%;--y:46%">Leeks</a><a href="#page-table-d4" style="--x:52%;--y:27%">Greens</a><h2 id="page-table-crate">At seven this morning it was still in a crate</h2></section>
+  <section class="door" aria-labelledby="page-table-door"><img src="pictures/city-5.webp" alt="A narrow cobbled lane between brick houses, with a gas lamp" loading="lazy"><div><h2 id="page-table-door">Mind your head</h2><p>11 Lamp Lane. The green door past the second lamp, one metre sixty high. The room behind it is not.</p><p>Tuesday to Sunday, from half past five. The last table sits down at half past nine.</p><small>A made-up restaurant, to show the page. <a href="#/post">hello@example.com</a></small></div></section>
+</div>
+<script type="module" async>
+// Your room: [seats, where it stands]. Then the times people can sit down, and which of those tables are taken already.
+const ROOM = [[2, 'by the window'], [2, 'beside the stove'], [2, 'under the stairs'], [4, 'by the wall'], [4, 'in the middle'], [6, 'at the long table']], HOURS = [['17:30', []], ['18:00', [0]], ['18:30', [0, 3]], ['19:00', [0, 1, 2, 3, 4, 5]], ['19:30', [0, 1, 3]], ['20:00', [0, 1, 2, 4, 5]], ['20:30', [1, 2, 5]], ['21:00', [2, 3, 5]], ['21:30', [0, 5]]];
+// The menu: [course, name, euros, what is in it]. After a colon: what kind of thing it is. A ~ in front means it can be left off.
+const MENU = [['first', 'Red lentil soup', 9, 'red lentils, tomato, cumin, ~fried bread:gluten'], ['first', 'Burnt leeks', 11, 'leeks, mustard, ~hazelnuts:nuts, ~a soft egg:egg'], ['first', 'Smoked mackerel', 12, 'mackerel:fish, dill, beetroot, ~sour cream:milk, ~rye bread:gluten'], ['then', 'Pork, eight hours', 22, 'pork shoulder:meat, white beans, sage, vinegar'], ['then', 'Hake and greens', 24, 'hake:fish, market greens, capers, brown butter:milk'], ['then', 'Carrots in their own juice', 17, 'carrots, white beans, thyme, ~sheep’s cheese:milk, ~almonds:nuts'], ['then', 'Walnut dumplings', 18, 'walnuts:nuts, wheat flour:gluten, eggs:egg, sage butter:milk'], ['last', 'Plums in red wine', 8, 'plums, red wine, bay leaf, ~thick cream:milk'], ['last', 'Burnt custard', 9, 'cream:milk, egg yolks:egg, sugar'], ['last', 'One good cheese', 10, 'cheese:milk, pear, ~oat biscuits:gluten']];
+const NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'], low = (n) => NUM[n].toLowerCase(), list = (a) => a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0];
+for (const s of document.querySelectorAll('.c-page-table')) {
+  const $ = (q) => s.querySelector(q), $$ = (q) => [...s.querySelectorAll(q)], eve = $('.eve'), dial = $('.dial'), turn = $('.turn'), [less, more] = $$('.many button'), go = $('.got .go');
+  const mins = (t) => t.slice(0, 2) * 60 + +t.slice(3), angle = (i) => (mins(HOURS[i][0]) / 60 - 12) * 30; let n = 2, at = 4, held = false;
+  // The next evening we cook: not on Mondays, and not when the last table has sat down.
+  const now = new Date(), eveOf = new Date(now); if (now.getHours() * 60 + now.getMinutes() >= mins(HOURS.at(-1)[0])) eveOf.setDate(eveOf.getDate() + 1); if (eveOf.getDay() === 1) eveOf.setDate(eveOf.getDate() + 1);
+  const today = eveOf.toDateString() === now.toDateString(), days = Math.round((new Date(eveOf).setHours(12) - new Date(now).setHours(12)) / 864e5), word = ['Tonight', 'Tomorrow'][days] || eveOf.toLocaleDateString('en-GB', { weekday: 'long' });
+  $('h1').textContent = word;
+  dial.innerHTML = HOURS.map(([t], i) => `<label style="--t:${angle(i)}"><input type="radio" name="page-table-when" value="${i}"><span>${t}</span></label>`).join('');
+  const table = (i) => today && mins(HOURS[i][0]) <= now.getHours() * 60 + now.getMinutes() ? undefined : ROOM.filter((_, k) => !HOURS[i][1].includes(k)).filter((r) => r[0] >= n).sort((a, b) => a[0] - b[0])[0], near = (i) => HOURS.map((_, k) => k).filter(table).sort((a, b) => Math.abs(a - i) - Math.abs(b - i))[0];
+  const put = () => { const best = near(at); $$('.dial input').forEach((e, i) => { e.disabled = !table(i); e.checked = i === best; }); $('.many output').textContent = n === 1 ? 'Just me' : `${NUM[n]} of us`; less.disabled = n < 2; more.disabled = n > 5; go.hidden = best === undefined; held = false; go.textContent = 'Keep this table';
+    if (best === undefined) { $('.got p').textContent = `Every table for ${low(n)} is taken. Ring us at five: somebody always has a cold.`; return; } at = best; eve.style.setProperty('--a', angle(at)); const end = mins(HOURS[at][0]) + 120; $('.got p').textContent = `${HOURS[at][0]}, ${table(at)[1]}. It is yours until ${end / 60 | 0}:${String(end % 60).padStart(2, 0)}.`; };
+  dial.addEventListener('change', (e) => { at = +e.target.value; put(); }); less.onclick = () => { n--; put(); }; more.onclick = () => { n++; put(); };
+  go.onclick = () => { held = !held; $('.got p').textContent = held ? `Kept: ${word.toLowerCase().replace(/^./, (c) => days > 1 ? c.toUpperCase() : c)}, ${HOURS[at][0]}, ${table(at)[1]}. This is a sample, so nothing was sent.` : (put(), $('.got p').textContent); go.textContent = held ? 'Let it go' : 'Keep this table'; };
+  // Turning the board: it goes as far as the hand does, and stops at the nearest hour with a table.
+  const deg = (e) => { const r = dial.getBoundingClientRect(); return Math.atan2(e.clientX - r.left, r.top - e.clientY) * 180 / Math.PI; }; let was, a;
+  turn.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); was = deg(e); a = angle(at); turn.setPointerCapture(e.pointerId); eve.classList.add('held'); });
+  turn.addEventListener('pointermove', (e) => { if (was === undefined) return; const d = deg(e); a += ((d - was + 540) % 360) - 180; was = d; const lo = angle(0), hi = angle(HOURS.length - 1); eve.style.setProperty('--a', a < lo ? lo - (lo - a) * .3 : a > hi ? hi + (a - hi) * .3 : a); });
+  const drop = () => { if (was === undefined) return; was = undefined; eve.classList.remove('held'); at = Math.max(0, Math.min(HOURS.length - 1, Math.round((a - angle(0)) / 15))); put(); }; for (const t of ['pointerup', 'pointercancel']) turn.addEventListener(t, drop);
+  put();
+  // What you do not eat: a thing that can be left off is left off, and only then is the dish not for you.
+  const FOOD = MENU.map(([c, name, euro, of]) => ({ c, name, euro, of: of.split(', ').map((x) => { const [w, kind] = x.replace('~', '').split(':'); return { w, kind, off: x[0] === '~' }; }) }));
+  const box = $('.not'); box.insertAdjacentHTML('beforeend', ['meat', 'fish', 'milk', 'egg', 'gluten', 'nuts'].map((k) => `<label><input type="checkbox" value="${k}">${k}</label>`).join(''));
+  FOOD.forEach((d, i) => { d.el = document.createElement('article'); d.el.id = `page-table-d${i}`; $(`.${d.c}`).append(d.el); });
+  const sift = () => { const no = $$('.not :checked').map((e) => e.value), from = {}; let count = 0;
+    for (const d of FOOD) { const bad = d.of.filter((x) => no.includes(x.kind)), stop = bad.filter((x) => !x.off); d.el.className = `dish${stop.length ? ' no' : ''}`; if (!stop.length) { count++; from[d.c] = Math.min(from[d.c] ?? 1e3, d.euro); }
+      const words = d.of.map((x) => bad.includes(x) && x.off && !stop.length ? `<s>${x.w}</s>` : x.w).join(', '); d.el.innerHTML = `<h3>${d.name}</h3><b>€${d.euro}</b><p>${words[0] === '<' ? words : words[0].toUpperCase() + words.slice(1)}. ${stop.length ? `<em>Not for you: ${list(stop.map((x) => x.w))}.</em>` : bad.length ? `<em>We leave off the ${list(bad.map((x) => x.w.replace(/^a /, '')))}.</em>` : ''}</p>`; }
+    $('#page-table-count').textContent = count === FOOD.length ? `${NUM[count]} things are cooking` : `${NUM[count]} of ${low(FOOD.length)} are for you`;
+    $('.say').textContent = `Three courses start at €${Object.values(from).reduce((x, y) => x + y, 0)}. ${no.length ? 'Say it again at the table: it is one small kitchen.' : 'Bread and water come by themselves and cost nothing.'}`; };
+  box.addEventListener('change', sift); sift();
+}
+</script>

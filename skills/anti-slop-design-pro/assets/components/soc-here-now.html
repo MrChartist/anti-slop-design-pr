@@ -1,0 +1,80 @@
+<!--
+id: soc-here-now
+title: Who is looking at this page now
+use: pages several people work on at once, so that nobody writes over anybody
+not: public pages; nobody asked to be watched there
+motion: pointers glide and settle as a hand does; a name opens into words when its owner speaks, letter by letter
+keys: Tab to the people, Enter follows one; the field at the bottom puts your words beside your own pointer
+picture: one in the page they are looking at
+-->
+<style>
+.c-soc-here-now{container-type:inline-size;font-family:var(--font-body)}
+.c-soc-here-now .in{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;padding:clamp(12px,2cqi,22px) clamp(12px,5cqi,60px) 0;border-radius:var(--r-l);corner-shape:var(--corner);color:oklch(from var(--accent) .24 .06 255);background:radial-gradient(90% 60% at 50% 0,rgb(255 255 255/.7),#0000),oklch(from var(--accent) .83 .075 236)}
+.c-soc-here-now .bar{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px 20px;min-height:76px}
+.c-soc-here-now .bar p{margin:0;font-weight:600;line-height:1.35}.c-soc-here-now .bar small{display:block;font-size:var(--text-1);font-weight:500}
+.c-soc-here-now button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-soc-here-now .who{display:flex;align-items:center;margin:0;padding:6px;border-radius:99px;background:rgb(255 255 255/.42);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.8),0 1px 2px rgb(0 0 0/.06),0 12px 26px -16px rgb(0 0 0/.4)}
+.c-soc-here-now .p{position:relative;display:flex;align-items:center;min-height:44px;margin-left:-3px;border-radius:99px;font-weight:600;transition:margin .42s var(--spring),background-color .2s}.c-soc-here-now .p:first-child{margin-left:0}
+.c-soc-here-now .p i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-style:normal;font-size:.9375rem;color:#fff;background:linear-gradient(rgb(255 255 255/.28),#0000 60%),var(--k);box-shadow:0 0 0 2.500px oklch(from var(--accent) .93 .03 236),inset 0 1px 1px rgb(255 255 255/.4)}
+.c-soc-here-now .p b{display:grid;grid-template-columns:0fr;font-weight:600;transition:grid-template-columns .42s var(--spring),padding .42s var(--spring)}.c-soc-here-now .p span{overflow:hidden;white-space:nowrap}
+.c-soc-here-now .open .p{margin-left:4px}.c-soc-here-now .open .p b{grid-template-columns:1fr;padding:0 14px 0 8px}.c-soc-here-now .p[aria-pressed=true]{background:rgb(255 255 255/.86)}
+.c-soc-here-now .page{position:relative;touch-action:pan-y;display:grid;gap:clamp(18px,3cqi,32px);padding:clamp(20px,3.2cqi,40px) clamp(18px,4.4cqi,52px) 126px;border-radius:var(--r-m) var(--r-m) 0 0;corner-shape:var(--corner);background:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.1),0 -10px 50px -20px rgb(0 0 0/.3)}
+.c-soc-here-now h2{margin:0;font:var(--display-weight) clamp(2.5rem,7cqi,4.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-soc-here-now .page>img{width:100%;height:100%;min-height:190px;max-height:22rem;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner)}
+.c-soc-here-now ul{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.c-soc-here-now li{padding:12px 14px;margin:0 -14px;border-radius:14px;line-height:1.45}.c-soc-here-now li b{display:block;font-weight:600;font-size:1.125rem}.c-soc-here-now li span{color:oklch(from var(--accent) .42 .04 255)}
+.c-soc-here-now .a{transition:box-shadow .3s,background-color .3s}.c-soc-here-now .a.lit{box-shadow:0 0 0 3px var(--lit);background-color:color-mix(in oklab,var(--lit) 9%,transparent)}.c-soc-here-now h2.lit{border-radius:14px}
+.c-soc-here-now .ptr{position:absolute;left:0;top:0;z-index:3;display:flex;align-items:start;pointer-events:none;will-change:transform}
+.c-soc-here-now .ptr svg{flex:none;width:22px;height:22px;fill:var(--k);stroke:#fff;stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 2px 3px rgb(0 0 0/.35))}
+.c-soc-here-now .ptr div{margin:18px 0 0 -4px;max-width:min(17rem,44cqi);padding:5px 13px;border-radius:5px 18px 18px 18px;font-weight:600;font-size:.9375rem;line-height:1.35;color:#fff;background:linear-gradient(rgb(255 255 255/.16),#0000 60%),var(--k);box-shadow:inset 0 1px 1px rgb(255 255 255/.3),0 8px 18px -8px rgb(0 0 0/.5)}
+.c-soc-here-now .ptr p{margin:0;font-size:1.0625rem;font-weight:500}.c-soc-here-now .ptr p:empty{display:none}
+.c-soc-here-now .flip{flex-direction:row-reverse}.c-soc-here-now .flip svg{scale:-1 1;margin-left:0}.c-soc-here-now .flip div{margin:18px -4px 0 0;border-radius:18px 5px 18px 18px}
+.c-soc-here-now form{position:absolute;z-index:5;left:50%;bottom:clamp(14px,2.4cqi,26px);translate:-50% 0;display:flex;width:min(30rem,calc(100% - 28px));box-sizing:border-box;padding:6px;border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.72);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:inset 0 0 0 .5px rgb(0 0 0/.12),inset 0 1px 0 #fff,0 18px 44px -14px rgb(0 0 0/.4)}
+.c-soc-here-now input{all:unset;box-sizing:border-box;flex:1;min-width:0;min-height:48px;padding:0 18px;font-weight:500}.c-soc-here-now input::placeholder{color:oklch(from var(--accent) .4 .04 255)}
+.c-soc-here-now form button{display:grid;place-items:center;min-height:48px;padding:0 24px;border-radius:min(var(--radius-control),99px);background:linear-gradient(rgb(255 255 255/.18),#0000 55%),oklch(from var(--accent) .26 .06 255);color:#fff;font-weight:600;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 8px 16px -8px rgb(0 0 0/.6);transition:scale .3s var(--spring)}.c-soc-here-now form button:active{scale:.95}
+.c-soc-here-now form:focus-within{outline:3px solid oklch(from var(--accent) .4 .1 255);outline-offset:2px}.c-soc-here-now input:focus-visible{outline:0}
+.c-soc-here-now button:focus-visible{outline:3px solid oklch(from var(--accent) .3 .08 255);outline-offset:3px}
+.c-soc-here-now .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (min-width:40rem){.c-soc-here-now .page{grid-template-columns:minmax(0,1fr) minmax(0,.86fr)}.c-soc-here-now h2{grid-column:1/-1}.c-soc-here-now .page>img{max-height:none}}
+@container (max-width:34rem){.c-soc-here-now .bar>p{padding-right:164px}.c-soc-here-now .who{position:absolute;right:-4px;background:rgb(255 255 255/.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.c-soc-here-now .open .p{margin-left:2px}.c-soc-here-now .open .p b{padding:0 8px 0 5px;font-size:var(--text-1)}.c-soc-here-now .open .p i{width:32px;height:32px;font-size:.75rem}.c-soc-here-now .p i{width:40px;height:40px;transition:width .3s,height .3s}}
+@media (forced-colors:active){.c-soc-here-now :is(.p i,.ptr div,form,.page){border:1px solid CanvasText}}
+@media (prefers-reduced-motion:reduce){.c-soc-here-now *{transition:none!important}}
+</style>
+<section class="c-soc-here-now" aria-labelledby="soc-here-now-h"><div class="in">
+  <div class="bar"><p>Four are here<small>Three are acted, as a sample</small></p><div class="who" role="group" aria-label="People here, press one to follow"></div></div>
+  <div class="page"><h2 class="a" id="soc-here-now-h">Supper for thirty</h2>
+    <ul><li class="a"><b>Tomato soup</b><span>Two pots of six litres. Onions on at four.</span></li><li class="a"><b>Bread</b><span>Ten loaves, one for every three.</span></li><li class="a"><b>Tables</b><span>Five long ones, six chairs at each.</span></li><li class="a"><b>Doors</b><span>Open at half past six, soup at seven.</span></li></ul>
+    <img class="a" src="pictures/food-6.webp" alt="Tomato soup with toasted bread in a white bowl"></div>
+  <form><input aria-label="Say something beside your pointer" placeholder="Say something here" maxlength="60" autocomplete="off"><button type="submit">Say it</button></form>
+  <p class="sr" role="status"></p>
+</div></section>
+<script type="module" async>
+/* name, hue, which piece of the page each starts at, where in it */
+const HERE = [['Runa', 22, 2, .7, .93], ['Otto', 150, 5, .4, .5], ['Pim', 300, 0, .74, .8]], AT = ['the title', 'the soup', 'the bread', 'the tables', 'the doors', 'the picture'];
+const PLAY = [[1, 1, 'Can we stretch to three pots?'], [0, 1, 'If you carry them'], [2, 3, 'I have the chairs'], [0, 4, 'I will be there at six'], [1, 5, 'This is the bowl I meant'], [2, 2, 'Rye for two of them, please']];
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-soc-here-now')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
+  const $ = (q) => s.querySelector(q), page = $('.page'), who = $('.who'), marks = [...s.querySelectorAll('.a')], form = $('form'), field = $('input'), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let follow = null, step = 0, next = 1.6, was = 0, seen = false, tick = 0;
+  const all = [...HERE, ['You', 255, 3, .52, .93]].map(([name, h, at, fx, fy], i) => {
+    const k = `oklch(from var(--accent) .52 .16 ${h})`, e = document.createElement('div'), b = document.createElement('button'); e.className = 'ptr'; e.style.setProperty('--k', k); e.ariaHidden = 'true'; e.innerHTML = `<svg viewBox="0 0 22 22"><path d="M3 2.500 19 9.800l-7 2-3.200 7z"/></svg><div>${name}<p></p></div>`; page.append(e);
+    b.className = 'p'; b.type = 'button'; b.ariaPressed = 'false'; b.style.setProperty('--k', k); b.innerHTML = `<i aria-hidden="true">${name.slice(0, 2)}</i><b><span>${name}</span></b>`; who.append(b); b.style.zIndex = 4 - i; const o = { i, name, k, e, b, at, fx, fy, x: 0, y: 0, vx: 0, vy: 0, w: 80, text: '', n: 0, off: 0, free: i === 3, wait: 2 + i * 1.7 };
+    b.onclick = () => { follow = follow === o ? null : o; all.forEach((q) => { q.b.ariaPressed = String(q === follow); }); light(); say.textContent = follow ? `Following ${name === 'You' ? 'yourself' : name}, at ${AT[o.at]}.` : 'Following nobody.'; }; return o; });
+  const you = all[3]; let R;
+  const light = () => marks.forEach((m, i) => { const on = follow && follow.at === i; m.classList.toggle('lit', !!on); if (on) m.style.setProperty('--lit', follow.k); });
+  const goal = (o) => { if (o.free && o.gx !== undefined) return [o.gx, o.gy]; const r = marks[o.at].getBoundingClientRect(); return [r.left - R.left + r.width * o.fx, r.top - R.top + r.height * o.fy]; };
+  const speak = (o, text, keep = 4.5) => { o.text = text; o.n = calm.matches ? text.length : 0; o.off = keep + text.length * .045; };
+  const act = () => { const [i, at, text] = PLAY[step++ % PLAY.length], o = all[i]; o.at = at; o.fx = [.5, .66, .58][i]; o.fy = at < 5 ? .93 : [.25, .6, .8][i]; o.wait = 9; light(); setTimeout(() => speak(o, text), calm.matches ? 0 : 900); next = 6.4; };
+  const loop = (now) => {
+    if (!seen) return; let dt = Math.min(.2, (now - was) / 1000 || 0); was = now; tick += dt; R = page.getBoundingClientRect(); next -= dt; if (next < 0) act();
+    for (const o of all) { let d = dt; if (!o.free) { o.wait -= dt; if (o.wait < 0) { o.wait = 3 + Math.random() * 4; if (!o.text) { const free = marks.map((_, i) => i).filter((i) => !all.some((q) => q !== o && q.at === i)); o.at = free[Math.floor(Math.random() * free.length)]; o.fx = .42 + Math.random() * .42; /* Under the words, never on them. */ o.fy = o.at && o.at < 5 ? .93 : .3 + Math.random() * .5; if (o === follow) light(); } } } const [gx, gy] = goal(o); if (calm.matches || (o.free && o.mouse) || !o.set) { o.x = gx; o.y = gy; o.set = true; } else for (; d > 0; d -= .004) { o.vx += (46 * (gx - o.x) - 11.5 * o.vx) * .004; o.vy += (46 * (gy - o.y) - 11.5 * o.vy) * .004; o.x += o.vx * .004; o.y += o.vy * .004; }
+      const p = o.e.querySelector('p'); if (o.text) { o.n = Math.min(o.text.length, o.n + dt * 24); const t = o.text.slice(0, Math.ceil(o.n)); if (p.textContent !== t) { p.textContent = t; o.w = 0; } o.off -= dt; if (o.off < 0) { o.text = p.textContent = ''; o.w = 0; } }
+      if (!o.w) o.w = o.e.offsetWidth; const flip = o.x + (o.flip ? o.w * .8 : o.w) > R.width - 6 && o.x > o.w - 14; if (flip !== !!o.flip) { o.flip = flip; o.e.classList.toggle('flip', flip); } const dx = calm.matches || o.mouse ? 0 : Math.sin(tick * .9 + o.i * 2) * 2.5; o.e.style.transform = `translate(${(o.x + dx - (flip ? o.w - 3 : 3)).toFixed(1)}px,${(Math.max(-8, Math.min(R.height - 90, o.y))).toFixed(1)}px)`; }
+    requestAnimationFrame(loop);
+  };
+  const mine = (e) => { const r = page.getBoundingClientRect(); you.gx = e.clientX - r.left + 6; you.gy = e.clientY - r.top + 8; you.mouse = e.pointerType === 'mouse'; const i = marks.findIndex((m) => m.contains(e.target)); if (i > -1 && i !== you.at) { you.at = i; if (follow === you) light(); } };
+  page.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') mine(e); }); page.addEventListener('pointerdown', mine);
+  form.onsubmit = (e) => { e.preventDefault(); const t = field.value.trim(); if (!t) { field.focus(); return; } speak(you, t, 7); field.value = ''; say.textContent = `You said “${t}” at ${AT[you.at]}.`; next = Math.max(next, 6); all.slice(0, 2).forEach((o, i) => { o.at = you.at; o.fx = .2 + i * .5; o.fy = i ? .9 : .1; o.wait = 5; }); light(); };
+  const spread = (on) => who.classList.toggle('open', on); who.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && spread(true)); who.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && !who.contains(document.activeElement) && spread(false)); let first = false; who.addEventListener('pointerdown', (e) => { first = e.pointerType !== 'mouse' && !who.classList.contains('open'); }, true); who.addEventListener('click', (e) => { if (first) { first = false; e.stopPropagation(); spread(true); say.textContent = 'Runa, Otto, Pim and you. Press one to follow.'; } }, true); who.addEventListener('focusin', (e) => e.target.matches(':focus-visible') && spread(true)); who.addEventListener('focusout', (e) => { if (!who.contains(e.relatedTarget)) spread(false); }); who.addEventListener('click', () => spread(true));
+  new IntersectionObserver(([e]) => { const on = e.isIntersecting; if (on && !seen) { seen = true; was = performance.now(); requestAnimationFrame(loop); } seen = on; }).observe(s);
+})();
+</script>

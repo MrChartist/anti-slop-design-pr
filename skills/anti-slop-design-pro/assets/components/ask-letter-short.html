@@ -1,0 +1,55 @@
+<!--
+id: ask-letter-short
+title: A short letter, already written, with three words to change
+use: an order or a request that is one sentence long: bread, a table, a lift, a repair
+not: when names, dates and addresses are needed; the letter gets holes and becomes a form
+motion: the new word rolls in where the old one was in 260ms and the line makes room for it on a spring
+keys: Tab to a word, arrows change it on the spot, Enter opens all the choices, Escape shuts them
+-->
+<style>
+.c-ask-letter-short{--p:oklch(from var(--accent) .885 .055 12);--deep:oklch(from var(--accent) .3 .11 12);container-type:inline-size;position:relative;isolation:isolate;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--deep);font-family:var(--font-body);background:radial-gradient(90% 70% at 50% -10%,oklch(from var(--p) .97 .02 h),#0000 80%),linear-gradient(var(--p),oklch(from var(--p) .82 .085 h))}
+.c-ask-letter-short .in{display:grid;align-content:space-between;gap:44px;min-height:clamp(30rem,62vw,38rem);padding:clamp(28px,6cqi,68px) clamp(22px,6.6cqi,74px) clamp(24px,5cqi,52px)}
+.c-ask-letter-short .text{margin:0;max-width:19.5em;font:var(--display-weight) clamp(2.3rem,5.7cqi,3.75rem)/1.34 var(--font-display);letter-spacing:-.04em;font-stretch:var(--display-stretch)}.c-ask-letter-short .text>span{display:block}.c-ask-letter-short .text>span+span{margin-top:.42em}
+.c-ask-letter-short .slot{position:relative;display:inline-block;white-space:nowrap;vertical-align:baseline}
+.c-ask-letter-short .word{position:relative;display:inline-block;overflow:clip;height:1.2em;margin:0 .02em;padding:0 .3em;border:0;border-radius:.5em;corner-shape:var(--corner);background:linear-gradient(oklch(from var(--p) .99 .008 h),oklch(from var(--p) .945 .03 h));box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px oklch(from var(--deep) l c h/.1),0 1px 1px oklch(from var(--deep) l c h/.18),0 4px 6px -1px oklch(from var(--deep) l c h/.14),0 14px 20px -10px oklch(from var(--deep) l c h/.42);color:oklch(from var(--accent) .5 .2 18);font:inherit;line-height:1.16;letter-spacing:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:width .38s var(--spring),box-shadow .15s}
+.c-ask-letter-short .word:is(:active,[aria-expanded=true]){box-shadow:inset 0 2px 5px oklch(from var(--deep) l c h/.28),inset 0 0 0 .5px oklch(from var(--deep) l c h/.12),0 1px 0 #fff;background:oklch(from var(--p) .95 .028 h)}
+.c-ask-letter-short .word span{display:inline-block}.c-ask-letter-short :is(.word,.go,.again,[role=option]):focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.c-ask-letter-short .all{position:absolute;z-index:5;left:var(--l,-10px);top:calc(100% + 10px);display:grid;min-width:12rem;padding:8px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);color:var(--ink);transform-origin:30% 0;transition:opacity .16s,scale .32s var(--spring)}.c-ask-letter-short .all[hidden]{display:none}@starting-style{.c-ask-letter-short .all{opacity:0;scale:.86}}
+.c-ask-letter-short [role=option]{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:48px;padding:0 16px;border-radius:var(--r-s);corner-shape:var(--corner);font:600 1.1875rem/1.1 var(--font-body);letter-spacing:-.015em;cursor:pointer}.c-ask-letter-short [role=option] small{font-size:1rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}.c-ask-letter-short [aria-selected=true]{background:var(--well);box-shadow:var(--well-edge)}
+@media (hover:hover){.c-ask-letter-short [role=option]:not([aria-selected=true]):hover{background:color-mix(in oklab,var(--ink) 6%,transparent)}}
+.c-ask-letter-short .foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}
+.c-ask-letter-short .go{min-height:64px;padding:0 34px;border:0;border-radius:min(var(--radius-control),99px);background:radial-gradient(90% 90% at 50% -30%,oklch(from var(--deep) .62 .16 h),#0000 70%),var(--deep);color:#fff;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),inset 0 -2px 4px rgb(0 0 0/.36),0 18px 28px -12px oklch(from var(--deep) l c h/.75);font:600 1.1875rem/1.15 var(--font-body);letter-spacing:-.015em;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring)}.c-ask-letter-short .go:active{scale:.97}
+.c-ask-letter-short .foot p{margin:0;font-weight:550;font-size:1.0625rem;line-height:1.4;max-width:21rem;text-wrap:balance}
+.c-ask-letter-short .sent .word{pointer-events:none;background:none;box-shadow:none;padding:0;margin:0;color:inherit}
+@container (max-width:34rem){.c-ask-letter-short .go{width:100%;text-wrap:balance;padding:0 18px}.c-ask-letter-short .in{gap:34px}}
+@media (prefers-reduced-motion:reduce){.c-ask-letter-short,.c-ask-letter-short *{transition:none!important}}
+</style>
+<section class="c-ask-letter-short" aria-label="A letter to the bakery"><div class="in">
+  <p class="text"><span>Dear baker,</span><span>please keep <span class="slot" data-w="0"></span> <span class="slot" data-w="1"></span> <span class="many">loaves</span> for me every <span class="slot" data-w="2"></span>. I come by before noon. Thank you.</span></p>
+  <div class="foot"><button class="go" type="button"></button><p role="status">You pay at the counter. Write again and it stops.</p></div>
+</div></section>
+<script type="module" async>
+// Each word: what may stand there, and what a loaf of it costs. The first number is where it starts.
+const SLOTS = [['How many', 1, [['one'], ['two'], ['three'], ['four']]], ['Which bread', 0, [['rye', 5.2], ['white', 3.8], ['walnut', 6.4], ['olive', 5.9]]], ['Which day', 3, [['Tuesday'], ['Wednesday'], ['Thursday'], ['Friday'], ['Saturday']]]];
+const euro = (n) => `€${n.toFixed(2)}`;
+for (const s of document.querySelectorAll('.c-ask-letter-short')) {
+  const $ = (q) => s.querySelector(q), text = $('.text'), go = $('.go'), note = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)'), at = SLOTS.map((x) => x[1]), first = note.textContent; let sent = false, open = -1;
+  const slots = [...s.querySelectorAll('.slot')].map((e, i) => { const [name, , l] = SLOTS[i]; e.innerHTML = `<button class="word" type="button" aria-haspopup="listbox" aria-expanded="false"><span></span></button><span class="all" role="listbox" aria-label="${name}" hidden>${l.map(([w, p], k) => `<span role="option" tabindex="-1" data-k="${k}">${w}${p ? `<small>${euro(p)}</small>` : ''}</span>`).join('')}</span>`; return { word: e.firstChild, all: e.lastChild, opts: [...e.lastChild.children] }; });
+  const val = (i) => SLOTS[i][2][at[i]], sum = () => (at[0] + 1) * val(1)[1];
+  const paint = () => { slots.forEach((q, i) => { q.word.setAttribute('aria-label', `${SLOTS[i][0]}: ${val(i)[0]}`); q.opts.forEach((o, k) => o.setAttribute('aria-selected', k === at[i])); }); $('.many').textContent = at[0] ? 'loaves' : 'loaf'; go.textContent = sent ? 'Change a word' : `Send it: ${val(0)[0]} ${val(1)[0]} on ${val(2)[0]}s, ${euro(sum())}`; };
+  /* The word that leaves rolls up, the one that comes rolls in, and the pill takes the width of the new one. */
+  const put = (i, k, still) => { const { word } = slots[i], old = word.firstChild.textContent, was = word.offsetWidth, up = k >= at[i] ? 1 : -1; at[i] = k; word.firstChild.textContent = val(i)[0]; word.style.width = ''; paint(); if (still || calm.matches || old === val(i)[0]) return; const to = word.offsetWidth; word.style.width = `${was}px`; word.offsetWidth; word.style.width = `${to}px`; setTimeout(() => { word.style.width = ''; }, 420); word.firstChild.animate([{ translate: `0 ${up * 90}%`, opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1)' }); };
+  const shut = (back) => { if (open < 0) return; const q = slots[open]; q.all.hidden = true; q.word.setAttribute('aria-expanded', false); if (back) q.word.focus({ preventScroll: true }); open = -1; };
+  const show = (i) => { shut(); open = i; const q = slots[i]; q.all.hidden = false; q.word.setAttribute('aria-expanded', true); q.all.style.setProperty('--l', '-10px'); const b = s.getBoundingClientRect(), left = q.word.getBoundingClientRect().left - b.left, over = left - 10 + q.all.offsetWidth - (b.width - 14); if (over > 0) q.all.style.setProperty('--l', `${-10 - over}px`); q.opts[at[i]].focus({ preventScroll: true }); };
+  slots.forEach((q, i) => {
+    q.word.addEventListener('click', () => (open === i ? shut(1) : show(i))); q.word.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], n = SLOTS[i][2].length; if (d) { e.preventDefault(); put(i, (at[i] + d + n) % n); note.textContent = go.textContent; } });
+    q.all.addEventListener('click', (e) => { const o = e.target.closest('[role=option]'); if (o) { put(i, +o.dataset.k); shut(1); } });
+    q.all.addEventListener('keydown', (e) => { const k = q.opts.indexOf(document.activeElement), n = q.opts.length, to = { ArrowDown: (k + 1) % n, ArrowUp: (k + n - 1) % n, Home: 0, End: n - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); q.opts[to].focus(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); put(i, k); shut(1); } else if (e.key === 'Escape') { e.preventDefault(); shut(1); } else if (e.key === 'Tab') shut(1); });
+  });
+  document.addEventListener('pointerdown', (e) => { if (open >= 0 && !e.target.closest('.slot')) shut(); });
+  /* The first of those days that is still to come. */
+  const day = () => { const n = new Date(), d = new Date(n.getFullYear(), n.getMonth(), n.getDate()); do d.setDate(d.getDate() + 1); while (d.getDay() !== at[2] + 2); return new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).format(d); };
+  go.addEventListener('click', () => { shut(); sent = !sent; text.classList.toggle('sent', sent); slots.forEach((q) => { q.word.disabled = sent; }); note.textContent = sent ? `Sent. The first ${at[0] ? `${val(0)[0]} are` : 'one is'} on the shelf on ${day()}, €${sum().toFixed(2)}.` : first; paint(); });
+  at.forEach((k, i) => put(i, k, true));
+}
+</script>

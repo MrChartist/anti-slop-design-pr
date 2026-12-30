@@ -1,0 +1,61 @@
+<!--
+id: clock-wake
+title: Alarms as large as the hours they ring at
+use: a handful of times a person sets again and again: waking, a nap, medicine, the school run
+not: one alarm with a bedtime before it; the alarm with a ring is made for that
+motion: the wheel turns under the thumb one to one, runs on with its speed and clicks into five minutes; a row opens in 380ms and the others make room
+keys: Tab to a time, Enter opens it; on the wheel arrows are five minutes, Page Up and Page Down an hour, Escape shuts it; each switch is worked with Space
+-->
+<style>
+.c-clock-wake{--f:oklch(from var(--accent) .885 .165 98);--deep:oklch(from var(--accent) .27 .055 85);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--deep);font-family:var(--font-body);background:radial-gradient(80% 60% at 50% -10%,oklch(from var(--f) .97 .09 100),#0000),linear-gradient(var(--f),oklch(from var(--f) .83 .17 88))}
+.c-clock-wake .in{padding:clamp(24px,3.8cqi,42px) clamp(20px,4.4cqi,50px) clamp(16px,2.6cqi,28px)}
+.c-clock-wake h2{margin:0 0 clamp(10px,2cqi,22px);font:600 clamp(1.125rem,2.7cqi,1.75rem)/1.3 var(--font-display);letter-spacing:-.03em;text-wrap:balance;font-variant-numeric:tabular-nums;min-height:1.3em}
+.c-clock-wake ul{margin:0;padding:0;list-style:none}
+.c-clock-wake li{position:relative}
+.c-clock-wake .row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 clamp(14px,3cqi,36px)}
+.c-clock-wake .at{padding:.13em 0 .15em;border:0;background:none;color:inherit;font:var(--display-weight) clamp(4.6rem,14.4cqi,15rem)/.86 var(--font-display);letter-spacing:-.052em;font-variant-numeric:lining-nums tabular-nums;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:opacity .25s}
+.c-clock-wake .at:focus-visible{outline:3px solid var(--deep);outline-offset:-6px;border-radius:24px}
+.c-clock-wake .row p{margin:0;font-weight:650;font-size:max(1.125rem,1.9cqi);line-height:1.4;transition:opacity .25s;font-variant-numeric:tabular-nums}.c-clock-wake .row p span{display:block;font-weight:500}
+.c-clock-wake .off .at{opacity:.56}.c-clock-wake .off p{opacity:.8}
+/* A large soft switch: a trough, and a thumb with a face that dips. */
+.c-clock-wake .sw{position:relative;width:104px;height:60px;padding:0;border:0;border-radius:99px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:oklch(from var(--f) .76 .14 88);box-shadow:inset 0 3px 6px oklch(from var(--deep) l c h/.36),inset 0 10px 16px -8px oklch(from var(--deep) l c h/.28),0 1px 0 rgb(255 255 255/.6);transition:background .25s}
+.c-clock-wake .sw::before{content:"";position:absolute;left:5px;top:5px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 78%,#fff,oklch(from var(--f) .95 .03 95) 40%,#0000 41%),linear-gradient(#fff,oklch(from var(--f) .9 .05 92));box-shadow:inset 0 1px 1px #fff,inset 0 -2px 3px oklch(from var(--deep) l c h/.14),0 2px 3px oklch(from var(--deep) l c h/.3),0 9px 14px -3px oklch(from var(--deep) l c h/.5);transition:translate .38s var(--spring),scale .3s var(--spring)}
+.c-clock-wake .sw[aria-checked=true]{background:oklch(from var(--deep) .33 .05 85)}.c-clock-wake .sw[aria-checked=true]::before{translate:44px 0}.c-clock-wake .sw:active::before{scale:.9}.c-clock-wake .sw:focus-visible{outline:3px solid var(--deep);outline-offset:4px}
+.c-clock-wake .more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .38s var(--ease-move),visibility .38s}.c-clock-wake .open .more{grid-template-rows:1fr;visibility:visible}.c-clock-wake .more>div{overflow:hidden;min-height:0}
+/* The thumb wheel: ridges on a drum, close together where it turns away. */
+.c-clock-wake .wheel{position:relative;height:84px;margin:4px 6px 20px;overflow:hidden;border-radius:24px;corner-shape:var(--corner);cursor:grab;touch-action:pan-y;outline:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;background:linear-gradient(90deg,oklch(from var(--f) .62 .12 85),oklch(from var(--f) .93 .06 95) 26%,#fff 48%,oklch(from var(--f) .94 .06 95) 72%,oklch(from var(--f) .62 .12 85));box-shadow:0 0 0 6px oklch(from var(--f) .74 .14 87),inset 0 3px 5px oklch(from var(--deep) l c h/.3),0 7px 0 rgb(255 255 255/.4)}.c-clock-wake .wheel:active{cursor:grabbing}
+.c-clock-wake .wheel canvas{position:absolute;inset:0;width:100%;height:100%}.c-clock-wake .wheel::after{content:"";position:absolute;inset:0;background:linear-gradient(oklch(from var(--deep) l c h/.24),#0000 20%,#0000 78%,oklch(from var(--deep) l c h/.24))}
+.c-clock-wake .wheel::before{content:"";position:absolute;z-index:2;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:oklch(from var(--accent) .6 .21 28)}
+.c-clock-wake .wheel:focus-visible{outline:3px solid var(--deep);outline-offset:9px}
+@container (max-width:36rem){.c-clock-wake .row{grid-template-columns:1fr auto;padding-bottom:14px}.c-clock-wake .at{grid-column:1;font-size:clamp(4.6rem,24cqi,6rem)}.c-clock-wake .row p{grid-row:2;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 10px}.c-clock-wake .sw{width:92px;height:56px}.c-clock-wake .sw::before{width:46px;height:46px}.c-clock-wake .sw[aria-checked=true]::before{translate:36px 0}}
+@media (forced-colors:active){.c-clock-wake .sw{border:2px solid}.c-clock-wake .sw[aria-checked=true]{background:Highlight}.c-clock-wake .sw::before{background:ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-clock-wake,.c-clock-wake *,.c-clock-wake .sw::before{transition:none!important}}
+</style>
+<section class="c-clock-wake" aria-label="Alarms"><div class="in"><h2 aria-live="polite"></h2><ul></ul></div></section>
+<script type="module" async>
+// Minutes after midnight, what for, which days (0 is Sunday; none means the next time it comes round), on or off
+const ALARMS = [[390, 'Weekdays', [1, 2, 3, 4, 5], true], [500, 'Weekend, bread first', [6, 0], true], [840, 'Twenty minutes, no more', [], false]];
+const two = (n) => String(n).padStart(2, '0'), hm = (m) => `${two(Math.floor(m / 60))}:${two(m % 60)}`, wrap = (m) => ((m % 1440) + 1440) % 1440, STEP = 22;
+const span = (n) => { const d = Math.floor(n / 1440), h = Math.floor(n % 1440 / 60), m = n % 60; return [d ? `${d} ${d === 1 ? 'day' : 'days'}` : '', h ? `${h} h` : '', !d && (m || !h) ? `${m} min` : ''].filter(Boolean).join(' '); };
+for (const s of document.querySelectorAll('.c-clock-wake')) {
+  const ul = s.querySelector('ul'), h2 = s.querySelector('h2'), calm = matchMedia('(prefers-reduced-motion:reduce)'), all = ALARMS.map(([at, what, days, on]) => ({ at, what, days, on }));
+  /* As real moments, so a night when the clocks change comes out right. */
+  const until = (a) => { const n = new Date(); for (let i = 0; i < 9; i++) { const t = new Date(n.getFullYear(), n.getMonth(), n.getDate() + i, Math.floor(a.at / 60), a.at % 60); if (t > n && (!a.days.length || a.days.includes(t.getDay()))) return Math.ceil((t - n) / 6e4); } };
+  const paint = () => { let first = null; for (const a of all) { const u = until(a), t = hm(a.at); a.el.classList.toggle('off', !a.on); if (a.btn.textContent !== t) a.btn.textContent = t; a.btn.setAttribute('aria-label', `${t}, ${a.what}, change`); a.sw.setAttribute('aria-checked', a.on); a.sw.setAttribute('aria-label', `${t}, ${a.what}`); a.note.textContent = a.on ? `in ${span(u)}` : 'off'; a.wheel.ariaValueNow = a.at; a.wheel.ariaValueText = `${t}, ${a.on ? `rings in ${span(u)}` : 'off'}`; if (a.on && (!first || u < first[0])) first = [u, t]; } const w = first ? `The next one rings at ${first[1]}, in ${span(first[0])}` : 'Nothing rings. Sleep as long as you like'; if (h2.textContent !== w) h2.textContent = w; };
+  const open = (a) => { for (const b of all) { const on = b === a && !b.el.classList.contains('open'); b.el.classList.toggle('open', on); b.btn.setAttribute('aria-expanded', on); if (on) requestAnimationFrame(() => b.draw()); } };
+  for (const a of all) {
+    const li = document.createElement('li'); li.innerHTML = `<div class="row"><button class="at" type="button" aria-expanded="false"></button><p>${a.what}<span></span></p><button class="sw" type="button" role="switch"></button></div><div class="more"><div><div class="wheel" role="slider" tabindex="0" aria-label="Turn the time" aria-valuemin="0" aria-valuemax="1435"><canvas></canvas></div></div></div>`; ul.append(li);
+    Object.assign(a, { el: li, btn: li.querySelector('.at'), note: li.querySelector('p span'), sw: li.querySelector('.sw'), wheel: li.querySelector('.wheel') }); const cv = li.querySelector('canvas'), c = cv.getContext('2d'); let x = a.at / 5, v = 0, to = x, held = null, raf = 0, last = 0, W = 0;
+    /* x counts clicks. A ridge lies on a drum: its place is a sine, so ridges crowd together at both ends. */
+    a.draw = () => { if (!W) return; const d = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(W * d)) { cv.width = W * d; cv.height = 84 * d; } c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, 84); const R = W / 2, n = Math.ceil(R * Math.PI / 2 / STEP); for (let i = -n; i <= n; i++) { const k = Math.round(x) + i, ang = (k - x) * STEP / R; if (Math.abs(ang) > 1.53) continue; const X = R - Math.sin(ang) * -R, w = Math.max(.7, Math.cos(ang) * 9), hour = ((k % 12) + 12) % 12 === 0, f = .25 + .75 * Math.cos(ang); c.fillStyle = `rgb(0 0 0/${(hour ? .62 : .24) * f})`; c.fillRect(X - w / 2, 0, w * .42, 84); c.fillStyle = `rgb(255 255 255/${.95 * f})`; c.fillRect(X - w / 2 + w * .42, 0, w * .4, 84); } };
+    const land = () => { const m = wrap(Math.round(x) * 5); if (m !== a.at) { a.at = m; paint(); } };
+    const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; for (; dt > 0; dt -= .004) { const [k, q] = held ? [1300, 72] : [90, 17]; v += ((to - x) * k - v * q) * .004; x += v * .004; } if (!held && Math.abs(to - x) < .004 && Math.abs(v) < .05) { x = to; v = 0; } land(); a.draw(); raf = (held || x !== to) && s.isConnected ? requestAnimationFrame(tick) : 0; };
+    const run = () => { if (calm.matches) { x = held ? to : Math.round(to); v = 0; land(); a.draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    a.wheel.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); a.wheel.focus({ preventScroll: true, focusVisible: false }); a.wheel.setPointerCapture(e.pointerId); to = x; held = [e.clientX, x]; run(); }); a.wheel.addEventListener('pointermove', (e) => { if (held) { to = held[1] - (e.clientX - held[0]) / STEP; run(); } });
+    for (const n of ['pointerup', 'pointercancel']) a.wheel.addEventListener(n, () => { if (!held) return; held = null; to = Math.round(x + v * .25); run(); });
+    a.wheel.addEventListener('keydown', (e) => { const by = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 12, PageDown: -12 }[e.key]; if (by) { e.preventDefault(); to = Math.round(to) + by; run(); if (calm.matches) return; a.at = wrap(to * 5); paint(); } else if (e.key === 'Escape') { open(a); a.btn.focus({ preventScroll: true }); } });
+    a.btn.addEventListener('click', () => open(a)); a.sw.addEventListener('click', () => { a.on = !a.on; paint(); }); new ResizeObserver(() => { W = a.wheel.clientWidth; a.draw(); }).observe(a.wheel);
+  }
+  paint(); open(all[0]); const loop = () => { paint(); setTimeout(loop, 60000 - Date.now() % 60000 + 20); }; loop(); document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(); });
+}
+</script>

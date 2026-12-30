@@ -1,0 +1,50 @@
+<!--
+id: sec-menu-board
+title: The menu as plates on the table, and lunch is cleared for supper
+use: a short menu that changes with the hour, four to six dishes, each with a picture from above
+not: a long card with wines and extras, or dishes nobody has photographed
+motion: when the menu changes the plates are turned and swapped one after the other, 60ms apart; a plate that is chosen comes up a little. At once for reduced motion
+keys: arrows choose the menu; Tab to a plate, Enter chooses it; the sum is said aloud
+picture: supper-1.webp, six dishes from above, cut out, three to a row
+-->
+<style>
+.c-sec-menu-board{container-type:inline-size;--k:#2a1704;color:var(--k);font:500 1.0625rem/1.35 var(--font-body)}
+.c-sec-menu-board *{box-sizing:border-box}
+.c-sec-menu-board .in{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6cqi,28px);min-height:min(66.7cqi,80rem);padding:clamp(22px,3.6cqi,64px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(90cqi 70cqi at 78% -12%,oklch(from var(--accent) .93 .1 92),#0000),linear-gradient(oklch(from var(--accent) .86 .135 82),oklch(from var(--accent) .8 .14 74))}
+.c-sec-menu-board .top{display:grid;align-content:space-between;justify-items:start;gap:18px;min-width:0}
+.c-sec-menu-board h2{margin:0 0 0 -.04em;font:var(--display-weight) clamp(4rem,10.4cqi,13rem)/.86 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-sec-menu-board .when{margin:clamp(10px,1.3cqi,20px) 0 0;font-size:clamp(1.0625rem,1.7cqi,1.6rem);font-weight:600}
+.c-sec-menu-board fieldset{all:unset;display:inline-flex;padding:5px;border-radius:99px;background:rgb(80 40 0/.17);box-shadow:inset 0 1px 4px rgb(80 40 0/.28)}
+.c-sec-menu-board label{position:relative;display:grid;place-items:center;min-height:46px;padding:0 22px;border-radius:99px;font-weight:650;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-sec-menu-board label input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.c-sec-menu-board label:has(:checked){background:#fff;box-shadow:0 1px 2px rgb(60 30 0/.2),0 6px 12px -5px rgb(60 30 0/.45)}.c-sec-menu-board label:has(:focus-visible){outline:3px solid var(--k);outline-offset:2px}
+.c-sec-menu-board .sum{margin:0;font-weight:600;font-size:clamp(1.0625rem,1.7cqi,1.6rem);line-height:1.2}.c-sec-menu-board .sum b{display:block;margin-top:4px;font:var(--display-weight) clamp(2.4rem,5.2cqi,6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-sec-menu-board .d{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:clamp(8px,1.2cqi,18px);min-width:0;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-sec-menu-board .d:focus-visible{outline:3px solid var(--k);outline-offset:2px;border-radius:28px}
+.c-sec-menu-board .pl{position:relative;align-self:center;width:min(100%,23.4cqi);aspect-ratio:1;transition:translate .5s var(--spring),scale .5s var(--spring)}
+.c-sec-menu-board .pl i{position:absolute;inset:0;background:url(pictures/supper-1.webp) calc(var(--c)*50%) calc(var(--r)*100%)/300% 200%;filter:drop-shadow(0 .5cqi .4cqi rgb(90 40 0/.3)) drop-shadow(0 1.7cqi 1.5cqi rgb(90 40 0/.32));transition:filter .4s}
+@media (hover:hover){.c-sec-menu-board .d:hover .pl{scale:1.03}}
+.c-sec-menu-board [aria-pressed=true] .pl{translate:0 -3px;scale:1.05}
+.c-sec-menu-board .ok{position:absolute;right:5%;top:5%;display:grid;place-items:center;width:clamp(36px,4cqi,64px);height:clamp(36px,4cqi,64px);border-radius:50%;background:var(--k);color:#fff;box-shadow:0 6px 14px -4px rgb(60 30 0/.6);scale:0;transition:scale .4s var(--spring)}.c-sec-menu-board .ok svg{width:52%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.c-sec-menu-board [aria-pressed=true] .ok{scale:1}
+.c-sec-menu-board .n{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .55em;font-size:clamp(1.125rem,1.95cqi,2rem);font-weight:650;letter-spacing:-.015em;line-height:1.2}.c-sec-menu-board .n b{font-weight:500;font-variant-numeric:tabular-nums}
+.c-sec-menu-board .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container (max-width:40rem){.c-sec-menu-board .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px;padding:26px 18px}.c-sec-menu-board .top{grid-column:1/-1;gap:16px}.c-sec-menu-board .pl{width:min(100%,42cqi)}.c-sec-menu-board .d{grid-template-rows:auto auto;align-content:start}.c-sec-menu-board .n{flex-direction:column;align-items:center}.c-sec-menu-board .sum{order:9}.c-sec-menu-board h2{font-size:22cqi}}
+@media (prefers-reduced-motion:reduce){.c-sec-menu-board *{transition:none!important}}
+</style>
+<section class="c-sec-menu-board" aria-labelledby="sec-menu-board-h"><div class="in">
+  <div class="top"><div><h2 id="sec-menu-board-h"></h2><p class="when"></p></div><fieldset><legend class="vh">Which menu</legend><label><input type="radio" name="sec-menu-board" value="0">Lunch</label><label><input type="radio" name="sec-menu-board" value="1">Supper</label></fieldset><p class="sum" role="status"></p></div>
+</div></section>
+<script type="module" async>
+/* name, from, to, then each dish: its name, its price, and which picture on the sheet: column, row. */
+const M = [['Lunch', 12, 15, [['Red noodles', 11, 1, 0], ['Fish of the morning', 12.5, 0, 1], ['Dumplings in broth', 9.5, 2, 0], ['Blueberry cheesecake', 6, 1, 1], ['Espresso', 2.5, 2, 1]]], ['Supper', 18, 22, [['Pizza, sausage', 13, 0, 0], ['Red noodles', 12, 1, 0], ['Fish and flowers', 16, 0, 1], ['Dumplings in broth', 10.5, 2, 0], ['Blueberry cheesecake', 6.5, 1, 1]]]];
+for (const [k, s] of [...document.querySelectorAll('.c-sec-menu-board')].entries()) {
+  const $ = (q) => s.querySelector(q), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, picked = [new Set([0, 4]), new Set([0])], eur = (v) => `€${v.toFixed(2).replace(/\.00$/, '')}`; let m = 0;
+  M[0][3].forEach((_, i) => $('.in').insertAdjacentHTML('beforeend', `<button class="d" type="button" aria-pressed="false" value="${i}"><span class="pl"><i></i><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg></span></span><span class="n"></span></button>`)); const D = [...s.querySelectorAll('.d')];
+  const at = () => new Date().getHours() + new Date().getMinutes() / 60, sum = () => { const l = [...picked[m]]; $('.sum').innerHTML = l.length ? `${l.length === 1 ? 'One plate' : `${l.length} plates`} for you<b>${eur(l.reduce((a, i) => a + M[m][3][i][1], 0))}</b>` : 'Choose a plate'; };
+  const lay = (d, i) => { const [n, p, c, r] = M[m][3][i]; d.style.setProperty('--c', c); d.style.setProperty('--r', r); d.querySelector('.n').innerHTML = `<span>${n}</span><b>${eur(p)}</b>`; d.ariaPressed = String(picked[m].has(i)); };
+  const set = (n, now) => { m = n; const [name, a, b] = M[m], h = at(), left = a - h; $('h2').textContent = name; $('.when').textContent = h >= a && h < b ? `On now, until ${b}:00` : left > 0 ? `From ${a} to ${b}, in ${left >= 1 ? `${Math.floor(left)} h` : `${Math.max(1, Math.round(left * 60))} min`}` : `Tomorrow, from ${a} to ${b}`; sum();
+    D.forEach((d, i) => { if (now || calm) return lay(d, i); const p = d.querySelector('i'); p.animate([{ transform: 'none', opacity: 1 }, { transform: 'rotate(40deg) scale(.7)', opacity: 0 }], { duration: 180, delay: i * 60, easing: 'ease-in', fill: 'forwards' }).finished.then((o) => { lay(d, i); o.cancel(); p.animate([{ transform: 'rotate(-50deg) scale(.7)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 560, easing: getComputedStyle(s).getPropertyValue('--spring') || 'ease-out' }); }, () => lay(d, i)); }); };
+  D.forEach((d, i) => { d.onclick = () => { const on = !picked[m].has(i); picked[m][on ? 'add' : 'delete'](i); d.ariaPressed = String(on); sum(); }; });
+  const first = at() >= M[0][2] ? 1 : 0; s.querySelectorAll('input').forEach((r) => { r.name = `sec-menu-board-${k}`; r.checked = +r.value === first; r.onchange = () => set(+r.value); }); set(first, true);
+}
+</script>

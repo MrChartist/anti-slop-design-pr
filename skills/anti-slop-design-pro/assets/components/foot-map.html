@@ -1,0 +1,59 @@
+<!--
+id: foot-map
+title: The way from the station, walked in photographs
+use: a shop, a practice, a studio with a door people have to find, near something everybody knows
+not: a business without a door, or a place reached by motorway; then use a real map
+motion: the street comes nearer with the slider one to one, or the whole way in six seconds when asked; with less motion the pictures only change
+keys: arrows on the slider walk, Enter on the button walks it all, then the links in reading order
+picture: one for each corner, taken at eye height looking the way you go: city-3.webp, green-3.webp, and what waits at the end, made-8.webp
+-->
+<style>
+.c-foot-map{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:#fff;background:#191513;font-family:var(--font-body)}
+.c-foot-map .shots{position:absolute;inset:0;z-index:-2;overflow:hidden}.c-foot-map .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p);transform-origin:var(--o);transform:scale(var(--s,1));opacity:var(--v,0);will-change:transform,opacity}
+.c-foot-map::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,rgb(20 12 8/.72),rgb(20 12 8/.4) 34%,#0000 58%),linear-gradient(#0000 46%,rgb(20 12 8/.54) 70%,rgb(20 12 8/.86) 94%)}
+.c-foot-map .in{display:grid;grid-template-rows:auto 1fr auto auto;min-height:clamp(40rem,66.7cqi,76rem);box-sizing:border-box;padding:clamp(24px,3.6cqi,66px) clamp(18px,4cqi,72px) clamp(10px,1.4cqi,26px)}
+.c-foot-map h2{margin:0;max-width:10ch;font:var(--display-weight) clamp(3.2rem,10cqi,11.4rem)/.92 var(--font-display);letter-spacing:-.055em;font-stretch:var(--display-stretch)}
+.c-foot-map .say{align-self:end;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 40px;padding-bottom:clamp(10px,1.6cqi,28px)}
+.c-foot-map .say p{margin:0;max-width:17ch;font:var(--display-weight) clamp(1.7rem,3.8cqi,4.3rem)/1.06 var(--font-display);letter-spacing:-.036em;text-wrap:balance;min-height:2.12em;display:grid;align-content:end}
+.c-foot-map .shop{font-weight:600;font-size:clamp(1.0625rem,1.75cqi,1.8rem);line-height:1.35;text-align:right}.c-foot-map .shop span{display:block}.c-foot-map .shop a{display:inline-grid;align-items:center;min-height:44px;color:inherit;text-underline-offset:.3em}
+.c-foot-map .walk{display:flex;align-items:center;gap:clamp(12px,1.6cqi,28px)}
+.c-foot-map .walk button{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:clamp(60px,6.4cqi,104px);aspect-ratio:1;border-radius:50%;background:linear-gradient(#fff,#efe7de);color:#1b1310;box-shadow:inset 0 -2px 4px rgb(80 40 10/.2),0 14px 26px -10px #000;cursor:pointer;transition:scale .35s var(--spring)}.c-foot-map .walk button:active{scale:.93}
+.c-foot-map svg{width:44%;fill:currentColor}.c-foot-map .go .b{display:none}.c-foot-map .go[data-on] .a{display:none}.c-foot-map .go[data-on] .b{display:block}
+/* Six minutes, a post at each corner. */
+.c-foot-map .bar{position:relative;flex:1;height:clamp(60px,6.4cqi,104px);--k:clamp(26px,2.6cqi,42px)}
+.c-foot-map .bar::before,.c-foot-map .bar::after{content:"";position:absolute;left:0;top:26%;height:clamp(8px,.8cqi,13px);translate:0 -50%;border-radius:99px}.c-foot-map .bar::before{width:100%;background:rgb(255 255 255/.36)}.c-foot-map .bar::after{width:calc(var(--k)/2 + (100% - var(--k))*var(--at,0));background:#fff}
+.c-foot-map .bar i{position:absolute;z-index:1;top:26%;left:calc((100% - var(--k))*var(--at,0));width:var(--k);aspect-ratio:1;translate:0 -50%;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgb(20 12 8/.4),0 8px 16px -4px #000}
+.c-foot-map .bar span{position:absolute;bottom:0;left:calc(var(--w)*100%);translate:calc(var(--w)*-100%) 0;font-weight:600;font-size:clamp(1rem,1.5cqi,1.5rem);line-height:1.3;white-space:nowrap}
+.c-foot-map .bar input{position:absolute;inset:0;z-index:2;width:100%;height:100%;margin:0;opacity:0;cursor:grab;touch-action:pan-y}.c-foot-map .bar:has(:focus-visible){outline:3px solid #fff;outline-offset:6px;border-radius:14px}
+.c-foot-map .foot{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(18px,2.6cqi,44px);margin-top:clamp(8px,1.2cqi,22px);font-size:clamp(1rem,1.5cqi,1.5rem)}
+.c-foot-map .foot a{display:grid;align-items:center;min-height:46px;color:inherit;font-weight:600;text-decoration:none}.c-foot-map .foot p{margin:0 0 0 auto;font-weight:550}
+@media (hover:hover){.c-foot-map .foot a:hover{text-decoration:underline;text-underline-offset:.35em}}
+.c-foot-map :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:12px}.c-foot-map button:focus-visible{border-radius:50%}
+@container (max-width:44rem){.c-foot-map .in{min-height:48rem}.c-foot-map h2{font-size:15.5cqi}.c-foot-map .shop{text-align:left}.c-foot-map .foot{display:grid;grid-template-columns:1fr 1fr}.c-foot-map .foot p{grid-column:1/-1;margin:4px 0 6px}}
+@media (prefers-reduced-motion:reduce){.c-foot-map *{transition:none!important}}
+</style>
+<footer class="c-foot-map" data-open="9" data-shut="18" data-days="1 2 3 4 5 6" aria-label="Foot of the page">
+  <div class="shots"><img src="pictures/city-3.webp" style="--p:50% 60%;--o:47% 50%;--v:1" alt="A railway platform between tall buildings"><img src="pictures/green-3.webp" style="--p:52% 70%;--o:56% 64%" alt="A path through a misty park, past a big tree"><img src="pictures/made-8.webp" style="--p:86% 60%;--o:72% 56%" alt="A bicycle against a white wall"></div>
+  <div class="in"><h2>Six minutes from the station</h2>
+    <div class="say"><p role="status"></p><div class="shop"><span class="hours"></span><span>14 Pump Lane</span><a href="tel:01632960114">01632 960 114</a></div></div>
+    <div class="walk"><button class="go" type="button" aria-label="Walk it with me"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.200 4.5A.8.8 0 0 0 8 5.2Z"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.3"/><rect x="13.5" y="5" width="4" height="14" rx="1.3"/></svg></button>
+      <div class="bar"><i></i><span style="--w:0" aria-hidden="true">Station</span><span style="--w:.46" aria-hidden="true">The park</span><span style="--w:1" aria-hidden="true">Us</span><input type="range" min="0" max="360" value="0" aria-label="Along the way"></div></div>
+    <div class="foot"><a href="#/repairs">Repairs</a><a href="#/prices">Prices</a><a href="#/parking">Parking</a><a href="#/late">I will be late</a><a href="#/privacy">Privacy</a><p></p></div>
+  </div>
+</footer>
+<script type="module" async>
+/* Where each photograph begins and ends, in parts of the way, and what to say from there on. A sample walk: put your own corners here. */
+const LEGS = [[0, .44], [.36, .9], [.82, 1.2]], SAY = [[0, 'Off the platform, then right'], [.26, 'Left at the last lamp'], [.46, 'Through the park, past the big tree'], [.86, 'You are here. Come in']];
+for (const s of document.querySelectorAll('.c-foot-map')) {
+  const $ = (q) => s.querySelector(q), input = $('input'), say = $('.say p'), go = $('.go'), shots = [...s.querySelectorAll('.shots img')], calm = matchMedia('(prefers-reduced-motion:reduce)').matches, clamp = (v) => Math.max(0, Math.min(1, v));
+  const show = () => { const k = input.value / 360; shots.forEach((e, i) => { const [a, b] = LEGS[i], q = clamp((k - a) / (b - a)), into = i ? clamp((k - a) / (LEGS[i - 1][1] - a)) : 1; e.style.setProperty('--v', calm ? +(into > .5) : (into * into * (3 - 2 * into)).toFixed(3)); e.style.setProperty('--s', calm ? 1 : (1 + q * q * (i === 2 ? .12 : 1.5) + q * .16).toFixed(4)); });
+    $('.bar').style.setProperty('--at', k); const text = SAY.findLast(([n]) => k >= n)[1]; if (say.textContent !== text) say.textContent = text; input.setAttribute('aria-valuetext', `${Math.round(k * 6)} of 6 minutes. ${text}`); };
+  let run = 0; const stop = () => { cancelAnimationFrame(run); run = 0; delete go.dataset.on; go.ariaLabel = 'Walk it with me'; };
+  go.onclick = () => { if (run) return stop(); if (+input.value >= 360) input.value = 0; if (calm) { input.value = Math.min(360, +input.value + 90); return show(); } go.dataset.on = ''; go.ariaLabel = 'Stop here'; let was = performance.now(), v = +input.value; const step = (t) => { v += Math.min(200, t - was) * .06; was = t; input.value = v; show(); if (v < 360) run = requestAnimationFrame(step); else stop(); }; run = requestAnimationFrame(step); };
+  input.oninput = () => { stop(); show(); };
+  const now = new Date(), day = now.getDay(), h = now.getHours() + now.getMinutes() / 60, { open, shut, days } = s.dataset, on = (d) => days.includes(d % 7); let n = h < open && on(day) ? 0 : 1; while (!on(day + n)) n++;
+  $('.hours').textContent = on(day) && h >= open && h < shut ? `Open until ${shut}:00` : `Opens ${n ? (n === 1 ? 'tomorrow' : new Intl.DateTimeFormat('en-GB', { weekday: 'long' }).format(new Date(+now + n * 864e5))) : 'today'} at ${open}:00`;
+  const legal = $('.foot p'); legal.textContent = `Pump Lane Cycles © ${now.getFullYear()}`; s.addEventListener('click', (e) => { const l = e.target.closest('a[href^="#/"]'); if (l) { legal.role = 'status'; legal.textContent = `Opening: ${l.textContent}`; } });
+  show();
+}
+</script>

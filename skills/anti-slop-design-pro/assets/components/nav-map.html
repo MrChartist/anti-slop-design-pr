@@ -1,0 +1,59 @@
+<!--
+id: nav-map
+title: The whole page in small down the side
+use: long picture-led pages, a journal or a report, where people want to see how much there is and jump
+not: for short pages, or pages of plain text that all look alike when small
+motion: the frame follows the page as it scrolls and the page follows the frame as it is dragged, one to one; a press glides there
+keys: Tab to the page and scroll with the arrows, or Tab to the small pictures, arrows go along them, Enter goes there
+picture: your own, one for each part of the page
+-->
+<style>
+.c-nav-map{--w:122px;container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge);font-family:var(--font-body)}
+.c-nav-map .roll{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;overscroll-behavior:contain;outline-offset:-4px}.c-nav-map .roll::-webkit-scrollbar{display:none}
+.c-nav-map .long{display:flex;flex-direction:column;height:var(--long,5200px);width:var(--wide,100%);background:var(--surface)}
+.c-nav-map section{position:relative;flex:var(--f) 0 0;min-height:0;display:flex;flex-direction:column;color:#fff;overflow:hidden}
+.c-nav-map section img{flex:1;min-height:0;width:100%;object-fit:cover;display:block}
+.c-nav-map section:first-child{flex:none;height:var(--v,40rem)}.c-nav-map section:first-child img{object-position:50% 100%}
+.c-nav-map section::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.02) 40%,rgb(0 0 0/.55))}
+.c-nav-map section div{position:absolute;z-index:1;left:44px;bottom:40px;max-width:min(36rem,calc(100% - 44px - var(--w) - 40px))}
+.c-nav-map section:first-child div{bottom:auto;top:0;height:min(var(--v,40rem),100%);box-sizing:border-box;padding-bottom:40px;display:flex;flex-direction:column;justify-content:end}.c-nav-map section:first-child::after{background:linear-gradient(#0000 20%,rgb(0 0 0/.55) 62%)}
+.c-nav-map section.b{color:var(--ink)}.c-nav-map section.b::after{display:none}.c-nav-map section.b div{position:static;max-width:none;padding:52px calc(var(--w) + 60px) 40px 44px}.c-nav-map section.b img{width:calc(100% - var(--w) - 84px);margin:0 0 44px 44px;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-nav-map h2,.c-nav-map h3{margin:0;font:var(--display-weight) 5.25rem/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-map p{margin:16px 0 0;font-weight:500;font-size:1.125rem;line-height:1.5;max-width:32rem}
+.c-nav-map nav{position:absolute;z-index:2;inset:16px 16px 16px auto;width:var(--w);border-radius:var(--r-m);corner-shape:var(--corner);background:#000;box-shadow:0 0 0 5px rgb(255 255 255/.28),0 0 0 5.5px rgb(0 0 0/.2),0 20px 44px -10px rgb(0 0 0/.6);touch-action:none;user-select:none;-webkit-user-select:none}
+.c-nav-map .small{position:absolute;inset:0;overflow:hidden;border-radius:inherit;corner-shape:inherit}.c-nav-map .small .long{transform-origin:0 0;transform:scale(var(--k));pointer-events:none}
+.c-nav-map ul{position:absolute;inset:0;overflow:hidden;border-radius:inherit;corner-shape:inherit;display:flex;flex-direction:column;margin:0;padding:0;list-style:none}.c-nav-map li{flex:var(--f) 0 0;display:grid}.c-nav-map li:first-child{flex:none;height:var(--h)}
+.c-nav-map li button{all:unset;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;background:rgb(0 0 0/.34);transition:background-color .2s}
+.c-nav-map .frame{position:absolute;z-index:1;left:-5px;right:-5px;top:0;height:var(--h);translate:0 var(--y);border-radius:18px;corner-shape:var(--corner);cursor:grab;touch-action:none;box-shadow:inset 0 0 0 3.5px #fff,inset 0 0 0 4.500px rgb(0 0 0/.3),0 10px 22px -6px rgb(0 0 0/.7);transition:scale .3s var(--spring)}.c-nav-map .frame.held{cursor:grabbing;scale:1.06 1.03}
+.c-nav-map .lit{position:absolute;inset:0;overflow:hidden;border-radius:inherit;corner-shape:inherit;pointer-events:none;clip-path:inset(var(--y) 0 calc(100% - var(--y) - var(--h)) 0 round 16px)}
+.c-nav-map .roll:focus-visible{outline:3px solid var(--accent)}.c-nav-map:has(.roll:focus-visible)::after{content:"";position:absolute;inset:0;z-index:1;border:4px solid var(--accent);border-radius:inherit;corner-shape:inherit;box-shadow:inset 0 0 0 2px #fff;pointer-events:none}.c-nav-map li button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;position:relative;z-index:2;box-shadow:inset 0 0 0 5px #fff}
+@media (hover:hover){.c-nav-map li button:hover{background:rgb(0 0 0/.08)}}
+@container (max-width:36rem){.c-nav-map nav{--w:64px;width:64px;inset:12px 10px 12px auto}.c-nav-map section div{left:20px;bottom:26px;max-width:calc(100% - 118px)}.c-nav-map section.b div{padding:34px 96px 22px 20px}.c-nav-map section.b img{width:calc(100% - 112px);margin:0 0 26px 20px}.c-nav-map :is(h2,h3){font-size:2.875rem}.c-nav-map p{font-size:1rem;line-height:1.4;margin-top:12px}.c-nav-map .frame{border-radius:14px}}
+@media (forced-colors:active){.c-nav-map .frame{outline:4px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-nav-map *{transition:none!important}}
+</style>
+<div class="c-nav-map">
+  <div class="roll" tabindex="0" role="region" aria-label="Six days across"><div class="long"></div></div>
+  <nav aria-label="Days on this page"><div class="small" aria-hidden="true" inert></div><ul></ul><div class="lit" aria-hidden="true" inert></div><span class="frame"></span></nav>
+</div>
+<script type="module" async>
+/* name, words, picture, what it shows, how long this part is, words above instead of on it */
+const PARTS = [['Six days across', 'One road, two tanks of petrol and a flask. This is all of it, down to the sea.', 'pictures/place-27.webp', 'A straight road towards far snowy hills', 1.15], ['The first rock', 'You see it at nine and reach it at noon.', 'pictures/place-22.webp', 'A table of red rock in low sun', .9, 1], ['Red floor', 'We stopped the engine and heard nothing at all.', 'pictures/place-14.webp', 'Red desert under dark cliffs', 1.05], ['Sand on everything', 'In the flask, too.', 'pictures/place-2.webp', 'A black dune among pale ones, two walkers below', .8], ['Houses again', 'Bread, a tap, a man who asked where we had been.', 'pictures/place-21.webp', 'Tiled roofs above green hills', 1, 1], ['The sea', 'Shoes off before the car had stopped.', 'pictures/sea-2.webp', 'Low surf on a pale beach', 1.1]];
+for (const s of document.querySelectorAll('.c-nav-map')) {
+  const $ = (q) => s.querySelector(q), roll = $('.roll'), long = $('.long'), nav = $('nav'), ul = $('ul'), frame = $('.frame'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let k = 1, held = null;
+  long.innerHTML = PARTS.map(([h, t, p, alt, f, b], i) => `<section${b ? ' class="b"' : ''} style="--f:${f}"><div><h${i ? 3 : 2}>${h}</h${i ? 3 : 2}><p>${t}</p></div><img src="${p}" alt="${alt}"></section>`).join('');
+  for (const box of [$('.small'), $('.lit')]) box.append(long.cloneNode(true));
+  $('.lit').classList.add('small');
+  ul.innerHTML = PARTS.map(([h], i) => `<li style="--f:${PARTS[i][4]}"><button type="button" aria-label="${h}"></button></li>`).join(''); const keys = [...ul.querySelectorAll('button')], parts = [...long.children];
+  /* The page is made exactly as long as makes its small copy fill the strip. */
+  const fit = () => { const W = roll.clientWidth; k = nav.clientWidth / W; const at = roll.scrollTop / (roll.scrollHeight || 1); s.style.setProperty('--k', k); s.style.setProperty('--wide', `${W}px`); s.style.setProperty('--long', `${nav.clientHeight / k}px`); s.style.setProperty('--v', `${roll.clientHeight}px`); s.style.setProperty('--h', `${roll.clientHeight * k}px`); roll.scrollTop = at * roll.scrollHeight; follow(); };
+  const follow = () => { s.style.setProperty('--y', `${(roll.scrollTop * k).toFixed(2)}px`); const mid = roll.scrollTop + roll.clientHeight / 2; let i = parts.findIndex((p) => p.offsetTop + p.offsetHeight > mid); if (i < 0) i = parts.length - 1; keys.forEach((b, n) => { b.tabIndex = n === i || n === keys.indexOf(document.activeElement) ? 0 : -1; n === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }); };
+  const to = (y) => roll.scrollTo({ top: y, behavior: calm.matches ? 'instant' : 'smooth' });
+  roll.addEventListener('scroll', follow, { passive: true }); new ResizeObserver(fit).observe(s);
+  keys.forEach((b, i) => { b.onclick = () => { const p = parts[i], more = p.offsetHeight - roll.clientHeight; to(p.offsetTop + (more < 0 ? more / 2 : i && !PARTS[i][5] ? more : 0)); }; }); /* a tall picture has its words at the foot */
+  ul.addEventListener('keydown', (e) => { const i = keys.indexOf(document.activeElement), n = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: keys.length - 1 }[e.key]; if (i < 0 || n === undefined) return; e.preventDefault(); keys[Math.max(0, Math.min(keys.length - 1, n))].focus({ preventScroll: true }); });
+  frame.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); frame.setPointerCapture(e.pointerId); held = { y: e.clientY, top: roll.scrollTop }; roll.scrollTo({ top: roll.scrollTop, behavior: 'instant' }); frame.classList.add('held'); });
+  frame.addEventListener('pointermove', (e) => { if (held) roll.scrollTo({ top: held.top + (e.clientY - held.y) / k, behavior: 'instant' }); }); for (const n of ['pointerup', 'pointercancel']) frame.addEventListener(n, () => { held = null; frame.classList.remove('held'); });
+  nav.addEventListener('wheel', (e) => { e.preventDefault(); roll.scrollTop += e.deltaY; }, { passive: false });
+}
+</script>

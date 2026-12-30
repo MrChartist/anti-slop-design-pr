@@ -1,0 +1,76 @@
+<!--
+id: card-clear
+title: A card of thick clear glass you carry over a photograph
+use: one fact about a picture that depends on where you look: a map, a room, a landscape, a product close up
+not: over a plain colour, where there is nothing to bend; or for long text
+motion: the card follows the hand one to one and glides on with its speed; the rim bends what passes under it, and each letter turns dark or light in 160ms as the picture behind it does
+keys: Tab to the card, arrows carry it, with Shift further
+picture: one with bright and dark parts, wide. The card measures it; from disk, where a page may not measure, it uses the small light map in the script
+-->
+<style>
+.c-card-clear{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:clamp(36rem,64cqi,60rem);border-radius:var(--r-l);corner-shape:var(--corner);background:#000;font-family:var(--font-body)}
+.c-card-clear>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-card-clear .g{--e:40px;position:absolute;left:0;top:0;box-sizing:border-box;width:clamp(20rem,46cqi,40rem);min-height:clamp(14rem,29cqi,25rem);padding:clamp(24px,3.6cqi,38px);display:grid;align-content:space-between;gap:18px;border-radius:min(calc(var(--r-l)*.8),52px);cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none;box-shadow:0 2px 5px rgb(0 0 0/.22),0 34px 60px -14px rgb(0 0 0/.6)}
+.c-card-clear .g:active{cursor:grabbing}
+.c-card-clear canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;border-radius:inherit}
+/* What light does on thick glass: bright where it enters above, an answer below, a dark line inside the rim where it turns. */
+.c-card-clear .g::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(172deg,rgb(255 255 255/.2),#0000 26%,#0000 78%,rgb(255 255 255/.1));box-shadow:inset 0 0 0 1px rgb(255 255 255/.34),inset 1.5px 3px 1.5px -1.5px #fff,inset -1.5px -3px 1.5px -1.5px rgb(255 255 255/.85),inset 0 16px 20px -16px rgb(255 255 255/.75),inset 0 -26px 30px -24px rgb(255 255 255/.5),inset 0 0 26px rgb(0 0 0/.2)}
+.c-card-clear .g:not(.by):focus-visible{outline:4px solid #fff;outline-offset:4px;box-shadow:0 0 0 12px rgb(0 0 0/.6)}
+.c-card-clear h2{margin:0;font:var(--display-weight) clamp(4.6rem,14.2cqi,11.5rem)/.84 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);white-space:nowrap}
+.c-card-clear p{margin:0;width:fit-content;max-width:33ch;font-weight:600;font-size:clamp(1.0625rem,1.8cqi,1.3125rem);line-height:1.36;text-wrap:pretty}
+.c-card-clear i{font-style:normal;color:#fff;text-shadow:0 0 .55em rgb(0 0 0/.6),0 0 3px rgb(0 0 0/.6);transition:color .16s,text-shadow .16s}.c-card-clear :is(i.k,.k i){color:#000;text-shadow:0 0 .5em rgb(255 255 255/.6),0 0 2px rgb(255 255 255/.5)}
+.c-card-clear h2 i{text-shadow:none}.c-card-clear p span span{white-space:nowrap}
+.c-card-clear p{position:relative}.c-card-clear p::before{content:"";position:absolute;z-index:-1;inset:-11px -16px;border-radius:min(var(--r-m),22px);corner-shape:var(--corner);background:rgb(0 0 0/.46);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .3s}.c-card-clear p.k::before{background:rgb(255 255 255/.44)}
+.c-card-clear .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (forced-colors:active){.c-card-clear .g{border:2px solid ButtonText;background:Canvas}.c-card-clear canvas{display:none}.c-card-clear i{color:CanvasText!important}}
+@media (prefers-reduced-motion:reduce){.c-card-clear i{transition:none}}
+</style>
+<section class="c-card-clear" aria-label="Where to go in, on this beach">
+  <img src="pictures/sea-1.webp" alt="A wave running up a beach, straight from above: green water, white foam, sand" draggable="false">
+  <div class="g" tabindex="0" role="group" aria-roledescription="card you can carry" aria-describedby="card-clear-s"><canvas aria-hidden="true"></canvas><h2></h2><p></p></div>
+  <span class="sr" id="card-clear-s" role="status"></span>
+</section>
+<script type="module" async>
+/* Where the picture is light: 88 dots across and 64 down, one bit each. */
+const MAP = '/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////v//////////////////////////////////////////////////////////////////////////f///////////5//////////////u//////////////xf////////////2Qf/63/////////wAP/v/////////8AAf///9///////gAAf//////////8AAAA+H////////wAAAAAAHD+9////AAAAAAAAT4Bv//8AAAAAAAC08u///wAAAAAAAbLw7//9AAAAAAAIP/Bn9v8AAAAAAAAPsDgAfwAAAAAAAAkAEAA/AAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=', MW = 88, MH = 64;
+const SAY = [[.7, 'Swim', 'Over your head after ten strokes. Stay level with the red flag.'], [.22, 'Foam', 'Knee deep, and it pulls going out. Good for shrieking.'], [-1, 'Sand', 'Firm where it is wet. Run on this part, sleep further up.']];
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-card-clear')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
+  const $ = (q) => s.querySelector(q), g = $('.g'), c = $('canvas'), x = c.getContext('2d'), img = $('img'), h2 = $('h2'), p = $('p'), sr = $('.sr'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  let W, H, w, h, r, d, at = null, v = [0, 0], raf = 0, last = 0, is = -1, map = [...atob(MAP)].flatMap((k) => [...k.charCodeAt(0).toString(2).padStart(8, '0')].map(Number)), marks = [], tell;
+  const box = () => { const f = Math.max(W / img.naturalWidth, H / img.naturalHeight), iw = img.naturalWidth * f, ih = img.naturalHeight * f; return [(W - iw) / 2, (H - ih) / 2, iw, ih]; };
+  const light = (X, Y) => { const [ox, oy, iw, ih] = box(), a = Math.floor((X - ox) / iw * MW), b = Math.floor((Y - oy) / ih * MH); return map[Math.max(0, Math.min(MH - 1, b)) * MW + Math.max(0, Math.min(MW - 1, a))]; };
+  const half = document.createElement('canvas'), quarter = document.createElement('canvas');
+  const less = () => { let from = img; for (const [k, m] of [half, quarter].entries()) { m.width = img.naturalWidth >> k + 1; m.height = img.naturalHeight >> k + 1; m.getContext('2d').drawImage(from, 0, 0, m.width, m.height); from = m; } };
+  /* Rings from the rim inward. Each shows the picture at its own size: the outside is pressed into the edge, the middle is a little larger. */
+  const bend = (e) => { const t = Math.max(0, 1 - e / Math.min(44, h * .2)), out = 86 * t ** 2.6, k = 1 + .12 * (1 - t); return [(w / 2 - e) / (w / 2 - e + out) * k, (h / 2 - e) / (h / 2 - e + out) * k]; };
+  const draw = () => {
+    if (!img.naturalWidth || !w) return; const [ox, oy, iw, ih] = box(), rim = Math.min(44, h * .2), cx = at[0] + w / 2, cy = at[1] + h / 2; x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h);
+    const path = (e) => x.roundRect(e, e, w - 2 * e, h - 2 * e, Math.max(0, r - e));
+    for (let e = 0; e <= rim; e++) { const t = 1 - e / rim, [sx, sy] = bend(e); x.save(); x.beginPath(); path(e); if (e < rim) path(e + 1.6); x.clip('evenodd'); x.translate(w / 2, h / 2); x.scale(sx, sy); x.drawImage(t > .62 ? quarter : t > .25 ? half : img, ox - cx, oy - cy, iw, ih); x.restore(); }
+  };
+  const letters = (el, t) => { el.innerHTML = `<span class="sr">${t}</span><span aria-hidden="true">${t.split(' ').map((q) => `<span>${[...q].map((l) => `<i>${l}</i>`).join('')}</span>`).join(' ')}</span>`; };
+  const measure = () => { const q = g.getBoundingClientRect(); marks = [...g.querySelectorAll('i')].map((e) => { const b = e.getBoundingClientRect(); return [e, b.left - q.left + b.width / 2, b.top - q.top + b.height / 2, b.height * .22]; }); };
+  const read = () => {
+    let dark = 0, n = 0; for (let a = .1; a < 1; a += .1) for (let b = .1; b < 1; b += .13) { n++; if (light(at[0] + w * a, at[1] + h * b) < .42) dark++; }
+    const k = SAY.findIndex(([m]) => dark / n > m); if (k !== is) { is = k; letters(h2, SAY[k][1]); letters(p, SAY[k][2]); measure(); clearTimeout(tell); tell = setTimeout(() => { sr.textContent = `${SAY[k][1]}. ${SAY[k][2]}`; }, 400); }
+    // A big letter turns dark when most of it lies on sand or foam; the small text turns as one, and the glass behind it is ground a little.
+    const words = new Map(); for (const [e, a, b, m] of marks) { const [sx, sy] = bend(Math.max(0, Math.min(a, b, w - a, h - b))), X = at[0] + w / 2 + (a - w / 2) / sx, Y = at[1] + h / 2 + (b - h / 2) / sy, l = (light(X, Y - m) + light(X, Y) + light(X, Y + m)) / 3; if (m > 9) e.className = l > .6 ? 'k' : ''; else { const q = words.get(e.parentNode) || [0, 0]; q[0] += l; q[1]++; words.set(e.parentNode, q); } }
+    let a = 0, m = 0; for (const [l, n2] of words.values()) { a += l; m += n2; } p.classList.toggle('k', a / m > .5);
+  };
+  const put = (X, Y) => { const m = 14; at = [Math.max(m, Math.min(W - w - m, X)), Math.max(m, Math.min(H - h - m, Y))]; if (at[0] !== X) v[0] *= -.25; if (at[1] !== Y) v[1] *= -.25; g.style.transform = `translate(${at[0]}px,${at[1]}px)`; draw(); read(); };
+  const glide = (t) => { const dt = Math.min(.2, (t - last) / 1000 || .016), f = Math.exp(-dt * 4.2); last = t; put(at[0] + v[0] * dt, at[1] + v[1] * dt); v = v.map((k) => k * f); raf = Math.hypot(...v) > 8 ? requestAnimationFrame(glide) : 0; };
+  let hold = null;
+  g.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); g.classList.add('by'); g.focus({ preventScroll: true }); cancelAnimationFrame(raf); raf = 0; g.setPointerCapture(e.pointerId); hold = { x: e.clientX - at[0], y: e.clientY - at[1], px: e.clientX, py: e.clientY, t: e.timeStamp }; v = [0, 0]; });
+  g.addEventListener('pointermove', (e) => { if (!hold) return; const dt = Math.max(1, e.timeStamp - hold.t) / 1000; v = [v[0] * .5 + (e.clientX - hold.px) / dt * .5, v[1] * .5 + (e.clientY - hold.py) / dt * .5]; hold.px = e.clientX; hold.py = e.clientY; hold.t = e.timeStamp; const k = [...v]; put(e.clientX - hold.x, e.clientY - hold.y); v = k; });
+  const drop = (e) => { if (!hold) return; if (e.timeStamp - hold.t > 80 || calm.matches) v = [0, 0]; hold = null; if (Math.hypot(...v) > 40) { last = performance.now(); raf = requestAnimationFrame(glide); } }; g.addEventListener('pointerup', drop); g.addEventListener('pointercancel', drop);
+  g.addEventListener('blur', () => g.classList.remove('by')); g.addEventListener('keydown', (e) => { const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; g.classList.remove('by'); if (!k) return; e.preventDefault(); const n = e.shiftKey ? 90 : 24; v = [0, 0]; put(at[0] + k[0] * n, at[1] + k[1] * n); });
+  const fit = () => {
+    const was = at && [at[0] / Math.max(1, W - w), at[1] / Math.max(1, H - h)]; W = s.clientWidth; H = s.clientHeight; if (is < 0) { letters(h2, SAY[1][1]); letters(p, SAY[1][2]); }
+    w = g.offsetWidth; h = g.offsetHeight; r = Math.min(h / 2, parseFloat(getComputedStyle(g).borderTopLeftRadius) || 0); d = Math.min(2, devicePixelRatio || 1); c.width = w * d; c.height = h * d; measure();
+    const q = was || (W > 640 ? [.62, .8] : [.5, .84]); put(q[0] * (W - w), q[1] * (H - h));
+  };
+  const ready = () => { less(); try { const m = document.createElement('canvas'); m.width = MW; m.height = MH; const y = m.getContext('2d'); y.drawImage(img, 0, 0, MW, MH); const o = y.getImageData(0, 0, MW, MH).data; map = map.map((_, i) => (.2126 * o[i * 4] + .7152 * o[i * 4 + 1] + .0722 * o[i * 4 + 2]) / 255); } catch { /* from disk: the map above */ } fit(); };
+  if (img.complete && img.naturalWidth) ready(); else img.addEventListener('load', ready, { once: true }); new ResizeObserver(() => img.naturalWidth && fit()).observe(s); document.fonts?.ready.then(() => at && fit());
+})();
+</script>

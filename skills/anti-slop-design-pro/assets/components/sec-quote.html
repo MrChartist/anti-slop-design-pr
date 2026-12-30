@@ -1,0 +1,33 @@
+<!--
+id: sec-quote
+title: One sentence, and the eyes of whoever said it
+use: a single sentence worth stopping for, from somebody who really said it, with a way to check
+not: praise about yourselves, a sentence found on a list of quotes, or a picture of somebody else
+motion: none on the words; the face sinks a little behind them as the page scrolls
+keys: one link, and one line that opens to say where it comes from
+picture: vincent.webp, his own portrait of 1887. The sentence is from his letter to Theo of 19 December 1885, put into English for this sample
+-->
+<style>
+.c-sec-quote{container-type:inline-size;--k:#1d1608;color:var(--k);font-family:var(--font-body)}
+.c-sec-quote .w{position:relative;isolation:isolate;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);overflow:hidden;background:radial-gradient(70% 90% at 78% 22%,#ffdc6b,#0000),linear-gradient(#f6bd2f,#e9a11c)}
+.c-sec-quote .eyes{position:relative;height:104cqi;overflow:hidden}
+.c-sec-quote .eyes img{position:absolute;left:50%;bottom:0;width:104%;max-width:none;height:auto;translate:-48% 14%;filter:drop-shadow(-1.4cqi 1cqi 2.4cqi rgb(120 60 0/.38))}
+.c-sec-quote figure{position:relative;margin:0;padding:clamp(24px,5cqi,80px) clamp(20px,4.4cqi,72px) clamp(24px,4.4cqi,64px)}
+.c-sec-quote blockquote{margin:0;max-width:9.5ch;font:var(--display-weight) clamp(3rem,10.2cqi,11rem)/.92 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-indent:-.4em;padding-left:.4em}
+.c-sec-quote figcaption{display:grid;gap:22px 40px;margin-top:clamp(28px,4cqi,60px)}
+.c-sec-quote .who{margin:0;font-size:clamp(1.1875rem,1.8cqi,1.7rem);font-weight:650;line-height:1.36}.c-sec-quote .who span{display:block;font-weight:550}
+.c-sec-quote details{interpolate-size:allow-keywords;max-width:36rem;border-radius:29px;corner-shape:var(--corner);background:rgb(255 246 216/.6);box-shadow:inset 0 1px 0 rgb(255 255 255/.7),0 16px 30px -18px rgb(90 50 0/.6);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}.c-sec-quote summary{display:flex;align-items:center;gap:14px;min-height:58px;padding:0 24px;border-radius:29px;font-size:1.0625rem;font-weight:650;cursor:pointer;list-style:none}.c-sec-quote summary::-webkit-details-marker{display:none}.c-sec-quote summary::after{content:"";margin:-5px 4px 0 auto;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;transition:rotate .4s var(--spring)}.c-sec-quote [open] summary::after{rotate:225deg;margin-top:5px}
+.c-sec-quote details p{margin:0;padding:0 24px 8px;font-size:1.0625rem;font-weight:500;line-height:1.5;text-wrap:pretty}.c-sec-quote details a{display:inline-grid;align-items:center;min-height:44px;margin:0 24px 12px;color:inherit;font-weight:650;text-underline-offset:.3em}
+.c-sec-quote details::details-content{height:0;overflow:clip;transition:height .4s var(--spring),content-visibility .4s allow-discrete}.c-sec-quote details[open]::details-content{height:auto} /* antislop-allow: layout-animation — opening in place has to push what follows, and this is short and rare */
+.c-sec-quote :is(summary,a):focus-visible{outline:3px solid var(--k);outline-offset:3px}
+@container (min-width:46rem){.c-sec-quote .w{min-height:clamp(40rem,66.7cqi,72rem);align-items:stretch}.c-sec-quote .eyes{position:absolute;inset:0;height:auto}.c-sec-quote .eyes img{left:auto;right:-9%;width:62%;translate:0 13%}.c-sec-quote figure{display:grid;grid-template-rows:1fr auto;align-items:center}.c-sec-quote figcaption{grid-template-columns:minmax(0,24rem) minmax(0,1fr);align-items:end}.c-sec-quote details{justify-self:end;width:min(100%,24rem)}}
+@container (max-width:46rem){.c-sec-quote .eyes{order:2;height:92cqi;margin-top:-6cqi}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.c-sec-quote .eyes img{animation:c-sec-quote-sink linear both;animation-timeline:view()}@keyframes c-sec-quote-sink{from{margin-bottom:0}to{margin-bottom:-34px}}}}
+@media (prefers-reduced-motion:reduce){.c-sec-quote summary::after,.c-sec-quote details::details-content{transition:none}}
+</style>
+<section class="c-sec-quote" aria-label="A sentence by Vincent van Gogh"><div class="w">
+  <div class="eyes"><img src="pictures/vincent.webp" alt="The eyes of Vincent van Gogh, green, from his self-portrait of 1887"></div>
+  <figure><blockquote>“I would rather paint people’s eyes than cathedrals.”</blockquote>
+    <figcaption><p class="who">Vincent van Gogh, to his brother Theo<span>Antwerp, 19 December 1885. The eyes are his own, painted in 1887.</span></p>
+      <details><summary>Where this comes from</summary><p>Letter 549 in the edition of his letters. He had just been drawing the cathedral in Antwerp, to sell to visitors, and goes on to say that a person’s soul interests him more. Put into English for this page.</p><a href="https://vangoghletters.org/vg/letters/let549/letter.html">Read the whole letter</a></details></figcaption></figure>
+</div></section>

@@ -1,0 +1,54 @@
+<!--
+id: move-room
+title: The list makes room
+use: a plan, a queue, a basket, a list of tasks: things people add, drop and put in another order
+not: a list that sorts itself while someone is reading it
+motion: every row knows where it was and springs to where it is now; the rows slide past each other, and one that is moved again on its way keeps its speed
+keys: the grip is a button: up and down arrows move the row, or drag it; plus and minus move it over the line. Focus stays with the row
+picture: place-12.webp behind, a small one for each stop
+-->
+<style>
+.c-mroom{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);background:#2c6f8c;color:#fff}.c-mroom .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(18px,3cqi,36px);padding:clamp(14px,2.4cqi,26px)}
+.c-mroom>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 50%}.c-mroom::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,rgb(4 34 52/.62),rgb(4 34 52/.3) 40%,#0000 62%)}
+.c-mroom .say{padding:clamp(8px,1.4cqi,14px)}.c-mroom h2{margin:0;font:var(--display-weight) clamp(2.9rem,8cqi,7.4rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:8ch}.c-mroom .sum{margin:18px 0 0;text-shadow:0 1px 14px rgb(0 0 0/.4);font-size:var(--text-3);font-weight:600;font-variant-numeric:tabular-nums}
+.c-mroom ol{position:relative;list-style:none;margin:0;padding:8px;border-radius:calc(var(--r-l) - 8px);corner-shape:var(--corner);color:var(--ink);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);background:linear-gradient(oklch(from var(--surface) l c h/.55),oklch(from var(--surface) l c h/.55)),var(--frost)}
+.c-mroom li{position:relative;box-sizing:border-box;display:grid;grid-template-columns:44px 58px minmax(0,1fr) 48px;gap:12px;align-items:center;height:76px;padding:0 6px 0 2px;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-mroom li::before{content:"";position:absolute;inset:3px 0;z-index:-1;border-radius:inherit;corner-shape:inherit;background:var(--plate);box-shadow:var(--plate-edge),0 22px 34px -14px rgb(0 0 0/.5);opacity:0;transition:opacity .2s}.c-mroom li.up{z-index:3}.c-mroom li.up::before{opacity:1}
+.c-mroom li img{width:58px;height:58px;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner);transition:opacity .25s,filter .25s}.c-mroom li b{display:block;font-weight:600;font-size:1.1875rem;letter-spacing:-.015em}.c-mroom li span{color:var(--ink);opacity:.86;font-weight:500;font-size:1rem}
+.c-mroom .cut{display:flex;align-items:end;height:54px;padding:0 12px 8px;font-weight:600;font-size:1rem}.c-mroom .cut~li:not(.up) img{filter:grayscale(1);opacity:.75}
+.c-mroom li button{all:unset;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring)}.c-mroom .grip{cursor:grab;touch-action:none}.c-mroom .up .grip{cursor:grabbing}.c-mroom .swap{background:var(--soft);box-shadow:var(--soft-edge)}.c-mroom .swap:active{scale:.9;box-shadow:var(--soft-down)}.c-mroom button:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.c-mroom svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.c-mroom .swap path+path{transform-origin:12px 12px;transition:transform .3s var(--ease-out)}.c-mroom li:not(.cut~li) .swap path+path{transform:rotate(90deg)}.c-mroom .live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container (max-width:44rem){.c-mroom .in{grid-template-columns:minmax(0,1fr);gap:0;padding:10px}.c-mroom .say{padding:14px 12px 22px}.c-mroom li{grid-template-columns:44px 52px minmax(0,1fr) 46px;gap:10px}.c-mroom li img{width:52px;height:52px}}
+@media (prefers-reduced-motion:reduce){.c-mroom *,.c-mroom *::before{transition:none!important}}
+</style>
+<section class="c-mroom" aria-label="Plan for Saturday"><img src="pictures/place-12.webp" alt="A long curved beach under green cliffs, seen from high above, with a stone arch standing in the sea">
+  <div class="in"><div class="say"><h2>The slow way to the sea</h2><p class="sum"></p></div>
+  <ol aria-label="Stops, in order">
+    <li data-m="40"><button type="button" class="grip"></button><img src="pictures/food-5.webp" alt=""><div><b>Breakfast</b><span>40 min</span></div><button type="button" class="swap"></button></li>
+    <li data-m="90"><button type="button" class="grip"></button><img src="pictures/sea-3.webp" alt=""><div><b>Swim off the jetty</b><span>1 h 30</span></div><button type="button" class="swap"></button></li>
+    <li data-m="45"><button type="button" class="grip"></button><img src="pictures/work-4.webp" alt=""><div><b>Market</b><span>45 min</span></div><button type="button" class="swap"></button></li>
+    <li data-m="30"><button type="button" class="grip"></button><img src="pictures/room-5.webp" alt=""><div><b>The beach hut</b><span>30 min</span></div><button type="button" class="swap"></button></li>
+    <li class="cut">If there is time</li>
+    <li data-m="60"><button type="button" class="grip"></button><img src="pictures/helmet.webp" alt=""><div><b>Village museum</b><span>1 h</span></div><button type="button" class="swap"></button></li>
+  </ol></div><p class="live" role="status"></p>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-mroom')) {
+  const ol = s.querySelector('ol'), live = s.querySelector('.live'), cut = s.querySelector('.cut'), calm = matchMedia('(prefers-reduced-motion:reduce)'), rows = [...ol.children], S = new Map(rows.map((e) => [e, { y: 0, v: 0 }])); let raf = 0, last = 0, drag = null;
+  const name = (e) => e.querySelector('b').textContent, order = () => [...ol.children], put = (e, o) => { e.style.transform = o.y ? `translateY(${o.y.toFixed(2)}px)` : ''; };
+  const time = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''}`);
+  const words = () => { const l = order(), c = l.indexOf(cut), go = l.slice(0, c); s.querySelector('.sum').textContent = go.length ? `${go.length} stop${go.length > 1 ? 's' : ''}, ${time(go.reduce((a, e) => a + +e.dataset.m, 0))} out of the car` : 'Straight there, no stops'; for (const e of rows) if (e !== cut) { const on = l.indexOf(e) < c, b = e.querySelector('.swap'); b.setAttribute('aria-label', on ? `Leave out ${name(e)}` : `Add ${name(e)}`); e.querySelector('.grip').setAttribute('aria-label', `Move ${name(e)}, place ${l.indexOf(e) + (on ? 1 : 0)}`); } };
+  for (const e of rows) if (e !== cut) { e.querySelector('.grip').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9h10M7 15h10"/></svg>'; e.querySelector('.swap').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/><path d="M12 6v12"/></svg>'; }
+  const step = (now) => { let dt = Math.min(.1, (now - last) / 1000), busy = false; last = now; for (const [e, o] of S) { if (drag?.e === e || (!o.y && !o.v)) continue; for (let t = dt; t > 0; t -= .004) { o.v += (-o.y * 320 - o.v * 30) * .004; o.y += o.v * .004; } if (Math.abs(o.y) < .2 && Math.abs(o.v) < 4) { o.y = o.v = 0; e.classList.remove('up'); } else busy = true; put(e, o); } raf = busy ? requestAnimationFrame(step) : 0; };
+  const go = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  /* Where everything was, the change itself, where everything is: the difference is what the springs take back */
+  const move = (e, before) => { const at = rows.map((r) => r.offsetTop), had = document.activeElement; ol.insertBefore(e, before); if (had !== document.activeElement) had.focus({ preventScroll: true }); rows.forEach((r, i) => { const o = S.get(r); o.y = calm.matches && drag?.e !== r ? 0 : o.y + at[i] - r.offsetTop; put(r, o); }); words(); go(); };
+  const tell = (e) => { const l = order(), i = l.indexOf(e), c = l.indexOf(cut); live.textContent = i < c ? `${name(e)}, stop ${i + 1} of ${c}` : `${name(e)}, only if there is time`; };
+  ol.addEventListener('click', (ev) => { const b = ev.target.closest('.swap'); if (!b) return; const e = b.closest('li'), on = order().indexOf(e) < order().indexOf(cut); e.classList.add('up'); move(e, on ? null : cut); if (calm.matches) e.classList.remove('up'); tell(e); });
+  ol.addEventListener('keydown', (ev) => { const b = ev.target.closest('.grip'), d = { ArrowUp: -1, ArrowDown: 1 }[ev.key]; if (!b || !d) return; ev.preventDefault(); const e = b.closest('li'), to = d < 0 ? e.previousElementSibling : e.nextElementSibling; if (!to) return; if (!calm.matches) e.classList.add('up'); move(e, d < 0 ? to : to.nextElementSibling); tell(e); });
+  ol.addEventListener('pointerdown', (ev) => { const b = ev.target.closest('.grip'); if (!b || ev.button) return; ev.preventDefault(); b.focus({ preventScroll: true }); b.setPointerCapture(ev.pointerId); const e = b.closest('li'), o = S.get(e); o.v = 0; e.classList.add('up'); drag = { e, o, id: ev.pointerId, from: ev.clientY - o.y - e.offsetTop, y: ev.clientY, t: ev.timeStamp }; });
+  ol.addEventListener('pointermove', (ev) => { if (drag?.id !== ev.pointerId) return; const { e, o } = drag, top = Math.max(-14, Math.min(ol.clientHeight - e.offsetHeight + 14, ev.clientY - drag.from)); o.v = .6 * o.v + .4 * (ev.clientY - drag.y) / Math.max(4, ev.timeStamp - drag.t) * 1000; drag.y = ev.clientY; drag.t = ev.timeStamp; o.y = top - e.offsetTop; put(e, o);
+    const mid = top + e.offsetHeight / 2, up = e.previousElementSibling, dn = e.nextElementSibling; if (up && mid < up.offsetTop + up.offsetHeight / 2) move(e, up); else if (dn && mid > dn.offsetTop + dn.offsetHeight / 2) move(e, dn.nextElementSibling); });
+  const drop = (ev) => { if (drag?.id !== ev.pointerId) return; const { e, o, t: was } = drag; drag = null; if (ev.timeStamp - was > 80) o.v = 0; if (calm.matches) { o.y = o.v = 0; put(e, o); e.classList.remove('up'); } else { o.v = Math.max(-2500, Math.min(2500, o.v)); go(); } tell(e); }; ol.addEventListener('pointerup', drop); ol.addEventListener('pointercancel', drop); words();
+}
+</script>

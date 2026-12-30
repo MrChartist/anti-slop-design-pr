@@ -1,0 +1,80 @@
+<!--
+id: soc-mention
+title: Write to someone by name, with @ and #
+use: comments and notes that should reach a person or belong to a subject
+not: a public square where anyone can call anyone; ask first there
+motion: the list rises from the letter being typed, 300ms, and follows it; a chosen name settles into its soft shape, 260ms
+keys: @ or # opens the list, up and down go along it, Enter or Tab chooses, Escape shuts it; one backspace takes a whole name away; Enter sends, Shift and Enter is a new line
+picture: what is being talked about
+-->
+<style>
+.c-soc-mention{container-type:inline-size;font-family:var(--font-body)}
+.c-soc-mention .in{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:clamp(14px,2.4cqi,24px);box-sizing:border-box;min-height:min(46rem,92vh);padding:clamp(20px,5cqi,60px) clamp(20px,5cqi,60px) clamp(18px,3.4cqi,38px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-soc-mention .in>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 30%;z-index:-2}
+.c-soc-mention .in::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/0),rgb(0 0 0/.12) 40%,rgb(0 0 0/.8) 86%)}
+.c-soc-mention .said{align-self:start;justify-self:start;display:grid;gap:2px;max-width:min(26rem,100%);padding:12px 18px;border-radius:min(var(--r-m),30px);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);line-height:1.4;font-weight:500}
+.c-soc-mention .said[hidden]{display:none}.c-soc-mention .said b{font-size:var(--text-1);font-weight:600}.c-soc-mention .said p{margin:0;overflow-wrap:anywhere}
+.c-soc-mention .low{position:relative;align-self:end;min-width:0}
+.c-soc-mention .e{outline:0;min-height:2.52em;font:var(--display-weight) clamp(2rem,6cqi,4.25rem)/1.26 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);overflow-wrap:anywhere;white-space:pre-wrap;caret-color:#fff;text-shadow:0 2px 30px rgb(0 0 0/.5);cursor:text}
+.c-soc-mention .e:empty::before{content:attr(data-ph);opacity:.66}
+.c-soc-mention .tk{display:inline-block;white-space:nowrap;padding:0 .26em .05em .22em;margin:0 .02em;border-radius:.36em;corner-shape:var(--corner);text-shadow:none;background:linear-gradient(rgb(255 255 255/.36),rgb(255 255 255/.18));box-shadow:inset 0 0 0 .5px rgb(255 255 255/.5),inset 0 1px 1px rgb(255 255 255/.5),0 6px 16px -8px rgb(0 0 0/.6)}
+.c-soc-mention .tk.sj{background:linear-gradient(#fff,rgb(255 255 255/.88));color:#000}
+.c-soc-mention .tk.new{animation:c-soc-mention-in .26s var(--spring)}
+@keyframes c-soc-mention-in{0%{scale:1.14;opacity:.3}}
+.c-soc-mention .pop{position:absolute;z-index:4;left:0;bottom:0;box-sizing:border-box;width:min(20rem,100%);max-height:18.75rem;overflow:auto;margin:0;padding:8px;list-style:none;border-radius:min(var(--r-m),34px);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:blur(22px) saturate(1.7) brightness(.6);backdrop-filter:blur(22px) saturate(1.7) brightness(.6);transform-origin:24px 100%;transition:scale .3s var(--spring),opacity .12s,translate .2s var(--ease-out),visibility 0s}
+.c-soc-mention .pop.off{scale:.7;opacity:0;visibility:hidden;transition:scale .14s,opacity .1s,visibility 0s .14s}
+.c-soc-mention .pop li{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 12px;min-height:56px;padding:4px 12px 4px 8px;border-radius:min(calc(var(--r-m) - 8px),26px);corner-shape:var(--corner);cursor:pointer;line-height:1.25;user-select:none;-webkit-user-select:none}
+.c-soc-mention .pop li[aria-selected=true]{background:rgb(255 255 255/.24);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.35),inset 0 1px 1px rgb(255 255 255/.3)}
+.c-soc-mention .pop i{grid-row:span 2;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font-style:normal;font-weight:600;font-size:.9375rem;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.82))}
+.c-soc-mention .pop b{font-weight:600;align-self:end}.c-soc-mention .pop small{font-size:var(--text-1);font-weight:500;align-self:start}
+.c-soc-mention .pop mark{background:none;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.c-soc-mention .row{display:flex;align-items:center;gap:8px;margin-top:clamp(14px,2.4cqi,26px)}
+.c-soc-mention button{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;min-height:54px;border-radius:min(var(--radius-control),99px);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:scale .35s var(--spring)}.c-soc-mention button:active{scale:.94}
+.c-soc-mention .k{width:54px;font-size:1.25rem;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-soc-mention .go{padding:0 28px;margin-left:auto;background:linear-gradient(#fff,rgb(255 255 255/.92));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.6)}
+.c-soc-mention .hear{margin:0;padding:0 8px;font-weight:500;line-height:1.35;min-width:0}
+.c-soc-mention button:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-soc-mention .low:has(.e:focus-visible)::before{content:"";position:absolute;left:-11px;top:.4em;bottom:calc(54px + 2.4em);width:3px;border-radius:3px;background:#fff}
+.c-soc-mention .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:34rem){.c-soc-mention .row{flex-wrap:wrap}.c-soc-mention .hear{order:-1;flex:1 0 100%;padding:0 0 6px}}
+@media (hover:hover){.c-soc-mention .pop li:hover{background:rgb(255 255 255/.14)}}
+@media (forced-colors:active){.c-soc-mention :is(.pop,.tk,button){border:1px solid ButtonText}.c-soc-mention .pop li[aria-selected=true]{background:Highlight;color:HighlightText;forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-soc-mention *{transition:none!important;animation:none!important}}
+</style>
+<section class="c-soc-mention" aria-label="Write a comment on the workshop picture"><div class="in">
+  <img src="pictures/work-2.webp" alt="A woodworker’s shop at night, lit by the lamps over the benches">
+  <div class="said" hidden></div>
+  <div class="low"><div class="e" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Your comment" aria-autocomplete="list" aria-controls="soc-mention-l" spellcheck="false" data-ph="Say something about it"></div>
+    <ul class="pop off" id="soc-mention-l" role="listbox" aria-label="Suggestions"></ul>
+    <div class="row"><button class="k" type="button" data-c="@" aria-label="Name a person">@</button><button class="k" type="button" data-c="#" aria-label="Name a subject">#</button><p class="hear"></p><button class="go" type="button">Send</button></div></div>
+  <p class="sr" role="status"></p>
+</div></section>
+<script type="module" async>
+const PEOPLE = [['Oona', 'Has the bench keys'], ['Otto', 'Sharpens on Tuesdays'], ['Runa', 'Chairs, mostly'], ['Pim', 'New since spring'], ['Tomas', 'Orders the wood']], THINGS = [['long clamps', '4 notes'], ['Saturday bench', '11 notes'], ['shavings', '2 notes'], ['the blue lathe', '7 notes']];
+for (const s of document.querySelectorAll('.c-soc-mention')) {
+  const $ = (q) => s.querySelector(q), e = $('.e'), pop = $('.pop'), low = $('.low'), hear = $('.hear'), say = $('[role=status]'), said = $('.said'); let hit = null, list = [], at = 0, saved = null;
+  const token = (kind, name, fresh) => { const t = document.createElement('span'); t.className = `tk${kind === '#' ? ' sj' : ''}${fresh ? ' new' : ''}`; t.contentEditable = 'false'; t.dataset.k = kind; t.dataset.n = name; t.textContent = (kind === '#' ? '#' : '') + name; return t; };
+  const names = (k) => [...new Set([...e.querySelectorAll('.tk')].filter((t) => t.dataset.k === k).map((t) => t.dataset.n))], join = (l) => l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0];
+  const tell = () => { const p = names('@'); hear.textContent = p.length ? `${join(p)} will hear about it` : 'Nobody is told yet'; };
+  const caret = (node, n) => { const g = getSelection(), r = document.createRange(); r.setStart(node, n); r.collapse(true); g.removeAllRanges(); g.addRange(r); };
+  const shut = () => { hit = null; pop.classList.add('off'); e.removeAttribute('aria-activedescendant'); };
+  const mark = (t, q) => { const i = t.toLowerCase().indexOf(q.toLowerCase()); return q && i > -1 ? `${t.slice(0, i)}<mark>${t.slice(i, i + q.length)}</mark>${t.slice(i + q.length)}` : t; };
+  const light = (i) => { at = i; [...pop.children].forEach((l, k) => { l.ariaSelected = String(k === i); if (k === i) { e.setAttribute('aria-activedescendant', l.id); l.scrollIntoView({ block: 'nearest' }); } }); };
+  /* Is there an @ or a # just before the caret, with nothing but letters after it? */
+  const look = () => {
+    const g = getSelection(), n = g.anchorNode; if (!g.isCollapsed || !n || n.nodeType !== 3 || !e.contains(n)) return shut(); const m = /(?:^|\s)([@#])([\p{L}\d ]{0,16})$/u.exec(n.data.slice(0, g.anchorOffset).replace(/\u00a0/g, ' ')); if (!m) return shut();
+    const q = m[2].trimStart(), src = m[1] === '@' ? PEOPLE : THINGS; list = src.filter(([t]) => q ? t.toLowerCase().split(' ').some((w, i, a) => a.slice(i).join(' ').startsWith(q.toLowerCase())) : true); if (!list.length || (m[2] && m[2][0] === ' ')) return shut(); const was = hit; hit = { n, from: g.anchorOffset - m[2].length - 1, to: g.anchorOffset, k: m[1] };
+    pop.innerHTML = list.map(([t, d], i) => `<li role="option" id="${pop.id}-${i}" aria-selected="false"><i aria-hidden="true">${m[1] === '@' ? t.slice(0, 2) : '#'}</i><b>${mark(t, q)}</b><small>${d}</small></li>`).join(''); [...pop.children].forEach((l, i) => { l.onpointerdown = (v) => v.preventDefault(); l.onclick = () => choose(i); });
+    const r = document.createRange(); r.setStart(n, hit.from); r.setEnd(n, hit.from + 1); const c = r.getBoundingClientRect(), L = low.getBoundingClientRect(); pop.style.left = `${Math.max(0, Math.min(L.width - pop.offsetWidth, c.left - L.left - 14))}px`; pop.style.bottom = `${L.bottom - (e.getBoundingClientRect().top - $('.in').getBoundingClientRect().top > pop.offsetHeight + 24 ? e.getBoundingClientRect().top - 12 : c.top - 10)}px`; pop.classList.remove('off'); light(0); if (!was || was.k !== hit.k) say.textContent = `${list.length} to choose from. ${list[0][0]} first.`;
+  };
+  const choose = (i) => { if (!hit) return; const { n, from, to, k } = hit, name = list[i][0], after = n.splitText(from); after.data = after.data.slice(to - from); const t = token(k, name, true); after.before(t); if (!/^\s/.test(after.data)) after.data = `\u00a0${after.data}`; caret(after, 1); shut(); tell(); say.textContent = `${name} put in.`; };
+  const before = () => { const g = getSelection(); if (!g.isCollapsed || !g.anchorNode) return null; let n = g.anchorNode, o = g.anchorOffset; if (n.nodeType === 3) { if (o > 0) return null; n = n.previousSibling; } else n = n.childNodes[o - 1]; while (n && n.nodeType === 3 && !n.data) n = n.previousSibling; return n?.classList?.contains('tk') ? n : null; };
+  const wipe = (t) => { const next = t.nextSibling, name = t.dataset.n; t.remove(); if (next?.nodeType === 3) caret(next, 0); e.normalize(); tell(); say.textContent = `${name} taken out.`; };
+  e.addEventListener('beforeinput', (v) => { if (v.inputType === 'deleteContentBackward') { const t = before(); if (t) { v.preventDefault(); wipe(t); } } else if (v.inputType === 'insertFromPaste') { v.preventDefault(); document.execCommand('insertText', false, v.dataTransfer?.getData('text/plain') || v.data || ''); } });
+  e.addEventListener('input', () => { if (e.innerHTML === '<br>') e.innerHTML = ''; look(); tell(); }); e.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== e) shut(); }, 80));
+  e.addEventListener('keydown', (v) => { if (hit) { const d = { ArrowDown: 1, ArrowUp: -1 }[v.key]; if (d) { v.preventDefault(); return light((at + d + list.length) % list.length); } if (v.key === 'Enter' || v.key === 'Tab') { v.preventDefault(); return choose(at); } if (v.key === 'Escape') { v.preventDefault(); return shut(); } } else if (v.key === 'Enter' && !v.shiftKey && !v.isComposing) { v.preventDefault(); send(); } });
+  document.addEventListener('selectionchange', () => { const g = getSelection(); if (g.rangeCount && e.contains(g.anchorNode)) { saved = g.getRangeAt(0).cloneRange(); if (hit && !g.isCollapsed) shut(); } });
+  s.querySelectorAll('[data-c]').forEach((b) => { b.onpointerdown = (v) => v.preventDefault(); b.onclick = () => { e.focus({ preventScroll: true }); const g = getSelection(); if (saved && e.contains(saved.startContainer)) { g.removeAllRanges(); g.addRange(saved); } else { g.selectAllChildren(e); g.collapseToEnd(); } const n = g.anchorNode, p = n?.nodeType === 3 ? n.data[g.anchorOffset - 1] : g.anchorOffset ? 'x' : ''; document.execCommand('insertText', false, (p && !/\s/.test(p) ? ' ' : '') + b.dataset.c); look(); }; });
+  const send = () => { const t = e.textContent.replace(/\u00a0/g, ' ').trim(); if (!t) { say.textContent = hear.textContent = 'There is nothing to send yet'; e.focus(); return; } const p = names('@'), k = names('#'); said.innerHTML = '<b>You, just now</b><p></p>'; said.lastChild.textContent = t; said.hidden = false; if (!matchMedia('(prefers-reduced-motion:reduce)').matches) said.animate([{ opacity: 0, translate: '0 60px', scale: .94 }, { opacity: 1, translate: '0 0', scale: 1 }], { duration: 440, easing: 'cubic-bezier(.2,1.1,.3,1)' }); e.innerHTML = ''; saved = null; shut(); say.textContent = hear.textContent = `Sent${p.length ? `, and ${join(p)} ${p.length > 1 ? 'have' : 'has'} been told` : ''}${k.length ? `, under ${join(k)}` : ''}`; e.focus({ preventScroll: true }); };
+  $('.go').onclick = send; e.append('Can ', token('@', 'Oona'), '\u00a0leave the lamps on for ', token('#', 'Saturday bench'), '\u00a0'); tell();
+}
+</script>

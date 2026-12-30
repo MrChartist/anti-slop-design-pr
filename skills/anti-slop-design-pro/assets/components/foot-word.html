@@ -1,0 +1,43 @@
+<!--
+id: foot-word
+title: A footer that is mostly the name
+use: a studio, a label, a festival, a small maker: when the name is the last thing to remember
+not: a shop or a service people come down here to find things in; give those the full list
+motion: the moon and then the letters come up from below the edge as the page ends, tied to the scroll, never on a timer
+keys: the links in reading order; the name is text, not a button
+-->
+<style>
+.c-fword{--sky:oklch(from var(--accent) .25 min(c,.09) h);container-type:inline-size;position:relative;isolation:isolate;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:linear-gradient(oklch(from var(--accent) .16 min(c,.05) h),var(--sky) 62%,oklch(from var(--accent) .4 min(c,.12) h));color:#fff;overflow:clip;font-family:var(--font-body)}
+.c-fword .top{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:36px 20px;padding:clamp(28px,5cqi,60px) clamp(22px,4.4cqi,48px) 0}
+.c-fword .top p{grid-column:1/-1;margin:0;max-width:15ch;font:var(--display-weight) clamp(2.1rem,4.6cqi,3.2rem)/1.04 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-fword ul{list-style:none;margin:0;padding:0}.c-fword a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:1.125rem;font-weight:550;letter-spacing:-.01em;text-decoration:none;overflow-wrap:anywhere}.c-fword a:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:10px}
+@media (hover:hover){.c-fword a:hover{color:#fff;text-decoration:underline;text-underline-offset:.3em}}
+/* Half of it lit, from above and to the right, with the ground's own light under it */
+.c-fword .moon{position:absolute;z-index:-1;left:50%;bottom:-15cqi;width:44cqi;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:linear-gradient(112deg,#0000 46%,oklch(from var(--accent) .92 .05 h) 54%) ,oklch(from var(--accent) .3 min(c,.09) h);box-shadow:inset -1cqi 1cqi 3cqi rgb(255 255 255/.4)}
+/* The glow is a gradient that runs out by itself. A shadow this wide is cut off square. */
+.c-fword .moon::before{content:"";position:absolute;inset:-62%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#0000 44%,oklch(from var(--accent) .7 min(c,.12) h/.42) 45%,oklch(from var(--accent) .7 min(c,.12) h/.16) 66%,#0000)}
+.c-fword .word{display:flex;justify-content:space-between;margin:clamp(72px,15cqi,150px) 0 0;padding:0 clamp(16px,3cqi,32px);font:var(--display-weight) 20cqi/.8 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:0;white-space:nowrap;text-box:trim-both cap alphabetic;text-shadow:0 .02em .1em oklch(from var(--accent) .2 min(c,.08) h/.5)}
+.c-fword .word span{display:block;margin-bottom:.05em}
+@container (min-width:48rem){.c-fword .top{grid-template-columns:minmax(0,1.9fr) minmax(0,.7fr) minmax(0,1.3fr) minmax(0,.8fr)}.c-fword .top p{grid-column:auto}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .c-fword .word{view-timeline:--fword block}.c-fword .word span{animation:c-fword-up linear both;animation-timeline:--fword;animation-range:entry calc(var(--i)/var(--n)*35%) entry calc(55% + var(--i)/var(--n)*35%)}
+  @keyframes c-fword-up{from{translate:0 85%}}
+  .c-fword .moon{animation:c-fword-moon linear both;animation-timeline:view();animation-range:entry 0% entry 100%}@keyframes c-fword-moon{from{translate:-50% 60%}}
+}}
+@container (max-width:26rem){.c-fword ul[aria-label="Come by"] a{font-size:.9375rem;letter-spacing:-.015em}}
+</style>
+<footer class="c-fword">
+  <div class="top"><p>We print on Tuesdays. Come and get ink on your sleeves.</p>
+    <ul aria-label="Work"><li><a href="#/posters">Posters</a></li><li><a href="#/books">Books</a></li><li><a href="#/tickets">Tickets</a></li></ul>
+    <ul aria-label="Come by"><li><a href="#/way">Yard 4, Canal Row</a></li><li><a href="tel:01632960177">01632 960 177</a></li><li><a href="mailto:yard@halfmoon.example">yard@halfmoon.example</a></li></ul>
+    <ul aria-label="Also"><li><a href="#/paper">Which paper?</a></li><li><a href="#/privacy">Privacy</a></li></ul></div>
+  <i class="moon" aria-hidden="true"></i><p class="word" aria-label="Halfmoon">Halfmoon</p>
+</footer>
+<script type="module">
+for (const r of document.querySelectorAll('.c-fword')) {
+  const w = r.querySelector('.word'), name = w.textContent.trim(); w.setAttribute('role', 'img'); w.style.setProperty('--n', name.length); w.innerHTML = [...name].map((ch, i) => `<span aria-hidden="true" style="--i:${i}">${ch}</span>`).join('');
+  /* Any name, any typeface: as large as the page is wide. */
+  const fit = () => { const s = getComputedStyle(w), room = w.clientWidth - parseFloat(s.paddingLeft) * 2, now = parseFloat(s.fontSize), sum = [...w.children].reduce((n, e) => n + e.getBoundingClientRect().width, 0); if (sum) w.style.fontSize = `${now * room / sum * .995}px`; };
+  document.fonts.ready.then(fit); let was = 0; new ResizeObserver(([e]) => { if (Math.abs(e.contentRect.width - was) > 1) { was = e.contentRect.width; requestAnimationFrame(fit); } }).observe(r);
+}
+</script>

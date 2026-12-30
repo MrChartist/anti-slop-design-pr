@@ -1,0 +1,64 @@
+<!--
+id: btn-shutter
+title: A camera's shutter: half down to focus, let go to take it
+use: taking a picture, a scan, a snapshot of something that moves: a chart, a map, a screen
+not: a plain save
+motion: held down the view comes into focus in 200ms; let go, it blinks once and the print drops on its spring
+keys: Tab to the shutter, hold Space to focus and let go to take it; each print is a link that keeps it
+picture: your own camera's picture; here a photograph stands in for it and sways a little in the wind
+-->
+<style>
+.c-btn-shutter{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:inline-size;height:clamp(28rem,62cqi,60rem);color:#fff;background:#000}
+.c-btn-shutter .cam{display:grid;grid-template-columns:minmax(0,1fr) clamp(14rem,24cqi,26rem);height:100%}
+.c-btn-shutter .view{position:relative;overflow:hidden;container-type:size}
+.c-btn-shutter .view>img{position:absolute;inset:-5%;width:110%;height:110%;max-width:none;object-fit:cover;object-position:32% 30%;translate:var(--px,0) var(--py,0);filter:blur(var(--b,3.5px));scale:1.03;transition:filter .22s var(--ease-out),scale .3s var(--ease-out)}
+.c-btn-shutter.half .view>img{--b:0px;scale:1}
+.c-btn-shutter .view::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:34%;background:linear-gradient(rgb(0 0 0/.6),#0000);pointer-events:none}.c-btn-shutter .view>*:not(img){z-index:1}
+.c-btn-shutter .view::after{content:"";position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.c-btn-shutter.blink .view::after{animation:c-btn-shutter-blink .2s}@keyframes c-btn-shutter-blink{20%,55%{opacity:1}}
+.c-btn-shutter .aim{position:absolute;left:54%;top:33%;width:210px;height:154px;translate:-50% -50%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible;filter:drop-shadow(0 1px 3px rgb(0 0 0/.6));transition:scale .32s var(--spring),stroke .15s;scale:1.12}
+.c-btn-shutter.half .aim{scale:1;stroke:oklch(from var(--accent) .86 .2 148)}
+.c-btn-shutter .say{position:absolute;left:clamp(20px,3.6cqi,34px);top:clamp(20px,3.6cqi,34px);margin:0;font-weight:600;font-size:clamp(1.0625rem,2.6cqi,2.25rem);letter-spacing:-.015em;text-shadow:0 1px 3px rgb(0 0 0/.6),0 1px 18px rgb(0 0 0/.9)}
+/* The camera, seen from above: black leatherette, a strip of metal, and the shutter standing on it. */
+.c-btn-shutter .body{position:relative;display:grid;place-items:center;background:radial-gradient(90% 70% at 50% 0,rgb(255 255 255/.14),#0000),linear-gradient(oklch(from var(--accent) .29 .006 70),oklch(from var(--accent) .15 .005 70));box-shadow:inset 1px 0 0 rgb(255 255 255/.2)}
+.c-btn-shutter .plate{display:grid;place-items:center;width:76%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 30deg,oklch(from var(--accent) .95 .004 80),oklch(from var(--accent) .66 .006 80) 14%,oklch(from var(--accent) .88 .004 80) 28%,oklch(from var(--accent) .98 .002 80) 36%,oklch(from var(--accent) .62 .006 80) 52%,oklch(from var(--accent) .84 .004 80) 66%,oklch(from var(--accent) .96 .002 80) 76%,oklch(from var(--accent) .64 .006 80) 90%,oklch(from var(--accent) .95 .004 80));box-shadow:inset 0 2px 2px #fff,inset 0 -4px 6px rgb(0 0 0/.35),0 2px 2px rgb(0 0 0/.6),0 22px 34px rgb(0 0 0/.6)}
+.c-btn-shutter .shoot{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:grid;place-items:center;width:71%;aspect-ratio:1;border-radius:50%;color:#fff;background:radial-gradient(circle at 50% 86%,rgb(255 255 255/.24),#0000 46%),oklch(from var(--accent) .23 .008 70);box-shadow:inset 0 5px 9px rgb(0 0 0/.75),inset 0 -2px 2px rgb(255 255 255/.3),0 0 0 5px oklch(from var(--accent) .2 .006 70),0 0 0 6px rgb(255 255 255/.4),0 9px 9px rgb(0 0 0/.55);translate:0 -5px;transition:translate .36s var(--spring),box-shadow .12s,scale .36s var(--spring)}
+.c-btn-shutter.half .shoot{translate:0 -1px;scale:.975;box-shadow:inset 0 5px 9px rgb(0 0 0/.75),inset 0 -2px 2px rgb(255 255 255/.24),0 0 0 5px oklch(from var(--accent) .2 .006 70),0 0 0 6px rgb(255 255 255/.4),0 4px 4px rgb(0 0 0/.5);transition-duration:.09s}
+.c-btn-shutter .shoot:focus-visible{outline:3px solid #fff;outline-offset:12px}
+.c-btn-shutter .shoot span{font-weight:600;font-size:clamp(1.0625rem,2cqi,1.75rem);letter-spacing:-.01em}
+.c-btn-shutter .prints{position:absolute;z-index:1;left:clamp(14px,2.6cqi,28px);bottom:clamp(16px,2.6cqi,26px);display:flex;pointer-events:none}
+.c-btn-shutter .prints a{all:unset;box-sizing:border-box;position:relative;display:block;width:7.5rem;padding:7px 7px 0;margin-right:-2.5rem;color:oklch(from var(--accent) .3 .01 80);background:linear-gradient(#fff,oklch(from var(--accent) .955 .012 85));border-radius:3px;box-shadow:0 1px 1px rgb(0 0 0/.3),0 12px 22px -4px rgb(0 0 0/.5);rotate:var(--a);cursor:pointer;pointer-events:auto;animation:c-btn-shutter-drop .5s var(--spring);transition:translate .3s var(--spring)}
+@keyframes c-btn-shutter-drop{from{translate:8rem -9rem;scale:1.7;opacity:0}}
+.c-btn-shutter .prints i{display:block;aspect-ratio:5/4;overflow:hidden;position:relative}
+.c-btn-shutter .prints img{position:absolute;inset:-5%;width:110%;height:110%;max-width:none;object-fit:cover;translate:var(--qx) var(--qy);filter:var(--f)}
+.c-btn-shutter .prints b{display:block;padding:5px 2px 7px;font-weight:600;font-size:.8125rem;font-variant-numeric:tabular-nums}
+.c-btn-shutter .prints a:focus-visible{outline:3px solid #fff;outline-offset:3px;z-index:2}
+@media (hover:hover){.c-btn-shutter .prints a:hover{translate:0 -10px;z-index:2}}
+@container (max-width:44rem){.c-btn-shutter .cam{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 10.5rem}.c-btn-shutter .plate{width:8.75rem}.c-btn-shutter .aim{width:120px;height:88px;top:36%;left:52%}.c-btn-shutter .prints{bottom:9.25rem}.c-btn-shutter .prints a{width:6.25rem}}
+@media (forced-colors:active){.c-btn-shutter .shoot{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-shutter *,.c-btn-shutter ::before,.c-btn-shutter ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-btn-shutter" aria-label="Camera">
+  <div class="cam"><div class="view"><img src="pictures/tomatoes.webp" alt="A bunch of ripening tomatoes in a glasshouse"><svg class="aim" viewBox="0 0 150 110" aria-hidden="true"><path d="M2 26V10a8 8 0 0 1 8-8h16M124 2h16a8 8 0 0 1 8 8v16M148 84v16a8 8 0 0 1-8 8h-16M26 108H10a8 8 0 0 1-8-8V84M75 50v10M70 55h10"/></svg><p class="say" role="status">Hold to focus, let go to take it</p></div>
+    <div class="body"><div class="plate"><button class="shoot" type="button" aria-label="Take the picture"><span aria-hidden="true">Take it</span></button></div></div></div>
+  <div class="prints"></div>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-btn-shutter')) {
+  s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
+  const $ = (q) => s.querySelector(q), b = $('.shoot'), view = $('.view'), say = $('.say'), prints = $('.prints'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let half = 0, n = 0, x = 0, y = 0, seen = false, raf = 0, still;
+  // The plant moves in the draught, and the camera in the hand: what is in the frame at that moment is what is on the print.
+  const sway = (t) => { x = Math.sin(t / 1700) * 1.9 + Math.sin(t / 610) * .5; y = Math.sin(t / 2300) * 1.1; view.style.setProperty('--px', `${x.toFixed(2)}%`); view.style.setProperty('--py', `${y.toFixed(2)}%`); raf = seen && s.isConnected ? requestAnimationFrame(sway) : 0; };
+  if (!calm) new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !raf) raf = requestAnimationFrame(sway); }).observe(s);
+  const press = () => { if (half) return; clearTimeout(still); half = performance.now(); s.classList.add('half'); say.textContent = 'In focus. Let go to take it'; };
+  const leave = () => { half = 0; s.classList.remove('half'); };
+  const take = () => {
+    const sharp = !half || performance.now() - half > 160; if (!half) press(); s.classList.remove('blink'); void s.offsetWidth; s.classList.add('blink'); n++;
+    const a = document.createElement('a'); a.href = 'pictures/tomatoes.webp'; a.download = `tomatoes-${n}.webp`; a.style.cssText = `--a:${(Math.sin(n * 7.3) * 6).toFixed(1)}deg;--qx:${x.toFixed(2)}%;--qy:${y.toFixed(2)}%;--f:${sharp ? 'none' : 'blur(1.4px)'}`; a.ariaLabel = `Print ${n}. Keep it`; a.innerHTML = `<i><img src="pictures/tomatoes.webp" alt=""></i><b>${n}, ${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</b>`; prints.append(a); while (prints.children.length > (s.clientWidth < 500 ? 3 : 5)) prints.firstChild.remove();
+    say.textContent = sharp ? `Print ${n} is yours. Press it to keep it` : `Print ${n}. A little quick; hold it longer`; still = setTimeout(leave, 420); half = 0;
+  };
+  b.addEventListener('pointerdown', (e) => { if (!e.button) press(); }); for (const k of ['pointerleave', 'pointercancel']) b.addEventListener(k, () => { if (half) { leave(); say.textContent = 'Hold to focus, let go to take it'; } });
+  b.addEventListener('keydown', (e) => { if (e.key === ' ') press(); if (e.key === 'Enter' && e.repeat) e.preventDefault(); }); b.addEventListener('blur', () => { if (half) leave(); });
+  b.addEventListener('click', take);
+}
+</script>

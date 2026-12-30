@@ -1,0 +1,70 @@
+<!--
+id: nav-shop-hours
+title: A shop's bar that knows if the door is open
+use: a bakery, a barber, a clinic: anywhere people come to the page to ask if you are open, where you are and how to call
+not: for a shop that is only on the web, or without real hours to put in
+motion: the sign on the door turns over when the shop opens or shuts, 700ms; the week unfolds out of the bar, 340ms; behind a shut door the light is off
+keys: Tab to the week, to call and to order; Enter opens the week, Escape folds it
+picture: your own, of what you sell
+-->
+<style>
+.c-nav-shop-hours{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-shop-hours>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:filter .8s}.c-nav-shop-hours.shut>img{filter:brightness(.42) saturate(.7)}
+.c-nav-shop-hours::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(20deg,rgb(0 0 0/.78),rgb(0 0 0/.52) 36%,#0000 74%)}
+.c-nav-shop-hours .bar{position:absolute;inset:clamp(14px,2cqi,22px) clamp(14px,2cqi,22px) auto;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);color:var(--ink)}
+.c-nav-shop-hours .line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(16px,2.4cqi,28px);padding:14px 16px 14px 24px}
+.c-nav-shop-hours .sign{position:relative;width:112px;height:60px;perspective:500px}
+.c-nav-shop-hours .sign span{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 0;transition:transform .7s var(--spring)}.c-nav-shop-hours.shut .sign span{transform:rotateY(180deg)}
+.c-nav-shop-hours .sign b{position:absolute;inset:0;display:grid;place-items:center;border-radius:min(var(--radius-control),99px);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(rgb(255 255 255/.2),#0000 50%,rgb(0 0 0/.1)),oklch(from var(--good) .42 min(c,.12) h);color:#fff;font:var(--display-weight) 1.625rem/1 var(--font-display);letter-spacing:var(--display-tracking);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 1px 2px rgb(0 0 0/.2),0 10px 16px -8px rgb(0 0 0/.45)}
+.c-nav-shop-hours .sign b+b{transform:rotateY(180deg);background:linear-gradient(rgb(255 255 255/.16),#0000 50%,rgb(0 0 0/.1)),oklch(from var(--wrong) .4 min(c,.15) h)}
+.c-nav-shop-hours .now{display:block;font:var(--display-weight) clamp(1.375rem,2.9cqi,1.875rem)/1.1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-nav-shop-hours .where{display:block;margin-top:6px;color:color-mix(in oklab,var(--ink) 80%,var(--muted));font-weight:500}
+.c-nav-shop-hours .do{display:flex;gap:10px}
+.c-nav-shop-hours :is(.do a,.do button){all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 20px;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .2s,scale .3s var(--spring)}
+.c-nav-shop-hours .do :active{scale:.97}.c-nav-shop-hours .do .main{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
+.c-nav-shop-hours .do svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:rotate .34s var(--spring)}.c-nav-shop-hours [aria-expanded=true] svg{rotate:180deg}.c-nav-shop-hours .do [aria-expanded=true]{background:var(--well);box-shadow:var(--soft-down)}
+.c-nav-shop-hours .fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .34s var(--ease-move),visibility 0s .34s}.c-nav-shop-hours .open .fold{grid-template-rows:1fr;visibility:visible;transition-delay:0s}.c-nav-shop-hours .fold>div{overflow:hidden;min-height:0}
+.c-nav-shop-hours table{width:calc(100% - 48px);margin:4px 24px 20px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.c-nav-shop-hours :is(th,td){height:42px;padding:0;border-top:1px solid var(--line);font-weight:500;text-align:right;white-space:nowrap}.c-nav-shop-hours th{min-width:9.5em;padding-right:24px;text-align:left}.c-nav-shop-hours td span+span{margin-left:16px}.c-nav-shop-hours .off{color:var(--muted)}
+.c-nav-shop-hours .today :is(th,td){font-weight:600}
+.c-nav-shop-hours td.day{width:99%;padding-right:28px}.c-nav-shop-hours .day i{position:relative;display:block;height:14px;border-radius:14px;background:var(--well);box-shadow:var(--well-edge)}
+.c-nav-shop-hours .day u{position:absolute;inset-block:2px;left:calc(var(--a)*100%);width:calc(var(--w)*100%);border-radius:10px;background:color-mix(in oklab,var(--ink) 34%,var(--surface))}.c-nav-shop-hours .today u{background:var(--good)}
+.c-nav-shop-hours .today s{position:absolute;inset-block:-7px;left:calc(var(--a)*100%);width:3px;margin-left:-1.5px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--surface)}
+.c-nav-shop-hours h2{position:absolute;left:clamp(20px,4cqi,44px);bottom:clamp(22px,4cqi,42px);margin:0;max-width:min(11em,calc(100% - 40px));font:var(--display-weight) clamp(2.5rem,7.4cqi,5rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 30px rgb(0 0 0/.4);transition:opacity .25s}.c-nav-shop-hours .open~h2{opacity:0}
+.c-nav-shop-hours .do :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (hover:hover){.c-nav-shop-hours .do :not(.main):hover{box-shadow:var(--soft-over)}}
+@container (max-width:54rem){.c-nav-shop-hours .line{grid-template-columns:auto minmax(0,1fr)}.c-nav-shop-hours .do{grid-column:1/-1}.c-nav-shop-hours .do>:is(a,button){flex:1}}
+@container (max-width:36rem){.c-nav-shop-hours::after{background:linear-gradient(rgb(0 0 0/.74),rgb(0 0 0/.6) 30%,#0000 58%)}.c-nav-shop-hours .bar{inset:auto 10px 10px;display:flex;flex-direction:column-reverse}.c-nav-shop-hours .line{padding:12px 12px 12px 16px;gap:14px}.c-nav-shop-hours .sign{width:88px;height:52px}.c-nav-shop-hours .sign b{font-size:1.25rem}.c-nav-shop-hours .where{font-size:.9375rem;margin-top:4px}.c-nav-shop-hours .do>:is(a,button){padding:0 6px;font-size:1rem}.c-nav-shop-hours .do{gap:8px}.c-nav-shop-hours h2{bottom:auto;top:30px}
+.c-nav-shop-hours table{width:calc(100% - 32px);margin:12px 16px 4px}.c-nav-shop-hours tr:first-child :is(th,td){border:0}.c-nav-shop-hours th{min-width:0;padding-right:14px}.c-nav-shop-hours td span{display:block;line-height:1.35}.c-nav-shop-hours td span+span{margin:0}.c-nav-shop-hours th span{display:none}.c-nav-shop-hours td.day{padding-right:14px}.c-nav-shop-hours :is(th,td){height:38px;font-size:.9375rem}}
+@media (forced-colors:active){.c-nav-shop-hours .bar{border:1px solid ButtonText}.c-nav-shop-hours :is(u,s){background:Highlight!important}}
+@media (prefers-reduced-motion:reduce){.c-nav-shop-hours *,.c-nav-shop-hours>img{transition:none!important}}
+</style>
+<!-- Put your hours here, from and to; two pairs when you shut for lunch, nothing for a day off. Times are read in the visitor's own clock. -->
+<div class="c-nav-shop-hours" data-mon="7:00-15:00" data-tue="7:00-15:00" data-wed="7:00-15:00" data-thu="7:00-13:00 15:00-19:00" data-fri="7:00-19:00" data-sat="8:00-14:00" data-sun="">
+  <img src="pictures/food-2.webp" alt="Long loaves and rolls with a paper bag on a floured table">
+  <header class="bar"><div class="line">
+    <div class="sign" aria-hidden="true"><span><b>Open</b><b>Shut</b></span></div>
+    <div role="status"><span class="now"></span><span class="where">Rook Bakery, 14 Mill Lane</span></div>
+    <nav class="do" aria-label="Shop"><button type="button" aria-expanded="false" aria-controls="nav-shop-hours-week">Hours<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button><a href="tel:+441632960148">Call</a><a class="main" href="#/order">Order</a></nav></div>
+    <div class="fold" id="nav-shop-hours-week"><div><table aria-label="Hours this week"><tbody></tbody></table></div></div>
+  </header>
+  <h2></h2>
+</div>
+<script type="module" async>
+const DAY = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'], LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], WARM = ['', 'The first loaves of the week', 'Rye on Tuesdays, and only then', 'Warm at seven, gone by three', 'Open late, for the second loaf', 'Bread for the weekend', 'Get here before the rolls do'];
+for (const s of document.querySelectorAll('.c-nav-shop-hours')) {
+  const $ = (q) => s.querySelector(q), bar = $('.bar'), key = $('button'), min = (t) => { const [h, m] = t.split(':'); return +h * 60 + +(m || 0); }, clock = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, 0)}`;
+  const week = DAY.map((d) => (s.dataset[d] || '').split(/\s+/).filter(Boolean).map((p) => p.split('-').map(min))), all = week.flat(2), A = Math.min(...all) - 60, B = Math.max(...all) + 60, at = (m) => ((m - A) / (B - A)).toFixed(4);
+  const look = () => {
+    const t = new Date(), d = t.getDay(), m = t.getHours() * 60 + t.getMinutes(), on = week[d].find(([a, b]) => a <= m && m < b); let now;
+    if (on) now = on[1] - m <= 45 ? `Open, ${on[1] - m} more minutes` : `Open until ${clock(on[1])}`;
+    else for (let i = 0; i < 8 && !now; i++) { const n = week[(d + i) % 7].find(([a]) => i || a > m); if (n) now = `${i ? 'Shut. Opens' : 'Shut just now. Opens'} ${i ? (i === 1 ? 'tomorrow' : LONG[(d + i) % 7]) + ' ' : ''}at ${clock(n[0])}`; }
+    s.classList.toggle('shut', !on); if ($('.now').textContent !== now) $('.now').textContent = now || 'Shut for a while'; $('h2').textContent = on ? WARM[d] : 'The oven is resting';
+    $('tbody').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((i) => `<tr class="${i === d ? 'today' : ''}"${i === d ? ' aria-current="date"' : ''}><th scope="row">${LONG[i].slice(0, 3)}<span>${LONG[i].slice(3)}${i === d ? ', today' : ''}</span></th><td class="day" aria-hidden="true"><i>${week[i].map(([a, b]) => `<u style="--a:${at(a)};--w:${((b - a) / (B - A)).toFixed(4)}"></u>`).join('')}${i === d && m > A && m < B ? `<s style="--a:${at(m)}"></s>` : ''}</i></td><td class="${week[i].length ? '' : 'off'}">${week[i].map(([a, b]) => `<span>${clock(a)} to ${clock(b)}</span>`).join(' ') || 'Shut'}</td></tr>`).join('');
+  };
+  const open = (on) => { bar.classList.toggle('open', on); key.ariaExpanded = String(on); }; key.onclick = () => open(!bar.classList.contains('open'));
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('open')) { e.preventDefault(); open(false); key.focus(); } }); s.addEventListener('pointerdown', (e) => { if (!bar.contains(e.target)) open(false); });
+  $('.main').onclick = (e) => { e.preventDefault(); $('h2').textContent = 'Which loaf, and for when?'; open(false); };
+  look(); const run = setInterval(() => (s.isConnected ? look() : clearInterval(run)), 20000);
+}
+</script>

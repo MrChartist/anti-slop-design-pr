@@ -1,0 +1,70 @@
+<!--
+id: nav-wheel
+title: Half wheel of places the thumb turns
+use: a phone app whose places lie in an order worth feeling, near to far or early to late, and where wandering is half of it
+not: places people jump between by name; a tab bar is one press
+motion: the wheel turns with the finger, keeps its speed when let go and settles on the nearest place; a pointer ticks past each one and the pictures melt with the turn
+keys: Tab reaches the wheel, left and right turn it by one place, Home and End go to the ends
+picture: one a place, filling the screen, dark at the foot
+-->
+<style>
+.c-nav-wheel{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(80% 70% at 50% 110%,oklch(from var(--accent) .34 .07 262),oklch(from var(--accent) .13 .025 265))}
+.c-nav-wheel .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,25rem);height:44rem;margin:clamp(34px,5cqi,56px) 0;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.16),0 50px 80px -34px rgb(0 0 0/.6)}
+.c-nav-wheel svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@container (max-width:34rem){.c-nav-wheel .phone{width:100%;margin:0;border-radius:0;box-shadow:none}.c-nav-wheel .air{display:none}}
+.c-nav-wheel .phone{opacity:.999}
+.c-nav-wheel .pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.c-nav-wheel .pics .far{object-fit:contain;background:#000;width:190%;left:-45%;height:84%;outline:400px solid #000}
+.c-nav-wheel .pics::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.5),#0000 40%,#0000 55%,rgb(0 0 0/.45))}
+.c-nav-wheel .say{position:absolute;inset:36px 28px auto}
+.c-nav-wheel h2{margin:0;font:var(--display-weight) 3.6rem/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-nav-wheel .say p{margin:8px 0 0;font-size:1.0625rem;font-weight:550;font-variant-numeric:tabular-nums}
+.c-nav-wheel nav{position:absolute;left:50%;top:calc(100% - 190px);width:620px;height:620px;margin-left:-310px;border-radius:50%;color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.c-nav-wheel nav:active{cursor:grabbing}
+.c-nav-wheel nav::before,.c-nav-wheel .ring::before{content:"";position:absolute;border-radius:50%}
+.c-nav-wheel nav::before{inset:136px;background:rgb(0 0 0/.34);box-shadow:inset 0 2px 5px rgb(0 0 0/.6),0 1px 0 rgb(255 255 255/.24)}
+.c-nav-wheel .ring{position:absolute;inset:0;margin:0;padding:0;list-style:none;rotate:calc(var(--at,0)*-28deg)}
+.c-nav-wheel .ring::before{inset:10px;background:repeating-conic-gradient(from -.25deg,rgb(255 255 255/.6) 0 .5deg,#0000 0 5.6deg);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 9px),#000 0);mask:radial-gradient(closest-side,#0000 calc(100% - 9px),#000 0)}
+.c-nav-wheel li{position:absolute;left:50%;top:0;width:112px;height:50%;margin-left:-56px;transform-origin:50% 100%;rotate:calc(var(--i)*28deg);pointer-events:none}
+.c-nav-wheel li::before{content:"";position:absolute;left:50%;top:9px;width:4px;height:13px;margin-left:-2px;border-radius:2px;background:#fff}
+.c-nav-wheel nav a{position:absolute;inset:34px 2px auto;display:grid;justify-items:center;align-content:center;gap:4px;height:86px;border-radius:var(--r-m);color:inherit;font-size:1.0625rem;font-weight:600;text-decoration:none;pointer-events:auto;opacity:var(--see,0);scale:calc(.86 + .2*var(--near,0));-webkit-tap-highlight-color:transparent}
+.c-nav-wheel nav a svg{width:32px;height:32px}
+.c-nav-wheel nav a:focus-visible{outline:3px solid #fff;outline-offset:0}
+.c-nav-wheel .tick{position:absolute;left:50%;top:-11px;width:22px;height:26px;margin-left:-11px;transform-origin:50% 0;pointer-events:none;fill:#fff;stroke:none;filter:drop-shadow(0 2px 3px rgb(0 0 0/.5))}
+@media (forced-colors:active){.c-nav-wheel nav{border:2px solid}}
+@media (prefers-reduced-motion:reduce){.c-nav-wheel .tick{animation:none}}
+</style>
+<div class="c-nav-wheel"><div class="phone">
+  <div class="pics"><img src="pictures/sky-3.webp" alt=""><img src="pictures/sky-1.webp" alt=""><img src="pictures/place-13.webp" alt=""><img src="pictures/earth.webp" alt=""><img class="far" src="pictures/saturn.webp" alt=""><img src="pictures/sky-4.webp" alt=""></div>
+  <div class="say" aria-live="polite"><h2></h2><p></p></div>
+  <nav aria-label="How far up"><ul class="ring">
+    <li><a href="#/storm" data-h="Under it" data-p="Storm cloud, 1 km up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14.5a4 4 0 0 1-.3-8A5.5 5.5 0 0 1 17 7.5a3.5 3.5 0 0 1 0 7M13 12l-2.5 4h3L11 20"/></svg>Storm</a></li>
+    <li><a href="#/cloud" data-h="Above it" data-p="The tops, 10 km up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 17.5a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18.5 10a3.8 3.8 0 0 1-.5 7.5z"/></svg>Cloud</a></li>
+    <li><a href="#/lights" data-h="Green air" data-p="Northern lights, 100 km up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c-2-5 3-7 1-14M11 19c-2-5 3-7 1-14M17 19c-2-5 3-7 1-14"/></svg>Lights</a></li>
+    <li><a href="#/home" data-h="Home" data-p="From the station, 400 km up"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.5 12h17M12 3.5c-5.5 5-5.5 12 0 17M12 3.5c5.5 5 5.5 12 0 17"/></svg>Home</a></li>
+    <li><a href="#/saturn" data-h="Next door" data-p="Saturn, 1.2 billion km off, at best"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M7.3 14c-3 2-4.7 3.7-4.2 4.5.8 1.2 6-1 11-4.5s7.8-7 7-8.2c-.5-.8-2.8-.2-6 1.5"/></svg>Saturn</a></li>
+    <li><a href="#/stars" data-h="All the rest" data-p="Our own galaxy, from the side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c.6 5 2 7 7.5 8-5.5 1-6.9 3-7.5 8-.6-5-2-7-7.5-8C10 11 11.4 9 12 4z"/></svg>Stars</a></li></ul>
+    <svg class="tick" viewBox="0 0 22 26" aria-hidden="true"><path d="M3.5 1h15q3 0 1.5 3L12.8 23q-1.8 3.5-3.6 0L2 4Q.5 1 3.5 1z"/></svg></nav></div></div>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-nav-wheel')) {
+  const $ = (q) => s.querySelector(q), nav = $('nav'), links = [...s.querySelectorAll('nav a')], pics = s.querySelectorAll('img'), A = 28, N = links.length - 1; let x = 1, v = 0, to = 1, at = -1, raf = 0, last = 0, held = null;
+  const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+  links.forEach((a, i) => a.parentNode.style.setProperty('--i', i));
+  const draw = () => {
+    nav.style.setProperty('--at', x); const i = Math.max(0, Math.min(N, Math.round(x)));
+    links.forEach((a, k) => { const d = Math.abs(k - x); a.style.setProperty('--near', Math.max(0, 1 - d).toFixed(3)); a.style.setProperty('--see', Math.max(0, d < 1 ? 1 - .3 * d : 2.1 - 1.4 * d).toFixed(3)); }); pics.forEach((p, k) => { p.style.opacity = k ? Math.max(0, Math.min(1, x - k + 1)) : 1; });
+    if (i === at) return; if (at >= 0 && !calm()) { navigator.vibrate?.(4); $('.tick').animate([{ rotate: `${(at - i) * 16}deg` }, { rotate: '0deg' }], { duration: 260, easing: 'cubic-bezier(.3,1.8,.5,1)' }); }
+    at = i; links.forEach((a, k) => { a.tabIndex = k === i ? 0 : -1; k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }); $('h2').textContent = links[i].dataset.h; $('.say p').textContent = links[i].dataset.p;
+  };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; for (; dt > 0; dt -= .004) { v += ((to - x) * 90 - v * 14) * .004; x += v * .004; } if (Math.abs(to - x) < .002 && Math.abs(v) < .02) { x = to; v = raf = 0; } else raf = requestAnimationFrame(step); draw(); };
+  const go = (i) => { to = Math.max(0, Math.min(N, i)); if (calm()) { x = to; v = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const turn = (e) => { const r = nav.getBoundingClientRect(); return Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) * 180 / Math.PI; };
+  nav.addEventListener('pointerdown', (e) => { if (e.button) return; cancelAnimationFrame(raf); raf = 0; held = { a: turn(e), x, was: x, t: e.timeStamp, moved: false }; v = 0; });
+  nav.addEventListener('pointermove', (e) => { if (!held) return; const d = (held.a - turn(e)) / A; if (!held.moved && Math.abs(d) < .05) return; if (!held.moved) { held.moved = true; nav.setPointerCapture(e.pointerId); }
+    let n = held.x + d; if (n < 0) n *= .3; if (n > N) n = N + (n - N) * .3; const dt = Math.max(1, e.timeStamp - held.t); v = .5 * v + .5 * (n - held.was) / dt * 1000; held.was = x = n; held.t = e.timeStamp; draw(); });
+  const drop = (e) => { if (!held) return; const h = held; held = null; if (e.timeStamp - h.t > 80) v = 0; go(Math.round(x + v * .22)); if (h.moved) { nav.addEventListener('click', (c) => { c.preventDefault(); c.stopPropagation(); }, { capture: true, once: true }); setTimeout(() => nav.dispatchEvent(new Event('click'))); } };
+  nav.addEventListener('pointerup', drop); nav.addEventListener('pointercancel', drop); nav.addEventListener('dragstart', (e) => e.preventDefault());
+  nav.addEventListener('click', (e) => { const a = e.target.closest?.('a'); if (a) { e.preventDefault(); go(links.indexOf(a)); } });
+  nav.addEventListener('keydown', (e) => { const k = { ArrowLeft: to - 1, ArrowRight: to + 1, Home: 0, End: N }[e.key]; if (k == null) return; e.preventDefault(); go(k); links[to].focus({ preventScroll: true }); });
+  draw();
+}
+</script>

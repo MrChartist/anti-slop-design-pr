@@ -1,0 +1,66 @@
+<!--
+id: ctl-zoom-ring
+title: Four zoom steps that turn into a fine wheel when dragged
+use: zoom, speed or size where most people want a step and a few want it exact: a camera, a map, a player
+not: values that people type or that have no natural steps
+motion: a tap glides to the step in 400ms, as even in size as a lens; dragged, the row opens into a wheel that turns one to one and closes again half a second after it is let go
+keys: arrows turn the wheel finely, Page Up and Page Down go from step to step
+picture: large, with one tiny thing far off that is worth finding
+-->
+<style>
+.c-ctl-zoom-ring{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-ctl-zoom-ring .in{position:relative;height:40rem;overflow:clip}
+.c-ctl-zoom-ring .far{position:absolute;left:0;top:0;z-index:-1;max-width:none;transform-origin:0 0}
+.c-ctl-zoom-ring .in::before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.42),#0000 34%,#0000 66%,rgb(0 0 0/.42));pointer-events:none}
+.c-ctl-zoom-ring .grain{position:absolute;inset:0;z-index:-1;opacity:0;mix-blend-mode:soft-light;pointer-events:none}
+.c-ctl-zoom-ring h2{position:absolute;left:0;right:0;top:clamp(26px,4.4cqi,44px);margin:0;padding:0 20px;text-align:center;font:var(--display-weight) clamp(2.2rem,5.6cqi,3.75rem)/1 var(--font-display);letter-spacing:-.05em;text-wrap:balance;text-shadow:0 1px 24px rgb(0 0 0/.45)}
+.c-ctl-zoom-ring .ctl{position:absolute;left:50%;bottom:clamp(14px,2.4cqi,24px);translate:-50%;width:min(27rem,100cqi - 28px);height:150px;outline:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}.c-ctl-zoom-ring .ctl.held{cursor:grabbing}
+.c-ctl-zoom-ring .row{position:absolute;left:50%;bottom:0;translate:-50%;display:flex;gap:6px;padding:8px;border-radius:99px;background:linear-gradient(rgb(255 255 255/.18),rgb(255 255 255/.04) 50%,rgb(255 255 255/.1)),rgb(0 0 0/.3);-webkit-backdrop-filter:blur(16px) saturate(1.6) brightness(.78);backdrop-filter:blur(16px) saturate(1.6) brightness(.78);box-shadow:var(--glass-edge);transition:opacity .18s,scale .45s var(--spring)}
+.c-ctl-zoom-ring .row button{all:unset;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font-weight:600;font-size:1.0625rem;font-variant-numeric:tabular-nums;cursor:pointer;scale:.84;background:rgb(0 0 0/.24);transition:scale .4s var(--spring),background .2s,color .2s}.c-ctl-zoom-ring .row .on{scale:1;background:linear-gradient(#fff,rgb(255 255 255/.86));color:#000;box-shadow:0 6px 14px -5px rgb(0 0 0/.6)}
+.c-ctl-zoom-ring .ctl:focus-visible .row{outline:3px solid #fff;outline-offset:4px}
+.c-ctl-zoom-ring .wheel{position:absolute;inset:0;overflow:hidden;opacity:0;scale:.72 .5;transform-origin:50% 100%;border-radius:75px 75px 40px 40px;background:linear-gradient(rgb(255 255 255/.16),rgb(255 255 255/.03) 50%),rgb(0 0 0/.36);-webkit-backdrop-filter:blur(18px) saturate(1.6) brightness(.74);backdrop-filter:blur(18px) saturate(1.6) brightness(.74);box-shadow:var(--glass-edge);transition:opacity .16s,scale .45s var(--spring);pointer-events:none}
+.c-ctl-zoom-ring .open .wheel{opacity:1;scale:1}.c-ctl-zoom-ring .open .row{opacity:0;scale:1.2;pointer-events:none}.c-ctl-zoom-ring canvas{position:absolute;inset:0;width:100%;height:100%}
+.c-ctl-zoom-ring .val{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:var(--display-weight) 2.5rem/1 var(--font-display);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.c-ctl-zoom-ring .ctl.open:focus-visible .wheel{outline:3px solid #fff;outline-offset:3px}
+.c-ctl-zoom-ring .ear{position:absolute;opacity:0;pointer-events:none}
+@media (forced-colors:active){.c-ctl-zoom-ring .row button{border:1px solid ButtonText}.c-ctl-zoom-ring .on{outline:3px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-ctl-zoom-ring *{transition:none!important}}
+</style>
+<section class="c-ctl-zoom-ring" aria-label="A camera"><div class="in">
+  <img class="far" src="pictures/place-14.webp" alt="A red desert valley below dark rock walls; far down on the sand, one white car">
+  <span class="grain"></span>
+  <h2>There is a car down there</h2>
+  <div class="ctl" role="slider" tabindex="0" aria-label="Zoom" aria-valuemin="0.5" aria-valuemax="5"><div class="wheel"><canvas aria-hidden="true"></canvas><span class="val"></span></div><div class="row"><button type="button" tabindex="-1">.5</button><button type="button" tabindex="-1">1</button><button type="button" tabindex="-1">2</button><button type="button" tabindex="-1">5</button></div></div>
+  <span class="ear" role="status"></span>
+</div></section>
+<script type="module" async>
+// The thing worth finding, as shares of the picture.
+const STOPS = [.5, 1, 2, 5], X = .387, Y = .838;
+for (const s of document.querySelectorAll('.c-ctl-zoom-ring')) {
+  const $ = (q) => s.querySelector(q), box = $('.in'), img = $('.far'), ctl = $('.ctl'), cv = $('canvas'), g = cv.getContext('2d'), B = [...s.querySelectorAll('.row button')], calm = matchMedia('(prefers-reduced-motion:reduce)'), lg = Math.log2, A = lg(.5), Z = lg(5), PX = 105;
+  let u = A, v = 0, raf = 0, last = 0, goal = null, shut, x0 = 0, u0 = 0, held = false, moved = false, W, H, w, h, notch;
+  // Close up, the still has no more to give; a little grain, as from a sensor, keeps it a photograph.
+  // u counts doublings, so every step of the wheel changes the picture by the same share.
+  const spot = Object.assign(document.createElement('canvas'), { width: 180, height: 180 }), gx = spot.getContext('2d'), gd = gx.createImageData(180, 180); for (let i = 0; i < gd.data.length; i += 4) { gd.data.fill(128 + (Math.random() + Math.random() - 1) * 120, i, i + 3); gd.data[i + 3] = 255; } gx.putImageData(gd, 0, 0); $('.grain').style.background = `url(${spot.toDataURL()}) 0 0/180px`;
+  const say = (z) => (z < 1 ? z.toFixed(1).slice(1) : z.toFixed(1).replace('.0', ''));
+  const draw = () => {
+    const z = 2 ** u, k = z / .5, t = Math.min(1, Math.max(0, (u - A) / (lg(2) - A))), iw = w * k, ih = h * k, fx = X * W * (1 - t) + W / 2 * t, fy = (Y * h - (h - H)) * (1 - t) + H * .46 * t; img.style.transform = `translate(${Math.min(0, Math.max(W - iw, fx - X * iw))}px,${Math.min(0, Math.max(H - ih, fy - Y * ih))}px) scale(${k})`; $('.grain').style.opacity = Math.max(0, Math.min(.75, (k - 3) * .13)); img.style.filter = k > 4 ? `blur(${((k - 4) * .06).toFixed(2)}px)` : '';
+    const near = STOPS.reduce((a, b, i) => (Math.abs(lg(b) - u) < Math.abs(lg(STOPS[a]) - u) ? i : a), 0), exact = Math.abs(lg(STOPS[near]) - u) < .02; B.forEach((b, i) => { b.classList.toggle('on', i === near); b.textContent = i === near && !exact ? say(z) : say(STOPS[i]); });
+    $('.val').textContent = say(z); ctl.ariaValueNow = z.toFixed(1); ctl.ariaValueText = `${z.toFixed(1)} times`; const word = z >= 4 ? 'As near as this picture goes' : z >= 1.8 ? 'Nearly' : 'There is a car down there'; if ($('h2').textContent !== word) $('h2').textContent = word;
+    // The wheel: ticks on a large circle under the window, a longer one at each step.
+    const cw = ctl.clientWidth, ch = 150, d = Math.min(2, devicePixelRatio || 1); if (cv.width !== cw * d) { cv.width = cw * d; cv.height = ch * d; } g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, cw, ch); g.lineCap = 'round'; g.textAlign = 'center'; const R = 330, cy = 26 + R; g.fillStyle = g.strokeStyle = '#fff'; g.font = `600 16px ${getComputedStyle(s).fontFamily}`;
+    for (let i = -10; i <= 24; i++) { const q = i / 10; if (q < A - .001 || q > Z + .03) continue; const a = (q - u) * PX / R; if (Math.abs(a) > .75) continue; tick(a, q === -1 || q === 0 || q === 1 ? 20 : i % 5 ? 9 : 13, q); } tick((Z - u) * PX / R, 20, Z); for (const p of STOPS) { const a = (lg(p) - u) * PX / R; g.globalAlpha = Math.max(0, 1 - Math.abs(a) / .55) * Math.min(1, Math.abs(a) * 9); g.fillText(say(p), cw / 2 + Math.sin(a) * (R - 36), cy - Math.cos(a) * (R - 36) + 5); }
+    function tick(a, n) { g.globalAlpha = Math.max(.08, 1 - Math.abs(a) / .62) * (n > 15 ? 1 : .6); g.lineWidth = n > 15 ? 3 : 2; g.beginPath(); g.moveTo(cw / 2 + Math.sin(a) * R, cy - Math.cos(a) * R); g.lineTo(cw / 2 + Math.sin(a) * (R - n), cy - Math.cos(a) * (R - n)); g.stroke(); }
+    g.globalAlpha = 1; g.fillStyle = getComputedStyle(ctl).getPropertyValue('--mark') || '#fff'; g.beginPath(); g.roundRect(cw / 2 - 2.5, 17, 5, 38, 2.5); g.fill();
+    const m = Math.round(u * 10); if (m !== notch) { if (held) navigator.vibrate?.(4); notch = m; }
+  };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000 || .016); last = t; for (; dt > 0; dt -= .004) { if (goal === null) { if (held) break; v *= Math.exp(-.004 * 6); u += v * .004; if (u < A || u > Z) { u = Math.max(A, Math.min(Z, u)); v = 0; } } else { v += ((goal - u) * 170 - v * 26) * .004; u += v * .004; } } draw(); if (Math.abs(v) + (goal === null ? 0 : Math.abs(goal - u)) > .004) raf = requestAnimationFrame(step); else { raf = 0; v = 0; if (goal !== null) { u = goal; goal = null; draw(); } $('.ear').textContent = `${say(2 ** u)} times`; } };
+  const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }, to = (n) => { goal = Math.max(A, Math.min(Z, n)); if (calm.matches) { u = goal; goal = null; v = 0; draw(); $('.ear').textContent = `${say(2 ** u)} times`; } else run(); };
+  const close = (ms = 700) => { clearTimeout(shut); shut = setTimeout(() => (raf || held ? close() : ctl.classList.remove('open')), ms); }, open = () => { ctl.classList.add('open'); clearTimeout(shut); };
+  let px = 0, pt = 0; ctl.addEventListener('pointerdown', (e) => { e.preventDefault(); ctl.focus({ preventScroll: true, focusVisible: false }); ctl.setPointerCapture(e.pointerId); held = true; moved = false; goal = null; v = 0; x0 = px = e.clientX; pt = e.timeStamp; u0 = u; ctl.hit = e.target.closest('button'); });
+  ctl.addEventListener('pointermove', (e) => { if (!held) return; if (!moved && Math.abs(e.clientX - x0) < 5) return; if (!moved) { moved = true; x0 = e.clientX; ctl.classList.add('held'); open(); } const n = u0 - (e.clientX - x0) / PX; u = n < A ? A - (A - n) * .15 : n > Z ? Z + (n - Z) * .15 : n; u = Math.max(A, u); v = e.timeStamp > pt ? -(e.clientX - px) / PX / ((e.timeStamp - pt) / 1000) * .6 : 0; px = e.clientX; pt = e.timeStamp; draw(); });
+  ctl.addEventListener('pointerup', (e) => { if (!held) return; held = false; ctl.classList.remove('held'); if (!moved) { if (ctl.hit) to(lg(STOPS[B.indexOf(ctl.hit)])); return; } if (e.timeStamp - pt > 90 || calm.matches) v = 0; if (u > Z) to(Z); else run(); close(); }); ctl.addEventListener('pointercancel', () => { held = false; ctl.classList.remove('held'); close(); });
+  ctl.onkeydown = (e) => { const d = { ArrowRight: .1, ArrowUp: .1, ArrowLeft: -.1, ArrowDown: -.1 }[e.key], now = goal ?? u; if (d) { open(); to(Math.round((now + d) * 10) / 10); close(1200); } else if (e.key === 'PageUp') to(lg(STOPS.find((p) => lg(p) > now + .02) || 5)); else if (e.key === 'PageDown') to(lg(STOPS.findLast((p) => lg(p) < now - .02) || .5)); else if (e.key === 'Home') to(A); else if (e.key === 'End') to(Z); else return; e.preventDefault(); };
+  const fit = () => { W = box.clientWidth; H = box.clientHeight; const r = (img.naturalWidth || 1280) / (img.naturalHeight || 860), k = Math.max(W, H * r) * 1.1; w = k; h = k / r; img.style.width = w + 'px'; draw(); }; new ResizeObserver(fit).observe(box); img.addEventListener('load', fit);
+}
+</script>

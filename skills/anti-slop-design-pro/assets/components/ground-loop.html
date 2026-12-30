@@ -1,0 +1,44 @@
+<!--
+id: ground-loop
+title: A film that goes round, and says so when it does not
+use: a background that is only true when it moves, behind few words
+not: a film with a story or words in it; anything over about one megabyte
+motion: sixteen seconds, round and round, with a soft joint where the end meets the beginning. The ring shows where it is. The button always stops it
+keys: the round button stops and starts it; the three cases are radio buttons
+picture: earth.mp4 (0.8 MB, no sound) and earth.webp, which stands there before, after, and instead of it
+-->
+<style>
+.c-gloop{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);display:grid;align-content:space-between;justify-items:center;gap:32px;min-height:clamp(37rem,60cqi,43rem);padding:clamp(18px,3cqi,32px);color:#fff;text-align:center;background:#04101f}
+.c-gloop :is(video,.still){position:absolute;inset:0;z-index:-2;width:100%;height:109%;object-fit:cover;object-position:50% 30%}.c-gloop .still{transition:opacity .6s linear}.c-gloop.on .still{opacity:0}
+.c-gloop::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 62% at 50% 34%,rgb(2 10 24/.62),rgb(2 10 24/.36) 60%,#0000),linear-gradient(#0000 66%,rgb(2 10 24/.6))}
+.c-gloop .say{padding-top:clamp(20px,6cqi,76px)}.c-gloop h2{margin:0;font:var(--display-weight) clamp(3rem,10.2cqi,7.6rem)/.94 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:10ch;margin-inline:auto}.c-gloop .say p{margin:20px auto 26px;max-width:32ch;font-size:var(--text-3);font-weight:500;line-height:1.36;text-wrap:balance}
+.c-gloop .go{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:54px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring);background:linear-gradient(#fff,#ececee);color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 12px 26px -8px rgb(0 0 0/.55)}.c-gloop .go:active{scale:.965}
+.c-gloop .deck{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;width:100%;text-align:left}
+.c-gloop .state{display:flex;align-items:center;gap:14px;flex:1 1 17rem;min-width:0;margin:0;font-weight:500;line-height:1.3}.c-gloop .state span{max-width:26ch;text-wrap:balance}
+.c-gloop .hold{all:unset;box-sizing:border-box;position:relative;flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-gloop .hold:active{scale:.94}
+.c-gloop .hold svg{position:absolute;inset:0;margin:auto;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.c-gloop .ico{width:26px;stroke-width:2.4}.c-gloop .ring{width:52px;height:52px;rotate:-90deg;stroke-width:2.500}.c-gloop .ring circle{stroke:rgb(255 255 255/.28)}.c-gloop .ring circle+circle{stroke:#fff;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0))}
+.c-gloop .s,.c-gloop.on .p{display:none}.c-gloop.on .s{display:block}.c-gloop .p{fill:currentColor}
+.c-gloop fieldset{position:relative;display:flex;min-width:0;margin:0;padding:4px;border:0;border-radius:99px;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-gloop legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.c-gloop fieldset label{position:relative;flex:1;display:grid;place-items:center;min-height:44px;padding:0 clamp(12px,2cqi,20px);border-radius:99px;font-weight:600;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-gloop fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}.c-gloop fieldset label:has(:checked){background:rgb(255 255 255/.26);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.4),inset 0 1px 0 rgb(255 255 255/.6)}
+.c-gloop :is(.go,.hold):focus-visible,.c-gloop label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+@container (max-width:44rem){.c-gloop fieldset{flex:1 1 100%}.c-gloop fieldset label{padding:0 6px;letter-spacing:-.02em}.c-gloop h2{font-size:14.500cqi}.c-gloop{min-height:43rem}}
+@media (prefers-reduced-motion:reduce){.c-gloop *{transition:none!important}}
+</style>
+<section class="c-gloop" aria-label="Weather from above">
+  <video muted loop playsinline preload="none" poster="pictures/earth.webp" aria-label="Clouds and coast passing below, filmed from the space station"><source src="pictures/earth.mp4" type="video/mp4"></video><img class="still" src="pictures/earth.webp" alt="Clouds over the edge of the Earth">
+  <div class="say"><h2>Rain, seen from the dry side</h2><p>One picture of your weather every morning, from four hundred kilometres up.</p><button type="button" class="go">Send me mine</button></div>
+  <div class="deck"><p class="state"><button type="button" class="hold" aria-label="Play the film"><svg class="ring" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.500" pathLength="100"/><circle cx="17" cy="17" r="15.500" pathLength="100"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M8.500 6v12M15.500 6v12"/><path class="p" d="M8.500 5.500 18 12l-9.500 6.500z"/></svg></button><span role="status"></span></p>
+    <fieldset><legend>Try it as if</legend><label><input type="radio" name="ground-loop" value="ok" checked>It may play</label><label><input type="radio" name="ground-loop" value="save">Saving data</label><label><input type="radio" name="ground-loop" value="calm">Less motion</label></fieldset></div>
+</section>
+<script type="module" async>
+const WHY = { ok: 'Playing. No sound.', off: 'Stopped, by you.', save: 'Held back to save your data. Press if you want it: 0.8 MB.', calm: 'Your device asks for less movement, so this is a still.', no: 'This browser would not start it alone. Press to play.', gone: 'The film did not come. The picture stays.' };
+for (const s of document.querySelectorAll('.c-gloop')) {
+  const v = s.querySelector('video'), b = s.querySelector('.hold'), say = s.querySelector('.state span'); let why = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'calm' : navigator.connection?.saveData ? 'save' : 'ok', seen = false, raf = 0; v.muted = true;
+  const put = () => { const on = why === 'ok' && !v.paused, d = v.duration || 16, t = v.currentTime; /* The still picture comes in over the last half second and goes again after the first: that is the joint */ s.classList.toggle('on', on && t > .1 && t < d - .7); s.style.setProperty('--p', (t / d * 100).toFixed(1)); b.ariaLabel = on || why === 'ok' ? 'Stop the film' : 'Play the film'; if (say.textContent !== WHY[why]) say.textContent = WHY[why]; };
+  const tick = () => { put(); raf = v.paused ? 0 : requestAnimationFrame(tick); }, live = () => { if (why === 'ok' && seen && !document.hidden) v.play().then(() => { raf ||= requestAnimationFrame(tick); }, (e) => { if (e.name === 'NotAllowedError') { why = 'no'; put(); } }); else v.pause(); put(); };
+  b.onclick = () => { why = why === 'ok' ? 'off' : 'ok'; live(); };
+  s.querySelector('fieldset').addEventListener('change', (e) => { why = e.target.value; v.currentTime = 0; live(); });
+  s.querySelector('source').addEventListener('error', () => { why = 'gone'; b.disabled = true; put(); });
+  if (why !== 'ok') s.querySelector(`[value=${why}]`).checked = true;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; live(); }).observe(s); document.addEventListener('visibilitychange', live); put();
+}
+</script>

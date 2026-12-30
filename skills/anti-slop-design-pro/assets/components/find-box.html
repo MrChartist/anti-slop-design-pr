@@ -1,0 +1,104 @@
+<!--
+id: find-box
+title: A search box, large on the page and small in a bar
+use: the way into anything with names: places, films, orders
+not: a list short enough to read; or filtering what is already in view, which needs no button
+motion: recent searches open under the box in 200ms; the glass is still
+keys: Enter searches, arrows walk the recent ones, Escape closes them and then clears
+picture: place-23.webp, fog between autumn trees, calm enough to hold a headline
+-->
+<style>
+.c-find-box{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
+.c-find-box *{box-sizing:border-box}
+.c-find-box [hidden]{display:none!important}
+.c-find-box :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-find-box svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-find-box button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-find-box .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-find-box .soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 1.1em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-find-box .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
+@media (hover:hover){.c-find-box .soft:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-find-box{padding:0;background:none;overflow:hidden}
+.c-find-box .hero{position:relative;width:100%;display:grid;justify-items:center;align-content:start;gap:18px;min-height:29rem;padding:clamp(40px,9cqi,96px) clamp(12px,4cqi,40px) 24px;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);overflow:hidden;color:#fff}
+.c-find-box .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.c-find-box .hero{isolation:isolate}
+.c-find-box .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.55),rgb(0 0 0/.15) 60%,rgb(0 0 0/.3))}
+.c-find-box h2{margin:0;font:var(--display-weight) clamp(2rem,7cqi,3.4rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-align:center;text-wrap:balance;text-shadow:0 2px 20px rgb(0 0 0/.5)}
+.c-find-box form{position:relative;margin:0;width:min(100%,36rem)}
+.c-find-box .box{display:flex;align-items:center;gap:6px;min-width:0;padding:0 8px 0 20px;min-height:68px;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-find-box .box:has(input:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.c-find-box input{flex:1;min-width:0;width:100%;height:52px;border:0;padding:0;background:none;color:inherit;font:inherit;font-weight:500;font-size:max(16px,1.125rem);outline:0!important}
+.c-find-box input::placeholder{color:#fff;opacity:.85}
+.c-find-box input::-webkit-search-cancel-button{display:none}
+.c-find-box .ico{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%}
+.c-find-box .go{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;background:#fff;color:#000;transition:scale .35s var(--spring)}
+.c-find-box .go:active{scale:.93}
+.c-find-box .box :is(button):focus-visible{outline-color:#fff}
+.c-find-box .mic[aria-pressed=true]{background:#fff;color:#000}
+.c-find-box .recent{position:absolute;z-index:3;left:0;right:0;top:calc(100% + 10px);padding:8px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge);color:var(--ink);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);transform-origin:50% 0;transition:opacity .15s var(--ease-out),scale .2s var(--ease-out)}
+@starting-style{.c-find-box .recent{opacity:0;scale:.96}}
+.c-find-box .recent p{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;padding:0 4px 0 12px;font-weight:600;color:var(--muted);font-size:var(--text-1)}
+.c-find-box .recent p button{min-height:44px;padding:0 12px;border-radius:99px;color:var(--ink)}
+.c-find-box .recent ul{list-style:none;margin:0;padding:0}
+.c-find-box .recent li button{display:flex;width:100%;align-items:center;gap:12px;min-height:48px;padding:0 12px;text-align:left;border-radius:var(--r-s);corner-shape:var(--corner)}
+.c-find-box .recent li button:focus-visible{background:var(--ink);color:var(--ground);outline:0}
+@media (hover:hover){.c-find-box .recent li button:hover{background:var(--well)}}
+.c-find-box .got{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;padding:0;list-style:none}
+.c-find-box .got li{display:flex;align-items:center;gap:12px;padding:6px 18px 6px 6px;border-radius:99px;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600}
+.c-find-box .got img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.c-find-box .says{margin:0;font-weight:600;text-shadow:0 1px 8px rgb(0 0 0/.6)}
+.c-find-box .says:empty{display:none}
+.c-find-box .bar{width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(12px,3cqi,20px);background:var(--plate);box-shadow:var(--plate-edge);border-radius:0 0 var(--r-l) var(--r-l);corner-shape:var(--corner)}
+.c-find-box .bar b{font:var(--display-weight) var(--text-3)/1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-find-box .bar form{width:min(100%,17rem)}
+.c-find-box .bar .box{min-height:52px;padding:0 4px 0 16px;background:var(--well);box-shadow:var(--well-edge);color:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
+.c-find-box .bar .box:has(input:focus-visible){outline-color:var(--ink)}
+.c-find-box .bar input{height:44px;font-size:max(16px,1rem)}
+.c-find-box .bar input::placeholder{color:var(--muted);opacity:1}
+.c-find-box .bar .go{width:44px;height:44px;background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink)}
+.c-find-box .bar .box button:focus-visible{outline-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.c-find-box *,.c-find-box *::before,.c-find-box *::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-find-box :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
+@media (forced-colors:active){.c-find-box .box,.c-find-box .recent,.c-find-box .got li{border:1px solid ButtonText}}
+.c-find-box .hero{min-height:clamp(29rem,calc(66.7cqi - 80px),70rem);align-content:center;padding-top:24px}.c-find-box h2{font-size:clamp(2.5rem,7.6cqi,8rem);letter-spacing:-.05em}.c-find-box .hero form{width:min(100%,46rem)}.c-find-box .hero .box{min-height:clamp(68px,7.4cqi,92px)}.c-find-box .hero .box input{font-size:clamp(1.125rem,1.7cqi,1.5rem)}.c-find-box .bar{padding:14px clamp(14px,3.4cqi,44px);min-height:80px}.c-find-box .bar b{font-size:clamp(1.4rem,2.2cqi,2rem);letter-spacing:-.035em}
+</style>
+<section class="c-find-box" aria-label="Find a place to stay">
+  <div class="hero"><img src="pictures/place-23.webp" alt="Fog lying between autumn trees">
+    <h2>Where to, this weekend?</h2>
+    <form class="big" role="search"><div class="box"><input type="search" aria-label="Search places" placeholder="A lake, a hut, a town" autocomplete="off" enterkeyhint="search"><button type="button" class="ico mic" aria-label="Say it" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button><button class="go" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/></svg></button></div>
+      <div class="recent" hidden><p>Recent<button type="button" class="forget">Forget them</button></p><ul></ul></div></form>
+    <p class="says" role="status"></p><ul class="got" aria-label="Places found"></ul>
+  </div>
+  <div class="bar"><b>Cabin list</b><form class="small" role="search"><div class="box"><input type="search" aria-label="Search places, small" placeholder="Search" autocomplete="off" enterkeyhint="search"><button class="go" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/></svg></button></div></form></div>
+</section>
+<script type="module" async>
+// Sample places: [name, words that find it, picture]. Put your own search in `look`.
+const PLACES = [['Jetty hut', 'lake kayak water', 'pictures/place-1.webp'], ['The boathouse', 'lake boat mountain water', 'pictures/place-5.webp'], ['Round lake cabin', 'lake forest pine', 'pictures/place-3.webp'], ['Matheson rooms', 'lake dusk water town', 'pictures/place-7.webp'], ['Last hut', 'mountain snow hut high', 'pictures/place-18.webp'], ['Dune camp', 'desert sand', 'pictures/place-14.webp']];
+const look = (q) => { const w = q.toLowerCase().split(/\s+/).filter(Boolean); return PLACES.filter((p) => w.every((x) => `${p[0]} ${p[1]}`.toLowerCase().includes(x))); };
+for (const r of document.querySelectorAll('.c-find-box')) {
+  const $ = (s) => r.querySelector(s), big = $('.big'), i = big.querySelector('input'), rec = $('.recent'), ul = rec.querySelector('ul'), says = $('.says'), got = $('.got'), mic = $('.mic'); let recent = ['lake', 'mountain hut'];
+  try { recent = JSON.parse(localStorage.getItem('c-find-box:recent')) || recent; } catch { /* nothing kept */ }
+  const keep = () => { try { localStorage.setItem('c-find-box:recent', JSON.stringify(recent)); } catch { /* fine without */ } };
+  const open = () => { if (!recent.length || i.value) return shut(); ul.textContent = ''; for (const t of recent) { const li = document.createElement('li'), b = Object.assign(document.createElement('button'), { type: 'button', value: t }); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.500l3 2"/></svg>'; b.append(t); li.append(b); ul.append(li); } rec.hidden = false; };
+  const shut = () => { rec.hidden = true; };
+  const run = (q) => {
+    q = q.trim(); shut(); if (!q) { i.focus(); says.textContent = 'Type a place or a kind of place first.'; got.textContent = ''; return; }
+    recent = [q, ...recent.filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 4); keep(); const l = look(q);
+    says.textContent = l.length ? `${l.length} place${l.length > 1 ? 's' : ''} for “${q}”` : `Nothing for “${q}”. Try lake, hut or forest.`; got.innerHTML = l.slice(0, 4).map((p) => `<li><img src="${p[2]}" alt="">${p[0]}</li>`).join('');
+    r.dispatchEvent(new CustomEvent('search', { bubbles: true, detail: { query: q } }));
+  };
+  for (const f of r.querySelectorAll('form')) f.addEventListener('submit', (e) => { e.preventDefault(); const x = f.querySelector('input'); if (f !== big) i.value = x.value; run(x.value); });
+  i.addEventListener('focus', open); i.addEventListener('click', open); i.addEventListener('input', () => { if (i.value) shut(); else open(); });
+  big.addEventListener('keydown', (e) => {
+    const l = [...ul.querySelectorAll('button')], at = l.indexOf(document.activeElement);
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !rec.hidden) { e.preventDefault(); const n = e.key === 'ArrowDown' ? at + 1 : (at < 0 ? l.length : at) - 1; (l[n] || i).focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); if (!rec.hidden) { i.focus(); shut(); } else { i.value = ''; says.textContent = ''; got.textContent = ''; } }
+  });
+  big.addEventListener('focusout', (e) => { if (!big.contains(e.relatedTarget)) shut(); });
+  rec.addEventListener('pointerdown', (e) => e.preventDefault());
+  ul.onclick = (e) => { const b = e.target.closest('button'); if (b) { i.value = b.value; i.focus(); run(b.value); } };
+  $('.forget').onclick = () => { recent = []; keep(); i.focus(); shut(); says.textContent = 'Recent searches forgotten'; };
+  const Hear = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (Hear) { mic.hidden = false; let ear; mic.onclick = () => { if (ear) return ear.stop(); try { ear = new Hear(); ear.lang = document.documentElement.lang || navigator.language; ear.onresult = (e) => { i.value = e.results[0][0].transcript; run(i.value); }; ear.onerror = () => { says.textContent = 'Could not hear that. Type it instead.'; }; ear.onend = () => { ear = null; mic.setAttribute('aria-pressed', 'false'); }; ear.start(); mic.setAttribute('aria-pressed', 'true'); says.textContent = 'Listening'; shut(); } catch { ear = null; says.textContent = 'Could not hear that. Type it instead.'; } }; }
+}
+</script>

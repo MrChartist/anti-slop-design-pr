@@ -1,0 +1,68 @@
+<!--
+id: bit-count
+title: A count that changes where you can see it
+use: unread messages, things in a basket, people waiting
+not: numbers nobody acts on; a badge that is always lit is wallpaper
+motion: the old figure leaves upward as the new one comes, 300ms, and the badge swells once; nothing at all shows no badge
+keys: the buttons that wear the badges say their count in their names
+-->
+<style>
+.c-bit-count{container-type:inline-size;font-family:var(--font-body)}
+.c-bit-count .scene{position:relative;isolation:isolate;overflow:clip;display:grid;align-content:space-between;justify-items:center;gap:32px;min-height:34rem;padding:clamp(20px,6cqi,56px) 10px 16px;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;text-align:center}
+.c-bit-count .scene>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-bit-count .big{display:grid;justify-items:center}.c-bit-count .big>.n{padding:0 .12em;filter:drop-shadow(0 4px 24px rgb(0 0 0/.3))}.c-bit-count .big .n{font:var(--display-weight) clamp(6rem,26cqi,13rem)/1 var(--font-display);letter-spacing:-.04em}
+.c-bit-count .big p{margin:0;font-weight:600;font-size:1.125rem;text-shadow:0 1px 10px rgb(0 0 0/.6)}
+.c-bit-count .ctl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.c-bit-count button{position:relative;min-height:48px;padding:0 1.3em;border:0;border-radius:min(var(--radius-control),99px);font:600 .9375rem var(--font-body);cursor:pointer;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .35s var(--spring)}
+.c-bit-count button:active{scale:.94}.c-bit-count button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-bit-count .dock{display:flex;justify-content:center;gap:clamp(6px,2.4cqi,16px);padding:10px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-bit-count .dock button{display:grid;place-items:center;width:clamp(58px,16cqi,72px);aspect-ratio:1;padding:0;border-radius:var(--r-m);corner-shape:var(--corner);color:var(--ink);background:var(--soft);box-shadow:var(--soft-edge);-webkit-backdrop-filter:none;backdrop-filter:none}
+.c-bit-count svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-bit-count .badge{position:absolute;top:-8px;right:-8px;box-sizing:border-box;min-width:26px;height:26px;padding:0 7px;border-radius:99px;display:grid;place-items:center;overflow:clip;background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);font:700 .8125rem/26px var(--font-body);font-variant-numeric:tabular-nums;transition:scale .4s var(--spring),opacity .2s}
+.c-bit-count .badge.none{scale:0;opacity:0}
+.c-bit-count .n{display:inline-grid;overflow:clip;font-variant-numeric:tabular-nums;justify-items:center}.c-bit-count .n>span{grid-area:1/1;transition:translate .3s var(--ease-out),opacity .3s}
+@media (hover:hover){.c-bit-count .ctl button:hover{background-color:rgb(255 255 255/.16)}}
+@media (forced-colors:active){.c-bit-count :is(button,.badge,.dock){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-bit-count :is(button,.badge,.n>span){transition:none}}
+.c-bit-count .big p{padding:6px 28px;background:radial-gradient(closest-side,rgb(20 20 50/.5),#0000)}
+.c-bit-count .scene{min-height:40rem;padding-bottom:clamp(20px,3cqi,44px)}.c-bit-count .big .n{font-size:clamp(9rem,27cqi,30rem);line-height:.9;letter-spacing:-.06em}.c-bit-count .big p{font-size:clamp(1.25rem,2.1cqi,2.1rem)}
+.c-bit-count .ctl button{min-height:52px;font-size:1.0625rem}.c-bit-count .dock{padding:12px}.c-bit-count .dock button{width:clamp(72px,8cqi,116px)}.c-bit-count .dock svg{width:44%;height:44%}.c-bit-count .badge{min-width:30px;height:30px;font-size:1rem;line-height:30px}.c-bit-count .badge .n{font-size:1rem}
+@container (min-width:46rem){.c-bit-count .scene{min-height:clamp(41rem,66.7cqi,74rem)}}
+.c-bit-count .big p{padding:10px 44px;background:radial-gradient(closest-side,rgb(24 18 54/.72),rgb(24 18 54/.4) 60%,#0000)}
+@container (max-width:45.99rem){.c-bit-count .big p{padding:4px 14px;background:none;text-shadow:0 1px 2px rgb(24 18 54/.7),0 0 14px rgb(24 18 54/.75),0 0 30px rgb(24 18 54/.6)}}
+@container (max-width:45.99rem){.c-bit-count .big p{padding:34px 92px;margin-block:-30px;text-shadow:0 1px 3px rgb(24 18 54/.5);background:radial-gradient(closest-side,rgb(34 26 78/.74),rgb(34 26 78/.6) 34%,rgb(34 26 78/.24) 68%,#0000)}}
+@container (max-width:45.99rem){.c-bit-count .big p{padding:7px 20px;margin-block:6px 0;border-radius:99px;text-shadow:none;background:rgb(34 26 78/.66);box-shadow:inset 0 1px .5px rgb(255 255 255/.3)}}
+</style>
+<section class="c-bit-count" aria-label="Counts"><div class="scene">
+  <img src="pictures/place-8.webp" alt="A snow mountain under a violet evening sky">
+  <div class="big"><span class="n" data-of="post" aria-hidden="true"></span><p role="status"></p></div>
+  <div class="ctl"><button type="button" data-by="1">One arrives</button><button type="button" data-by="40">Forty arrive</button><button type="button" data-by="-1">Read one</button><button type="button" data-by="0">Read all</button></div>
+  <div class="dock" role="group" aria-label="Places with a count">
+    <button type="button" data-k="post"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM4 7l8 6 8-6"/></svg></button>
+    <button type="button" data-k="basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1.5 9h-13ZM8.500 10l3-6M15.500 10l-3-6"/></svg></button>
+    <button type="button" data-k="queue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.500 19c.5-3.5 2.6-5 5.5-5s5 1.5 5.5 5M16 6a3 3 0 0 1 0 5.500M17.500 14.500c1.8.6 2.8 2.1 3 4.5"/></svg></button>
+  </div>
+</div></section>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-bit-count')) {
+  const at = { post: 3, basket: 1, queue: 128 }, NAME = { post: 'Post', basket: 'Basket', queue: 'Waiting' }, say = r.querySelector('.big p'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const cap = (n) => n > 99 ? '99+' : String(n);
+  // The old figure goes the way the count is going, and the new one follows it.
+  const roll = (el, text, up) => {
+    const old = el.lastElementChild; if (old?.textContent === text) return false;
+    const now = document.createElement('span'); now.textContent = text; el.append(now);
+    if (!old) return false; if (calm.matches) { old.remove(); return true; }
+    const d = up ? 100 : -100, o = { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' }; [...el.children].slice(0, -1).forEach((x) => { x.animate([{ translate: '0 0', opacity: 1 }, { translate: `0 ${-d}%`, opacity: 0 }], { ...o, fill: 'forwards' }); setTimeout(() => x.remove(), o.duration); }); now.animate([{ translate: `0 ${d}%`, opacity: 0 }, { translate: '0 0', opacity: 1 }], o); return true;
+  };
+  const badges = {};
+  for (const b of r.querySelectorAll('[data-k]')) { b.insertAdjacentHTML('beforeend', '<span class="badge" aria-hidden="true"><span class="n"></span></span>'); badges[b.dataset.k] = b.lastChild; }
+  const paint = (k, up, loud) => {
+    const n = at[k], badge = badges[k]; badge.classList.toggle('none', !n); badge.parentElement.ariaLabel = `${NAME[k]}, ${n || 'nothing'} new`;
+    if (n && roll(badge.firstChild, cap(n), up) && !calm.matches) badge.animate([{ scale: 1 }, { scale: 1.28 }, { scale: 1 }], { duration: 360, easing: 'ease-out' });
+    if (k === 'post') { roll(r.querySelector('.big .n'), cap(n), up); const words = n ? `${n === 1 ? 'letter' : 'letters'} waiting` : 'Nothing waiting'; say.textContent = words; say.ariaLabel = n ? `${n} ${words}` : words; if (loud) say.textContent = n > 99 ? `${words}: ${n} to be exact` : words; }
+  };
+  r.querySelector('.ctl').onclick = (e) => { const b = e.target.closest('[data-by]'); if (!b) return; const by = +b.dataset.by, was = at.post; at.post = by ? Math.max(0, was + by) : 0; paint('post', at.post > was, true); };
+  r.querySelector('.dock').onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k, was = at[k]; at[k] = k === 'post' ? 0 : was + 1; paint(k, at[k] > was, true); };
+  for (const k in at) paint(k, true);
+}
+</script>

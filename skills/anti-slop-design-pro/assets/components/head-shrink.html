@@ -1,0 +1,68 @@
+<!--
+id: head-shrink
+title: Picture header that folds into a bar
+use: a record, a show, a place: a page with one picture and a long list, where the title and the one action must stay in reach
+not: a page shorter than about two screens; there is nothing to fold for
+motion: driven by the scroll, pixel for pixel: the picture draws together into a small round one, the title runs down to its side, and what is left is glass in the picture's own colours
+keys: Tab to the way back, Play and each song; Enter plays, the arrows scroll the list
+picture: your own; it must still be known when it is as small as a coin
+-->
+<style>
+.c-head-shrink{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .17 .022 42);color:#fff;font-family:var(--font-body)}
+.c-head-shrink .run{--h:clamp(24rem,44cqi,28rem);--p:0;--q:0;--pad:clamp(18px,4.6cqi,52px);height:100%;overflow:auto;scrollbar-width:none}
+.c-head-shrink .run:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:var(--r-l);corner-shape:var(--corner)}
+/* --p is how far the header is folded, 0 to 1; --q is the last half of the way, when the picture draws together */
+.c-head-shrink .top{position:sticky;top:0;z-index:2;height:0}
+.c-head-shrink .top::before{content:"";position:absolute;inset:0 0 auto;height:104px;pointer-events:none;background:linear-gradient(oklch(from var(--accent) .17 .022 42) 50%,#0000);opacity:var(--q)}
+.c-head-shrink .pane{position:absolute;left:calc(var(--p)*10px);right:calc(var(--p)*10px);top:calc(var(--p)*10px);height:calc(var(--h) + (68px - var(--h))*var(--p));border-radius:calc(var(--p)*min(var(--radius-control),34px));overflow:hidden;box-shadow:0 14px 34px -10px rgb(0 0 0/calc(var(--p)*.6))}
+.c-head-shrink .pane::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--glass-edge);opacity:var(--q);pointer-events:none}
+.c-head-shrink .haze{position:absolute;inset:-40px;background:#000;opacity:calc(1 - var(--q)*.26)}
+.c-head-shrink .haze img{width:100%;height:100%;object-fit:cover;filter:blur(26px) saturate(1.5) brightness(.5)}
+.c-head-shrink .pane{-webkit-backdrop-filter:blur(calc(var(--q)*20px));backdrop-filter:blur(calc(var(--q)*20px))}
+.c-head-shrink .coin{position:absolute;left:calc(var(--q)*10px);top:calc(var(--q)*10px);width:calc(100% + (48px - 100%)*var(--q));height:calc(100% - var(--q)*20px);--m:linear-gradient(90deg,#000 calc(100% - var(--q)*(1 - var(--q))*300%),#0000);-webkit-mask:var(--m);mask:var(--m);border-radius:calc(var(--q)*min(24px,var(--radius-control)*24));overflow:hidden}
+.c-head-shrink .coin img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.c-head-shrink .coin::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.52),rgb(0 0 0/.14) 30%,rgb(0 0 0/.34) 46%,rgb(0 0 0/.74));opacity:calc(1 - var(--q))}
+.c-head-shrink h2{--f:clamp(2.6rem,11.6cqi,7.6rem);position:absolute;left:calc(var(--pad) + (72px - var(--pad))*var(--q));bottom:calc((var(--pad) + 88px)*(1 - var(--p)) + 24px*var(--p));margin:0;font:var(--display-weight) calc(var(--f) + (1.25rem - var(--f))*var(--p))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);white-space:nowrap}
+.c-head-shrink .sub{position:absolute;left:calc(var(--pad) + 2px);bottom:calc(var(--pad) + 38px);translate:0 50%;margin:0;white-space:pre-line;max-width:min(15rem,100% - var(--pad)*2 - 96px);font-weight:500;font-size:1.125rem;line-height:1.4;text-wrap:balance;opacity:calc(1 - var(--p)*3.4)}
+.c-head-shrink button,.c-head-shrink .back{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-head-shrink :is(button,.back):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-head-shrink .back{position:absolute;left:calc(var(--pad) - 14px);top:12px;display:flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 8px;font-weight:600;opacity:calc(1 - var(--p)*3.4);border-radius:12px}
+.c-head-shrink .folded .back{visibility:hidden}
+.c-head-shrink svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-head-shrink .play{--s:calc(76px - var(--p)*28px);position:absolute;right:calc(var(--pad) + (10px - var(--pad))*var(--p));bottom:calc(var(--pad) + (10px - var(--pad))*var(--p));display:grid;place-items:center;width:var(--s);height:var(--s);border-radius:min(var(--radius-control),99px);color:#000;background:linear-gradient(#fff,rgb(255 255 255/.84));box-shadow:inset 0 1px 0 #fff,0 10px 24px -8px rgb(0 0 0/.6);transition:scale .4s var(--spring)}
+.c-head-shrink .play:active{scale:.92}.c-head-shrink .play svg{grid-area:1/1;width:36%;height:36%;fill:currentColor;transition:opacity .16s,scale .35s var(--spring)}
+.c-head-shrink .play[aria-pressed=false] .hold,.c-head-shrink .play[aria-pressed=true] .go{opacity:0;scale:.4}
+.c-head-shrink ol{list-style:none;margin:0;padding:calc(var(--h) + 14px) calc(var(--pad) - 14px) 60px}
+.c-head-shrink li button{display:grid;grid-template-columns:2rem 1fr auto;align-items:center;width:100%;height:60px;padding:0 14px;border-radius:var(--r-s);corner-shape:var(--corner);font-weight:500;font-size:1.0625rem;font-variant-numeric:tabular-nums}
+.c-head-shrink li i{font-style:normal;color:rgb(255 255 255/.62)}.c-head-shrink li button>:last-child{color:rgb(255 255 255/.62)}
+.c-head-shrink li [aria-current]{background:rgb(255 255 255/.1)}.c-head-shrink li [aria-current] i{color:#fff}
+@media (hover:hover){.c-head-shrink li button:hover{background:rgb(255 255 255/.07)}}
+@media (prefers-reduced-motion:reduce){.c-head-shrink :is(.play,.play svg){transition:none}}
+</style>
+<section class="c-head-shrink" aria-label="Long Dry Summer">
+  <div class="run" tabindex="0" role="region" aria-label="The record">
+    <header class="top"><div class="pane">
+      <div class="haze"><img src="pictures/place-2.webp" alt=""></div><div class="coin"><img src="pictures/place-2.webp" alt="Sand dunes with deep black shadows and one small walker"></div>
+      <a class="back" href="#head-shrink-all" id="head-shrink-all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>Records</a>
+      <h2>Long Dry Summer</h2><p class="sub"></p>
+      <button class="play" type="button" aria-pressed="false" aria-label="Play"><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 19.5 12 7 19.5z"/></svg><svg class="hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h2.4v14H7zM14.6 5H17v14h-2.4z"/></svg></button>
+    </div></header>
+    <ol></ol>
+  </div>
+</section>
+<script type="module" async>
+const SONGS = [['Salt on the Sill', 214], ['Nobody Mows in August', 187], ['The Well Is a Mirror', 246], ['Radio at the Pump', 158], ['Shade Costs Extra', 203], ['One Cloud', 312], ['Long Dry Summer', 268], ['Lizard Hours', 175], ['Sheets on the Line', 221], ['Then the Smell of Rain', 339]];
+const clock = (n) => `${n / 60 | 0}:${String(n % 60).padStart(2, '0')}`;
+for (const s of document.querySelectorAll('.c-head-shrink')) {
+  const run = s.querySelector('.run'), top = s.querySelector('.top'), list = s.querySelector('ol'), play = s.querySelector('.play'); let at = -1, t = 0, on = false;
+  s.querySelector('.sub').textContent = `The Dry Docks\n${SONGS.length} songs, ${Math.round(SONGS.reduce((n, x) => n + x[1], 0) / 60)} minutes`;
+  list.innerHTML = SONGS.map(([n, l], i) => `<li><button type="button"><i>${i + 1}</i><span>${n}</span><span>${clock(l)}</span></button></li>`).join(''); const rows = [...list.querySelectorAll('button')];
+  const show = () => { play.setAttribute('aria-pressed', on); play.ariaLabel = on ? 'Pause' : 'Play'; rows.forEach((r, i) => { i === at ? r.setAttribute('aria-current', 'true') : r.removeAttribute('aria-current'); r.lastElementChild.textContent = i === at ? `${clock(t)} of ${clock(SONGS[i][1])}` : clock(SONGS[i][1]); }); };
+  const pick = (i) => { if (i === at) on = !on; else { at = i; t = 0; on = true; } show(); };
+  rows.forEach((r, i) => { r.onclick = () => pick(i); }); play.onclick = () => pick(Math.max(0, at));
+  setInterval(() => { if (!on || !s.isConnected) return; if (++t >= SONGS[at][1]) { at = (at + 1) % SONGS.length; t = 0; } show(); }, 1000);
+  const draw = () => { const H = parseFloat(getComputedStyle(list).paddingTop) - 14, p = Math.min(1, Math.max(0, run.scrollTop / (H - 78))), x = Math.max(0, (p - .42) / .58); run.style.setProperty('--p', p); run.style.setProperty('--q', x * x * (3 - 2 * x)); top.classList.toggle('folded', p > .3); };
+  run.addEventListener('scroll', draw, { passive: true }); new ResizeObserver(draw).observe(run); draw();
+  s.querySelector('.back').onclick = (e) => { e.preventDefault(); };
+}
+</script>

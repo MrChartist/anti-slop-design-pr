@@ -1,0 +1,58 @@
+<!--
+id: chat-memory
+title: What it knows about you, as one sentence you can change
+use: the page where people see what an assistant has kept about them, and put it right
+not: a settings page with forty entries; group those and search them
+motion: a note sinks in when pressed and its card opens under it; forgotten, the words close up over the gap in 450ms
+keys: Tab goes from note to note, Enter opens one; Escape closes it; Enter in the box corrects it
+-->
+<style>
+.c-chat-memory{--g:oklch(from var(--accent) .915 .036 62);--i:oklch(from var(--accent) .27 .045 45);--u:oklch(from var(--g) calc(l + .05) c h);--d:oklch(from var(--g) .7 .06 50);--h:oklch(from var(--accent) .5 .17 38);container-type:inline-size;font-family:var(--font-body);color:var(--i)}
+.c-chat-memory .k{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:26px;min-height:45rem;box-sizing:border-box;padding:clamp(26px,5cqi,60px) clamp(18px,5cqi,60px) clamp(18px,3.4cqi,38px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(70% 60% at 20% 0,oklch(from var(--g) calc(l + .05) c h),#0000),var(--g)}
+.c-chat-memory .p{align-self:center;margin:0;font:var(--display-weight) clamp(2rem,5.8cqi,3.95rem)/1.44 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch)}
+.c-chat-memory .c{display:inline-block;max-width:100%;margin-right:.26em}.c-chat-memory .c.off{opacity:.62}
+.c-chat-memory .n{all:unset;box-sizing:border-box;max-width:100%;line-height:1.14;padding:.02em .2em .08em;margin:0 0 0 .04em;cursor:pointer;color:var(--h);overflow-wrap:anywhere;border-radius:.42em;corner-shape:var(--corner);background:linear-gradient(160deg,var(--u),var(--g));box-shadow:inset 0 1.5px 1px rgb(255 255 255/.9),-4px -4px 12px rgb(255 255 255/.7),7px 9px 18px oklch(from var(--d) l c h/.5),1px 2px 3px oklch(from var(--d) l c h/.4);-webkit-tap-highlight-color:transparent;transition:box-shadow .3s}
+/* A finger gets 44 px even where the word is drawn lower than that. */
+.c-chat-memory .n{position:relative}.c-chat-memory .n::after{content:"";position:absolute;inset:50% 0 auto;height:max(100%,44px);translate:0 -50%}
+.c-chat-memory .n[aria-expanded=true]{background:linear-gradient(160deg,oklch(from var(--g) calc(l - .03) c h),var(--g));box-shadow:inset 4px 5px 10px oklch(from var(--d) l c h/.6),inset -3px -3px 8px rgb(255 255 255/.85)}
+.c-chat-memory .off .n{color:inherit;background:none;box-shadow:inset 0 0 0 2px oklch(from var(--i) l c h/.4)}
+.c-chat-memory .cd{position:absolute;z-index:3;box-sizing:border-box;width:min(25rem,calc(100% - 24px));padding:20px;border-radius:min(var(--r-m),34px);corner-shape:var(--corner);background:linear-gradient(rgb(255 255 255/.86),rgb(255 255 255/.7));box-shadow:inset 0 0 0 1px rgb(255 255 255/.8),inset 0 1.5px 0 #fff,0 40px 60px -26px oklch(from var(--i) l c h/.55),0 4px 12px oklch(from var(--i) l c h/.12);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5)}
+.c-chat-memory .cd p{margin:0 0 14px;padding:0 4px;font-weight:500;font-size:var(--text-2);line-height:1.4}
+.c-chat-memory .cd form{display:flex;gap:8px}
+.c-chat-memory .cd input{all:unset;box-sizing:border-box;flex:1;min-width:0;height:54px;padding:0 18px;font-weight:600;font-size:1.125rem;border-radius:18px;background:oklch(from var(--g) l c h/.8);box-shadow:inset 2px 3px 6px oklch(from var(--d) l c h/.5)}
+.c-chat-memory .b{all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:54px;padding:0 20px;cursor:pointer;white-space:nowrap;font-weight:600;font-size:var(--text-2);border-radius:18px;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring)}.c-chat-memory .b:active{scale:.96}
+.c-chat-memory .ok{color:#fff;background:var(--i)}.c-chat-memory .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.c-chat-memory .two .b{background:rgb(255 255 255/.7);box-shadow:inset 0 0 0 1px oklch(from var(--i) l c h/.12)}
+.c-chat-memory .ft{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;min-height:56px;font-weight:600;font-size:var(--text-2)}.c-chat-memory .ft p{margin:0;line-height:1.4;text-wrap:balance}
+.c-chat-memory .ft .b{border-radius:min(var(--radius-control),99px);background:linear-gradient(160deg,var(--u),var(--g));box-shadow:inset 0 1.5px 1px rgb(255 255 255/.9),-5px -5px 12px rgb(255 255 255/.7),6px 8px 16px oklch(from var(--d) l c h/.5)}.c-chat-memory .ft div{display:flex;gap:12px}
+.c-chat-memory :is(.n,.b,input):focus-visible{outline:3px solid var(--i);outline-offset:3px}.c-chat-memory .k [hidden]{display:none!important}
+@container (max-width:39.99rem){.c-chat-memory .p{font-size:clamp(2rem,10.4cqi,3rem);line-height:1.42}.c-chat-memory .k{min-height:47rem}.c-chat-memory .cd{left:12px!important}.c-chat-memory .ft{flex-direction:column;align-items:stretch}.c-chat-memory .ft p{text-align:center}.c-chat-memory .ft .b{flex:1}}
+@media (forced-colors:active){.c-chat-memory :is(.n,.cd,.b){border:2px solid}}
+@media (prefers-reduced-motion:reduce){.c-chat-memory :is(.n,.b){transition:none}}
+.c-chat-memory .ft{flex-wrap:wrap}.c-chat-memory .ft :is(p,div){min-width:0}.c-chat-memory .ft div{flex-wrap:wrap}.c-chat-memory .ft .b{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere;text-align:center}
+</style>
+<section class="c-chat-memory" aria-label="What it remembers about you, a sample"><div class="k">
+  <p class="p"></p>
+  <div class="cd" role="dialog" aria-label="A note" hidden><p></p><form><input aria-label="Correct it" autocomplete="off" maxlength="24"><button class="b ok" type="submit">Correct</button></form><div class="two"><button class="b ps" type="button"></button><button class="b fg" type="button">Forget</button></div></div>
+  <div class="ft"><p role="status"></p><div><button class="b un" type="button" hidden>Take it back</button><button class="b al" type="button" aria-pressed="false"></button></div></div>
+</div></section>
+<script type="module" async>
+/* A sample person. Every note stands in its own short sentence, so any of them can go and the rest still reads. */
+const KNOWN = [['You live in', 'Trieste', '.', 'You said so on 12 March, when you asked about ferries.'], ['You cook for', 'four', '.', 'It guessed this from three shopping lists in May.'], ['You never eat', 'walnuts', '.', 'You said so on 2 June: “Please, no walnuts, ever.”'], ['You are learning', 'Portuguese', '.', 'You said so on 19 August.'], ['On Sundays you write to', 'Mira', '.', 'It guessed this from five letters since spring.'], ['You like answers', 'short', '.', 'You said so on 1 September, rather firmly.']];
+for (const s of document.querySelectorAll('.c-chat-memory')) {
+  const $ = (q) => s.querySelector(q), k = $('.k'), p = $('.p'), cd = $('.cd'), box = $('input'), note = $('.ft p'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let list = KNOWN.map((x) => ({ a: x[0], v: x[1], z: x[2], w: x[3], off: false, all: false })), open = null, gone = null, still = false;
+  for (const m of list) { m.e = document.createElement('span'); m.e.className = 'c'; m.b = document.createElement('button'); m.b.className = 'n'; m.b.type = 'button'; m.b.ariaExpanded = 'false'; m.e.append(`${m.a} `, m.b, m.z); m.b.onclick = () => (open === m ? close(true) : show(m)); }
+  const tell = (t) => { note.textContent = t || (still ? 'It uses none of this until you say so' : `${list.length} things, all from talks with you. A sample`); };
+  /* Whatever is still there glides to its new place. */
+  const draw = (move) => { const was = new Map(list.map((m) => [m, m.e.isConnected && m.e.getBoundingClientRect()])); p.replaceChildren(...list.flatMap((m) => [m.e, ' '])); if (!list.length) p.textContent = 'It knows nothing about you.'; for (const m of list) { m.b.textContent = m.v; m.e.classList.toggle('off', m.off || still); m.b.setAttribute('aria-label', `${m.v}${m.off || still ? ', paused' : ''}`); const r = was.get(m), n = m.e.getBoundingClientRect(); if (!move || calm.matches) continue; if (!r) m.e.animate([{ opacity: 0, scale: .6 }, { opacity: 1, scale: 1 }], { duration: 450, easing: 'cubic-bezier(.3,1.4,.5,1)' }); else if (r.left !== n.left || r.top !== n.top) m.e.animate([{ transform: `translate(${r.left - n.left}px,${r.top - n.top}px)` }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.3,1,.4,1)' }); } $('.al').textContent = still ? 'Use it again' : 'Pause all of it'; $('.al').ariaPressed = String(still); $('.al').hidden = !list.length; };
+  const place = () => { if (!open) return; const r = open.b.getBoundingClientRect(), o = k.getBoundingClientRect(), h = cd.offsetHeight, w = cd.offsetWidth, under = r.bottom - o.top + 14; cd.style.left = `${Math.max(12, Math.min(o.width - w - 12, r.left - o.left + r.width / 2 - w / 2))}px`; cd.style.top = `${under + h < o.height - 8 ? under : Math.max(8, r.top - o.top - h - 14)}px`; };
+  const show = (m) => { open?.b.setAttribute('aria-expanded', 'false'); open = m; m.b.ariaExpanded = 'true'; cd.hidden = false; cd.children[0].textContent = m.w; box.value = m.v; $('.ps').textContent = m.off ? 'Use it again' : 'Pause it'; place(); if (!calm.matches) cd.animate([{ opacity: 0, scale: .86, translate: '0 -12px', transformOrigin: '50% 0' }, { opacity: 1, scale: 1, translate: '0 0', transformOrigin: '50% 0' }], { duration: 340, easing: 'cubic-bezier(.3,1.35,.5,1)' }); box.focus({ preventScroll: true }); if (matchMedia('(pointer:fine)').matches) box.select(); };
+  const close = (back) => { if (!open) return; const m = open; open = null; m.b.ariaExpanded = 'false'; cd.hidden = true; if (back) m.b.focus({ preventScroll: true }); };
+  const undo = (m, i) => { gone = m ? [m, i] : null; $('.un').hidden = !m; };
+  $('form').onsubmit = (e) => { e.preventDefault(); const t = box.value.trim(), m = open; if (!t) return; if (t !== m.v) { m.v = t; m.w = 'You corrected this just now.'; } close(true); undo(); draw(true); tell(`Now it is ${t}`); };
+  $('.ps').onclick = () => { const m = open; m.off = !m.off; close(true); draw(true); tell(m.off ? `Kept, but not used: ${m.v}` : `In use again: ${m.v}`); };
+  $('.fg').onclick = () => { const m = open, i = list.indexOf(m); close(); list.splice(i, 1); undo(m, i); draw(true); tell(`Forgotten: ${m.v}`); $('.un').focus({ preventScroll: true }); };
+  $('.un').onclick = () => { const [m, i] = gone; list.splice(i, 0, m); undo(); draw(true); tell(`It knows ${m.v} again`); m.b.focus({ preventScroll: true }); };
+  $('.al').onclick = () => { close(); still = !still; draw(true); tell(); };
+  k.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { e.preventDefault(); close(true); } }); document.addEventListener('pointerdown', (e) => { if (open && !cd.contains(e.target) && !e.target.closest?.('.n')) close(); }); new ResizeObserver(place).observe(k); draw(); tell();
+}
+</script>

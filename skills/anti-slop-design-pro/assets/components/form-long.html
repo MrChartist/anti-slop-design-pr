@@ -1,0 +1,80 @@
+<!--
+id: form-long
+title: A long answer that grows with what is written
+use: a note, a message, a description: anything longer than a line
+not: a name or a number; or an editor that needs headings and lists
+motion: the box grows with the lines; the ring of room left appears only for the last 80 characters
+keys: Tab to the box, Ctrl or Cmd Enter sends, the starters are buttons
+picture: place-5.webp, the whole ground, with the form on frosted glass over it
+-->
+<style>
+.c-form-long{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
+.c-form-long *{box-sizing:border-box}
+.c-form-long [hidden]{display:none!important}
+.c-form-long :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-form-long svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-form-long button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-form-long .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-form-long .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-form-long .l{display:block;margin:0 0 8px;font-weight:600}
+.c-form-long .well{display:flex;align-items:center;gap:10px;min-width:0;min-height:56px;padding:0 16px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);transition:box-shadow var(--t-small),background-color var(--t-small)}
+.c-form-long .well:has(input:focus-visible,textarea:focus-visible,select:focus-visible){outline:3px solid var(--ink);outline-offset:2px;background:var(--plate)}
+.c-form-long .well :is(input,textarea,select){flex:1;min-width:0;width:100%;min-height:52px;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:500;font-size:max(16px,1.0625rem);outline:0!important}
+.c-form-long .well ::placeholder{color:var(--muted);opacity:1;font-weight:400}
+.c-form-long .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 1.6em;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-form-long .go:active{scale:.97;box-shadow:var(--dim-down);transition-duration:var(--t-press)}
+.c-form-long .soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 1.1em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-form-long .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
+@media (hover:hover){.c-form-long .soft:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-form-long .card{width:min(100%,32rem);padding:8px;gap:0}
+.c-form-long figcaption{position:absolute;left:10px;bottom:10px;right:10px;width:fit-content;padding:12px 18px 14px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:500}
+.c-form-long h2{margin:0;font:var(--display-weight) clamp(1.45rem,5.6cqi,1.9rem)/1.06 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-form-long .in{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:20px clamp(8px,3cqi,20px) 12px}
+.c-form-long .l{margin:0}
+.c-form-long .well{display:block;padding:14px 18px;border-radius:var(--r-m)}
+.c-form-long .well textarea{display:block;width:100%;min-height:7.5rem;line-height:1.55;resize:none;overflow:hidden;field-sizing:content}
+.c-form-long .starts{display:flex;flex-wrap:wrap;gap:8px}
+.c-form-long .starts .soft{font-weight:500}
+.c-form-long .foot{display:flex;align-items:center;gap:14px;min-height:56px}
+.c-form-long .left{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted)}
+.c-form-long .left i{width:28px;height:28px;border-radius:50%;background:conic-gradient(currentColor calc(var(--f)*1turn),var(--line) 0);mask:radial-gradient(#0000 56%,#000 58%)}
+.c-form-long .left.over{color:var(--wrong)}
+.c-form-long .go{margin-left:auto}
+.c-form-long .go[aria-disabled=true]{background:var(--well);color:var(--muted);box-shadow:var(--well-edge)}
+.c-form-long{isolation:isolate;background:none}
+.c-form-long>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:70% 50%}
+.c-form-long .card{--muted:color-mix(in oklab,var(--ink) 90%,#0000);background:linear-gradient(color-mix(in oklab,var(--surface) 35%,#0000) 0 0),var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-form-long .card{justify-self:start;margin-inline:clamp(0px,3cqi,36px)}}
+.c-form-long .hd{padding:16px clamp(8px,3cqi,20px) 0}.c-form-long .hd p{margin:4px 0 0;color:var(--muted);font-weight:500}
+@media (prefers-reduced-motion:reduce){.c-form-long *,.c-form-long *::before,.c-form-long *::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-form-long :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
+</style>
+<form class="c-form-long" data-most="400" novalidate><img class="bg" src="pictures/place-5.webp" alt="A wooden boathouse on a green lake under mountains">
+  <div class="card">
+    <div class="hd"><h2>Before you arrive</h2><p>The boathouse, two nights from Friday</p></div>
+    <div class="in">
+      <label class="l" for="form-long-t">A note for the host</label>
+      <div class="well"><textarea id="form-long-t" rows="4" placeholder="When you expect to get there, who is coming, anything to have ready"></textarea></div>
+      <div class="starts" role="group" aria-label="Add a line"><button type="button" class="soft" data-add="We will get there after dark, about nine.">Arriving late</button><button type="button" class="soft" data-add="We are bringing a dog. He is old and quiet.">Bringing a dog</button><button type="button" class="soft" data-add="Is there wood for the stove, or should we bring some?">The stove</button></div>
+      <div class="foot"><span class="left" hidden><i aria-hidden="true"></i><span></span></span><button class="go" aria-disabled="true">Send the note</button></div>
+      <p class="vh" role="status"></p>
+    </div>
+  </div>
+</form>
+<script type="module" async>
+for (const f of document.querySelectorAll('.c-form-long')) {
+  const t = f.querySelector('textarea'), go = f.querySelector('.go'), left = f.querySelector('.left'), num = left.querySelector('span'), live = f.querySelector('[role=status]'), MOST = +f.dataset.most; let was = '';
+  const fit = () => { if (CSS.supports('field-sizing', 'content')) return; t.style.height = 'auto'; t.style.height = `${t.scrollHeight}px`; };
+  const show = () => {
+    const n = MOST - t.value.length; fit(); left.hidden = n > 80; left.classList.toggle('over', n < 0); left.style.setProperty('--f', Math.min(1, Math.max(0, 1 - n / 80)));
+    num.textContent = n < 0 ? `${-n} too many` : `${n} left`; go.setAttribute('aria-disabled', !t.value.trim() || n < 0); go.textContent = 'Send the note';
+    // Said at a few marks only, not at every letter.
+    const mark = n < 0 ? 'Too long to send' : n <= 20 ? '20 characters left or fewer' : n <= 80 ? '80 characters left or fewer' : ''; if (mark !== was) live.textContent = was = mark;
+  };
+  t.addEventListener('input', show);
+  t.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); f.requestSubmit(); } });
+  f.querySelector('.starts').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; t.value += `${t.value && !/\s$/.test(t.value) ? ' ' : ''}${b.dataset.add}`; show(); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); };
+  f.addEventListener('submit', (e) => { e.preventDefault(); if (go.ariaDisabled === 'true') return t.focus(); /* send t.value here */ go.textContent = 'Note sent'; go.setAttribute('aria-disabled', 'true'); live.textContent = 'Note sent to the host'; });
+  show();
+}
+</script>

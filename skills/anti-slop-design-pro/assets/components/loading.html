@@ -1,0 +1,63 @@
+<!--
+id: loading
+title: Waiting, empty, broken, there
+use: anything that arrives later
+not: under a fifth of a second; show nothing
+motion: a slow pulse on shapes that match what is coming, one row after the next; content replaces it without a jump
+keys: the region says when it is busy; retry is a button
+-->
+<style>
+.c-load{container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-load .in{display:grid;gap:clamp(20px,4cqi,56px);align-items:center;padding:clamp(20px,5cqi,56px) clamp(14px,4.4cqi,52px);border-radius:var(--r-l);corner-shape:var(--corner);position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#000}
+.c-load .in>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.c-load .in::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(96deg,rgb(16 20 28/.74),rgb(16 20 28/.42) 55%,rgb(16 20 28/.3))}
+@container (min-width:46rem){.c-load .in{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}}
+.c-load h2{margin:0;font:var(--display-weight) clamp(4rem,13cqi,7.5rem)/.9 var(--font-display);letter-spacing:-.045em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-load .of{margin:12px 0 26px;font-weight:500;color:#fff;max-width:26ch}
+.c-load [role=region]{min-height:15.75rem;padding:clamp(6px,1.4cqi,12px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-load ul{list-style:none;margin:0;padding:0}
+.c-load li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;height:5rem;padding:0 clamp(8px,2cqi,16px)}
+.c-load li+li{border-top:1px solid color-mix(in oklab,var(--ink) 8%,#0000)}
+.c-load .who{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);font:600 1.15rem var(--font-display)}
+.c-load li b{display:block;font-weight:600;letter-spacing:-.01em}.c-load li small{display:block;font-size:.875rem;color:var(--muted);font-weight:500}
+.c-load .tag{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:.875rem;font-weight:600}.c-load .tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--good)}.c-load .tag.no::before{background:var(--wrong)}
+.c-load li i{display:block;height:11px;border-radius:9px;background:var(--well);box-shadow:var(--well-edge);animation:c-load-wait 1.1s ease-in-out infinite alternate;animation-delay:calc(var(--n)*.16s)}
+.c-load li i.sq{width:48px;height:48px;border-radius:var(--r-s);corner-shape:var(--corner)}.c-load li span>i+i{margin-top:10px;width:34%;height:9px}
+@keyframes c-load-wait{to{opacity:.4}}
+.c-load .msg{display:grid;gap:14px;align-content:center;justify-items:start;min-height:15rem;padding:clamp(12px,3cqi,30px)}
+.c-load .msg p{margin:0;max-width:30ch;color:var(--muted);font-weight:500}.c-load .msg b{display:block;margin-bottom:6px;font:var(--display-weight) 1.6rem/1.1 var(--font-display);letter-spacing:var(--display-tracking);color:var(--ink)}
+.c-load button{min-height:44px;padding:0 1.15em;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);font:600 .9375rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring),box-shadow .18s}
+.c-load button:active{scale:.96;box-shadow:var(--soft-down)}
+@media (hover:hover){.c-load button:hover{box-shadow:var(--soft-over)}}
+.c-load .msg button{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);padding:0 1.6em;min-height:48px}
+.c-load .try{display:flex;flex-wrap:wrap;gap:10px}.c-load .try button{background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-load .try button:focus-visible{outline-color:#fff}
+.c-load button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (forced-colors:active){.c-load li i,.c-load button{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-load li i{animation:none}.c-load button{transition:none}}
+@container (min-width:46rem){.c-load .in{min-height:clamp(41rem,66.7cqi,74rem)}}.c-load h2{font-size:clamp(5rem,14cqi,13rem);letter-spacing:-.06em}.c-load .of{font-size:clamp(1.125rem,1.6cqi,1.5rem);line-height:1.4;text-wrap:balance}
+.c-load li{height:clamp(5.4rem,9.4cqi,8rem);grid-template-columns:clamp(52px,5.4cqi,72px) minmax(0,1fr) auto}.c-load li+li{border:0}.c-load :is(.who,li i.sq){width:clamp(52px,5.4cqi,72px);height:clamp(52px,5.4cqi,72px)}.c-load .who{font-size:1.5rem}
+.c-load li b{font-size:clamp(1.0625rem,1.5cqi,1.35rem);line-height:1.25}.c-load :is(li small,.tag){font-size:1rem}.c-load .try button{min-height:50px;font-size:1rem}.c-load [role=region]{min-height:clamp(17.4rem,31cqi,26rem)}
+</style>
+<div class="c-load"><div class="in"><img src="pictures/place-27.webp" alt="">
+  <div><h2>16:00</h2><p class="of">The Alder Street truck. What goes on it, as the warehouse has it now.</p>
+    <div class="try" role="group" aria-label="Try each state"><button type="button" data-t="ok">Load</button><button type="button" data-t="none">Load nothing</button><button type="button" data-t="bad">Fail</button></div></div>
+  <div role="region" aria-label="Orders for the 16:00 truck" aria-live="polite"></div>
+</div></div>
+<script type="module" async>
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const rows = (l) => `<ul>${l.map(([n, who, what, state, ok]) => `<li><span class="who" aria-hidden="true">${who[0]}</span><span><b>${n} ${who}</b><small>${what}</small></span><span class="tag${ok ? '' : ' no'}">${state}</span></li>`).join('')}</ul>`;
+const bones = `<ul aria-hidden="true">${[58, 44, 66].map((w, n) => `<li style="--n:${n}"><i class="sq"></i><span><i style="width:${w}%"></i><i></i></span><i style="width:56px"></i></li>`).join('')}</ul>`;
+for (const root of document.querySelectorAll('.c-load')) {
+  const out = root.querySelector('[role=region]'); let last = 0;
+  const get = async (how) => { await wait(1100); if (how === 'bad') throw new Error('offline'); return how === 'none' ? [] : [['8841', 'Hallam', 'Two crates of jars', '3 short'], ['8852', 'Okafor', 'Flour, 25 kg', 'Not picked'], ['8860', 'Lindqvist', 'Seed trays and soil', 'Ready', 1]]; }; // your request
+  const load = async (how = 'ok') => {
+    const me = ++last, asked = get(how); asked.catch(() => {}); out.ariaBusy = 'true'; let shown = 0;
+    // Quick answers never flash a skeleton; once one is shown it stays long enough to be read as one.
+    const quick = await Promise.race([asked.then(() => true, () => true), wait(200)]); if (me !== last) return;
+    if (!quick) { shown = performance.now(); out.innerHTML = bones; }
+    let list, failed; try { list = await asked; } catch { failed = true; } if (shown) await wait(Math.max(0, 400 - (performance.now() - shown))); if (me !== last) return; out.ariaBusy = 'false';
+    // A failure must never look like an empty list.
+    out.innerHTML = failed ? '<div class="msg"><p><b>The orders did not load.</b>Nothing you did is lost.</p><button type="button" data-t="ok">Try again</button></div>' : list.length ? rows(list) : '<div class="msg"><p><b>Nothing is left for the 16:00.</b>The next truck is at 18:30.</p></div>';
+  };
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) load(b.dataset.t); }); load();
+}
+</script>

@@ -1,0 +1,102 @@
+<!--
+id: hero-orbit-cards
+title: Six small apps in a ring of photographs
+use: a set of small things sold as one: apps, services, rooms, courses, a home with many parts
+not: more than eight cards, or cards that hold a paragraph; they are read one at a time
+motion: every five seconds the ring turns by one card on a spring; it waits under a hand, follows a finger and settles on the nearest card. The card in front opens and works. A button stops the ring; without motion it turns only when asked
+keys: Tab goes from card to card and brings each to the front, so the next can be reached; Enter opens it, Escape puts it back
+picture: six-1.webp holds the six photographs, three to a row, in the order of the cards
+-->
+<style>
+.c-hero-orbit-cards{container-type:inline-size;position:relative;overflow:clip;color:var(--ink);background:radial-gradient(60cqi 30rem at 50% 52%,var(--surface),#0000),linear-gradient(var(--ground),color-mix(in oklab,var(--ground),var(--ink) 7%));font:500 1.0625rem/1.42 var(--font-body);touch-action:pan-y;-webkit-user-select:none;user-select:none}.c-hero-orbit-cards *{box-sizing:border-box}
+.c-hero-orbit-cards>.all{--w:min(24cqi,22rem);--h:max(calc(var(--w)*1.25),24rem);display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:min(100svh,64rem);gap:clamp(14px,1.8cqi,40px);padding:clamp(10px,1.4cqi,20px) clamp(18px,3.4cqi,48px) clamp(22px,3cqi,48px)}
+.c-hero-orbit-cards header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;width:100%}.c-hero-orbit-cards nav{display:flex;flex-wrap:wrap;gap:0 clamp(18px,2.6cqi,34px)}.c-hero-orbit-cards header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;border-radius:8px}
+.c-hero-orbit-cards h2{max-width:100%;margin:0;font:var(--display-weight) clamp(3.2rem,min(9.4cqi,14svh),9.5rem)/.94 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-align:center;text-wrap:balance;overflow-wrap:anywhere}
+.c-hero-orbit-cards p{margin:0}.c-hero-orbit-cards [hidden]{display:none!important}.c-hero-orbit-cards button{font:600 1.0625rem/1.2 var(--font-body);cursor:pointer;-webkit-tap-highlight-color:transparent}.c-hero-orbit-cards :focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.c-hero-orbit-cards .ring{position:relative;width:100%;height:var(--h);margin-block:clamp(4px,1cqi,16px)}
+.c-hero-orbit-cards article{position:absolute;left:50%;top:0;width:var(--w);height:100%;margin-left:calc(var(--w)/-2);overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#111;box-shadow:0 1px 2px rgb(0 0 0/.2),0 12px 20px -8px rgb(0 0 0/.22),0 44px 60px -28px rgb(0 0 0/.5);will-change:transform}
+.c-hero-orbit-cards article::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;box-shadow:inset 0 0 0 1px rgb(255 255 255/.16),inset 0 1px 1px rgb(255 255 255/.4);pointer-events:none}
+.c-hero-orbit-cards .pic{position:absolute;left:50%;top:0;height:100%;min-width:100%;aspect-ratio:4/5;translate:-50% 0;background:url(pictures/six-1.webp) var(--x) var(--y)/300% 200%;transition:filter .6s,scale .7s var(--spring)}.c-hero-orbit-cards .off .pic{filter:brightness(.2) saturate(.5)}
+.c-hero-orbit-cards .pic svg{position:absolute;left:17.300%;top:11.700%;width:65.4%;overflow:visible;filter:blur(2px)}
+.c-hero-orbit-cards .get{position:absolute;inset:0;z-index:3;width:100%;border:0;border-radius:inherit;corner-shape:inherit;background:none}.c-hero-orbit-cards .get:focus-visible{outline-color:#fff;outline-offset:-8px;box-shadow:inset 0 0 0 5px #111}.c-hero-orbit-cards .open .get{display:none}
+/* The glass lies on the photograph and grows to hold what the card can do. */
+.c-hero-orbit-cards .in{position:absolute;z-index:2;inset:auto 10px 10px;padding:14px 18px 15px;border-radius:calc(var(--r-l) - 10px);corner-shape:var(--corner);background:rgb(255 255 255/.82);color:#16181b;box-shadow:inset 0 0 0 .5px rgb(255 255 255/.7),inset 0 1px 1px #fff;-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);opacity:var(--o,1)}
+.c-hero-orbit-cards h3{margin:0;font:600 1.3125rem/1.2 var(--font-body);letter-spacing:-.015em;overflow-wrap:anywhere}.c-hero-orbit-cards .in p{color:#3c4046;font-size:1rem;line-height:1.35;margin-top:2px;text-wrap:balance}
+.c-hero-orbit-cards .act{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--ease-out),visibility .5s}.c-hero-orbit-cards .act>div{min-height:0;overflow:hidden;margin-inline:-6px;padding-inline:6px}.c-hero-orbit-cards .open .act{grid-template-rows:1fr;visibility:visible}
+.c-hero-orbit-cards .big{padding-top:10px;font:var(--display-weight) 4.25rem/1 var(--font-display);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.c-hero-orbit-cards .do{display:block;width:100%;min-height:50px;margin:14px 0 6px;padding:8px 14px;border:0;border-radius:min(var(--radius-control),99px);color:#fff;background:linear-gradient(#34373c,#131518);box-shadow:inset 0 1px .5px rgb(255 255 255/.35),0 8px 14px -8px rgb(0 0 0/.6);transition:scale .3s var(--spring)}.c-hero-orbit-cards :is(.do,.go,.hush,.shut):active{scale:.95}.c-hero-orbit-cards .in :focus-visible{outline-color:#16181b;outline-offset:2px}
+.c-hero-orbit-cards label{display:flex;align-items:center;gap:12px;min-height:46px;color:#16181b;font-weight:600;cursor:pointer}.c-hero-orbit-cards label+label{border-top:1px solid rgb(0 0 0/.1)}.c-hero-orbit-cards label:first-child{margin-top:8px}.c-hero-orbit-cards input{appearance:none;flex:none;width:26px;height:26px;margin:0;border-radius:50%;background:rgb(255 255 255/.8);box-shadow:inset 0 0 0 1.5px rgb(0 0 0/.42);cursor:pointer}.c-hero-orbit-cards input:checked{background:radial-gradient(circle,#fff 0 25%,#0000 30%),#16181b;box-shadow:none}.c-hero-orbit-cards input:checked+span{color:#3c4046;text-decoration:line-through}
+.c-hero-orbit-cards .eight{display:flex;gap:5px;padding-top:14px}.c-hero-orbit-cards .eight i{flex:1;height:34px;border-radius:8px;background:rgb(0 0 0/.12);transition:background .35s}.c-hero-orbit-cards .eight i.full{background:linear-gradient(oklch(from var(--accent) .74 .12 235),oklch(from var(--accent) .56 .15 250))}
+.c-hero-orbit-cards .shut{position:absolute;z-index:4;right:10px;top:10px;display:none;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;color:#16181b;background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:inset 0 1px 1px #fff}.c-hero-orbit-cards .shut svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.c-hero-orbit-cards .open .shut{display:grid}
+.c-hero-orbit-cards .foot{display:flex;align-items:center;gap:12px;width:100%}.c-hero-orbit-cards .foot p{max-width:23rem;margin-right:auto;color:var(--muted);text-wrap:balance}
+.c-hero-orbit-cards .go{display:grid;place-items:center;min-height:56px;padding:10px 28px;border-radius:min(var(--radius-control),99px);font-weight:600;line-height:1.2;text-align:center;text-decoration:none;color:var(--shine-ink);background:var(--shine);box-shadow:var(--shine-edge);transition:scale .35s var(--spring)}
+.c-hero-orbit-cards .hush{display:grid;place-items:center;flex:none;width:56px;height:56px;padding:0;border:0;border-radius:50%;color:var(--ink);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring)}.c-hero-orbit-cards .hush svg{width:22px;fill:currentColor}.c-hero-orbit-cards .hush[aria-pressed=true] .a,.c-hero-orbit-cards .hush:not([aria-pressed=true]) .b{display:none}
+.c-hero-orbit-cards .far{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:44rem){.c-hero-orbit-cards>.all{--w:min(62cqi,19rem);--h:max(calc(var(--w)*1.36),23.5rem)}.c-hero-orbit-cards h2{font-size:clamp(3rem,17cqi,6rem)}.c-hero-orbit-cards .foot{flex-wrap:wrap}.c-hero-orbit-cards .foot p{flex:1 0 100%;max-width:none;margin-bottom:6px;text-align:center}.c-hero-orbit-cards .go{flex:1;padding-inline:16px}}
+@media (prefers-reduced-motion:reduce){.c-hero-orbit-cards :is(.go,.do,.hush,.pic,.act,.eight i){transition:none}}
+@media (forced-colors:active){.c-hero-orbit-cards :is(.do,.go,.hush,.shut,input){border:1px solid ButtonText}}
+</style>
+<section class="c-hero-orbit-cards" aria-label="Pocketful"><div class="all">
+  <header><b>Pocketful</b><nav aria-label="Main"><a href="#/six">All six</a><a href="#/price">Price</a></nav></header>
+  <h2>Six small things</h2>
+  <div class="ring">
+  <article data-n="Eggs"><div class="pic" style="--x:0;--y:0"></div><div class="in"><h3>Eggs</h3><p>Soft, from the fridge</p><div class="act"><div><div class="big">6:00</div><button type="button" class="do">Start</button></div></div></div></article>
+  <article data-n="Lamp"><div class="pic" style="--x:50%;--y:0"></div><div class="in"><h3>Bedside lamp</h3><p>On, warm and low</p><div class="act"><div><button type="button" class="do">Turn it off</button></div></div></div></article>
+  <article data-n="Moon"><div class="pic" style="--x:100%;--y:0"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path fill="#000" opacity=".88"/></svg></div><div class="in"><h3>Moon tonight</h3><p></p><div class="act"><div><p></p><p></p></div></div></div></article>
+  <article data-n="Shopping"><div class="pic" style="--x:0;--y:100%"></div><div class="in"><h3>To bring home</h3><p>Three to go</p><div class="act"><div><label><input type="checkbox"><span>Dark bread</span></label><label><input type="checkbox"><span>Four lemons</span></label><label><input type="checkbox"><span>Stamps</span></label></div></div></div></article>
+  <article data-n="Walk"><div class="pic" style="--x:50%;--y:100%"></div><div class="in"><h3>To the jetty</h3><p>Half an hour each way</p><div class="act"><div><button type="button" class="do">I am off</button></div></div></div></article>
+  <article data-n="Water"><div class="pic" style="--x:100%;--y:100%"></div><div class="in"><h3>Water</h3><p>3 of 8 glasses</p><div class="act"><div><div class="eight" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" class="do">Drink one more</button></div></div></div></article>
+  </div>
+  <div class="foot"><p>Six apps that each do one thing. Touch one, it is real enough to try.</p><button type="button" class="hush" aria-pressed="false" aria-label="Stop the ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M8.6 5.4v13.2M15.4 5.4v13.2" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path class="b" d="M8.4 5.9v12.2c0 .8.8 1.3 1.5.9l9.8-6.1c.7-.4.7-1.4 0-1.8L9.900 5c-.7-.4-1.500.1-1.500.9z"/></svg></button><a class="go" href="#/get">Put all six on my phone</a></div>
+  <span role="status" class="far"></span>
+</div></section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-hero-orbit-cards')) {
+  const cards = [...s.querySelectorAll('article')], ring = s.querySelector('.ring'), hush = s.querySelector('.hush'), said = s.querySelector('.far'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, N = cards.length;
+  // a: which card is in front, counted in cards; it runs on past six, so the ring never has to run back.
+  let a = 0, v = 0, to = 0, open = -1, lift = 0, near, still = calm, held, over, dragged, due = 0, last = 0, W = 0, w = 0;
+  if (calm) hush.hidden = true;
+  cards.forEach((c) => { c.insertAdjacentHTML('beforeend', `<button type="button" class="get" aria-label="${c.dataset.n}, open"></button><button type="button" class="shut" aria-label="Put ${c.dataset.n.toLowerCase()} back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`); c.querySelector('.in').inert = true; });
+  /* Size and place of the cards at 0, 1, 2 and 3 steps from the front. The places follow from the sizes, so no card ever lies on another. */
+  const put = () => {
+    if (!w) return; const small = W < 600, edge = parseFloat(getComputedStyle(ring.parentNode).paddingLeft), gap = small ? W * .028 : Math.max(8, Math.min(w * .17, (W - edge * 2 - w * 3.48) / 4)), one = small ? (W / 2 - w / 2 - gap - edge * .8) / w : .72, size = [1, one, small ? one * .8 : .52, small ? one * .6 : .4], at = [0]; for (let i = 1; i < 4; i++) at[i] = at[i - 1] + w * (size[i - 1] + size[i]) / 2 + gap;
+    cards.forEach((c, i) => {
+      const d = (((i - a) % N) + N * 1.5) % N - N / 2, e = Math.abs(d), n = Math.min(2, Math.floor(e)), f = e - n, mix = (l) => l[n] + (l[n + 1] - l[n]) * f, me = i === open;
+      c.style.transform = `translate3d(${(Math.sign(d) * mix(at)).toFixed(2)}px,0,0) scale(${(mix(size) * (me ? 1 + lift * (small ? 0 : .04) : 1)).toFixed(4)})`;
+      const seen = Math.max(0, Math.min(1, small ? 1.9 - e : (2.7 - e) / .6)); c.style.opacity = (seen * (me || open < 0 ? 1 : 1 - lift * .45)).toFixed(3); c.style.visibility = seen ? '' : 'hidden'; c.style.zIndex = Math.round(40 - e * 10); c.style.setProperty('--o', Math.max(0, 1 - e * 2.4).toFixed(3));
+    });
+  };
+  const go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(tick); } };
+  const tick = (now) => {
+    let dt = Math.min(.1, (now - last) / 1000); last = now; due = 0; const up = open >= 0 ? 1 : 0;
+    for (; dt > 0; dt -= .004) { lift += (up - lift) * .045; if (!held) { v += ((to - a) * 70 - v * 14.5) * .004; a += v * .004; } }
+    const busy = held || Math.abs(to - a) + Math.abs(v) > .0015 || Math.abs(up - lift) > .003; if (!busy) { a = to; v = 0; lift = up; } put(); if (busy && near) go();
+  };
+  const turn = (t) => { to = t; if (calm) { a = to; v = 0; put(); } else go(); }, front = (i) => turn(i + Math.round((to - i) / N) * N);
+  const pick = (i) => {
+    const old = open; open = i; cards.forEach((c, n) => { c.classList.toggle('open', n === i); c.querySelector('.in').inert = n !== i; c.querySelector('.get').tabIndex = i >= 0 ? -1 : 0; });
+    if (i >= 0) { front(i); cards[i].querySelector('.shut').focus({ preventScroll: true }); said.textContent = `${cards[i].dataset.n} is open. Escape puts it back.`; } else if (old >= 0) { cards[old].querySelector('.get').focus({ preventScroll: true }); said.textContent = `${cards[old].dataset.n} is back in the ring.`; }
+    if (calm) { lift = i >= 0 ? 1 : 0; put(); } else go();
+  };
+  setInterval(() => { if (near && !still && !over && !held && open < 0 && !document.hidden && !ring.contains(document.activeElement)) turn(to + 1); }, 5000);
+  cards.forEach((c, i) => {
+    const get = c.querySelector('.get'); get.onclick = () => { if (!dragged) pick(i); }; c.querySelector('.shut').onclick = () => pick(-1);
+    get.addEventListener('focus', () => { if (get.matches(':focus-visible') && open < 0) front(i); });
+  });
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open >= 0) { e.preventDefault(); pick(-1); } });
+  s.addEventListener('pointerdown', (e) => { dragged = false; if (e.button || e.target.closest('.foot,header,.open')) return; if (open >= 0) { if (!e.target.closest('.get')) pick(-1); return; } held = { x: e.clientX, a, id: e.pointerId, l: e.clientX, t: e.timeStamp, s: 0 }; });
+  s.addEventListener('pointermove', (e) => { if (held?.id !== e.pointerId) return; const d = e.clientX - held.x; if (!dragged && Math.abs(d) < 7) return; if (!dragged) { dragged = true; s.setPointerCapture(e.pointerId); } held.s = held.s * .5 + (e.clientX - held.l) / Math.max(1, e.timeStamp - held.t) * .5; held.l = e.clientX; held.t = e.timeStamp; a = held.a - d / (w * .95); go(); });
+  for (const n of ['pointerup', 'pointercancel']) s.addEventListener(n, () => { if (!held) return; const k = held.s; held = null; if (dragged) turn(Math.round(a - Math.max(-1.4, Math.min(1.4, k * 180 / w)))); });
+  ring.addEventListener('pointerenter', (e) => { over = e.pointerType === 'mouse'; }); ring.addEventListener('pointerleave', () => { over = false; }); s.addEventListener('dragstart', (e) => e.preventDefault());
+  hush.onclick = () => { still = !still; hush.ariaPressed = String(still); hush.ariaLabel = still ? 'Let the ring turn' : 'Stop the ring'; };
+  /* What the cards do */
+  const [eggs, lamp, moon, shop, walk, water] = cards, q = (e, k) => e.querySelector(k), clock = (d) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  let end = 0, beat; q(eggs, '.do').onclick = () => { clearInterval(beat); const run = !end; end = run ? Date.now() + 36e4 : 0; q(eggs, '.do').textContent = run ? 'Stop' : 'Start'; q(eggs, 'p').textContent = run ? `Out at ${clock(new Date(end))}` : 'Soft, from the fridge'; const show = () => { const r = end ? Math.max(0, Math.ceil((end - Date.now()) / 1000)) : 360; q(eggs, '.big').textContent = `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`; if (!r) { clearInterval(beat); end = 0; q(eggs, '.do').textContent = 'Start again'; q(eggs, 'p').textContent = 'Out, now'; said.textContent = 'The eggs are done.'; } }; show(); if (run) beat = setInterval(show, 250); };
+  q(lamp, '.do').onclick = () => { const off = lamp.classList.toggle('off'); q(lamp, 'p').textContent = off ? 'Off, sleep well' : 'On, warm and low'; q(lamp, '.do').textContent = off ? 'Turn it on' : 'Turn it off'; };
+  shop.addEventListener('change', () => { const n = 3 - shop.querySelectorAll(':checked').length; q(shop, 'p').textContent = ['All of it. Go home', 'One to go', 'Two to go', 'Three to go'][n]; });
+  let out = false; q(walk, '.do').onclick = () => { out = !out; q(walk, 'p').textContent = out ? `Back by ${clock(new Date(Date.now() + 36e5))}` : 'Half an hour each way'; q(walk, '.do').textContent = out ? 'Not today' : 'I am off'; };
+  let n = 3; const drunk = () => water.querySelectorAll('.eight i').forEach((e, i) => e.classList.toggle('full', i < n)); drunk(); q(water, '.do').onclick = () => { n = n === 8 ? 0 : n + 1; drunk(); q(water, 'p').textContent = n === 8 ? 'All 8. Well done' : `${n} of 8 glasses`; q(water, '.do').textContent = n === 8 ? 'Begin again' : 'Drink one more'; };
+  { /* A full moon in the photograph, with tonight's shadow laid over it. */ const month = 29.530588, age = (((Date.now() / 864e5 - 10962.76) % month) + month) % month, f = age / month, k = Math.cos(f * Math.PI * 2) * 50, g = f < .5, full = Math.round(((.5 - f + 1) % 1) * month); q(moon, 'path').setAttribute('d', `M0-50A50 50 0 0 ${g ? 0 : 1} 0 50A${Math.abs(k).toFixed(1)} 50 0 0 ${(k > 0) === g ? 0 : 1} 0-50Z`); q(moon, 'p').textContent = ['New moon', 'A thin moon, growing', 'Half a moon, growing', 'Nearly full', 'Full moon', 'Just past full', 'Half a moon, going', 'A last thin moon'][Math.round(f * 8) % 8]; const more = moon.querySelectorAll('.act p'); more[0].textContent = `${Math.round((1 - Math.cos(f * Math.PI * 2)) * 50)}% of it is lit`; more[1].textContent = full ? `Full again in ${full} ${full === 1 ? 'day' : 'days'}` : 'Full tonight'; }
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) go(); }).observe(s); new ResizeObserver(() => { W = s.clientWidth; w = cards[0].offsetWidth; put(); }).observe(s); W = s.clientWidth; w = cards[0].offsetWidth; put();
+}
+</script>

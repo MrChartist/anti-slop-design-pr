@@ -1,0 +1,67 @@
+<!--
+id: card-chat-guest
+title: Someone new says hello, with a picture cut from their name
+use: a first message from a person without a photograph: a neighbour, a colleague, a guest, a new member
+not: people you know, who have a face; or a machine that should say it is one
+motion: the picture grows a petal for every letter, on a spring; what is seen in it moves a little against the pointer, and it opens wider with every answer
+keys: Tab to the name and to the answers, Enter answers; a given answer can be changed
+picture: poppy-close, sky-2, place-11 and water-under; the first letter of the name says which
+-->
+<style>
+.c-card-chat-guest{position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);background:#000;color:#fff}
+/* The room is the same picture, far out of focus, so the light on the glass is its light. */
+.c-card-chat-guest .far{position:absolute;inset:0;z-index:-1}.c-card-chat-guest .far img{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(46px) saturate(1.25) brightness(.62);opacity:0;transition:opacity .5s}.c-card-chat-guest .far .on{opacity:1}.c-card-chat-guest .far::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(0 0 0/.02) 30%,rgb(0 0 0/.34))}
+.c-card-chat-guest .in{display:grid;grid-template-columns:minmax(0,47cqi) minmax(0,1fr);min-height:clamp(38rem,66.8cqi,60rem);align-items:center}
+.c-card-chat-guest .face{width:100%;overflow:visible;touch-action:pan-y}
+.c-card-chat-guest .face image{opacity:0;transition:opacity .4s}.c-card-chat-guest .face image.on{opacity:1}
+.c-card-chat-guest .words{padding:2.4rem clamp(22px,5cqi,72px) 2.4rem clamp(6px,2cqi,30px)}
+.c-card-chat-guest h2{margin:0;font:var(--display-weight) clamp(3rem,8.2cqi,7rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-card-chat-guest h2 input{all:unset;box-sizing:border-box;width:100%;cursor:text}
+.c-card-chat-guest .why{margin:.7rem 0 clamp(1.4rem,3cqi,2.6rem);font-weight:500;font-size:1.0625rem;line-height:1.4;min-height:1.4em;text-wrap:balance}
+.c-card-chat-guest fieldset{margin:0;padding:0;border:0;min-width:0}
+.c-card-chat-guest fieldset+fieldset{margin-top:clamp(1.2rem,2.2cqi,1.9rem)}
+.c-card-chat-guest legend{padding:0;font-weight:600;font-size:1.25rem;letter-spacing:-.015em;margin-bottom:.7rem}
+.c-card-chat-guest .pick{display:flex;flex-wrap:wrap;gap:8px}
+.c-card-chat-guest .pick button{all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:50px;padding:0 21px;border-radius:min(var(--radius-control),99px);font-weight:600;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:linear-gradient(rgb(255 255 255/.26),rgb(255 255 255/.12));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px .5px rgb(255 255 255/.6),inset 0 0 0 .5px rgb(255 255 255/.34),0 12px 20px -12px rgb(0 0 0/.6);transition:scale .35s var(--spring),background-color .2s}
+.c-card-chat-guest .pick button:active{scale:.94}
+.c-card-chat-guest .pick button[aria-pressed=true]{color:#14181f;background:linear-gradient(#fff,rgb(255 255 255/.9))}
+.c-card-chat-guest .say{margin:clamp(1.2rem,2.4cqi,2rem) 0 0;font-weight:600;font-size:1.125rem;line-height:1.4;min-height:2.8em;text-wrap:pretty}
+.c-card-chat-guest :is(.pick button,h2 input):focus-visible{outline:3px solid #fff;outline-offset:3px}.c-card-chat-guest h2 input:focus-visible{outline-width:2px;outline-offset:6px;border-radius:10px}
+@container (max-width:46rem){.c-card-chat-guest .in{grid-template-columns:minmax(0,1fr);min-height:0}.c-card-chat-guest .face{width:min(88cqi,24rem);margin:0 auto -1rem}.c-card-chat-guest .words{padding:0 22px 1.2rem}.c-card-chat-guest h2{font-size:clamp(2.8rem,14cqi,4.6rem)}.c-card-chat-guest .far::after{background:linear-gradient(#0000 30%,rgb(0 0 0/.3))}}
+@media (forced-colors:active){.c-card-chat-guest .pick button{border:1px solid ButtonText}.c-card-chat-guest .pick button[aria-pressed=true]{background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.c-card-chat-guest *{transition:none!important;animation:none!important}}
+</style>
+<section class="c-card-chat-guest" aria-label="A new neighbour says hello"><div class="far" aria-hidden="true"></div><div class="in">
+  <svg class="face" viewBox="0 0 400 400" role="img"><defs>
+    <clipPath class="hole"><path class="body"/></clipPath>
+    <linearGradient class="lit" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#fff" stop-opacity=".2"/><stop offset=".7" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+    <filter class="soft" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dy="4" stdDeviation="3" flood-opacity=".3"/><feDropShadow dy="26" stdDeviation="20" flood-opacity=".5"/></filter></defs>
+    <path class="body cast"/><g class="cut"><g class="look"></g></g><path class="body rim" fill="none" stroke-width="2.200"/></svg>
+  <div class="words"><h2>Hello, I’m<br><input type="text" value="Ottilie" maxlength="11" autocomplete="off" spellcheck="false" aria-label="Name of the new neighbour"></h2><p class="why"></p>
+    <fieldset><legend>Does the lift always hum?</legend><div class="pick"><button type="button" data-r="Good. I thought it was me.">Always</button><button type="button" data-r="Then I will take the stairs on Mondays.">Only on Mondays</button></div></fieldset>
+    <fieldset><legend>Where do you get your bread?</legend><div class="pick"><button type="button" data-r="Quay Lane it is. I will be there at eight.">Quay Lane</button><button type="button" data-r="The market, then. I need carrots anyway.">The market</button><button type="button" data-r="You bake? I am moving in with you.">I bake it</button></div></fieldset>
+    <p class="say" role="status">New on the second floor since Friday.</p></div>
+</div></section>
+<script type="module" async>
+// file, what it is, where to look in it
+const PICS = [['pictures/poppy-close.webp', 'a poppy', [800, 534, -330, -70]], ['pictures/sky-2.webp', 'an evening cloud', [800, 534, -200, -67]], ['pictures/place-11.webp', 'a wood in autumn', [800, 534, -200, -67]], ['pictures/water-under.webp', 'the sea from below', [600, 450, -100, -40]]], WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven'];
+let ids = 0;
+for (const s of document.querySelectorAll('.c-card-chat-guest')) {
+  const $ = (q) => s.querySelector(q), k = `card-chat-guest-${++ids}`, svg = $('.face'), input = $('input'), say = $('.say'), look = $('.look'), bodies = s.querySelectorAll('.body'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  for (const [q, use, how] of [['.hole', '.cut', 'clip-path'], ['.lit', '.rim', 'stroke'], ['.soft', '.cast', 'filter']]) { $(q).id = `${k}${q.slice(1)}`; $(use).setAttribute(how, `url(#${k}${q.slice(1)})`); }
+  look.innerHTML = PICS.map(([src, , [w, h, x, y]]) => `<image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`).join(''); $('.far').innerHTML = PICS.map(([src]) => `<img src="${src}" alt="">`).join('');
+  // The rules: a petal for each letter, the picture from the first letter.
+  let now = { n: 7, a: .08, r: 1 }, v = { n: 0, a: 0, r: 0 }, aim = { ...now }, raf = 0, last;
+  const shape = () => { const n = now.n, lo = Math.floor(n), f = n - lo, P = []; for (let i = 0; i < 240; i++) { const t = i / 240 * Math.PI * 2, w = Math.cos(lo * t) * (1 - f) + Math.cos((lo + 1) * t) * f, r = 156 * now.r * (1 + now.a * w); P.push(`${(200 + Math.sin(t) * r).toFixed(1)} ${(200 - Math.cos(t) * r).toFixed(1)}`); } const d = `M${P.join('L')}Z`; for (const b of bodies) b.setAttribute('d', d); };
+  const run = (t) => { let dt = Math.min(.2, (t - (last ?? t - 16)) / 1000); last = t; for (; dt > 0; dt -= .004) for (const q in now) { v[q] += ((aim[q] - now[q]) * 130 - v[q] * 12) * .004; now[q] += v[q] * .004; } const busy = Object.keys(now).some((q) => Math.abs(aim[q] - now[q]) > .001 || Math.abs(v[q]) > .01); if (!busy) Object.assign(now, aim); shape(); raf = busy ? requestAnimationFrame(run) : 0; if (!busy) last = undefined; };
+  const go = () => { if (calm.matches) { Object.assign(now, aim); shape(); } else raf ||= requestAnimationFrame(run); };
+  const make = () => {
+    const name = input.value.trim(), L = [...name.toLowerCase()].filter((c) => /\p{L}/u.test(c)), n = L.length, c = (L[0] ?? 'b').normalize('NFD').codePointAt(0), i = (c + 1) % PICS.length;
+    aim = { n: Math.max(2, n), a: n < 3 ? .02 : Math.min(.1, .62 / n), r: aim.r }; for (const box of [look, $('.far')]) [...box.children].forEach((x, j) => x.classList.toggle('on', j === i));
+    $('.why').textContent = n ? `${WORD[n] ?? n} ${n === 1 ? 'letter' : 'letters'}, ${n < 3 ? 'so it stays round' : `so ${(WORD[n] ?? `${n}`).toLowerCase()} petals`}, and ${L[0].toUpperCase()} is for ${PICS[i][1]}.` : 'Write a name and it gets a picture.'; svg.setAttribute('aria-label', n ? `${PICS[i][1]}, cut out with ${n} petals for the name ${name}` : PICS[i][1]); go();
+  };
+  input.oninput = make; make(); shape();
+  for (const b of s.querySelectorAll('.pick button')) { b.ariaPressed = 'false'; b.onclick = () => { for (const x of b.parentNode.children) x.ariaPressed = String(x === b); const joy = s.querySelectorAll('[aria-pressed=true]').length; aim.r = 1 + joy * .045; v.r = 1.6; say.textContent = b.dataset.r + (joy === 2 ? ' See you on the stairs.' : ''); go(); }; }
+  s.addEventListener('pointermove', (e) => { if (calm.matches) return; const r = svg.getBoundingClientRect(), x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / 420)), y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / 320)); look.setAttribute('transform', `translate(${(x * -16).toFixed(1)} ${(y * -12).toFixed(1)})`); });
+}
+</script>

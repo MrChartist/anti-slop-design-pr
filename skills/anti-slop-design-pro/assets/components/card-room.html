@@ -1,0 +1,70 @@
+<!--
+id: card-room
+title: A room to rent, priced by the nights you stroke
+use: one room, flat or boat with a price for each night and some nights taken
+not: a list of many rooms; use a small card for each and open this
+motion: pictures follow the finger and snap; the nights fill as the hand passes over them and the sum counts to its new value in 300ms
+keys: arrows between the nights, Enter for the first and again for the last; the picture row scrolls with arrows too
+picture: three or more of the same room, light ones; the glass darkens what is under it
+-->
+<style>
+.c-card-room{container-type:inline-size;font-family:var(--font-body);color:#fff}
+.c-card-room .k{position:relative;isolation:isolate;overflow:hidden;height:clamp(44rem,66.8cqi,60rem);border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(oklch(from var(--accent) .5 .012 100) 70%,oklch(from var(--accent) .34 .014 100))}
+.c-card-room .v{position:absolute;inset:0 0 auto;height:74%;z-index:-1;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0}.c-card-room .v::-webkit-scrollbar{display:none}
+.c-card-room .v img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;object-position:50% 100%;scroll-snap-align:start;scroll-snap-stop:always;user-select:none;-webkit-user-select:none}
+.c-card-room .top{position:absolute;inset:clamp(18px,2.8cqi,30px) clamp(18px,2.8cqi,30px) auto;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}.c-card-room .top>*{pointer-events:auto}
+.c-card-room .pn{background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-card-room .dots{display:flex;padding:0 8px;border-radius:min(var(--radius-control),99px)}.c-card-room button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-card-room .dots button{display:grid;place-items:center;width:32px;height:44px}.c-card-room .dots button::before{content:"";width:8px;height:8px;border-radius:9px;background:rgb(255 255 255/.55);transition:width .35s var(--spring),background-color .2s}.c-card-room .dots [aria-current=true]::before{width:22px;background:#fff}
+.c-card-room .what{padding:0 20px;min-height:44px;display:grid;place-items:center;border-radius:min(var(--radius-control),99px);font-weight:600}
+.c-card-room .foot{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 28px;align-items:end;padding:clamp(22px,3cqi,32px) clamp(22px,3.6cqi,38px) clamp(18px,2.6cqi,28px);border-radius:min(calc(var(--r-l)*.8),52px) min(calc(var(--r-l)*.8),52px) 0 0;corner-shape:var(--corner)}
+.c-card-room h2{margin:0;font:var(--display-weight) clamp(3rem,8cqi,5.5rem)/.86 var(--font-display);letter-spacing:-.06em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-card-room .foot p{margin:12px 0 0;font-weight:500;font-size:var(--text-2);line-height:1.4;font-variant-numeric:tabular-nums}.c-card-room .foot p b{font-weight:600;display:block}
+.c-card-room .go{min-height:60px;padding:0 32px;display:grid;place-items:center;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -12px rgb(0 0 0/.6);transition:scale .35s var(--spring),opacity .2s}.c-card-room .go:active{scale:.96}.c-card-room .go:disabled{opacity:.5;cursor:default}
+.c-card-room .nights{grid-column:1/-1;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));row-gap:6px;touch-action:pan-y}
+.c-card-room .nights button{position:relative;display:grid;justify-items:center;align-content:center;height:60px;font-weight:600;font-variant-numeric:tabular-nums;font-size:1.0625rem;line-height:1.15}.c-card-room .nights button span{font-size:.875rem;font-weight:600;opacity:.86}
+.c-card-room .nights button::before{content:"";position:absolute;inset:0;z-index:-1;transition:background-color .16s}
+.c-card-room .nights .in::before{background:#fff}.c-card-room .nights .in{color:#000}.c-card-room .nights .in.a::before{border-radius:min(var(--r-m),20px) 0 0 min(var(--r-m),20px)}.c-card-room .nights .in.z::before{border-radius:0 min(var(--r-m),20px) min(var(--r-m),20px) 0}.c-card-room .nights .in.a.z::before{border-radius:min(var(--r-m),20px)}
+.c-card-room .nights [aria-disabled=true]{opacity:.5;text-decoration:line-through;cursor:not-allowed}
+.c-card-room :is(button,.v):focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:20px}.c-card-room .v:focus-visible{outline-offset:-6px;border-radius:var(--r-l)}.c-card-room .in:focus-visible{outline-color:#000;outline-offset:-5px}
+@media (hover:hover){.c-card-room .nights button:not(.in,[aria-disabled=true]):hover::before{background:rgb(255 255 255/.2);border-radius:20px}}
+@container (max-width:39.99rem){.c-card-room .k{height:46rem}.c-card-room .v{height:62%}.c-card-room .foot{grid-template-columns:minmax(0,1fr);gap:16px}.c-card-room .nights{grid-template-columns:repeat(7,minmax(0,1fr));order:2}.c-card-room .nights button{height:52px}.c-card-room .go{order:3}.c-card-room .top .what{font-size:var(--text-1);padding:0 16px}.c-card-room .dots button{width:28px}}
+@media (forced-colors:active){.c-card-room .nights .in{outline:3px solid Highlight}.c-card-room .go{border:2px solid ButtonText}}
+@media (prefers-reduced-transparency:reduce){.c-card-room .pn{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(0 0 0/.84)}}
+@media (prefers-reduced-motion:reduce){.c-card-room *{transition:none!important}}
+</style>
+<section class="c-card-room" aria-label="The white room, a sample let"><div class="k">
+  <div class="v" tabindex="0" role="group" aria-label="Pictures, scroll sideways"><img src="pictures/room-1.webp" alt="A bright bedroom: tall window, curtain, lamp and a single bed"><img src="pictures/room-2.webp" alt="A low chair with a cushion beside the curtained window"><img src="pictures/room-4.webp" alt="A white kitchen with the sink under a bay window"></div>
+  <div class="top"><div class="what pn">The white room</div><div class="dots pn"></div></div>
+  <div class="foot pn"><div><h2></h2><p role="status"><b></b><span></span></p></div><button class="go" type="button">Ask for it</button><div class="nights" role="group" aria-label="Nights"></div></div>
+</div></section>
+<script type="module" async>
+// A sample let: 94 a night, 118 on Fridays and Saturdays, 30 for cleaning, a tenth off from five nights.
+const WEEK = 94, END = 118, CLEAN = 30, TAKEN = [5, 6, 12];
+for (const s of document.querySelectorAll('.c-card-room')) {
+  const $ = (q) => s.querySelector(q), v = $('.v'), calm = matchMedia('(prefers-reduced-motion:reduce)'), t0 = new Date(); t0.setHours(12, 0, 0, 0);
+  const day = (i) => { const d = new Date(t0); d.setDate(d.getDate() + 1 + i); return d; }, f = (d, o) => d.toLocaleDateString('en-GB', o), nice = (i) => f(day(i), { weekday: 'short', day: 'numeric', month: 'short' }), price = (i) => [5, 6].includes(day(i).getDay()) ? END : WEEK, eur = (n) => `€${Math.round(n)}`;
+  let a = 0, z = 2, half = false, drag = null, shown = 0, raf = 0, asked = false;
+  $('.nights').innerHTML = Array.from({ length: 14 }, (_, i) => `<button type="button" tabindex="${i ? -1 : 0}"${TAKEN.includes(i) ? ' aria-disabled="true"' : ''}><span>${f(day(i), { weekday: 'short' })}</span>${day(i).getDate()}</button>`).join(''); const N = [...s.querySelectorAll('.nights button')];
+  const count = (to) => { cancelAnimationFrame(raf); const from = shown, t1 = performance.now(), h = $('h2'); if (calm.matches || from === to) { shown = to; h.textContent = eur(to); return; } const st = (t) => { const p = Math.min(1, Math.max(0, (t - t1) / 300)); shown = from + (to - from) * (1 - (1 - p) ** 3); h.textContent = eur(shown); if (p < 1) raf = requestAnimationFrame(st); else shown = to; }; raf = requestAnimationFrame(st); };
+  const show = () => {
+    N.forEach((b, i) => { b.classList.toggle('in', i >= a && i <= z); b.classList.toggle('a', i === a); b.classList.toggle('z', i === z); b.ariaPressed = String(i >= a && i <= z); b.setAttribute('aria-label', `Night of ${nice(i)}, ${TAKEN.includes(i) ? 'taken' : eur(price(i))}`); });
+    let w = 0, e = 0; for (let i = a; i <= z; i++) price(i) === END ? e++ : w++; const n = w + e, sum = w * WEEK + e * END, off = n >= 5 ? sum * .1 : 0, all = Math.round(sum - off + CLEAN); count(all);
+    $('p b').textContent = `${n} ${n === 1 ? 'night' : 'nights'}, ${nice(a)} to ${nice(z + 1)}`; $('p span').textContent = `${[w && `${w} × €${WEEK}`, e && `${e} × €${END}`].filter(Boolean).join(' + ')}${off ? `, less ${eur(off)} for five or more` : ''}, cleaning €${CLEAN}`; if (asked) { asked = false; $('.go').textContent = 'Ask for it'; } return all;
+  };
+  // From where the hand went down to where it is, stopping at the first night that is taken.
+  const span = (from, to) => { const d = Math.sign(to - from); let e = from; while (e !== to && !TAKEN.includes(e + d)) e += d; a = Math.min(from, e); z = Math.max(from, e); show(); };
+  const at = (e) => N.indexOf(document.elementFromPoint(e.clientX, e.clientY)?.closest('.nights button')), box = $('.nights');
+  box.addEventListener('pointerdown', (e) => { const i = N.indexOf(e.target.closest('button')); if (i < 0 || e.button || TAKEN.includes(i)) return; drag = { i, moved: false }; if (e.pointerType !== 'touch') e.target.releasePointerCapture?.(e.pointerId); });
+  addEventListener('pointermove', (e) => { if (!drag) return; const i = at(e); if (i < 0 || i === drag.i && !drag.moved) return; drag.moved = true; half = false; span(drag.i, i); }); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { if (drag?.moved) box.dataset.was = '1'; drag = null; });
+  N.forEach((b, i) => { b.onclick = () => { if (box.dataset.was) { delete box.dataset.was; return; } if (TAKEN.includes(i)) { $('p b').textContent = `${nice(i)} is taken`; return; } if (half !== false) { span(half, i); half = false; } else { half = i; a = z = i; show(); } }; });
+  box.addEventListener('keydown', (e) => { const i = N.indexOf(e.target), n = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 }[e.key]; if (!n || !N[i + n]) return; e.preventDefault(); N[i].tabIndex = -1; N[i + n].tabIndex = 0; N[i + n].focus(); if (e.shiftKey) { span(half === false ? i : half, i + n); } });
+  $('.go').onclick = () => { const n = z - a + 1; asked = false; const all = show(); $('.go').textContent = 'Asked'; $('p b').textContent = `Asked for ${n} ${n === 1 ? 'night' : 'nights'} from ${nice(a)}`; $('p span').textContent = `€${all} in all. Nothing is paid until they say yes.`; asked = true; };
+  const pics = [...v.children], dots = pics.map((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.ariaLabel = `Picture ${i + 1} of ${pics.length}`; b.onclick = () => v.scrollTo({ left: i * v.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' }); $('.dots').append(b); return b; });
+  const mark = () => { const i = Math.round(v.scrollLeft / Math.max(1, v.clientWidth)); dots.forEach((b, k) => b.setAttribute('aria-current', String(k === i))); }; v.addEventListener('scroll', mark, { passive: true }); mark();
+  let g = null; v.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button) return; e.preventDefault(); g = { x: e.clientX, l: v.scrollLeft, v: 0, px: e.clientX, t: e.timeStamp }; v.setPointerCapture(e.pointerId); v.style.scrollSnapType = 'none'; });
+  v.addEventListener('pointermove', (e) => { if (!g) return; g.v = (e.clientX - g.px) / Math.max(1, e.timeStamp - g.t); g.px = e.clientX; g.t = e.timeStamp; v.scrollLeft = g.l - (e.clientX - g.x); });
+  const drop = () => { if (!g) return; const w = v.clientWidth, i = Math.max(0, Math.min(pics.length - 1, Math.round((v.scrollLeft - g.v * 260) / w))); g = null; v.scrollTo({ left: i * w, behavior: calm.matches ? 'auto' : 'smooth' }); setTimeout(() => { v.style.scrollSnapType = ''; }, 600); }; v.addEventListener('pointerup', drop); v.addEventListener('pointercancel', drop);
+  while (TAKEN.includes(a)) a++; show();
+}
+</script>

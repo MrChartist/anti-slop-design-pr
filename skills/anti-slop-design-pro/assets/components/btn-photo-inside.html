@@ -1,0 +1,41 @@
+<!--
+id: btn-photo-inside
+title: One large button filled with a slow moving photograph
+use: the single thing a page is for, when the place itself is the best argument: come, walk, stay
+not: next to other buttons, or when the words matter more than the view
+motion: the picture drifts all the time, very slowly; pressed, it swells to fill more of the button and the pane of glass spreads to the edges to hold the answer, 600ms
+keys: Enter or Space; again to change your mind
+picture: one with no single subject, so that any part of it is good, seen from above here
+-->
+<style>
+.c-btn-photo-inside{--t:oklch(from var(--accent) .33 .1 5);container-type:inline-size;position:relative;overflow:clip;padding:clamp(16px,3.4cqi,36px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(100% 90% at 50% 0,oklch(from var(--accent) .93 .045 10),#0000),oklch(from var(--accent) .85 .085 12);color:var(--t);font-family:var(--font-body)}
+.c-btn-photo-inside button{all:unset;box-sizing:border-box;position:relative;isolation:isolate;display:block;width:100%;height:27rem;overflow:clip;border-radius:min(var(--r-l),13rem);corner-shape:var(--corner);background:#000;color:#fff;cursor:pointer;box-shadow:0 2px 4px rgb(0 0 0/.25),0 24px 30px -22px oklch(from var(--accent) .35 .13 5);transition:scale .5s var(--spring),box-shadow .3s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.c-btn-photo-inside button:active{scale:.982;box-shadow:0 1px 2px rgb(0 0 0/.3),0 16px 24px -16px oklch(from var(--accent) .35 .13 5)}.c-btn-photo-inside button:focus-visible{outline:4px solid var(--t);outline-offset:4px}
+.c-btn-photo-inside .far{position:absolute;inset:0;z-index:-2;transition:scale 1.1s var(--ease-out)}.c-btn-photo-inside button:active .far{scale:1.07}.c-btn-photo-inside [aria-pressed=true] .far{scale:1.42}
+.c-btn-photo-inside img{position:absolute;left:-14%;top:-20%;width:128%;height:140%;object-fit:cover;animation:c-btn-photo-inside-drift 46s ease-in-out infinite alternate}
+@keyframes c-btn-photo-inside-drift{from{transform:translate(-8%,5%) rotate(-1.4deg)}to{transform:translate(8%,-7%) rotate(1.4deg)}}
+/* The button is thick: light on its upper edge, dark on the lower. */
+.c-btn-photo-inside button::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:var(--corner);box-shadow:inset 0 2px 1px rgb(255 255 255/.7),inset 0 18px 30px -18px rgb(255 255 255/.6),inset 0 -3px 3px rgb(0 0 0/.4),inset 0 -34px 40px -24px rgb(0 0 0/.55);pointer-events:none}
+.c-btn-photo-inside .pane{position:absolute;inset:auto 50% clamp(16px,3cqi,30px) auto;translate:50% 0;display:grid;place-items:center;width:min(39rem,86cqi);height:132px;border-radius:66px;background:linear-gradient(rgb(255 255 255/.22),rgb(255 255 255/.03) 45%,rgb(255 255 255/.12)),oklch(from var(--accent) .2 .06 10/.34);-webkit-backdrop-filter:blur(16px) saturate(1.7) brightness(.72);backdrop-filter:blur(16px) saturate(1.7) brightness(.72);overflow:clip;box-shadow:var(--glass-edge);transition:width .6s var(--spring),height .6s var(--spring),bottom .6s var(--spring),border-radius .5s}
+.c-btn-photo-inside [aria-pressed=true] .pane{width:calc(100cqi - 2*clamp(16px,3.4cqi,36px) - 28px);height:calc(27rem - 28px);bottom:14px;border-radius:min(var(--r-l),12rem);corner-shape:var(--corner)}
+.c-btn-photo-inside .pane>span{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:8px;transition:opacity .25s,scale .5s var(--ease-out),filter .25s}.c-btn-photo-inside b{font:var(--display-weight) clamp(2.125rem,6cqi,3.5rem)/1 var(--font-display);letter-spacing:-.045em;white-space:nowrap}.c-btn-photo-inside small{font-weight:600;font-size:1.0625rem;text-align:center}
+.c-btn-photo-inside .after b{font-size:clamp(4rem,14cqi,9.5rem);letter-spacing:-.06em}.c-btn-photo-inside .after small{font-size:1.125rem;line-height:1.45}
+.c-btn-photo-inside .after,.c-btn-photo-inside [aria-pressed=true] .before{opacity:0;scale:.9;filter:blur(8px)}.c-btn-photo-inside [aria-pressed=true] .after{opacity:1;scale:1;filter:none;transition-delay:.12s}
+.c-btn-photo-inside .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin:clamp(14px,2.4cqi,24px) clamp(6px,2cqi,20px) 0;font-weight:600;font-size:1.0625rem;line-height:1.4}.c-btn-photo-inside p{margin:0}
+@container (max-width:36rem){.c-btn-photo-inside .pane{height:118px;width:calc(100cqi - 60px)}.c-btn-photo-inside .after b{font-size:21cqi}}
+@container (max-width:23rem){.c-btn-photo-inside .before small{max-width:10rem;line-height:1.25}}
+@media (forced-colors:active){.c-btn-photo-inside .pane{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-photo-inside *{transition:none!important}.c-btn-photo-inside img{animation:none}}
+</style>
+<section class="c-btn-photo-inside" aria-label="A walk in the wood">
+  <button type="button" aria-pressed="false"><span class="far"><img src="pictures/place-11.webp" alt="An autumn wood straight from above, every crown another colour"></span>
+    <span class="pane"><span class="before"><b>Walk under it</b><small>Sunday at half past nine, €12</small></span><span class="after" aria-hidden="true"><b>Sunday</b><small>You are coming. Meet at the gate, half past nine,<br>with shoes that may get wet.</small></span></span></button>
+  <div class="foot"><p>Nine kilometres, slowly, with soup half way.</p><p role="status">You can still say no on Saturday.</p></div>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-btn-photo-inside')) {
+  const b = s.querySelector('button'), [one, two] = b.querySelectorAll('.pane>span'), say = s.querySelector('[role=status]');
+  b.onclick = () => { const on = b.ariaPressed !== 'true'; b.ariaPressed = String(on); one.ariaHidden = String(on); two.ariaHidden = String(!on); say.textContent = on ? 'You are on the list. Press again to come off it.' : 'You are off the list. Come another time.'; };
+  new IntersectionObserver(([e]) => { b.querySelector('img').style.animationPlayState = e.isIntersecting ? '' : 'paused'; }).observe(s);
+}
+</script>

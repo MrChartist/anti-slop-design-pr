@@ -1,0 +1,45 @@
+<!--
+id: card-flip
+title: A card with something written on the back
+use: a front people choose by eye and a back they need once: a recipe, a plant label, a sleeve note, a player’s record
+not: facts everybody needs; put those on the front. Nor for hiding a price
+motion: it turns over in 480ms round the edge you pressed nearest to, lifting a little on the way
+keys: Enter or Space turns it over, Escape turns it back; only the side that is up can be reached
+picture: one for the front of each
+-->
+<style>
+.c-card-flip{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-card-flip .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:clamp(14px,2cqi,22px);perspective:1500px}
+.c-card-flip article{--turn:0deg;position:relative;height:clamp(29rem,61cqi,52rem);transform-style:preserve-3d;transform:rotateY(var(--turn));transition:transform .48s cubic-bezier(.45,.05,.2,1)}
+.c-card-flip .side{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-card-flip .side[inert]{visibility:hidden;transition:visibility 0s .24s}
+.c-card-flip .front{color:#fff;background:#000;box-shadow:var(--plate-edge),0 26px 34px -24px rgb(0 0 0/.5)}.c-card-flip .front>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-card-flip .front::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 52%,rgb(0 0 0/.72));pointer-events:none}
+.c-card-flip .turn{all:unset;box-sizing:border-box;position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;padding:24px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;border-radius:inherit;corner-shape:inherit}
+.c-card-flip .turn:focus-visible{outline:3px solid currentColor;outline-offset:-9px}
+.c-card-flip .turn b{margin:0;font:var(--display-weight) clamp(1.85rem,3.7cqi,3.25rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-card-flip .turn i{display:grid;place-items:center;width:clamp(46px,5cqi,60px);aspect-ratio:1;border-radius:min(var(--radius-control),99px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-card-flip svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-card-flip .back{transform:rotateY(180deg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;padding:26px;background:radial-gradient(90% 60% at 40% 0,oklch(from var(--surface) min(1,calc(l + .05)) c h),#0000 80%),color-mix(in oklab,var(--surface),var(--ink) 4%);box-shadow:var(--plate-edge)}
+.c-card-flip h3{margin:0;font:var(--display-weight) clamp(1.7rem,3.4cqi,3rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-card-flip dl{display:grid;align-content:start;margin:0}.c-card-flip dl div{display:grid;gap:3px;padding:12px 0;font-size:clamp(1.0625rem,1.7cqi,1.375rem)}.c-card-flip dt{color:var(--muted);font-weight:500}.c-card-flip dd{margin:0;font-weight:600;line-height:1.4}
+.c-card-flip .do{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:10px}
+.c-card-flip .do button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-card-flip .do button:active{scale:.965;box-shadow:var(--soft-down)}.c-card-flip .do button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-card-flip .do button:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-card-flip .do button:last-child{padding:0}.c-card-flip .do [aria-pressed=true]{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
+@media (prefers-reduced-motion:reduce){.c-card-flip :is(article,.do button){transition:none}.c-card-flip .side[inert]{transition:none}}
+</style>
+<section class="c-card-flip" aria-label="From the orchard"><div class="row"></div></section>
+<script type="module" async>
+const FRUIT = [['Peaches', 'pictures/plate-4.webp', 'Three peaches with blossom and leaves, engraved in 1805', [['Pick', 'When the green has gone to yellow, not by the red'], ['Keep', 'Two days in the kitchen, never in the cold'], ['Use', 'Bake halves with butter, eighteen minutes']]], ['Plums', 'pictures/plate-7.webp', 'Four plums on their branches, engraved in 1806', [['Pick', 'When they come off in the hand'], ['Keep', 'A week if they still have their bloom'], ['Use', 'Slowly in a pan with a little vinegar']]], ['Cherries', 'pictures/plate-13.webp', 'Black and red cherries on the branch, engraved in 1805', [['Pick', 'With the stalk on, before the birds'], ['Keep', 'Four days, unwashed'], ['Use', 'Sour ones for jam, the black ones now']]]];
+const TURN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.700-5.600L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.700 5.600L4 15.500M4 20v-4.500h4.500"/></svg>';
+for (const s of document.querySelectorAll('.c-card-flip')) {
+  s.querySelector('.row').innerHTML = FRUIT.map(([n, src, alt, facts]) => `<article><div class="side front"><img src="${src}" alt="${alt}"><button class="turn" type="button" aria-label="${n}. Turn over"><b>${n}</b><i>${TURN}</i></button></div><div class="side back" inert><h3>${n}</h3><dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><div class="do"><button type="button" class="want" aria-pressed="false">Save me a kilo</button><button type="button" class="home" aria-label="Turn ${n} back">${TURN}</button></div></div></article>`).join('');
+  for (const a of s.querySelectorAll('article')) {
+    const [front, back] = a.querySelectorAll('.side'), go = a.querySelector('.turn'), home = a.querySelector('.home'), want = a.querySelector('.want'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let deg = 0, up = true;
+    // Always onward, to the side it was pressed on, so it never spins back the way it came.
+    const turn = (dir) => { up = !up; deg += 180 * dir; a.style.setProperty('--turn', `${deg}deg`); front.inert = !up; back.inert = up; if (!calm.matches) a.animate([{ translate: '0 0 0' }, { translate: '0 -8px 90px' }, { translate: '0 0 0' }], { duration: 480, easing: 'ease-in-out' }); (up ? go : home).focus({ preventScroll: true }); };
+    const side = (e) => { if (!e.detail) return 1; const r = a.getBoundingClientRect(); return e.clientX > r.left + r.width / 2 ? 1 : -1; };
+    go.onclick = (e) => turn(side(e)); home.onclick = (e) => turn(side(e)); a.onkeydown = (e) => { if (e.key === 'Escape' && !up) turn(-1); };
+    want.onclick = () => { const on = want.ariaPressed !== 'true'; want.ariaPressed = String(on); want.textContent = on ? 'A kilo is yours' : 'Save me a kilo'; };
+  }
+}
+</script>

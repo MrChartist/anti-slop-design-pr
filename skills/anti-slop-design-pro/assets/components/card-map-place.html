@@ -1,0 +1,83 @@
+<!--
+id: card-map-place
+title: A place seen from the air, with the true walk to it lying on the ground
+use: one address people walk to: a beach kiosk, a hut, a trailhead, a gate
+not: many places at once, or directions by car
+motion: your dot follows the path under the finger; “Walk me there” takes it all the way, faster than you would; the minutes are worked out again at every step
+keys: arrows walk along the path, Home is the start and End the door; then the button
+picture: place-12.webp, the coast from above with its path in it. For another picture, trace its path in WAY and say in metres how long it is
+-->
+<style>
+.c-card-map-place{container-type:inline-size;font-family:var(--font-body);color:#fff}
+.c-card-map-place .s{position:relative;isolation:isolate;overflow:hidden;height:clamp(43rem,66.8cqi,64rem);border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .42 .09 235)}
+.c-card-map-place .w{position:absolute;left:0;top:0;z-index:-1;width:1920px;height:1290px;transform-origin:0 0;touch-action:pan-y}
+.c-card-map-place .w>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c-card-map-place svg{overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;cursor:grab}.c-card-map-place svg:active{cursor:grabbing}
+.c-card-map-place svg *{vector-effect:non-scaling-stroke}
+.c-card-map-place .hit{stroke:#0000;stroke-width:56;pointer-events:stroke}
+/* The blur is on the whole drawing: Safari ignores it on a shape inside one. */
+.c-card-map-place .sh{filter:blur(3px);translate:0 3px;pointer-events:none}.c-card-map-place .under{stroke:rgb(0 0 0/.42);stroke-width:13}
+.c-card-map-place .all{stroke:rgb(255 255 255/.75);stroke-width:4;stroke-dasharray:.1 11}
+.c-card-map-place .left{stroke:#fff;stroke-width:8}
+.c-card-map-place .pin,.c-card-map-place .me{position:absolute;left:0;top:0;z-index:0}
+/* The place: a coin of light standing over its own shadow. */
+.c-card-map-place .pin{width:0;height:0;pointer-events:none}
+.c-card-map-place .pin::before{content:"";position:absolute;left:-17px;top:-6px;width:34px;height:14px;border-radius:50%;background:rgb(0 0 0/.55);filter:blur(5px)}
+.c-card-map-place .pin i{position:absolute;left:-2px;top:-64px;width:4px;height:64px;border-radius:4px;background:#fff}
+.c-card-map-place .pin span{position:absolute;left:-34px;top:-124px;width:68px;height:68px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(#fff,rgb(226 226 226));color:#000;box-shadow:inset 0 -3px 6px rgb(0 0 0/.14),0 18px 26px -8px rgb(0 0 0/.65)}
+.c-card-map-place .pin svg{width:34px;height:34px;stroke:currentColor;stroke-width:2}
+.c-card-map-place .me{width:60px;height:60px;margin:-30px;border-radius:50%;cursor:grab;touch-action:none;outline:0}.c-card-map-place .me:active{cursor:grabbing}
+.c-card-map-place .me::before{content:"";position:absolute;inset:13px;border-radius:50%;border:5px solid #fff;background:oklch(from var(--accent) .56 .2 256);box-shadow:0 2px 3px rgb(0 0 0/.3),0 8px 16px rgb(0 0 0/.55);transition:scale .35s var(--spring)}.c-card-map-place .me:active::before{scale:1.25}
+.c-card-map-place .me:focus-visible::after{content:"";position:absolute;inset:3px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 3px rgb(0 0 0/.6)}
+.c-card-map-place .g{position:absolute;right:clamp(12px,2.4cqi,28px);bottom:clamp(12px,2.4cqi,28px);width:clamp(25rem,41cqi,38rem);box-sizing:border-box;padding:clamp(22px,2.8cqi,36px);display:grid;gap:clamp(18px,2.2cqi,28px);border-radius:min(calc(var(--r-l)*.75),56px);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:blur(18px) saturate(1.5) brightness(.72);backdrop-filter:blur(18px) saturate(1.5) brightness(.72)}
+.c-card-map-place h2{margin:0;font:var(--display-weight) clamp(1.75rem,3.4cqi,3rem)/1.02 var(--font-display);letter-spacing:-.045em;font-stretch:var(--display-stretch);text-wrap:balance}
+.c-card-map-place p{margin:8px 0 0;font-weight:550;font-size:clamp(1.0625rem,1.55cqi,1.3125rem);line-height:1.35;text-wrap:pretty}
+.c-card-map-place .t{margin:0 0 0 -.05em;font:var(--display-weight) clamp(6rem,12cqi,10.5rem)/.78 var(--font-display);letter-spacing:-.07em;font-variant-numeric:tabular-nums;white-space:nowrap}.c-card-map-place .t small{font-size:.28em;letter-spacing:-.03em;margin-left:.22em}
+.c-card-map-place .row{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.c-card-map-place .go{all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:58px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;color:#000;background:linear-gradient(#fff,rgb(230 230 230));box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 14px 24px -10px rgb(0 0 0/.65);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring)}.c-card-map-place .go:active{scale:.96}
+.c-card-map-place .go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-card-map-place .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:39.99rem){.c-card-map-place .s{height:46rem}.c-card-map-place .g{left:12px;right:12px;bottom:12px;width:auto}.c-card-map-place .go{flex:1}}
+@media (forced-colors:active){.c-card-map-place :is(.g,.go){border:2px solid ButtonText}.c-card-map-place .g{background:Canvas}}
+@media (prefers-reduced-transparency:reduce){.c-card-map-place .g{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(0 0 0/.84)}}
+@media (prefers-reduced-motion:reduce){.c-card-map-place *{transition:none!important}}
+</style>
+<section class="c-card-map-place" aria-label="The way to the cove kiosk, a sample place"><div class="s">
+  <div class="w"><img src="pictures/place-12.webp" alt="A bay with a rock arch from the air, and a pale path that comes over the hill and down to the beach" draggable="false">
+    <svg class="sh" viewBox="0 0 1920 1290" aria-hidden="true"><path class="under"/></svg>
+    <svg viewBox="0 0 1920 1290" aria-hidden="true"><path class="all"/><path class="left"/><path class="hit"/></svg></div>
+  <div class="pin" aria-hidden="true"><i></i><span><svg viewBox="0 0 24 24"><path d="M4.500 8.500h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM16.500 10h1.300a2.400 2.400 0 0 1 0 4.800h-1.500M8 5.500v-2M12.500 5.500v-2"/></svg></span></div>
+  <div class="me" tabindex="0" role="slider" aria-label="You, on the path" aria-valuemin="0"></div>
+  <div class="g"><div><h2>The cove kiosk</h2><p class="d"></p></div><div class="row"><div class="t"></div><button class="go" type="button">Walk me there</button></div><p class="o" style="margin:0"></p></div>
+  <span class="sr" role="status"></span>
+</div></section>
+<script type="module" async>
+/* The path as it lies in the picture, from the hill to the kiosk; its length; where the steps down begin; how fast people walk, in metres a minute. */
+const WAY = [[648, 1290], [604, 1238], [552, 1192], [498, 1148], [464, 1108], [454, 1062], [464, 1008], [457, 948], [424, 898], [384, 838], [350, 780], [322, 738], [318, 694], [300, 646], [284, 606], [268, 578], [270, 548], [300, 514], [322, 484], [380, 480], [440, 474], [494, 466], [544, 482], [594, 512], [634, 552], [662, 582], [704, 586], [748, 584]], METRES = 640, STEPS = 470, PACE = 72, SHUT = 18, OPEN = 9;
+for (const s of document.querySelectorAll('.c-card-map-place')) {
+  const $ = (q) => s.querySelector(q), box = $('.s'), w = $('.w'), me = $('.me'), pin = $('.pin'), go = $('.go'), sr = $('.sr'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let k = 1, ox = 0, oy = 0, from = 0, at = 0, raf = 0, last = 0, tell;
+  /* A smooth line through the points, and the same line as many small steps to walk on. */
+  const P = []; for (let i = 0; i < WAY.length - 1; i++) { const p = [WAY[Math.max(0, i - 1)], WAY[i], WAY[i + 1], WAY[Math.min(WAY.length - 1, i + 2)]]; for (let j = 0; j < 8; j++) { const t = j / 8, f = (n) => .5 * (2 * p[1][n] + (p[2][n] - p[0][n]) * t + (2 * p[0][n] - 5 * p[1][n] + 4 * p[2][n] - p[3][n]) * t * t + (3 * p[1][n] - p[0][n] - 3 * p[2][n] + p[3][n]) * t ** 3); P.push([f(0), f(1)]); } } P.push(WAY.at(-1));
+  const L = P.reduce((a, p, i) => { a.push(i ? a[i - 1] + Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0); return a; }, []), ALL = L.at(-1), m = (l) => l / ALL * METRES;
+  const spot = (l) => { const i = Math.max(1, L.findIndex((x) => x >= l)), f = (l - L[i - 1]) / (L[i] - L[i - 1] || 1); return [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * f, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * f]; };
+  const line = (l) => { const i = L.findIndex((x) => x > l); return `M${spot(l).map((n) => n.toFixed(1))}${i < 0 ? '' : P.slice(i).map((p) => `L${p.map((n) => n.toFixed(1))}`).join('')}`; };
+  const show = () => {
+    const [x, y] = spot(at), left = Math.round((METRES - m(at)) / 10) * 10, min = left < 15 ? 0 : Math.max(1, Math.round(left / PACE)), now = new Date(), t = now.getHours() + now.getMinutes() / 60, open = t >= OPEN && t < SHUT, then = new Date(+now + min * 6e4).toTimeString().slice(0, 5);
+    me.style.transform = `translate(${x * k + ox}px,${y * k + oy}px)`; $('.left').setAttribute('d', line(at)); $('.t').innerHTML = min ? `${min}<small>min</small>` : 'Here'; $('.d').textContent = !min ? 'It is the hatch on your left.' : `${left} m on foot, ${m(at) < STEPS ? 'then down the steps' : 'down the steps'}`; $('.o').textContent = !open ? 'Shut now. It opens at nine.' : min / 60 + t > SHUT ? 'It shuts at 18:00, before you get there.' : min ? `Leave now and you are there at ${then}.` : 'Open until 18:00.';
+    go.textContent = raf ? 'Stop here' : min ? 'Walk me there' : 'Back to the hill'; me.setAttribute('aria-valuemax', METRES); me.setAttribute('aria-valuenow', Math.round(m(at))); me.setAttribute('aria-valuetext', min ? `${min} minutes left, ${left} metres` : 'You are there'); clearTimeout(tell); if (!raf) tell = setTimeout(() => { sr.textContent = `${min ? `${min} minutes.` : 'You are there.'} ${$('.o').textContent}`; }, 600);
+  };
+  const put = (l) => { at = Math.max(from, Math.min(ALL, l)); show(); }, still = () => { cancelAnimationFrame(raf); raf = 0; };
+  const step = (n) => { const dt = Math.min(.1, (n - last) / 1000); last = n; at = Math.min(ALL, at + Math.max(90, (ALL - from) / 4.5) * dt); if (at >= ALL) raf = 0; else raf = requestAnimationFrame(step); show(); };
+  go.onclick = () => { if (raf) { still(); return show(); } if (at >= ALL - 1) return put(from); if (calm.matches) return put(ALL); last = performance.now(); raf = requestAnimationFrame(step); };
+  /* The finger takes the nearest place on the path, and never jumps across a bend. */
+  const near = (e, free) => { const r = box.getBoundingClientRect(), X = (e.clientX - r.left - ox) / k, Y = (e.clientY - r.top - oy) / k; let b = 0, bd = 1e9; P.forEach((p, i) => { if (!free && Math.abs(L[i] - at) > 170) return; const d = Math.hypot(p[0] - X, p[1] - Y); if (d < bd) { bd = d; b = i; } }); return L[b]; };
+  let hold = false; for (const el of [me, $('.hit')]) { el.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); still(); hold = true; el.setPointerCapture(e.pointerId); me.focus({ preventScroll: true, focusVisible: false }); if (el !== me) put(near(e, true)); }); el.addEventListener('pointermove', (e) => hold && put(near(e))); for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, () => { hold = false; }); }
+  me.addEventListener('keydown', (e) => { const n = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key]; if (n) put(at + n * 30); else if (e.key === 'Home') put(from); else if (e.key === 'End') put(ALL); else return; still(); e.preventDefault(); show(); });
+  /* Wide: the whole bay. Narrow: nearer, with the path and the kiosk above the card. */
+  const fit = () => {
+    const W = box.clientWidth, H = box.clientHeight, thin = W < 640, top = H - $('.g').offsetHeight - 24, was = from; k = Math.max(W / 1920, H / 1290, thin ? Math.min(W / 560, H / 1000) : 0); ox = Math.min(0, Math.max(W - 1920 * k, thin ? W * .5 - 524 * k : (W - 1920 * k) * .1)); oy = Math.min(0, Math.max(H - 1290 * k, thin ? 128 - 470 * k : (H - 1290 * k) * .5)); w.style.transform = `translate(${ox}px,${oy}px) scale(${k})`;
+    from = 0; const foot = thin ? top - 24 : H - 46; while (from < ALL && spot(from)[1] * k + oy > foot) from += 6; const z = WAY.at(-1); pin.style.transform = `translate(${z[0] * k + ox}px,${z[1] * k + oy}px)`; for (const q of ['.under', '.all', '.hit']) $(q).setAttribute('d', line(from)); if (at === was || at < from) at = from; show();
+  };
+  new ResizeObserver(fit).observe(box); fit(); document.fonts?.ready.then(fit); const beat = setInterval(() => s.isConnected ? !raf && show() : clearInterval(beat), 30000);
+}
+</script>

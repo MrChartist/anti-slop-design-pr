@@ -1,0 +1,84 @@
+<!--
+id: page-home
+title: A home page with one idea in charge
+use: a small business whose whole work can be shown on one object: a repairer, a tailor, a framer, a bakery
+not: a company with ten products to explain; give those their own pages and let this one point
+motion: the room behind the first words moves a little slower than the page; a broken place rings when you choose it; the total rolls
+keys: Tab reaches the links, then the four places on the chair, which are check boxes; Space chooses
+picture: made-5.webp, chair.webp, work-2.webp, work-1.webp, red-chair.webp, room-2.webp; the first needs an empty wall for the words, the second must be cut out
+-->
+<style>
+.c-page-home{--pad:clamp(18px,5cqi,72px);container-type:inline-size;position:relative;overflow:clip;background:var(--ground);color:var(--ink);font-family:var(--font-body)}
+.c-page-home :is(h1,h2){margin:0;font-family:var(--font-display);font-weight:var(--display-weight);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-page-home h2{font-size:clamp(2.2rem,6.4cqi,5rem);line-height:1.02}.c-page-home p{margin:0;text-wrap:pretty}
+.c-page-home a{color:inherit}.c-page-home :is(a,button,input):focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.c-page-home .go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 1.8rem;border-radius:min(var(--radius-control),99px);background:var(--hot);box-shadow:var(--hot-edge);color:var(--hot-ink);font-weight:600;text-decoration:none;transition:scale .35s var(--spring)}.c-page-home .go:active{scale:.97}
+/* the bar */
+.c-page-home .bar{position:sticky;top:14px;z-index:5;display:flex;align-items:center;gap:clamp(2px,1cqi,10px);width:max-content;max-width:calc(100% - 28px);height:60px;margin:0 auto -74px;padding:0 6px 0 22px;translate:0 14px;border-radius:min(var(--radius-control),99px);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);font-weight:600}
+.c-page-home .bar a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:min(var(--radius-control),99px);text-decoration:none;white-space:nowrap}.c-page-home .bar .own{padding:0 10px 0 0;font:max(var(--display-weight),600) 1.2rem var(--font-display);letter-spacing:var(--display-tracking)}
+.c-page-home .bar a:last-child{background:var(--shine);box-shadow:var(--shine-edge);color:var(--shine-ink);padding:0 20px}
+@media (hover:hover){.c-page-home .bar a:not(.own,:last-child):hover{background:var(--soft);box-shadow:var(--soft-edge)}}
+/* first screen */
+.c-page-home .one{position:relative;isolation:isolate;overflow:clip;display:grid;align-content:space-between;gap:var(--space-5);min-height:clamp(40rem,68cqi,58rem);padding:clamp(7.5rem,13cqi,11rem) var(--pad) var(--pad);background:#a3a4a5;color:#16181b}
+.c-page-home .one img{position:absolute;inset:-8% 0;z-index:-2;width:100%;height:116%;object-fit:cover;object-position:60% 78%}
+.c-page-home .one h1{font-size:clamp(4rem,15.5cqi,14rem);line-height:.86}
+.c-page-home .one div{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;max-width:34rem}.c-page-home .one p{flex:1 1 14rem;max-width:24ch;font-size:var(--text-3);line-height:1.35;font-weight:500}
+.c-page-home .one::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgb(255 255 255/.5),#0000 30%),linear-gradient(90deg,rgb(255 255 255/.62),rgb(255 255 255/.34) 46%,#0000 68%)}
+/* the chair */
+.c-page-home .two{display:grid;gap:var(--space-5);padding:clamp(5rem,11cqi,10rem) var(--pad)}
+.c-page-home .two>div{display:grid;gap:var(--space-4);align-content:center}
+.c-page-home .sit{position:relative;justify-self:center;width:min(100%,27rem);aspect-ratio:734/1200}
+.c-page-home .sit img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 26px rgb(0 0 0/.26))}
+.c-page-home .sit::before{content:"";position:absolute;inset:auto -6% -3%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.34),#0000)}
+.c-page-home .sit i{position:absolute;left:var(--x);top:var(--y);width:26px;height:26px;margin:-13px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 4px 10px rgb(0 0 0/.4);transition:scale .4s var(--spring),background-color .2s}
+.c-page-home .sit i::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px var(--accent);opacity:0}
+.c-page-home .sit i.on{scale:1.35;background:var(--accent)}.c-page-home .sit i.on::after{animation:page-home-ring .7s var(--ease-out)}@keyframes page-home-ring{from{opacity:1;scale:1}to{opacity:0;scale:3.4}}
+.c-page-home fieldset{display:grid;gap:8px;margin:0;padding:0;border:0}.c-page-home legend{padding:0 0 14px;color:var(--muted)}
+.c-page-home label{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 1rem;align-items:center;min-height:72px;padding:10px 20px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);cursor:pointer;transition:background-color .2s}
+.c-page-home label input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.c-page-home label b{font-weight:600;font-size:var(--text-3);line-height:1.2}.c-page-home label small{grid-row:2;font-size:var(--text-1);color:var(--muted)}.c-page-home label span{grid-area:1/2/3/3;font-variant-numeric:tabular-nums;font-weight:600}
+.c-page-home label:has(:checked){background:var(--soft);box-shadow:var(--soft-edge),inset 0 0 0 2px var(--accent)}.c-page-home label:has(:checked) small{color:var(--ink)}.c-page-home label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.c-page-home .sum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;min-height:7.5rem}.c-page-home .sum output{display:grid;gap:2px}.c-page-home .sum b{font:var(--display-weight) clamp(2.4rem,6cqi,3.6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+/* the workshop */
+.c-page-home .three{position:relative;isolation:isolate;display:grid;align-content:end;min-height:clamp(38rem,72cqi,60rem);padding:var(--pad);color:#fff;background:#160602}
+.c-page-home .three>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}.c-page-home .three::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 40%,rgb(14 4 0/.82))}
+.c-page-home .three p{margin-top:var(--space-3);max-width:36ch;font-size:var(--text-3);line-height:1.4}
+/* back home */
+.c-page-home .four{display:grid;gap:clamp(28px,5cqi,64px);padding:clamp(3rem,5cqi,5rem) var(--pad) clamp(5rem,11cqi,10rem)}
+.c-page-home figure{margin:0}.c-page-home figure img{display:block;width:100%;object-fit:cover;border-radius:var(--r-l);corner-shape:var(--corner);box-shadow:0 0 0 .5px rgb(0 0 0/.12),0 40px 60px -36px rgb(0 0 0/.55)}.c-page-home figcaption{display:grid;gap:2px;padding:16px 6px 0}.c-page-home figcaption b{font-size:var(--text-3);font-weight:600}.c-page-home figcaption span{color:var(--muted)}
+.c-page-home .hands img{aspect-ratio:4/5;object-position:45% 50%}.c-page-home .hands{z-index:1}.c-page-home .red img{aspect-ratio:3/2}.c-page-home .pale img{aspect-ratio:1;object-position:80% 50%}
+/* come in */
+.c-page-home .five{display:grid;gap:var(--space-5);padding:clamp(4rem,9cqi,8rem) var(--pad);background:var(--field);color:var(--field-ink)}.c-page-home .five :is(a,button):focus-visible{outline-color:var(--field-ink)}
+.c-page-home .five dl{display:grid;gap:18px;margin:0;font-size:var(--text-3)}.c-page-home .five dt{font-size:var(--text-2);opacity:.86}.c-page-home .five dd{margin:0;font-weight:600}
+.c-page-home .five .go{justify-self:start;background:var(--field-ink);color:var(--field);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 14px 26px -12px rgb(0 0 0/.6)}
+.c-page-home footer{overflow:clip;padding:clamp(2rem,5cqi,4rem) var(--pad) 0;background:var(--field);color:var(--field-ink)}.c-page-home footer nav{display:flex;flex-wrap:wrap;gap:4px 26px}.c-page-home footer a{display:inline-flex;align-items:center;min-height:44px}.c-page-home footer strong{display:block;margin:.12em 0 -.24em -.04em;font:var(--display-weight) 16.6cqi/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);white-space:nowrap}
+@container (max-width:44rem){.c-page-home .bar a:not(.own,:last-child){display:none}.c-page-home .one img{object-position:66% 50%}}
+@container (min-width:52rem){.c-page-home .one img{width:131%;max-width:none}.c-page-home .three h2{max-width:50cqi}.c-page-home .two{grid-template-columns:5fr 6fr;gap:var(--space-7)}.c-page-home .four{grid-template-columns:repeat(12,1fr)}.c-page-home .hands{grid-column:8/13;margin-top:-19rem}.c-page-home .red{grid-column:1/8;grid-row:1;align-self:end}.c-page-home .pale{grid-column:3/8}.c-page-home .four h2{grid-column:8/13;align-self:center}.c-page-home .five{grid-template-columns:7fr 5fr;align-items:end}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.c-page-home .one img{animation:page-home-slow linear both;animation-timeline:view();animation-range:exit}@keyframes page-home-slow{to{translate:0 6%}}}}
+@media (prefers-reduced-motion:reduce){.c-page-home *,.c-page-home ::after{animation:none!important;transition:none!important}}
+</style>
+<div class="c-page-home">
+  <nav class="bar" aria-label="Main"><a class="own" href="#/">Rye Mended</a><a href="#page-home-price">Prices</a><a href="#page-home-room">The room</a><a href="#page-home-in">Bring it in</a></nav>
+  <section class="one"><img src="pictures/made-5.webp" alt="A wooden chair with a woven seat, alone in a pale empty room"><h1>Sit down<br>again</h1><div><a class="go" href="#page-home-price">What is wrong with it?</a><p>We mend chairs. Most are home again within the week.</p></div></section>
+  <section class="two" id="page-home-price" aria-labelledby="page-home-h2"><div class="sit"><img src="pictures/chair.webp" alt="A gilded armchair in green buttoned velvet"></div>
+    <div><h2 id="page-home-h2">Point at what is broken</h2><form><fieldset><legend>Choose as many as it takes.</legend></fieldset></form><div class="sum"><output><b></b><span></span></output><a class="go" href="#page-home-in">Bring it in</a></div></div></section>
+  <section class="three" id="page-home-room"><img src="pictures/work-2.webp" alt="A crowded wood workshop at night, lit by five lamps" loading="lazy"><h2>The lamps stay on until your chair is steady</h2><p>One long room behind the bakery. You are welcome to stand at the door and watch; most people stay longer than they meant to.</p></section>
+  <section class="four" aria-label="Chairs that went home"><figure class="hands"><img src="pictures/work-1.webp" alt="Two hands measuring a turned walnut knob with a caliper" loading="lazy"><figcaption><b>A knob, measured twice</b><span>Walnut, to match the other three</span></figcaption></figure><figure class="red"><img src="pictures/red-chair.webp" alt="A red wing chair beside tulips and a candle" loading="lazy"><figcaption><b>Red wing chair</b><span>New springs, same cloth, back by Friday</span></figcaption></figure><figure class="pale"><img src="pictures/room-2.webp" alt="A pale reading chair by a bright curtain" loading="lazy"><figcaption><b>Reading chair</b><span>One arm glued, one afternoon</span></figcaption></figure><h2>They all went home</h2></section>
+  <section class="five" id="page-home-in"><h2 class="open"></h2><dl><div><dt>Where</dt><dd>4 Mill Lane, behind the bakery</dd></div><div><dt>When</dt><dd>Tuesday to Saturday, 9 to 17</dd></div><div><dt>Too big to carry</dt><dd>We fetch on Thursdays, for nothing</dd></div></dl><a class="go" href="#/ask">Send us a picture of it</a></section>
+  <footer><nav aria-label="Small print"><a href="#/post">hello@example.com</a><a href="#/guarantee">Two years’ guarantee</a><a href="#/privacy">What we keep about you</a></nav><strong aria-hidden="true">Rye Mended</strong></footer>
+</div>
+<script type="module" async>
+// Your price list: what it is, what it means, euros, working days, and where on the picture it is (percent).
+const JOBS = [['Back', 'Cover torn or buttons gone', 160, 6, 49, 24], ['Arm', 'Loose, cracked or missing', 60, 3, 72, 51], ['Seat', 'It sinks when you sit', 140, 5, 40, 61], ['Leg', 'It rocks, or stands on a book', 45, 2, 9, 81]];
+for (const s of document.querySelectorAll('.c-page-home')) {
+  const $ = (q) => s.querySelector(q), set = $('fieldset'), sit = $('.sit'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let shown = -1, raf = 0;
+  set.insertAdjacentHTML('beforeend', JOBS.map(([n, t, e, d], i) => `<label><input type="checkbox" value="${i}" name="broken"${i === 3 ? ' checked' : ''}><b>${n}</b><small>${t}</small><span>€${e}</span></label>`).join(''));
+  sit.insertAdjacentHTML('beforeend', JOBS.map(([, , , , x, y]) => `<i style="--x:${x}%;--y:${y}%"></i>`).join(''));
+  // Working days are Tuesday to Saturday. The jobs are done side by side, so the longest one sets the day.
+  const ready = (n) => { const d = new Date(); while (n) { d.setDate(d.getDate() + 1); if (d.getDay() > 1) n--; } return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); };
+  const put = () => { const on = [...set.querySelectorAll(':checked')].map((e) => JOBS[e.value]), sum = on.reduce((a, j) => a + j[2], 0), b = $('.sum b'), from = shown, t0 = performance.now(); sit.querySelectorAll('i').forEach((e, i) => e.classList.toggle('on', on.includes(JOBS[i]))); $('.sum span').textContent = on.length ? `Ready on ${ready(Math.max(...on.map((j) => j[3])))}` : 'Nothing chosen, so nothing to pay'; cancelAnimationFrame(raf);
+    const roll = (t) => { const k = calm.matches || from < 0 ? 1 : Math.min(1, Math.max(0, (t - t0) / 420)), v = Math.round(from + (sum - from) * (1 - (1 - k) ** 3)); shown = v; b.textContent = `€${v}`; if (k < 1) raf = requestAnimationFrame(roll); }; roll(t0); };
+  set.addEventListener('change', put); put();
+  const now = new Date(), day = now.getDay(), h = now.getHours() + now.getMinutes() / 60, works = day > 1; let next = (day + 1) % 7; while (next < 2) next++;
+  $('.open').textContent = works && h >= 9 && h < 17 ? 'We are open until five' : works && h < 9 ? 'We open at nine today' : `We open again on ${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][next]} at nine`;
+}
+</script>

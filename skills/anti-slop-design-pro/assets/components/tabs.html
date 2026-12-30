@@ -1,0 +1,53 @@
+<!--
+id: tabs
+title: Tabs whose label never moves
+use: two to six views of the same thing
+not: steps in order, or content people need to compare
+motion: the filled shape slides and the label changes colour exactly where it passes, because it is one clipped copy; the picture goes to what is being said
+keys: arrows, Home and End move and select; Tab goes into the panel
+picture: one thing from the side against a calm wall, sharp enough to go near
+-->
+<style>
+.c-tabs{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:3/2;min-height:38rem;max-height:max(38rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .25 .025 225);color:#fff}
+/* One bicycle, looked at three ways: all of it, measured, and from very near. The box has the shape of the photograph, so the lines stay on it. */
+.c-tabs figure{container-type:size;position:absolute;inset:0;z-index:-1;margin:0;overflow:hidden}
+.c-tabs figure div{position:absolute;top:0;height:100cqh;width:200cqh;left:calc(59cqi - 122cqh);transform-origin:51% 32%;transition:scale .9s var(--spring),translate .9s var(--spring)}.c-tabs figure img{display:block;width:100%;height:100%;object-fit:cover}
+.c-tabs figure[data-on="3"] div{scale:2.5;translate:10% 24%}
+.c-tabs figure::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 0 0,rgb(4 12 18/.62),#0000)}
+.c-tabs figure span{position:absolute;font-weight:600;font-size:clamp(1.125rem,2cqi,1.75rem);letter-spacing:-.02em;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .2s;text-shadow:0 1px 8px rgb(0 0 0/.7)}.c-tabs figure[data-on="2"] span{opacity:1;transition-delay:.3s}
+.c-tabs figure span::before{content:"";position:absolute;border-radius:9px;background:#fff;box-shadow:0 1px 6px rgb(0 0 0/.6)}
+.c-tabs .tall{inset:28.6% 11.4% 7% auto;padding-right:16px;display:grid;align-items:start}.c-tabs .tall::before{inset:0 0 0 auto;width:4px}
+.c-tabs .broad{inset:auto 22.900% 1.4% 44.300%;padding-top:12px;text-align:center}.c-tabs .broad::before{inset:0 0 auto;height:4px}
+.c-tabs .say{box-sizing:border-box;padding:clamp(24px,4cqi,64px)}
+.c-tabs h3{margin:0 0 clamp(16px,2.2cqi,32px);font:var(--display-weight) clamp(2.75rem,7.4cqi,7rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-tabs .bar{position:relative;display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;border-radius:min(var(--radius-control),99px);color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+.c-tabs [role=tab],.c-tabs .over span{flex:none;display:grid;place-items:center;min-height:58px;padding:0 clamp(19px,2.4cqi,28px);border:0;background:none;color:inherit;font:600 clamp(1.0625rem,1.6cqi,1.25rem)/1 var(--font-body);letter-spacing:-.01em;white-space:nowrap}
+.c-tabs [role=tab]{cursor:pointer}.c-tabs [role=tab]:focus-visible{outline:3px solid #fff;outline-offset:-3px;border-radius:min(var(--radius-control),99px)}
+.c-tabs .over{position:absolute;top:0;left:0;display:flex;background:linear-gradient(#fff,#e9e9ec);color:#111;pointer-events:none;clip-path:inset(5px var(--r,100%) 5px var(--l,0) round min(var(--radius-control),99px));transition:clip-path var(--t-spring) var(--spring)}
+.c-tabs [role=tabpanel]{margin-top:clamp(16px,2.2cqi,30px);max-width:min(23rem,31cqi);font-size:clamp(1.125rem,1.85cqi,1.625rem);font-weight:500;line-height:1.42;letter-spacing:-.01em;text-wrap:pretty}.c-tabs [role=tabpanel]:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:6px}
+/* Narrow: the words first, the bicycle standing under them. */
+@container (max-width:59.99rem){.c-tabs figure{inset:auto 0 0;height:min(88cqi,30rem);-webkit-mask:linear-gradient(#0000,#000 24%);mask:linear-gradient(#0000,#000 24%)}.c-tabs figure div{height:100cqh;width:200cqh;left:max(100cqi - 200cqh,50cqi - 121cqh)}.c-tabs [role=tabpanel]{max-width:36ch}.c-tabs figure[data-on="3"] div{translate:-3% 26%}}
+@media (forced-colors:active){.c-tabs [aria-selected=true]{outline:2px solid Highlight;outline-offset:-4px}}
+@media (prefers-reduced-motion:reduce){.c-tabs :is(.over,figure div,figure span){transition:none}}
+</style>
+<div class="c-tabs">
+  <figure data-on="1"><div><img src="pictures/bicycle-1.webp" alt="A white bicycle with a leather saddle against a dark blue wall"><span class="tall">102 cm</span><span class="broad">99 cm</span></div></figure>
+  <div class="say"><h3>The white bicycle</h3>
+  <div class="bar" role="tablist" aria-label="About this bicycle">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Story</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Size</button><button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Close up</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">The frame spent nine years behind a shed. Now it has one gear, new wheels and somewhere to be.</div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>It goes through any door and up most stairs. For legs from 78 to 90 cm.</div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>The saddle is one piece of hide on copper rivets. Give it a summer and it is yours.</div>
+</div></div>
+<script type="module" async>
+for (const c of document.querySelectorAll('.c-tabs')) {
+  const bar = c.querySelector('.bar'), tabs = [...bar.querySelectorAll('[role=tab]')], over = Object.assign(document.createElement('div'), { className: 'over', ariaHidden: 'true' });
+  over.append(...tabs.map((t) => Object.assign(document.createElement('span'), { textContent: t.textContent }))); bar.append(over);
+  const place = () => { const t = tabs.find((x) => x.ariaSelected === 'true'), w = over.offsetWidth; over.style.setProperty('--l', `${t.offsetLeft + 4}px`); over.style.setProperty('--r', `${w - t.offsetLeft - t.offsetWidth + 4}px`); };
+  const pick = (t, focus) => { for (const x of tabs) { const on = x === t; x.ariaSelected = String(on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; } c.querySelector('figure').dataset.on = tabs.indexOf(t) + 1; place(); if (focus) t.focus(); t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
+  bar.addEventListener('click', (e) => { const t = e.target.closest('[role=tab]'); if (t) pick(t); });
+  bar.addEventListener('keydown', (e) => { const i = tabs.indexOf(e.target), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (to === undefined) return; e.preventDefault(); pick(tabs[(to + tabs.length) % tabs.length], true); });
+  new ResizeObserver(place).observe(over); place();
+}
+</script>

@@ -1,0 +1,57 @@
+<!--
+id: wait-picture
+title: A picture that is already nearly there
+use: any page led by photographs, on any connection
+not: small icons, or pictures that come in under a fifth of a second; then it only flickers
+motion: a soft first sight of the same picture, then the sharp one fades over it in 240ms; no grey boxes, no shimmer
+keys: if one fails, its place says so and holds a button to try again
+-->
+<style>
+.c-nearly{container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-nearly .page{padding:clamp(14px,3cqi,36px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-nearly header{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:end;margin:clamp(6px,2cqi,20px) 4px clamp(18px,3cqi,30px)}
+.c-nearly h2{margin:0;max-width:14ch;font:var(--display-weight) clamp(2.1rem,6cqi,3.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nearly ul{display:grid;gap:clamp(10px,1.6cqi,18px);margin:0;padding:0;list-style:none}.c-nearly li{min-width:0}
+@container (min-width:40rem){.c-nearly ul{grid-template-columns:repeat(6,minmax(0,1fr))}.c-nearly li{grid-column:span 2}.c-nearly li:nth-child(-n+2){grid-column:span 3}.c-nearly li:nth-child(n+3) .is{aspect-ratio:4/5}}
+.c-nearly figure{position:relative;margin:0}.c-nearly .is{position:relative;aspect-ratio:4/3;overflow:clip;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well)}
+.c-nearly .is::before{content:"";position:absolute;inset:-6%;background:var(--first) center/cover;filter:blur(12px)}.c-nearly .is img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.c-nearly .is img.in{opacity:1;transition:opacity .24s linear}.c-nearly .is img.now{opacity:1}
+.c-nearly figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:8px 16px;border-radius:99px;font-weight:600;letter-spacing:-.01em;line-height:1.3;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-nearly .bad{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:14px;padding:1rem 1rem 3rem;text-align:center;background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}.c-nearly .bad p{margin:0;font-weight:600}
+.c-nearly button{min-height:46px;padding:0 1.3em;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);font:600 .9375rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring),box-shadow .18s}.c-nearly button:active{scale:.96;box-shadow:var(--soft-down)}
+.c-nearly button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (hover:hover){.c-nearly button:hover{box-shadow:var(--soft-over)}}
+@media (forced-colors:active){.c-nearly :is(button,figcaption){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-nearly .is img.in,.c-nearly button{transition:none}}
+.c-nearly .page{padding:clamp(12px,2.2cqi,40px)}.c-nearly h2{max-width:none;font-size:clamp(2.3rem,5.4cqi,5.6rem);letter-spacing:-.045em}.c-nearly header{margin:clamp(8px,1cqi,20px) 4px clamp(16px,2.2cqi,36px)}.c-nearly ul{gap:clamp(8px,1cqi,18px)}.c-nearly button{font-size:1rem;min-height:50px}
+@container (min-width:40rem){.c-nearly .is{aspect-ratio:16/8.9}.c-nearly li:nth-child(n+3) .is{aspect-ratio:3/2.05}}
+@container (min-width:40rem){.c-nearly .is{aspect-ratio:16/9.3}.c-nearly li:nth-child(n+3) .is{aspect-ratio:3/2.1}.c-nearly header{flex-wrap:nowrap}}
+.c-nearly h2{flex:1 1 auto}.c-nearly header button{flex:none}@container (min-width:40rem){.c-nearly h2{text-wrap:nowrap}}
+.c-nearly h2{min-width:0;overflow-wrap:anywhere}.c-nearly header button{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}
+@container (min-width:40rem){.c-nearly h2{text-wrap:balance;font-size:clamp(2.3rem,4.9cqi,5.6rem)}}
+@container (min-width:40rem){.c-nearly h2{font-size:clamp(2.3rem,5.2cqi,5.6rem)}.c-nearly .is{aspect-ratio:16/9.9}.c-nearly li:nth-child(n+3) .is{aspect-ratio:3/2.24}}
+</style>
+<!-- The first sight is the same picture, 16 dots wide, about 90 bytes, written into the page. Make it with: sharp(file).resize(16).webp({quality:30}) -->
+<div class="c-nearly"><div class="page">
+  <header><h2>Five places to sleep by water</h2><button type="button" class="again">See them come in again</button></header>
+  <ul>
+  <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAwABMB4JQBWACHXHBV+yAD+7VBcfWTCjs9R/YUz4fd2gEN1B93gfPaOZtxwOcVik3g90WMKeRaI3vqIbzugAAA=)"><img data-src="pictures/sea-3.webp" alt="A long jetty reaching out over a still lake" width="960" height="640"></div><figcaption>Jetty hut</figcaption></figure></li>
+  <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAwABMB4JZACsAEWT+6WxMAA9kcyE9wub5obbX1k63P/IZpggOR/QiUBKR5CuOZifCPUqFDLvK6ga1fopkAA)"><img data-src="pictures/place-24.webp" alt="A turquoise cove between dark rocks" width="960" height="640"></div><figcaption>The cove</figcaption></figure></li>
+  <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAwABABoJQBOgBojVzBeMPIQAPJfS4K27Cgc4NO9VBjOwgtf346TncWA6nM85RXLa5vG4IYAmNPSZMHfAAAA)"><img data-src="pictures/place-3.webp" alt="A round turquoise lake in a forest" width="1180" height="860"></div><figcaption>Round lake</figcaption></figure></li>
+  <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAwABMB4JbACdADaxpib98AA/iXbBTJMKWeF5LUFEBFhntWOb4Llqo5Jk09/+QnyP5v0PoCAAA==)"><img data-src="pictures/place-12.webp" alt="A stone arch at the end of a long beach" width="960" height="640"></div><figcaption>The arch</figcaption></figure></li>
+  <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAwABABoJZAAAuMXNLwUAAD+TST1Lp6DrGH5+h6PSxLyBbYDKXSf/My2NKOQs1HD8DeKVXiW/fS7oAMTdGBAAAA=)"><img data-src="pictures/place-7.webp" alt="A still lake at dusk" width="1180" height="860"></div><figcaption>Matheson</figcaption></figure></li></ul>
+</div></div>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-nearly')) {
+  const all = [...r.querySelectorAll('.is')];
+  // For the demonstration only: how long each one takes, and one that fails the first time.
+  const slow = [900, 1500, 2100, 700, 2600]; let demo = false, failed = false;
+  const load = (box, i) => {
+    const img = box.querySelector('img'), t0 = performance.now(); box.querySelector('.bad')?.remove(); img.classList.remove('in', 'now'); img.removeAttribute('src');
+    const there = async () => { try { await img.decode(); } catch { /* it can still be shown */ } img.classList.add(performance.now() - t0 < 120 ? 'now' : 'in'); };
+    const bad = () => { img.removeAttribute('src'); box.insertAdjacentHTML('beforeend', '<div class="bad"><p>This one did not come through</p><button type="button">Try again</button></div>'); box.querySelector('.bad button').onclick = () => { load(box, i); box.querySelector('img').tabIndex = -1; box.querySelector('img').focus({ preventScroll: true }); }; };
+    img.onload = there; img.onerror = bad; const go = () => { img.src = img.dataset.src; };
+    if (!demo) go(); else setTimeout(() => { if (i === 3 && !failed) { failed = true; bad(); } else go(); }, slow[i]);
+  };
+  all.forEach(load); r.querySelector('.again').onclick = () => { demo = true; failed = false; all.forEach(load); };
+}
+</script>

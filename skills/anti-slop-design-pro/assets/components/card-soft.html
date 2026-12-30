@@ -1,0 +1,55 @@
+<!--
+id: card-soft
+title: A soft card that looks after one thing
+use: one living or running thing on a screen people open every day: a plant, a room, a battery, a child’s bath
+not: things people only read about, or twenty at once; softness is for what is pressed
+motion: holding the button fills the glass as long as you hold, and letting go lets the level settle on a spring
+keys: Space or Enter held down waters too; one short press gives one cup
+picture: the thing itself on a pale ground
+-->
+<style>
+.c-card-soft{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-card-soft .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:clamp(14px,2cqi,22px)}
+.c-card-soft article{--w:.3;display:grid;gap:20px;padding:16px 16px 20px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge)}
+.c-card-soft .see{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) clamp(30px,3.6cqi,46px);gap:14px;height:clamp(17rem,37cqi,32rem);padding:14px;border-radius:calc(var(--r-l) - 14px);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
+.c-card-soft .see .p{position:relative;overflow:hidden;border-radius:calc(var(--r-l) - 26px);corner-shape:var(--corner)}.c-card-soft .see img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:filter .6s}
+.c-card-soft .dry img{filter:saturate(.45) brightness(.95)}
+/* The glass tube: what is in it is true, and the line is where it wants to be. */
+.c-card-soft .tube{position:relative;overflow:hidden;border-radius:99px;background:color-mix(in oklab,var(--surface),var(--ink) 14%);box-shadow:inset 0 2px 5px color-mix(in srgb,var(--ink) 26%,transparent),0 1px 0 oklch(from var(--surface) min(1,calc(l + .05)) c h)}
+.c-card-soft .tube i{position:absolute;inset:0;background:linear-gradient(90deg,rgb(255 255 255/.34),#0000 40%,rgb(0 0 0/.14)),var(--color-1,var(--accent));transform-origin:50% 100%;scale:1 var(--w);transition:scale .5s var(--spring)}.c-card-soft .hold .tube i{transition:none}
+.c-card-soft .tube::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px rgb(255 255 255/.5),inset 3px 0 3px -2px rgb(255 255 255/.7)}
+.c-card-soft .tube b{position:absolute;left:0;right:0;bottom:calc(var(--want)*100%);z-index:1;height:2px;background:var(--ink);opacity:.55}
+.c-card-soft .t{display:grid;gap:4px;padding:0 8px}.c-card-soft h3{margin:0;font:var(--display-weight) clamp(1.75rem,2.9cqi,2.5rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-card-soft p{margin:0;font-weight:500;color:var(--muted);font-size:clamp(1.0625rem,1.55cqi,1.25rem);line-height:1.4;min-height:2.8em;text-wrap:balance}
+.c-card-soft .late p{color:var(--wrong)}
+.c-card-soft .go{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-card-soft .go:active{scale:.965;box-shadow:var(--soft-down)}.c-card-soft .go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-card-soft .go:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-card-soft .go{width:100%;min-height:clamp(56px,5.6cqi,68px);font-size:clamp(1.0625rem,1.5cqi,1.1875rem)}.c-card-soft .hold .go{scale:.975;box-shadow:var(--soft-down)}
+.c-card-soft .go svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (forced-colors:active){.c-card-soft .tube i{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-card-soft :is(.tube i,.go,.see img){transition:none}}
+.c-card-soft .late p{color:color-mix(in srgb,var(--ink) 40%,var(--wrong))}
+</style>
+<section class="c-card-soft" aria-label="Plants to look after"><div class="row"></div></section>
+<script type="module" async>
+// name, picture, what is in the pot now (0 to 1), how much it drinks in a day, the level it wants, where it stands
+const PLANTS = [['Orange lily', 'pictures/plate-2.webp', 'Orange lilies, engraved', .22, .09, .3, 'By the kitchen window'], ['White lily', 'pictures/plate-10.webp', 'A white lily, engraved', .74, .07, .4, 'On the landing'], ['Auriculas', 'pictures/plate-3.webp', 'A group of auriculas, engraved', .5, .05, .25, 'Under the porch roof']];
+for (const s of document.querySelectorAll('.c-card-soft')) {
+  const lang = document.documentElement.lang || undefined;
+  s.querySelector('.row').innerHTML = PLANTS.map(([n, src, alt, , , want, where]) => `<article><div class="see"><div class="p"><img src="${src}" alt="${alt}"></div><div class="tube" role="meter" aria-label="Water in the pot of the ${n.toLowerCase()}" aria-valuemin="0" aria-valuemax="100"><b style="--want:${want}"></b><i></i></div></div><div class="t"><h3>${n}</h3><p data-where="${where}"></p></div><button class="go" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c3 4 5.500 7 5.500 10.500a5.500 5.500 0 0 1-11 0C6.500 10.500 9 7.500 12 3.500Z"/></svg><span>Water it</span></button><span role="status" hidden></span></article>`).join('');
+  [...s.querySelectorAll('article')].forEach((a, k) => {
+    const [n, , , now, drinks, want] = PLANTS[k], go = a.querySelector('.go'), p = a.querySelector('p'), meter = a.querySelector('.tube'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let w = now, run = 0, t0, key = false;
+    const draw = () => {
+      a.style.setProperty('--w', w.toFixed(3)); meter.ariaValueNow = Math.round(w * 100); const dry = w < want, days = Math.floor((w - want) / drinks); a.classList.toggle('dry', dry); a.classList.toggle('late', dry);
+      const d = new Date(); d.setDate(d.getDate() + days); p.textContent = dry ? 'Thirsty. Hold the button until it is over the line.' : `${p.dataset.where}. ${days < 1 ? 'Look again tomorrow' : `Next drink on ${days < 7 ? d.toLocaleDateString(lang, { weekday: 'long' }) : d.toLocaleDateString(lang, { day: 'numeric', month: 'long' })}`}.`;
+      go.querySelector('span').textContent = w >= 1 ? 'Full to the brim' : run ? 'Pouring' : 'Water it';
+    };
+    const pour = (t) => { w = Math.min(1, w + (t - t0) / 1000 * .32); t0 = t; draw(); if (w < 1 && run) run = requestAnimationFrame(pour); else if (w >= 1) stop(); };
+    const start = () => { if (run || w >= 1) return; a.classList.add('hold'); t0 = performance.now(); const from = w; a.from = from; run = requestAnimationFrame(pour); };
+    // A short press is one cup, so nobody has to hold.
+    const stop = () => { if (!run) return; cancelAnimationFrame(run); run = 0; a.classList.remove('hold'); if (w - a.from < .1) w = Math.min(1, a.from + .12); draw(); a.querySelector('[role=status]').textContent = p.textContent; a.dispatchEvent(new CustomEvent('water', { bubbles: true, detail: { name: n, level: w } })); };
+    go.addEventListener('pointerdown', (e) => { if (e.button) return; go.setPointerCapture(e.pointerId); start(); }); for (const x of ['pointerup', 'pointercancel', 'lostpointercapture']) go.addEventListener(x, stop); go.oncontextmenu = (e) => e.preventDefault();
+    go.onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) { key = true; start(); } } }; go.onkeyup = () => { if (key) { key = false; stop(); } }; go.onblur = stop; go.onclick = (e) => { if (e.detail === 0 && !e.isTrusted) { start(); stop(); } };
+    draw();
+  });
+}
+</script>

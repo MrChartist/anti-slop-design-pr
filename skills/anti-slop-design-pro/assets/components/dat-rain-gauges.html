@@ -1,0 +1,64 @@
+<!--
+id: dat-rain-gauges
+title: A year of rain in twelve glass gauges
+use: twelve months, or any short row of amounts, each against what is usual for it
+not: days of a year, or amounts that can be less than nothing
+motion: the glasses fill one after another when they first come into view, half a second each; after that nothing moves by itself
+keys: Tab to the row, arrows read it month by month, Home and End the ends
+picture: wet leaves close up, behind the glass
+-->
+<style>
+.c-dat-rain-gauges{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);font-weight:500;line-height:1.4}
+.c-dat-rain-gauges *{box-sizing:border-box}.c-dat-rain-gauges [hidden]{display:none!important}.c-dat-rain-gauges .in{position:relative;isolation:isolate}.c-dat-rain-gauges :is(h2,h3,p,ul,ol,dl,dt,dd){margin:0;padding:0;list-style:none}
+.c-dat-rain-gauges h2{font:var(--display-weight) var(--h,clamp(2.1rem,6.4cqi,6.4rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-dat-rain-gauges p{text-wrap:pretty}.c-dat-rain-gauges .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-dat-rain-gauges button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.c-dat-rain-gauges :focus-visible{outline:3px solid var(--fo,#fff);outline-offset:3px}
+.c-dat-rain-gauges .as,.c-dat-rain-gauges .go{border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:.9375rem;line-height:1.15;cursor:pointer;user-select:none;-webkit-user-select:none;transition:scale .35s var(--spring),filter .2s}.c-dat-rain-gauges .as:active,.c-dat-rain-gauges .go:active{scale:.96}
+.c-dat-rain-gauges .as svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.c-dat-rain-gauges .as{padding:0 16px 0 13px;background:var(--as,rgb(255 255 255/.13));box-shadow:var(--as-e,inset 0 0 0 .5px rgb(255 255 255/.3),inset 0 1px 0 rgb(255 255 255/.28))}
+@media (hover:hover){.c-dat-rain-gauges .as:hover,.c-dat-rain-gauges .go:hover{filter:brightness(1.08)}}
+.c-dat-rain-gauges .tb{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;padding:clamp(18px,3cqi,34px);background:var(--surface);color:var(--ink);--fo:var(--ink)}
+.c-dat-rain-gauges .tb header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;font-weight:600;font-size:1.125rem;line-height:1.25}.c-dat-rain-gauges .tb header .as{position:static;margin:0;color:inherit;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 18px;background:var(--soft);box-shadow:var(--soft-edge)}
+.c-dat-rain-gauges .tb div{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}.c-dat-rain-gauges .tb table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9375rem}
+.c-dat-rain-gauges .tb :is(th,td){height:38px;padding:0 10px;text-align:right;border-bottom:1px solid color-mix(in srgb,var(--ink) 13%,#0000)}.c-dat-rain-gauges .tb :is(th,td):first-child{text-align:left;padding-left:2px}.c-dat-rain-gauges .tb thead th{position:sticky;top:0;background:var(--surface);color:var(--muted);font-weight:600}.c-dat-rain-gauges .tb tbody th{font-weight:600}
+@media (prefers-reduced-motion:reduce){.c-dat-rain-gauges *,.c-dat-rain-gauges ::before,.c-dat-rain-gauges ::after{transition:none!important;animation:none!important}}
+.c-dat-rain-gauges .in{height:clamp(38rem,66.7cqi,66rem);--tw:min(clamp(38px,5cqi,80px),82%);font-size:clamp(1rem,1.7cqi,1.6rem);color:#fff;background:oklch(from var(--accent) .2 .04 150)}
+.c-dat-rain-gauges .ph{position:absolute;z-index:-1;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);filter:blur(2px) saturate(.9);object-fit:cover;object-position:50% 40%}.c-dat-rain-gauges .in::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(oklch(from var(--accent) .16 .04 155/.86),oklch(from var(--accent) .16 .04 155/.3) 40%,oklch(from var(--accent) .14 .04 155/.2) 66%,oklch(from var(--accent) .12 .03 155/.9) 90%)}
+.c-dat-rain-gauges .say{position:absolute;z-index:1;left:clamp(20px,4cqi,44px);right:clamp(20px,3.2cqi,56px);top:clamp(20px,3.2cqi,56px)}.c-dat-rain-gauges .say h2{padding-right:18cqi}.c-dat-rain-gauges .say p{margin-top:8px}
+.c-dat-rain-gauges .as{position:absolute;z-index:1;right:clamp(20px,3.2cqi,56px);top:clamp(20px,2.8cqi,50px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-dat-rain-gauges .row{position:absolute;z-index:1;left:clamp(46px,6.4cqi,110px);right:clamp(12px,1.8cqi,30px);top:clamp(12.4rem,26.4cqi,27rem);bottom:clamp(54px,6cqi,100px);display:grid;grid-template-columns:repeat(12,1fr)}
+.c-dat-rain-gauges .g{position:relative;display:flex;justify-content:center;--b:#0000}
+.c-dat-rain-gauges .g i{position:relative;width:var(--tw);height:100%;border-radius:7px 7px 14px 14px;background:linear-gradient(90deg,rgb(255 255 255/.4),rgb(255 255 255/.1) 16% 78%,rgb(255 255 255/.3)),rgb(0 0 0/.3);box-shadow:inset 0 0 0 1px rgb(255 255 255/.4),inset 0 -7px 10px -4px rgb(255 255 255/.5),0 16px 22px -8px rgb(0 0 0/.7)}
+.c-dat-rain-gauges .g i::before{content:"";position:absolute;inset:-7px -5px auto;height:12px;border-radius:50%;background:linear-gradient(rgb(255 255 255/.5),rgb(255 255 255/.14));box-shadow:inset 0 0 0 1px rgb(255 255 255/.7)}
+.c-dat-rain-gauges .g u{position:absolute;inset:auto 2px 2px;height:var(--v);border-radius:0 0 12px 12px;transform-origin:50% 100%;background:linear-gradient(90deg,rgb(255 255 255/.5),#0000 24% 74%,rgb(0 0 0/.3)),linear-gradient(oklch(from var(--accent) .8 .1 226),oklch(from var(--accent) .55 .13 240));opacity:.94;transition:scale .7s var(--ease-out) calc(var(--n)*50ms)}.c-dat-rain-gauges .dry u{scale:1 0}
+.c-dat-rain-gauges .g u::before{content:"";position:absolute;inset:-4px 0 auto;height:8px;border-radius:50%;background:oklch(from var(--accent) .92 .05 215)}
+.c-dat-rain-gauges .g i::after{content:"";position:absolute;inset:0 3px 0 auto;width:36%;background:repeating-linear-gradient(0deg,rgb(255 255 255/.75) 0 1px,#0000 1px 10%) 0 0/100% 100%;-webkit-mask:linear-gradient(#0000 2%,#000 5%);mask:linear-gradient(#0000 2%,#000 5%)}
+.c-dat-rain-gauges .g s{position:absolute;left:50%;bottom:var(--w);width:calc(var(--tw) + 10px);height:clamp(9px,1cqi,16px);translate:-50% 50%;border-radius:4px;background:linear-gradient(90deg,oklch(from var(--accent) .5 .1 75),oklch(from var(--accent) .95 .09 92) 32%,oklch(from var(--accent) .72 .12 82) 60%,oklch(from var(--accent) .42 .08 70));box-shadow:0 2px 4px rgb(0 0 0/.55)}
+.c-dat-rain-gauges .g.me s::after{content:"usual";position:absolute;top:calc(100% + 4px);left:50%;translate:-50%;padding:.1em .5em .15em;border-radius:99px;background:oklch(from var(--accent) .2 .04 155);color:#fff;font-weight:600;font-size:clamp(.8125rem,1.4cqi,1.3rem);line-height:1.2}.c-dat-rain-gauges .g b{position:absolute;top:calc(100% + .6em);font-weight:600;font-size:clamp(1rem,1.7cqi,1.6rem);line-height:1.2;color:rgb(255 255 255/.86);padding:3px 9px 4px;border-radius:99px}.c-dat-rain-gauges .g.me b{background:#fff;color:oklch(from var(--accent) .25 .05 155)}.c-dat-rain-gauges .g.me i{box-shadow:inset 0 0 0 2px #fff,inset 0 -7px 10px -4px rgb(255 255 255/.5),0 16px 22px -8px rgb(0 0 0/.7),0 0 34px rgb(255 255 255/.26)}
+.c-dat-rain-gauges .g em{position:absolute;bottom:calc(max(var(--v),var(--w)) + 16px);font:600 clamp(1.5rem,3cqi,3rem)/1 var(--font-display);letter-spacing:-.02em;opacity:0;text-shadow:0 1px 5px #000,0 0 3px #000;white-space:nowrap}.c-dat-rain-gauges .g.me em{opacity:1}
+.c-dat-rain-gauges .row::before{content:"";position:absolute;inset:-20px auto -8px -48px;width:66px;background:linear-gradient(90deg,oklch(from var(--accent) .12 .03 155/.72) 55%,#0000);-webkit-mask:linear-gradient(#0000,#000 24px,#000 calc(100% - 16px),#0000);mask:linear-gradient(#0000,#000 24px,#000 calc(100% - 16px),#0000);pointer-events:none}
+.c-dat-rain-gauges .y{z-index:1;position:absolute;right:calc(100% + 12px);bottom:var(--w);translate:0 50%;font-size:clamp(.9375rem,1.55cqi,1.45rem);color:#fff;text-shadow:0 1px 6px #000,0 0 3px #000;font-variant-numeric:tabular-nums}
+.c-dat-rain-gauges .row input{position:absolute;inset:-12px 0 -44px;width:100%;height:auto;margin:0;opacity:0;cursor:pointer;touch-action:pan-y}.c-dat-rain-gauges .row:has(input:focus-visible){outline:3px solid #fff;outline-offset:12px;border-radius:12px}
+@container (max-width:40rem){.c-dat-rain-gauges .say{right:20px}.c-dat-rain-gauges .as{top:12.4rem;left:20px;right:auto}.c-dat-rain-gauges .in{height:41rem;--tw:19px}.c-dat-rain-gauges .row{top:17.4rem;left:36px;right:10px}.c-dat-rain-gauges .y{right:calc(100% + 6px)}.c-dat-rain-gauges .g b{padding:3px 6px 4px;font-size:.9375rem}.c-dat-rain-gauges .g s{width:26px}}
+@media (forced-colors:active){.c-dat-rain-gauges .g :is(u,s){forced-color-adjust:none}}
+@container (max-width:22rem){.c-dat-rain-gauges .in{height:43rem}.c-dat-rain-gauges .as{top:14.6rem}.c-dat-rain-gauges .row{top:19.6rem}}
+</style>
+<section class="c-dat-rain-gauges" aria-labelledby="dat-rain-gauges-h"><div class="in">
+  <img class="ph" src="pictures/green-2.webp" alt="">
+  <div class="say"><h2 id="dat-rain-gauges-h"></h2><p><span role="status"></span></p></div><button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg>Table</button>
+  <div class="row dry"><input type="range" min="0" max="11" aria-label="Rain, month by month"></div>
+</div><div class="tb" hidden></div></section>
+<script type="module" async>
+const sheet = (s, get) => { const b = s.querySelector('.as'), t = s.querySelector('.tb'), i = s.querySelector('.in'), shut = () => { t.hidden = true; i.inert = false; b.focus(); }; t.onkeydown = (e) => e.key === 'Escape' && shut();
+  b.onclick = () => { const [cap, head, rows] = get(); t.innerHTML = `<header>${cap}<button class="as" type="button">Back</button></header><div tabindex="0" role="region" aria-label="${cap}"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, n) => n ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`; t.hidden = false; i.inert = true; t.querySelector('button').onclick = shut; t.querySelector('button').focus(); }; };
+// Millimetres in the gauge by the shed, a sample year; the brass ring is what is usual for the month.
+const RAIN = [71, 38, 64, 96, 22, 31, 18, 57, 74, 92, 61, 48], USUAL = [55, 41, 42, 44, 49, 45, 45, 50, 49, 69, 59, 55], TOP = 100, M = Array.from({ length: 12 }, (_, i) => new Date(2025, i, 5).toLocaleDateString('en-GB', { month: 'long' })), sum = (a) => a.reduce((x, y) => x + y);
+for (const s of document.querySelectorAll('.c-dat-rain-gauges')) {
+  const $ = (q) => s.querySelector(q), row = $('.row'), read = $('.row input'), most = RAIN.map((v, i) => v / USUAL[i]), top = most.indexOf(Math.max(...most));
+  read.insertAdjacentHTML('beforebegin', [0, 20, 40, 60, 80].map((v) => `<span class="y" style="--w:${v / TOP * 100}%">${v}</span>`).join('') + `<span class="y" style="--w:100%">mm</span>` + RAIN.map((v, i) => `<div class="g" aria-hidden="true" style="--n:${i};--v:${v / TOP * 100}%;--w:${USUAL[i] / TOP * 100}%"><i><u></u></i><s></s><em>${v}</em><b>${M[i][0]}</b></div>`).join(''));
+  const all = [...s.querySelectorAll('.g')], more = sum(RAIN) - sum(USUAL); $('h2').textContent = `${M[top]} brought ${most[top] >= 2 ? 'twice' : 'more than'} its usual rain`;
+  const go = (i) => { read.value = i; all.forEach((g, n) => g.classList.toggle('me', n === i)); const d = RAIN[i] - USUAL[i], t = `${M[i]}: ${RAIN[i]} mm, ${Math.abs(d)} ${d > 0 ? 'more' : 'less'} than usual.`; read.setAttribute('aria-valuetext', t); $('[role=status]').textContent = `${t} The year: ${sum(RAIN)} mm, ${more} more. Sample.`; };
+  read.oninput = () => go(+read.value); read.onpointermove = (e) => { if (e.pointerType === 'mouse') { const r = read.getBoundingClientRect(); go(Math.max(0, Math.min(11, Math.floor((e.clientX - r.left) / r.width * 12)))); } }; read.onpointerleave = (e) => e.pointerType === 'mouse' && go(top); go(top);
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { row.classList.remove('dry'); o.disconnect(); } }, { threshold: .2 }).observe(row);
+  sheet(s, () => ['Rain in millimetres, a sample year', ['Month', 'This year', 'Usual', 'Difference'], [...M.map((m, i) => [m, RAIN[i], USUAL[i], `${RAIN[i] > USUAL[i] ? '+' : '−'}${Math.abs(RAIN[i] - USUAL[i])}`]), ['The year', sum(RAIN), sum(USUAL), `+${more}`]]]);
+}
+</script>

@@ -1,0 +1,49 @@
+<!--
+id: way-skip
+title: The way past the bar, for those who need it
+use: every site with more than a few links before the first word
+not: a page that begins with its words; there is nothing to skip
+motion: comes down from the edge in 220ms on the first Tab and is gone when the focus leaves it; the place you land on lights up once
+keys: Tab shows it, arrows or Tab choose, Enter goes there and the focus goes with you, Escape sends it away
+picture: your own, wide; it is only the page behind
+-->
+<style>
+.c-way-skip{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:36rem;aspect-ratio:3/2;max-height:max(36rem,min(100svh,64rem));overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff}
+.c-way-skip .back{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.c-way-skip::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.7),rgb(0 0 0/.58) 11%,rgb(0 0 0/.08) 30%,rgb(0 0 0/.5) 58%,rgb(0 0 0/.76))}
+.c-way-skip .skip{position:absolute;z-index:3;top:clamp(12px,2cqi,20px);left:50%;display:flex;align-items:center;width:max-content;max-width:calc(100% - 20px);padding:7px;border-radius:min(var(--radius-control),35px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);color:var(--ink);translate:-50% calc(-100% - 40px);opacity:0;transition:translate .22s var(--ease-out),opacity .15s}
+.c-way-skip .skip:focus-within{translate:-50% 0;opacity:1;transition:translate .4s var(--spring),opacity .1s}
+.c-way-skip .skip p{margin:0;padding:0 14px 0 18px;color:var(--muted);font-weight:500;white-space:nowrap}
+.c-way-skip .skip ul{display:flex;list-style:none;margin:0;padding:0}
+.c-way-skip .skip a{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 20px;border-radius:min(var(--radius-control),99px);color:inherit;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.c-way-skip .skip a:focus{outline:none;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-way-skip .skip svg{display:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.c-way-skip .skip a:focus svg{display:block}
+.c-way-skip header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(16px,2.6cqi,26px) clamp(20px,3.6cqi,40px)}
+.c-way-skip header a{display:grid;place-items:center;min-height:44px;padding:0 clamp(6px,1.1cqi,12px);color:inherit;font-weight:600;letter-spacing:-.01em;text-decoration:none}.c-way-skip header>a{padding:0;font:var(--display-weight) 1.375rem/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-way-skip header nav{display:flex}
+.c-way-skip .foot{position:absolute;inset:auto clamp(20px,3.6cqi,40px) clamp(22px,3.6cqi,38px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}
+.c-way-skip .story{outline:none;border-radius:20px}.c-way-skip h2{margin:0;max-width:11ch;font:var(--display-weight) clamp(2.5rem,8cqi,5.25rem)/.97 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-way-skip .story p{margin:12px 0 0;max-width:38ch;font-weight:500;text-wrap:pretty}
+.c-way-skip form{display:flex;align-items:center;flex:0 1 19rem;padding:5px;border-radius:min(var(--radius-control),99px);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}.c-way-skip input{flex:1;min-width:0;height:46px;padding:0 18px;border:0;border-radius:min(var(--radius-control),99px);background:none;color:inherit;font:500 1rem/1 var(--font-body);appearance:none}.c-way-skip input::placeholder{color:rgb(255 255 255/.86)}
+.c-way-skip .try{min-height:46px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:#fff;color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2);font:600 1rem/1 var(--font-body);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;margin-top:18px}
+.c-way-skip :is(header a,.try,input):focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c-way-skip .lit{animation:c-way-skip-lit 1.1s var(--ease-out)}@keyframes c-way-skip-lit{0%,40%{box-shadow:0 0 0 14px rgb(255 255 255/.2)}to{box-shadow:0 0 0 30px rgb(255 255 255/0)}}
+.c-way-skip .story:focus-visible{outline:3px solid #fff;outline-offset:14px}
+@container (max-width:46rem){.c-way-skip::before{background:linear-gradient(rgb(0 0 0/.7),rgb(0 0 0/.56) 11%,rgb(0 0 0/.1) 27%,rgb(0 0 0/.56) 48%,rgb(0 0 0/.78))}.c-way-skip header nav{display:none}.c-way-skip .skip p{display:none}.c-way-skip .skip a{padding:0 15px;font-size:1rem}.c-way-skip .skip a:focus svg{display:none}.c-way-skip form{flex:1 1 100%}}
+@media (forced-colors:active){.c-way-skip .skip a:focus{outline:3px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-way-skip .skip,.c-way-skip .skip:focus-within{transition:none}.c-way-skip .lit{animation:none}}
+</style>
+<div class="c-way-skip">
+  <!-- First in the page, before the bar. It is off the edge, not hidden, or the keyboard could not find it. -->
+  <nav class="skip" aria-label="Go straight to"><p>Go straight to</p><ul><li><a href="#way-skip-story">The story<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6v5a3 3 0 0 1-3 3H6m4-4-4 4 4 4"/></svg></a></li><li><a href="#way-skip-q">Search<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6v5a3 3 0 0 1-3 3H6m4-4-4 4 4 4"/></svg></a></li><li><a href="#way-skip-top">The bar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6v5a3 3 0 0 1-3 3H6m4-4-4 4 4 4"/></svg></a></li></ul></nav>
+  <img class="back" src="pictures/place-25.webp" alt="Ears of barley against a low, orange sun">
+  <header><a href="#/" id="way-skip-top">Field Notes</a><nav aria-label="Main"><a href="#/flowers">Flowers</a><a href="#/birds">Birds</a><a href="#/weather">Weather</a><a href="#/walks">Walks</a><a href="#/maps">Maps</a><a href="#/letters">Letters</a><a href="#/about">About</a></nav></header>
+  <div class="foot"><article class="story" id="way-skip-story" tabindex="-1" aria-labelledby="way-skip-h"><h2 id="way-skip-h">Nine days of barley</h2><p>With a keyboard, eight presses come before this line. Unless there is a way past.</p><button class="try" type="button">Show the way past</button></article>
+    <form role="search"><input id="way-skip-q" type="search" placeholder="Search the notes" aria-label="Search the notes"></form></div>
+</div>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-way-skip')) {
+  const links = [...s.querySelectorAll('.skip a')];
+  s.querySelector('.skip').addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const t = s.querySelector(a.hash), box = t.closest('form') || t; t.focus({ preventScroll: true }); box.classList.remove('lit'); box.offsetWidth; box.classList.add('lit'); });
+  s.querySelector('.skip').addEventListener('keydown', (e) => { const i = links.indexOf(document.activeElement), n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); links[(i + n + links.length) % links.length].focus(); } if (e.key === 'Escape') document.activeElement.blur(); });
+  s.querySelector('.try').onclick = () => links[0].focus({ preventScroll: true }); s.querySelector('form').onsubmit = (e) => e.preventDefault(); s.querySelector('header').addEventListener('click', (e) => e.target.closest('a') && e.preventDefault()); // Demo only: real links load real pages.
+}
+</script>

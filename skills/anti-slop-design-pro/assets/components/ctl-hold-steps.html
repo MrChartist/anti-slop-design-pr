@@ -1,0 +1,50 @@
+<!--
+id: ctl-hold-steps
+title: Keep holding while one thing after another is done; let go and it stops there
+use: one press that sets off several things you would want to stop half-way: shutting a house, closing a till, ending a day
+not: one thing that is done at once, or steps that cannot be taken back
+motion: light runs along the button, a stretch for each step, and the room answers step by step; what was only begun runs back when you let go
+keys: hold Space or Enter; Escape stops as well. After that "Open it again" takes back everything that was done
+picture: the place that is being shut, whole, by day. The night is made from the same photograph
+-->
+<style>
+.c-ctl-hold-steps{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-ctl-hold-steps *{box-sizing:border-box}
+.c-ctl-hold-steps :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-ctl-hold-steps :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-ctl-hold-steps :where(p){text-wrap:pretty}
+.c-ctl-hold-steps button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-ctl-hold-steps img{display:block;max-width:none}
+.c-ctl-hold-steps :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-ctl-hold-steps [hidden]{display:none!important}
+.c-ctl-hold-steps .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ctl-hold-steps{color:#fff;background:oklch(from var(--accent) .2 .03 195)}
+.c-ctl-hold-steps .in{display:grid;grid-template-columns:minmax(0,1fr);min-height:clamp(40rem,66.6cqi,64rem)}
+.c-ctl-hold-steps .pic{position:absolute;inset:0;z-index:-1;overflow:hidden}.c-ctl-hold-steps .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 60%}.c-ctl-hold-steps .dark{opacity:0;filter:brightness(.34) saturate(.55) hue-rotate(38deg);transition:opacity .8s}.c-ctl-hold-steps[data-n="2"] .dark{opacity:.3}.c-ctl-hold-steps[data-n="3"] .dark{opacity:.7}.c-ctl-hold-steps[data-n="4"] .dark{opacity:1}
+.c-ctl-hold-steps .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(4 20 22/.84),rgb(4 20 22/.62) 36%,#0000 66%)}
+.c-ctl-hold-steps .w{display:flex;flex-direction:column;justify-content:space-between;gap:30px;width:min(54%,46rem);padding:clamp(24px,4.4cqi,72px)}
+.c-ctl-hold-steps h2{font-size:clamp(2.8rem,6.6cqi,6.5rem);line-height:.96}
+.c-ctl-hold-steps ol{display:grid;gap:6px;font-size:clamp(1.25rem,2.2cqi,2rem);font-weight:600}.c-ctl-hold-steps li{display:grid;grid-template-columns:32px 1fr;align-items:center;gap:16px;min-height:48px;color:rgb(255 255 255/.86);transition:color .3s}.c-ctl-hold-steps li i{position:relative;width:32px;height:32px}.c-ctl-hold-steps li i::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fff calc(var(--f,0)*100%),rgb(255 255 255/.42) 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(var(--in,78%) - 1px),#000 var(--in,78%));mask:radial-gradient(closest-side,#0000 calc(var(--in,78%) - 1px),#000 var(--in,78%))}.c-ctl-hold-steps li.on{color:#fff}.c-ctl-hold-steps li.on i::before{--in:0%;background:#fff}.c-ctl-hold-steps li i::after{content:"";position:absolute;left:12px;top:7px;width:7px;height:12px;border:solid oklch(from var(--accent) .25 .05 195);border-width:0 3px 3px 0;rotate:42deg;opacity:0;transition:opacity .2s .1s}.c-ctl-hold-steps li.on i::after{opacity:1}
+.c-ctl-hold-steps .h{position:relative;width:100%;height:88px;border-radius:99px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:1.375rem;font-weight:650;letter-spacing:-.015em;color:#fff;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .35s var(--spring)}.c-ctl-hold-steps .h.dn{scale:.975}
+.c-ctl-hold-steps .h::before{content:"";position:absolute;inset:0;opacity:min(1,var(--p,0)*30);transform:translateX(calc(var(--p,0)*100% - 100%));background:linear-gradient(90deg,oklch(from var(--accent) .58 .16 46),oklch(from var(--accent) .68 .17 58) 88%,#fff);box-shadow:0 0 44px oklch(from var(--accent) .85 .15 75)}
+.c-ctl-hold-steps .h::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 calc(25% - 1px),rgb(255 255 255/.4) 0 calc(25% + 1px),#0000 0) 0 0/100% 100%,linear-gradient(90deg,#0000 calc(50% - 1px),rgb(255 255 255/.4) 0 calc(50% + 1px),#0000 0),linear-gradient(90deg,#0000 calc(75% - 1px),rgb(255 255 255/.4) 0 calc(75% + 1px),#0000 0);-webkit-mask:linear-gradient(#000 24%,#0000 0 76%,#000 0);mask:linear-gradient(#000 24%,#0000 0 76%,#000 0);opacity:.9}
+.c-ctl-hold-steps .h span{position:relative;z-index:1;text-shadow:0 1px 5px oklch(from var(--accent) .25 .06 50/.8)}
+.c-ctl-hold-steps .foot{display:grid;gap:18px}.c-ctl-hold-steps .un{height:52px;justify-self:start;padding:0 24px;border-radius:99px;font-weight:650;color:#10201f;background:linear-gradient(#fff,#e8eeee);box-shadow:0 1px 2px rgb(0 0 0/.3),0 12px 22px -8px rgb(0 0 0/.5)}.c-ctl-hold-steps .un[inert]{opacity:0}
+@container (max-width:39.99rem){.c-ctl-hold-steps .in{min-height:50rem}.c-ctl-hold-steps .pic img{object-position:84% 100%;height:46%}.c-ctl-hold-steps .pic::after{background:linear-gradient(#0000 30%,oklch(from var(--accent) .2 .03 195) 46%)}.c-ctl-hold-steps .w{width:100%;justify-content:end;gap:20px;padding:22px 20px 20px}.c-ctl-hold-steps .un{width:100%}.c-ctl-hold-steps .foot{gap:12px}}
+@media (prefers-reduced-motion:reduce){.c-ctl-hold-steps *,.c-ctl-hold-steps ::before,.c-ctl-hold-steps ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-ctl-hold-steps" data-n="0" aria-labelledby="ctl-hold-steps-h"><div class="in"><div class="w"><div><h2 id="ctl-hold-steps-h"></h2></div><ol></ol><div class="foot"><button class="un" type="button" inert>Open it again</button><button class="h" type="button"><span></span></button></div></div><div class="pic"><img src="pictures/place-5.webp" alt="A wooden boathouse at the edge of a green mountain lake"><img class="dark" src="pictures/place-5.webp" alt=""></div></div><p class="sr" role="status"></p></section>
+<script type="module" async>
+/* before and after, in the order they are done; EACH is how long one takes, in seconds */
+const DO = [['Boats in', 'The boats are in'], ['Stove out', 'The stove is out'], ['Shutters down', 'The shutters are down'], ['Door locked', 'The door is locked']], EACH = 1.1, HEAD = ['Leaving the boathouse?', 'Boats in, the rest to go', 'Shutters and door to go', 'Dark, but not locked', 'All shut. Go well'];
+for (const s of document.querySelectorAll('.c-ctl-hold-steps')) {
+  const $ = (q) => s.querySelector(q), h = $('h2'), ol = $('ol'), b = $('.h'), t = $('.h span'), un = $('.un'), st = $('[role=status]'); let p = 0, done = 0, held = false, raf = 0, last = 0;
+  ol.innerHTML = DO.map(([a]) => `<li><i></i><span>${a}</span></li>`).join(''); const L = [...ol.children], N = DO.length;
+  const draw = () => { b.style.setProperty('--p', p / N); L.forEach((l, i) => { l.style.setProperty('--f', Math.max(0, Math.min(1, p - i))); }); };
+  const say = (talk) => { s.dataset.n = done; h.textContent = HEAD[done]; L.forEach((l, i) => { l.classList.toggle('on', i < done); l.lastChild.textContent = DO[i][+(i < done)]; }); un.inert = !done || held; t.textContent = done === N ? 'Shut' : held ? 'Keep holding' : done ? 'Hold to go on' : 'Hold to shut it'; b.setAttribute('aria-disabled', String(done === N)); if (talk) st.textContent = done ? DO[done - 1][1] : 'Everything is on again.'; };
+  const f = (n) => { let dt = Math.min(.1, (n - last) / 1000); last = n; if (held) p = Math.min(N, p + dt / EACH); else p = Math.max(done, p - dt * 2.6); if (held && Math.floor(p + 1e-6) > done) { done = Math.floor(p + 1e-6); navigator.vibrate?.(12); if (done === N) { held = false; b.classList.remove('dn'); } say(true); } draw(); raf = held || p > done ? requestAnimationFrame(f) : 0; };
+  const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(f); } }, down = () => { if (done === N || held) return; held = true; b.classList.add('dn'); say(); run(); }, up = () => { if (!held) return; held = false; b.classList.remove('dn'); say(); run(); };
+  b.addEventListener('pointerdown', (e) => { if (e.button) return; b.setPointerCapture(e.pointerId); down(); }); for (const n of ['pointerup', 'pointercancel', 'blur']) b.addEventListener(n, up); b.addEventListener('contextmenu', (e) => e.preventDefault()); b.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) down(); } else if (e.key === 'Escape') up(); }); b.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); up(); } });
+  un.onclick = () => { done = 0; say(true); b.focus({ preventScroll: true }); run(); if (matchMedia('(prefers-reduced-motion:reduce)').matches) { p = 0; draw(); } }; say(); draw();
+}
+</script>

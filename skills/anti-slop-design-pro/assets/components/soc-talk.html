@@ -1,0 +1,72 @@
+<!--
+id: soc-talk
+title: A talk under a question, with answers inside answers
+use: a question that people who live with it should discuss: a street, a menu, a timetable
+not: praise under a product; and not without somebody who reads it every day
+motion: when the order changes every talk slides to its new place, 420ms; what you write opens a gap and lands in it
+keys: Tab through the talks, Enter on Answer opens a field under it, Escape shuts that field, Ctrl or Cmd with Enter sends
+picture: of what it is about; the people are pictures of things they chose
+-->
+<style>
+.c-soc-talk{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-soc-talk .in{display:grid;gap:clamp(20px,4cqi,52px)}
+.c-soc-talk .ask{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;min-height:24rem;padding:clamp(20px,3.4cqi,36px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-soc-talk .ask>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:46% 60%}.c-soc-talk .ask::after{content:"";position:absolute;z-index:-1;inset:34% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.76) 74%)}
+.c-soc-talk h2{margin:0;font:var(--display-weight) clamp(2.2rem,6cqi,3.5rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-soc-talk .ask p{margin:12px 0 0;font-weight:500;line-height:1.45;text-wrap:pretty}
+.c-soc-talk .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.c-soc-talk h3{margin:0;font:var(--display-weight) 1.5rem/1.1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-soc-talk fieldset{all:unset;position:relative;display:grid;grid-template-columns:repeat(3,auto);padding:4px;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}
+.c-soc-talk fieldset label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:min(var(--radius-control),22px);font-weight:600;font-size:var(--text-1);cursor:pointer}.c-soc-talk fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.c-soc-talk fieldset label:has(:checked){background:var(--soft);box-shadow:var(--soft-edge)}.c-soc-talk fieldset:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.c-soc-talk ol{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.c-soc-talk .c{display:grid;grid-template-columns:48px minmax(0,1fr);gap:2px 14px;padding:12px 0}
+.c-soc-talk .c>.av{width:48px;height:48px;object-fit:contain;padding:5px;box-sizing:border-box;border-radius:min(var(--radius-control),50%);background:var(--soft);box-shadow:var(--soft-edge)}.c-soc-talk .c>.av.y{display:grid;place-items:center;font-style:normal;font-weight:600;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-soc-talk .c b{font-weight:600}.c-soc-talk .c small{margin-left:8px;font-size:var(--text-1);font-weight:500;color:var(--muted)}
+.c-soc-talk .c p{margin:2px 0 0;line-height:1.5;overflow-wrap:anywhere;text-wrap:pretty;white-space:pre-line}.c-soc-talk .gone p{color:var(--muted)}
+.c-soc-talk ol ol{grid-column:2}.c-soc-talk ol ol .c{grid-template-columns:36px minmax(0,1fr);gap:0 12px;padding:8px 0}.c-soc-talk ol ol .c>.av{width:36px;height:36px;padding:4px;font-size:var(--text-1)}
+.c-soc-talk button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:inline-grid;place-items:center;min-height:44px;font-weight:600;border-radius:min(var(--radius-control),24px);transition:scale .35s var(--spring),box-shadow .18s}.c-soc-talk button:active{scale:.96}
+.c-soc-talk .do{display:flex;gap:20px;margin:0}.c-soc-talk .do button{color:var(--muted);font-size:var(--text-2)}
+.c-soc-talk form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;padding:6px;border-radius:min(var(--radius-control),31px);background:var(--well);box-shadow:var(--well-edge)}
+.c-soc-talk form:focus-within{box-shadow:var(--well-edge),inset 0 0 0 2px var(--ink)}
+.c-soc-talk textarea{box-sizing:border-box;width:100%;min-height:48px;max-height:9rem;padding:12px 10px 10px 18px;border:0;outline:0;resize:none;background:none;color:var(--ink);font:500 1rem/1.5 var(--font-body);field-sizing:content}.c-soc-talk textarea::placeholder{color:var(--muted);opacity:1}
+.c-soc-talk form button{min-height:48px;padding:0 22px;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}.c-soc-talk form button:active{box-shadow:var(--dim-down)}
+.c-soc-talk .c form{grid-column:2;margin:4px 0 6px}
+.c-soc-talk [role=status]{min-height:1.5em;margin:8px 0 0;font-weight:500;font-size:var(--text-1);color:var(--muted)}
+.c-soc-talk button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-soc-talk .c:focus{outline:0}
+@media (hover:hover){.c-soc-talk .do button:hover{color:var(--ink)}}
+@container (min-width:52rem){.c-soc-talk .in{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:start}.c-soc-talk .ask{height:40.5rem;box-sizing:border-box}/* The talk scrolls beside the question, so the question stays in sight. */.c-soc-talk .in>div:last-child{display:flex;flex-direction:column;height:40.5rem}.c-soc-talk .list{flex:1;align-content:start;overflow-y:auto;scrollbar-width:thin;margin:0 -10px;padding:0 10px 40px;-webkit-mask:linear-gradient(#000 calc(100% - 64px),#0000);mask:linear-gradient(#000 calc(100% - 64px),#0000)}}
+@container (max-width:30rem){.c-soc-talk fieldset{width:100%;box-sizing:border-box;grid-template-columns:1fr 1fr 1.3fr}.c-soc-talk fieldset label{padding:0 6px}}
+@media (forced-colors:active){.c-soc-talk form button{border:1px solid ButtonText}.c-soc-talk fieldset label:has(:checked){outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-soc-talk button{transition:none}}
+/* A very long word breaks and stays in its box */
+.c-soc-talk{overflow-wrap:break-word}.c-soc-talk :where(*){min-width:0}.c-soc-talk :is(button,a,td,th,label,li){overflow-wrap:anywhere}
+</style>
+<section class="c-soc-talk" aria-labelledby="soc-talk-h"><div class="in">
+  <div class="ask"><img src="pictures/city-5.webp" alt="A cobbled lane between red brick houses, with one gas lamp"><h2 id="soc-talk-h">Shall we shut the lane to cars this summer?</h2><p>June to September, except for deliveries before ten. The street meeting decides on the 12th and reads all of this first.</p></div>
+  <div><div class="top"><h3></h3><fieldset aria-label="Order"><label><input type="radio" name="soc-talk-order" value="new" checked>Newest</label><label><input type="radio" name="soc-talk-order" value="old">Oldest</label><label><input type="radio" name="soc-talk-order" value="most">Most answered</label></fieldset></div>
+    <form class="main"><textarea rows="1" maxlength="600" aria-label="What do you think" placeholder="What do you think?"></textarea><button type="submit">Send</button></form><p role="status"></p>
+    <ol class="list"></ol></div>
+</div></section>
+<script type="module" async>
+// who, their picture, minutes ago, what they said, answers
+const TALK = [['Marit, no. 14', 'pictures/thing-9.webp', 52, 'Yes. My two could play outside the door again, and I could hear the lamp hum.', [['Joost, no. 3', 'pictures/thing-4.webp', 31, 'It does hum. I thought it was me.']]], ['Elke, the bakery', 'pictures/thing-2.webp', 190, 'Flour comes at eleven on Tuesdays and there is nobody else who brings it. Make it eleven and I am for it.', [['Marit, no. 14', 'pictures/thing-9.webp', 160, 'Eleven would be fine with us.'], ['Sef, street meeting', 'pictures/thing-8.webp', 150, 'Noted for the 12th: until eleven on Tuesdays.']]], ['Ada, no. 22', 'pictures/thing-3.webp', 1500, 'I walk with a stick, and a taxi to the door is not a luxury. How would that work?', []]];
+for (const [n, s] of [...document.querySelectorAll('.c-soc-talk')].entries()) {
+  const $ = (q) => s.querySelector(q), list = $('.list'), say = $('[role=status]'), rel = new Intl.RelativeTimeFormat(document.documentElement.lang || undefined, { numeric: 'auto' }), calm = matchMedia('(prefers-reduced-motion:reduce)'); let id = 0;
+  for (const r of s.querySelectorAll('fieldset input')) r.name = `soc-talk-${n}`;
+  const make = ([who, pic, ago, text, answers = []], own) => ({ id: id++, who, pic, ago, text, own, gone: false, answers: answers.map((a) => make(a)) }), all = TALK.map((t) => make(t)), when = (m) => m < 1 ? 'just now' : m < 60 ? rel.format(-m, 'minute') : m < 1440 ? rel.format(-Math.round(m / 60), 'hour') : rel.format(-Math.round(m / 1440), 'day');
+  const el = (c, deep) => { const li = document.createElement('li'); li.className = `c${c.gone ? ' gone' : ''}`; li.dataset.id = c.id; li.tabIndex = -1; li.innerHTML = `${c.own ? '<i class="av y" aria-hidden="true">Y</i>' : `<img class="av" src="${c.pic}" alt="">`}<div><b></b><small></small><p></p><div class="do">${c.gone ? '<button type="button" data-do="back">Put it back</button>' : `<button type="button" data-do="answer">Answer</button>${c.own ? '<button type="button" data-do="take">Take back</button>' : ''}`}</div></div>`; li.querySelector('b').textContent = c.who; li.querySelector('small').textContent = when(c.ago); li.querySelector('p').textContent = c.gone ? 'You took this back.' : c.text; if (!deep && c.answers.length) { const ol = document.createElement('ol'); ol.append(...c.answers.map((a) => el(a, true))); li.append(ol); } return li; };
+  const count = () => all.reduce((k, c) => k + !c.gone + c.answers.filter((a) => !a.gone).length, 0);
+  // Every talk remembers where it was and slides from there.
+  const draw = () => { const was = new Map([...list.children].map((l) => [l.dataset.id, l.getBoundingClientRect().top])), by = $('fieldset :checked').value, l = [...all].sort(by === 'new' ? (a, b) => a.ago - b.ago || b.id - a.id : by === 'old' ? (a, b) => b.ago - a.ago || a.id - b.id : (a, b) => b.answers.length - a.answers.length || a.ago - b.ago);
+    list.replaceChildren(...l.map((c) => el(c))); $('h3').textContent = `${count()} so far`; if (calm.matches || !was.size) return; for (const x of list.children) { const y = was.get(x.dataset.id), d = y === undefined ? null : y - x.getBoundingClientRect().top; if (d === null) x.animate([{ opacity: 0, translate: '0 -16px' }, {}], { duration: 380, easing: 'cubic-bezier(.2,1.1,.4,1)' }); else if (Math.abs(d) > 1) x.animate([{ translate: `0 ${d}px` }, { translate: '0 0' }], { duration: 420, easing: 'cubic-bezier(.3,.8,.2,1)' }); } };
+  const find = (k) => { for (const c of all) { if (c.id === k) return [c, c]; const a = c.answers.find((x) => x.id === k); if (a) return [a, c]; } }, at = (k, q = '') => list.querySelector(`[data-id="${k}"]${q}`);
+  const read = (form) => { const f = form.querySelector('textarea'), t = f.value.trim(); if (!t) { say.textContent = 'There is nothing in it yet.'; f.focus(); } return t; }, put = (t) => make(['You', '', 0, t], true), tell = (c) => s.dispatchEvent(new CustomEvent('said', { bubbles: true, detail: c.text }));
+  $('.main').addEventListener('submit', (e) => { e.preventDefault(); const t = read(e.target); if (!t) return; const c = put(t); all.push(c); e.target.reset(); draw(); say.textContent = 'It is in the talk now.'; tell(c); });
+  s.addEventListener('keydown', (e) => { if (!e.target.matches('textarea')) return; if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); e.target.form.requestSubmit(); } if (e.key === 'Escape' && !e.target.form.matches('.main')) { const li = e.target.closest('li'); e.target.form.remove(); li.querySelector('[data-do=answer]').focus(); } });
+  s.addEventListener('change', (e) => { if (e.target.closest('fieldset')) draw(); });
+  list.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const li = b.closest('li'), [c, root] = find(+li.dataset.id), what = b.dataset.do;
+    if (what !== 'answer') { c.gone = what === 'take'; draw(); at(c.id, ` [data-do=${c.gone ? 'back' : 'answer'}]`)?.focus(); say.textContent = c.gone ? 'Taken back. Nobody sees it.' : 'It is there again.'; return; }
+    list.querySelector('form')?.remove(); const f = document.createElement('form'); f.innerHTML = '<textarea rows="1" maxlength="600"></textarea><button type="submit">Send</button>'; f.firstChild.ariaLabel = f.firstChild.placeholder = `Answer ${c.who.split(',')[0]}`; b.closest('li>div').after(f); f.firstChild.focus(); f.addEventListener('submit', (v) => { v.preventDefault(); const t = read(f); if (!t) return; const a = put(t); root.answers.push(a); draw(); at(a.id)?.focus({ preventScroll: true }); say.textContent = `Your answer is under ${root.who.split(',')[0]}.`; tell(a); }); });
+  draw();
+}
+</script>

@@ -1,0 +1,71 @@
+<!--
+id: head-search-results
+title: The title is what you searched for, and you can go on typing in it
+use: a page of results: pictures, books, parts, places
+not: the page where the search begins; and not when there is only ever one result
+motion: the results that stay slide to their new places in 420ms, the others fade; the title gets smaller as it gets longer, nothing jumps
+keys: the title is a field: type in it, Escape puts back what you came with; the narrower words are buttons, pressed again they come off
+picture: fourteen flower and fruit plates, 1680 to 1812, named and dated as their museum does
+-->
+<style>
+.c-head-search-results{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#fbfaf7;color:#1a2218;font-family:var(--font-body)}
+.c-head-search-results .in{height:45rem;display:flex;flex-direction:column;padding:clamp(16px,2.6cqi,26px) 0 0}
+.c-head-search-results form{position:relative;display:grid;margin:0 clamp(18px,4.2cqi,48px)}
+/* The field and a hidden twin of its words share one place, so the caret stands in the title itself. */
+.c-head-search-results input{all:unset;box-sizing:border-box;width:100%;min-width:0;height:1.16em;font:var(--display-weight) var(--fs,12rem)/1.16 var(--font-display);letter-spacing:-.062em;font-stretch:var(--display-stretch);caret-color:#d8401f;transition:font-size .25s var(--ease-out);padding-right:64px}.c-head-search-results input::placeholder{color:#1a2218;opacity:.3}.c-head-search-results input::selection{background:#ffd9a8}
+.c-head-search-results .rule{height:2px;background:#1a2218;transform-origin:0 0;opacity:0;transition:opacity .2s}.c-head-search-results form:focus-within .rule{opacity:1}
+.c-head-search-results .twin{position:absolute;visibility:hidden;white-space:pre;font:var(--display-weight) 100px/1 var(--font-display);letter-spacing:-.062em;font-stretch:var(--display-stretch)}
+.c-head-search-results sup{position:absolute;left:var(--sx,0);top:.62em;font:var(--display-weight) calc(var(--fs,12rem)*.27)/1 var(--font-display);letter-spacing:-.04em;color:#d8401f;pointer-events:none;transition:left .25s var(--ease-out),font-size .25s var(--ease-out)}
+.c-head-search-results button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-head-search-results button:focus-visible,.c-head-search-results li a:focus-visible{outline:3px solid #1a2218;outline-offset:3px}
+.c-head-search-results .wipe{position:absolute;right:0;top:50%;translate:0 -50%;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(168deg,#fff,#efeee8);box-shadow:var(--soft-edge)}.c-head-search-results .wipe svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.c-head-search-results [hidden]{display:none!important}
+.c-head-search-results .bar{display:flex;align-items:center;gap:8px;margin:14px 0 0;padding:4px clamp(18px,4.2cqi,48px) 14px;overflow:auto hidden;scrollbar-width:none;flex:none}
+.c-head-search-results .count{margin:0 18px 0 0;font:var(--display-weight) 1.375rem/1.2 var(--font-display);letter-spacing:-.03em;white-space:nowrap}
+.c-head-search-results .bar button{flex:none;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border-radius:min(var(--radius-control),99px);background:linear-gradient(168deg,#fff,#f1f0ea);box-shadow:var(--soft-edge);font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;transition:scale .3s var(--spring)}.c-head-search-results .bar button:active{scale:.95}.c-head-search-results .bar button small{font-size:.9375rem;font-weight:550;opacity:.72}
+.c-head-search-results .bar [aria-pressed=true]{background:linear-gradient(rgb(255 255 255/.2),#0000 50%),#1f5135;color:#fff;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 10px 18px -10px rgb(20 50 30/.9)}
+.c-head-search-results ul{list-style:none;margin:0;flex:1;min-height:0;position:relative;overflow:auto hidden;scrollbar-width:none}
+.c-head-search-results li{position:absolute;top:8px;left:0;height:calc(100% - 8px);opacity:0;visibility:hidden;scale:.94;transition:translate .42s var(--ease-move),opacity .22s,scale .3s,visibility .3s}.c-head-search-results li.on{opacity:1;visibility:visible;scale:1}.c-head-search-results.still li{transition:none}
+.c-head-search-results li a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
+.c-head-search-results li img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 38%;border-radius:var(--r-m) var(--r-m) 0 0;corner-shape:var(--corner);background:#ddd}
+.c-head-search-results li span{order:-1;min-height:3.7rem;padding:0 2px 10px;display:block;font-weight:600;font-size:1.1875rem;line-height:1.3;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.c-head-search-results li small{display:block;font-size:1rem;letter-spacing:0;font-weight:500;color:#5a6357;overflow:hidden;text-overflow:ellipsis}
+.c-head-search-results li.none{opacity:1;visibility:visible;scale:1;position:absolute;inset:0;padding:20px clamp(18px,4.2cqi,48px);font-weight:550;font-size:1.25rem;line-height:1.5;margin:0}
+@media (hover:hover){.c-head-search-results li a:hover span{text-decoration:underline;text-underline-offset:.24em}}
+@container (max-width:40rem){.c-head-search-results .in{height:44rem}.c-head-search-results input{padding-right:58px}.c-head-search-results .count{margin-right:8px}}
+@media (forced-colors:active){.c-head-search-results .bar [aria-pressed=true]{background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.c-head-search-results,.c-head-search-results *{transition:none!important}}
+</style>
+<header class="c-head-search-results"><div class="in">
+  <form role="search"><span class="twin" aria-hidden="true"></span><sup aria-hidden="true"></sup><input type="text" value="lily" aria-label="Search the plates" placeholder="flower" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="40"><button class="wipe" type="button" aria-label="Empty the title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button><div class="rule"></div></form>
+  <div class="bar" role="group" aria-label="Narrower"><p class="count" role="status"></p></div>
+  <ul aria-label="Results"></ul>
+</div></header>
+<script type="module" async>
+/* name, maker, year, other words people would use, picture */
+const PLATES = [
+  ['Orange lily', 'Thomas Curtis', 1807, 'flower red orange', 'pictures/plate-2.webp'], ['White Cape-Coast lily', 'Sydenham Edwards', 1806, 'flower white', 'pictures/plate-10.webp'], ['Turban lily', 'De Gouy', 1802, 'flower red pink', 'pictures/plate-6.webp'], ['Solomon’s lily', 'Robert John Thornton', 1799, 'flower purple black dragon arum calla', 'pictures/plate-1.webp'],
+  ['Pontic rhododendron', 'Robert John Thornton', 1799, 'flower pink purple butterfly', 'pictures/plate-12.webp'], ['Blue passion-flower', 'Robert John Thornton', 1799, 'flower blue white', 'pictures/plate-9.webp'], ['A group of auriculas', 'Robert John Thornton', 1803, 'flower purple yellow mountain', 'pictures/plate-3.webp'], ['American cowslip', 'Thomas Warner', 1801, 'flower pink sea', 'pictures/plate-5.webp'], ['Large flowering sensitive plant', 'Joseph Constantine Stadler', 1799, 'flower red bird mountain', 'pictures/plate-14.webp'], ['Marigolds, anemone, jasmine', 'Jean-Baptiste Monnoyer', 1680, 'flower orange white basket', 'pictures/plate-8.webp'],
+  ['Peaches', 'George Brookshaw', 1805, 'fruit red pink', 'pictures/plate-4.webp'], ['Plums', 'George Brookshaw', 1806, 'fruit purple yellow', 'pictures/plate-7.webp'], ['Cherries', 'George Brookshaw', 1805, 'fruit red black', 'pictures/plate-13.webp'], ['Melon', 'George Brookshaw', 1812, 'fruit green orange yellow', 'pictures/plate-11.webp'],
+];
+const NARROW = ['red', 'white', 'purple', 'orange', 'pink', 'yellow', 'blue', 'black', 'flower', 'fruit', 'bird', 'mountain', 'Thornton', 'Brookshaw'], TEN = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+for (const s of document.querySelectorAll('.c-head-search-results')) {
+  const $ = (q) => s.querySelector(q), field = $('input'), bar = $('.bar'), list = $('ul'), twin = $('.twin'), first = field.value, flat = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), hay = PLATES.map((p) => flat(p.slice(0, 4).join(' '))), on = new Set(); let hits = [];
+  list.innerHTML = PLATES.map(([n, m, y, , p]) => `<li><a href="#/${flat(n).replace(/[^a-z]+/g, '-')}"><img src="${p}" alt="" loading="lazy"><span>${n}<small>${m}, ${y === 1680 ? 'about ' : ''}${y}</small></span></a></li>`).join('') + '<li class="none" hidden></li>'; const rows = [...list.children].slice(0, -1), none = $('.none');
+  /* A word fits if some word on the plate begins with it, with or without its last s. */
+  const fits = (i, w) => ` ${hay[i].replace(/[^a-z0-9]+/g, ' ')}`.includes(` ${w}`) || (w.length > 3 && w.endsWith('s') && ` ${hay[i].replace(/[^a-z0-9]+/g, ' ')}`.includes(` ${w.slice(0, -1)}`)) || (w.endsWith('ies') && hay[i].includes(`${w.slice(0, -3)}y`));
+  const find = (words) => PLATES.map((_, i) => i).filter((i) => words.every((w) => fits(i, w)));
+  const lay = () => { const W = s.clientWidth, H = list.clientHeight, side = Math.max(18, Math.min(48, W * .042)), gap = W < 640 ? 12 : 16, n = hits.length, w = Math.max(W < 640 ? 210 : 214, Math.min(H * .86, (W - side * 2 - gap * (n - 1)) / Math.max(1, n))); rows.forEach((r, i) => { const k = hits.indexOf(i); r.classList.toggle('on', k >= 0); if (k >= 0) { r.style.width = `${w}px`; r.style.translate = `${side + k * (w + gap)}px 0`; } r.inert = k < 0; }); none.style.display = ''; };
+  const size = () => { twin.textContent = field.value || field.placeholder; const room = $('form').clientWidth - 130, big = Math.min(Math.max(s.clientWidth * .2, Math.min(116, s.clientWidth * .32)), 208); const fs = Math.max(38, Math.min(big, room / (twin.offsetWidth * 1.03) * 100)); s.style.setProperty('--fs', `${fs.toFixed(1)}px`); const end = twin.offsetWidth * fs / 100 + fs * .05 + 4; s.style.setProperty('--sx', `${end.toFixed(1)}px`); $('sup').hidden = !hits.length || !field.value || end > room + 20; };
+  const draw = (keep) => {
+    const typed = flat(field.value).split(/[^a-z0-9]+/).filter(Boolean); if (!keep) for (const w of [...on]) if (!find([...typed, ...on].map(flat)).length) on.delete(w); hits = find([...typed, ...[...on].map(flat)]); const n = hits.length;
+    $('sup').textContent = n; $('.count').textContent = `${TEN[n] || n} ${n === 1 ? 'plate' : 'plates'}`; $('.wipe').hidden = !field.value;
+    /* Only words that still split what is there. */
+    const more = NARROW.filter((w) => on.has(w) || (!typed.includes(flat(w)) && hits.some((i) => fits(i, flat(w))) && hits.filter((i) => fits(i, flat(w))).length < n)).sort((a, b) => on.has(b) - on.has(a)).slice(0, 6);
+    for (const b of bar.querySelectorAll('button')) b.remove(); bar.insertAdjacentHTML('beforeend', n ? more.map((w) => `<button type="button" data-w="${w}" aria-pressed="${on.has(w)}">${w}${on.has(w) ? '' : ` <small>${hits.filter((i) => fits(i, flat(w))).length}</small>`}</button>`).join('') : ['lily', 'fruit', 'bird', '1806'].map((w) => `<button type="button" data-s="${w}">${w}</button>`).join(''));
+    none.hidden = n > 0; none.textContent = n ? '' : `Nothing here is called “${field.value.trim()}”. These words do find something.`; size(); lay();
+  };
+  field.addEventListener('input', () => { list.scrollLeft = 0; draw(); }); field.addEventListener('keydown', (e) => { if (e.key === 'Escape') { field.value = first; on.clear(); draw(); } }); $('form').addEventListener('submit', (e) => e.preventDefault());
+  $('.wipe').onclick = () => { field.value = ''; on.clear(); draw(); field.focus({ preventScroll: true }); };
+  bar.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.s) { field.value = b.dataset.s; on.clear(); draw(); field.focus({ preventScroll: true }); return; } const w = b.dataset.w; on.has(w) ? on.delete(w) : on.add(w); list.scrollLeft = 0; draw(true); bar.querySelector(`[data-w="${w}"]`)?.focus({ preventScroll: true }); });
+  list.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); $('.count').textContent = `Opening ${a.querySelector('span').firstChild.textContent}`; } });
+  s.classList.add('still'); draw(); requestAnimationFrame(() => requestAnimationFrame(() => s.classList.remove('still'))); new ResizeObserver(() => { size(); lay(); }).observe(s); document.fonts?.ready.then(() => { size(); lay(); });
+}
+</script>

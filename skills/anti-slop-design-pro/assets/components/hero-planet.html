@@ -1,0 +1,44 @@
+<!--
+id: hero-planet
+title: One thing, enormous, brought nearer by the visitor
+use: something that rewards coming closer: a planet, a cell, a coin, a map, a stitch
+not: a product that is less impressive close up, or a picture that goes soft when enlarged
+motion: choosing the eye, the binoculars or the telescope brings the same photograph nearer; it arrives slowing down, like focusing
+keys: three radio buttons; arrows move between them
+picture: saturn.webp
+-->
+<style>
+.c-planet{position:relative;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;height:clamp(40rem,100svh,62rem);padding:var(--space-4);overflow:clip;background:#020203;color:#f3ecd9;container-type:inline-size}
+.c-planet header{display:flex;justify-content:space-between;gap:var(--space-3);font-weight:700}
+.c-planet .sky{opacity:0;transition:opacity 1.2s linear;position:absolute;inset:0;z-index:-2;width:100%;height:100%}
+.c-planet img{position:absolute;z-index:-1;left:64%;top:41%;width:max(118cqi,64rem);max-width:none;translate:-50% -50%;rotate:-14deg;scale:var(--near,1);mix-blend-mode:screen;transition:scale 1.5s cubic-bezier(.16,.84,.24,1),filter 1.5s}
+.c-planet:not([data-by="telescope"]) .sky{opacity:1}
+.c-planet[data-by="eye"] img{scale:.009;filter:brightness(2.6)}.c-planet[data-by="binoculars"] img{scale:.06;filter:brightness(1.5)}
+.c-planet .foot{grid-row:3;display:grid;gap:var(--space-4) var(--space-5);align-items:end}
+.c-planet h1{margin:0 0 var(--space-3);max-width:9ch;font:var(--display-weight) min(12cqi,15svh)/.9 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-planet p{margin:0;max-width:36ch;font-size:var(--text-3);line-height:1.35}
+.c-planet fieldset{display:grid;gap:4px;margin:0;padding:8px;min-width:13rem;border:0;border-radius:var(--r-m);corner-shape:var(--corner);background:rgb(255 255 255/.1);box-shadow:inset 0 1px 0 rgb(255 255 255/.3),inset 0 0 0 .5px rgb(255 255 255/.2),0 20px 40px -20px #000;-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}
+.c-planet legend{display:contents}.c-planet legend>span{padding:8px 14px 4px;font-weight:600}
+.c-planet label{position:relative;display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:calc(var(--r-m) - 8px);corner-shape:var(--corner);font-weight:600;cursor:pointer;transition:background-color .15s,color .15s}.c-planet label:has(:checked){background:linear-gradient(#fbf2d8,#e6d6a6);color:#17130a}
+.c-planet input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.c-planet label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.c-planet a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.7em;border-radius:var(--radius-control);background:linear-gradient(#fbf0ca,#e6d299);box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 14px 30px -10px #000;color:#17130a;font-weight:600;text-decoration:none;transition:scale var(--t-press) var(--ease-out)}
+.c-planet a:active{scale:.97}.c-planet a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@container (min-width:48rem){.c-planet .foot{grid-template-columns:minmax(0,1fr) auto auto}}
+@container (max-width:47.99rem){.c-planet img{left:58%;top:33%;width:40rem}.c-planet header{margin:calc(-1*var(--space-4));padding:var(--space-4) var(--space-4) 3rem;background:linear-gradient(#000 45%,transparent)}.c-planet h1{font-size:15cqi}}
+@media (prefers-reduced-motion:reduce){.c-planet *{transition:none!important}}
+</style>
+<section class="c-planet" data-by="telescope">
+  <canvas class="sky" aria-hidden="true"></canvas><img src="pictures/saturn.webp" alt="Saturn and its rings, lit from the upper right, the planet’s shadow falling across them" width="2200" height="1138">
+  <header><span>Hill Observatory</span><span>Clear Fridays, 21:00</span></header>
+  <div class="foot"><div><h1>Put your eye to it</h1><p aria-live="polite"></p></div>
+    <fieldset><legend><span>Look with</span></legend><label><input type="radio" name="by" value="eye">your eye</label><label><input type="radio" name="by" value="binoculars">binoculars</label><label><input type="radio" name="by" value="telescope" checked>the telescope</label></fieldset>
+    <a href="#/friday">Come on Friday</a></div>
+</section>
+<script type="module" async>
+// Stars show to the eye and in binoculars. Against a planet this bright no camera sees them, so the last view has none.
+const SAY = { eye: 'A steady yellow star. It does not twinkle, which is how you can tell.', binoculars: 'Still small, and not quite round. That is all most people ever see.', telescope: 'Rings, and the planet’s own shadow lying across them. People go quiet.' };
+for (const box of document.querySelectorAll('.c-planet')) {
+  const p = box.querySelector('.foot p'), sky = box.querySelector('.sky'); const set = () => { const v = box.querySelector('input:checked').value; box.dataset.by = v; p.textContent = SAY[v]; }; box.addEventListener('change', set); set();
+  const stars = () => { const r = box.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2), w = sky.width = r.width * d, h = sky.height = r.height * d, x = sky.getContext('2d'); let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < r.width * r.height / 2600; i++) { const m = rnd() ** 7, a = .16 + .8 * m; x.fillStyle = `rgba(${rnd() > .7 ? '255,226,190' : '214,226,255'},${a})`; x.beginPath(); x.arc(rnd() * w, rnd() * h, (.35 + 1.1 * m) * d, 0, 7); x.fill(); } }; new ResizeObserver(() => requestAnimationFrame(stars)).observe(box);
+}
+</script>

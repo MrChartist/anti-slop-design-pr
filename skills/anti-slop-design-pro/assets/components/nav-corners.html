@@ -1,0 +1,56 @@
+<!--
+id: nav-corners
+title: Four words in the four corners
+use: a photographer, a painter, a film: a handful of places, and a picture nothing should cover
+not: more than four places, or pictures with nothing calm in the corners
+motion: the chosen word grows out of its corner into the headline on a spring, 500ms, while its picture opens from the same corner
+keys: Tab walks the corners, the arrows go to the corner that lies that way, Enter chooses
+picture: your own, wide, one for each corner
+-->
+<style>
+.c-nav-corners{--pad:clamp(14px,3.4cqi,40px);--k:7;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-corners .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-nav-corners .view::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.6),rgb(0 0 0/.3) 30%,#0000 46%,#0000 62%,rgb(0 0 0/.56))}
+.c-nav-corners button{all:unset;position:absolute;z-index:2;display:grid;align-items:center;min-width:44px;height:44px;font:var(--display-weight) 1.25rem/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-nav-corners .tl{left:var(--pad);top:var(--pad)}.c-nav-corners .tr{right:var(--pad);top:var(--pad);justify-items:end}.c-nav-corners .bl{left:var(--pad);bottom:var(--pad)}.c-nav-corners .br{right:var(--pad);bottom:var(--pad);justify-items:end}
+.c-nav-corners button span{display:block;line-height:.8;transition:scale .5s var(--spring)}
+.c-nav-corners .tl span{transform-origin:0 0}.c-nav-corners .tr span{transform-origin:100% 0}.c-nav-corners .bl span{transform-origin:0 100%}.c-nav-corners .br span{transform-origin:100% 100%}
+.c-nav-corners [aria-current]{cursor:default}.c-nav-corners [aria-current] span{scale:var(--k)}
+.c-nav-corners button:focus-visible span{outline:calc(3px/var(--z,1)) solid #fff;outline-offset:calc(7px/var(--z,1));border-radius:calc(8px/var(--z,1))}.c-nav-corners [aria-current]{--z:var(--k)}
+.c-nav-corners .say{position:absolute;z-index:1;margin:0;max-width:17rem;font-weight:500;font-size:1.0625rem;text-wrap:pretty;inset:auto}
+.c-nav-corners .say.tl,.c-nav-corners .say.tr{top:calc(var(--pad) + 14px + 1.25rem*var(--k)*.86 + 24px)}.c-nav-corners .say.bl,.c-nav-corners .say.br{bottom:calc(var(--pad) + 14px + 1.25rem*var(--k)*.86 + 18px)}
+.c-nav-corners .say.tl{left:calc(var(--pad) + 4px)}.c-nav-corners .say.bl{left:calc(var(--pad) + 4px)}.c-nav-corners .say:is(.tr,.br){right:calc(var(--pad) + 4px);text-align:right}
+@media (hover:hover){.c-nav-corners button:not([aria-current]):hover span{scale:1.3}}
+@container (max-width:56rem){.c-nav-corners{--k:1}.c-nav-corners>*{--k:5.2}}
+@container (max-width:36rem){.c-nav-corners>*{--k:3.5}.c-nav-corners .say{font-size:1rem;max-width:15rem}}
+@container (max-width:22rem){.c-nav-corners>*{--k:2.5}}
+@media (prefers-reduced-motion:reduce){.c-nav-corners button span{transition:none}}
+</style>
+<nav class="c-nav-corners" aria-label="Four boxes of pictures">
+  <div class="view"><img src="pictures/sky-3.webp" alt="A black storm sky over breaking sea and a headland"></div>
+  <button class="tl" type="button" aria-current="page"><span>Weather</span></button>
+  <button class="tr" type="button"><span>Water</span></button>
+  <button class="bl" type="button"><span>Roads</span></button>
+  <button class="br" type="button"><span>Night</span></button>
+  <p class="say tl" role="status">Twenty-two pictures, all taken in the ten minutes before going home.</p>
+</nav>
+<script type="module" async>
+const LEAVES = [
+  ['pictures/sky-3.webp', 'A black storm sky over breaking sea and a headland', 'Twenty-two pictures, all taken in the ten minutes before going home.', '0% 0%'],
+  ['pictures/sea-4.webp', 'A shoal of small fish turning in a kelp forest, light coming from above', 'Nine dives, one lens, and very little talking.', '100% 0%'],
+  ['pictures/place-17.webp', 'A road winding down a brown valley to a far lake', 'The long way round, in a car that no longer runs.', '0% 100%'],
+  ['pictures/sky-4.webp', 'The Milky Way over bare trees, a warm glow on the horizon', 'Thirty seconds each. The trees had to hold still.', '100% 100%'],
+];
+for (const s of document.querySelectorAll('.c-nav-corners')) {
+  const view = s.querySelector('.view'), say = s.querySelector('.say'), words = [...s.querySelectorAll('button')], calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const go = (i) => {
+    const b = words[i], [src, alt, line, from] = LEAVES[i]; if (b.ariaCurrent === 'page') return; words.forEach((w) => w === b ? w.setAttribute('aria-current', 'page') : w.removeAttribute('aria-current'));
+    say.className = `say ${b.className}`; say.textContent = line; const n = new Image(); n.src = src; n.alt = alt; view.append(n);
+    const end = () => { while (view.contains(n) && view.firstElementChild !== n) view.firstElementChild.remove(); };
+    const run = () => { if (calm.matches) return end(); say.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 240, fill: 'backwards' }); n.animate([{ clipPath: `circle(0% at ${from})`, scale: 1.12 }, { clipPath: `circle(145% at ${from})`, scale: 1 }], { duration: 760, easing: 'cubic-bezier(.45,.05,.2,1)' }).finished.then(end, () => {}); };
+    n.style.transformOrigin = from; n.decode().then(run, run);
+  };
+  words.forEach((w, i) => { w.onclick = () => go(i); });
+  s.addEventListener('keydown', (e) => { const i = words.indexOf(document.activeElement), n = { ArrowRight: i | 1, ArrowLeft: i & 2, ArrowDown: i | 2, ArrowUp: i & 1 }[e.key]; if (i < 0 || n === undefined) return; e.preventDefault(); words[n].focus(); });
+}
+</script>

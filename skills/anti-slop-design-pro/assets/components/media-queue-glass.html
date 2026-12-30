@@ -1,0 +1,84 @@
+<!--
+id: media-queue-glass
+title: What plays next, as glass standing in a row
+use: the queue of a player in a room, a radio plan, the films of an evening: a short row whose order people care about
+not: more than about ten things; a long queue is a list
+motion: the pane you choose turns to face you and comes forward on a spring, the row makes room, and the whole room takes on its colour in 600ms. Dragged, it follows the hand one to one and the others step aside
+keys: Tab to the row, left and right choose, Alt with left and right moves the pane earlier or later; the round buttons do the same
+picture: one to a pane; the light in the room is the same picture, enlarged and blurred
+-->
+<style>
+.c-media-queue-glass{container-type:inline-size;font-family:var(--font-body);color:#fff}
+.c-media-queue-glass .k{--cw:clamp(13.5rem,25cqi,17.5rem);position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:1fr auto;height:45rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
+.c-media-queue-glass .g{position:absolute;inset:0;z-index:-2}.c-media-queue-glass .g img{position:absolute;inset:-24%;z-index:-2;width:148%;height:148%;object-fit:cover;filter:blur(58px) saturate(1.7) brightness(.66);opacity:0;transition:opacity .6s linear}.c-media-queue-glass .g .on{opacity:1}
+.c-media-queue-glass .k::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 50%,rgb(0 0 0/.5))}
+.c-media-queue-glass .row{position:relative;perspective:1300px;perspective-origin:50% 36%;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin:0;padding:0;list-style:none}
+.c-media-queue-glass li{position:absolute;left:50%;top:calc(50% + 10px);width:var(--cw);height:calc(var(--cw)*1.24);margin:calc(var(--cw)*-.62) 0 0 calc(var(--cw)/-2);transform-style:preserve-3d;will-change:transform}
+.c-media-queue-glass .row button{all:unset;display:block;width:100%;height:100%;cursor:grab;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
+.c-media-queue-glass .f b{transition:opacity .3s}.c-media-queue-glass [aria-current=true] .f b{opacity:0}
+.c-media-queue-glass .row button:active{cursor:grabbing}
+/* A pane is two sheets, a front and a back, with the picture between them. */
+.c-media-queue-glass :is(.f,.b,.e){position:absolute;inset:0;border-radius:32px;corner-shape:round;pointer-events:none}
+.c-media-queue-glass .b{transform:translateZ(-20px);background:rgb(255 255 255/.16);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.5),0 40px 60px -10px rgb(0 0 0/.5)}
+.c-media-queue-glass .e{transform:translateZ(-10px);box-shadow:inset 0 0 0 2px rgb(255 255 255/.22)}
+.c-media-queue-glass .f{overflow:hidden;background:rgb(255 255 255/.2);box-shadow:inset 0 0 0 1px rgb(255 255 255/.55)}
+.c-media-queue-glass .f img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);object-fit:cover;border-radius:24px}
+.c-media-queue-glass .f::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(118deg,rgb(255 255 255/.42),#0000 34%,#0000 70%,rgb(255 255 255/.14)),linear-gradient(#0000 52%,rgb(0 0 0/.66));box-shadow:inset 1.5px 2px 1px -1px #fff,inset -1.5px -2px 1px -1px rgb(255 255 255/.7)}
+.c-media-queue-glass .f b{position:absolute;z-index:1;left:24px;right:20px;bottom:22px;font-weight:600;font-size:clamp(1rem,1.7cqi,1.1875rem);line-height:1.2}
+.c-media-queue-glass .f i{position:absolute;z-index:1;left:20px;top:20px;display:grid;place-items:center;min-width:38px;height:38px;padding:0 13px;border-radius:99px;font-style:normal;font-weight:600;font-size:var(--text-1);color:#000;background:rgb(255 255 255/.9)}
+.c-media-queue-glass .row button:focus-visible .f{outline:4px solid #fff;outline-offset:5px}
+.c-media-queue-glass .w{display:grid;grid-template-columns:1fr auto;gap:18px 32px;align-items:end;padding:0 clamp(22px,4cqi,44px) clamp(22px,3.6cqi,40px)}
+.c-media-queue-glass h2{margin:0;font:var(--display-weight) clamp(3rem,9.4cqi,6.5rem)/.94 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);text-wrap:balance}
+.c-media-queue-glass .w p{margin:12px 0 0;font-weight:600;font-size:clamp(1rem,1.6cqi,1.1875rem);font-variant-numeric:tabular-nums}
+.c-media-queue-glass .do{display:flex;gap:10px}
+.c-media-queue-glass .do button{all:unset;box-sizing:border-box;display:grid;place-items:center;min-width:58px;height:58px;border-radius:min(var(--radius-control),99px);cursor:pointer;font-weight:600;font-size:var(--text-2);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .35s var(--spring),opacity .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-media-queue-glass .do .n{padding:0 26px;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.86));box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 14px 26px -10px rgb(0 0 0/.6)}
+.c-media-queue-glass .do button:active{scale:.95}.c-media-queue-glass .do button:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-media-queue-glass .do [aria-disabled=true]{opacity:.45;cursor:default}
+.c-media-queue-glass svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-media-queue-glass .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:39.99rem){/* So close together the names would lie on each other; the one in front says its own below. */.c-media-queue-glass .f b{opacity:0}.c-media-queue-glass .k{height:41rem}.c-media-queue-glass .w{grid-template-columns:1fr}.c-media-queue-glass .do .n{flex:1}.c-media-queue-glass h2{font-size:clamp(3rem,14cqi,4.5rem)}}
+@media (forced-colors:active){.c-media-queue-glass .f{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-media-queue-glass :is(.g img,.do button,.f b){transition:none}}
+</style>
+<section class="c-media-queue-glass" aria-label="Next in the kitchen"><div class="k">
+  <div class="g" aria-hidden="true"></div>
+  <ol class="row"></ol>
+  <div class="w"><div><h2></h2><p></p></div>
+    <div class="do"><button class="a" type="button" aria-label="Earlier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12l6.5 6.5"/></svg></button><button class="z" type="button" aria-label="Later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></button><button class="n" type="button">Play it next</button></div></div>
+  <span class="sr" role="status"></span>
+</div></section>
+<script type="module" async>
+// A sample evening. Name, seconds, picture. The first one is on; its seconds are what is left of it.
+const ALL = [['Cove', 134, 'pictures/place-24.webp', 'A cove with green water between cliffs'], ['Red valley', 247, 'pictures/place-14.webp', 'Red desert under dark rock'], ['Coneflower', 188, 'pictures/green-4.webp', 'One pink flower against soft green'], ['Low cloud', 305, 'pictures/place-23.webp', 'Cloud in an autumn forest'], ['Lights on', 226, 'pictures/city-2.webp', 'A city at dusk under purple cloud'], ['First snow', 271, 'pictures/place-18.webp', 'A snowed-in road between firs']];
+const mm = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+for (const s of document.querySelectorAll('.c-media-queue-glass')) {
+  const $ = (q) => s.querySelector(q), row = $('.row'), sr = $('.sr'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  $('.g').innerHTML = ALL.map((a) => `<img src="${a[2]}" alt="">`).join(''); const glow = [...$('.g').children];
+  let list = ALL.map((a, i) => { const li = document.createElement('li'); li.innerHTML = `<button type="button"><span class="b"></span><span class="e"></span><span class="f"><img src="${a[2]}" alt="${a[3]}" draggable="false"><i></i><b>${a[0]}</b></span></button>`; row.append(li); return { a, i, li, el: li.firstChild, left: a[1], x: 0, v: 0, r: 1, rv: 0 }; }), sel = list[2], held = null, raf = 0, last = 0;
+  const W = () => row.clientWidth, gap = () => Math.min(108, W() * .125), wait = (c) => list.slice(0, list.indexOf(c)).reduce((n, x) => n + x.left, 0);
+  /* Where each pane wants to be: turned aside in the row, or facing you with room on both sides. */
+  const aim = (c) => { const i = list.indexOf(c), j = list.indexOf(sel), d = i - j, g = gap(); return [d ? d * g + Math.sign(d) * Math.min(150, W() * .17) : 0, d ? 1 : 0]; };
+  const draw = () => { const j = list.indexOf(sel); for (const c of list) { const i = list.indexOf(c), f = 1 - c.r; c.li.style.transform = `translate3d(${c.x.toFixed(1)}px,0,${(-130 * c.r + 60 * f).toFixed(1)}px) rotateY(${(-42 * c.r).toFixed(2)}deg)`; c.li.style.zIndex = c === held?.c ? 99 : 50 - Math.abs(i - j); } };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000 || .016), busy = false; last = t; const m = calm.matches; for (const c of list) { const [gx, gr] = aim(c), mine = held?.c === c && held.on; if (m) { if (!mine) c.x = gx; c.r = gr; c.v = c.rv = 0; continue; } for (let d = dt; d > 0; d -= .004) { if (!mine) { c.v += ((gx - c.x) * 120 - c.v * 19) * .004; c.x += c.v * .004; } c.rv += ((gr - c.r) * 130 - c.rv * 18) * .004; c.r += c.rv * .004; } if (Math.abs(gx - c.x) + Math.abs(c.v) > .3 && !mine || Math.abs(gr - c.r) + Math.abs(c.rv) > .002) busy = true; else { if (!mine) c.x = gx; c.r = gr; } } draw(); raf = busy ? requestAnimationFrame(step) : 0; };
+  const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const when = () => { const i = list.indexOf(sel), w = wait(sel); return i ? `${i === 1 ? 'Next' : `${i} before it`}, starts in ${mm(w)}` : `On in the kitchen, ${mm(sel.left)} left`; };
+  const words = () => { const i = list.indexOf(sel), can = (q, y) => $(q).setAttribute('aria-disabled', String(!y)); $('h2').textContent = sel.a[0]; $('.w p').textContent = when(); can('.a', i > 1); can('.z', i > 0 && i < list.length - 1); can('.n', i > 1); $('.n').textContent = i > 1 ? 'Play it next' : i ? 'It is next' : 'It is on'; glow.forEach((e, k) => e.classList.toggle('on', k === sel.i)); list.forEach((c, k) => { c.el.tabIndex = c === sel ? 0 : -1; c.el.setAttribute('aria-current', String(c === sel)); c.el.querySelector('i').textContent = k ? k + 1 : 'On'; c.el.setAttribute('aria-label', `${c.a[0]}, ${mm(c.left)}, ${k ? `number ${k + 1}` : 'on now'}`); if (row.children[k] !== c.li) row.insertBefore(c.li, row.children[k]); }); };
+  const pick = (c, f) => { const was = sel; sel = c; words(); if (f) c.el.focus({ preventScroll: true }); if (was !== c && !calm.matches) $('h2').animate([{ opacity: 0, translate: '0 18px' }, { opacity: 1, translate: '0 0' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' }); run(); };
+  /* The one that is on stays first: nothing can go before it. */
+  const put = (c, to, f) => { const i = list.indexOf(c); to = Math.max(1, Math.min(list.length - 1, to)); if (!i || i === to) return; const a = document.activeElement; list.splice(i, 1); list.splice(to, 0, c); words(); if (f || a === c.el) c.el.focus({ preventScroll: true }); sr.textContent = `${c.a[0]} is now number ${to + 1}, starts in ${mm(wait(c))}.`; run(); };
+  $('.a').onclick = () => put(sel, list.indexOf(sel) - 1); $('.z').onclick = () => put(sel, list.indexOf(sel) + 1); $('.n').onclick = () => put(sel, 1);
+  row.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], i = list.indexOf(sel); if (!d && e.key !== 'Home' && e.key !== 'End') return; e.preventDefault(); if (e.altKey && d) put(sel, i + d, true); else { pick(list[d ? Math.max(0, Math.min(list.length - 1, i + d)) : e.key === 'Home' ? 0 : list.length - 1], true); sr.textContent = `${sel.a[0]}. ${when()}.`; } });
+  for (const c of list) {
+    c.el.addEventListener('click', (e) => { if (e.detail === 0 || !c.moved) pick(c); c.moved = false; });
+    c.el.addEventListener('pointerdown', (e) => { if (e.button) return; held = { c, x: e.clientX, y: e.clientY, from: c.x, id: e.pointerId, on: false }; c.moved = false; });
+    c.el.addEventListener('pointermove', (e) => {
+      if (held?.c !== c) return; const dx = e.clientX - held.x; if (!held.on) { if (Math.abs(dx) < 7) return; held.on = true; c.moved = true; c.el.setPointerCapture(e.pointerId); if (c !== sel) { pick(c); held.from = c.x; } }
+      c.x = held.from + dx; c.v = 0; const g = gap() * .9, i = list.indexOf(c); if (i && Math.abs(c.x) > g) { const d = Math.sign(c.x), was = list.indexOf(c); put(c, i + d); if (list.indexOf(c) !== was) held.from -= d * g; } c.x = Math.max(-W() * .3, Math.min(W() * .3, held.from + dx)); run(); draw();
+    });
+    const up = () => { if (held?.c === c) { held = null; run(); } }; c.el.addEventListener('pointerup', up); c.el.addEventListener('pointercancel', up); c.el.addEventListener('dragstart', (e) => e.preventDefault());
+  }
+  /* The kitchen plays on: seconds go, and the next one comes to the front of the row. */
+  setInterval(() => { const c = list[0]; c.left--; if (c.left <= 0) { c.left = c.a[1]; list.push(list.shift()); if (sel === c) sel = list[0]; words(); run(); sr.textContent = `${list[0].a[0]} is on.`; } $('.w p').textContent = when(); }, 1000);
+  words(); for (const c of list) [c.x, c.r] = aim(c); draw(); new ResizeObserver(run).observe(row);
+}
+</script>

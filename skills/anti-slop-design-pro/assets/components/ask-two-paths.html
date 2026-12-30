@@ -1,0 +1,60 @@
+<!--
+id: ask-two-paths
+title: Over or under: one card with the waterline in the middle
+use: one place and two ways to have it, and people already lean to one: over or under, inside or out, fast or slow
+not: when one of the two is what nearly everybody should take; give that one the whole card
+motion: the waterline rises or falls towards where you lean, on a heavy spring, and ripples more the faster you go; choosing one lets it fill the card in 600ms
+keys: Tab to either button and the water moves to show it; Enter takes it, Enter again lets it go
+picture: two of your own that can meet in a line; here a cove, and the kelp that grows under it
+-->
+<style>
+.c-ask-two-paths{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;width:100%;aspect-ratio:3/2;min-height:42rem;max-height:60rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-ask-two-paths .half{position:absolute;inset:0;overflow:hidden}
+.c-ask-two-paths .half img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover;will-change:transform}
+.c-ask-two-paths .under img{top:0;height:104%;object-position:50% 0}
+.c-ask-two-paths .half::after{content:"";position:absolute;inset:0;transform:translateY(calc(var(--at,50%)));background:linear-gradient(oklch(from var(--accent) .24 .075 238/.78),oklch(from var(--accent) .3 .08 235/.3) 15rem,#0000 22rem)}
+.c-ask-two-paths .over::after{inset:-100% 0 100%;background:linear-gradient(#0000 calc(100% - 26rem),rgb(0 10 16/.34) calc(100% - 14rem),rgb(0 10 16/.52))}
+.c-ask-two-paths .line{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;fill:none;overflow:visible}.c-ask-two-paths .line path{stroke:rgb(255 255 255/.9);stroke-width:2.5}.c-ask-two-paths .line path+path{stroke:rgb(255 255 255/.13);stroke-width:14}
+/* Each half hangs on the line: one stands on it, the other hangs under it. */
+.c-ask-two-paths .way{position:absolute;z-index:2;left:clamp(22px,4.4cqi,48px);right:clamp(22px,4.4cqi,48px);top:0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;will-change:transform}
+.c-ask-two-paths .way.b{align-items:flex-start}
+.c-ask-two-paths h2{margin:0 0 -.12em -.05em;font:var(--display-weight) clamp(6rem,21cqi,13rem)/1 var(--font-display);letter-spacing:-.065em;font-stretch:var(--display-stretch);transform:scale(var(--k,1));transform-origin:0 86%;text-shadow:0 4px 60px rgb(0 0 0/.3);user-select:none;-webkit-user-select:none}.c-ask-two-paths .b h2{margin:-.1em 0 0 -.05em;transform-origin:0 12%}
+.c-ask-two-paths .do{display:grid;justify-items:end;gap:14px;text-align:right;padding-bottom:6px}.c-ask-two-paths .b .do{padding-top:6px}
+.c-ask-two-paths p{margin:0;max-width:17em;font-weight:550;font-size:clamp(1.0625rem,1.75cqi,1.375rem);line-height:1.4;text-wrap:balance;text-shadow:0 1px 16px rgb(0 0 0/.75)}
+.c-ask-two-paths button{min-height:56px;padding:0 28px;border:0;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,rgb(255 255 255/.9));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 18px 34px -10px rgb(0 0 0/.6);font:600 1.0625rem/1.1 var(--font-body);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring)}.c-ask-two-paths button:active{scale:.95}.c-ask-two-paths button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.c-ask-two-paths .way{transition:opacity .25s,visibility .25s}.c-ask-two-paths .way.gone{opacity:0;visibility:hidden}
+@container (max-width:38rem){.c-ask-two-paths .way{flex-direction:column;align-items:flex-start;gap:12px}.c-ask-two-paths .way.b{flex-direction:column}.c-ask-two-paths h2{font-size:30cqi}.c-ask-two-paths .do{justify-items:start;text-align:left;padding:0}.c-ask-two-paths .b .do{padding:0}}
+@media (prefers-reduced-motion:reduce){.c-ask-two-paths :is(p,button,.way){transition:none}}
+.c-ask-two-paths .do{min-width:0;max-width:100%}.c-ask-two-paths :is(p,button){max-width:min(17rem,100%);overflow-wrap:anywhere}.c-ask-two-paths button{white-space:normal}
+</style>
+<section class="c-ask-two-paths" aria-label="Over or under">
+  <div class="half over"><img src="pictures/place-24.webp" alt="A cove with turquoise water between dark rocks, and the open sea beyond"></div>
+  <div class="half under"><img src="pictures/sea-4.webp" alt="A school of small silver fish among tall kelp, light falling in from above"></div>
+  <svg class="line" aria-hidden="true"><path/><path/></svg>
+  <div class="way a"><h2>Over</h2><div class="do"><p>Two hours in a kayak, €35. You stay dry, or nearly.</p><button type="button" aria-pressed="false">Take a kayak</button></div></div>
+  <div class="way b"><h2>Under</h2><div class="do"><p>A mask, a guide and forty minutes in the kelp, €48.</p><button type="button" aria-pressed="false">Take a mask</button></div></div>
+  <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
+</section>
+<script type="module" async>
+const PATHS = [['Take a kayak', 'Yours is the red one. Be at the slip at ten, in shoes that can get wet.', 'Kayak kept: two hours, €35.'], ['Take a mask', 'The water is twelve degrees. The suits are warm, and tea waits on the rocks.', 'Mask kept: forty minutes with a guide, €48.']];
+for (const s of document.querySelectorAll('.c-ask-two-paths')) {
+  const $ = (q) => s.querySelector(q), under = $('.under'), over = $('.over'), pics = [...s.querySelectorAll('img')], ways = [...s.querySelectorAll('.way')], buttons = [...s.querySelectorAll('button')], notes = [...s.querySelectorAll('p')], first = notes.map((p) => p.textContent), lines = [...s.querySelectorAll('.line path')], calm = matchMedia('(prefers-reduced-motion:reduce)');
+  let W = 0, H = 0, y = .5, v = 0, to = .5, took = -1, stir = 0, seen = false, raf = 0, last = 0, t = 0, tall = [0, 0];
+  /* y is how far down the water stands, from 0 to 1. Everything hangs on it. */
+  const draw = () => {
+    const base = y * H, amp = calm.matches ? 0 : 3 + stir * 26, at = (x) => base + Math.sin(x * .011 + t * 1.5) * amp + Math.sin(x * .023 - t * 2.1) * amp * .45, pts = []; for (let x = -20; x <= W + 20; x += 14) pts.push(`${x} ${at(x).toFixed(1)}`); const d = `M${pts.join('L')}`;
+    under.style.clipPath = `path("${d}L${W + 20} ${H + 9}L-20 ${H + 9}Z")`; lines[0].setAttribute('d', d); lines[1].setAttribute('d', d); lines[1].setAttribute('transform', 'translate(0 8)'); for (const e of [over, under]) e.style.setProperty('--at', `${base}px`);
+    pics[0].style.transform = `translate3d(0,${((y - .5) * H * .14).toFixed(1)}px,0)`; pics[1].style.transform = `translate3d(0,${(y * H * .94 - 16).toFixed(1)}px,0)`;
+    [y, 1 - y].forEach((part, i) => { const w = ways[i], k = Math.min(1, Math.max(.34, (part - .06) / .5)); w.style.setProperty('--k', k.toFixed(3)); w.style.transform = `translate3d(0,${(i ? (took === 1 ? Math.max(base, 0) + 34 : base + 26) : (took === 0 ? Math.min(base, H) - 34 : base - 24) - tall[0]).toFixed(1)}px,0)`; });
+  };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; t += Math.min(dt, .05); for (; dt > 0; dt -= .004) { v += ((to - y) * 62 - v * 10.5) * .004; y += v * .004; } stir += (Math.min(1, Math.abs(v) * .9) - stir) * .09; draw(); raf = seen && s.isConnected ? requestAnimationFrame(tick) : 0; };
+  const wake = () => { if (calm.matches) { y = to; v = 0; draw(); } else if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } }, lean = (n) => { if (took >= 0) return; to = n; wake(); };
+  s.addEventListener('pointermove', (e) => { const b = s.getBoundingClientRect(); if (e.pointerType === 'mouse') lean(.5 + (.5 - (e.clientY - b.top) / H) * .52); }); s.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') lean(.5); });
+  /* A finger leans by pressing one half. */
+  s.addEventListener('click', (e) => { if (e.target.closest('button') || !e.detail) return; const b = s.getBoundingClientRect(); if (matchMedia('(hover:none)').matches) lean((e.clientY - b.top) / H < y ? (W < 608 ? .59 : .68) : (W < 608 ? .41 : .32)); });
+  const take = (i) => { took = took === i ? -1 : i; to = took < 0 ? .5 : took ? .1 : .9; ways.forEach((w, k) => { const off = took >= 0 && k !== took; w.classList.toggle('gone', off); w.inert = off; }); buttons.forEach((b, k) => { b.textContent = took === k ? 'Let it go' : PATHS[k][0]; b.setAttribute('aria-pressed', took === k); notes[k].textContent = took === k ? PATHS[k][1] : first[k]; }); $('[role=status]').textContent = took < 0 ? 'Let go. Over or under?' : `${PATHS[took][2]} ${PATHS[took][1]}`; fit(); wake(); };
+  buttons.forEach((b, i) => { b.addEventListener('click', () => take(i)); b.addEventListener('focus', () => { if (b.matches(':focus-visible')) lean(.5 + (i ? -1 : 1) * (W < 608 ? .09 : .18)); }); });
+  const fit = () => { W = s.clientWidth; H = s.clientHeight; tall = ways.map((w) => w.offsetHeight); draw(); }; const eye = new ResizeObserver(fit); for (const e of [s, ...ways]) eye.observe(e); document.fonts?.ready.then(fit); fit();
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(s);
+}
+</script>

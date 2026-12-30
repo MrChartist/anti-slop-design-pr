@@ -1,0 +1,49 @@
+<!--
+id: hero-field
+title: The product, standing where it is used
+use: software for people who work or walk somewhere: farms, building sites, trails, kitchens, boats
+not: an office tool in a wheat field; the place must be where the person stands with it
+motion: the flowers and the window move apart a little as the page is scrolled; the window itself is live and can be used
+keys: every button in the window works
+picture: poppies.webp, poppies-front.webp
+-->
+<style>
+.c-field{--h:clamp(42rem,100svh,62rem);--wh:max(var(--h),60.26cqi);--top:calc((var(--h) - var(--wh))*.35 + var(--h)*.085);position:relative;isolation:isolate;height:var(--h);overflow:clip;background:linear-gradient(#4a6cb6,#7fa2e0 55%);color:#fff;container-type:inline-size}
+.c-field>img{position:absolute;left:50%;height:var(--wh);width:auto;max-width:none;translate:var(--slide,-50%) 0;pointer-events:none}
+.c-field .all{top:var(--top);z-index:-2;mask:linear-gradient(#0000,#000 22%);-webkit-mask:linear-gradient(#0000,#000 22%)}
+.c-field .front{top:calc(var(--top) + var(--wh)*.0493 + var(--part,0)*1px);height:calc(var(--wh)*.9507);z-index:1}
+.c-field::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(16 36 96/.66),rgb(16 36 96/.52) 34%,rgb(18 40 104/.14) 54%,transparent 64%)}
+.c-field header{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;gap:var(--space-3);padding:var(--space-4);font-weight:700}
+.c-field .words{position:absolute;left:56.5%;right:var(--space-4);top:9%;max-width:44rem;z-index:2}
+.c-field h1{margin:0 0 var(--space-3);font:var(--display-weight) min(6cqi,10.5svh)/.92 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-field p{text-wrap:balance;margin:0 0 var(--space-4);max-width:46ch;font-size:var(--text-3);line-height:1.35}
+.c-field a{display:inline-flex;align-items:center;min-height:54px;padding:0 1.7em;border-radius:var(--radius-control);background:linear-gradient(#fff,#ece9dc);box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 14px 28px -10px rgb(10 22 60/.7);color:#1a2216;font-weight:600;text-decoration:none;transition:scale var(--t-press) var(--ease-out)}
+.c-field a:active{scale:.97}.c-field a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.c-field .window{position:absolute;left:max(var(--space-4),21.5cqi);top:9%;width:min(32cqi,26rem);padding:var(--space-3) var(--space-4) 12rem;border-radius:max(var(--r-m),14px);background:linear-gradient(rgb(255 254 249/.93),rgb(251 250 244/.86));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);corner-shape:var(--corner);color:#1a2216;box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgb(10 22 60/.2),0 2.5rem 5rem -1rem rgb(10 22 60/.5)}
+.c-field .window h2{margin:0;font:700 var(--text-3)/1.2 var(--font-body)}
+.c-field .window .sum{margin:2px 0 var(--space-2);font-size:var(--text-2);color:#55604d}
+.c-field ul{margin:0;padding:0;list-style:none}
+.c-field li{display:grid;grid-template-columns:16px 1fr auto auto;gap:12px;align-items:center;min-height:clamp(46px,6.2svh,56px);border-top:1px solid rgb(26 34 22/.12)}
+.c-field li i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.c-field li b{min-width:3ch;text-align:right;font:700 var(--text-3)/1 var(--font-body);font-variant-numeric:tabular-nums}
+.c-field li button{width:44px;height:44px;border:0;border-radius:var(--radius-control);background:linear-gradient(#fff,#f1f0e6);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgb(26 34 22/.2),0 4px 8px -2px rgb(26 34 22/.28);color:inherit;font:700 1.3rem/1 var(--font-body);cursor:pointer;transition:scale var(--t-press) var(--ease-out),background-color var(--t-small)}
+.c-field li button:hover{background:#fff}.c-field li button:active{scale:.92}.c-field li button:focus-visible{outline:3px solid #1a2216;outline-offset:2px}
+@container (max-width:47.99rem){.c-field>*{--wh:calc(var(--h)*.5);--top:calc(var(--h)*.59);--slide:-38%}.c-field .all{mask:linear-gradient(transparent,#000 34%);-webkit-mask:linear-gradient(transparent,#000 34%)}.c-field .words{left:var(--space-4);top:8%;right:var(--space-4);max-width:none}.c-field h1{font-size:13.4cqi}.c-field p{margin-bottom:var(--space-3)}.c-field .window{left:var(--space-4);right:var(--space-4);top:39.5%;width:auto;padding-bottom:9rem}.c-field::before{background:linear-gradient(rgb(18 40 104/.5),transparent 50%)}}
+@container (min-width:34rem) and (max-width:47.99rem){.c-field>*{--wh:max(calc(var(--h)*.5),61cqi);--top:calc(var(--h)*.56);--slide:-50%}.c-field h1{font-size:9cqi}.c-field .window{top:max(31%,18rem)}}
+@media (prefers-reduced-motion:reduce){.c-field *{transition:none!important}}
+</style>
+<section class="c-field">
+  <img class="all" src="pictures/poppies.webp" alt="Red poppies against a low morning sun" width="1920" height="1157">
+  <header><span>Tally</span><span>Works with no signal</span></header>
+  <div class="words"><h1>Count what is growing</h1><p>A notebook for people who survey fields.</p><a href="#/start">Start a field</a></div>
+  <div class="window"><h2>North meadow, square 14</h2><p class="sum" aria-live="polite"></p><ul></ul></div>
+  <img class="front" src="pictures/poppies-front.webp" alt="" width="1920" height="1100">
+</section>
+<script type="module" async>
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+for (const box of document.querySelectorAll('.c-field')) {
+  const kinds = [['Common poppy', '#e2401c', 38], ['Forking larkspur', '#7a4fc4', 17], ['Cornflower', '#2f62d8', 4]], list = box.querySelector('ul'), sum = box.querySelector('.sum'), total = () => { sum.textContent = `${kinds.reduce((a, k) => a + k[2], 0)} plants, ${kinds.filter((k) => k[2]).length} kinds, one square metre`; };
+  for (const k of kinds) { const li = document.createElement('li'), dot = document.createElement('i'), name = document.createElement('span'), n = document.createElement('b'), add = document.createElement('button'); dot.style.setProperty('--c', k[1]); name.textContent = k[0]; n.textContent = k[2]; add.type = 'button'; add.textContent = '+'; add.setAttribute('aria-label', `One more ${k[0].toLowerCase()}`); add.addEventListener('click', () => { n.textContent = ++k[2]; total(); }); li.append(dot, name, n, add); list.append(li); } total();
+  let due = 0; const set = () => { due = 0; box.style.setProperty('--part', calm.matches ? 0 : Math.round(Math.max(0, -box.getBoundingClientRect().top) * -.16)); }; addEventListener('scroll', () => { due ||= requestAnimationFrame(set); }, { passive: true, capture: true }); set();
+}
+</script>

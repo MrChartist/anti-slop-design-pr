@@ -1,0 +1,48 @@
+<!--
+id: hero-ask
+title: The first screen is the question
+use: a service that starts from what the person needs: a florist, a tailor, a library, a travel desk, search
+not: a field that leads to a sign-up wall; answer first
+motion: the answer rises in place of the hint as soon as there is something to say; the flower never moves
+keys: Enter answers; each example fills the field
+picture: poppy-close.webp
+-->
+<style>
+.c-ask{position:relative;isolation:isolate;display:grid;grid-template:auto 1fr auto/minmax(0,1fr);min-height:clamp(40rem,100svh,62rem);padding:clamp(18px,2.4cqi,32px);overflow:clip;background:#04332f;color:#fff;container-type:inline-size}
+.c-ask>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.c-ask::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70cqi 40rem at 12% 52%,rgb(2 30 30/.72),transparent),linear-gradient(90deg,rgb(2 34 34/.5),transparent 50%)}
+.c-ask header{display:flex;justify-content:space-between;gap:var(--space-3);font-weight:700}
+.c-ask .in{align-self:center;max-width:min(100%,35rem)}
+.c-ask h1{margin:0 0 var(--space-4);font:var(--display-weight) min(13.5cqi,15svh,7rem)/.92 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-ask form{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2)}
+.c-ask label{font-weight:600}
+.c-ask .line{display:flex;gap:6px;padding:6px;border-radius:calc(var(--radius-control) + 6px);background:linear-gradient(rgb(255 255 255/.96),rgb(255 252 246/.9));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 #fff,0 24px 50px -20px rgb(0 20 18/.8);color:#1d1513}
+.c-ask input{flex:1;min-width:0;height:54px;padding:0 .9em;border:0;border-radius:var(--radius-control);background:none;color:inherit;font:500 var(--text-3)/1 var(--font-body)}
+.c-ask input::placeholder{color:#6a5b56}
+.c-ask .line button{min-height:54px;padding:0 1.5em;border:0;border-radius:var(--radius-control);background:linear-gradient(#e0303c,#b80f1b);box-shadow:inset 0 1px .5px rgb(255 255 255/.55),0 8px 16px -8px #7a0610;color:#fff;font:600 var(--text-2)/1 var(--font-body);cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
+.c-ask .eg{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-2)}
+.c-ask .eg button{background-color:rgb(2 30 30/.34)!important;min-height:46px;padding:0 1.1em;border:0;border-radius:var(--radius-control);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
+.c-ask button:active{scale:.97}
+.c-ask .line:has(input:focus-visible){outline:3px solid #fff;outline-offset:3px}.c-ask input:focus-visible{outline:0}
+.c-ask button:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-ask .line button:focus-visible{outline-color:#1d1513;outline-offset:-6px}
+.c-ask .said{min-height:7.4em;margin:var(--space-4) 0 0;font-size:var(--text-3);line-height:1.4}
+.c-ask .said b{display:block}.c-ask .said[data-new]{animation:c-ask .45s var(--ease-out)}
+@keyframes c-ask{from{opacity:0;translate:0 12px}}
+@container (max-width:47.99rem){.c-ask>img{object-position:66% 50%}.c-ask::before{background:linear-gradient(rgb(2 34 34/.3),transparent 22%,rgb(2 34 34/.88) 62%)}.c-ask .in{align-self:end}}
+@media (prefers-reduced-motion:reduce){.c-ask *{animation:none!important;transition:none!important}}
+</style>
+<section class="c-ask">
+  <img src="pictures/poppy-close.webp" alt="A red poppy, open, close enough to see the pollen">
+  <header><span>Stem</span><span>Cut this morning</span></header>
+  <div class="in"><h1>Who are they for?</h1>
+    <form><label for="ask-who">Say it as you would to a friend</label><div class="line"><input id="ask-who" name="who" autocomplete="off" placeholder="my old teacher"><button>Choose</button></div></form>
+    <div class="eg" role="group" aria-label="Examples"><button type="button">sorry I forgot</button><button type="button">a first flat</button><button type="button">someone in hospital</button></div>
+    <p class="said" aria-live="polite">You get one answer, a price, and a time it can be there.</p></div>
+</section>
+<script type="module" async>
+const KNOW = [[/sorry|forgot|late/i, 'Ranunculus, a lot of them.', 'They open slowly, so it goes on being an apology for a week. £34, there by six.'], [/flat|home|house|move/i, 'One branch of quince in a tall bottle.', 'It fills an empty room by itself and needs no vase. £26, there tomorrow.'], [/hospital|ill|surgery|well/i, 'Three stems, no scent, in water already.', 'Most wards allow it. Ring first; some don’t. £22, there by four.'], [/neighbour|cat|thank/i, 'Sweet peas, tied with string.', 'Enough to be meant, not so much that they have to pay you back. £18, there by five.'], [/mum|mother|mom|dad/i, 'Whatever they grew when you were small.', 'Tell us which, and we’ll find it. From £28, there tomorrow.']];
+for (const box of document.querySelectorAll('.c-ask')) {
+  const form = box.querySelector('form'), field = form.querySelector('input'), said = box.querySelector('.said'); const answer = () => { const v = field.value.trim(); if (!v) { field.focus(); return; } const k = KNOW.find(([r]) => r.test(v)) || [0, 'Poppies, cut in bud.', 'They open overnight, which is a second present. £24, there by six.'], b = document.createElement('b'); b.textContent = k[1]; said.replaceChildren(b, k[2]); said.removeAttribute('data-new'); void said.offsetWidth; said.setAttribute('data-new', ''); };
+  form.addEventListener('submit', (e) => { e.preventDefault(); answer(); }); for (const b of box.querySelectorAll('.eg button')) b.addEventListener('click', () => { field.value = b.textContent; answer(); });
+}
+</script>

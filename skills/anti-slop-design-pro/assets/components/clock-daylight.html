@@ -1,0 +1,58 @@
+<!--
+id: clock-daylight
+title: How much daylight is left
+use: anything that depends on the light: gardens, walks, building sites, photographers, boats
+not: places without the visitor’s own position; name the place the sun is worked out for
+motion: the sun sits where it is and moves about its own width in half an hour; the view behind changes with the light; nothing is animated
+keys: nothing to press; the sentence says all that the ring shows
+picture: place-17.webp, place-19.webp, place-26.webp
+-->
+<style>
+.c-day24{container-type:inline-size;font-family:var(--font-body)}
+.c-day24 .all{--gold:oklch(from var(--accent) .84 .15 75);position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(16px,3cqi,32px);align-content:space-between;justify-items:center;min-height:38rem;padding:clamp(16px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--glass-ink);background:#10141f}
+@container (min-width:44rem){.c-day24 .all{grid-template-columns:auto minmax(0,1fr);align-items:end;justify-items:start;align-content:stretch;min-height:36rem}.c-day24 svg{align-self:center}}
+.c-day24 img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:0}.c-day24 img.on{opacity:1}
+.c-day24 .all::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.12),rgb(0 0 0/.3))}
+/* The dial is a disc of glass lying on the view. */
+.c-day24 svg{width:clamp(18rem,45cqi,46rem);max-width:100%;height:auto;overflow:visible;border-radius:50%;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-day24 .night{stroke:rgb(0 0 0/.42)}.c-day24 .dusk{stroke:oklch(from var(--accent) .66 .13 40)}.c-day24 .lit{stroke:var(--gold)}
+.c-day24 .ring{fill:none;stroke-width:13}.c-day24 .dusk,.c-day24 .lit:not(circle){stroke-linecap:butt}
+.c-day24 .gloss{fill:none;stroke:rgb(255 255 255/.45);stroke-width:.7}
+.c-day24 .tick{stroke:rgb(255 255 255/.5);stroke-width:.8;stroke-linecap:round}
+.c-day24 text{fill:#fff;font:600 8.4px var(--font-body);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
+.c-day24 .sun{fill:#fff;filter:url(#clock-daylight-glow)}
+.c-day24 .in{font:var(--display-weight) 36px/1 var(--font-display);letter-spacing:-.02em}
+.c-day24 .words{justify-self:stretch;align-self:end;padding:clamp(18px,3cqi,30px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-day24 h3{margin:0 0 10px;font:var(--display-weight) clamp(1.6rem,4cqi,2.5rem)/1.06 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-day24 p{margin:0;font-size:max(1rem,1.6cqi);font-weight:550;line-height:1.5;max-width:40ch;text-wrap:pretty}
+@media (prefers-reduced-transparency:reduce){.c-day24 svg,.c-day24 .words{background:rgb(0 0 0/.82)}}
+@media (forced-colors:active){.c-day24 svg{forced-color-adjust:none;background:#000}}
+</style>
+<div class="c-day24" data-lat="57.27" data-lon="-6.22" data-zone="Europe/London" data-place="Skye"><div class="all">
+  <img src="pictures/place-17.webp" alt="A road winding down a wide glen, snow on the far hills"><img src="pictures/place-19.webp" alt="A stony shore and dark mountains under a violet evening sky"><img src="pictures/place-26.webp" alt="Green northern lights over a snowy rock and still water">
+  <svg viewBox="0 0 200 200" aria-hidden="true"></svg><div class="words"><h3></h3><p></p></div></div></div>
+<script type="module" async>
+/** When the sun passes `deg` above the horizon, as two moments, from its declination and the equation of time (NOAA’s short formulas, good to about two minutes). null: it does not that day. */
+function sun(day, lat, lon, deg = -0.833) {
+  const R = Math.PI / 180, start = Date.UTC(day.getUTCFullYear(), 0, 0), g = 2 * Math.PI / 365 * ((day - start) / 86400000 - 1);
+  const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g)), dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const c = (Math.sin(deg * R) - Math.sin(lat * R) * Math.sin(dec)) / (Math.cos(lat * R) * Math.cos(dec)), noon = Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate()) + (720 - 4 * lon - eq) * 60000; if (Math.abs(c) > 1) return { noon, up: c < -1, rise: null, set: null };
+  const half = Math.acos(c) / R * 4 * 60000; return { noon, up: true, rise: noon - half, set: noon + half };
+}
+for (const r of document.querySelectorAll('.c-day24')) {
+  const { lat, lon, zone, place } = r.dataset, svg = r.querySelector('svg'), say = (t) => new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit' }).format(t), of = (t) => { const [h, m] = say(t).split(':'); return (+h + m / 60) / 24; };
+  const xy = (f, rad) => { const a = (f - 0.5) * 2 * Math.PI; return [100 + rad * Math.sin(a), 100 - rad * Math.cos(a)]; }, arc = (a, b, k) => { if (b < a) b += 1; const [x, y] = xy(a, 72), [u, v] = xy(b, 72); return `<path class="ring ${k}" d="M${x} ${y}A72 72 0 ${b - a > 0.5 ? 1 : 0} 1 ${u} ${v}"/>`; };
+  const long = (ms) => { const m = Math.max(1, Math.round(ms / 60000)); return m < 60 ? `${m} minutes` : `${Math.floor(m / 60)} h ${m % 60} min`; };
+  const draw = () => {
+    const now = new Date(), s = sun(now, +lat, +lon), tw = sun(now, +lat, +lon, -6), next = sun(new Date(+now + 86400000), +lat, +lon), before = sun(new Date(+now - 86400000), +lat, +lon), f = of(now), [x, y] = xy(f, 72);
+    // The view behind is the light there is: day, the half hour at each end, or night.
+    const scene = !s.rise ? (s.up ? 0 : 2) : +now > s.rise + 2400000 && +now < s.set - 3600000 ? 0 : tw.rise && +now > tw.rise - 1800000 && +now < tw.set + 1800000 ? 1 : 2; r.querySelectorAll('img').forEach((e, i) => { e.classList.toggle('on', i === scene); e.ariaHidden = String(i !== scene); });
+    svg.innerHTML = `<defs><filter id="clock-daylight-glow" x="-200%" y="-200%" width="500%" height="500%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="0" stdDeviation="5" style="flood-color:color-mix(in srgb,var(--gold) 100%,#fff)"/><feDropShadow dx="0" dy="2" stdDeviation="3" style="flood-color:rgb(0 0 0/.5)"/></filter></defs><circle class="ring ${s.rise ? 'night' : s.up ? 'lit' : 'night'}" cx="100" cy="100" r="72"/>${s.rise && tw.rise ? arc(of(tw.rise), of(tw.set), 'dusk') : ''}${s.rise ? arc(of(s.rise), of(s.set), 'lit') : ''}<circle class="gloss" cx="100" cy="100" r="79"/>${Array.from({ length: 24 }, (_, h) => { const [a, b] = xy(h / 24, 61), [c, d] = xy(h / 24, h % 3 ? 58 : 56); return `<path class="tick" d="M${a} ${b}L${c} ${d}"/>`; }).join('')}${[0, 3, 6, 9, 12, 15, 18, 21].map((h) => { const [a, b] = xy(h / 24, 88); return `<text x="${a}" y="${b}">${h}</text>`; }).join('')}<circle class="sun" cx="${x}" cy="${y}" r="8"/><text class="in" x="100" y="101">${say(now)}</text>`;
+    const h = r.querySelector('h3'), p = r.querySelector('p');
+    if (!s.rise) { h.textContent = s.up ? 'The sun does not set today' : 'The sun does not rise today'; p.textContent = `In ${place}.`; }
+    else { const len = s.set - s.rise, more = Math.round((len - (before.set - before.rise)) / 60000); h.textContent = +now < s.rise ? `Light in ${long(s.rise - now)}` : +now < s.set ? `${long(s.set - now)} of light left` : `Dark until ${say(next.rise)}`; p.textContent = `In ${place} the sun is up from ${say(s.rise)} to ${say(s.set)} today, ${long(len)}${more ? `, about ${Math.abs(more)} minute${Math.abs(more) > 1 ? 's' : ''} ${more > 0 ? 'more' : 'less'} than yesterday` : ''}.`; }
+    setTimeout(draw, 60000 - Date.now() % 60000);
+  };
+  draw();
+}
+</script>

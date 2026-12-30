@@ -1,0 +1,86 @@
+<!--
+id: move-curtain-rope
+title: Pull the rope and the curtain goes up on the next scene
+use: a change of scene that is worth waiting for: the next day of a trip, a new collection, the first look at a place
+not: moving through many pages quickly, or hiding something people need
+motion: the rope follows the hand 1:1 and the cloth comes after it, heavy; let go before the middle and the weight takes it down, let go after and it runs up by itself, 0.9 seconds. The cloth swings on as long as it has speed. Behind the closed curtain the scene is changed
+keys: Tab to the rope, Enter or Space raises or lowers; again on the way turns it round
+picture: place-1, place-7 and place-26: a jetty in the morning, a lake at dusk, northern lights; rope-tassel, an old silk tassel on its cord, cut out
+scene: the velvet is worked out fold by fold in WebGL and lit from the upper left; without WebGL a plain cloth goes up
+-->
+<style>
+.c-move-curtain-rope{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:clamp(33rem,66.6cqi,56rem);border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-move-curtain-rope *{box-sizing:border-box}.c-move-curtain-rope [hidden]{display:none!important}
+.c-move-curtain-rope h2{margin:0;font:var(--display-weight) var(--h,clamp(2.5rem,6cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-move-curtain-rope p{margin:0;font-weight:500;font-size:1.0625rem;text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){.c-move-curtain-rope *,.c-move-curtain-rope ::before,.c-move-curtain-rope ::after{transition:none!important;animation:none!important}}
+.c-move-curtain-rope{color:#fff;background:#000}
+.c-move-curtain-rope .set{position:absolute;inset:0}.c-move-curtain-rope .set img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.c-move-curtain-rope .set img.on{opacity:1}
+.c-move-curtain-rope .set::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.3),#0000 30% 48%,rgb(0 0 0/.66))}
+.c-move-curtain-rope canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.c-move-curtain-rope .say{position:absolute;z-index:3;left:clamp(20px,4cqi,44px);bottom:clamp(22px,4cqi,40px);right:130px;text-shadow:0 1px 18px rgb(0 0 0/.45)}.c-move-curtain-rope h2{--h:clamp(2.5rem,7.4cqi,5.25rem);max-width:10ch}.c-move-curtain-rope .say p{margin-top:12px}
+.c-move-curtain-rope .say>*{transition:opacity .22s}.c-move-curtain-rope .say.wait>*{opacity:0}
+.c-move-curtain-rope .rope{all:unset;box-sizing:border-box;position:absolute;z-index:4;right:clamp(14px,4.4cqi,72px);top:0;width:104px;height:100%;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}.c-move-curtain-rope .rope:active{cursor:grabbing}
+.c-move-curtain-rope .hang{position:absolute;left:-3px;top:-484px;width:135px;height:766px;transform-origin:55px 200px;will-change:transform}
+.c-move-curtain-rope .hang img{display:block;width:100%;height:100%;filter:drop-shadow(9px 12px 9px rgb(0 0 0/.5))}
+.c-move-curtain-rope .rope:focus-visible .hang::after{content:"";position:absolute;inset:518px 2px -6px -6px;border:3px solid #fff;border-radius:26px}
+.c-move-curtain-rope .hint{position:absolute;right:calc(100% + 2px);bottom:96px;font-weight:600;font-size:clamp(1.25rem,2.4cqi,2rem);white-space:nowrap;transition:opacity .25s}
+@container (max-width:34rem){.c-move-curtain-rope .say{right:20px}.c-move-curtain-rope .rope{right:32px}.c-move-curtain-rope h2{font-size:12.4cqi}.c-move-curtain-rope .hang{top:-540px}}
+</style>
+<section class="c-move-curtain-rope" aria-labelledby="move-curtain-rope-h">
+  <div class="set"><img src="pictures/place-1.webp" alt="Red kayaks on a wooden jetty by a still mountain lake" class="on"><img src="pictures/place-7.webp" alt="A lake at dusk with mountains in the water"><img src="pictures/place-26.webp" alt="Northern lights over snow and black water"></div>
+  <canvas aria-hidden="true"></canvas>
+  <div class="say"><h2 id="move-curtain-rope-h"></h2><p role="status"></p></div>
+  <button class="rope" type="button" aria-label="Raise the curtain"><span class="hang"><img src="pictures/rope-tassel.webp" alt="" width="270" height="1532" draggable="false"><span class="hint" aria-hidden="true">Pull</span></span></button>
+</section>
+<script type="module" async>
+const SCENES = [['Before the boats', 'The jetty at half past six. Nobody has said anything yet.', 'morning'], ['Supper is late', 'The same week, four lakes further on.', 'evening'], ['Nobody goes to bed', 'Ten below, and all of us on the ice in our socks.', 'night']];
+// Each half of the cloth is a net of threads: q runs from the side to the middle, u from the top to the hem. o is how far it is up.
+const VERT = `attribute vec3 a;uniform vec2 z;uniform float o,m;varying float q,y,s,c,h;varying vec2 g;
+float X(float q,float u,float gy,float gx,float hx,float top){float t,x;if(u<gy){t=u/gy;float e=mix(1.-t,pow(1.-t*t,.82),.75);x=mix(gx,top,e)+m*q*sin(t*2.2)*.55;}else{t=(u-gy)/(1.-gy);x=mix(gx,hx,pow(t,.75))+m*q*mix(.45,1.,t);}return x;}
+float at(float q,float u){float w=z.x;return X(q,u,.68,mix(q*(w*.5+9.)-10.,-w*.016+q*w*.1,pow(o,.8)),mix(q*(w*.5+9.)-10.,-w*.03+q*w*.165,o),q*(w*.5+9.)-10.);}
+void main(){q=a.x;float u=a.y,Q=min(q,1.),gy=z.y*mix(.72,.36,o),hy=mix(z.y+14.,z.y*(.62-Q*.05),o);y=u<.68?u/.68*gy:gy+(u-.68)/.32*(hy-gy);c=(u-.68)*(u<.68?gy/.68:(hy-gy)/.32);h=hy-y;s=(at(Q+.01,u)-at(Q-.01,u))*50.;float x=at(Q,u)+(q-Q)*z.y;g=vec2(a.z>0.?x:z.x-x,y+(q-Q)*60.);gl_Position=vec4(g.x/z.x*2.-1.,1.-g.y/z.y*2.,0,1);}`;
+const FRAG = `precision highp float;varying float q,y,s,c,h;varying vec2 g;uniform vec2 z;uniform float o,f,d;uniform vec3 k0,k1;
+float n(float x){float i=floor(x),t=fract(x);t=t*t*(3.-2.*t);return mix(fract(sin(i*91.7)*438.5),fract(sin((i+1.)*91.7)*438.5),t);}
+/* The folds: large ones that wander and grow towards the hem, small ones riding on them. */
+float F(float q){float v=y/z.y,x=q*z.x*.5/f+d*3.1;x+=(n(x*.55+v*.7+4.)-.5)*1.5+sin(v*2.1+x*.8)*.12*v;float a=.5+.5*cos(x*6.2832),b=.5+.5*cos(x*14.1+1.3+v*1.4),e=.5+.5*cos(x*27.3+n(x)*3.+v);return pow(a,.8)*(.72+.28*n(x*.37+9.))+b*.2*(1.-v*.4)+e*.05;}
+void main(){if(q>1.){float e=(q-1.)/.12;gl_FragColor=vec4(0,0,0,.62*pow(1.-e,2.2)*smoothstep(-6.,30.,h));return;}
+float w=max(s,22.),e=.0016,a=F(q),k=(F(q+e)-F(q-e))/(2.*e)*mix(30.,15.,o)/w*d,v=y/z.y;float t=(c-(q-.5)*8.)/13.,tie=smoothstep(.34,.8,o)*smoothstep(1.06,.94,abs(t));
+vec3 N=normalize(vec3(-k*(1.-tie*.86)+tie*(q-.5)*1.6,tie*t*1.5,1.)),L=normalize(vec3(-.5,-.55,.62));float l=max(0.,dot(N,L)),rim=pow(1.-N.z,1.6),deep=mix(mix(.3,.5,o*.4),1.,max(tie,smoothstep(.05,.8,a)));
+float pool=exp(-pow(distance(g/z,vec2(.36,.3))*1.35,2.));vec3 C=k0*(.22+1.05*l)*deep+k1*(rim*(.18+.75*l)+pow(l,7.)*.16)*deep;C*=.3+.95*pool;
+C*=mix(1.,.5,o*(1.-tie)*exp(-max(abs(t)-1.,0.)/2.2));C*=1.-.4*exp(-pow((h-26.)/1.6,2.));C*=1.-.75*smoothstep(9.,0.,h)*step(.02,o);C+=k1*.1*smoothstep(.986,.997,q)*(1.-smoothstep(.997,1.,q));
+gl_FragColor=mix(vec4(C,1.),vec4(0,0,0,.62),smoothstep(1.-1.6/w,1.,q)*step(.02,o));}`;
+for (const s of document.querySelectorAll('.c-move-curtain-rope')) {
+  const $ = (q) => s.querySelector(q), cv = $('canvas'), rope = $('.rope'), hang = $('.hang'), hint = $('.hint'), [h, p] = $('.say').children, box = $('.say'), pics = s.querySelectorAll('.set img'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const R = 190, NQ = 130, NU = 36; let W = 0, H = 0, o = 0, v = 0, hem = 0, hv = 0, to = 0, held = null, n = 0, fresh = false, gl, U, flat;
+  const rgb = (l, k, h) => { const x = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); cv.style.backgroundColor = `oklch(from var(--accent) ${l} ${k} ${h})`; x.fillStyle = getComputedStyle(cv).backgroundColor; cv.style.backgroundColor = ''; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data].slice(0, 3).map((y) => y / 255); };
+  try { gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true }); const pr = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) { const x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); gl.attachShader(pr, x); } gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw 0; gl.useProgram(pr); const loc = {}; U = (k) => loc[k] ??= gl.getUniformLocation(pr, k);
+    /* The first strip of each half is only its shadow on what is behind. */
+    const at = [], qs = [1.12, 1.09, 1.06, 1.03, 1.0001, ...Array.from({ length: NQ + 1 }, (_, i) => 1 - i / NQ)]; for (let i = 0; i < qs.length - 1; i++) if (i !== 4) for (let k = 0; k < NU; k++) { const [a, b, y0, y1] = [qs[i], qs[i + 1], k / NU, (k + 1) / NU]; at.push(a, y0, b, y0, a, y1, b, y0, b, y1, a, y1); } gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([1, -1].flatMap((d) => at.flatMap((x, i) => i % 2 ? [x, d] : [x]))), gl.STATIC_DRAW); const p = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 3, gl.FLOAT, false, 0, 0); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); flat = at.length / 2;
+    cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cv.style.opacity = 0; });
+  } catch { gl = null; }
+  const draw = () => {
+    hang.style.transform = `translateY(${(held ? held.r : o * R).toFixed(1)}px) rotate(${(-hem * .03).toFixed(2)}deg)`; hint.style.opacity = o > .04 ? 0 : 1; if (!W) return;
+    if (!gl) { cv.style.background = 'linear-gradient(oklch(from var(--accent) .3 .12 262),oklch(from var(--accent) .17 .07 262))'; cv.style.translate = `0 ${-o * 100}%`; return; }
+    gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(U('z'), W, H); gl.uniform1f(U('o'), o); gl.uniform1f(U('m'), hem); gl.uniform1f(U('f'), Math.max(58, Math.min(150, W * .078))); for (const [i, d] of [[0, 1], [1, -1]]) { gl.uniform1f(U('d'), d); gl.drawArrays(gl.TRIANGLES, i * flat, flat); } };
+  const words = () => { const up = to > .5; h.textContent = up ? SCENES[n][0] : n || fresh ? 'And then' : 'Three days by the water'; p.textContent = up ? SCENES[n][1] : `Behind it: ${SCENES[(n + (fresh ? 1 : 0)) % 3][2]}. Pull the rope.`; rope.setAttribute('aria-label', up ? 'Lower the curtain' : 'Raise the curtain'); };
+  let told = 0; const tell = () => { clearTimeout(told); box.classList.add('wait'); told = setTimeout(() => { words(); box.classList.remove('wait'); }, calm.matches ? 0 : 230); };
+  const change = () => { if (!fresh) return; fresh = false; n = (n + 1) % 3; pics.forEach((x, i) => x.classList.toggle('on', i === n)); };
+  const step = (dt) => {
+    // The rope only pulls: the cloth hangs on it like a weight on a spring. Past the middle the sandbag is the heavier one.
+    const a = held ? 150 * (held.r / R - o) - 15 * v : (to ? Math.min(5.5, (1 - o) * 26) : -Math.min(6.5, 2 + o * 9)) - 3.4 * v;
+    v += a * dt; o += v * dt; hv += (-v * 210 - hem * 70 - hv * 5) * dt; hem += hv * dt * 1.6;
+    if (o <= 0) { o = 0; if (v < -.4) { hv += v * 90; v *= -.12; } else v = 0; change(); } if (o > 1.012) { o = 1.012; v *= -.2; }
+    if (o > .5) fresh = true;
+    if (!held && Math.abs(to - o) < .012 && Math.abs(v) < .02 && Math.abs(hem) < .3 && Math.abs(hv) < 1.5) { o = to; v = hem = hv = 0; return false; } return true; };
+  let raf = 0, last = 0; const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }, tick = (now) => { let dt = Math.min(.2, (now - last) / 1000), on = true; last = now; for (; dt > 0 && on; dt -= .004) on = step(Math.min(dt, .004)); draw(); raf = on ? requestAnimationFrame(tick) : 0; };
+  const go = (x) => { const was = to; to = x; if (was !== to) tell(); if (!calm.matches) return run(); o = to; if (o) fresh = true; else change(); draw(); cv.animate([{ opacity: 0 }, { opacity: 1 }], 240); };
+  const pull = (e) => { const r = held.r0 + e.clientY - held.y; return r < 0 ? r * .2 : r > R ? R + (r - R) * .15 : r; };
+  rope.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); rope.focus({ preventScroll: true, focusVisible: false }); rope.setPointerCapture(e.pointerId); held = { y: e.clientY, r0: o * R, r: o * R, far: 0 }; });
+  rope.addEventListener('pointermove', (e) => { if (!held) return; held.far = Math.max(held.far, Math.abs(e.clientY - held.y)); if (!calm.matches) { held.r = pull(e); run(); } });
+  const drop = (e) => { if (!held) return; const f = held.far, r = pull(e); held = null; if (f < 6) return go(to ? 0 : 1); go((calm.matches ? r / R : o + v * .12) > .5 ? 1 : 0); };
+  rope.addEventListener('pointerup', drop); rope.addEventListener('pointercancel', drop); rope.addEventListener('click', (e) => { if (!e.detail) go(to ? 0 : 1); });
+  new ResizeObserver(() => { const d = Math.min(2, devicePixelRatio); W = s.clientWidth; H = s.clientHeight; cv.width = W * d; cv.height = H * d; if (gl) { gl.uniform3fv(U('k0'), rgb(.35, .125, 264)); gl.uniform3fv(U('k1'), rgb(.63, .1, 258)); } draw(); }).observe(s);
+  words();
+}
+</script>

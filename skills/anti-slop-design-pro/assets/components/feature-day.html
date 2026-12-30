@@ -1,0 +1,51 @@
+<!--
+id: feature-day
+title: One thing, followed through a day
+use: something whose worth is that it lasts or keeps up: a flask, a battery, shoes, a sun cream
+not: a claim you did not measure; the numbers here have to be yours
+motion: you drag or scroll the day by, and a far hour is there at once; the figure counts to the next reading and the level sinks with it, 380ms
+keys: the hours are buttons, arrows move between them; the strip can be scrolled by hand too
+picture: one for each hour, of where the thing was
+-->
+<style>
+.c-lasts{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-lasts .w{display:grid;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff}
+.c-lasts .day{grid-area:1/1;display:flex;height:clamp(38rem,66.8cqi,60rem);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;background:#000}.c-lasts .day::-webkit-scrollbar{display:none}.c-lasts .day:focus-visible{outline:3px solid #fff;outline-offset:-7px;border-radius:inherit}
+.c-lasts figure{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}.c-lasts figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* The reading lies on the picture as a pane of glass and lets the finger through to it. */
+.c-lasts .say{grid-area:1/1;z-index:1;align-self:end;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px clamp(18px,3cqi,34px);align-items:end;margin:clamp(12px,1.8cqi,24px);margin-bottom:calc(clamp(12px,1.8cqi,24px)*2 + 58px);padding:clamp(18px,3cqi,40px);border-radius:max(calc(var(--r-l) - 12px),18px);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);pointer-events:none}
+.c-lasts .deg{display:flex;align-items:end;gap:.14em;padding-top:.1em;font:var(--display-weight) clamp(4.6rem,15cqi,8.5rem)/.78 var(--font-display);font-stretch:var(--display-stretch);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.03em}
+.c-lasts .deg i{order:2;margin-left:.06em;position:relative;width:.13em;height:.74em;border-radius:99px;background:rgb(0 0 0/.4);box-shadow:inset 0 1px 3px rgb(0 0 0/.6),0 1px 0 rgb(255 255 255/.2);overflow:clip}.c-lasts .deg i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgb(255 255 255/.8),#fff 40%,rgb(255 255 255/.7));translate:0 calc((1 - var(--l,1))*100%);transition:translate .38s var(--ease-move)}
+.c-lasts h3{margin:0;font:var(--display-weight) clamp(1.5rem,3.6cqi,2.25rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;grid-column:1/-1}.c-lasts p{margin:0;max-width:34ch;font-size:clamp(1rem,1.7cqi,1.25rem);text-wrap:balance;min-height:3em;align-content:end;font-weight:500;line-height:1.45}
+.c-lasts ol{list-style:none;display:grid;grid-area:1/1;z-index:1;align-self:end;grid-template-columns:repeat(6,1fr);gap:3px;margin:clamp(12px,1.8cqi,24px);padding:5px;border-radius:min(var(--radius-control),99px);background:linear-gradient(rgb(0 0 0/.2),rgb(0 0 0/.2)),var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-lasts ol button{all:unset;box-sizing:border-box;width:100%;min-height:48px;border-radius:min(var(--radius-control),99px);color:inherit;font-weight:600;text-shadow:0 1px 8px rgb(0 0 0/.5);font-size:clamp(1rem,1.7cqi,1.25rem);font-variant-numeric:tabular-nums;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-lasts ol [aria-current]{color:#14181f;text-shadow:none;background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 6px 14px -5px rgb(0 0 0/.5)}.c-lasts ol button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@container (max-width:26rem){.c-lasts ol button{font-size:var(--text-1);letter-spacing:-.02em}}
+@container (min-width:46rem){.c-lasts .say{width:min(44rem,60%)}}
+@media (prefers-reduced-transparency:reduce){.c-lasts :is(.say,ol){background:rgb(0 0 0/.86)}}
+@media (forced-colors:active){.c-lasts .deg i::after{background:Highlight}.c-lasts ol [aria-current]{outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-lasts .deg i::after{transition:none}}
+.c-lasts .say{background:linear-gradient(rgb(0 0 0/.18),rgb(0 0 0/.18)),var(--glass)}
+</style>
+<div class="c-lasts"><div class="w">
+  <div class="day" tabindex="0" role="group" aria-label="The day in six pictures"></div>
+  <div class="say"><h3>Filled at half past five. Still hot at half past nine.</h3><div class="deg"><i aria-hidden="true"></i><span></span></div><p aria-live="polite"></p></div>
+  <ol aria-label="Hours"></ol>
+</div></div>
+<script type="module" async>
+const DAY = [['5:40', 96, 'Poured in the kitchen, in the dark.', 'pictures/place-4.webp', 'Fog lying in a valley before sunrise'], ['7:10', 91, 'First cup, by the boats. Too hot to drink yet.', 'pictures/place-1.webp', 'Red kayaks on a jetty by a misty lake'], ['11:00', 83, 'Second cup. The lid is the cup; it is the only one you need.', 'pictures/place-3.webp', 'A turquoise lake among fir trees'], ['14:20', 74, 'Sand in everything except the thread.', 'pictures/place-6.webp', 'One person walking up a dune under a pale sky'], ['18:05', 66, 'Fell off the pack here. One dent, no leak.', 'pictures/place-22.webp', 'A desert rock standing alone in evening light'], ['21:30', 59, 'Last cup, sixteen hours on. Still hot enough to wait for.', 'pictures/place-26.webp', 'Northern lights over a dark lake and a snowy rock']];
+for (const r of document.querySelectorAll('.c-lasts')) {
+  const $ = (s) => r.querySelector(s), day = $('.day'), ol = $('ol'), n = $('.deg span'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let now = -1, shown = 0, raf;
+  day.innerHTML = DAY.map(([, , , src, alt]) => `<figure><img src="${src}" alt="${alt}"></figure>`).join(''); ol.innerHTML = DAY.map(([t]) => `<li><button type="button">${t}</button></li>`).join(''); const hours = [...ol.querySelectorAll('button')];
+  const show = (i) => {
+    if (i === now) return; const [, deg, say] = DAY[i], from = now < 0 || calm.matches ? deg : shown; now = i;
+    hours.forEach((b, k) => { k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }); $('p').textContent = say; $('.deg').style.setProperty('--l', deg / 100);
+    cancelAnimationFrame(raf); const t0 = performance.now(); const count = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 380)); shown = Math.round(from + (deg - from) * (1 - (1 - k) ** 3)); n.textContent = `${shown}°`; if (k < 1) raf = requestAnimationFrame(count); }; from === deg ? (shown = deg, n.textContent = `${deg}°`) : (raf = requestAnimationFrame(count));
+  };
+  const go = (i) => day.scrollTo({ left: i * day.clientWidth, behavior: calm.matches || Math.abs(i - now) > 1 ? 'instant' : 'smooth' });
+  day.addEventListener('scroll', () => show(Math.min(5, Math.max(0, Math.round(day.scrollLeft / day.clientWidth)))), { passive: true });
+  hours.forEach((b, i) => { b.onclick = () => go(i); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && hours[i + d]) { e.preventDefault(); hours[i + d].focus(); go(i + d); } }; });
+  day.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(Math.min(5, Math.max(0, now + d))); } };
+  let wide = 0; new ResizeObserver(() => { if (wide && wide !== day.clientWidth) day.scrollTo({ left: now * day.clientWidth, behavior: 'instant' }); wide = day.clientWidth; }).observe(day);
+  show(0);
+}
+</script>

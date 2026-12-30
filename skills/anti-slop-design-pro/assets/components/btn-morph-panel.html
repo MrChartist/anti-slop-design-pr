@@ -1,0 +1,69 @@
+<!--
+id: btn-morph-panel
+title: A pill that grows into the small form it needs, then shrinks to the answer
+use: one short question or two before the thing is done: a table, a visit, a call back
+not: more than three questions, or anything that needs typing at length; give that a page
+motion: the pill grows from its own corner on a spring, 420ms, its words giving way to the form; sent, it closes round the answer
+keys: Enter opens it and goes to the first day; arrows move along the days; Escape puts it away
+picture: a view worth sitting in front of, calm at the top
+-->
+<style>
+.c-btn-morph-panel{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-btn-morph-panel .in{height:35rem}
+.c-btn-morph-panel .in>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.c-btn-morph-panel .in::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgb(0 0 0/.42),#0000 55%),linear-gradient(100deg,rgb(0 0 0/.42),#0000 60%),linear-gradient(20deg,rgb(0 0 0/.6),#0000 40%)}
+.c-btn-morph-panel h2{position:absolute;left:clamp(24px,5cqi,56px);top:clamp(26px,5cqi,54px);margin:0;font:var(--display-weight) clamp(3.2rem,9.6cqi,6.6rem)/.92 var(--font-display);letter-spacing:-.055em;font-stretch:var(--display-stretch)}
+.c-btn-morph-panel .by{position:absolute;left:clamp(24px,5cqi,56px);bottom:clamp(26px,5cqi,50px);margin:0;max-width:17rem;font-weight:600;font-size:1.0625rem;line-height:1.4;text-shadow:0 1px 12px rgb(0 0 0/.6)}
+.c-btn-morph-panel .box{--in:#fff;position:absolute;right:clamp(16px,3.6cqi,38px);bottom:clamp(16px,3.6cqi,38px);width:var(--w,15rem);height:var(--h,76px);overflow:hidden;border-radius:38px;background:linear-gradient(#fff,oklch(from var(--accent) .955 .012 60));color:oklch(from var(--accent) .24 .04 30);box-shadow:inset 0 1px 1px #fff,0 1px 2px rgb(0 0 0/.3),0 30px 60px -18px rgb(0 0 0/.7);transition:none}@media (prefers-reduced-motion:no-preference){.c-btn-morph-panel.ready .box{transition:width .34s var(--ease-out),height .34s var(--ease-out)}}
+.c-btn-morph-panel .box>*{position:absolute;right:0;bottom:0;transition:opacity .16s,filter .22s,visibility .22s,scale .4s var(--ease-out)}
+.c-btn-morph-panel .box>.on{transition-duration:.16s,.22s,0s,.4s;transition-delay:.03s,.03s,0s,.03s}.c-btn-morph-panel .box>:not(.on){opacity:0;visibility:hidden;filter:blur(6px);scale:.96}
+.c-btn-morph-panel button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.c-btn-morph-panel :is(button,label:has(:focus-visible)):focus-visible,.c-btn-morph-panel label:has(:focus-visible){outline:3px solid oklch(from var(--accent) .5 .17 35);outline-offset:-5px}
+.c-btn-morph-panel .ask{display:grid;place-items:center;height:76px;padding:0 38px;white-space:nowrap;border-radius:38px;font:var(--display-weight) 1.5rem/1 var(--font-display);letter-spacing:-.03em}
+.c-btn-morph-panel .box:has(.ask:active){box-shadow:inset 0 3px 8px rgb(0 0 0/.3),0 1px 2px rgb(0 0 0/.3)}
+.c-btn-morph-panel form{width:min(27rem,100cqi - 32px);padding:26px 24px 20px}
+.c-btn-morph-panel fieldset{border:0;margin:0;padding:0;min-width:0}.c-btn-morph-panel legend{padding:0 4px;font:var(--display-weight) 1.5rem/1.1 var(--font-display);letter-spacing:-.03em}
+.c-btn-morph-panel .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:16px;padding:5px;border-radius:24px;background:oklch(from var(--accent) .9 .018 55);box-shadow:inset 0 1px 3px rgb(0 0 0/.18)}
+.c-btn-morph-panel label{position:relative;display:grid;justify-items:center;align-content:center;height:68px;border-radius:19px;font-weight:600;font-size:.8125rem;line-height:1.35;cursor:pointer;transition:background .2s,color .2s}.c-btn-morph-panel label b{font:var(--display-weight) 1.375rem/1.15 var(--font-display);letter-spacing:-.03em}
+.c-btn-morph-panel label:has(:checked){background:#fff;box-shadow:0 1px 1px rgb(0 0 0/.14),0 6px 12px -4px rgb(0 0 0/.3)}.c-btn-morph-panel input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.c-btn-morph-panel .many{display:flex;align-items:center;justify-content:space-between;margin:14px 4px 18px;font-weight:600;font-size:1.0625rem}.c-btn-morph-panel .many div{display:flex;align-items:center;gap:6px}
+.c-btn-morph-panel .many output{width:2ch;text-align:center;font:var(--display-weight) 2rem/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.c-btn-morph-panel .many button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.14),0 1px 1px rgb(0 0 0/.12),0 6px 12px -5px rgb(0 0 0/.3)}.c-btn-morph-panel .many button:active{box-shadow:inset 0 2px 5px rgb(0 0 0/.26)}.c-btn-morph-panel .many button[aria-disabled=true]{opacity:.35;box-shadow:none}
+.c-btn-morph-panel svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-btn-morph-panel .do{width:100%;height:60px;text-align:center;border-radius:30px;font-weight:600;font-size:1.125rem;color:#fff;background:linear-gradient(rgb(255 255 255/.18),#0000 50%),oklch(from var(--accent) .45 .16 35);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),0 12px 22px -12px oklch(from var(--accent) .4 .16 35)}.c-btn-morph-panel .do:active{box-shadow:inset 0 3px 7px rgb(0 0 0/.46)}
+.c-btn-morph-panel .got{display:flex;align-items:center;gap:14px;height:76px;padding:0 10px 0 16px;white-space:nowrap}.c-btn-morph-panel .got i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;background:oklch(from var(--accent) .5 .12 150)}
+.c-btn-morph-panel .got b{display:block;font:var(--display-weight) 1.25rem/1.2 var(--font-display);letter-spacing:-.03em}.c-btn-morph-panel .got span{font-weight:500;font-size:.9375rem}.c-btn-morph-panel .got button{height:52px;padding:0 18px;display:grid;place-items:center;border-radius:26px;font-weight:600;background:oklch(from var(--accent) .92 .018 55)}
+@container (max-width:46rem){.c-btn-morph-panel .in{height:39rem}.c-btn-morph-panel .in>img{object-position:62% 50%}.c-btn-morph-panel .in::after{background:linear-gradient(rgb(0 0 0/.6),rgb(0 0 0/.44) 36%,#0000 62%)}.c-btn-morph-panel .in{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(26px,5cqi,54px) clamp(24px,5cqi,56px)}.c-btn-morph-panel :is(h2,.by){position:static;min-width:0;max-width:100%;overflow-wrap:anywhere}.c-btn-morph-panel .by{max-width:17rem}.c-btn-morph-panel .box{right:50%;translate:50% 0}}
+@media (hover:hover){.c-btn-morph-panel label:not(:has(:checked)):hover{background:rgb(255 255 255/.5)}.c-btn-morph-panel .got button:hover{background:oklch(from var(--accent) .88 .025 55)}}
+@media (forced-colors:active){.c-btn-morph-panel .box{border:2px solid ButtonText}.c-btn-morph-panel label:has(:checked){outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-btn-morph-panel :is(.box,.box>*,label){transition:none}}
+</style>
+<section class="c-btn-morph-panel" aria-label="Supper on the roof"><div class="in">
+  <img src="pictures/place-21.webp" alt="Tiled village roofs above green hills, the sky pink after sunset">
+  <h2>Supper<br>on the roof</h2>
+  <p class="by">One long table, one sitting, eight o’clock. The hills do the rest.</p>
+  <div class="box">
+    <button type="button" class="ask on" aria-expanded="false">Ask for places</button>
+    <form aria-label="Ask for places"><fieldset><legend>Which evening?</legend><div class="days"></div></fieldset>
+      <div class="many" role="group" aria-label="How many of you"><span>How many of you?</span><div><button type="button" class="less" aria-label="One fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output aria-live="polite">2</output><button type="button" class="more" aria-label="One more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+      <button class="do">Keep two places</button></form>
+    <div class="got"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></i><div role="status"><b></b><span></span></div><button type="button">Change</button></div>
+  </div>
+</div></section>
+<script type="module" async>
+const N = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+let own = 0;
+for (const s of document.querySelectorAll('.c-btn-morph-panel')) {
+  const $ = (q) => s.querySelector(q), box = $('.box'), ask = $('.ask'), form = $('form'), got = $('.got'), out = $('output'), name = `btn-morph-panel-day-${++own}`; let n = 2, at = ask;
+  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i + 1); return d; }), f = (d, o) => d.toLocaleDateString('en-GB', o);
+  $('.days').innerHTML = days.map((d, i) => `<label><input type="radio" name="${name}" value="${i}"${i === 2 ? ' checked' : ''} aria-label="${f(d, { weekday: 'long', day: 'numeric', month: 'long' })}">${f(d, { weekday: 'short' })}<b>${d.getDate()}</b></label>`).join('');
+  const size = () => { box.style.setProperty('--w', at.offsetWidth + 'px'); box.style.setProperty('--h', at.offsetHeight + 'px'); };
+  const show = (e, focus) => { at = e; for (const x of [ask, form, got]) { x.classList.toggle('on', x === e); x.inert = x !== e; } ask.ariaExpanded = String(e === form); size(); focus?.focus({ preventScroll: true }); };
+  const count = (k) => { n = Math.min(8, Math.max(1, n + k)); out.textContent = n; $('.less').ariaDisabled = String(n === 1); $('.more').ariaDisabled = String(n === 8); $('.do').textContent = `Keep ${N[n]} place${n > 1 ? 's' : ''}`; };
+  $('.less').onclick = () => count(-1); $('.more').onclick = () => count(1); ask.onclick = () => show(form, form.querySelector(':checked')); got.querySelector('button').onclick = () => show(form, form.querySelector(':checked'));
+  form.onsubmit = (e) => { e.preventDefault(); const d = days[form.querySelector(':checked').value]; got.querySelector('b').textContent = f(d, { weekday: 'long', day: 'numeric', month: 'long' }); got.querySelector('span').textContent = `${N[n][0].toUpperCase()}${N[n].slice(1)} place${n > 1 ? 's' : ''}, eight o’clock`; show(got, got.querySelector('button')); };
+  const away = () => { if (at === form) show(got.querySelector('b').textContent ? got : ask, s.contains(document.activeElement) ? (got.querySelector('b').textContent ? got.querySelector('button') : ask) : null); };
+  s.addEventListener('keydown', (e) => e.key === 'Escape' && away()); s.addEventListener('pointerdown', (e) => box.contains(e.target) || away());
+  count(0); show(ask); requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add('ready'))); new ResizeObserver(size).observe(s); document.fonts?.ready.then(size);
+}
+</script>

@@ -1,0 +1,62 @@
+<!--
+id: head-person
+title: One photograph, cut in two: what she does and who she is
+use: the page of a person, a place or a maker, with one good picture that holds both the work and the face
+not: a team list, or a person with only a passport photo
+motion: with the scroll the cover folds to a bar, the round picture shrinks into it and the name runs up to its side, never across it; pressed, both halves grow back into the whole photograph on a spring
+keys: Tab to the round picture, Enter shows the whole photograph, Escape puts it back
+picture: person-wing.webp, Irma Lee McElroy at work, 1942, photographed by Howard R. Hollem, in the public domain; the words are only what its caption says
+-->
+<style>
+.c-head-person{--k:#141c33;container-type:inline-size;position:relative;isolation:isolate;height:45rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(#f2b92e 45%,#f8cd5c 70%,#f0b01f);color:var(--k);font-family:var(--font-body)}
+.c-head-person .run{--p:0;--q:0;--c:21rem;--d:min(13rem,42cqi);height:100%;overflow:hidden auto;scrollbar-width:none;overscroll-behavior:contain}.c-head-person .run:focus-visible{outline:3px solid var(--k);outline-offset:-6px;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-head-person .top{position:sticky;top:0;z-index:2;height:0}
+.c-head-person .cover{position:absolute;inset:0 0 auto;height:calc(var(--c) + (84px - var(--c))*var(--p));overflow:hidden;transition:height .52s var(--spring);background:#f2b92e}
+/* The whole photograph lies under the cover all the time; the cover is its lower part. */
+.c-head-person .cover img{position:absolute;left:50%;bottom:0;width:100%;height:auto;min-height:100%;object-fit:cover;object-position:40% 100%;translate:-50% 10%;filter:blur(calc(var(--q)*14px)) brightness(calc(1 - var(--q)*.12));scale:calc(1 + var(--q)*.12);transition:translate .52s var(--spring)}
+.c-head-person .cover::after{content:"";position:absolute;inset:0;background:rgb(255 206 92/.86);opacity:var(--q);box-shadow:inset 0 -1px 0 rgb(20 28 51/.16)}
+.c-head-person button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-head-person .face{position:absolute;left:50%;top:0;width:var(--d);height:var(--d);border-radius:50%;overflow:hidden;box-shadow:0 0 0 7px #f2b92e,0 22px 36px -12px rgb(60 34 0/.7);transition:opacity .2s,translate .5s var(--spring)}
+.c-head-person .face img{position:absolute;width:362%;left:-138%;top:-10%}
+.c-head-person .face:focus-visible,.c-head-person :is(a,.keep,.whole):focus-visible{outline:4px solid var(--k);outline-offset:4px}
+.c-head-person h3,.c-head-person h2,.c-head-person p{margin:0}
+.c-head-person h2{position:absolute;left:50%;top:0;white-space:nowrap;transform-origin:0 0;font:var(--display-weight) clamp(3rem,10.4cqi,6.6rem)/1 var(--font-display);letter-spacing:-.055em;font-stretch:var(--display-stretch);pointer-events:none}
+.c-head-person .sub{padding-top:calc(var(--c) + var(--d)*.4 + clamp(5.2rem,12.4cqi,7.7rem));text-align:center;font-weight:550;font-size:1.25rem;line-height:1.45;padding-inline:20px;text-wrap:balance}
+@container (max-width:32rem){.c-head-person .sub br{display:none}}
+.c-head-person .do{display:flex;justify-content:center;gap:10px;margin:24px 0 clamp(40px,5cqi,56px)}
+.c-head-person .do button{white-space:nowrap;min-height:56px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;transition:scale .35s var(--spring)}.c-head-person .do button:active{scale:.95}
+.c-head-person .whole{background:linear-gradient(rgb(255 255 255/.2),#0000 50%),var(--k);color:#fff;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 16px 24px -14px rgb(20 28 51/.9)}.c-head-person .keep{background:linear-gradient(#ffe9ad,#ffdd86);box-shadow:inset 0 1px 1px #fff,0 1px 2px rgb(60 34 0/.3),0 12px 20px -12px rgb(60 34 0/.7);min-width:8.5rem;text-align:center}
+.c-head-person .more{padding:0 clamp(18px,4.6cqi,52px) 60px}.c-head-person h3{font:var(--display-weight) clamp(1.7rem,3.8cqi,2.4rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);margin-bottom:20px}
+.c-head-person ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.8cqi,20px)}.c-head-person li a{display:grid;gap:12px;color:inherit;text-decoration:none;font-weight:600;line-height:1.35;border-radius:var(--r-m);corner-shape:var(--corner)}.c-head-person li img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-m);corner-shape:var(--corner);box-shadow:0 20px 30px -20px rgb(60 34 0/.8);transition:scale .5s var(--ease-out)}.c-head-person li small{display:block;font-size:1rem;font-weight:500}
+@media (hover:hover){.c-head-person li a:hover img{scale:1.018}}
+/* Open: the cover is as tall as the photograph, and the round piece goes back into it. */
+.c-head-person.all .cover{height:45rem}.c-head-person.all .cover img{translate:-50% 0;height:100%;object-position:62% 40%}.c-head-person.all .face{opacity:0;pointer-events:none}.c-head-person.all h2{z-index:2;color:#fff!important;text-shadow:0 2px 30px rgb(0 0 0/.6)}.c-head-person.all .run{overflow:hidden}.c-head-person.all .cover::before{content:"";position:absolute;z-index:1;inset:60% 0 0;background:linear-gradient(#0000,rgb(12 14 24/.8))}
+.c-head-person .back{position:absolute;z-index:3;right:16px;top:16px;min-height:52px;padding:0 24px;display:grid;align-items:center;border-radius:min(var(--radius-control),99px);font-weight:600;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}.c-head-person.all .back{opacity:1;visibility:visible;transition:opacity .25s}.c-head-person .back:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:40rem){.c-head-person .run{--c:15rem}@container (max-width:32rem){.c-head-person .sub br{display:none}}
+.c-head-person .do{padding-inline:12px;flex-wrap:wrap}.c-head-person .do button{padding:6px 18px;min-width:6.8rem;max-width:100%;text-align:center;white-space:normal;overflow-wrap:anywhere}.c-head-person .sub{padding-top:calc(var(--c) + var(--d)*.4 + 5.2rem)}.c-head-person ul{grid-template-columns:1fr 1fr}.c-head-person li:nth-child(3){display:none}.c-head-person h2{font-size:clamp(2.2rem,12.4cqi,5rem)}.c-head-person .cover img{object-position:34% 100%;translate:-50% 4%}}
+@media (prefers-reduced-motion:reduce){.c-head-person,.c-head-person *{transition:none!important}}
+</style>
+<div class="c-head-person"><div class="run" tabindex="0" role="region" aria-label="Irma Lee McElroy">
+  <header class="top"><div class="cover"><img src="pictures/person-wing.webp" alt="A woman in a white shirt leans over a yellow wing and paints the edge of a large white star"></div>
+    <button class="face" type="button" aria-label="Show the whole photograph"><img src="pictures/person-wing.webp" alt=""></button><h2>Irma Lee McElroy</h2></header>
+  <p class="sub">Painting the insignia on airplane wings, <br>Naval Air Base, Corpus Christi, August 1942</p>
+  <div class="do"><button class="whole" type="button">Whole photograph</button><button class="keep" type="button" aria-pressed="false">Keep it</button></div>
+  <div class="more"><h3>Also at work, 1942 and 1943</h3><ul><li><a href="#/duke"><img src="pictures/person-duke.webp" alt="A woman holds a spark plug up to the light"><span>Doris Duke<small>Spark plugs, Corpus Christi</small></span></a></li><li><a href="#/kwint"><img src="pictures/person-kwint.webp" alt="A woman in overalls kneels by a large tyre"><span>Angeline Kwint<small>Tires, Milwaukee</small></span></a></li><li><a href="#/lynch"><img src="pictures/person-lynch.webp" alt="A man with round glasses and a cap, close"><span>James Lynch<small>The roundhouse, Proviso yard</small></span></a></li></ul></div>
+</div><button class="back" type="button">Back to her page</button><span role="status" style="position:absolute;opacity:0;pointer-events:none"></span></div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-head-person')) {
+  const $ = (q) => s.querySelector(q), run = $('.run'), face = $('.face'), h = $('h2'), say = $('[role=status]'), keep = $('.keep'); let from = null;
+  /* Everything the scroll does comes from one number; the name and the round piece are laid from measures, not from guesses. */
+  const draw = () => {
+    const css = getComputedStyle(run), W = s.clientWidth, C = parseFloat(css.getPropertyValue('--c')) * 16, D = face.offsetWidth, all = s.classList.contains('all'), p = Math.min(1, run.scrollTop / (C - 84)), q = p * p * (3 - 2 * p), w = h.offsetWidth, f = h.offsetHeight, small = 30 / f, sum = 64 + 14 + w * small, x0 = -w / 2, ease = (a, b) => { const t = Math.min(1, Math.max(0, (p - a) / (b - a))); return t * t * (3 - 2 * t); }, j = ease(.4, .76), up = ease(.76, 1), k = all ? 1 : 1 + (small - 1) * q;
+    run.style.setProperty('--p', p.toFixed(4)); run.style.setProperty('--q', (q ** 2).toFixed(4));
+    const fs = 1 + (64 / D - 1) * q, fx = (-sum / 2 + 32) * j, fy = (C - D * .6) + (10 - (C - D * .6)) * p; Object.assign(face.style, { top: '0', marginLeft: '0', transformOrigin: '50% 0', transform: `translate(${(fx - D / 2).toFixed(1)}px,${fy.toFixed(1)}px) scale(${fs.toFixed(4)})` });
+    h.style.transform = all ? `translate(${x0}px,${s.clientHeight - f - 40}px)` : `translate(${Math.min(W / 2 - 14 - w * k, -w * k / 2 + (fx + D * fs / 2 + 14 + w * k / 2) * j).toFixed(1)}px,${((fy + D * fs + 14 - 6 * q) * (1 - up) + 27 * up).toFixed(1)}px) scale(${k.toFixed(4)})`;
+  };
+  const open = (o) => { if (o) { from = document.activeElement; run.scrollTop = 0; } s.classList.toggle('all', o); draw(); say.textContent = o ? 'The whole photograph. Taken by Howard R. Hollem.' : 'Back to her page'; if (o) $('.back').focus({ preventScroll: true }); else (from && from !== document.body ? from : face).focus({ preventScroll: true }); };
+  face.onclick = $('.whole').onclick = () => open(true); $('.back').onclick = () => open(false); s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && s.classList.contains('all')) open(false); });
+  keep.onclick = () => { const k = keep.ariaPressed !== 'true'; keep.ariaPressed = String(k); keep.textContent = k ? 'Kept' : 'Keep it'; say.textContent = k ? 'Kept with your people' : 'Not kept any more'; };
+  s.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a) { e.preventDefault(); say.textContent = `Opening: ${a.querySelector('span').firstChild.textContent}`; } });
+  run.addEventListener('scroll', draw, { passive: true }); new ResizeObserver(draw).observe(s); document.fonts?.ready.then(draw); draw();
+}
+</script>

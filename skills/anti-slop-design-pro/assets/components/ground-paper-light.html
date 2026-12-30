@@ -1,0 +1,42 @@
+<!--
+id: ground-paper-light
+title: White on white: the shadow of a window crosses the paper with the true sun
+use: a page that wants to be nearly empty: a calendar with nothing in it, a letter, a studio
+not: a page with pictures or colour of its own; it would drown the light
+motion: the light moves with the real clock, which is too slow to see; dragged, it crosses the paper with your hand and the raised word turns its shadow
+keys: the hour is a slider, a quarter of an hour at a press; Now gives it back to the clock
+scene: a sheet of paper on a wall across from a window to the south, at 48 degrees north
+-->
+<style>
+.c-ground-paper-light{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);--p:oklch(from var(--accent) .955 .008 85);--k:oklch(from var(--accent) .27 .02 260);background:var(--p);color:var(--k)}
+.c-ground-paper-light .w{position:absolute;inset:0;z-index:0;display:grid;place-items:center;padding-bottom:7rem}
+.c-ground-paper-light .w b{font:var(--display-weight) min(27cqi,18.5rem)/1 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);letter-spacing:-.06em;color:var(--p);filter:drop-shadow(calc(var(--dx)*-1px) calc(var(--dy)*-1px) .5px #fff) drop-shadow(calc(var(--dx)*1px) calc(var(--dy)*1px) 1px oklch(from var(--k) l c h/.3)) drop-shadow(calc(var(--dx)*4px) calc(var(--dy)*4px) 6px oklch(from var(--k) l c h/.26)) drop-shadow(calc(var(--dx)*10px) calc(var(--dy)*10px) 16px oklch(from var(--k) l c h/.18))}
+.c-ground-paper-light .sh{position:absolute;inset:-12%;z-index:1;pointer-events:none;mix-blend-mode:multiply;filter:blur(var(--soft));opacity:var(--o)}.c-ground-paper-light .sh svg{width:100%;height:100%;overflow:visible}.c-ground-paper-light .sh path{fill:var(--s)}
+.c-ground-paper-light .warm{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(120deg,var(--t),#0000 80%)}
+.c-ground-paper-light .in{position:relative;z-index:2;display:grid;grid-template-rows:1fr auto;gap:20px;min-height:clamp(43rem,66.7cqi,52rem);padding:clamp(22px,3.6cqi,42px)}
+.c-ground-paper-light p{margin:0;align-self:end;max-width:34ch;font-weight:600;font-size:clamp(1.125rem,2cqi,1.3125rem);line-height:1.42;letter-spacing:-.01em;text-wrap:balance}
+.c-ground-paper-light .ft{display:flex;align-items:center;gap:18px}.c-ground-paper-light output{font-weight:600;font-size:1.125rem;font-variant-numeric:tabular-nums;min-width:3em}
+.c-ground-paper-light input{flex:1;min-width:0;height:48px;margin:0;-webkit-appearance:none;appearance:none;background:none;cursor:grab}.c-ground-paper-light input:active{cursor:grabbing}.c-ground-paper-light input::-webkit-slider-runnable-track{height:3px;border-radius:9px;background:oklch(from var(--k) l c h/.24)}.c-ground-paper-light input::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-17.5px;border-radius:50%;background:#fff;box-shadow:inset 0 -2px 4px rgb(0 0 0/.06),0 1px 2px rgb(0 0 0/.18),0 10px 18px -6px rgb(0 0 0/.34)}.c-ground-paper-light input::-moz-range-track{height:3px;background:oklch(from var(--k) l c h/.24)}.c-ground-paper-light input::-moz-range-thumb{width:38px;height:38px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.18),0 10px 18px -6px rgb(0 0 0/.34)}.c-ground-paper-light input:focus-visible{outline:3px solid var(--k);outline-offset:3px;border-radius:99px}
+.c-ground-paper-light button{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;place-items:center;place-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:scale .35s var(--spring);color:var(--k);background:#fff;box-shadow:inset 0 -2px 4px rgb(0 0 0/.05),0 1px 2px rgb(0 0 0/.16),0 12px 20px -12px rgb(0 0 0/.36)}.c-ground-paper-light button[hidden]{display:none}.c-ground-paper-light button:active{scale:.95}.c-ground-paper-light button:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+@media (forced-colors:active){.c-ground-paper-light .sh{display:none}.c-ground-paper-light .w b{color:GrayText;filter:none}}
+@media (prefers-reduced-motion:reduce){.c-ground-paper-light button{transition:none}}
+</style>
+<section class="c-ground-paper-light" aria-label="An empty day"><div class="w" aria-hidden="true"><b></b></div><div class="sh" aria-hidden="true"><svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice"><path fill-rule="evenodd"/></svg></div><div class="warm"></div>
+<div class="in"><p role="status"></p><div class="ft"><output></output><input type="range" min="0" max="24" step=".25" aria-label="Hour"><button type="button">Now</button></div></div></section>
+<script type="module" async>
+const LAT = 48 * Math.PI / 180, DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], WIND = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+for (const s of document.querySelectorAll('.c-ground-paper-light')) {
+  const $ = (q) => s.querySelector(q), r = $('input'), out = $('output'), p = $('p'), path = $('path'), now = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; }; let mine = null;
+  const start = new Date(new Date().getFullYear(), 0, 0), dec = -23.44 * Math.PI / 180 * Math.cos(2 * Math.PI * ((Date.now() - start) / 864e5 + 10) / 365), half = Math.acos(Math.max(-1, Math.min(1, -Math.tan(LAT) * Math.tan(dec)))) * 12 / Math.PI, hm = (t) => `${String(Math.floor(t) % 24).padStart(2, '0')}:${String(Math.floor(t % 1 * 60)).padStart(2, '0')}`;
+  const draw = () => {
+    const t = mine ?? now(), h = (t - 12) * Math.PI / 12, alt = Math.asin(Math.sin(LAT) * Math.sin(dec) + Math.cos(LAT) * Math.cos(dec) * Math.cos(h)), az = Math.atan2(Math.sin(h), Math.cos(h) * Math.sin(LAT) - Math.tan(dec) * Math.cos(LAT)), up = alt > 0, moon = !up, A = up ? alt : .6, Z = up ? Math.max(-1.25, Math.min(1.25, az)) : -.5;
+    /* The window stands to the south: its light falls away from the sun, long when the sun is low. Six panes, laid over by the slant. */
+    const slip = -Math.tan(Z) * 300, len = Math.max(.5, Math.min(1.5, .62 / Math.max(.2, Math.tan(A)))), cx = 520 + slip, w = 150, g = 13, hh = 150 * len + 40, sk = -Math.sin(Z) * .75, rise = -Math.sin(Z) * .12, X = (x, y) => `${(cx + x + y * sk).toFixed(1)} ${(330 + y + x * rise).toFixed(1)}`; let d = 'M-400-400H1400V1100H-400Z';
+    for (let i = -1.5; i < 1.5; i++) for (let j = -1; j < 1; j++) { const x0 = i * w + g / 2, x1 = (i + 1) * w - g / 2, y0 = j * hh + g / 2, y1 = (j + 1) * hh - g / 2; d += `M${X(x0, y0)}L${X(x1, y0)}L${X(x1, y1)}L${X(x0, y1)}Z`; } path.setAttribute('d', d);
+    const low = up ? Math.max(0, 1 - A / .42) : 0, st = s.style; st.setProperty('--soft', `${(moon ? 9 : 3 + low * 5).toFixed(1)}px`); st.setProperty('--o', moon ? .82 : (.36 + Math.min(1, A / .5) * .16).toFixed(2)); st.setProperty('--s', moon ? 'oklch(from var(--accent) .66 .05 262)' : `oklch(from var(--accent) ${(.72 - low * .06).toFixed(3)} .03 ${low > .5 ? 285 : 262})`); st.setProperty('--t', moon ? 'oklch(from var(--accent) .9 .03 262)' : `oklch(from var(--accent) .93 ${(.012 + low * .085).toFixed(3)} ${70 - low * 12}/${(.3 + low * .6).toFixed(2)})`);
+    const l = moon ? .8 : Math.min(1.7, .45 / Math.max(.24, Math.tan(A))); st.setProperty('--dx', (-Math.sin(Z) * l).toFixed(2)); st.setProperty('--dy', (.35 + Math.cos(Z) * l * .7).toFixed(2));
+    const day = new Date(); $('b').textContent = DAY[day.getDay()]; r.value = t; out.textContent = hm(t); $('button').hidden = mine === null; const deg = Math.round(alt * 180 / Math.PI), v = up ? `The sun is in the ${WIND[Math.round((az * 180 / Math.PI + 180) / 45) % 8]}, ${deg < 1 ? 'just over the edge' : `${deg} degrees up`}. It leaves the paper at ${hm(12 + half)}.` : `The sun is under. This is the street lamp, until ${hm(12 - half)}.`; p.textContent = `${DAY[day.getDay()]}, and nothing on. ${v}`; r.setAttribute('aria-valuetext', `${hm(t)}. ${v}`);
+  };
+  r.oninput = () => { mine = +r.value; draw(); }; $('button').onclick = () => { mine = null; draw(); r.focus({ preventScroll: true }); }; draw(); setInterval(() => { if (s.isConnected && mine === null) draw(); }, 30000);
+}
+</script>

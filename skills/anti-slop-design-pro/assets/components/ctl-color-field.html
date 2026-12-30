@@ -1,0 +1,51 @@
+<!--
+id: ctl-color-field
+title: Pick a colour by dragging on a soft field, with text that stays readable
+use: choosing one colour freely for something that will carry words: a door, a cover, a brand
+not: a few fixed colours; show those as swatches
+motion: the drop follows the hand one to one and swells while held; the whole card takes the colour at once, and its words turn dark or light the moment that reads better
+keys: Tab to the field, left and right for the colour, up and down for light and dark; Shift for larger steps
+-->
+<style>
+.c-ctl-color-field{--now:oklch(from var(--accent) .62 .16 35);--on:#fff;container-type:inline-size;position:relative;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--now);color:var(--on);font-family:var(--font-body)}
+.c-ctl-color-field .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,4cqi,44px);height:35rem;padding:clamp(16px,2.6cqi,28px)}
+.c-ctl-color-field .card{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(10px,2.2cqi,24px) 0 clamp(8px,1.8cqi,20px) clamp(10px,2.4cqi,26px)}
+.c-ctl-color-field h2{margin:0;font:var(--display-weight) clamp(3.6rem,10.4cqi,7.2rem)/.88 var(--font-display);letter-spacing:-.06em;font-stretch:var(--display-stretch)}
+.c-ctl-color-field .copy{margin:0 0 22px;max-width:21rem;font-weight:500;font-size:1.125rem;line-height:1.5}
+.c-ctl-color-field dl{display:flex;gap:clamp(22px,4cqi,40px);margin:0;font-weight:600;font-size:1rem;line-height:1.3}.c-ctl-color-field dd{margin:0 0 3px;font:var(--display-weight) 1.75rem/1 var(--font-display);letter-spacing:-.035em;font-variant-numeric:tabular-nums}.c-ctl-color-field dl div{display:flex;flex-direction:column-reverse}
+.c-ctl-color-field .field{position:relative;overflow:hidden;border-radius:var(--r-m);corner-shape:var(--corner);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:0 0 0 1px rgb(255 255 255/.34),0 34px 54px -26px rgb(0 0 0/.55)}.c-ctl-color-field .field:active{cursor:grabbing}
+.c-ctl-color-field canvas{position:absolute;inset:0;width:100%;height:100%;filter:blur(2px);scale:1.03}
+/* The field is a soft tray: light falls into it from above. */
+.c-ctl-color-field .field::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:var(--corner);pointer-events:none;box-shadow:inset 0 3px 8px rgb(0 0 0/.3),inset 0 14px 26px -12px rgb(0 0 0/.24),inset 0 -2px 2px rgb(255 255 255/.4)}
+.c-ctl-color-field .drop{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px;border-radius:50%;background:radial-gradient(70% 55% at 50% 12%,rgb(255 255 255/.6),#0000 70%),var(--now);border:5px solid #fff;box-shadow:0 1px 3px rgb(0 0 0/.34),0 16px 26px -6px rgb(0 0 0/.5),inset 0 -8px 14px -6px rgb(0 0 0/.24);pointer-events:none;transition:scale .35s var(--spring)}.c-ctl-color-field .held .drop{scale:1.28}
+.c-ctl-color-field .field:has(:focus-visible) .drop{outline:3px solid #000;outline-offset:2px}
+.c-ctl-color-field input{position:absolute;opacity:0;pointer-events:none;width:40%;height:30px;left:30%;top:45%}
+.c-ctl-color-field .ear{position:absolute;opacity:0;pointer-events:none}
+@container (max-width:40rem){.c-ctl-color-field .in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:44rem}.c-ctl-color-field .card{gap:18px}.c-ctl-color-field .copy{margin-bottom:16px;font-size:1.0625rem}}
+@media (prefers-reduced-motion:reduce){.c-ctl-color-field .drop{transition:none}}
+</style>
+<section class="c-ctl-color-field" aria-label="The colour of a door"><div class="in">
+  <div class="card"><h2>The front door</h2><div><p class="copy">Two coats, matt, a day between them. This is the size of the words on the tin, so you can see if they hold.</p><dl><div><dt class="how">Easy to read</dt><dd class="ratio"></dd></div><div><dt>Say this in the shop</dt><dd class="code"></dd></div></dl></div></div>
+  <div class="field"><canvas width="72" height="60" aria-hidden="true"></canvas><span class="drop"></span><input type="range" class="hue" min="0" max="360" step="1" aria-label="Colour"><input type="range" class="lit" min="26" max="96" step="1" aria-label="Light or dark"></div>
+  <span class="ear" role="status"></span>
+</div></section>
+<script type="module" async>
+// OKLCH to screen colours; what a screen cannot show is brought in by taking colour away, never light.
+const rgb = (L, C, H) => { const h = H * Math.PI / 180; for (let c = C; ; c -= .006) { const a = c * Math.cos(h), b = c * Math.sin(h), l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3, q = [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s]; if (c <= .006 || q.every((x) => x > -.0006 && x < 1.0006)) return q.map((x) => { x = Math.max(0, Math.min(1, x)); return Math.round(255 * (x <= .0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - .055)); }); } };
+const lum = (c) => { const [r, g, b] = c.map((x) => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+const NAMES = [[20, 'Rose'], [45, 'Red'], [70, 'Orange'], [105, 'Yellow'], [130, 'Lime'], [160, 'Green'], [200, 'Teal'], [235, 'Sky'], [275, 'Blue'], [310, 'Violet'], [345, 'Pink'], [361, 'Rose']], TOP = .96, LOW = .26, C = .16, css = (c) => `rgb(${c.join(' ')})`;
+for (const s of document.querySelectorAll('.c-ctl-color-field')) {
+  const $ = (q) => s.querySelector(q), f = $('.field'), cv = $('canvas'), x = cv.getContext('2d'), drop = $('.drop'), hue = $('.hue'), lit = $('.lit'); let H = 40, L = .7, W, T, last;
+  const im = x.createImageData(72, 60); for (let j = 0; j < 60; j++) for (let i = 0; i < 72; i++) { const c = rgb(TOP - (TOP - LOW) * j / 59, C, i / 71 * 360), k = (j * 72 + i) * 4; im.data[k] = c[0]; im.data[k + 1] = c[1]; im.data[k + 2] = c[2]; im.data[k + 3] = 255; } x.putImageData(im, 0, 0);
+  const show = () => {
+    const c = rgb(L, C, H), dark = rgb(.2, .05, H), pale = rgb(.985, .012, H); let ink = ratio(c, dark) > ratio(c, pale) ? dark : pale, r = ratio(c, ink); if (r < 4.6) { ink = lum(c) > .179 ? [0, 0, 0] : [255, 255, 255]; r = ratio(c, ink); }
+    s.style.setProperty('--now', css(c)); s.style.setProperty('--on', css(ink)); drop.style.translate = `${Math.max(34, Math.min(W - 34, H / 360 * W))}px ${Math.max(34, Math.min(T - 34, (TOP - L) / (TOP - LOW) * T))}px`;
+    $('.ratio').textContent = `${(Math.floor(r * 10) / 10).toFixed(1)} to 1`; $('.how').textContent = r >= 7 ? 'Easy to read, even small' : 'Easy enough to read'; $('.code').textContent = '#' + c.map((v) => v.toString(16).padStart(2, 0)).join('').toUpperCase();
+    const n = `${L > .8 ? 'Pale' : L < .38 ? 'Deep' : ''} ${NAMES.find(([a]) => H < a)[1]}`.trim(); hue.value = H; lit.value = L * 100; hue.setAttribute('aria-valuetext', n); lit.setAttribute('aria-valuetext', `${Math.round(L * 100)} of 100, ${n}`); const word = `${ink === dark || !ink[0] ? 'Dark' : 'Light'} words`; if (last && last !== word) $('.ear').textContent = `${word} read better on this`; last = word;
+  };
+  const to = (e) => { const q = f.getBoundingClientRect(); H = Math.max(0, Math.min(360, (e.clientX - q.left) / q.width * 360)); L = TOP - (TOP - LOW) * Math.max(0, Math.min(1, (e.clientY - q.top) / q.height)); show(); };
+  f.addEventListener('pointerdown', (e) => { e.preventDefault(); hue.focus({ preventScroll: true, focusVisible: false }); f.setPointerCapture(e.pointerId); f.classList.add('held'); to(e); }); f.addEventListener('pointermove', (e) => f.classList.contains('held') && to(e)); for (const t of ['pointerup', 'pointercancel']) f.addEventListener(t, () => f.classList.remove('held'));
+  for (const i of [hue, lit]) { i.oninput = () => { H = +hue.value; L = lit.value / 100; show(); }; i.onkeydown = (e) => { const k = e.shiftKey ? 4 : 1, d = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, .02], ArrowDown: [0, -.02] }[e.key]; if (d) { e.preventDefault(); H = Math.max(0, Math.min(360, H + d[0] * k)); L = Math.max(LOW, Math.min(TOP, L + d[1] * k)); show(); } }; }
+  new ResizeObserver(() => { W = f.clientWidth; T = f.clientHeight; show(); }).observe(f);
+}
+</script>

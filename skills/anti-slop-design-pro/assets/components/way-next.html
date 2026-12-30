@@ -1,0 +1,44 @@
+<!--
+id: way-next
+title: The one before and the one after, looked into
+use: the end of a story, a project or a room, where the next one is worth a look
+not: steps in a form, or a list people search; there a plain back and next do better
+motion: the side you point at opens wider in 500ms and its picture turns with the pointer; pressing goes there
+keys: Tab to either side opens it, Enter goes
+picture: your own, one for each piece, larger than its window
+-->
+<style>
+.c-way-next{container-type:inline-size;position:relative;color:#fff}
+.c-way-next nav{display:flex;gap:clamp(8px,1.2cqi,14px);height:clamp(26rem,52cqi,33rem)}
+.c-way-next a{position:relative;isolation:isolate;flex:1 1 0;min-width:0;display:grid;align-content:end;overflow:hidden;padding:clamp(20px,3.2cqi,36px);border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:inherit;text-decoration:none;transition:flex-grow .5s var(--ease-out);-webkit-tap-highlight-color:transparent}
+.c-way-next a+a{text-align:right;justify-items:end}
+.c-way-next img{position:absolute;inset:-7%;z-index:-2;width:114%;height:114%;max-width:none;object-fit:cover;translate:calc(var(--px,0)*-3.4%) calc(var(--py,0)*-3.4%);scale:1;transition:scale .7s var(--ease-out),translate .3s ease-out}
+.c-way-next a::before{content:"";position:absolute;inset:36% 0 0;z-index:-1;background:linear-gradient(#0000,rgb(0 0 0/.46) 45%,rgb(0 0 0/.74))}
+.c-way-next small{font-size:1rem;font-weight:500}
+.c-way-next b{margin-top:4px;max-width:11ch;font:var(--display-weight) clamp(1.75rem,5.4cqi,3.5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-way-next .key{position:absolute;top:clamp(16px,2.4cqi,26px);left:clamp(16px,2.4cqi,26px);display:grid;place-items:center;width:58px;height:58px;border-radius:min(var(--radius-control),50%);color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}.c-way-next a+a .key{left:auto;right:clamp(16px,2.4cqi,26px)}
+.c-way-next svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:translate .35s var(--spring)}
+.c-way-next a:active .key{scale:.94}
+.c-way-next a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;flex-grow:1.55}.c-way-next a:focus-visible img{scale:1.05}
+@media (hover:hover){.c-way-next a:hover{flex-grow:1.55}.c-way-next a:hover img{scale:1.05}.c-way-next a:hover svg{translate:-3px 0}.c-way-next a+a:hover svg{translate:3px 0}}
+.c-way-next .here{margin:0 0 18px;color:var(--ink);font:var(--display-weight) clamp(1.5rem,3.4cqi,2.25rem)/1.1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-way-next .here span{color:var(--muted)}
+@container (max-width:36rem){.c-way-next nav{flex-direction:column;height:34rem}}
+@media (forced-colors:active){.c-way-next a{border:1px solid LinkText}}
+@media (prefers-reduced-motion:reduce){.c-way-next :is(a,img,svg){transition:none}.c-way-next img{translate:none}}
+</style>
+<div class="c-way-next">
+  <h3 class="here" role="status"></h3>
+  <nav aria-label="More stories"><a href="#/" rel="prev"><img alt=""><span class="key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span><small>Before</small><b></b></a><a href="#/" rel="next"><img alt=""><span class="key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><small>Next</small><b></b></a></nav>
+</div>
+<script type="module" async>
+const TALES = [['The red canoe', 'pictures/place-1.webp'], ['Under the black dune', 'pictures/place-2.webp'], ['Four in the morning, fog', 'pictures/place-4.webp'], ['A house on stilts', 'pictures/place-5.webp'], ['Eleven minutes of violet', 'pictures/place-19.webp'], ['One field, nine mornings', 'pictures/poppies.webp']];
+for (const s of document.querySelectorAll('.c-way-next')) {
+  const sides = [...s.querySelectorAll('a')], here = s.querySelector('.here'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 2;
+  const go = (i) => { at = (i + TALES.length) % TALES.length; here.innerHTML = `<span>You have read</span> ${TALES[at][0]}`; sides.forEach((a, k) => { const [t, p] = TALES[(at + (k ? 1 : -1) + TALES.length) % TALES.length]; a.href = `#/${t.toLowerCase().replace(/\W+/g, '-')}`; a.querySelector('img').src = p; a.querySelector('b').textContent = t; }); };
+  sides.forEach((a, k) => {
+    a.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || calm.matches) return; const r = a.getBoundingClientRect(); a.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3)); a.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3)); });
+    a.addEventListener('pointerleave', () => { a.style.setProperty('--px', 0); a.style.setProperty('--py', 0); }); a.addEventListener('click', (e) => { e.preventDefault(); go(at + (k ? 1 : -1)); }); // Demo only: real links load real pages.
+  });
+  go(at);
+}
+</script>

@@ -1,0 +1,57 @@
+<!--
+id: nav-lamp
+title: A lamp on a rail lights the place you are at
+use: a small shop, a studio or a gallery with a dark page and three to six places
+not: on a pale page, where a lamp shows nothing
+motion: the lamp runs along the rail on a spring and swings as it stops; the light swings with it, about 700ms
+keys: Tab goes along the places, Enter opens one
+picture: your own, a room or a wall in even light; the page darkens it and the lamp brings it back
+-->
+<style>
+.c-nav-lamp{--x:140px;--y:50px;--t:0deg;--warm:oklch(from var(--accent) .9 .075 78);container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-lamp :is(.lit,.air){--cone:conic-gradient(from calc(147deg + var(--t)) at var(--x) var(--y),#0000 0,rgb(0 0 0/.75) 11deg,#000 24deg 42deg,rgb(0 0 0/.75) 55deg,#0000 66deg)}
+.c-nav-lamp .view,.c-nav-lamp .view>*{position:absolute;inset:0;width:100%;height:100%}.c-nav-lamp .view{z-index:-1}
+.c-nav-lamp .view img{object-fit:cover;object-position:60% 100%;filter:brightness(.2) saturate(.7)}
+.c-nav-lamp .view .lit{filter:brightness(.92) saturate(1.15) sepia(.16);-webkit-mask:var(--cone),radial-gradient(circle 760px at var(--x) var(--y),#000 12%,rgb(0 0 0/.62) 55%,#0000);-webkit-mask-composite:source-in;mask:var(--cone),radial-gradient(circle 760px at var(--x) var(--y),#000 12%,rgb(0 0 0/.62) 55%,#0000);mask-composite:intersect}
+.c-nav-lamp .air{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle 560px at var(--x) var(--y),color-mix(in srgb,var(--warm) 20%,transparent),color-mix(in srgb,var(--warm) 9%,transparent) 26%,color-mix(in srgb,var(--warm) 5%,transparent) 60%,#0000);-webkit-mask:var(--cone);mask:var(--cone);mix-blend-mode:screen}
+.c-nav-lamp nav{position:absolute;inset:clamp(16px,2cqi,22px) clamp(16px,2cqi,22px) auto;height:104px;display:flex;align-items:end;gap:20px;padding:0 12px 8px 28px;border-radius:var(--r-m);corner-shape:var(--corner);background:linear-gradient(rgb(255 255 255/.1),rgb(255 255 255/.03)),rgb(0 0 0/.62);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.16),inset 0 1px 0 rgb(255 255 255/.16),0 24px 50px -20px #000}
+.c-nav-lamp nav::before{content:"";position:absolute;left:24px;right:24px;top:17px;height:5px;border-radius:5px;background:linear-gradient(rgb(255 255 255/.62),rgb(255 255 255/.2) 40%,rgb(255 255 255/.07));box-shadow:0 2px 3px rgb(0 0 0/.6)}
+.c-nav-lamp nav b{flex:1;padding-bottom:13px;font:var(--display-weight) 1.5rem/1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-nav-lamp ul{display:flex;gap:2px;margin:0;padding:0;list-style:none}
+.c-nav-lamp a{display:grid;place-items:center;height:50px;padding:0 clamp(14px,2.2cqi,26px);border-radius:var(--r-s);color:rgb(255 255 255/.7);text-decoration:none;font-weight:600;font-size:1.125rem;letter-spacing:-.01em;transition:color .3s,text-shadow .3s;-webkit-tap-highlight-color:transparent}
+.c-nav-lamp a[aria-current]{color:#fff;text-shadow:0 5px 7px rgb(0 0 0/.75)}.c-nav-lamp a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+@media (hover:hover){.c-nav-lamp a:hover{color:#fff}}
+.c-nav-lamp .lamp{position:absolute;z-index:4;left:0;top:calc(clamp(16px,2cqi,22px) + 17px);width:52px;height:40px;margin-left:-26px;translate:var(--x) 0;pointer-events:none}
+.c-nav-lamp .lamp svg{display:block;width:100%;height:100%;overflow:visible;rotate:var(--t);transform-origin:50% 5%}
+.c-nav-lamp .is{position:absolute;left:clamp(22px,4cqi,44px);bottom:clamp(24px,4cqi,44px);max-width:27rem}
+.c-nav-lamp h2{margin:0;font:var(--display-weight) clamp(2.5rem,6.6cqi,4.5rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 20px rgb(0 0 0/.8)}
+.c-nav-lamp .is p{margin:14px 0 0;font-weight:500;font-size:1.0625rem;line-height:1.45;text-shadow:0 1px 10px #000}
+@container (max-width:36rem){.c-nav-lamp nav b{display:none}.c-nav-lamp nav{inset:250px 10px auto;height:112px;padding:0 6px 8px}.c-nav-lamp .lamp{top:267px}.c-nav-lamp>*{--y:278px}.c-nav-lamp ul{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%;gap:0}.c-nav-lamp a{height:56px;padding:0;font-size:1rem}.c-nav-lamp .is{bottom:auto;top:32px;right:22px;min-height:190px}.c-nav-lamp .view img{height:62%;top:38%;object-position:66% 100%}.c-nav-lamp .view .lit{--y:47px}.c-nav-lamp .view :not(.lit){-webkit-mask:linear-gradient(#0000,#000 30%);mask:linear-gradient(#0000,#000 30%)}}
+@media (forced-colors:active){.c-nav-lamp nav{border:1px solid ButtonText}.c-nav-lamp [aria-current]{text-decoration:underline;text-underline-offset:6px}}
+@media (prefers-reduced-motion:reduce){.c-nav-lamp a{transition:none}}
+</style>
+<div class="c-nav-lamp">
+  <div class="view"><img src="pictures/made-8.webp" alt="A black city bicycle leaning on a white wall"><img class="lit" src="pictures/made-8.webp" alt=""></div>
+  <nav aria-label="Main"><b>Late Spoke</b><ul></ul></nav>
+  <span class="air"></span><span class="lamp"><svg viewBox="0 0 52 40" aria-hidden="true"><defs><linearGradient id="nav-lamp-g" x2="1"><stop stop-color="#fff" stop-opacity=".28"/><stop offset=".3" stop-color="#fff" stop-opacity=".62"/><stop offset=".7" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient></defs><path d="M20-1h12v5H20zM24.5 4h3v6h-3z" fill="#fff" fill-opacity=".5"/><path d="M20 10h12c8 3 14 9 16 19H4c2-10 8-16 16-19Z" fill="#000"/><path d="M20 10h12c8 3 14 9 16 19H4c2-10 8-16 16-19Z" fill="url(#nav-lamp-g)"/><ellipse cx="26" cy="29" rx="22" ry="3.6" fill="#fff"/><path d="M17 30a9 6.5 0 0 0 18 0Z" fill="#fff"/></svg></span>
+  <div class="is"><h2></h2><p role="status"></p></div>
+</div>
+<script type="module" async>
+const PLACES = [['Repair', 'In by six, out by eight', 'Leave it at the back door. We ring when it is done, or when it is worse than you said.'], ['Bikes', 'Eleven, all ridden', 'We buy old steel, take it apart and put it back better. This one has new cables.'], ['Hire', 'Out until midnight', 'A lamp, a lock and a map with the hills marked. Bring something with your name on.'], ['Find us', 'The door with the light', 'Under the railway, second arch. If the lamp is on, somebody is in.']];
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-nav-lamp')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
+  const ul = s.querySelector('ul'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let x = null, v = 0, t = 0, w = 0, at = 0, raf = 0, last = 0;
+  ul.innerHTML = PLACES.map(([n]) => `<li><a href="#/${n.toLowerCase().replace(' ', '-')}">${n}</a></li>`).join(''); const links = [...ul.querySelectorAll('a')];
+  const want = () => { const a = links[at].getBoundingClientRect(); return a.left + a.width / 2 - s.getBoundingClientRect().left; }, put = () => { s.style.setProperty('--x', `${x.toFixed(2)}px`); s.style.setProperty('--t', `${t.toFixed(2)}deg`); };
+  /* The runner is on a spring. The lamp hangs from it, so what pushes the runner swings the lamp the other way. */
+  const tick = (now) => {
+    const to = want(); let dt = Math.min(.2, (now - last) / 1000); last = now;
+    for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004), f = (to - x) * 120 - v * 19; v += f * h; x += v * h; w += (-150 * t - 7 * w + f * .16) * h; t += w * h; }
+    const rest = Math.abs(to - x) < .1 && Math.abs(v) < 2 && Math.abs(t) < .05 && Math.abs(w) < .5; if (rest) { x = to; t = v = w = 0; } put(); raf = rest || !s.isConnected ? 0 : requestAnimationFrame(tick);
+  };
+  const go = (i) => { at = i; links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))); s.querySelector('h2').textContent = PLACES[i][1]; s.querySelector('.is p').textContent = PLACES[i][2]; if (x === null || calm.matches) { x = want(); t = 0; put(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  links.forEach((a, i) => { a.onclick = (e) => { e.preventDefault(); go(i); }; }); go(0);
+  /* The links grow when their letters arrive, so they are watched too. */
+  const seat = new ResizeObserver(() => { if (!raf) { x = want(); put(); } }); seat.observe(s); seat.observe(ul); document.fonts?.ready.then(() => { if (!raf) { x = want(); put(); } });
+})();
+</script>

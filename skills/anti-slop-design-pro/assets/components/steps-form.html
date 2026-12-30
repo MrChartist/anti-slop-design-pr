@@ -1,0 +1,138 @@
+<!--
+id: steps-form
+title: A form that folds into its own summary
+use: four to ten questions that build on each other: a booking, a claim, an application
+not: three fields or fewer, which fit on one screen; or a form people fill in every day, where steps are in the way
+motion: the answered step folds to one line while the next opens under it, 260ms; its tick springs in; nothing slides sideways
+keys: Enter goes on, arrows pick, Change opens an answer again; the browser’s own Back goes back a step and nothing is lost
+picture: place-17.webp, the whole ground, with the form on frosted glass over it
+-->
+<style>
+.c-steps{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
+.c-steps *{box-sizing:border-box}
+.c-steps [hidden]{display:none!important}
+.c-steps :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-steps svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-steps button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-steps .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-steps .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-steps .l{display:block;margin:0 0 8px;font-weight:600}
+.c-steps .well{display:flex;align-items:center;gap:10px;min-width:0;min-height:56px;padding:0 16px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);transition:box-shadow var(--t-small),background-color var(--t-small)}
+.c-steps .well:has(input:focus-visible,textarea:focus-visible,select:focus-visible){outline:3px solid var(--ink);outline-offset:2px;background:var(--plate)}
+.c-steps .well :is(input,textarea,select){flex:1;min-width:0;width:100%;min-height:52px;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:500;font-size:max(16px,1.0625rem);outline:0!important}
+.c-steps .well ::placeholder{color:var(--muted);opacity:1;font-weight:400}
+.c-steps .soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 1.1em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-steps .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
+@media (hover:hover){.c-steps .soft:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-steps .card{width:min(100%,34rem);display:block;padding:8px}
+.c-steps header{padding:clamp(12px,3.4cqi,20px) clamp(8px,3.4cqi,20px) 6px}
+.c-steps h2{margin:0;font:var(--display-weight) clamp(1.45rem,5.6cqi,1.9rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-steps header p{margin:4px 0 0;font-weight:500;color:var(--muted)}
+.c-steps section{margin-top:8px}
+/* A step is one line and one body. Exactly one of the two is open. */
+.c-steps .line,.c-steps .body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--t-panel) var(--ease-out),visibility var(--t-panel)}
+.c-steps :is(.line,.body)>*{min-height:0;overflow:clip}
+/* Visible at once when it opens, or focus could not go in. */
+.c-steps .set>.line,.c-steps .on>.body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--t-panel) var(--ease-out)}
+.c-steps .bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 10px 10px 14px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well)}
+.c-steps .bar::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--good) linear-gradient(#0000,#0000);box-shadow:var(--soft-edge);scale:0;transition:scale .45s var(--spring)}
+.c-steps .set .bar::before{scale:1}
+.c-steps .bar{position:relative}
+.c-steps section:not(.set) .bar{padding-block:0}
+.c-steps .bar::after{content:"";position:absolute;left:25px;top:50%;width:7px;height:13px;margin-top:-9px;border:solid var(--surface);border-width:0 2.5px 2.5px 0;rotate:42deg}
+.c-steps .bar p{margin:0;line-height:1.3;overflow-wrap:anywhere;color:var(--muted);font-size:var(--text-1);font-weight:600}
+.c-steps .bar b{display:block;color:var(--ink);font-size:var(--text-2);text-wrap:balance}
+.c-steps .bar button{min-height:44px;padding:0 1em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge)}
+.c-steps .next{margin:0;display:flex;align-items:center;gap:14px;padding:12px 14px;color:var(--muted);font-weight:600}
+.c-steps .next::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--well);box-shadow:var(--well-edge)}
+.c-steps .on>.next,.c-steps .set>.next{display:none}
+.c-steps fieldset{border:0;margin:0;padding:0;min-width:0}
+.c-steps .in{padding:clamp(14px,4cqi,24px) clamp(6px,3cqi,18px) 24px}
+.c-steps legend,.c-steps h3{display:block;width:100%;margin:0 0 16px;padding:0;font:var(--display-weight) clamp(1.3rem,5cqi,1.65rem)/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-steps .opts{display:grid;gap:10px}
+@container (min-width:28rem){.c-steps .two{grid-template-columns:1fr 1fr}}
+.c-steps .opts label{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;min-height:56px;padding:10px 18px;font-weight:600;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);cursor:pointer;transition:scale .4s var(--spring);-webkit-tap-highlight-color:transparent}
+.c-steps .opts label:active{scale:.98}
+.c-steps .opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.c-steps .opts label:has(:checked){background:var(--ink);color:var(--ground);box-shadow:var(--shine-edge)}
+.c-steps .opts label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.c-steps .opts label:has(:disabled){background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);cursor:not-allowed}
+.c-steps .opts small{font-size:var(--text-1);font-weight:500;color:var(--muted)}
+.c-steps .opts label:has(:checked) small{color:inherit}
+.c-steps .f{display:grid;margin-bottom:4px}
+.c-steps .f label{font-weight:600;margin-bottom:8px}
+.c-steps .f input{width:100%;min-width:0;min-height:56px;padding:0 18px;border:0;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);color:var(--ink);box-shadow:var(--well-edge);font:inherit;font-weight:500;font-size:max(16px,1.0625rem)}
+.c-steps .f [aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--wrong)}
+.c-steps .err{min-height:1.75em;margin:0;padding:6px 0;color:var(--wrong);font-size:var(--text-1);font-weight:600}
+.c-steps .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.c-steps .go span{margin-left:auto;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.c-steps .go button{min-height:54px;padding:0 1.5em;border-radius:min(var(--radius-control),99px);transition:scale .35s var(--spring)}
+.c-steps .go button:active,.c-steps .go [aria-busy=true]{scale:.97;transition-duration:40ms}
+.c-steps .go .main{min-width:min(10rem,100%);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-steps .go .prev{background:var(--soft);box-shadow:var(--soft-edge)}
+.c-steps .sum{margin:0 0 24px;max-width:46ch;font-weight:500}
+.c-steps .sum:last-child{margin:0}
+.c-steps{isolation:isolate;background:none}
+.c-steps>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:70% 50%}
+.c-steps .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-steps .card{justify-self:start;margin-inline:clamp(0px,3cqi,36px)}}
+@media (prefers-reduced-motion:reduce){.c-steps *,.c-steps *::before,.c-steps *::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-steps :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
+.c-steps header p{color:var(--ink)}
+.c-steps .card{background:linear-gradient(color-mix(in oklab,var(--ground) 30%,transparent),#0000 40%),var(--frost)}
+.c-steps h2{font-size:clamp(1.9rem,6cqi,2.7rem);letter-spacing:-.045em}.c-steps header p{font-size:1.0625rem}.c-steps .opts small,.c-steps .bar p,.c-steps .err{font-size:1rem}.c-steps .opts label{min-height:62px}.c-steps .next{font-size:1.0625rem}
+@container (min-width:52rem){.c-steps::before{content:"";grid-area:1/1;height:calc(clamp(41rem,66.7cqi,74rem) - 7rem)}.c-steps .card{grid-area:1/1;align-self:center;width:min(100%,38rem);padding:12px}.c-steps .opts label{min-height:72px;font-size:1.0625rem}}
+.c-steps>.bg{object-position:84% 50%}
+</style>
+<div class="c-steps"><img class="bg" src="pictures/bicycle-1.webp" alt="A bicycle with a white frame against a dark wall"><form class="card" novalidate>
+  <header><div><h2>Book a repair</h2><p>Three answers, then look it over.</p></div></header>
+  <section data-name="Repair"><div class="body"><div><div class="in">
+    <fieldset><legend>What is wrong with the bike?</legend><div class="opts two">
+      <label><input type="radio" name="what" value="Puncture" data-say="about ₹120, 40 minutes"><span>Puncture</span><small>₹120</small></label><label><input type="radio" name="what" value="Brakes rub or slip" data-say="about ₹260, an hour"><span>Brakes rub or slip</span><small>₹260</small></label><label><input type="radio" name="what" value="Gears jump" data-say="about ₹300, an hour"><span>Gears jump</span><small>₹300</small></label><label><input type="radio" name="what" value="Not sure" data-say="we look first and call you, free"><span>Not sure</span><small>We look, free</small></label>
+    </div><p class="err" data-need="Pick the nearest one. We check the rest."></p></fieldset></div></div></div></section>
+  <section data-name="Time"><div class="body"><div><div class="in">
+    <fieldset><legend>When will you bring it?</legend><div class="opts">
+      <label><input type="radio" name="when" value="Today before 17:00"><span>Today before 17:00</span><small>Back by 20:00</small></label><label><input type="radio" name="when" value="Tomorrow from 09:00"><span>Tomorrow from 09:00</span><small>Back by 14:00</small></label><label><input type="radio" name="when" value="Sunday" disabled><span>Sunday</span><small>We are shut</small></label>
+    </div><p class="err" data-need="Pick a time, so there is a stand free for it."></p></fieldset></div></div></div></section>
+  <section data-name="Name"><div class="body"><div><div class="in">
+    <fieldset><legend>Who do we text when it is ready?</legend>
+      <div class="f"><label for="c-steps-n">Your name</label><input id="c-steps-n" name="who" autocomplete="name" required aria-describedby="c-steps-n-e"><p class="err" id="c-steps-n-e" data-need="Tell us who to ask for."></p></div>
+      <div class="f"><label for="c-steps-t">Mobile number</label><input id="c-steps-t" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" pattern="[0-9 ]{10,12}" required aria-describedby="c-steps-t-e"><p class="err" id="c-steps-t-e" data-need="We need a number to text." data-wrong="That should be ten digits."></p></div>
+    </fieldset></div></div></div></section>
+  <section data-name="Book"><div class="body"><div><div class="in last"><h3 tabindex="-1">Is this right?</h3><p class="sum"></p></div></div></div></section>
+</form></div>
+<script type="module" async>
+for (const root of document.querySelectorAll('.c-steps')) {
+  const f = root.querySelector('form'), S = [...f.querySelectorAll('section')], last = S.length - 1, KEY = 'c-steps:draft', sum = f.querySelector('.sum'); let at = 0;
+  const val = (n) => f.elements[n]?.value?.trim() || '', tag = (html) => document.createRange().createContextualFragment(html);
+  S.forEach((s, i) => {
+    s.prepend(tag(i < last ? `<div class="line"><div class="bar"><p>${s.dataset.name}<b></b></p><button type="button" aria-label="Change ${s.dataset.name.toLowerCase()}">Change</button></div></div><p class="next">${s.dataset.name}</p>` : ''));
+    s.querySelector('.in').append(tag(`<div class="go"><button class="main">${i < last ? 'Continue' : 'Book the repair'}</button>${i ? '<button class="prev" type="button">Back</button>' : ''}${i < last ? `<span>${i + 1} of ${last}</span>` : ''}</div>`));
+    for (const r of s.querySelectorAll('[type=radio]')) r.required = true;
+  });
+  // What is missing in a step, said where it is missing.
+  const check = (s, loud = true) => { let bad; for (const i of s.querySelectorAll('input')) { if (i.type === 'radio' && i !== s.querySelector('input')) continue; const v = i.validity, e = i.closest('.f,fieldset').querySelector('.err'), msg = v.valid ? '' : v.valueMissing ? e.dataset.need : e.dataset.wrong || i.validationMessage; if (loud || !msg) { e.textContent = msg; if (i.type !== 'radio') i.setAttribute('aria-invalid', String(!!msg)); } if (msg) bad ??= i; } return bad; };
+  const answer = (i) => [val('what'), val('when'), `${val('who')}, ${val('tel').replaceAll(' ', '\u00a0')}`][i];
+  const paint = (move) => {
+    S.forEach((s, i) => { const on = i === at, set = !on && i < last && !check(s, false); s.classList.toggle('on', on); s.classList.toggle('set', set); s.querySelector('.body').inert = !on; if (i < last) { s.querySelector('.line b').textContent = set ? answer(i) : ''; s.querySelector('.line').inert = !set; s.querySelector('.go .main').textContent = i === at && S.every((x, k) => k === i || k === last || !check(x, false)) ? 'Look it over' : 'Continue'; } });
+    if (at === last) sum.textContent = `${val('what')}: ${f.querySelector('[name=what]:checked')?.dataset.say}. You pay when you collect it.`;
+    if (move) { const s = S[at], c = at === last ? s.querySelector('h3') : s.querySelector('input:checked') || s.querySelector('input'); c.focus({ preventScroll: true, focusVisible: at < last }); setTimeout(() => s.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }), 280); }
+  };
+  const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(Object.fromEntries(new FormData(f)))); } catch { /* it still works, a reload just starts over */ } };
+  // Each step is a place in the browser's history, so its Back button means what people think it means.
+  const to = (i) => { at = i; try { history.pushState({ ...history.state, cSteps: i, deep: (history.state?.deep || 0) + 1 }, ''); } catch { /* not allowed in some frames */ } paint(true); };
+  addEventListener('popstate', (e) => { const i = e.state?.cSteps; if (i !== undefined && !root.dataset.sent && i !== at) { at = i; paint(true); } });
+  const back = () => { if (history.state?.deep) history.back(); else { at--; paint(true); } };
+  f.addEventListener('input', () => { keep(); check(S[at], false); });
+  f.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b?.matches('.prev')) back(); else if (b?.matches('.bar button')) to(S.indexOf(b.closest('section'))); });
+  // Enter in a radio group does not always submit; here it always goes on.
+  f.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.type === 'radio') { e.preventDefault(); f.requestSubmit(); } });
+  f.addEventListener('submit', async (e) => { e.preventDefault(); if (at < last) { const bad = check(S[at]); if (bad) return bad.focus({ focusVisible: true }); const next = S.findIndex((s, i) => i === last || check(s, false)); return to(next); }
+    const b = S[last].querySelector('.main'); if (b.ariaBusy === 'true') return; b.ariaBusy = 'true'; b.textContent = 'Booking…'; f.querySelectorAll('.bar button,.prev').forEach((x) => { x.hidden = true; });
+    try { await new Promise((ok) => setTimeout(ok, 1100)); /* send new FormData(f) here */ root.dataset.sent = '1'; try { sessionStorage.removeItem(KEY); } catch { /* nothing kept */ } const h = S[last].querySelector('h3'); h.textContent = 'Booked. Your number is 2231'; sum.textContent = `Say it at the counter. We text ${val('tel')} when the bike is ready.`; S[last].querySelector('.go').remove(); h.focus(); }
+    catch { b.ariaBusy = 'false'; b.textContent = 'Try again'; f.querySelectorAll('.bar button,.prev').forEach((x) => { x.hidden = false; }); sum.textContent = 'That did not reach us. Your answers are all still here.'; } });
+  try { for (const [k, v] of Object.entries(JSON.parse(sessionStorage.getItem(KEY)) || {})) if (f.elements[k]) f.elements[k].value = v; } catch { /* no draft */ }
+  const first = S.findIndex((s, i) => i === last || check(s, false)), was = history.state?.cSteps; at = was !== undefined && was <= first ? was : first;
+  try { history.replaceState({ ...history.state, cSteps: at, deep: was === undefined ? 0 : history.state?.deep }, ''); } catch { /* as above */ } paint(false);
+}
+</script>

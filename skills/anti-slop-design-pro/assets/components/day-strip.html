@@ -1,0 +1,47 @@
+<!--
+id: day-strip
+title: Open now, and until when
+use: anywhere with hours, where the visitor's first question is whether to go today
+not: always open
+motion: none; the used-up part of today grows by itself, once a minute
+keys: nothing to operate; the sentence carries the meaning, the week below it is a plain list
+picture: food-1.webp, the thing people come for
+-->
+<style>
+.c-day{container-type:inline-size;position:relative;isolation:isolate;border-radius:var(--r-l);corner-shape:var(--corner);overflow:hidden;color:#fff;background:#190e07;font-family:var(--font-body)}
+.c-day .see{height:78cqi;max-height:25rem}.c-day .see img{display:block;width:100%;height:100%;object-fit:cover;object-position:46% 40%;-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}
+.c-day .on{position:relative;display:grid;gap:clamp(24px,4cqi,44px);margin-top:-52px;padding:0 clamp(20px,4.4cqi,48px) clamp(24px,4.4cqi,48px)}
+.c-day p{margin:0;max-width:11ch;font:var(--display-weight) clamp(2.9rem,7.6cqi,5.4rem)/.98 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-day ul{list-style:none;margin:0;padding:0}
+.c-day li{display:grid;grid-template-columns:3rem minmax(0,1fr) 7.6rem;align-items:center;gap:0 14px;min-height:38px;font-weight:500;line-height:1.25;color:rgb(255 255 255/.76)}
+.c-day li>span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.c-day .long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-day .bar{position:relative;height:6px;border-radius:99px;background:rgb(255 255 255/.08)}
+.c-day .bar::before{content:"";position:absolute;inset:0 auto 0 var(--a);width:var(--w);border-radius:99px;background:rgb(255 224 190/.5)}
+.c-day .shut{color:rgb(255 255 255/.62)}
+.c-day .next{min-height:0;margin:8px -8px;padding:14px 8px;font-size:1.0625rem;font-weight:600;color:#fff}
+.c-day .next .bar{height:46px;border-radius:17px;background:rgb(0 0 0/.36);box-shadow:inset 0 2px 5px rgb(0 0 0/.6),0 1px 0 rgb(255 255 255/.12)}
+.c-day .next .bar::before{inset:4px auto 4px calc(var(--a) + 4px);width:calc(var(--w) - 8px);border-radius:13px;background:linear-gradient(90deg,rgb(60 26 0/.5) var(--gone),#0000 0),linear-gradient(#ffdcae,#ea9a4c);box-shadow:inset 0 1px 0 rgb(255 255 255/.6),0 4px 12px rgb(0 0 0/.4)}
+.c-day .now{position:absolute;inset:-5px auto -5px var(--now);width:6px;translate:-50% 0;border-radius:9px;background:#fff;box-shadow:0 2px 8px rgb(0 0 0/.6)}
+@container (min-width:46rem){.c-day .see{position:absolute;z-index:-1;inset:0 0 0 45%;height:auto;max-height:none}.c-day .see img{object-position:44% 50%;-webkit-mask:linear-gradient(90deg,#0000,rgb(0 0 0/.5) 22%,#000 44%);mask:linear-gradient(90deg,#0000,rgb(0 0 0/.5) 22%,#000 44%)}.c-day .on{width:52%;min-height:41rem;align-content:space-between;margin:0;padding-top:clamp(28px,4.4cqi,48px);padding-right:0}}
+@media (forced-colors:active){.c-day .bar::before{background:CanvasText}.c-day .now{background:Highlight}}
+</style>
+<section class="c-day" aria-label="Opening hours" data-zone="Asia/Kolkata" data-hours='{"0":[9,14],"2":[7,20],"3":[7,20],"4":[7,20],"5":[7,22],"6":[9,22]}'>
+  <div class="see"><img src="pictures/food-1.webp" alt="A coffee in a glass, a wooden spoon beside it"></div>
+  <div class="on"><p>Open every day but Monday</p><ul></ul></div>
+</section>
+<script type="module" async>
+/* Hours are 0 to 24 by weekday, Sunday first; a day left out is shut. The clock is the shop's, not the visitor's. */
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const clock = (h) => { const m = Math.round((h % 1) * 60), n = Math.floor(h); return `${n % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${n % 24 < 12 ? 'am' : 'pm'}`; };
+for (const c of document.querySelectorAll('.c-day')) {
+  const hours = JSON.parse(c.dataset.hours), all = Object.values(hours), lo = Math.min(...all.map((h) => h[0])), hi = Math.max(...all.map((h) => h[1])), at = (h) => `${((h - lo) / (hi - lo)) * 100}%`;
+  const draw = () => {
+    const part = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: c.dataset.zone, weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+    const d = DAY.indexOf(part.weekday), t = +part.hour + part.minute / 60, today = hours[d], open = today && t >= today[0] && t < today[1];
+    let next = 1; while (!hours[(d + next) % 7]) next++; const n = (d + next) % 7, left = Math.max(1, Math.round((today?.[1] - t) * 60)), show = today && t < today[1] ? d : n; /* the day that answers the question: today, or the next one */
+    c.querySelector('p').textContent = open ? (left <= 60 ? `Open for another ${left} minute${left > 1 ? 's' : ''}` : `Open now, until ${clock(today[1])}`) : today && t < today[0] ? `Opens today at ${clock(today[0])}` : `Shut now. Opens ${next === 1 ? 'tomorrow' : DAY[n]} at ${clock(hours[n][0])}`;
+    c.querySelector('ul').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((i) => { const h = hours[i], me = i === show; return `<li class="${me ? 'next' : ''}${h ? '' : ' shut'}"${i === d ? ' aria-current="date"' : ''}><span>${DAY[i].slice(0, 3)}<span class="long">${DAY[i].slice(3)}</span></span><div class="bar"${h ? ` style="--a:${at(h[0])};--w:${((h[1] - h[0]) / (hi - lo)) * 100}%;--gone:${i === d && open ? ((t - h[0]) / (h[1] - h[0])) * 100 : 0}%"` : ' hidden'}>${me && open ? `<span class="now" style="--now:${at(t)}"></span>` : ''}</div><span${h ? '' : ' style="grid-column:2/-1"'}>${h ? `${clock(h[0])} to ${clock(h[1])}` : 'Shut'}</span></li>`; }).join('');
+  };
+  draw(); setInterval(draw, 60_000);
+}
+</script>

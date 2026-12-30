@@ -1,0 +1,45 @@
+<!--
+id: clock-digits
+title: Digits that fill as the minute passes
+use: a time that has to be exact and seen from across the room: a studio, a kitchen, an exam
+not: several on one page, or beside the thing people came to read; it moves all day
+motion: the colour rises from a third of the figures to the top once a minute and starts again; the digit that changes slides up 380ms. Reduced motion moves the level once every ten seconds and nothing slides
+keys: nothing to press; read as plain time, never announced
+-->
+<style>
+.c-dig{container-type:inline-size;font-family:var(--font-body)}
+.c-dig .wall{--warm:oklch(from var(--accent) .72 .17 45);--light:oklch(from var(--accent) .9 .11 80);position:relative;overflow:hidden;display:grid;grid-template-rows:1fr auto;align-items:center;gap:clamp(22px,4cqi,64px);min-height:clamp(20rem,64cqi,60rem);box-sizing:border-box;padding:clamp(30px,6cqi,96px) clamp(16px,4cqi,64px) clamp(16px,3.4cqi,52px);color:#fff;background:radial-gradient(80% 90% at 50% -20%,oklch(from var(--accent) .34 .03 265),#0000 70%),linear-gradient(oklch(from var(--accent) .19 .02 265),oklch(from var(--accent) .12 .014 265));border-radius:var(--r-l);corner-shape:var(--corner)}
+/* The light never leaves the figures altogether: a third of it stays, and the minute adds the rest. */
+.c-dig .t{--lvl:calc(.34 + var(--up,0)*.66);position:relative;display:block;width:max-content;max-width:100%;margin-inline:auto;font:var(--display-weight) min(35.5cqi,40rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums lining-nums}
+.c-dig .layer{display:flex;align-items:stretch;overflow:hidden}.c-dig .layer>span{display:grid;overflow:clip;padding:.04em 0}.c-dig .layer>span>*{grid-area:1/1;text-box:trim-both cap alphabetic;transition:translate var(--t-spring) var(--ease-move)}
+.c-dig .sep{padding-inline:.02em}
+/* The empty figures are cut into the dark; the light rises in them and has a bright skin. */
+.c-dig .low{color:rgb(255 255 255/.17);filter:drop-shadow(0 1px 0 rgb(255 255 255/.14))}
+.c-dig .full{position:absolute;inset:0;clip-path:inset(calc(100% - var(--lvl)*100%) -10px -10px -10px);transition:clip-path 1s linear}
+.c-dig .full>span>*{color:#0000;background:linear-gradient(0deg,oklch(from var(--warm) .62 c calc(h - 18)),var(--warm) calc(var(--lvl)*100% - 22%),var(--light) calc(var(--lvl)*100% - 3%),#fff calc(var(--lvl)*100%));-webkit-background-clip:text;background-clip:text}
+.c-dig .t.start .full{transition:none}
+.c-dig p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin:0;padding:0;font-size:max(var(--text-2),1.5cqi);font-weight:600}
+.c-dig p span{display:grid;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:rgb(255 255 255/.08);box-shadow:inset 0 1px 0 rgb(255 255 255/.16),inset 0 0 0 .5px rgb(255 255 255/.14),0 10px 20px -12px rgb(0 0 0/.8);font-variant-numeric:tabular-nums}
+@container (max-width:30rem){.c-dig p{font-size:var(--text-1)}.c-dig p span{padding:0 14px}}
+@media (forced-colors:active){.c-dig .full>span>*{color:Highlight;background:none}.c-dig .low{color:GrayText}}
+@media (prefers-reduced-motion:reduce){.c-dig .full,.c-dig .layer>span>*{transition:none}}
+</style>
+<div class="c-dig"><div class="wall"><time class="t"><span class="layer low"></span><span class="layer full" aria-hidden="true"></span></time><p><span data-day></span><span data-left></span></p></div></div>
+<script type="module" async>
+const two = (n) => String(n).padStart(2, '0'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+for (const r of document.querySelectorAll('.c-dig')) {
+  const t = r.querySelector('.t'), layers = [...r.querySelectorAll('.layer')]; let was = '';
+  for (const l of layers) l.innerHTML = '<span></span>'.repeat(5);
+  const draw = () => {
+    const d = new Date(), s = d.getSeconds(), now = `${two(d.getHours())}:${two(d.getMinutes())}`;
+    if (now !== was) {
+      layers.forEach((l) => [...now].forEach((c, i) => { const cell = l.children[i]; cell.classList.toggle('sep', c === ':'); if (was[i] === c) return; const n = document.createElement('i'); n.style.fontStyle = 'normal'; n.textContent = c; const old = cell.lastElementChild; cell.append(n); if (!old) return; if (calm.matches) return old.remove(); n.style.translate = '0 100%'; void n.offsetHeight; n.style.translate = '0 0'; old.style.translate = '0 -100%'; setTimeout(() => old.remove(), 500); }));
+      was = now; t.dateTime = now; t.ariaLabel = now; r.querySelector('[data-day]').textContent = d.toLocaleDateString(document.documentElement.lang || undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+      const left = 60 - d.getMinutes(); r.querySelector('[data-left]').textContent = left === 60 ? 'On the hour' : `${left} min to ${two((d.getHours() + 1) % 24)}:00`;
+    }
+    t.classList.toggle('start', s === 0); t.style.setProperty('--up', calm.matches ? Math.floor(s / 10) / 6 : Math.min(1, (s + 1) / 60));
+    setTimeout(draw, 1000 - Date.now() % 1000);
+  };
+  draw();
+}
+</script>

@@ -1,0 +1,57 @@
+<!--
+id: nav-cross
+title: A cross that opens the whole picture
+use: a site led by pictures, with four to six pages and something to say about each
+not: a site people cross many times an hour; a hidden menu costs a press every time
+motion: two lines turn into a cross on a spring; the menu opens as a circle out of the button, 420ms, and goes back into it in 260ms
+keys: Enter opens it and lands on the first name, arrows go up and down, Tab stays inside, Escape shuts it
+picture: your own, wide, with a quiet middle
+-->
+<style>
+.c-nav-cross{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff}
+.c-nav-cross .back{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transition:scale .6s var(--ease-out)}.c-nav-cross:has(.on) .back{scale:1.06}
+.c-nav-cross .bar{position:absolute;inset:clamp(14px,2.4cqi,24px) clamp(14px,2.4cqi,24px) auto clamp(22px,3.6cqi,40px);z-index:3;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.c-nav-cross .bar>*{pointer-events:auto}
+.c-nav-cross .name{display:grid;align-items:center;min-width:44px;min-height:56px;font:var(--display-weight) 1.5rem/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);color:inherit;text-decoration:none}
+.c-nav-cross .bar::before{content:"";position:absolute;z-index:-1;inset:-24px -40px -56px;background:linear-gradient(rgb(0 0 0/.62),rgb(0 0 0/.5) 44%,#0000);pointer-events:none}
+.c-nav-cross .x{position:relative;width:58px;height:58px;padding:0;border:0;border-radius:min(var(--radius-control),50%);background:none;color:var(--glass-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring)}.c-nav-cross .x:active{scale:.93}
+.c-nav-cross .x::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+.c-nav-cross .x i{position:absolute;left:18px;top:28px;width:22px;height:2px;border-radius:2px;background:currentColor;translate:0 -4.5px;transition:translate .42s var(--spring),rotate .42s var(--spring)}.c-nav-cross .x i+i{translate:0 4.5px}
+.c-nav-cross [aria-expanded=true] i{translate:0;rotate:45deg}.c-nav-cross [aria-expanded=true] i+i{translate:0;rotate:-45deg}
+.c-nav-cross .words{position:absolute;inset:auto clamp(22px,3.6cqi,40px) clamp(24px,3.8cqi,42px);transition:opacity .2s}
+.c-nav-cross .words::before{content:"";position:absolute;inset:-9rem -3rem -4rem;z-index:-1;background:linear-gradient(#0000,rgb(0 0 0/.55) 9rem,rgb(0 0 0/.68))}
+.c-nav-cross h2{margin:0;max-width:11ch;font:var(--display-weight) clamp(2.6rem,9cqi,6rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-nav-cross .words p{margin:14px 0 0;max-width:40ch;font-weight:500;text-wrap:pretty}
+/* The circle starts where the button is. Its size at rest is the button itself. */
+.c-nav-cross .all{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:end;padding:6.5rem clamp(22px,3.6cqi,40px) clamp(22px,3.4cqi,36px);overflow:hidden auto;scrollbar-width:none;background:rgb(0 0 0/.5);-webkit-backdrop-filter:blur(30px) saturate(1.5) brightness(.8);backdrop-filter:blur(30px) saturate(1.5) brightness(.8);--cx:calc(100% - clamp(14px,2.4cqi,24px) - 29px);--cy:calc(clamp(14px,2.4cqi,24px) + 29px);clip-path:circle(0 at var(--cx) var(--cy));visibility:hidden;transition:clip-path .26s var(--ease-move),visibility .26s}
+.c-nav-cross .on{clip-path:circle(150% at var(--cx) var(--cy));visibility:visible;transition:clip-path .5s var(--ease-out)}
+.c-nav-cross ul{list-style:none;margin:0 0 auto;padding:0}
+.c-nav-cross li a{display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:baseline;width:fit-content;max-width:100%;min-height:48px;padding:.07em .16em .07em 0;border-radius:14px;color:inherit;font:var(--display-weight) clamp(2.1rem,7.4cqi,4.25rem)/1.1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-decoration:none}
+.c-nav-cross li small{font:500 1rem/1.3 var(--font-body);letter-spacing:0;color:rgb(255 255 255/.78)}
+.c-nav-cross [aria-current] span{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em}
+.c-nav-cross .foot{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:20px}.c-nav-cross .foot a{display:grid;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:none}
+@media (hover:hover){.c-nav-cross ul:has(a:hover) a:not(:hover,:focus-visible){color:rgb(255 255 255/.62)}.c-nav-cross .foot a:hover{text-decoration:underline;text-underline-offset:.3em}}
+.c-nav-cross :focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:34rem){.c-nav-cross li a{grid-template-columns:1fr;padding-block:.13em}.c-nav-cross li small{margin-top:2px}}
+@media (prefers-reduced-transparency:reduce){.c-nav-cross .all{-webkit-backdrop-filter:none;backdrop-filter:none;background:#000}}
+@media (forced-colors:active){.c-nav-cross .x{border:1px solid ButtonText}.c-nav-cross .x i{background:ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-nav-cross :is(.back,.x,.x i,.all,.on,.words){transition:none}}
+</style>
+<div class="c-nav-cross">
+  <img class="back" src="pictures/place-2.webp" alt="Two people walking under an enormous black and rose dune">
+  <div class="bar"><a class="name" href="#/">Erg</a><button class="x" type="button" aria-expanded="false" aria-controls="nav-cross-all" aria-label="Menu"><i></i><i></i></button></div>
+  <nav class="all" id="nav-cross-all" aria-label="Main"><ul>
+    <li><a href="#/camp" aria-current="page" data-h="Six tents, no signal" data-p="A camp at the foot of the black dune, from October to April."><span>The camp</span> <small>Six tents, one table</small></a></li><li><a href="#/walks" data-h="Up before the sun" data-p="The guide knocks at five. You are on the ridge at ten past six."><span>Walks</span> <small>With a guide, always</small></a></li><li><a href="#/night" data-h="The other half of it" data-p="No lamp for forty kilometres. Bring nothing, lie down."><span>The night</span> <small>Moon sets at 23:40</small></a></li><li><a href="#/way" data-h="Four hours from the road" data-p="A car meets the noon bus at the last well."><span>Getting here</span> <small>A car from the last well</small></a></li></ul>
+    <div class="foot"><a href="#/ask">Ask for a week</a><a href="#/change">Change a booking</a></div></nav>
+  <div class="words"><h2>Six tents, no signal</h2><p>A camp at the foot of the black dune, from October to April.</p></div>
+</div>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-nav-cross')) {
+  const b = s.querySelector('.x'), all = s.querySelector('.all'), links = [...all.querySelectorAll('ul a')], ring = [b, ...all.querySelectorAll('a')], words = s.querySelector('.words'), name = s.querySelector('.name');
+  const open = (on) => { all.classList.toggle('on', on); b.setAttribute('aria-expanded', on); b.ariaLabel = on ? 'Shut the menu' : 'Menu'; words.inert = name.inert = on; if (on) { all.scrollTop = 0; links[0].focus({ preventScroll: true }); } else b.focus({ preventScroll: true }); };
+  b.onclick = () => open(b.ariaExpanded !== 'true');
+  s.addEventListener('keydown', (e) => {
+    if (b.ariaExpanded !== 'true') return; const i = ring.indexOf(document.activeElement), n = { ArrowDown: 1, ArrowUp: -1 }[e.key], k = links.indexOf(document.activeElement);
+    if (e.key === 'Escape') open(false); else if (e.key === 'Tab') { e.preventDefault(); ring[(i + (e.shiftKey ? -1 : 1) + ring.length) % ring.length].focus(); } else if (n) { e.preventDefault(); links[(k + n + links.length) % links.length].focus(); }
+  });
+  all.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); if (a.dataset.h) { for (const x of links) x.removeAttribute('aria-current'); a.setAttribute('aria-current', 'page'); words.children[0].textContent = a.dataset.h; words.children[1].textContent = a.dataset.p; } open(false); }); // Demo only: real links load real pages.
+}
+</script>

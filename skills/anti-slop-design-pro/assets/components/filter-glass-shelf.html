@@ -1,0 +1,52 @@
+<!--
+id: filter-glass-shelf
+title: Wishes stand on a glass shelf, and each says how many it is keeping from you
+use: a gallery of trips, homes or recipes with a handful of yes-or-no wishes
+not: thirty filters; or wishes with a number in them, which need a slider
+motion: a wish flies up from the ledge on to the shelf in 450ms on a spring and the pictures it rules out sink back; point at one on the shelf and the pictures that would return light up
+keys: Tab and Enter; focus on a standing wish shows what would return, Enter takes it down
+picture: one for each thing, eighteen here
+-->
+<style>
+.c-filter-glass-shelf{container-type:inline-size;font-family:var(--font-body);color:#fff}
+.c-filter-glass-shelf .k{position:relative;isolation:isolate;overflow:hidden;height:46rem;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .2 .03 165)}
+.c-filter-glass-shelf ul{position:absolute;inset:0;margin:0;padding:8px;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;height:calc(100% - 132px);box-sizing:border-box}
+.c-filter-glass-shelf li{border-radius:calc(var(--r-l)*.62);corner-shape:var(--corner);overflow:hidden;transition:scale .5s var(--spring),opacity .35s,filter .35s}.c-filter-glass-shelf li img{width:100%;height:100%;object-fit:cover;display:block}
+.c-filter-glass-shelf .out{scale:.62;opacity:.2;filter:grayscale(1)}.c-filter-glass-shelf .back{scale:.86;opacity:1;filter:none;outline:3px solid #fff;outline-offset:3px}
+.c-filter-glass-shelf .shelf{position:absolute;z-index:1;left:12px;right:12px;bottom:88px;min-height:120px;box-sizing:border-box;display:flex;align-items:center;gap:12px 22px;padding:14px 14px 14px 26px;border-radius:calc(var(--r-l)*.8);corner-shape:var(--corner);background:linear-gradient(rgb(255 255 255/.2),rgb(255 255 255/.08)),rgb(0 0 0/.34);box-shadow:inset 0 1px .5px rgb(255 255 255/.75),inset 0 -1px .5px rgb(255 255 255/.3),inset 0 0 22px rgb(255 255 255/.1),0 26px 40px -18px rgb(0 0 0/.8);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5)}
+.c-filter-glass-shelf h2{margin:0;flex:none;min-width:9.5rem;font-size:1.0625rem;font-weight:600;line-height:1.25}.c-filter-glass-shelf h2 b{display:block;font:var(--display-weight) 4.4rem/.86 var(--font-display);letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.c-filter-glass-shelf .on{flex:1;display:flex;flex-wrap:wrap;gap:8px;min-width:0}.c-filter-glass-shelf .on:empty::before{content:"Nothing stands here yet, so every walk is open.";font-weight:500;font-size:1.0625rem;max-width:22ch;line-height:1.4}
+.c-filter-glass-shelf .ledge{position:absolute;left:12px;right:12px;bottom:16px;display:flex;justify-content:center;gap:8px;min-height:56px}
+.c-filter-glass-shelf button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:0 20px;border-radius:22px;corner-shape:var(--corner);font-weight:600;font-size:1rem;line-height:1.25;white-space:nowrap;transition:background-color .2s}
+.c-filter-glass-shelf .ledge button{background:rgb(255 255 255/.1);box-shadow:inset 0 0 0 1px rgb(255 255 255/.14)}.c-filter-glass-shelf .ledge small{display:none}
+.c-filter-glass-shelf .on button{min-height:64px;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.86));box-shadow:inset 0 1px 1px #fff,inset 0 -2px 3px rgb(0 0 0/.1),0 12px 18px -10px rgb(0 0 0/.8)}.c-filter-glass-shelf small{font-size:var(--text-1);font-weight:500;font-variant-numeric:tabular-nums}
+.c-filter-glass-shelf button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (hover:hover){.c-filter-glass-shelf .ledge button:hover{background:rgb(255 255 255/.2)}}
+@container (max-width:57rem){.c-filter-glass-shelf .ledge{flex-wrap:wrap;height:120px;align-content:flex-end}.c-filter-glass-shelf .shelf{bottom:148px}.c-filter-glass-shelf ul{height:calc(100% - 192px)}.c-filter-glass-shelf .k{height:50rem}}
+@container (max-width:39.99rem){.c-filter-glass-shelf .k{height:auto;display:flex;flex-direction:column}.c-filter-glass-shelf ul{position:static;height:21rem;padding-bottom:0;gap:6px}.c-filter-glass-shelf li{border-radius:18px}.c-filter-glass-shelf .shelf{position:relative;bottom:auto;left:0;right:0;margin:-26px 10px 12px;flex-direction:column;align-items:stretch;padding:18px 12px 12px;min-height:0}.c-filter-glass-shelf h2{padding-left:8px;display:flex;align-items:end;gap:12px}.c-filter-glass-shelf h2 b{font-size:3.6rem;margin:0}.c-filter-glass-shelf .on{display:grid;grid-template-columns:1fr 1fr;min-height:64px;align-items:center}.c-filter-glass-shelf .on:empty::before{grid-column:1/-1;padding-left:8px;max-width:none;font-size:1rem}.c-filter-glass-shelf .ledge{position:static;display:grid;grid-template-columns:1fr 1fr;height:auto;padding:0 10px 14px}.c-filter-glass-shelf button{padding:0 14px}}
+@media (prefers-reduced-transparency:reduce){.c-filter-glass-shelf .shelf{-webkit-backdrop-filter:none;backdrop-filter:none;background:oklch(from var(--accent) .32 .03 165)}}
+@media (forced-colors:active){.c-filter-glass-shelf :is(button,.shelf){border:2px solid ButtonText}.c-filter-glass-shelf .out{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.c-filter-glass-shelf *{transition:none!important}}
+@container (min-width:57.01rem){.c-filter-glass-shelf .k{height:clamp(41rem,66.7cqi,74rem)}.c-filter-glass-shelf .shelf{bottom:84px}.c-filter-glass-shelf .ledge{bottom:14px}.c-filter-glass-shelf ul{height:calc(100% - 128px)}}.c-filter-glass-shelf .out{opacity:.34;scale:.78}.c-filter-glass-shelf .shelf{border-radius:min(var(--r-l),44px)}.c-filter-glass-shelf button{border-radius:99px;font-size:1.0625rem}.c-filter-glass-shelf small{font-size:1rem}.c-filter-glass-shelf .ledge button{background:rgb(255 255 255/.16);box-shadow:inset 0 .5px 0 rgb(255 255 255/.45)}
+</style>
+<div class="c-filter-glass-shelf"><div class="k"><ul aria-label="Walks, sample"></ul><div class="shelf"><h2 role="status"></h2><div class="on" role="group" aria-label="Chosen wishes"></div></div><div class="ledge" role="group" aria-label="More wishes"></div></div></div>
+<script type="module" async>
+const WISH = ['Dogs welcome', 'Starts at a station', 'Under three hours', 'Food on the way', 'Good in winter', 'No steep parts'];
+// Picture, what it shows, and which of the six wishes it meets.
+const WALK = [['pictures/place-5.webp', 'Lake with a wooden boat house', '110100'], ['pictures/place-17.webp', 'Road through a bare valley', '100001'], ['pictures/place-3.webp', 'Turquoise lake among firs', '101001'], ['pictures/green-3.webp', 'Track across a misty meadow', '111011'], ['pictures/place-12.webp', 'Beach and stone arch from above', '111100'], ['pictures/place-10.webp', 'Waterfall over a green cliff', '101100'], ['pictures/place-4.webp', 'Forest standing in low cloud', '110010'], ['pictures/place-21.webp', 'Village roofs above vineyards', '011101'], ['pictures/place-7.webp', 'Still lake at dusk', '111011'], ['pictures/place-18.webp', 'Snowed-in road through a forest', '110111'], ['pictures/place-24.webp', 'Small turquoise bay', '001000'], ['pictures/place-22.webp', 'Rock table in dry grass', '100001'], ['pictures/place-1.webp', 'Red boats on a mountain lake', '101101'], ['pictures/place-8.webp', 'White peak above woods', '010010'], ['pictures/place-19.webp', 'Rock pools under a violet sky', '101010'], ['pictures/green-1.webp', 'Tall pines in mist', '111011'], ['pictures/place-23.webp', 'Cloud moving over autumn woods', '110000'], ['pictures/sea-3.webp', 'Long jetty on a quiet lake', '111111']];
+for (const s of document.querySelectorAll('.c-filter-glass-shelf')) {
+  const $ = (q) => s.querySelector(q), calm = matchMedia('(prefers-reduced-motion:reduce)'), on = []; $('ul').innerHTML = WALK.map(([p, a]) => `<li><img src="${p}" alt="${a}" loading="lazy"></li>`).join(''); const L = [...s.querySelectorAll('li')];
+  const B = WISH.map((w) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<span>${w}</span><small></small>`; $('.ledge').append(b); return b; }), fits = (i, set) => set.every((q) => WALK[i][2][q] === '1');
+  // What a wish keeps away by itself: the walks that would be back if only it were taken down.
+  const back = (q) => WALK.map((_, i) => i).filter((i) => !fits(i, on) && fits(i, on.filter((o) => o !== q)));
+  const peek = (q) => { const r = q === null ? [] : back(q); L.forEach((e, i) => e.classList.toggle('back', r.includes(i))); };
+  const show = () => { let n = 0; L.forEach((e, i) => { const f = fits(i, on); n += f; e.className = f ? '' : 'out'; e.ariaHidden = String(!f); }); const t = `<b>${n}</b>of ${WALK.length} walks`; if ($('h2').innerHTML !== t) $('h2').innerHTML = t; on.forEach((q) => { const r = back(q).length, w = r ? `Without it, ${r} more` : 'Without it, no more'; B[q].lastChild.textContent = w; B[q].ariaLabel = `${WISH[q]}. ${w}. Take down`; }); B.forEach((b, q) => { if (!on.includes(q)) b.ariaLabel = WISH[q]; }); };
+  const move = (q) => {
+    const was = B.map((b) => b.getBoundingClientRect()), had = document.activeElement === B[q], i = on.indexOf(q); peek(null); if (i < 0) { on.push(q); $('.on').append(B[q]); } else { on.splice(i, 1); const next = B.find((b, j) => j > q && !on.includes(j)); $('.ledge').insertBefore(B[q], next || null); } if (had) B[q].focus({ preventScroll: true }); show();
+    if (calm.matches) return; B.forEach((b, j) => { const r = b.getBoundingClientRect(), dx = was[j].left - r.left, dy = was[j].top - r.top; if (Math.abs(dx) + Math.abs(dy) < 1) return; const up = j === q ? -26 : 0; b.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: `translate(${dx * .3}px,${dy * .2 + up}px)`, offset: .45 }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.3,.7,.3,1)' }); });
+  };
+  B.forEach((b, q) => { b.onclick = () => move(q); b.onpointerenter = (e) => { if (e.pointerType === 'mouse' && on.includes(q)) peek(q); }; b.onpointerleave = () => peek(null); b.onfocus = () => { if (on.includes(q) && b.matches(':focus-visible')) peek(q); }; b.onblur = () => peek(null); });
+  // The sample begins with one wish on the shelf.
+  on.push(2); $('.on').append(B[2]); show();
+}
+</script>

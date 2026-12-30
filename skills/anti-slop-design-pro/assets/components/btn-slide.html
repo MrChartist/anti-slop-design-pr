@@ -1,0 +1,68 @@
+<!--
+id: btn-slide
+title: Slide it across to mean it
+use: one step that must not happen in a pocket or by a stray tap: unlock a door, pay, call a lift, set off
+not: everyday actions, which want a press; or something that cannot be undone and needs thinking about, which wants a hold
+motion: the thumb follows the finger exactly and the day comes up behind it; let go early and it springs home in 480ms; at the end the thumb grows into the answer
+keys: arrows push it along a tenth at a time, End takes it all the way, leaving or Escape brings it home
+picture: your own place or thing; it is dark while locked and light when open, so pick one that can take both
+-->
+<style>
+.c-btn-slide{--p:0;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto 1fr;gap:clamp(18px,3cqi,30px);min-height:min(40rem,84vh);padding:clamp(20px,4.4cqi,48px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000;font-family:var(--font-body)}
+.c-btn-slide>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:76% 60%;filter:brightness(calc(.76 + var(--p)*.28)) saturate(calc(.5 + var(--p)*.58));scale:calc(1.05 - var(--p)*.05);transition:filter .5s var(--ease-out),scale .5s var(--ease-out)}
+/* Night is a blue sheet over the picture, taken away by the hand. The top stays shaded enough for the words. */
+.c-btn-slide .veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.52),rgb(0 0 0/.2) 46%,#0000 66%);pointer-events:none}
+.c-btn-slide::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(oklch(from var(--accent) .44 .08 255),oklch(from var(--accent) .64 .08 250));mix-blend-mode:multiply;opacity:calc((1 - var(--p))*.86);transition:opacity .5s var(--ease-out)}
+.c-btn-slide h2{margin:0;max-width:12ch;font:var(--display-weight) clamp(2.3rem,7.4cqi,4.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 40px rgb(0 0 0/.4)}
+.c-btn-slide p{margin:12px 0 0;font-weight:500;font-size:var(--text-2);text-shadow:0 1px 14px rgb(0 0 0/.7)}
+.c-btn-slide .foot{align-self:end;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+/* The track is glass, so the place stays in view under the hand. */
+.c-btn-slide .track{--h:76px;--g:6px;--r:min(var(--radius-control),99px);position:relative;display:grid;place-items:center;width:min(25rem,100%);height:var(--h);border-radius:var(--r);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-btn-slide .t{padding-left:56px;font-weight:600;font-size:1.125rem;letter-spacing:-.01em;opacity:calc(1 - var(--p)*2.2);translate:calc(var(--p)*26px) 0;transition:opacity .3s,translate .48s var(--spring)}
+.c-btn-slide .thumb{position:absolute;left:var(--g);top:var(--g);bottom:var(--g);width:calc(var(--h) - 2*var(--g));translate:calc(var(--p)*(100cqi - 100%)) 0;display:grid;grid-auto-flow:column;place-content:center;align-items:center;gap:10px;border-radius:calc(var(--r) - var(--g));color:#000;background:linear-gradient(#fff,rgb(255 255 255/.92));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.25),0 10px 22px -8px rgb(0 0 0/.55);font-weight:600;font-size:1.125rem;font-style:normal;letter-spacing:-.01em;white-space:nowrap;cursor:grab;touch-action:none;transition:translate .48s var(--spring),width .42s var(--spring),scale .3s var(--spring)}
+.c-btn-slide .lane{position:absolute;inset:0 6px;container-type:inline-size;pointer-events:none}
+.c-btn-slide .lane .thumb{left:0;pointer-events:auto}
+.c-btn-slide .thumb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c-btn-slide .hoop{transform-origin:16px 11px;rotate:y calc(var(--p)*-180deg);transition:rotate .4s var(--ease-out)}
+.c-btn-slide .thumb b{display:none;font-weight:inherit}
+.c-btn-slide .held :is(.thumb,.t){transition-duration:0s,.42s,.3s;cursor:grabbing}.c-btn-slide .held .thumb{scale:1.04}
+.c-btn-slide:has(.held)>img,.c-btn-slide:has(.held)::before,.c-btn-slide .held .hoop{transition-duration:0s}
+.c-btn-slide .open .thumb{width:100%;translate:0 0;cursor:default}
+.c-btn-slide .open .thumb b{display:block}
+.c-btn-slide .open .t{opacity:0}
+.c-btn-slide input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.c-btn-slide .track:has(:focus-visible){outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 9px rgb(0 0 0/.5)}
+.c-btn-slide .again{all:unset;box-sizing:border-box;min-height:52px;padding:0 22px;display:grid;place-items:center;border-radius:min(var(--radius-control),99px);font-weight:600;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring),opacity .25s,display .25s allow-discrete}
+.c-btn-slide .again[hidden]{display:none;opacity:0}
+@starting-style{.c-btn-slide .again:not([hidden]){opacity:0}}
+.c-btn-slide .again:active{scale:.96}
+.c-btn-slide .again:focus-visible{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 9px rgb(0 0 0/.5)}
+@media (forced-colors:active){.c-btn-slide .track{border:1px solid ButtonText}.c-btn-slide .thumb{background:Highlight;color:HighlightText;forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-btn-slide *,.c-btn-slide::before{transition:none!important}.c-btn-slide>img{scale:1}}
+</style>
+<section class="c-btn-slide" aria-labelledby="btn-slide-h">
+  <img src="pictures/place-5.webp" alt="A wooden boathouse on stilts over a green lake, mountains behind it"><span class="veil"></span>
+  <div class="say"><h2 id="btn-slide-h">Your key to the boathouse</h2><p role="status">Locked. You are standing at the door.</p></div>
+  <div class="foot">
+    <div class="track"><span class="t" aria-hidden="true">Slide to unlock</span><input type="range" min="0" max="100" value="0" aria-label="Slide to unlock the door" aria-valuetext="Locked"><div class="lane"><i class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.500" rx="2.500"/><path class="hoop" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Unlocked</b></i></div></div>
+    <button class="again" type="button" hidden>Lock it</button>
+  </div>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-btn-slide')) {
+  const $ = (q) => s.querySelector(q), track = $('.track'), thumb = $('.thumb'), key = $('input'), say = $('p'), again = $('.again'); let p = 0, open = false, from = null, shut;
+  const put = (v) => { p = Math.max(0, Math.min(1, v)); s.style.setProperty('--p', p.toFixed(4)); key.value = p * 100; if (!open) key.setAttribute('aria-valuetext', p ? `${Math.round(p * 100)} percent across` : 'Locked'); };
+  // Do the real thing here: this runs once, when the thumb has gone all the way.
+  const done = () => { open = true; put(1); track.classList.add('open'); again.hidden = false; key.setAttribute('aria-valuetext', 'Unlocked'); const till = new Date(Date.now() + 6e5); say.textContent = `Open. It locks itself at ${till.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })}.`; shut = setTimeout(lock, 6e5); s.dispatchEvent(new CustomEvent('confirmed', { bubbles: true })); };
+  const lock = () => { clearTimeout(shut); open = false; const f = document.activeElement === again; track.classList.remove('open'); put(0); again.hidden = true; if (f) key.focus({ focusVisible: again.matches(':focus-visible') }); say.textContent = 'Locked again.'; };
+  thumb.addEventListener('pointerdown', (e) => { if (e.button || open) return; e.preventDefault(); key.focus({ focusVisible: false, preventScroll: true }); from = { x: e.clientX, p, w: thumb.parentNode.clientWidth - thumb.offsetWidth, v: 0, t: e.timeStamp, last: e.clientX }; thumb.setPointerCapture(e.pointerId); track.classList.add('held'); });
+  thumb.addEventListener('pointermove', (e) => { if (!from) return; const dt = Math.max(1, e.timeStamp - from.t); from.v = from.v * .6 + (e.clientX - from.last) / dt * .4; from.last = e.clientX; from.t = e.timeStamp; put(from.p + (e.clientX - from.x) / from.w); });
+  // Nearly there, or thrown there, counts. Anything less goes home.
+  const drop = (e) => { if (!from) return; const fast = e.timeStamp - from.t < 80 && from.v > .9; track.classList.remove('held'); from = null; if (e.type === 'pointerup' && (p > .94 || (p > .5 && fast))) done(); else put(0); };
+  thumb.addEventListener('pointerup', drop); thumb.addEventListener('pointercancel', drop);
+  key.addEventListener('keydown', (e) => { const by = { ArrowRight: .1, ArrowUp: .1, PageUp: .3, ArrowLeft: -.1, ArrowDown: -.1, PageDown: -.3, Home: -1, End: 1, Escape: -1 }[e.key]; if (!by) return; e.preventDefault(); if (open) return; put(Math.round((p + by) * 10) / 10); if (p === 1) done(); });
+  key.addEventListener('input', () => { if (open) return put(1); put(key.value / 100); if (p === 1) done(); });
+  key.addEventListener('blur', () => { if (!open && !from) put(0); });
+  again.addEventListener('click', lock);
+}
+</script>

@@ -1,0 +1,65 @@
+<!--
+id: find-sentence
+title: Say what you want in a sentence
+use: three to five choices that read well together: a place to stay, a class, a doctor, a present
+not: experts who set ten filters a day; give them the panel
+motion: only the answer moves, a 180ms fade; the sentence keeps still while you change it; the place that fits best fades in behind the sentence
+keys: every underlined word is a native select, so the phone brings its own wheel and typing jumps
+picture: the photograph of the first place that fits, full size behind the sentence
+-->
+<style>
+.c-saying{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
+.c-saying *{box-sizing:border-box}
+.c-saying [hidden]{display:none!important}
+.c-saying :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-saying svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-saying button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-saying .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-saying .wrap{width:100%;max-width:58rem;display:grid;gap:clamp(24px,5cqi,44px)}
+.c-saying form{margin:0;max-width:21ch;justify-self:center;text-align:center;font:var(--display-weight) clamp(1.75rem,6.6cqi,3rem)/1.75 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-saying label{position:relative;display:inline-block;white-space:nowrap;cursor:pointer;line-height:1.25;padding:.08em .44em .14em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--color-1-text,var(--accent-text,var(--ink)));transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-saying label:active{scale:.96}
+.c-saying label span::after{content:"";display:inline-block;width:.2em;height:.2em;margin-left:.28em;border:solid currentColor;border-width:0 .08em .08em 0;rotate:45deg;translate:0 -.18em}
+.c-saying select{position:absolute;inset:-4px 0;width:100%;height:calc(100% + 8px);margin:0;opacity:0;font-size:16px;cursor:pointer}
+.c-saying label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+@media (hover:hover){.c-saying label:hover{box-shadow:var(--soft-over)}}
+.c-saying .got{display:grid;gap:14px;min-height:21rem;align-content:start;justify-items:center;text-align:center}
+.c-saying .got p{margin:0;font-weight:600;color:var(--muted)}
+.c-saying ul{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;width:100%;margin:0;padding:0;list-style:none}
+.c-saying li{flex:0 1 calc(50% - 8px);max-width:13.4rem;min-width:0;text-align:left;padding:8px 8px 14px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);animation:c-saying-in .24s var(--ease-out)}
+.c-saying figure{position:relative;margin:0 0 12px;aspect-ratio:3/2;overflow:hidden;border-radius:var(--r-s);corner-shape:var(--corner)}
+.c-saying figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-saying figure span{position:absolute;left:8px;bottom:8px;padding:6px 14px;border-radius:99px;background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600;font-size:var(--text-1)}
+.c-saying li b{display:block;padding:0 8px;font:var(--display-weight) var(--text-3)/1.15 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-saying li small{display:block;padding:2px 8px 0;color:var(--muted);font-weight:500}
+.c-saying .near{min-height:52px;padding:0 1.5em;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-saying{isolation:isolate;overflow:hidden;color:#fff;background:#000}
+.c-saying .bg{position:absolute;inset:0;z-index:-1}.c-saying .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s var(--ease-out),scale 1.6s var(--ease-out)}@starting-style{.c-saying .bg img{opacity:0;scale:1.05}}
+.c-saying .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(8 14 20/.64),rgb(8 14 20/.56) 60%,rgb(8 14 20/.62))}
+.c-saying form{text-shadow:0 2px 24px rgb(0 0 0/.4)}.c-saying label{color:#fff;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-saying label:has(:focus-visible){outline-color:#fff}
+.c-saying .got p{color:#fff}.c-saying li{color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-saying li small{color:inherit}
+@keyframes c-saying-in{from{opacity:0;translate:0 8px}}
+@media (prefers-reduced-motion:reduce){.c-saying *,.c-saying *::before,.c-saying *::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-saying :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
+@media (forced-colors:active){.c-saying label,.c-saying li{border:1px solid ButtonText}}
+</style>
+<section class="c-saying" aria-label="Find a place"><div class="bg" aria-hidden="true"></div><div class="wrap"><form>Somewhere <label><span>anywhere</span><select aria-label="Somewhere" name="where"><option value="">anywhere</option><option value="water">by the water</option><option value="wood">in the woods</option><option value="high">high up</option></select></label> for <label><span>two</span><select aria-label="For how many" name="who"><option value="1">one</option><option value="2" selected>two</option><option value="4">four</option><option value="8">eight</option></select></label>, under <label><span>€80</span><select aria-label="Under how much a night" name="max"><option value="50">50</option><option value="80" selected>80</option><option value="999">any price</option></select></label>, and <label><span>I am easy</span><select aria-label="And" name="and"><option value="">I am easy</option><option value="stove">with a stove</option><option value="dog">the dog comes</option><option value="bus">a bus goes there</option></select></label>.</form><div class="got" aria-live="polite"></div></div></section>
+<script type="module" async>
+// [name, sleeps, price, what is true of it, picture]
+const HAS = [['Jetty hut', 2, 74, 'water dog bus', 'pictures/sea-3.webp', 'A long jetty over a still lake'], ['The boathouse', 11, 40, 'water stove bus', 'pictures/place-5.webp', 'A boathouse under grey mountains'], ['Round lake', 3, 58, 'water wood stove dog', 'pictures/place-3.webp', 'A round lake in a forest'], ['Matheson', 4, 96, 'water wood bus', 'pictures/place-19.webp', 'A rocky shore under a violet sky, mountains across the water'], ['Last hut', 8, 32, 'high stove', 'pictures/place-18.webp', 'A snow-covered road through a white forest']], SAY = { where: 'where it is', who: 'how many beds', max: 'the price', and: 'the last wish' };
+for (const r of document.querySelectorAll('.c-saying')) {
+  const f = r.querySelector('form'), out = r.querySelector('.got'), bg = r.querySelector('.bg'), els = [...f.querySelectorAll('select')], lang = document.documentElement.lang || undefined, eur = (n) => n.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  for (const o of f.max.options) if (o.value !== '999') o.textContent = eur(+o.value);
+  const find = (v) => HAS.filter((x) => x[1] >= +v.who && x[2] < +v.max && [v.where, v.and].every((w) => !w || x[3].split(' ').includes(w)));
+  // The best match is also the view behind the sentence. The old picture stays under the new one until it has faded in.
+  const view = (src) => { if (bg.lastElementChild?.getAttribute('src') === src) return; bg.insertAdjacentHTML('beforeend', `<img src="${src}" alt="">`); const old = [...bg.children].slice(0, -1); setTimeout(() => old.forEach((o) => o.remove()), 800); };
+  const show = () => {
+    const v = Object.fromEntries(els.map((s) => [s.name, s.value])), l = find(v); for (const s of els) s.previousElementSibling.textContent = s.selectedOptions[0].textContent;
+    if (l.length) { view(l[0][4]); out.innerHTML = `<p>${l.length === 1 ? 'One place' : `${l.length} places`}</p><ul>${l.map(([n, s, p, , i, alt]) => `<li><figure><img src="${i}" alt="${alt}"><span>${eur(p)} a night</span></figure><b>${n}</b><small>Sleeps ${s}</small></li>`).join('')}</ul>`; return; }
+    // Nothing fits. Say which one word to let go of, and what that gives.
+    const free = { where: '', who: '1', max: '999', and: '' }, best = els.map((s) => [s, find({ ...v, [s.name]: free[s.name] }).length]).sort((a, b) => b[1] - a[1])[0]; out.innerHTML = `<p>Nothing is all of that. ${best[1] ? `Let go of ${SAY[best[0].name]} and there ${best[1] === 1 ? 'is one' : `are ${best[1]}`}.` : 'Start again from anywhere?'}</p><button type="button" class="near">${best[1] ? `Let go of ${SAY[best[0].name]}` : 'Start again'}</button>`;
+    out.querySelector('button').onclick = () => { if (best[1]) best[0].value = free[best[0].name]; else for (const s of els) s.value = free[s.name]; best[0].focus({ preventScroll: true }); show(); };
+  };
+  f.addEventListener('change', show); f.onsubmit = (e) => e.preventDefault(); show();
+}
+</script>

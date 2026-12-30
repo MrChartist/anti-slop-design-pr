@@ -1,0 +1,77 @@
+<!--
+id: med-look
+title: Any picture, whole, with the hand on it
+use: pictures people want to look into: a set of photographs, plans, a room, a thing for sale
+not: pictures that say everything at their small size
+motion: the picture grows out of its small one and goes back into it, 420ms; every drag is followed exactly and keeps its speed when let go
+keys: arrows go to the next, plus and minus go nearer and back, 0 shows all of it, Escape shuts it
+picture: any; the small ones and the large one are the same file
+-->
+<style>
+.c-med-look{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-med-look header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 40px;margin-bottom:clamp(16px,2.6cqi,28px)}
+.c-med-look h2{margin:0;font:var(--display-weight) clamp(2.4rem,7cqi,4.75rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-med-look header p{margin:0;max-width:26ch;font-weight:500;line-height:1.45;color:var(--muted)}
+.c-med-look .wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(10rem,16.9cqi,15.500rem);gap:clamp(6px,1cqi,12px);margin:0;padding:0;list-style:none}
+.c-med-look .wall li:first-child{grid-area:span 2/span 2}.c-med-look .wall li:nth-child(n+4){grid-column:span 2}
+.c-med-look button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-med-look .wall button{display:block;width:100%;height:100%;overflow:hidden;border-radius:min(var(--r-m),34px);corner-shape:var(--corner);cursor:zoom-in;transition:scale .35s var(--spring)}.c-med-look .wall button:active{scale:.98}
+.c-med-look .wall img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .6s var(--ease-out)}.c-med-look .wall .out{visibility:hidden}
+.c-med-look .wall button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (hover:hover){.c-med-look .wall button:hover img{scale:1.035}}
+@container (max-width:44rem){.c-med-look .wall{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:41cqi}.c-med-look .wall li:first-child{grid-area:span 1/span 2;height:auto}.c-med-look .wall{grid-template-rows:62cqi 41cqi 50cqi}.c-med-look .wall li:nth-child(n+5){grid-column:auto}}
+.c-med-look dialog{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:none;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+.c-med-look dialog::backdrop{background:none}
+.c-med-look .dark{position:absolute;inset:0;background:#000;opacity:var(--b,1)}
+.c-med-look .track,.c-med-look .track figure{position:absolute;inset:0;margin:0}.c-med-look .track figure{display:grid;place-items:center;translate:calc(var(--i)*(100% + 28px)) 0}
+.c-med-look .track img{display:block;max-width:none;will-change:transform;-webkit-user-drag:none;cursor:grab}.c-med-look .track img:active{cursor:grabbing}
+.c-med-look .ease,.c-med-look .ease img{transition:transform .44s var(--ease-out)}
+.c-med-look .o{position:absolute;display:grid;place-items:center;width:52px;height:52px;border-radius:min(var(--radius-control),50%);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .35s var(--spring),opacity .2s}.c-med-look .o:active{scale:.92}.c-med-look .o svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
+.c-med-look .shut{right:max(16px,env(safe-area-inset-right,0px));top:max(16px,env(safe-area-inset-top,0px))}.c-med-look .near{right:76px;top:max(16px,env(safe-area-inset-top,0px))}
+.c-med-look .foot{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));translate:-50% 0;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;width:min(30rem,calc(100% - 28px));box-sizing:border-box;padding:6px;border-radius:min(var(--radius-control),32px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);text-align:center;font-weight:600;line-height:1.3;transition:opacity .2s}
+.c-med-look .foot .o{position:static;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}.c-med-look .foot small{display:block;font-size:var(--text-1);font-weight:500;font-variant-numeric:tabular-nums}.c-med-look .foot .o[aria-disabled=true]{opacity:.35}
+.c-med-look .busy :is(.o,.foot){opacity:0}
+.c-med-look dialog :focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (hover:hover){.c-med-look .foot .o:hover{background:rgb(255 255 255/.16)}}
+@media (forced-colors:active){.c-med-look .o{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-med-look :is(.ease,.ease img,.wall button,.wall img,.o,.foot){transition:none}}
+</style>
+<section class="c-med-look" aria-labelledby="med-look-h"><header><h2 id="med-look-h">Six to look into</h2><p>Press one. Then pinch it, turn the wheel over it, or press twice where you want to be.</p></header><ul class="wall"></ul>
+  <dialog aria-label="Picture"><div class="dark"></div><div class="track"></div><button class="o near" type="button" aria-label="Nearer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4M8.500 11h5M11 8.500v5"/></svg></button><button class="o shut" type="button" aria-label="Shut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+    <div class="foot"><button class="o" type="button" data-by="-1" aria-label="The one before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg></button><span role="status"><b style="font-weight:inherit"></b><small></small></span><button class="o" type="button" data-by="1" aria-label="The next one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div></dialog>
+</section>
+<script type="module" async>
+const PICS = [['pictures/place-8.webp', 'Last light on the mountain', 'A snowy mountain above dark woods under a violet evening sky'], ['pictures/sea-1.webp', 'Surf from above', 'White surf between sand and deep green water, from above'], ['pictures/food-3.webp', 'Two avocados', 'A halved avocado beside a whole one on brown cloth'], ['pictures/made-2.webp', 'The small camera', 'A small old camera with its strap on dark wooden planks'], ['pictures/city-3.webp', 'The high platform', 'A railway platform above the street, between city buildings'], ['pictures/sky-2.webp', 'Evening cloud', 'Soft peach and grey clouds filling the frame']];
+for (const s of document.querySelectorAll('.c-med-look')) {
+  const $ = (q) => s.querySelector(q), dlg = $('dialog'), track = $('.track'), calm = matchMedia('(prefers-reduced-motion:reduce)'), pts = new Map(), MAX = 5; let i = 0, k = 1, x = 0, y = 0, W = 0, H = 0, going = false;
+  $('.wall').innerHTML = PICS.map(([src, name, alt]) => `<li><button type="button" aria-label="${name}. Look closer"><img src="${src}" alt="${alt}"></button></li>`).join(''); track.innerHTML = PICS.map(([src, , alt], n) => `<figure style="--i:${n}"><img src="${src}" alt="${alt}" draggable="false"></figure>`).join('');
+  const small = [...s.querySelectorAll('.wall img')], large = [...track.querySelectorAll('img')], me = () => large[i];
+  const lay = () => { W = dlg.clientWidth; H = dlg.clientHeight; for (const m of large) { const r = m.naturalWidth / m.naturalHeight || 1.5, w = Math.min(W, H * r); m.style.width = `${w}px`; m.style.height = `${w / r}px`; } };
+  const put = (ease, dx = 0, b = 1, less = 1) => { track.classList.toggle('ease', !!ease && !calm.matches); track.style.transform = `translateX(${-i * (W + 28) + dx}px)`; me().style.transform = `translate(${x}px,${y}px) scale(${k * less})`; dlg.style.setProperty('--b', b); $('.near').ariaLabel = k > 1 ? 'All of it' : 'Nearer'; };
+  // How far it may go: until its own edge meets the edge of the screen.
+  const edge = () => { const m = me(); return [Math.max(0, (m.offsetWidth * k - W) / 2), Math.max(0, (m.offsetHeight * k - H) / 2)]; }, hold = () => { const [a, b] = edge(); x = Math.max(-a, Math.min(a, x)); y = Math.max(-b, Math.min(b, y)); };
+  const zoom = (to, px = W / 2, py = H / 2, ease = true) => { to = Math.max(1, Math.min(MAX, to)); const cx = px - W / 2, cy = py - H / 2; x = cx - (cx - x) * to / k; y = cy - (cy - y) * to / k; k = to; hold(); put(ease); };
+  const words = () => { $('.foot b').textContent = PICS[i][1]; $('.foot small').textContent = `${i + 1} of ${PICS.length}`; for (const b of s.querySelectorAll('[data-by]')) b.ariaDisabled = String(!PICS[i + +b.dataset.by]); large.forEach((m, n) => { m.parentNode.ariaHidden = String(n !== i); }); small.forEach((m, n) => m.classList.toggle('out', n === i)); };
+  const go = (n) => { if (!PICS[n]) return put(true); me().style.transform = ''; i = n; k = 1; x = y = 0; words(); put(true); };
+  // From small to large: the large one starts exactly over the small one, cut to the same piece.
+  const fly = (back) => { const a = small[i].getBoundingClientRect(), m = me(), w = m.offsetWidth, h = m.offsetHeight, z = Math.max(a.width / w, a.height / h), r = 26 / z, at = { transform: `translate(${a.left + a.width / 2 - W / 2}px,${a.top + a.height / 2 - H / 2}px) scale(${z})`, clipPath: `inset(${(h - a.height / z) / 2}px ${(w - a.width / z) / 2}px round ${r}px)` }, now = { transform: m.style.transform || 'none', clipPath: 'inset(0px 0px round 0px)' }; dlg.classList.add('busy'); const d = { duration: 420, easing: 'cubic-bezier(.3,.8,.2,1)', fill: 'both' }, dark = $('.dark').animate([{ opacity: back ? getComputedStyle($('.dark')).opacity : 0 }, { opacity: back ? 0 : 1 }], d), pic = m.animate(back ? [now, at] : [at, now], d); return pic.finished.catch(() => {}).then(() => { pic.cancel(); dark.cancel(); dlg.classList.remove('busy'); }); };
+  const open = async (n) => { if (dlg.open) return; i = n; k = 1; x = y = 0; dlg.showModal(); lay(); words(); put(false); $('.shut').focus({ focusVisible: false }); if (!calm.matches) { going = true; await fly(false); going = false; } };
+  const shut = async () => { if (going || !dlg.open) return; going = true; small[i].scrollIntoView({ block: 'nearest' }); if (!calm.matches) await fly(true); going = false; dlg.close(); small[i].classList.remove('out'); small[i].parentNode.focus({ preventScroll: true }); };
+  s.querySelectorAll('.wall button').forEach((b, n) => b.addEventListener('click', () => open(n))); $('.shut').addEventListener('click', shut); $('.near').addEventListener('click', () => zoom(k > 1 ? 1 : 2.5)); for (const b of s.querySelectorAll('[data-by]')) b.addEventListener('click', () => PICS[i + +b.dataset.by] && go(i + +b.dataset.by)); dlg.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });
+  // One finger moves, two fingers go nearer. What one finger means is settled by where it first goes.
+  let way, start, tap = [0, 0, 0], v = [0, 0], two;
+  dlg.addEventListener('pointerdown', (e) => { if (e.target.closest('.o,.foot') || going) return; e.preventDefault(); dlg.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) { way = k > 1 ? 'pan' : ''; start = [e.clientX, e.clientY, x, y, e.timeStamp]; v = [0, 0]; } if (pts.size === 2) { const [a, b] = [...pts.values()]; two = [Math.hypot(a[0] - b[0], a[1] - b[1]), k]; way = 'two'; } });
+  dlg.addEventListener('pointermove', (e) => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]); v = [v[0] * .6 + dx * .4, v[1] * .6 + dy * .4];
+    if (way === 'two') { const [a, b] = [...pts.values()]; if (!b) return; const to = Math.max(.6, Math.min(MAX, two[1] * Math.hypot(a[0] - b[0], a[1] - b[1]) / two[0])), cx = (a[0] + b[0]) / 2 - W / 2, cy = (a[1] + b[1]) / 2 - H / 2; x = cx - (cx - x) * to / k + dx / 2; y = cy - (cy - y) * to / k + dy / 2; k = to; return put(false); }
+    const X = e.clientX - start[0], Y = e.clientY - start[1]; if (!way) { if (Math.hypot(X, Y) < 8) return; way = Math.abs(X) > Math.abs(Y) ? 'side' : 'down'; }
+    if (way === 'pan') { x = start[2] + X; y = start[3] + Y; const [a, b] = edge(), soft = (n, m) => Math.abs(n) > m ? Math.sign(n) * (m + (Math.abs(n) - m) * .35) : n; x = soft(x, a); y = soft(y, b); put(false); } else if (way === 'side') put(false, PICS[i - Math.sign(X)] ? X : X * .35); else { x = X; y = Y; put(false, 0, Math.max(.2, 1 - Math.abs(Y) / 420), Math.max(.72, 1 - Math.abs(Y) / 1400)); } });
+  const free = (e) => { if (!pts.delete(e.pointerId)) return; if (pts.size) { const [p] = pts.values(); start = [p[0], p[1], x, y, e.timeStamp]; way = k > 1 ? 'pan' : 'none'; return; } const X = e.clientX - start[0], Y = e.clientY - start[1], was = way; way = null;
+    if (was === 'two' || was === 'none') { if (k < 1) { k = 1; x = y = 0; } hold(); return put(true); }
+    if (was === 'side') return Math.abs(X) > W * .3 || Math.abs(v[0]) > 6 ? go(i - Math.sign(X)) : put(true); if (was === 'down') { if (Y > 120 || v[1] > 8) { return shut(); } x = y = 0; return put(true); }
+    if (was === 'pan' && Math.hypot(X, Y) > 8) { x += v[0] * 9; y += v[1] * 9; hold(); return put(true); }
+    if (e.timeStamp - tap[0] < 320 && Math.hypot(e.clientX - tap[1], e.clientY - tap[2]) < 30) { tap = [0, 0, 0]; zoom(k > 1 ? 1 : 2.5, e.clientX, e.clientY); } else tap = [e.timeStamp, e.clientX, e.clientY]; };
+  dlg.addEventListener('pointerup', free); dlg.addEventListener('pointercancel', free);
+  dlg.addEventListener('wheel', (e) => { e.preventDefault(); if (!going) zoom(k * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0022)), e.clientX, e.clientY, false); }, { passive: false });
+  dlg.addEventListener('keydown', (e) => { const f = { ArrowRight: () => go(i + 1), ArrowLeft: () => go(i - 1), '+': () => zoom(k * 1.5), '=': () => zoom(k * 1.5), '-': () => zoom(k / 1.5), 0: () => zoom(1) }[e.key]; if (f && !going && !e.ctrlKey && !e.metaKey) { e.preventDefault(); f(); } });
+  addEventListener('resize', () => { if (dlg.open) { lay(); hold(); put(false); } });
+}
+</script>

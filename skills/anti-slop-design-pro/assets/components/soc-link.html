@@ -1,0 +1,83 @@
+<!--
+id: soc-link
+title: A link to copy, and a code to scan
+use: letting someone into one thing: a calendar, an album, a plan, a table at a screen away
+not: a link nobody needs on another device; then one copy button is enough
+motion: when the link changes, only the squares of the code that differ change, 260ms; the copy button turns to a tick
+keys: arrows choose what they may do, Tab to the link and the button, paste into the field to see that you have it
+picture: of the thing they are let into
+-->
+<style>
+.c-soc-link{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-soc-link .in{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-soc-link .see{position:relative;isolation:isolate;display:grid;place-items:center;padding:clamp(24px,5cqi,56px);min-height:clamp(24rem,56cqi,36rem);background:#000}
+.c-soc-link .see img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+/* The code stays black on white in every look: a camera needs that, and four squares of air around it. */
+.c-soc-link .code{width:min(100%,20rem);padding:0;border-radius:min(var(--r-l),44px);corner-shape:var(--corner);background:#fff;box-shadow:inset 0 0 0 .5px rgb(0 0 0/.1),0 2px 4px rgb(0 0 0/.3),0 40px 70px -24px rgb(0 0 0/.85)}
+.c-soc-link .code svg{display:block;width:100%;height:auto;fill:#000}.c-soc-link .code rect{transform-box:fill-box;transform-origin:center;transition:scale .26s var(--ease-out)}.c-soc-link .code .off{scale:0}
+.c-soc-link .say{display:grid;align-content:center;gap:clamp(16px,2.4cqi,24px);padding:clamp(22px,4.4cqi,52px)}
+.c-soc-link h2{margin:0;font:var(--display-weight) clamp(2rem,5cqi,3.25rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-soc-link p{margin:0;font-weight:500}.c-soc-link .may{min-height:3em;color:var(--muted);line-height:1.45;text-wrap:pretty}
+.c-soc-link fieldset{all:unset;position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}
+.c-soc-link fieldset::before{content:"";position:absolute;inset:5px auto 5px 5px;width:calc(50% - 5px);border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);translate:calc(var(--n,0)*100%) 0;transition:translate .42s var(--spring)}
+.c-soc-link fieldset label{position:relative;display:grid;place-items:center;min-height:46px;font-weight:600;cursor:pointer}.c-soc-link fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.c-soc-link fieldset:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.c-soc-link .link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 7px 7px 22px;border-radius:min(var(--radius-control),32px);background:var(--well);box-shadow:var(--well-edge)}
+.c-soc-link .link output{font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;overflow-wrap:anywhere;line-height:1.35;cursor:pointer;padding:6px 0;border-radius:6px}
+.c-soc-link .link output i{font-style:normal;color:var(--muted)}
+.c-soc-link button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:inline-grid;grid-template-columns:22px auto;gap:8px;align-items:center;min-height:50px;padding:0 22px 0 17px;border-radius:min(var(--radius-control),99px);font-weight:600;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);transition:scale .35s var(--spring),box-shadow .18s}
+.c-soc-link button:active{scale:.955;box-shadow:var(--dim-down)}
+.c-soc-link button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-soc-link .w{display:grid}.c-soc-link .w>*{grid-area:1/1}.c-soc-link button:not(.did) .w>:last-child,.c-soc-link .did .w>:first-child{visibility:hidden}
+.c-soc-link .tick{stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .3s var(--ease-out)}.c-soc-link .did .tick{stroke-dashoffset:0;opacity:1}.c-soc-link .did .leaf{opacity:0}
+.c-soc-link .try{display:grid;gap:8px;font-weight:600}
+.c-soc-link .try input{box-sizing:border-box;width:100%;min-height:50px;padding:0 20px;border:0;border-radius:min(var(--radius-control),25px);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:500 1rem/1.3 var(--font-body);text-overflow:ellipsis}
+.c-soc-link .try input::placeholder{color:var(--muted);opacity:1}
+.c-soc-link [role=status]{min-height:1.5em;color:var(--muted)}.c-soc-link.right [role=status]{color:var(--good)}.c-soc-link.right .try input{box-shadow:var(--well-edge),inset 0 0 0 2px var(--good)}
+.c-soc-link :is(button,output,.try input):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@container (max-width:44rem){.c-soc-link .in{grid-template-columns:minmax(0,1fr)}.c-soc-link .see{min-height:0;padding:34px 24px}.c-soc-link .code{width:min(100%,16rem)}}
+.c-soc-link .link output:has(i){white-space:nowrap}
+@media (forced-colors:active){.c-soc-link .code{forced-color-adjust:none}.c-soc-link button{border:1px solid ButtonText}.c-soc-link fieldset::before{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-soc-link :is(.code rect,button,fieldset::before,.tick){transition:none}}
+@container (max-width:21rem){.c-soc-link .link{grid-template-columns:minmax(0,1fr);padding:10px}.c-soc-link .link output:has(i){white-space:normal;text-align:center}}
+</style>
+<section class="c-soc-link" aria-labelledby="soc-link-h"><div class="in">
+  <div class="see"><img src="pictures/room-5.webp" alt="A bench in a dark wooden hut, looking out over the sea in the evening"><div class="code" role="img"></div></div>
+  <div class="say"><h2 id="soc-link-h">Let someone into the hut</h2>
+    <fieldset aria-label="What they may do"><label><input type="radio" name="soc-link-m" value="0" checked>Look</label><label><input type="radio" name="soc-link-m" value="1">Book nights</label></fieldset>
+    <p class="may"></p>
+    <div class="link"><output tabindex="0" role="button"></output><button type="button" aria-label="Copy the link"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="leaf"><rect x="8.500" y="8.500" width="12" height="12" rx="3"/><path d="M15.500 5.500v-.200A2.300 2.300 0 0 0 13.200 3H5.800A2.300 2.300 0 0 0 3.500 5.300v7.400A2.300 2.300 0 0 0 5.800 15"/></g><path class="tick" pathLength="1" d="M5 12.500l4.500 4.500L19 7.500"/></svg><span class="w"><span>Copy</span><span>Copied</span></span></button></div>
+    <label class="try">Paste here to see that you have it<input type="text" autocomplete="off" spellcheck="false" placeholder="Nothing pasted yet"></label><p role="status"></p></div>
+</div></section>
+<script type="module" async>
+const LINKS = [['https://example.com/hut/calendar?see=7fq2-m4xk-90tb', 'They see which nights are free and nothing else. You can shut this link at any time.'], ['https://example.com/hut/calendar?book=c81w-p3vd-55ra', 'They can take nights in your name. Give this one only to people with a key.']];
+// A QR code, whole: bytes, error correction M, up to 106 characters. It follows the standard step by step, so any camera reads it.
+const SIZE = [[16, 10, 1], [28, 16, 1], [44, 26, 1], [64, 18, 2], [86, 24, 2], [108, 16, 4]], EXP = [], LOG = []; for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x > 255) x ^= 285; }
+const mul = (a, b) => a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0, MASK = [(r, c) => (r + c) % 2, (r) => r % 2, (r, c) => c % 3, (r, c) => (r + c) % 3, (r, c) => ((r >> 1) + (c / 3 | 0)) % 2, (r, c) => r * c % 2 + r * c % 3, (r, c) => (r * c % 2 + r * c % 3) % 2, (r, c) => ((r + c) % 2 + r * c % 3) % 2];
+export function qr(text) {
+  const b = [...new TextEncoder().encode(text)], v = SIZE.findIndex(([d]) => d >= b.length + 2); if (v < 0) throw new Error('Too long for this code'); const [D, E, B] = SIZE[v], n = 21 + 4 * v;
+  const nib = [4, b.length >> 4, b.length & 15, ...b.flatMap((x) => [x >> 4, x & 15]), 0], data = []; for (let i = 0; i < nib.length; i += 2) data.push(nib[i] << 4 | nib[i + 1]); for (let i = 0; data.length < D; i++) data.push(i % 2 ? 17 : 236);
+  let gen = [1]; for (let i = 0; i < E; i++) gen = [...gen, 0].map((x, j) => x ^ mul(gen[j - 1] ?? 0, EXP[i]));
+  const parts = Array.from({ length: B }, (_, i) => data.slice(i * D / B, (i + 1) * D / B)), fix = parts.map((p) => { const r = [...p, ...Array(E).fill(0)]; for (let i = 0; i < p.length; i++) if (r[i]) { const f = r[i]; gen.forEach((g, j) => { r[i + j] ^= mul(g, f); }); } return r.slice(p.length); });
+  const out = []; for (const [l, m] of [[D / B, parts], [E, fix]]) for (let i = 0; i < l; i++) for (const p of m) out.push(p[i]); const bits = out.flatMap((x) => [7, 6, 5, 4, 3, 2, 1, 0].map((k) => x >> k & 1));
+  const g = Array.from({ length: n }, () => Array(n).fill(null)), eye = (r, c, k) => { for (let y = -k; y <= k; y++) for (let x = -k; x <= k; x++) if (g[r + y]?.[c + x] !== undefined) { const d = Math.max(Math.abs(x), Math.abs(y)); g[r + y][c + x] = +(k === 2 ? d !== 1 : d < 2 || d === 3); } };
+  eye(3, 3, 4); eye(3, n - 4, 4); eye(n - 4, 3, 4); if (v) eye(n - 7, n - 7, 2); for (let i = 8; i < n - 8; i++) g[6][i] ??= g[i][6] = 1 - i % 2;
+  const fmt = []; for (let i = 0; i < 15; i++) fmt.push([[i < 6 ? i : i < 8 ? i + 1 : n - 15 + i, 8], [8, i < 8 ? n - 1 - i : i < 9 ? 7 : 14 - i]]); for (const [p, q] of fmt) { g[p[0]][p[1]] = 0; g[q[0]][q[1]] = 0; } g[n - 8][8] = 1;
+  const free = g.map((r) => r.map((x) => x === null)); let i = 0; for (let c = n - 1, up = true; c > 0; c -= 2, up = !up) { if (c === 6) c--; for (let k = 0; k < n; k++) for (const x of [c, c - 1]) { const y = up ? n - 1 - k : k; if (free[y][x]) g[y][x] = bits[i++] ?? 0; } }
+  let best, low = Infinity; for (let m = 0; m < 8; m++) { const t = g.map((r, y) => r.map((x, c) => free[y][c] ? x ^ +!MASK[m](y, c) : x)); let e = m << 10; for (let k = 14; k > 9; k--) if (e >> k & 1) e ^= 1335 << k - 10; e = (m << 10 | e) ^ 21522; fmt.forEach(([p, q], k) => { t[p[0]][p[1]] = t[q[0]][q[1]] = e >> k & 1; });
+    let bad = 0; for (const l of [...t, ...t.map((_, c) => t.map((r) => r[c]))]) { const s = l.join(''); for (const [run] of s.matchAll(/0{5,}|1{5,}/g)) bad += run.length - 2; bad += 40 * (s.match(/(?=10111010000|00001011101)/g) || []).length; } for (let y = 1; y < n; y++) for (let x = 1; x < n; x++) if (t[y][x] === t[y - 1][x] && t[y][x] === t[y][x - 1] && t[y][x] === t[y - 1][x - 1]) bad += 3; bad += 10 * Math.floor(Math.abs(t.flat().reduce((a, x) => a + x) / n / n * 100 - 50) / 5);
+    if (bad < low) { low = bad; best = t; } } return best;
+}
+for (const s of document.querySelectorAll('.c-soc-link')) {
+  const $ = (q) => s.querySelector(q), out = $('output'), copy = $('button'), field = $('.try input'), say = $('[role=status]'), code = $('.code'); let link, whole = false, back;
+  const draw = () => { const g = qr(link), n = g.length; let svg = code.querySelector('svg'); if (svg?.dataset.n !== String(n)) { code.innerHTML = `<svg viewBox="-4 -4 ${n + 8} ${n + 8}" data-n="${n}" aria-hidden="true">${g.map((r, y) => r.map((_, x) => `<rect x="${x}" y="${y}" width="1.020" height="1.020" class="off"/>`).join('')).join('')}</svg>`; svg = code.firstChild; } const cells = svg.children; g.flat().forEach((v, i) => cells[i].classList.toggle('off', !v)); code.ariaLabel = `Code to scan. It leads to ${link}`; };
+  // Short to look at, whole when copied. The end is kept, because the end is what differs.
+  const look = () => { const u = link.replace('https://', ''); out.replaceChildren(...(whole ? [u] : [u.slice(0, 11), Object.assign(document.createElement('i'), { textContent: '/…' }), u.slice(-4)])); out.ariaLabel = `${u}. ${whole ? 'Show it short' : 'Show all of it'}`; };
+  const pick = () => { const i = +$('fieldset :checked').value; $('fieldset').style.setProperty('--n', i); link = LINKS[i][0]; $('.may').textContent = LINKS[i][1]; copy.classList.remove('did'); field.value = ''; check(); look(); draw(); };
+  const check = () => { const t = field.value.trim(), right = t === link; s.classList.toggle('right', right); say.textContent = !t ? '' : right ? 'That is the link, whole.' : LINKS.some(([l]) => l === t) ? 'That is the other link. Copy again.' : 'That is something else.'; };
+  s.addEventListener('change', (e) => e.target.name === 'soc-link-m' && pick()); field.addEventListener('input', check);
+  const flip = () => { whole = !whole; look(); }; out.addEventListener('click', flip); out.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(link); } catch { whole = true; look(); getSelection().selectAllChildren(out); say.textContent = 'This browser did not allow it. The link is selected: press Ctrl or Cmd C.'; return; } copy.classList.add('did'); field.value = ''; check(); say.textContent = 'On your clipboard.'; clearTimeout(back); back = setTimeout(() => copy.classList.remove('did'), 2200); s.dispatchEvent(new CustomEvent('copied', { bubbles: true, detail: link })); });
+  for (const r of s.querySelectorAll('fieldset input')) r.name += [...document.querySelectorAll('.c-soc-link')].indexOf(s) || ''; pick();
+}
+</script>

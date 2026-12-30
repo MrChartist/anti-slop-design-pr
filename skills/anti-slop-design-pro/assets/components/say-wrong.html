@@ -1,0 +1,65 @@
+<!--
+id: say-wrong
+title: It went wrong, and here is what is safe
+use: a send, a save or a fetch that failed and can simply be tried again
+not: a refused card or a wrong password, where trying again by itself would do harm
+motion: the message rises from the work it is about; a ring runs down to the next try
+keys: Try now and Stop trying are buttons; the countdown is read out once, not every second
+picture: green-3.webp, the place the letter is about
+-->
+<style>
+.c-say-wrong{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-say-wrong .scene{padding:clamp(10px,4cqi,48px) clamp(8px,4cqi,48px);border-radius:var(--r-l);corner-shape:var(--corner);position:relative;isolation:isolate}
+.c-say-wrong .scene>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:0 50%}
+.c-say-wrong .sheet{max-width:40rem;margin:0 auto;border-radius:var(--r-l);corner-shape:var(--corner);--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:56rem){.c-say-wrong .sheet{margin-right:0;width:36rem}}
+.c-say-wrong .letter{padding:clamp(18px,5cqi,44px) clamp(18px,5cqi,44px) 20px}
+.c-say-wrong h2{margin:0 0 4px;font:var(--display-weight) clamp(1.8rem,6cqi,2.6rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-say-wrong .to{margin:0 0 18px;color:color-mix(in oklab,var(--ink) 92%,transparent);font-weight:500}
+.c-say-wrong textarea{display:block;box-sizing:border-box;width:100%;min-height:9rem;padding:14px 18px;border:0;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:500 max(16px,1em)/1.55 var(--font-body);resize:vertical}
+.c-say-wrong button{min-height:48px;padding:0 1.4em;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);font:600 .9375rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring),box-shadow .18s}.c-say-wrong button:active{scale:.96;box-shadow:var(--soft-down)}
+.c-say-wrong .send{margin-top:16px;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-say-wrong :is(button,textarea):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-say-wrong .alert{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 16px;margin:0 12px 12px;padding:18px;border-radius:var(--r-m);corner-shape:var(--corner);background:color-mix(in oklab,var(--wrong) 9%,var(--plate));box-shadow:inset 0 0 0 .5px color-mix(in oklab,var(--wrong) 30%,#0000);animation:c-say-wrong-in .3s var(--ease-out)}
+@keyframes c-say-wrong-in{from{opacity:0;translate:0 14px}}
+.c-say-wrong .ring{position:relative;display:grid;place-items:center;width:52px;height:52px;font:600 1.1rem var(--font-display);font-variant-numeric:tabular-nums}
+.c-say-wrong .ring svg{position:absolute;inset:0;rotate:-90deg;fill:none;stroke-width:4;stroke:var(--wrong);stroke-linecap:round}.c-say-wrong .ring circle:first-child{opacity:.18}.c-say-wrong .ring circle+circle{stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--v,0));transition:stroke-dashoffset 1s linear}
+.c-say-wrong h3{margin:0;font:700 1.0625rem/1.35 var(--font-body);align-self:center}.c-say-wrong .alert p{grid-column:2;margin:0;font-weight:500}
+.c-say-wrong .alert .do{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.c-say-wrong .ok{background:color-mix(in oklab,var(--good) 11%,var(--plate));box-shadow:inset 0 0 0 .5px color-mix(in oklab,var(--good) 34%,#0000)}.c-say-wrong .ok .ring{border-radius:50%;background:var(--good);color:var(--surface)}
+@container (min-width:36rem){.c-say-wrong .alert .do{grid-column:2}}
+.c-say-wrong [hidden],.c-say-wrong .alert .do[hidden]{display:none}
+@media (forced-colors:active){.c-say-wrong :is(button,.alert,textarea){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-say-wrong .alert{animation:none}.c-say-wrong :is(button,circle){transition:none}}
+.c-say-wrong button{font-size:1rem}.c-say-wrong h2{letter-spacing:-.045em}.c-say-wrong textarea{font-size:1.0625rem}
+@container (min-width:46rem){.c-say-wrong .scene{min-height:clamp(41rem,66.7cqi,74rem);box-sizing:border-box;display:grid;align-content:center}.c-say-wrong .sheet{width:min(100%,41rem);max-width:none;box-sizing:border-box;margin-right:0}.c-say-wrong h2{font-size:clamp(2.6rem,4.4cqi,3.6rem)}.c-say-wrong .to{font-size:1.125rem}.c-say-wrong textarea{font-size:1.1875rem}}
+</style>
+<section class="c-say-wrong" aria-label="A letter that did not send"><div class="scene"><img class="bg" src="pictures/green-3.webp" alt="A path across a field to a tree in the mist"><div class="sheet">
+  <div class="letter"><h2>The crossing on Mill Lane</h2><p class="to">To the parish council</p>
+    <textarea aria-label="Your letter">Since the hedge grew out, nobody can see round the bend from the school gate. Could it be cut before term starts?</textarea>
+    <button type="button" class="send" hidden>Send the letter</button></div>
+  <div class="alert"><span class="ring" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="10" pathLength="1"/></svg><b></b></span><h3></h3><p></p><div class="do"><button type="button" class="now">Try now</button><button type="button" class="halt">Stop trying</button></div></div>
+  <span role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
+</div></div></section>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-say-wrong')) {
+  const $ = (q) => r.querySelector(q), box = $('.alert'), h = $('h3'), p = $('.alert p'), ring = $('.ring'), num = ring.querySelector('b'), doing = $('.do'), send = $('.send'), text = $('textarea'), say = $('[role=status]'), KEY = 'say-wrong-letter';
+  let tries = 1, timer, until = 0, of = 8;
+  // Kept on this device as it is typed, so that "your letter is safe" is true.
+  try { text.value = localStorage.getItem(KEY) ?? text.value; } catch { /* private window */ }
+  text.addEventListener('input', () => { try { localStorage.setItem(KEY, text.value); } catch { /* private window */ } });
+  const halt = () => { clearInterval(timer); timer = 0; };
+  const tick = () => { if (!r.isConnected) return halt(); const left = Math.max(0, Math.ceil((until - Date.now()) / 1000)); num.textContent = left; ring.style.setProperty('--v', Math.max(0, left - 1) / of); p.textContent = `Your letter is safe on this device. Trying again in ${left} ${left === 1 ? 'second' : 'seconds'}.`; if (!left) attempt(); };
+  const wait = (s) => { halt(); of = s; until = Date.now() + s * 1000; box.className = 'alert'; box.hidden = false; send.hidden = true; doing.hidden = false; $('.halt').hidden = false; h.textContent = tries > 1 ? 'Still no answer from the council’s server' : 'The letter did not go: no answer from the council’s server'; ring.style.setProperty('--v', 1); tick(); say.textContent = `${h.textContent}. ${p.textContent}`; timer = setInterval(tick, 1000); };
+  const attempt = async () => {
+    halt(); num.textContent = '…'; p.textContent = 'Sending now.'; doing.hidden = true;
+    await new Promise((ok) => setTimeout(ok, 900)); // your request
+    tries++; if (tries < 3 || !navigator.onLine) return wait(Math.min(60, of * 2));
+    box.className = 'alert ok'; ring.style.setProperty('--v', 0); num.textContent = '✓'; h.textContent = 'Sent'; p.textContent = 'The council has your letter. You will get their answer by post.'; say.textContent = `${h.textContent}. ${p.textContent}`; try { localStorage.removeItem(KEY); } catch { /* none */ }
+  };
+  $('.now').onclick = () => { h.tabIndex = -1; h.focus({ preventScroll: true }); attempt(); };
+  $('.halt').onclick = () => { halt(); num.textContent = '!'; ring.style.setProperty('--v', 1); h.textContent = 'Not sent'; p.textContent = 'Your letter is safe on this device. Send it when you are ready.'; $('.halt').hidden = true; send.hidden = false; send.focus({ preventScroll: true }); doing.hidden = true; say.textContent = `${h.textContent}. ${p.textContent}`; };
+  send.onclick = () => { tries = 1; box.hidden = false; attempt(); };
+  wait(8);
+}
+</script>
