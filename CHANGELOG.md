@@ -8,6 +8,8 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/on-purpos
 
 **The repository has the project’s name.** It is [MrChartist/on-purpose](https://github.com/MrChartist/on-purpose) now. Links and commands with the old name still lead here.
 
+**The checks read every way of writing a colour.** `color-mix()`, `color(srgb …)`, `color(display-p3 …)`, `lab()` and `lch()` stopped the checkup on one page; now they are read as the browser reads them.
+
 **Ready for the public MCP list.** The entry now names the hosted connector as well as the install for Claude Desktop, and one button in Actions hands it in ([docs/CONNECTOR.md](docs/CONNECTOR.md#in-the-mcp-registry)).
 
 **Buyers and sellers in their own two colours.** Say trader, stocks or crypto, and the kit deals `--up` and `--down`: one strong pair for order keys, order book, candles and results, checked for contrast and for people who do not see red and green, turned round for China, Japan, Korea and Taiwan. Nothing else on such a page may wear them. `look` says when the two sides cannot be told apart, or when a change is said by colour only. A trading screen is now a kind of page of its own, the 21st. A crypto dashboard made with it came first with all three blind judges, on our sixth try ([docs/COMPARE.md](docs/COMPARE.md)).

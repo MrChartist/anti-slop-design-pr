@@ -74,6 +74,26 @@ const NAMED = {
 const num = (s, scale = 1) => (s.endsWith('%') ? (parseFloat(s) / 100) * scale : parseFloat(s));
 
 /** Parse one CSS colour. Returns { rgb:[0..1], a } or null. */
+const curve = (v) => { const x = Math.abs(v); return clamp(Math.sign(v) * (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055)); };
+const flat = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const times = (M, v) => M.map((r) => r.reduce((s, x, i) => s + x * v[i], 0));
+
+// What a browser answers for color-mix() and for wide-gamut colours: color(srgb …), color(display-p3 …), lab(…).
+function mixed(space, rest) {
+  const p = rest.replace(/\//g, ' ').split(/\s+/).filter(Boolean).map((x) => (x === 'none' ? 0 : num(x)));
+  if (p.length < 3 || p.some(Number.isNaN)) return null;
+  const v = p.slice(0, 3), a = p[3] ?? 1;
+  if (space === 'srgb') return { rgb: v.map((x) => clamp(x)), a };
+  if (space === 'srgb-linear') return { rgb: v.map(curve), a };
+  return { rgb: times([[1.22494, -0.22494, 0], [-0.04206, 1.04206, 0], [-0.01964, -0.07864, 1.09827]], v.map(flat)).map(curve), a };
+}
+
+function labToRgb(L, A, B) {
+  const y = (L + 16) / 116, back = (t) => (t ** 3 > 216 / 24389 ? t ** 3 : (116 * t - 16) / (24389 / 27));
+  const xyz = [back(y + A / 500) * 0.96430, back(y), back(y - B / 200) * 0.82510];
+  return times([[3.13414, -1.61739, -0.49066], [-0.97880, 1.91625, 0.03344], [0.07196, -0.22898, 1.40539]], xyz).map(curve);
+}
+
 export function parse(input) {
   if (!input) return null;
   const s = String(input).trim().toLowerCase();
@@ -88,7 +108,9 @@ export function parse(input) {
       a: x.length === 8 ? parseInt(x.slice(6), 16) / 255 : 1,
     };
   }
-  m = /^(rgba?|hsla?|oklch|oklab)\(([^)]+)\)$/.exec(s);
+  m = /^color\((srgb|srgb-linear|display-p3) ([^)]+)\)$/.exec(s);
+  if (m) return mixed(m[1], m[2]);
+  m = /^(rgba?|hsla?|oklch|oklab|lch|lab)\(([^)]+)\)$/.exec(s);
   if (!m) return null;
   const parts = m[2].replace(/\//g, ' ').split(/[\s,]+/).filter(Boolean);
   if (parts.length < 3 || parts.slice(0, 3).some((p) => p !== 'none' && Number.isNaN(parseFloat(p)))) return null;
@@ -104,6 +126,10 @@ export function parse(input) {
       return l - sat * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1));
     };
     return { rgb: [f(0), f(8), f(4)], a };
+  }
+  if (m[1] === 'lab' || m[1] === 'lch') {
+    const c = num(p[1], m[1] === 'lab' ? 125 : 150), h = (parseFloat(p[2]) * Math.PI) / 180;
+    return { rgb: labToRgb(parseFloat(p[0]), ...(m[1] === 'lab' ? [c, num(p[2], 125)] : [c * Math.cos(h), c * Math.sin(h)])), a };
   }
   if (m[1] === 'oklch') return { rgb: oklchToRgb({ l: num(p[0]), c: num(p[1], 0.4), h: parseFloat(p[2]) }), a };
   const A = num(p[1], 0.4);

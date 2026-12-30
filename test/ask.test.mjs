@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -73,4 +73,13 @@ test('links at the top that a phone loses are named, and a menu button answers f
 test('a send button beside its form, two labels for one choice and a small or a large dog are no faults', { skip: !browser && 'no browser here' }, async () => {
   const { checkup } = await import('../skills/anti-slop-design-pro/scripts/lib/checkup.mjs'), r = await checkup(fileURLToPath(new URL('./fixtures/beside.html', import.meta.url)), { out: mkdtempSync(join(tmpdir(), 'antislop-beside-')) });
   assert.deepEqual(r.pages[0].wrong.filter((w) => w.level < 3).map((w) => `${w.part}: ${w.what}`), []);
+});
+
+test('colours a browser writes the new way are read, and a page that mixes them does not stop the checkup', { skip: !browser && 'no browser here' }, async () => {
+  const { parse } = await import('../skills/anti-slop-design-pro/scripts/lib/color.mjs'), eight = (c) => parse(c).rgb.map((v) => Math.round(v * 255));
+  for (const [c, want] of [['color(srgb 0.1 0.2 0.9 / 0.5)', [26, 51, 230]], ['color(srgb-linear 0.1 0.2 0.9)', [89, 124, 243]], ['color(display-p3 0.4 0.6 0.5)', [85, 155, 126]], ['lab(50% 20 30)', [161, 105, 69]], ['lch(50% 30 200)', [29, 132, 135]]]) assert.deepEqual(eight(c), want, c);
+  assert.equal(parse('color(srgb 0.1 0.2)'), null); assert.equal(parse('color(xyz 0.1 0.2 0.3)'), null);
+  const { checkup } = await import('../skills/anti-slop-design-pro/scripts/lib/checkup.mjs'), out = mkdtempSync(join(tmpdir(), 'antislop-mix-')), page = join(out, 'index.html');
+  writeFileSync(page, '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Mill</title><style>main{background:color-mix(in srgb, #7a1fd1 90%, white);color:#fff;padding:60px;min-height:600px}</style><main><h1>Flour from the mill</h1><p>Open on Saturday.</p></main></html>');
+  const r = await checkup(page, { out, brief: tidy({ what: 'Mill', hate: 'purple' }).brief }); assert.deepEqual(r.asked, [['none of the colours they dislike (purple)', false]]);
 });

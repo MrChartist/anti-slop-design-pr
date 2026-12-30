@@ -63,6 +63,19 @@ function contrast(a, b) {
   const y = luminance(typeof b === "string" ? parse2(b).rgb : b);
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
+function mixed(space, rest) {
+  const p = rest.replace(/\//g, " ").split(/\s+/).filter(Boolean).map((x) => x === "none" ? 0 : num(x));
+  if (p.length < 3 || p.some(Number.isNaN)) return null;
+  const v = p.slice(0, 3), a = p[3] ?? 1;
+  if (space === "srgb") return { rgb: v.map((x) => clamp(x)), a };
+  if (space === "srgb-linear") return { rgb: v.map(curve), a };
+  return { rgb: times([[1.22494, -0.22494, 0], [-0.04206, 1.04206, 0], [-0.01964, -0.07864, 1.09827]], v.map(flat)).map(curve), a };
+}
+function labToRgb(L, A, B3) {
+  const y = (L + 16) / 116, back = (t2) => t2 ** 3 > 216 / 24389 ? t2 ** 3 : (116 * t2 - 16) / (24389 / 27);
+  const xyz = [back(y + A / 500) * 0.9643, back(y), back(y - B3 / 200) * 0.8251];
+  return times([[3.13414, -1.61739, -0.49066], [-0.9788, 1.91625, 0.03344], [0.07196, -0.22898, 1.40539]], xyz).map(curve);
+}
 function parse2(input) {
   if (!input) return null;
   const s = String(input).trim().toLowerCase();
@@ -77,7 +90,9 @@ function parse2(input) {
       a: x.length === 8 ? parseInt(x.slice(6), 16) / 255 : 1
     };
   }
-  m = /^(rgba?|hsla?|oklch|oklab)\(([^)]+)\)$/.exec(s);
+  m = /^color\((srgb|srgb-linear|display-p3) ([^)]+)\)$/.exec(s);
+  if (m) return mixed(m[1], m[2]);
+  m = /^(rgba?|hsla?|oklch|oklab|lch|lab)\(([^)]+)\)$/.exec(s);
   if (!m) return null;
   const parts3 = m[2].replace(/\//g, " ").split(/[\s,]+/).filter(Boolean);
   if (parts3.length < 3 || parts3.slice(0, 3).some((p2) => p2 !== "none" && Number.isNaN(parseFloat(p2)))) return null;
@@ -93,6 +108,10 @@ function parse2(input) {
       return l - sat * Math.min(l, 1 - l) * Math.max(-1, Math.min(k2 - 3, 9 - k2, 1));
     };
     return { rgb: [f3(0), f3(8), f3(4)], a };
+  }
+  if (m[1] === "lab" || m[1] === "lch") {
+    const c = num(p[1], m[1] === "lab" ? 125 : 150), h = parseFloat(p[2]) * Math.PI / 180;
+    return { rgb: labToRgb(parseFloat(p[0]), ...m[1] === "lab" ? [c, num(p[2], 125)] : [c * Math.cos(h), c * Math.sin(h)]), a };
   }
   if (m[1] === "oklch") return { rgb: oklchToRgb({ l: num(p[0]), c: num(p[1], 0.4), h: parseFloat(p[2]) }), a };
   const A = num(p[1], 0.4);
@@ -142,7 +161,7 @@ function hueName(h) {
   ];
   return t2.find(([max]) => h < max)[1];
 }
-var clamp, toLin, toGam, inGamut, toHex, hex, NAMED, num, lch, hueDist;
+var clamp, toLin, toGam, inGamut, toHex, hex, NAMED, num, curve, flat, times, lch, hueDist;
 var init_color = __esm({
   "skills/anti-slop-design-pro/scripts/lib/color.mjs"() {
     clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -177,6 +196,12 @@ var init_color = __esm({
       silver: "#c0c0c0"
     };
     num = (s, scale = 1) => s.endsWith("%") ? parseFloat(s) / 100 * scale : parseFloat(s);
+    curve = (v) => {
+      const x = Math.abs(v);
+      return clamp(Math.sign(v) * (x <= 31308e-7 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055));
+    };
+    flat = (v) => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    times = (M2, v) => M2.map((r) => r.reduce((s, x, i) => s + x * v[i], 0));
     lch = (css) => {
       const p = parse2(css);
       return p && rgbToOklch(p.rgb);
@@ -1540,11 +1565,11 @@ function parseDesign(text2) {
     const m = typeof v === "string" && /^\{([^}]+)\}$/.exec(v);
     return m && n < 9 ? real(get2(m[1]), n + 1) : v;
   };
-  const flat = (o, p = "") => Object.entries(o || {}).flatMap(([k2, v]) => {
+  const flat2 = (o, p = "") => Object.entries(o || {}).flatMap(([k2, v]) => {
     const r = real(v);
-    return r && typeof r === "object" ? flat(r, `${p}${k2}.`) : [[`${p}${k2}`, r]];
+    return r && typeof r === "object" ? flat2(r, `${p}${k2}.`) : [[`${p}${k2}`, r]];
   });
-  return { tokens: t2, sections, odd: odd2, real, colours: flat(t2.colors).filter(([, v]) => {
+  return { tokens: t2, sections, odd: odd2, real, colours: flat2(t2.colors).filter(([, v]) => {
     try {
       return typeof v === "string" && parse2(v);
     } catch {
@@ -1585,7 +1610,7 @@ function fromDesign(text2, from = "DESIGN.md") {
     const p = String(f3?.fam || "system-ui").split(",").map((x) => x.trim().replace(/^["']|["']$/g, ""));
     return { family: p[0], fallback: p.slice(1).join(", ") || "sans-serif" };
   }, big = head?.size || 40, b = body?.size || 16, lh = head?.lh ? /[a-z]/.test(head.lh) ? px(head.lh) / big : +head.lh : 1.1;
-  const flat = (o) => Object.entries(o || {}).filter(([, v]) => typeof real(v) !== "object").map(([k2, v]) => [k2, px(real(v), 0)]), r = flat(t2.rounded), at6 = (l, ...n) => {
+  const flat2 = (o) => Object.entries(o || {}).filter(([, v]) => typeof real(v) !== "object").map(([k2, v]) => [k2, px(real(v), 0)]), r = flat2(t2.rounded), at6 = (l, ...n) => {
     for (const x of n) {
       const h = l.find(([k2]) => x.test(k2));
       if (h) return h[1];
@@ -2760,18 +2785,18 @@ function measure() {
     const clip = s.webkitBackgroundClip === "text" || s.backgroundClip === "text";
     const c = rgba(s.webkitTextFillColor || s.color);
     const ink2 = clip ? null : inkBox(e), twin2 = ink2 && !e.closest('[aria-hidden="true"]') && twins.find((k2) => k2.t === t2 && k2.e !== e && (k2.b ??= inkBox(k2.e)) && Math.abs(k2.b[0] - ink2[0]) < 3 && Math.abs(k2.b[1] - ink2[1]) < 3 && Math.abs(k2.b[2] - ink2[2]) < 4);
-    let flat = null;
+    let flat2 = null;
     for (let n = e, solid = null; n && cs.has(n); n = n.parentElement) {
       const z = cs.get(n), g = rgba(z.backgroundColor);
       if (z.backgroundImage !== "none") break;
       if (!solid && g[3] > 0.99) solid = g.slice(0, 3);
       if (z.position === "fixed") {
-        flat = solid;
+        flat2 = solid;
         break;
       }
     }
     texts.push({
-      flat,
+      flat: flat2,
       at: window.__inked.push(e) - 1,
       t: t2.slice(0, 200),
       n: name2(e),
@@ -4184,7 +4209,7 @@ async function adopt(target, { name: name2, timeout = 3e4 } = {}) {
     const one = roles(a), two = roles(b), l1 = lch(one.tokens.ground).l, own3 = Math.abs(l1 - lch(two.tokens.ground).l) > 0.4;
     const head = a.heads[0] ? a.heads.filter((h) => h.size > a.heads[0].size * 0.6).sort((x, y) => y.n * y.size - x.n * x.size)[0] : { size: 32, fam: a.faces[0][0], w: 700, tr: 0, lh: 1.15 };
     const body = near4(a.sizes, (n) => n >= 13 && n <= 20) || 16, rem2 = (n) => `${+(n / 16).toFixed(4)}rem`, big = Math.min(112, head.size), c1 = near4(a.r1, () => true) ?? 4, c2 = near4(a.r2, (n) => n > 0) ?? 0;
-    const small = near4(a.dur, (n) => n <= 260) || 160, panel = near4(a.dur, (n) => n > small && n <= 600) || Math.round(small * 1.6), curve = a.ease.map(([k2]) => k2).find((k2) => /cubic|linear\(/.test(k2)) || (/ease-in-out/.test(a.ease[0]?.[0]) ? "cubic-bezier(0.42, 0, 0.58, 1)" : "cubic-bezier(0.25, 0.1, 0.25, 1)");
+    const small = near4(a.dur, (n) => n <= 260) || 160, panel = near4(a.dur, (n) => n > small && n <= 600) || Math.round(small * 1.6), curve2 = a.ease.map(([k2]) => k2).find((k2) => /cubic|linear\(/.test(k2)) || (/ease-in-out/.test(a.ease[0]?.[0]) ? "cubic-bezier(0.42, 0, 0.58, 1)" : "cubic-bezier(0.25, 0.1, 0.25, 1)");
     const paint2 = (c) => {
       const v = lch(c);
       return `${v.c < 0.03 ? v.l > 0.92 ? "white" : v.l < 0.25 ? "black" : "grey" : hueName(v.h)} (${c})`;
@@ -4202,7 +4227,7 @@ async function adopt(target, { name: name2, timeout = 3e4 } = {}) {
       set: { weight: head.w, tracking: `${+head.tr.toFixed(3)}em`, leading: +Math.max(0.95, Math.min(1.3, head.lh)).toFixed(2) },
       text: [rem2(Math.max(12, body - 3)), rem2(body), rem2(Math.round(body * 1.35)), `clamp(${rem2(Math.min(big, 28))}, ${(big * 0.6 / 14.4).toFixed(1)}vw, ${rem2(big * 0.6 > 24 ? big * 0.6 : 24)})`, `clamp(${rem2(Math.min(big, 40))}, ${(big / 14.4).toFixed(1)}vw, ${rem2(big)})`],
       shape: { id: "as measured", r1: `${c1}px`, r2: `${c2}px`, border: a.lines.length > 2 ? "1px" : "0", base: gap2 % 5 === 0 && gap2 % 4 ? 5 : 4 },
-      motion: { press: Math.min(130, small), small, panel, out: curve, move: "cubic-bezier(0.4, 0, 0.2, 1)", spring: [450, 1] },
+      motion: { press: Math.min(130, small), small, panel, out: curve2, move: "cubic-bezier(0.4, 0, 0.2, 1)", spring: [450, 1] },
       known: `${head.fam} at ${Math.round(head.size)}px and weight ${head.w}, on ${paint2(one.tokens.ground)}, with ${paint2(one.tokens.accent)} for what can be pressed. Those are only its numbers: look at the picture and add what you would know it by with the logo covered`,
       lazy: "the same colours on a page that could belong to anyone",
       better: ["Keep their colour roles and corners. Take the idea and the layout from your own subject.", "Ask what their page does badly, and do that well."],
@@ -29472,7 +29497,7 @@ function script(part, src, { prefixes, rootClass, wrapped, names: names2 }) {
     v = v.replaceAll("", `\${${id}}`);
     if (v !== from) swap(i, v);
   });
-  let flat = false;
+  let flat2 = false;
   if (loop && !rest && loop.first) {
     const b = loop.body, end = p[b].v === "{" || p[b].v === "(" ? over(b) : -1, after = end < 0 ? "" : src.slice(p[end].at + 1).trim();
     const start4 = p.findIndex((x) => x.at === loop.from);
@@ -29491,7 +29516,7 @@ function script(part, src, { prefixes, rootClass, wrapped, names: names2 }) {
       })());
       const clash = [...B3].some((n) => A.has(n) || used.has(n)) || A.has(loop.s) || B3.has(loop.s) || [...B3, ...A].some((n) => FROM_SCOPE.includes(n) || n === loop.n);
       if (!jumps && !clash) {
-        flat = true;
+        flat2 = true;
         rootName = loop.s;
         const keep2 = edits.filter(([a]) => a < loop.from || a > p[loop.close].at);
         edits.length = 0;
@@ -29528,7 +29553,7 @@ function script(part, src, { prefixes, rootClass, wrapped, names: names2 }) {
     says2.push(`const ${t2} = document.title; ${signal}.addEventListener('abort', () => { document.title = ${t2}; });`);
   }
   const take2 = [...usesSignal ? [signal === "signal" ? "signal" : `signal: ${signal}`] : [], ...FROM_SCOPE.filter((n) => took.has(n)), stop === "stop" ? "stop" : `stop: ${stop}`];
-  return { root: rootName, id: usesId ? id : null, flat, body: [`const { ${take2.join(", ")} } = scope(${rootName});`, ...says2, "", out, "", `return ${stop};`].join("\n") };
+  return { root: rootName, id: usesId ? id : null, flat: flat2, body: [`const { ${take2.join(", ")} } = scope(${rootName});`, ...says2, "", out, "", `return ${stop};`].join("\n") };
 }
 var indent = (code, n) => lines2(n) + readJs(code).map((x) => x.t === "sp" || x.t === "com" ? x.v.replace(/\n[ \t]*(?=\n)/g, "\n").replace(/\n(?!\n)/g, `
 ${lines2(n)}`) : x.v).join("");
@@ -29606,7 +29631,7 @@ function jsx(kids, { react, n, root, strict }) {
       if (react) {
         k2 = JSX[k0.toLowerCase()] && !(el.svg && k0 === "in") ? JSX[k0.toLowerCase()] : /^(?:aria|data)-/.test(k0) ? k0 : el.svg ? k0.replace(/[-:]([a-z])/g, (_, c) => c.toUpperCase()) : k0;
         if (k2 === "style") {
-          const flat = typeof v === "string" ? v : tplText(v), l = styleList(flat), obj = `{ ${[...new Map(l)].map(([a, b]) => `${cssCamel(a)}: ${/\$\{id\}/.test(b) && typeof v !== "string" ? `\`${b}\`` : lit(b)}`).join(", ")} }`;
+          const flat2 = typeof v === "string" ? v : tplText(v), l = styleList(flat2), obj = `{ ${[...new Map(l)].map(([a, b]) => `${cssCamel(a)}: ${/\$\{id\}/.test(b) && typeof v !== "string" ? `\`${b}\`` : lit(b)}`).join(", ")} }`;
           if (el === root) {
             root.style = obj;
             continue;
@@ -29645,8 +29670,8 @@ function jsx(kids, { react, n, root, strict }) {
         }
       } else if (el === root && k2 === "class") continue;
       else if (el === root && k2 === "style") {
-        const flat = typeof v === "string" ? v : tplText(v);
-        root.style = [...new Map(styleList(flat))].map(([a, b]) => `'${a}': ${typeof v !== "string" && b.includes("${id}") ? `\`${b}\`` : lit(b)}`).join(", ");
+        const flat2 = typeof v === "string" ? v : tplText(v);
+        root.style = [...new Map(styleList(flat2))].map(([a, b]) => `'${a}': ${typeof v !== "string" && b.includes("${id}") ? `\`${b}\`` : lit(b)}`).join(", ");
         continue;
       } else if (v === true && (k2.startsWith("data-") || k2 === "download" || k2 === "popover")) {
         out.push(k2 === "popover" ? 'popover="auto"' : `${k2}=""`);
@@ -31635,9 +31660,9 @@ function whereIs(a, cwd = process.cwd()) {
     } catch {
       return null;
     }
-    const flat = t2.replace(/\s+/g, " ");
+    const flat2 = t2.replace(/\s+/g, " ");
     let s = 0;
-    if (words3.length > 5 && flat.includes(words3)) s += 5;
+    if (words3.length > 5 && flat2.includes(words3)) s += 5;
     const hit = marks2.filter((c) => t2.includes(c));
     s += hit.length;
     if (!s) return null;
@@ -32492,14 +32517,14 @@ function lie(phone) {
     return !(r && [...r.querySelectorAll('[tabindex="0"]')].some((o) => o !== e && o.tagName === e.tagName && o.className === e.className)) && !/^(?:clear|show|hide|increase|decrease|[+−–-])/i.test(T3.name(e)) && !(T3.name(e) && T3.controls(T3.main()).some((o) => o !== e && o.tabIndex >= 0 && o.matches("a[href]") && e.matches("a[href]") && o.href === e.href));
   });
   if (like.length && !phone) tell(1, like[0], "button", `Tab never comes to it${like.length > 1 ? `, nor to ${like.length - 1} more like it` : ""}: with a keyboard it cannot be pressed`, 'Take tabindex="-1" away.');
-  const colour = (e) => css(e).backgroundColor, flat = (c) => /, 0\)$/.test(c);
+  const colour = (e) => css(e).backgroundColor, flat2 = (c) => /, 0\)$/.test(c);
   if (!phone) for (const box2 of T3.main().querySelectorAll("div,figure,p,ul,svg")) {
-    const k2 = [...box2.children].filter((e) => T3.seen(e) && !T3.clean(e.textContent) && !flat(colour(e)) && e.getBoundingClientRect().height < 80), B3 = box2.getBoundingClientRect();
+    const k2 = [...box2.children].filter((e) => T3.seen(e) && !T3.clean(e.textContent) && !flat2(colour(e)) && e.getBoundingClientRect().height < 80), B3 = box2.getBoundingClientRect();
     if (k2.length < 2 || k2.length > 6 || k2.length !== [...box2.children].filter(T3.seen).length || B3.width < 160) continue;
     const w2 = k2.map((e) => e.getBoundingClientRect());
     if (Math.abs(w2.reduce((n2, b) => n2 + b.width, 0) - B3.width) > 6 * k2.length || w2.some((b) => Math.abs(b.top - w2[0].top) > 2)) continue;
     let r = box2.parentElement;
-    const keys = () => [...r.querySelectorAll("li,dt,span,p,div,td")].filter((e) => !box2.contains(e) && !e.contains(box2) && T3.seen(e) && /\d/.test(e.innerText || "") && T3.clean(e.innerText).length < 70).map((e) => [e, [colour(e), ...["::before", "::after"].map((q2) => css(e, q2).backgroundColor), ...[...e.querySelectorAll("*")].map(colour), css(e).borderLeftColor].filter((c) => c && !flat(c))]), find2 = () => k2.map((e) => keys().filter(([, c]) => c.includes(colour(e))).sort((a, b) => T3.clean(a[0].innerText).length - T3.clean(b[0].innerText).length)[0]);
+    const keys = () => [...r.querySelectorAll("li,dt,span,p,div,td")].filter((e) => !box2.contains(e) && !e.contains(box2) && T3.seen(e) && /\d/.test(e.innerText || "") && T3.clean(e.innerText).length < 70).map((e) => [e, [colour(e), ...["::before", "::after"].map((q2) => css(e, q2).backgroundColor), ...[...e.querySelectorAll("*")].map(colour), css(e).borderLeftColor].filter((c) => c && !flat2(c))]), find2 = () => k2.map((e) => keys().filter(([, c]) => c.includes(colour(e))).sort((a, b) => T3.clean(a[0].innerText).length - T3.clean(b[0].innerText).length)[0]);
     let got = find2();
     if (got.some((g) => !g) && r.parentElement) {
       r = r.parentElement;
@@ -35723,7 +35748,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
         } catch {
           return null;
         }
-      }).filter((x) => x && x[2].c > 0.06 && no.some((h) => hueDist(h, x[2].h) < 22));
+      }).filter((x) => x?.[2] && x[2].c > 0.06 && no.some((h) => hueDist(h, x[2].h) < 22));
       if (area.length) {
         add(1, `a colour they never want to see is on ${s.name}: ${area.sort((a, b) => b[1] - a[1])[0][0]}`, "Change it.");
       }
