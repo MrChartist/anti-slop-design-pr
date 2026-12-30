@@ -171,7 +171,7 @@ Hand over briefly: the choice and why, the checkup, what is open.
 - `references/frameworks.md` the parts and tokens in React, Vue, Svelte and nine more
 - `references/apple.md` iOS, macOS, SwiftUI (`lint` reads `.swift`); 106 native parts: `ios/Apps/Parts` in the repository
 - `references/houses.md` nine company systems
-- `references/critique.md` judging a page that already passes
+- `references/critique.md` judging a finished page
 - `references/conflicts.md` where good sources disagree
 - `references/tells.md` every rule, why, fix, and when it is fine
 - `references/hand.md` all voices, grounds, layouts, moves
