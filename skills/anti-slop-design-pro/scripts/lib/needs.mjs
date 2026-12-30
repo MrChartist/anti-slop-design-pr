@@ -123,7 +123,7 @@ export function lost(needs, paths) {
     if (/^- Section: /.test(l)) continue;
     const m = /^- (.+?)(?: <([^>\s]+)>)?(\s+dropped:.*)?$/.exec(l); if (!m || seen.has(key(m[1]))) continue; seen.add(key(m[1])); n++; if (m[3]) continue;
     const path = (m[2] || '').replace(/^https?:\/\/(?:www\.)?/, '').replace(/[/#?]+$/, '');
-    if (words.includes(` ${key(m[1])} `) || (path.includes('/') && (links.includes(path) || tail(path)))) continue; out.push({ name: m[1], to: m[2] || '' });
+    if (words.includes(` ${key(m[1])} `) || (path.includes('/') ? links.includes(path) || tail(path) : path.includes('.') && !/^[#?]/.test(m[2]) && new RegExp(`//(?:www\\.)?${path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/?['"\`#?]`, 'i').test(links))) continue; out.push({ name: m[1], to: m[2] || '' });
   }
   return { of: n, lost: out, who: whoLost(needs, paths, words) };
 }
@@ -146,6 +146,6 @@ function whoText(w = {}) {
 export function lostText({ of, lost: l, who }) { return whoText(who) + waysText({ of, lost: l }); }
 function waysText({ of, lost: l }) {
   if (!of) return `${NEEDS} lists nothing yet. antislop needs <address of today's site>`;
-  return l.length ? `${l.length} of the ${of} things on today's site are not on the new pages, by name or by address:\n${l.map((w) => `  - ${w.name}${w.to ? `  ${w.to}` : ''}`).join('\n')}\n\nFor each: give it a place, or a plainer name with the old one beside it, or write “dropped: why” behind its line in ${NEEDS}. Then the ten tasks: do each on the new page and write the presses into the table.` : `All ${of} things on today's site have a place on the new pages. Now the ten tasks: do each and write the presses into the table in ${NEEDS}.`;
+  return l.length ? `${l.length} of the ${of} things on today's site are not on the new pages, by name or by address:\n${l.map((w) => `  - ${w.name}${w.to ? `  ${w.to}` : ''}`).join('\n')}\n\nFor each: give it a place, or a plainer name with the old one beside it, or write “dropped: why” behind its line in ${NEEDS}. If a script writes your links, check the page as the browser draws it (save it once with its menus open). Then the ten tasks: do each on the new page and write the presses into the table.` : `All ${of} things on today's site have a place on the new pages. Now the ten tasks: do each and write the presses into the table in ${NEEDS}.`;
 }
 export function saveNeeds(text, cwd = process.cwd()) { const f = join(cwd, NEEDS); if (existsSync(f)) return false; mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, text); return true; }

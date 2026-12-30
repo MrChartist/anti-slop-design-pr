@@ -39,3 +39,8 @@ test('a redesign stays them: name, colours, sections and pictures are written do
   writeFileSync(page, '<style>a{color:#1550b0}</style><h1>Road Sewa</h1><h2>Vehicles</h2><h2>Reports and dashboards</h2><h2>News</h2><img src="a.webp"><img src="b.webp"><img src="c.webp">');
   const kept = lost(text.replace(/(- Section: Public media.*)/, '$1  now: News'), [dir]).who; assert.deepEqual(kept, { parts: [] });
 });
+
+test('a link to a whole site counts, whatever it is called on the new page; a longer name does not', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'host-')); writeFileSync(join(dir, 'index.html'), '<a href="https://mygov.example/">Take part</a><a href="https://notnic.example/">Other</a>');
+  assert.deepEqual(lost('- My Gov <https://www.mygov.example/>\n- National Informatics Centre <https://nic.example/>', [dir]).lost.map((l) => l.name), ['National Informatics Centre']);
+});
