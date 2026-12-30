@@ -687,7 +687,7 @@ var init_uses = __esm({
         sure: "guidance"
       })
     ];
-    SERVICE = /\b(govern\w*|gov|ministry|municipal\w*|council|public service|passports?|visas?|licen[cs]e(?:s| renewal)|driving licen[cs]e|vehicle registration|tax(?:es)? (?:office|portal|return)|benefits? (?:office|claim)|courts?|police|(?:net|online|retail|mobile)[- ]?banking|(?:a|the|my|our|national|savings|retail|high[- ]street) bank|bank(?:'s|’s)? (?:web ?site|home ?page|app)|insur(?:ance|er)|hospitals?|health (?:service|portal)|pharmacy chain|rail(?:way|ways|road)?s?|airlines?|airports?|public transport|road transport|bus company|electricity|power company|water (?:board|company)|utility|post office|postal|courier|parcel (?:service|tracking)|weather (?:service|office|site|web ?site)|national weather|amazon|flipkart|marketplace|department store|(?:shop|store|site) (?:that|which) sells everything|sells everything|classifieds?|craigslist)\b|\.gov\b/i;
+    SERVICE = /\b(govern\w*|gov|ministry|municipal\w*|council|public service|passports?|visas?|licen[cs]e(?:s| renewal)|driving licen[cs]e|vehicle registration|tax(?:es)? (?:office|portal|returns?|filing|department)|benefits? (?:office|claim)|courts?|police|(?:net|online|retail|mobile)[- ]?banking|(?:a|the|my|our|national|savings|retail|high[- ]street) bank|bank(?:'s|’s)? (?:web ?site|home ?page|app)|insur(?:ance|er)|hospitals?|health (?:service|portal)|pharmacy chain|rail(?:way|ways|road)?s?|airlines?|airports?|public transport|road transport|bus company|electricity|power company|water (?:board|company)|utility|post office|postal|courier|parcel (?:service|tracking)|weather (?:service|office|site|web ?site)|national weather|amazon|flipkart|marketplace|department store|(?:shop|store|site) (?:that|which) sells everything|sells everything|classifieds?|craigslist)\b|\.gov\b/i;
     isService = (text2) => SERVICE.test(text2) && !/\b(game|poster|exhibition|museum of|short film|art piece|tennis courts?|power bank|food bank)\b/i.test(text2);
     SERVICE_NOTE = `People depend on this one, so professional and easy is the idea (references/service.md, before anything else):
   - at least half of the first screen is something they can use: one large search, the six to eight things most people come for with the fact they ask next, what is already running, help
@@ -986,7 +986,7 @@ var init_manner = __esm({
     };
     OF = new Map(Object.entries(TRADES).flatMap(([m, l]) => l.split(" ").map((t2) => [t2, m])));
     KINDS = { market: "tool", dashboard: "tool", table: "tool", settings: "tool", agent: "tool", docs: "read", article: "read", portfolio: "stage", video: "stage", event: "stage", service: "service", product: "shop", listing: "shop", checkout: "shop", local: "warm", landing: "launch", mobile: "tool" };
-    SAID2 = [["classic", /\b(classic(?:al)?|traditional|old[- ]?(?:style|fashioned|er)|vintage|timeless|heritage|formal|royal|wedding|law ?firm|solicitors?|barristers?)\b/i], ["launch", /\b(futuristic|start-?up|next[- ]gen\w*|sci-?fi|cutting[- ]edge|a step ahead)\b/i], ["play", /\b(playful|for (?:kids|children|toddlers)|fun and|kindergarten|party game)\b/i], ["stage", /\b(cinematic|immersive|art piece|film festival|live (?:music|jazz)|concerts?|gigs?|night ?club|jazz)\b/i], ["trust", /\b(corporate|b2b|professional services)\b/i]];
+    SAID2 = [["tool", /\b(admin (?:panel|area|tool|dashboard)|back ?office|control panel|internal tool)\b/i], ["classic", /\b(classic(?:al)?|traditional|old[- ]?(?:style|fashioned|er)|vintage|timeless|heritage|formal|royal|wedding|law ?firm|solicitors?|barristers?)\b/i], ["launch", /\b(futuristic|start-?up|smart ?watch(?:es)?|wearables?|next[- ]gen\w*|sci-?fi|cutting[- ]edge|a step ahead)\b/i], ["play", /\b(playful|for (?:kids|children|toddlers)|fun and|kindergarten|party game|puzzle game|casual game)\b/i], ["stage", /\b(cinematic|immersive|art piece|film festival|games? studio|comedians?|stand-?up comedy|live (?:music|jazz)|concerts?|gigs?|night ?club|jazz)\b/i], ["trust", /\b((?:stock|share) market (?:course|learning|class)\w*|corporate|b2b|professional services|real[- ]estate|property developer|insurance broker)\b/i]];
     manner = (id) => {
       const m = MANNERS.find((x) => x.id === String(id).toLowerCase().trim());
       if (!m) throw new Error(`No manner called "${id}". There are: ${MANNERS.map((x) => x.id).join(", ")}.`);
@@ -30492,9 +30492,18 @@ function createServer({ local = false, project: project2 } = {}) {
     description: `For ${USES.map((u) => u.name.toLowerCase()).join(", ")}: the visitor\u2019s questions, what the first screen owes them, three good ways to do it, what goes wrong with evidence, states people forget, and whose work to study. Use before designing any of these.`,
     inputSchema: object({ kind: string2().max(200).optional().describe("An id such as booking, or a sentence about the page. Leave out for the list") }),
     annotations: readOnly
-  }, async ({ kind }) => text2(kind ? `${useText(use(kind))}
+  }, async ({ kind }) => {
+    if (!kind) return text2(usesList());
+    let notes2 = "";
+    try {
+      notes2 = `${useText(use(kind))}
 
-The manner for it: ${mannerText(mannerOf(kind))}` : usesList()));
+`;
+    } catch (e) {
+      notes2 = "There are no notes on this kind of page yet. Its manner is known:\n\n";
+    }
+    return text2(`${notes2}The manner for it: ${mannerText(mannerOf(kind))}`);
+  });
   server.registerTool("antislop_sites", {
     title: "Who to study in a trade",
     description: "The leading sites of 330 trades across the world, with India and other regions, from charting (TradingView), brokers (Groww, Robinhood), quick commerce (Instamart, Blinkit) and phones (Apple, Samsung) to hospitals, farms and city halls: what to look at in each, what everybody in the trade does, what only the best do. Use before researching or designing anything for a business, and to offer the person sites they might like.",
