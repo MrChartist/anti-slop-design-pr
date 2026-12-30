@@ -39,7 +39,8 @@ Whatever is opened is carried through every later step. So:
 - **Refine** ("polish", "fix the spacing"), or a vague wish (“make it pop”: `references/feedback.md`): `antislop keep <page>` before the first edit, `antislop kept <page> --asked "#pricing"` after. Change only what was asked, with the colours, type and components already there. What it lists as broken is put right; what nobody asked for is undone. Then step 6. No research, no plan.
 - **Add to a product**: the research, a neighbouring screen, the tokens, `references/product.md`. Skip step 3.
 - **One page for a small business, or a first try**: the short way. Ask, or assume and say so; open five real sites; the idea; `direct`; build; `look`; `details` once; `checkup`. No outline, no workers.
-- **New site or redesign**: every step.
+- **New site**: every step.
+- **Redesign**: first `antislop needs <address>`: all that today’s site offers. Use it; write down the ten things people come for and the presses each takes. That leads, the look follows. At the end `needs check <new pages>` names what got lost; do and count the ten again.
 
 A `DESIGN.md` in the project is law; `antislop design-md <their best page>` writes one, `match <new page>` lists what strayed. **A missing fact never stops the work:** build from what is there, leave room, end by asking. Invent nothing.
 
@@ -82,7 +83,7 @@ Never invent proof, customers, quotes or statistics; mark the gap.
 
 ## 3. The idea, yours first
 
-**A service people depend on** (government, bank, hospital, travel, weather, a shop with everything)? Professional and easy *is* the idea: `references/service.md` instead of the rest of this step. No joke object, no slider for a date, nothing today’s site can do gets lost.
+**A service people depend on** (government, bank, hospital, travel, weather, a shop with everything)? Professional and easy *is* the idea: `references/service.md` instead of the rest of this step. Services in sight, in a calm finish; no joke object.
 
 **First write down the picture any other maker would draw here. It is taken** (for a dog groomer: dogs in a row; four makers of five drew it, the fifth won). Then eight physical things out of the subject's world, from three families at least, and three directions made of them, one line each: what the picture is, what it is made of, what moves, what the letters come from. **In a manner that goes far, at least one is something paper could never do. Then deal, as a challenger:**
 
@@ -157,20 +158,20 @@ Hand over briefly: the choice and why, the checkup, what is open.
 - `references/idea.md` choosing an idea, using a reference
 - `references/look.md` what makes a page look unfinished
 - `references/checkup.md` what the checkup tries, and its report
-- `references/buttons.md` buttons: ten rules with evidence, eight materials
-- `references/heroes.md` first screens: fourteen ideas, and how to make your own
-- `references/craft.md` type, colour, space, pictures, other scripts
-- `references/motion.md` curves, durations, springs, and the lazy version of each move
-- `references/feedback.md` what “make it pop”, “cleaner”, “more premium” mean, and what to change
-- `references/uses.md` 21 kinds of page: what each owes its visitor, three good ways, what goes wrong
+- `references/buttons.md` ten rules, eight materials
+- `references/heroes.md` first screens: fourteen ideas
+- `references/craft.md` type, colour, space, pictures
+- `references/motion.md` curves, durations, springs
+- `references/feedback.md` what “make it pop”, “cleaner” mean
+- `references/uses.md` 21 kinds of page: what each owes its visitor
 - `references/ux.md` flows, errors, waiting, undo, choices, trust
-- `references/copy.md` headlines, buttons, proof, what gives generated copy away
+- `references/copy.md` headlines, buttons, proof
 - `references/product.md` apps, forms, tables, dashboards, AI and agent interfaces
 - `references/charts.md` which form for which question; buying and selling
 - `references/frameworks.md` the parts and tokens in React, Vue, Svelte and nine more
 - `references/apple.md` iOS, macOS, SwiftUI (`lint` reads `.swift`); 106 native parts: `ios/Apps/Parts` in the repository
 - `references/houses.md` nine company systems and their lazy copies
 - `references/critique.md` judging a page that already passes
-- `references/conflicts.md` where good sources disagree, and what each rule does when overdone
+- `references/conflicts.md` where good sources disagree
 - `references/tells.md` every rule, why, fix, and when it is fine
 - `references/hand.md` all voices, grounds, layouts, moves

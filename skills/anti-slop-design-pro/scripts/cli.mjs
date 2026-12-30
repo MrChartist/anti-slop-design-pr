@@ -17,6 +17,7 @@ import { directText, lintText, lookText, stressText } from './lib/text.mjs';
 import { match, matchText } from './lib/match.mjs';
 import { toDesign, designHere } from './lib/designmd.mjs';
 import { keep, kept, keepText, keptText } from './lib/keep.mjs';
+import { NEEDS, readSite, needsText, saveNeeds, lost, lostText } from './lib/needs.mjs';
 import { MANNERS, mannerOf, mannerText, mannersList } from './lib/manner.mjs';
 import { USES, use, useOf, useText, usesList, isService, SERVICE_NOTE } from './lib/uses.mjs';
 import { MAKES, make, makesList, makeText as buttonText } from './lib/makes.mjs';
@@ -52,6 +53,9 @@ antislop <command>
       save "kind: …; love: glass, soft; motion: small; …"     keep the answers; direct and checkup work from them
   research [kind]         who uses this, for what, and what good ones do: starts the file, or shows it.
                           Comes before direct, once per project
+  needs <address|file>    for a redesign: writes down everything today’s site offers, with room for who comes, the ten things they
+                          come for and the presses each takes. That leads; the look follows
+      check <new pages>   what today’s site offers and the new pages do not, by name or by address
   flow                    where you are on the way from the first wish to the finished site: ask, collect, decide, idea, outline,
                           parts, build, check, details, read, keep. What is still missing before the next step, who does it, and which question of
                           real people is answered in which section
@@ -254,6 +258,12 @@ const commands = {
     print(o.json ? { ...first, sites: inOrder(first, land), near: more.map((t) => t.id) } : `${tradeText(first, { land })}${more.length ? `\n\nClose to it: ${more.map((t) => `${t.name} (${t.id})`).join(', ')}` : ''}`);
   },
   manner() { const b = readBrief(), q = rest.join(' ') || subjectOf(b); const m = q && (MANNERS.find((x) => x.id === q) || mannerOf(q, rest.length ? {} : { said: b?.manner, trade: b?.trade, kind: b?.kind })); print(o.json ? m || MANNERS : m ? mannerText(m) : mannersList()); },
+  async needs() {
+    if (rest[0] === 'check') { const to = rest.slice(1); if (!to.length) throw new Error('Which new pages? antislop needs check index.html'); if (!existsSync(NEEDS)) throw new Error(`There is no ${NEEDS} yet. antislop needs <address of today's site>`); const r = lost(readFileSync(NEEDS, 'utf8'), to); print(o.json ? r : lostText(r)); if (r.lost.length || !r.of) process.exitCode = 1; return; }
+    if (!rest[0]) return print(existsSync(NEEDS) ? readFileSync(NEEDS, 'utf8') : `What does today's site offer, and who needs it? antislop needs https://their-site.example   (or a page saved from the browser)\nThen, when yours stands: antislop needs check index.html`);
+    const { html, base } = await readSite(rest[0]), r = needsText(html, base, subjectOf(readBrief()) || ''); if (o.json) return print(r.ways);
+    print(saveNeeds(r.text) ? `Written: ${NEEDS}, ${r.ways.length} things today's site offers. Read it, use the site yourself at both sizes, and fill in who comes, the ten things they come for with the presses each takes today, and what goes wrong. That page leads the design; the look comes after.${r.ways.length < 8 ? '\nThat is very little: the page is probably built by a script. Save it from your browser as one HTML file and give me that.' : ''}` : `${NEEDS} is there already and was left alone. Rename it to read the site again.`);
+  },
   use() { print(rest[0] ? (o.json ? use(rest.join(' ')) : useText(use(rest.join(' ')))) : o.json ? USES : usesList()); },
   hero() { const n = rest[0]; print(o.json ? (n && n !== 'new' ? hero(n) : HEROES) : !n ? heroesList() : n === 'new' ? makeText() : heroText(hero(n))); },
   buttons() { const n = rest[0]; print(n === 'sheet' ? sheet() : o.json ? (n ? make(n) : MAKES) : n ? buttonText(make(n)) : makesList()); },

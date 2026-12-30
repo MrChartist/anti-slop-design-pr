@@ -2,7 +2,15 @@
 
 Government, bank, insurance, hospital, railway, airline, power, post, weather, a shop that sells everything. People come with one thing to do, often worried, often on an old phone, and they come back. **Here professional and easy is the idea.** The rest of this kit helps with the finish, not with a surprise.
 
-We learnt it the hard way. From one prompt this kit drew India's road transport website as a scooter seen from behind, its number plate saying the fee. Original, tested, no fault found, and the person who had asked for it saw at once that it was not professional: half of the screen was the joke, the services sat in a corner, a date was a slider. The plain page of another maker, three boards of tasks, was easier to use.
+We learnt it the hard way, three times, on one page: India's road transport services. First a scooter seen from behind, its number plate saying the fee: original, and not professional. Then everything at once, tiles, chips, panels and a loud photograph: useful, and tiring. Then one line, one search and a great deal of air: beautiful, and every service hidden in a menu. The person who had asked for it said each time what was wrong, and at last what was right: **start from what this site is for and what people come to do there; take from the beautiful site only its finish.**
+
+## Before anything is drawn: their needs
+
+1. `antislop needs <address>` writes down every menu, link and heading of today's site into `.antislop/needs.md`. (No address: write the list from the wish, and from three sites of the same trade.)
+2. **Use the site yourself,** at both sizes, as somebody with one errand. Note what covers the page, what is said in office language, what is asked twice, where one errand is spread over two menus, what is out of date.
+3. **Write the ten things people come for,** most frequent first, and count the presses each takes there today.
+4. Now decide what stands on the first screen. The look comes after this file, never before it.
+5. When the page stands: do the ten yourself, with mouse, thumb and keyboard, and write the presses beside the old ones. Two at most, the first five in one. `antislop needs check <new pages>` names whatever got lost.
 
 ## The first screen
 
@@ -10,12 +18,13 @@ Everything here at rest, at both sizes, before anybody scrolls:
 
 - **Whose it is and what it is for,** in one line a stranger understands.
 - **One search, large,** that takes everyday words, both languages, spelling mistakes, and answers while they type with the task itself, not with pages.
-- **The six to eight things most people come for,** as whole targets: an icon, the name as people say it, and the one fact they ask next (the fee, the time, the last date). On a phone two columns or a list, thumb-high.
+- **The services themselves, by name, in clear groups:** the most used of each group, one press each, in the words of their papers with the everyday word beside it. “Check” (where is my application, what does this number say) apart from “apply”. On a phone a list, thumb-high.
+- **What every service needs, asked once:** the state, the city, the language. Kept, and never asked again.
 - **What is already running:** track an application, my order, my booking. Half of all visits are the second visit.
 - **What is wrong today,** if something is: one calm line with a time, not a red slab.
 - **Language, text size, help,** where every such site has them.
 
-**At least half of the first screen is something they can use.** A picture is welcome behind or beside it, never instead.
+**At least half of the first screen is something they can use, and it still looks calm.** Order does that, not hiding and not boxes: a well-set list under a clear heading reads quieter than eight tiles with icons, shadows and prices. One accent, one grid, two inks, air between groups. A picture is welcome behind or beside it, never instead. A Menu button alone, on a wide screen, is a cupboard: the groups stand there as words.
 
 ## Keep the map they know
 

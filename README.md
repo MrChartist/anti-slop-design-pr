@@ -440,6 +440,7 @@ Your assistant runs these by itself. By hand they work in any folder, and `on-pu
 |---|---|
 | `ask --out ask.html` | The questions as a page, with every look to click on |
 | `manner "a law firm"` | Which of ten manners, from classic to futuristic, suits this type of website, and why |
+| `needs https://their-site.example` | For a redesign: everything today’s site offers, so the page starts from what people need. `needs check index.html` names what got lost |
 | `sites "farm shop"` | Who to study in your trade |
 | `research` | Who uses this, for what, and what good ones do, each with its source |
 | `use booking` | What a kind of page owes its visitor, three good ways, what goes wrong. 21 kinds |
