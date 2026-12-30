@@ -4,7 +4,7 @@ Thank you for wanting to. You do not have to write code: telling us what broke, 
 
 ## Something is broken, or missing
 
-Open an [issue](https://github.com/MrChartist/anti-slop-design-pr/issues/new/choose) and take the form that fits. The best report is a picture, the page or part it happened on, and what you expected. A danger goes through [SECURITY.md](SECURITY.md), never into a public issue.
+Open an [issue](https://github.com/MrChartist/on-purpose/issues/new/choose) and take the form that fits. The best report is a picture, the page or part it happened on, and what you expected. A danger goes through [SECURITY.md](SECURITY.md), never into a public issue.
 
 ## You want to change something
 

@@ -1,7 +1,7 @@
 // The foot of every page: what this is, where to go, what else Mr. Chartist makes, who to follow.
 import { readFileSync } from 'node:fs';
 
-const REPO = 'https://github.com/MrChartist/anti-slop-design-pr', DOCS = `${REPO}/blob/main/`, HOME = 'https://mrchartist.com';
+const REPO = 'https://github.com/MrChartist/on-purpose', DOCS = `${REPO}/blob/main/`, HOME = 'https://mrchartist.com';
 const MAKER = readFileSync(new URL('../../docs/img/brand/mrchartist.svg', import.meta.url), 'utf8').match(/<g.*<\/g>/s)[0];
 const line = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 

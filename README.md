@@ -66,7 +66,7 @@ On Purpose is a free design kit for AI coding assistants. It works in Claude Cod
 **1.** With [Node.js](https://nodejs.org) 22 or newer on your Windows, Mac or Linux computer, get the command. It brings every part and picture along, so give it a moment, on Windows about two minutes:
 
 ```bash
-npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz
+npm install -g https://github.com/MrChartist/on-purpose/archive/kit.tar.gz
 ```
 
 **2.** In your project’s folder:
@@ -295,13 +295,13 @@ What each does better than we do, and what we changed because of it: [docs/COMPA
 | claude.ai in the browser | The connector |
 | No assistant at all | The command, or the parts straight from the guide |
 
-Without installing anything first, `npx github:MrChartist/anti-slop-design-pr#kit init` does the same as the three steps. On Windows npm sometimes trips over that form, so prefer the steps there.
+Without installing anything first, `npx github:MrChartist/on-purpose#kit init` does the same as the three steps. On Windows npm sometimes trips over that form, so prefer the steps there.
 
 <details>
 <summary><b>Claude Code plugin</b>: the skill, the MCP server and a check after each edit</summary>
 
 ```bash
-claude plugin marketplace add MrChartist/anti-slop-design-pr
+claude plugin marketplace add MrChartist/on-purpose
 ```
 
 ```bash
@@ -314,7 +314,7 @@ claude plugin install anti-slop-design-pro@anti-slop
 <summary><b>The skill alone</b>: Codex, Cursor, Gemini CLI, Copilot and others</summary>
 
 ```bash
-npx skills add MrChartist/anti-slop-design-pr
+npx skills add MrChartist/on-purpose
 ```
 
 </details>
@@ -323,10 +323,10 @@ npx skills add MrChartist/anti-slop-design-pr
 <summary><b>MCP server</b>: for any client</summary>
 
 ```json
-{ "mcpServers": { "anti-slop": { "command": "npx", "args": ["-y", "github:MrChartist/anti-slop-design-pr#kit", "mcp"] } } }
+{ "mcpServers": { "anti-slop": { "command": "npx", "args": ["-y", "github:MrChartist/on-purpose#kit", "mcp"] } } }
 ```
 
-[Add it to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522anti-slop%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522github%253AMrChartist%252Fanti-slop-design-pr%2523kit%2522%252C%2522mcp%2522%255D%257D) with one click. For Claude Desktop, each [release](https://github.com/MrChartist/anti-slop-design-pr/releases) carries `anti-slop-design-pro.mcpb`: download it and open it. What it can do: [the MCP server](#the-mcp-server).
+[Add it to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522anti-slop%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522github%253AMrChartist%252Fon-purpose%2523kit%2522%252C%2522mcp%2522%255D%257D) with one click. For Claude Desktop, each [release](https://github.com/MrChartist/on-purpose/releases) carries `anti-slop-design-pro.mcpb`: download it and open it. What it can do: [the MCP server](#the-mcp-server).
 
 </details>
 
@@ -345,7 +345,7 @@ In Claude Code:
 claude mcp add --transport http anti-slop https://onpurpose.mrchartist.com/mcp
 ```
 
-It reads no files and stores nothing: [docs/CONNECTOR.md](docs/CONNECTOR.md). To run one of your own, use [Hostinger or any host that runs Node.js](docs/HOSTING.md), [Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMrChartist%2Fanti-slop-design-pr) as it is, or the `Dockerfile` anywhere.
+It reads no files and stores nothing: [docs/CONNECTOR.md](docs/CONNECTOR.md). To run one of your own, use [Hostinger or any host that runs Node.js](docs/HOSTING.md), [Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMrChartist%2Fon-purpose) as it is, or the `Dockerfile` anywhere.
 
 </details>
 
@@ -385,12 +385,12 @@ Checked against each assistant’s own documentation on 28 December 2026, and th
 
 The guide shows all 929 parts on one wall. Say what you need, press one, and it runs, in any look and at any width.
 
-**Just look around.** It is at [onpurpose.mrchartist.com](https://onpurpose.mrchartist.com/). To have it without a connection, [download the ZIP](https://github.com/MrChartist/anti-slop-design-pr/archive/refs/heads/main.zip), unpack it and open `index.html`. No install, no server.
+**Just look around.** It is at [onpurpose.mrchartist.com](https://onpurpose.mrchartist.com/). To have it without a connection, [download the ZIP](https://github.com/MrChartist/on-purpose/archive/refs/heads/main.zip), unpack it and open `index.html`. No install, no server.
 
 **Or have it at an address of its own.** With [Git](https://git-scm.com/downloads), one line at a time, in PowerShell or a terminal:
 
 ```bash
-git clone https://github.com/MrChartist/anti-slop-design-pr.git on-purpose
+git clone https://github.com/MrChartist/on-purpose.git on-purpose
 ```
 
 ```bash
@@ -543,7 +543,7 @@ The parts you took stay. They do not need the kit.
 
 </details>
 
-Still stuck? [Open an issue](https://github.com/MrChartist/anti-slop-design-pr/issues) with what you typed and what it said.
+Still stuck? [Open an issue](https://github.com/MrChartist/on-purpose/issues) with what you typed and what it said.
 
 ## Questions people ask
 
@@ -597,9 +597,9 @@ Then the rules should go. `calibrate` measures what your model does unprompted a
 </details>
 
 <details>
-<summary><b>Why is the repository called anti-slop-design-pr?</b></summary>
+<summary><b>Why does the skill say anti-slop-design-pro?</b></summary>
 
-It was the project’s first name, and the skill, the plugin and the package still carry it: anti-slop-design-pro. It is the same thing, and what you installed keeps working.
+It was the project’s first name, and the skill, the plugin and the package still carry it. The repository was called anti-slop-design-pr until 30 December 2026. It is the same thing: old links lead here, and what you installed keeps working.
 
 </details>
 
@@ -619,7 +619,7 @@ It was the project’s first name, and the skill, the plugin and the package sti
 
 ## Help it get better
 
-A part you wish existed, a page that came out wrong, a site we should study: [tell us](https://github.com/MrChartist/anti-slop-design-pr/issues). Want to send a change: [how to](CONTRIBUTING.md). Something dangerous: [in private, please](SECURITY.md). If it helped you, a star helps the next person find it. What comes next is in [docs/TODO.md](docs/TODO.md).
+A part you wish existed, a page that came out wrong, a site we should study: [tell us](https://github.com/MrChartist/on-purpose/issues). Want to send a change: [how to](CONTRIBUTING.md). Something dangerous: [in private, please](SECURITY.md). If it helped you, a star helps the next person find it. What comes next is in [docs/TODO.md](docs/TODO.md).
 
 To change something, from a clone:
 

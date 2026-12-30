@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { bar, foot, windows } from './guide/shell.mjs';
 
 // The address the site stands at: "homepage" in package.json. Change it there, then npm run build.
-export const SITE = `${JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).homepage.replace(/\/+$/, '')}/`, REPO = 'https://github.com/MrChartist/anti-slop-design-pr';
+export const SITE = `${JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).homepage.replace(/\/+$/, '')}/`, REPO = 'https://github.com/MrChartist/on-purpose';
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replaceAll('</', '<\\/')}</script>`;
 const MAKER = { '@type': 'Organization', '@id': `${SITE}#maker`, name: 'Mr. Chartist', url: 'https://mrchartist.com', logo: `${SITE}docs/img/brand/mrchartist.svg`, sameAs: ['https://github.com/MrChartist', 'https://www.youtube.com/mr_chartist', 'https://x.com/Mr_Chartist', 'https://www.linkedin.com/in/rohit-mrchartist/'] };
 
@@ -31,7 +31,7 @@ const kindPage = (g, { all, part, doc, shows, families }) => {
 <main id="main" class="kind among">
 <section class="k-top"><h1>${g.name}</h1><p>${g.say}</p></section>
 <div class="room play" id="lead" role="region" aria-label="${esc(part(lead).title)}, running" data-kind="${g.id}" data-shows="${lead}" data-title="${esc(part(lead).title)}" style="background-image:url(../docs/guide/p/${lead}.avif)"></div>
-<div class="p-say"><div><h2>${esc(part(lead).title)}</h2><p>${use(part(lead))}</p></div><div class="p-do"><a class="go" href="#part-${lead}" data-part="${lead}">Open it large</a><button type="button" class="go second" data-take="npx github:MrChartist/anti-slop-design-pr#kit component ${lead}">Copy the command</button></div></div>
+<div class="p-say"><div><h2>${esc(part(lead).title)}</h2><p>${use(part(lead))}</p></div><div class="p-do"><a class="go" href="#part-${lead}" data-part="${lead}">Open it large</a><button type="button" class="go second" data-take="npx github:MrChartist/on-purpose#kit component ${lead}">Copy the command</button></div></div>
 <ul class="tiles r4-${rest.length % 4} r3-${rest.length % 3} r2-${rest.length % 2}">${rest.map((id) => { const c = part(id); return `<li><a href="#part-${id}" data-part="${id}"><img src="../docs/guide/p/${id}.avif" width="640" height="427" loading="lazy" decoding="async" alt="${esc(c.scene || c.title)}"><h3>${esc(c.title)}</h3><p>${use(c)}</p></a></li>`; }).join('')}</ul>
 <nav class="onward" aria-label="Other kinds">${next.map((o, i) => `<a href="${o.id}.html"><img src="../docs/guide/p/${shows(o)}.avif" width="640" height="427" loading="lazy" decoding="async" alt=""><span><small>${i ? 'Next' : 'Before'}</small><b>${o.name}</b></span></a>`).join('')}</nav>
 </main>
@@ -57,16 +57,16 @@ ${windows()}` });
 
 > A free design kit for AI coding agents, and a library of ${count} working interface parts. It asks who the page is for, studies the sites of that trade, deals directions, gives tested parts, then opens the finished page and measures it. MIT.
 
-Get the command: \`npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz\` (Node.js 22 or newer)
+Get the command: \`npm install -g https://github.com/MrChartist/on-purpose/archive/kit.tar.gz\` (Node.js 22 or newer)
 Use it in a project: \`on-purpose init\`
-As an MCP server: \`npx -y github:MrChartist/anti-slop-design-pr#kit mcp\`
+As an MCP server: \`npx -y github:MrChartist/on-purpose#kit mcp\`
 As a connector, nothing to install, no account: https://onpurpose.mrchartist.com/mcp
-One part, dressed in your tokens: \`npx github:MrChartist/anti-slop-design-pr#kit component <id>\`, or \`--as react|vue|svelte|solid|astro|element\`
+One part, dressed in your tokens: \`npx github:MrChartist/on-purpose#kit component <id>\`, or \`--as react|vue|svelte|solid|astro|element\`
 
 ## The kit
 
-- [The method, for an agent](https://raw.githubusercontent.com/MrChartist/anti-slop-design-pr/main/skills/anti-slop-design-pro/SKILL.md): how a page is made, step by step
-- [Every command and tool](https://raw.githubusercontent.com/MrChartist/anti-slop-design-pr/main/docs/COMMANDS.md)
+- [The method, for an agent](https://raw.githubusercontent.com/MrChartist/on-purpose/main/skills/anti-slop-design-pro/SKILL.md): how a page is made, step by step
+- [Every command and tool](https://raw.githubusercontent.com/MrChartist/on-purpose/main/docs/COMMANDS.md)
 - [How it compares](${REPO}/blob/main/docs/COMPARE.md): blind rounds against other kits, the lost ones included
 - [Hosting the connector](${REPO}/blob/main/docs/CONNECTOR.md)
 

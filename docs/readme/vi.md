@@ -9,7 +9,7 @@
 Đó là câu hỏi đằng sau mỗi trang. Những gì AI làm trông giống nhau vì không ai quyết định cả. On Purpose cho trợ lý lập trình của bạn một hướng đi, 929 thành phần hoạt động được và một bước kiểm tra. Dùng như skill, máy chủ MCP, trình kết nối hoặc bộ công cụ ngay trong dự án.
 
 ```bash
-npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz
+npm install -g https://github.com/MrChartist/on-purpose/archive/kit.tar.gz
 ```
 
 ```bash
@@ -42,7 +42,7 @@ on-purpose checkup http://localhost:3000
 ## Cài đặt
 
 ```bash
-claude plugin marketplace add MrChartist/anti-slop-design-pr
+claude plugin marketplace add MrChartist/on-purpose
 ```
 
 ```bash
@@ -50,7 +50,7 @@ claude plugin install anti-slop-design-pro@anti-slop
 ```
 
 ```bash
-npx skills add MrChartist/anti-slop-design-pr
+npx skills add MrChartist/on-purpose
 ```
 
 [Tài liệu đầy đủ, bằng tiếng Anh](../../README.md)

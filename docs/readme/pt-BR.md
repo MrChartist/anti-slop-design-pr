@@ -9,7 +9,7 @@
 Essa é a pergunta por trás de cada página. O que é feito com IA fica parecido porque ninguém decidiu. O On Purpose dá ao seu agente de código uma direção, 929 partes que funcionam e uma conferência. Use como skill, servidor MCP, conector ou kit dentro do seu projeto.
 
 ```bash
-npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz
+npm install -g https://github.com/MrChartist/on-purpose/archive/kit.tar.gz
 ```
 
 ```bash
@@ -42,7 +42,7 @@ on-purpose checkup http://localhost:3000
 ## Instalar
 
 ```bash
-claude plugin marketplace add MrChartist/anti-slop-design-pr
+claude plugin marketplace add MrChartist/on-purpose
 ```
 
 ```bash
@@ -50,7 +50,7 @@ claude plugin install anti-slop-design-pro@anti-slop
 ```
 
 ```bash
-npx skills add MrChartist/anti-slop-design-pr
+npx skills add MrChartist/on-purpose
 ```
 
 [Documentação completa, em inglês](../../README.md)

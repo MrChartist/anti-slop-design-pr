@@ -21,7 +21,7 @@ Repository, **Settings**, **Pages**. Source: *Deploy from a branch*. Branch: `ma
 
 ## Vercel, with the connector
 
-[Import the repository](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMrChartist%2Fanti-slop-design-pr) and press Deploy. The website is at `/`, the [connector](CONNECTOR.md) at `/mcp`. The free plan is for [personal, non-commercial use](https://vercel.com/legal/terms); a business needs the paid one.
+[Import the repository](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMrChartist%2Fon-purpose) and press Deploy. The website is at `/`, the [connector](CONNECTOR.md) at `/mcp`. The free plan is for [personal, non-commercial use](https://vercel.com/legal/terms); a business needs the paid one.
 
 ## Any other host
 

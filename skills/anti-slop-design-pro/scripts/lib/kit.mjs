@@ -137,13 +137,13 @@ export function serve(cwd = process.cwd(), names = []) {
 
   // The MCP server.
   for (const { name, mcp } of list) {
-    if (!mcp) continue; const entry = SHAPES[mcp.shape], known = (o) => (isMap(o) && (o[SERVER] || JSON.stringify(o).includes('anti-slop-design-pr')) ? 'the MCP server is there' : '');
+    if (!mcp) continue; const entry = SHAPES[mcp.shape], known = (o) => (isMap(o) && (o[SERVER] || /anti-slop-design-pr|MrChartist\/on-purpose/.test(JSON.stringify(o))) ? 'the MCP server is there' : '');
     if (mcp.then) then.add(mcp.then);
     if (mcp.own) { then.add(`${name} keeps its MCP servers with the person, not the project. Put this into ${mcp.own}:\n${indent(JSON.stringify(nest(mcp.at, { [SERVER]: entry }), null, 2))}`); continue; }
     const rel = mcp.files.find((f) => here(f)) || mcp.files[0];
     if (mcp.toml) {
       const was = here(rel) ? readFileSync(at(rel), 'utf8') : '', table = `[mcp_servers.${SERVER}]\ncommand = ${JSON.stringify(entry.command)}\nargs = [${entry.args.map((x) => JSON.stringify(x)).join(', ')}]\n`;
-      if (/^\s*\[mcp_servers\."?anti-slop"?\]/m.test(was) || was.includes('anti-slop-design-pr')) say('kept', rel, 'the MCP server is there');
+      if (/^\s*\[mcp_servers\."?anti-slop"?\]/m.test(was) || /anti-slop-design-pr|MrChartist\/on-purpose/.test(was)) say('kept', rel, 'the MCP server is there');
       else if (/^\s*mcp_servers\s*=/m.test(was) || /^\s*mcp_servers\."?anti-slop/m.test(was)) paste(rel, 'its servers are written on one line', table);
       else { mkdirSync(dirname(at(rel)), { recursive: true }); writeFileSync(at(rel), `${was}${was ? (was.endsWith('\n') ? '\n' : '\n\n') : ''}${table}`); say(was ? 'updated' : 'wrote', rel); }
       continue;

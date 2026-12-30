@@ -9,7 +9,7 @@
 모든 페이지 뒤에 있는 질문입니다. AI로 만든 화면이 비슷해 보이는 것은 아무도 결정하지 않았기 때문입니다. On Purpose는 코딩 에이전트에게 디자인 방향, 실제로 작동하는 부품 929개, 그리고 점검을 제공합니다. 스킬, MCP 서버, 커넥터 또는 프로젝트 안의 키트로 쓸 수 있습니다.
 
 ```bash
-npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz
+npm install -g https://github.com/MrChartist/on-purpose/archive/kit.tar.gz
 ```
 
 ```bash
@@ -42,7 +42,7 @@ on-purpose checkup http://localhost:3000
 ## 설치
 
 ```bash
-claude plugin marketplace add MrChartist/anti-slop-design-pr
+claude plugin marketplace add MrChartist/on-purpose
 ```
 
 ```bash
@@ -50,7 +50,7 @@ claude plugin install anti-slop-design-pro@anti-slop
 ```
 
 ```bash
-npx skills add MrChartist/anti-slop-design-pr
+npx skills add MrChartist/on-purpose
 ```
 
 [전체 문서(영어)](../../README.md)

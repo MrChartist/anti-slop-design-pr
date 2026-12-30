@@ -6,10 +6,10 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('../', import.meta.url)), pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')), REPO = 'https://github.com/MrChartist/anti-slop-design-pr', [a, b] = process.argv.slice(2);
+const root = fileURLToPath(new URL('../', import.meta.url)), pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')), REPO = 'https://github.com/MrChartist/on-purpose', [a, b] = process.argv.slice(2);
 if (a === '--entry') {
   const sum = createHash('sha256').update(readFileSync(b)).digest('hex'), file = join(dirname(b), 'server.json');
-  writeFileSync(file, `${JSON.stringify({ $schema: 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json', name: 'io.github.MrChartist/anti-slop-design-pro', title: 'On Purpose', description: 'Design direction, tested interface parts and checks for websites that do not look AI-made.', version: pkg.version, repository: { url: REPO, source: 'github' }, packages: [{ registryType: 'mcpb', identifier: `${REPO}/releases/download/v${pkg.version}/anti-slop-design-pro.mcpb`, fileSha256: sum, transport: { type: 'stdio' } }], remotes: [{ type: 'streamable-http', url: `${pkg.homepage.replace(/\/+$/, '')}/mcp` }] }, null, 2)}\n`); console.log(`wrote ${file}`);
+  writeFileSync(file, `${JSON.stringify({ $schema: 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json', name: 'io.github.MrChartist/on-purpose', title: 'On Purpose', description: 'Design direction, tested interface parts and checks for websites that do not look AI-made.', version: pkg.version, repository: { url: REPO, source: 'github' }, packages: [{ registryType: 'mcpb', identifier: `${REPO}/releases/download/v${pkg.version}/anti-slop-design-pro.mcpb`, fileSha256: sum, transport: { type: 'stdio' } }], remotes: [{ type: 'streamable-http', url: `${pkg.homepage.replace(/\/+$/, '')}/mcp` }] }, null, 2)}\n`); console.log(`wrote ${file}`);
 } else {
   if (!a) throw new Error('Name an empty folder.'); mkdirSync(join(a, 'mcp'), { recursive: true });
   for (const f of ['mcp/stdio.bundle.mjs', 'skills/anti-slop-design-pro', 'LICENSE', 'NOTICE.md']) cpSync(join(root, f), join(a, f), { recursive: true }); cpSync(join(root, '.claude-plugin/icon.png'), join(a, 'icon.png'));

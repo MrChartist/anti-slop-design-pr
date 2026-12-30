@@ -29,6 +29,6 @@ export const githubText = (r) => list(r).map((f) => `::${f.floor ? 'error' : 'wa
 
 export function sarif(r, version = '1') {
   const all = list(r), ids = [...new Set(all.map((f) => f.id))];
-  return { $schema: 'https://json.schemastore.org/sarif-2.1.0.json', version: '2.1.0', runs: [{ tool: { driver: { name: 'On Purpose', version, informationUri: 'https://github.com/MrChartist/anti-slop-design-pr', rules: ids.map((id) => ({ id, shortDescription: { text: RULE[id].tell }, fullDescription: { text: RULE[id].why }, help: { text: RULE[id].fix } })) } },
+  return { $schema: 'https://json.schemastore.org/sarif-2.1.0.json', version: '2.1.0', runs: [{ tool: { driver: { name: 'On Purpose', version, informationUri: 'https://github.com/MrChartist/on-purpose', rules: ids.map((id) => ({ id, shortDescription: { text: RULE[id].tell }, fullDescription: { text: RULE[id].why }, help: { text: RULE[id].fix } })) } },
     results: all.map((f) => ({ ruleId: f.id, level: f.floor ? 'error' : 'warning', message: { text: `${RULE[f.id].tell}. ${RULE[f.id].fix}` }, locations: [{ physicalLocation: { artifactLocation: { uri: f.file }, region: { startLine: f.line || 1 } } }] })) }] };
 }

@@ -1,10 +1,12 @@
 # What changed
 
-Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop-design-pr/releases): the last one grows when something is mended, the middle one when something is added, the first one only if something you use would break. Commands, the plugin and the repository kept their old names throughout, so nothing you installed breaks.
+Newest first. The numbers are [releases](https://github.com/MrChartist/on-purpose/releases): the last one grows when something is mended, the middle one when something is added, the first one only if something you use would break. Commands and the plugin kept their old names throughout, so nothing you installed breaks.
 
 ## 1.1.0, 30 December 2026
 
 **A film.** The whole kit in two minutes, with its own music: [onpurpose.mrchartist.com/#film](https://onpurpose.mrchartist.com/#film). Seven buttons under it lead to the place you want. Nothing of it is loaded before you press play.
+
+**The repository has the project’s name.** It is [MrChartist/on-purpose](https://github.com/MrChartist/on-purpose) now. Links and commands with the old name still lead here.
 
 **Ready for the public MCP list.** The entry now names the hosted connector as well as the install for Claude Desktop, and one button in Actions hands it in ([docs/CONNECTOR.md](docs/CONNECTOR.md#in-the-mcp-registry)).
 

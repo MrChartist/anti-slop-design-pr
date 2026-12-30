@@ -9,7 +9,7 @@
 هذا هو السؤال وراء كل صفحة. ما يصنعه الذكاء الاصطناعي يتشابه لأن أحدًا لم يقرر. يمنح On Purpose مساعد البرمجة لديك اتجاهًا، و929 جزءًا يعمل، وفحصًا. استخدمه مهارةً أو خادم MCP أو موصلًا أو عدةً داخل مشروعك.
 
 ```bash
-npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz
+npm install -g https://github.com/MrChartist/on-purpose/archive/kit.tar.gz
 ```
 
 ```bash
@@ -42,7 +42,7 @@ on-purpose checkup http://localhost:3000
 ## التثبيت
 
 ```bash
-claude plugin marketplace add MrChartist/anti-slop-design-pr
+claude plugin marketplace add MrChartist/on-purpose
 ```
 
 ```bash
@@ -50,7 +50,7 @@ claude plugin install anti-slop-design-pro@anti-slop
 ```
 
 ```bash
-npx skills add MrChartist/anti-slop-design-pr
+npx skills add MrChartist/on-purpose
 ```
 
 [الوثائق كاملة بالإنجليزية](../../README.md)

@@ -9,7 +9,7 @@
 Itulah pertanyaan di balik setiap halaman. Buatan AI tampak serupa karena tidak ada yang memutuskan. On Purpose memberi agen koding Anda arah, 929 bagian yang berfungsi, dan pemeriksaan. Pakai sebagai skill, server MCP, konektor, atau kit di dalam proyek Anda.
 
 ```bash
-npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz
+npm install -g https://github.com/MrChartist/on-purpose/archive/kit.tar.gz
 ```
 
 ```bash
@@ -42,7 +42,7 @@ on-purpose checkup http://localhost:3000
 ## Pasang
 
 ```bash
-claude plugin marketplace add MrChartist/anti-slop-design-pr
+claude plugin marketplace add MrChartist/on-purpose
 ```
 
 ```bash
@@ -50,7 +50,7 @@ claude plugin install anti-slop-design-pro@anti-slop
 ```
 
 ```bash
-npx skills add MrChartist/anti-slop-design-pr
+npx skills add MrChartist/on-purpose
 ```
 
 [Dokumentasi lengkap, dalam bahasa Inggris](../../README.md)

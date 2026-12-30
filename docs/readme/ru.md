@@ -9,7 +9,7 @@
 Этот вопрос стоит за каждой страницей. Сделанное ИИ похоже одно на другое, потому что никто не принимал решений. On Purpose даёт вашему ассистенту для кода направление, 929 работающих деталей и проверку. Работает как skill, MCP-сервер, коннектор или набор внутри проекта.
 
 ```bash
-npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz
+npm install -g https://github.com/MrChartist/on-purpose/archive/kit.tar.gz
 ```
 
 ```bash
@@ -42,7 +42,7 @@ on-purpose checkup http://localhost:3000
 ## Установить
 
 ```bash
-claude plugin marketplace add MrChartist/anti-slop-design-pr
+claude plugin marketplace add MrChartist/on-purpose
 ```
 
 ```bash
@@ -50,7 +50,7 @@ claude plugin install anti-slop-design-pro@anti-slop
 ```
 
 ```bash
-npx skills add MrChartist/anti-slop-design-pr
+npx skills add MrChartist/on-purpose
 ```
 
 [Полная документация на английском](../../README.md)

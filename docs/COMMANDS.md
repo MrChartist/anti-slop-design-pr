@@ -1,6 +1,6 @@
 # Every command of On Purpose
 
-Your assistant uses these by itself. You can too: `on-purpose <command>` after `npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz`, `npx github:MrChartist/anti-slop-design-pr#kit <command>` without installing, or `node skills/anti-slop-design-pro/scripts/cli.mjs <command>` from a clone. `antislop` is the older name of the same command.
+Your assistant uses these by itself. You can too: `on-purpose <command>` after `npm install -g https://github.com/MrChartist/on-purpose/archive/kit.tar.gz`, `npx github:MrChartist/on-purpose#kit <command>` without installing, or `node skills/anti-slop-design-pro/scripts/cli.mjs <command>` from a clone. `antislop` is the older name of the same command.
 
 `look`, `stress` and `checkup` open a browser. Once per computer: `npm i -D playwright && npx playwright install chromium`. Everything else runs without it.
 

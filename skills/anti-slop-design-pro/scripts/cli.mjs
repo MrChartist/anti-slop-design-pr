@@ -310,11 +310,11 @@ const commands = {
   async init() {
     const { init, initHere, serve } = await import('./lib/kit.mjs'); if (o.for !== undefined && o.parts !== undefined) throw new Error('Use --for or --parts, not both.');
     print((o.for !== undefined ? serve(process.cwd(), csv(String(o.for))) : o.parts ? init(process.cwd(), csv(o.parts)) : initHere()).join('\n'));
-    if (o.parts === undefined) print(`\nReady. Start your assistant again in this folder, then tell it what you want, for example:\n\n  Use the On Purpose skill. Make a site for my bakery, people order bread for the next morning.\n\nIt will ask you a few things first. Three of its checks open a browser: npm i -D playwright && npx playwright install chromium\nTo see everything there is: https://github.com/MrChartist/anti-slop-design-pr`);
+    if (o.parts === undefined) print(`\nReady. Start your assistant again in this folder, then tell it what you want, for example:\n\n  Use the On Purpose skill. Make a site for my bakery, people order bread for the next morning.\n\nIt will ask you a few things first. Three of its checks open a browser: npm i -D playwright && npx playwright install chromium\nTo see everything there is: https://github.com/MrChartist/on-purpose`);
   },
   async mcp() {
     const here = dirname(fileURLToPath(import.meta.url)); const entry = join(here, '../../../mcp', o.http ? 'http.mjs' : 'stdio.bundle.mjs');
-    let m; try { m = await import(pathToFileURL(entry).href); } catch (e) { if (e.code === 'ERR_MODULE_NOT_FOUND') throw new Error('The MCP server is not part of a copied skill. Run it from the package: npx -y github:MrChartist/anti-slop-design-pr#kit mcp'); throw e; }
+    let m; try { m = await import(pathToFileURL(entry).href); } catch (e) { if (e.code === 'ERR_MODULE_NOT_FOUND') throw new Error('The MCP server is not part of a copied skill. Run it from the package: npx -y github:MrChartist/on-purpose#kit mcp'); throw e; }
     m.start(o.port ? Number(o.port) : undefined);
   },
 };

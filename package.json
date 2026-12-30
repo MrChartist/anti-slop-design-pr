@@ -8,7 +8,7 @@
   "author": "MrChartist",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MrChartist/anti-slop-design-pr.git"
+    "url": "git+https://github.com/MrChartist/on-purpose.git"
   },
   "bin": {
     "on-purpose": "skills/anti-slop-design-pro/scripts/cli.mjs",

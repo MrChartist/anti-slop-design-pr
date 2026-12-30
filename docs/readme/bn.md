@@ -9,7 +9,7 @@
 প্রতিটি পাতার পেছনে এই প্রশ্নটাই থাকে। AI দিয়ে বানানো পাতা একরকম দেখায়, কারণ কেউ সিদ্ধান্ত নেয়নি। On Purpose আপনার কোডিং এজেন্টকে দেয় ডিজাইনের দিশা, ৯২৯টি কাজ করা অংশ আর যাচাই। skill, MCP server, connector বা প্রজেক্টের ভেতরে একটা কিট হিসেবে ব্যবহার করুন।
 
 ```bash
-npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/kit.tar.gz
+npm install -g https://github.com/MrChartist/on-purpose/archive/kit.tar.gz
 ```
 
 ```bash
@@ -42,7 +42,7 @@ on-purpose checkup http://localhost:3000
 ## ইনস্টল
 
 ```bash
-claude plugin marketplace add MrChartist/anti-slop-design-pr
+claude plugin marketplace add MrChartist/on-purpose
 ```
 
 ```bash
@@ -50,7 +50,7 @@ claude plugin install anti-slop-design-pro@anti-slop
 ```
 
 ```bash
-npx skills add MrChartist/anti-slop-design-pr
+npx skills add MrChartist/on-purpose
 ```
 
 [সম্পূর্ণ তথ্য, ইংরেজিতে](../../README.md)
