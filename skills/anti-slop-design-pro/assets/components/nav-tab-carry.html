@@ -1,0 +1,83 @@
+<!--
+id: nav-tab-carry
+title: Tab bar that carries what you pick up
+use: a photo or file app where people gather several things and then do one thing with all of them
+not: a list where each thing is handled alone
+motion: each picture flies from the wall into the bar, 420ms, and flies home again when it is put back; draw a finger sideways to gather a whole row
+keys: Tab along the pictures, space picks one up, then Tab to the actions; Escape puts them all back
+picture: your own; many, in more than one shape
+-->
+<style>
+.c-nav-tab-carry{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-nav-tab-carry .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,25rem);height:44rem;margin:clamp(34px,5cqi,56px) 0;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.16),0 50px 80px -34px rgb(0 0 0/.6)}
+@container (max-width:34rem){.c-nav-tab-carry .phone{width:100%;margin:0;border-radius:0;box-shadow:none}}
+.c-nav-tab-carry{background:linear-gradient(180deg,oklch(from var(--accent) .95 .02 150),oklch(from var(--accent) .82 .05 155))}
+.c-nav-tab-carry .phone{background:#000;color:#fff}
+.c-nav-tab-carry svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-nav-tab-carry .page{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;padding:30px 6px 10rem}
+.c-nav-tab-carry .top{display:flex;align-items:baseline;justify-content:space-between;margin:0 18px 18px}.c-nav-tab-carry h2{margin:0;font-size:3.1rem;line-height:1;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-nav-tab-carry .top span{font-weight:600;font-variant-numeric:tabular-nums}
+.c-nav-tab-carry .wall{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:62px;grid-auto-flow:dense;gap:4px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.c-nav-tab-carry .wall button{position:relative;grid-column:span 3;grid-row:span 2;padding:0;border:0;overflow:hidden;background:oklch(from var(--accent) .26 .015 150);border-radius:var(--r-s);corner-shape:var(--corner);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-nav-tab-carry .wall button:nth-child(7n+1){grid-column:span 4;grid-row:span 3}.c-nav-tab-carry .wall button:is(:nth-child(7n+2),:nth-child(7n+3)){grid-column:span 2}.c-nav-tab-carry .wall button:nth-child(7n+2){grid-row:span 2}.c-nav-tab-carry .wall button:nth-child(7n+3){grid-row:span 1}
+.c-nav-tab-carry .wall button:is(:nth-child(7n+4),:nth-child(7n+5),:nth-child(7n+6)){grid-column:span 2}.c-nav-tab-carry .wall button:nth-child(7n){grid-column:span 6}
+.c-nav-tab-carry .wall img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .2s,scale .42s var(--spring)}
+/* What has been picked up leaves its place empty. */
+.c-nav-tab-carry .wall [aria-pressed=true] img{opacity:.16;scale:.9}.c-nav-tab-carry .wall [aria-pressed=true]{box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.5)}
+.c-nav-tab-carry .none{margin:0 18px;max-width:24ch;font-size:1.0625rem;font-weight:550;line-height:1.4}.c-nav-tab-carry .none:empty{display:none}
+.c-nav-tab-carry .bar{position:absolute;inset:auto 12px 14px;height:70px;overflow:hidden;box-sizing:border-box;border-radius:min(var(--radius-control),35px);color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);transition:height .42s var(--spring)}.c-nav-tab-carry .full .bar{height:148px}
+.c-nav-tab-carry .tabs{position:absolute;inset:auto 0 0;display:flex;height:70px;margin:0;padding:5px;box-sizing:border-box;list-style:none;transition:opacity .2s,translate .42s var(--spring)}.c-nav-tab-carry .tabs li{flex:1;display:grid}
+.c-nav-tab-carry .tabs a,.c-nav-tab-carry .acts button{display:grid;place-content:center;justify-items:center;gap:3px;padding:0;border:0;background:none;color:#fff;text-decoration:none;font:600 .875rem/1.2 var(--font-body);cursor:pointer;border-radius:min(var(--radius-control),30px);-webkit-tap-highlight-color:transparent}.c-nav-tab-carry .tabs a[aria-current]{background:rgb(255 255 255/.24);box-shadow:inset 0 1px .5px rgb(255 255 255/.5)}
+.c-nav-tab-carry .full .tabs{opacity:0;translate:0 40px}
+.c-nav-tab-carry .load{position:absolute;inset:0 0 auto;height:148px;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .3s}.c-nav-tab-carry .full .load{opacity:1;visibility:visible;transition-delay:0s}
+.c-nav-tab-carry .held{position:absolute;left:14px;top:12px;height:60px}.c-nav-tab-carry .held img{position:absolute;left:0;top:0;width:60px;height:60px;object-fit:cover;border-radius:18px;box-shadow:0 0 0 1.5px #fff,0 5px 12px rgb(0 0 0/.45);transform:translateX(calc(var(--n)*var(--gap,22px))) rotate(calc((var(--n) - 1.5)*2deg));transition:transform .42s var(--spring)}
+.c-nav-tab-carry .n{position:absolute;right:74px;top:14px;height:56px;display:grid;place-items:center;font-size:2.75rem;line-height:1;font-variant-numeric:tabular-nums;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-nav-tab-carry .back{position:absolute;right:12px;top:16px;display:grid;place-items:center;width:50px;height:50px;padding:0;border:0;border-radius:50%;background:rgb(255 255 255/.18);color:#fff;cursor:pointer}
+.c-nav-tab-carry .acts{position:absolute;inset:auto 0 0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;height:68px;padding:0 5px 5px}
+.c-nav-tab-carry .told{position:absolute;inset:auto 12px 94px;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 6px 0 20px;border-radius:min(var(--radius-control),99px);background:#fff;color:#000;box-shadow:0 14px 34px -8px rgb(0 0 0/.6);font-weight:600;translate:0 24px;opacity:0;visibility:hidden;transition:translate .4s var(--spring),opacity .2s,visibility 0s .3s}.c-nav-tab-carry .told.on{translate:0 0;opacity:1;visibility:visible;transition-delay:0s}
+.c-nav-tab-carry .told button{height:44px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:#000;color:#fff;font:600 1rem var(--font-body);cursor:pointer}.c-nav-tab-carry [hidden]{display:none!important}
+.c-nav-tab-carry .fly{position:absolute;z-index:5;left:0;top:0;object-fit:cover;pointer-events:none;box-shadow:0 14px 26px rgb(0 0 0/.5)}
+.c-nav-tab-carry :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:-4px}.c-nav-tab-carry .wall button:focus-visible{z-index:1}
+@media (forced-colors:active){.c-nav-tab-carry .bar{border:1px solid}.c-nav-tab-carry .wall [aria-pressed=true]{outline:4px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-nav-tab-carry *{transition:none!important}}
+</style>
+<div class="c-nav-tab-carry"><div class="phone">
+  <div class="page"><div class="top"><h2></h2><span></span></div><p class="none"></p><div class="wall" role="group" aria-label="Pictures"></div></div>
+  <div class="told"><span role="status"></span><button type="button">Undo</button></div>
+  <div class="bar"><nav aria-label="Shelves"><ul class="tabs">
+    <li><a href="#/all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="m4 16.500 4.500-4.500 4 4 2.500-2.500 5 4.500"/></svg>All</a></li>
+    <li><a href="#/trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.500-5 7-8 7-11.500a7 7 0 0 0-14 0C5 13 7.500 16 12 21Z"/><circle cx="12" cy="9.500" r="2.300"/></svg>The trip</a></li>
+    <li><a href="#/bin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.8 12a1.500 1.500 0 0 0 1.500 1.300h6.400a1.500 1.500 0 0 0 1.500-1.300l.8-12"/></svg>Bin</a></li></ul></nav>
+    <div class="load" inert><div class="held" aria-hidden="true"></div><span class="n" aria-hidden="true"></span><button class="back" type="button" aria-label="Put them all back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button>
+      <div class="acts" role="toolbar" aria-label="With what you carry"><button type="button" data-do="send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.500V4M8.500 7 12 3.500 15.500 7M7 11H5.500v9h13v-9H17"/></svg>Send</button><button type="button" data-do="trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.500-5 7-8 7-11.500a7 7 0 0 0-14 0C5 13 7.500 16 12 21Z"/><circle cx="12" cy="9.500" r="2.300"/></svg><span></span></button><button type="button" data-do="bin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.8 12a1.500 1.500 0 0 0 1.500 1.300h6.400a1.500 1.500 0 0 0 1.500-1.300l.8-12"/></svg><span></span></button></div></div></div>
+</div></div>
+<script type="module" async>
+const PICS = [['Waterfall under the pink sky', 'pictures/place-10.webp'], ['Mountain at dusk', 'pictures/place-8.webp'], ['Dune edge', 'pictures/place-9.webp'], ['Village roofs', 'pictures/place-21.webp'], ['The red desert', 'pictures/place-14.webp'], ['The butte', 'pictures/place-22.webp'], ['Purple bay', 'pictures/place-19.webp'], ['Snow road', 'pictures/place-18.webp'], ['Green light', 'pictures/place-26.webp'], ['Turquoise cove', 'pictures/place-24.webp'], ['Lone tree', 'pictures/green-3.webp'], ['Wheat', 'pictures/place-25.webp'], ['Above the cloud', 'pictures/sky-1.webp'], ['The arch', 'pictures/place-12.webp']], NAMES = ['All', 'The trip', 'Bin'];
+for (const s of document.querySelectorAll('.c-nav-tab-carry')) {
+  const $ = (q) => s.querySelector(q), phone = $('.phone'), wall = $('.wall'), held = $('.held'), told = $('.told'), links = [...s.querySelectorAll('.tabs a')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 0, bin = new Set(), trip = new Set([4, 8]), load = [], back = null, timer = 0, paint = null, painted = false;
+  const here = () => PICS.map((_, i) => i).filter((i) => (at === 2 ? bin.has(i) : !bin.has(i) && (!at || trip.has(i)))), many = (n) => (n === 1 ? '1 picture' : `${n} pictures`), tile = (i) => wall.querySelector(`[data-i="${i}"]`);
+  const box = (e) => { const a = e.getBoundingClientRect(), b = phone.getBoundingClientRect(); return [a.left - b.left, a.top - b.top, a.width, a.height]; };
+  // One picture going from one place to another, on its own
+  const fly = (i, a, b, late = 0) => { if (calm.matches || !a || !b) return; const g = new Image(); g.src = PICS[i][1]; g.alt = ''; g.className = 'fly'; phone.append(g); const f = ([x, y, w, h], r) => ({ transform: `translate(${x}px,${y}px)`, width: `${w}px`, height: `${h}px`, borderRadius: r }); g.animate([f(a, '22px'), f(b, '18px')], { duration: 420, delay: late, easing: 'cubic-bezier(.3,1.1,.4,1)', fill: 'backwards' }).finished.then(() => g.remove(), () => g.remove()); };
+  const bar = () => { const n = load.length; phone.classList.toggle('full', n > 0); $('.load').inert = !n; $('.tabs').inert = !!n; if (n) $('.n').textContent = n; held.style.setProperty('--gap', `${Math.min(24, 130 / Math.max(1, n - 1))}px`); held.innerHTML = load.map((i, k) => `<img src="${PICS[i][1]}" alt="" style="--n:${k}">`).join(''); for (const b of wall.children) { const v = load.includes(+b.dataset.i); if (b.ariaPressed !== String(v)) b.ariaPressed = String(v); } $('[data-do=send]').hidden = $('[data-do=trip]').hidden = at === 2; $('[data-do=trip] span').textContent = at === 1 ? 'Take out' : 'To the trip'; $('[data-do=bin] span').textContent = at === 2 ? 'Put back' : 'Delete'; };
+  const draw = () => { const l = here(); wall.innerHTML = l.map((i) => `<button type="button" data-i="${i}" aria-pressed="false" aria-label="${PICS[i][0]}"><img src="${PICS[i][1]}" alt="" draggable="false"></button>`).join(''); $('h2').textContent = NAMES[at]; $('.top span').textContent = l.length || ''; $('.none').textContent = l.length ? '' : at === 2 ? 'Nothing thrown away.' : at ? 'Nothing here yet. Pick some up in All and send them to the trip.' : 'All of them are in the bin.'; links.forEach((a, k) => (k === at ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))); bar(); };
+  const pick = (i, v = !load.includes(i)) => { if (v === load.includes(i)) return; told.classList.remove('on'); const t = box(tile(i)), b = box($('.bar')), n = v ? load.length : load.indexOf(i), slot = [b[0] + 14 + Math.min(n * 22, 130), phone.clientHeight - 150, 60, 60]; load = v ? [...load, i] : load.filter((x) => x !== i); bar(); v ? fly(i, t, slot) : fly(i, slot, t); };
+  const drop = () => { const l = load; load = []; bar(); l.forEach((i, k) => fly(i, [26 + k * 20, phone.clientHeight - 150, 60, 60], box(tile(i)), k * 25)); };
+  const tell = (t, undo) => { back = undo; told.querySelector('span').textContent = t; told.querySelector('button').hidden = !undo; told.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => told.classList.remove('on'), 8000); };
+  wall.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !painted) pick(+b.dataset.i); });
+  // Drawing sideways gathers everything the finger passes over.
+  s.addEventListener('keydown', () => { painted = false; }, true);
+  wall.addEventListener('pointerdown', (e) => { painted = false; const b = e.target.closest('button'); if (b && !e.button) paint = { x: e.clientX, y: e.clientY, b, v: !load.includes(+b.dataset.i), id: e.pointerId }; });
+  addEventListener('pointermove', (e) => { if (!paint) return; if (!painted) { if (Math.abs(e.clientX - paint.x) < 14) return; painted = true; wall.setPointerCapture(paint.id); pick(+paint.b.dataset.i, paint.v); } const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.wall button'); if (b && wall.contains(b)) pick(+b.dataset.i, paint.v); });
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { paint = null; setTimeout(() => { painted = false; }); });
+  $('.back').addEventListener('click', () => { const i = load[0]; drop(); tile(i)?.focus({ preventScroll: true }); });
+  $('.acts').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const l = load, n = many(l.length), keep = [new Set(bin), new Set(trip)], undo = () => { [bin, trip] = keep; draw(); if (!calm.matches) l.forEach((i, k) => { const t = tile(i); if (t) fly(i, [phone.clientWidth / 2 - 30, phone.clientHeight, 60, 60], box(t), k * 30); }); }, what = b.dataset.do; load = [];
+    if (what === 'send') { if (!calm.matches) l.forEach((i, k) => fly(i, [26 + k * 20, phone.clientHeight - 150, 60, 60], [phone.clientWidth + 20, -80, 60, 60], k * 40)); bar(); tell(`${n} sent`); }
+    else if (what === 'trip') { l.forEach((i) => (at === 1 ? trip.delete(i) : trip.add(i))); draw(); tell(at === 1 ? `${n} taken out` : `${n} in the trip`, undo); }
+    else { if (!calm.matches) l.forEach((i, k) => fly(i, [26 + k * 20, phone.clientHeight - 150, 60, 60], [26 + k * 20, phone.clientHeight + 30, 60, 60], k * 30)); l.forEach((i) => (at === 2 ? bin.delete(i) : bin.add(i))); draw(); tell(`${n} ${at === 2 ? 'put back' : 'deleted'}`, undo); }
+    links[at].focus({ preventScroll: true }); });
+  told.querySelector('button').addEventListener('click', () => { back?.(); told.classList.remove('on'); links[at].focus({ preventScroll: true }); });
+  links.forEach((a, k) => a.addEventListener('click', (e) => { e.preventDefault(); at = k; $('.page').scrollTop = 0; draw(); }));
+  phone.addEventListener('keydown', (e) => { if (e.key === 'Escape' && load.length) { e.preventDefault(); $('.back').click(); } });
+  draw();
+}
+</script>

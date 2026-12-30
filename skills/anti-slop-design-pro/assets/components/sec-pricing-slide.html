@@ -1,0 +1,65 @@
+<!--
+id: sec-pricing-slide
+title: One slider through three plans, and the next plan flows in as you near it
+use: prices that depend on one number: people, orders, beds, kilometres
+not: plans that differ in kind; a price that needs a conversation
+motion: the colour of the next plan comes in from the right like a tide and has filled the field when the plan begins; it slops when you move fast. What you get drops in as you pass it. Calm: the edge is straight and still
+keys: Tab to the slider, arrows add one person; the plan names jump to where each begins
+-->
+<style>
+.c-sec-pricing-slide{--a:oklch(from var(--accent) .9 .17 116);--b:oklch(from var(--accent) .84 .1 208);--c:oklch(from var(--accent) .8 .13 40);--k:oklch(from var(--accent) .2 .03 200);container-type:inline-size;font:550 1.0625rem/1.4 var(--font-body);color:var(--k)}
+.c-sec-pricing-slide .st{--f:var(--b);position:relative;isolation:isolate;overflow:hidden;min-height:clamp(43rem,66.7cqi,52rem);display:grid;grid-template-rows:auto 1fr auto auto;padding:clamp(1.3rem,3.6cqi,2.4rem);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--f)}
+.c-sec-pricing-slide .sea{position:absolute;inset:0;z-index:-1;width:100%;height:100%;filter:drop-shadow(-18px 0 26px rgb(0 0 0/.16))}
+.c-sec-pricing-slide .st::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 60% at 50% -8%,rgb(255 255 255/.55),#0000 70%),linear-gradient(#0000 60%,rgb(0 0 0/.05));pointer-events:none}
+.c-sec-pricing-slide .top{display:flex;justify-content:space-between;gap:1rem}
+.c-sec-pricing-slide h2,.c-sec-pricing-slide .nx{margin:0;font:var(--display-weight) clamp(1.7rem,4.2cqi,2.7rem)/1 var(--font-display);letter-spacing:-.045em}.c-sec-pricing-slide .top p{margin:.35rem 0 0;font-weight:600}
+.c-sec-pricing-slide .nx{padding:0;border:0;background:none;color:inherit;text-align:right;cursor:pointer;min-height:44px;border-radius:12px;transition:opacity .3s}.c-sec-pricing-slide .nx small{display:block;margin-top:.45rem;font:600 1.0625rem/1.4 var(--font-body);letter-spacing:0}.c-sec-pricing-slide .nx[hidden]{display:block;visibility:hidden}
+.c-sec-pricing-slide .pr{align-self:center;text-align:center;padding:1rem 0}
+.c-sec-pricing-slide output{display:block;font:var(--display-weight) clamp(8rem,28.5cqi,23rem)/.8 var(--font-display);letter-spacing:-.07em;font-variant-numeric:tabular-nums;margin-left:-.04em}
+.c-sec-pricing-slide .pr p{margin:1.3rem 0 0;font-size:clamp(1.125rem,2.2cqi,1.375rem)}
+.c-sec-pricing-slide ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 1.2rem;padding:0;max-width:58rem;list-style:none}
+.c-sec-pricing-slide li{display:flex;align-items:center;gap:7px;min-height:42px;padding:0 1.05rem 0 .85rem;border-radius:99px;font-weight:600;box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--k) 26%,transparent);color:color-mix(in oklab,var(--k) 78%,transparent);transition:background .25s,color .25s,box-shadow .25s,transform .5s var(--spring)}
+.c-sec-pricing-slide li svg{width:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.c-sec-pricing-slide li path{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s}
+.c-sec-pricing-slide li.in{background:linear-gradient(rgb(255 255 255/.9),rgb(255 255 255/.62));color:var(--k);box-shadow:inset 0 1px 1px #fff,0 0 0 .5px rgb(0 0 0/.1),0 6px 14px -6px rgb(0 0 0/.35)}.c-sec-pricing-slide li.in path{stroke-dashoffset:0}.c-sec-pricing-slide li:not(.in) path{d:path("M5 12H19");stroke-dashoffset:0;opacity:.6}
+.c-sec-pricing-slide .tr{position:relative;height:5.6rem;border-radius:99px;background:rgb(255 255 255/.32);box-shadow:inset 0 2px 5px rgb(0 0 0/.18),inset 0 8px 18px -8px rgb(0 0 0/.14),0 1px 0 rgb(255 255 255/.6)}
+.c-sec-pricing-slide .tr i{position:absolute;top:50%;width:2px;height:16px;margin:-8px 0 0 -1px;border-radius:2px;background:var(--k);opacity:.3;left:calc(2.8rem + var(--x)*(100% - 5.6rem))}.c-sec-pricing-slide .tr i.big{height:36px;margin-top:-18px;opacity:.75;width:3px}
+.c-sec-pricing-slide .th{position:absolute;left:calc(6px + var(--p)*(100% - 5.6rem));top:6px;display:grid;place-content:center;width:calc(5.6rem - 12px);height:calc(5.6rem - 12px);border-radius:50%;background:linear-gradient(#fff,rgb(232 232 232));box-shadow:inset 0 -3px 6px rgb(0 0 0/.1),0 0 0 .5px rgb(0 0 0/.14),0 12px 24px -8px rgb(0 0 0/.5);text-align:center;font:var(--display-weight) 1.8rem/.95 var(--font-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums;pointer-events:none;transition:scale .35s var(--spring)}.c-sec-pricing-slide .th small{display:block;font:600 .8125rem/1.1 var(--font-body);letter-spacing:0}
+.c-sec-pricing-slide .tr:active .th{scale:1.07}
+.c-sec-pricing-slide .tr input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.c-sec-pricing-slide .tr:has(:focus-visible),.c-sec-pricing-slide :is(.go,.nx):focus-visible{outline:3px solid var(--k);outline-offset:4px}
+.c-sec-pricing-slide .go{justify-self:center;margin-top:1.3rem;min-height:56px;padding:0 1.9rem;border:0;border-radius:min(var(--radius-control),99px);background:linear-gradient(color-mix(in oklab,var(--k),#fff 20%),var(--k) 60%);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 14px 24px -10px rgb(0 0 0/.6);color:#fff;font:600 1.0625rem/1 var(--font-body);cursor:pointer;transition:scale .35s var(--spring)}.c-sec-pricing-slide .go:active{scale:.96}
+.c-sec-pricing-slide .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:40rem){.c-sec-pricing-slide li{min-height:36px;padding:0 .8rem 0 .6rem;font-size:.9375rem}.c-sec-pricing-slide output{font-size:36cqi}.c-sec-pricing-slide .go{justify-self:stretch}}
+@media (forced-colors:active){.c-sec-pricing-slide .tr input{opacity:1}.c-sec-pricing-slide li.in{outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-sec-pricing-slide *{transition:none!important}}
+</style>
+<section class="c-sec-pricing-slide" aria-labelledby="sec-pricing-slide-h"><div class="st" style="--p:.2759">
+  <svg class="sea" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+  <div class="top"><div><h2 id="sec-pricing-slide-h">Workshop</h2><p>4 to 12 people</p></div><button class="nx" type="button">Works<small>from 13 people</small></button></div>
+  <div class="pr"><output for="sec-pricing-slide-n">€54</output><p>a month for 9 people: 9 × €6</p></div>
+  <ul aria-label="What is in it"><li class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Quotes and bills</li><li class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>One shared week</li><li class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Stock, with photos</li><li class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Prices per customer</li><li class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Second till</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Hours and wages</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Your own programs</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Somebody on the phone</li></ul>
+  <div class="tr"><input id="sec-pricing-slide-n" type="range" min="1" max="30" value="9" aria-label="People"><span class="th" aria-hidden="true">9<small>people</small></span></div>
+  <button class="go" type="button">Try Workshop for a month</button><span class="sr" role="status"></span>
+</div></section>
+<script type="module" async>
+/* Three plans: where each begins, what it costs, and how the sum is made. */
+const PLANS = [{ n: 'Bench', from: 1, to: 3, f: 'a', sum: () => 9, how: () => 'one price for up to three' }, { n: 'Workshop', from: 4, to: 12, f: 'b', sum: (n) => n * 6, how: (n) => `${n} × €6` }, { n: 'Works', from: 13, to: 30, f: 'c', sum: (n) => 27 + n * 4, how: (n) => `€27 and ${n} × €4` }];
+const GETS = [[1, 'Quotes and bills'], [2, 'One shared week'], [4, 'Stock, with photos'], [6, 'Prices per customer'], [9, 'Second till'], [13, 'Hours and wages'], [18, 'Your own programs'], [24, 'Somebody on the phone']];
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-sec-pricing-slide')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
+  const $ = (q) => s.querySelector(q), st = $('.st'), inp = $('input'), sea = $('.sea path'), svg = $('.sea'), nx = $('.nx'), ul = $('ul'), tr = $('.tr'), go = $('.go'), sr = $('.sr'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let shown = 9, v = 0, raf = 0, last = 0, wave = 0, phase = 0, plan = null, tell;
+  ul.innerHTML = GETS.map(([, t]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>${t}</li>`).join('');
+  for (let i = 1; i <= 30; i++) tr.insertAdjacentHTML('afterbegin', `<i style="--x:${(i - 1) / 29}"${PLANS.some((p) => p.from === i) ? ' class="big"' : ''}></i>`);
+  /* The edge of the tide: where between this plan and the next the hand is, with a few waves on it. */
+  const draw = () => {
+    const W = st.clientWidth, H = st.clientHeight, p = PLANS.find((q) => shown < q.to + .999) || PLANS[2], k = PLANS.indexOf(p), next = PLANS[k + 1], t = next ? Math.max(0, Math.min(1, (shown - p.from) / (next.from - p.from))) : 0; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); st.style.setProperty('--f', `var(--${p.f})`); sea.style.fill = `var(--${(next || p).f})`;
+    const x = W * (1.02 - t ** 1.25 * 1.12), A = calm ? 0 : (9 + wave * 46) * Math.min(1, t * 5) + 3; let d = `M${W + 40} -10L`; for (let y = -10; y <= H + 10; y += 16) { const u = y / H; d += `${(x + Math.sin(u * 5.2 + phase) * A + Math.sin(u * 11 - phase * 1.7) * A * .35 + (u - .5) * W * -.07).toFixed(1)} ${y} `; } sea.setAttribute('d', next ? `${d}L${W + 40} ${H + 10}Z` : 'M0 0'); s.style.setProperty('--p', (shown - 1) / 29); };
+  const run = (t) => { const dt = Math.max(0, Math.min(.2, (t - last) / 1000 || .016)), to = +inp.value; last = t; for (let q = dt; q > 0; q -= .004) { v += ((to - shown) * 210 - v * 26) * .004; shown += v * .004; } wave += (Math.min(1, Math.abs(v) / 26) - wave) * Math.min(1, dt * 5); phase += dt * (1 + wave * 5); shown = Math.max(1, Math.min(30, shown)); draw(); raf = run.on || Math.abs(to - shown) > .002 ? requestAnimationFrame(run) : 0; };
+  const put = (first) => {
+    const n = +inp.value, p = PLANS.find((q) => n <= q.to), next = PLANS[PLANS.indexOf(p) + 1], back = PLANS[PLANS.indexOf(p) - 1]; $('output').textContent = `€${p.sum(n)}`; $('.pr p').textContent = `a month for ${n === 1 ? 'one person' : `${n} people`}: ${p.how(n)}`; $('.top p').textContent = p === PLANS[2] ? 'From 13 people' : `${p.from} to ${p.to} people`; $('h2').textContent = p.n; $('.th').innerHTML = `${n}<small>${n === 1 ? 'person' : 'people'}</small>`; go.textContent = `Try ${p.n} for a month`;
+    const o = next || PLANS[0]; nx.innerHTML = `${o.n}<small>${next ? `from ${o.from} people` : 'back to the start'}</small>`; nx.onclick = () => { inp.value = o.from; put(); }; [...ul.children].forEach((e, i) => e.classList.toggle('in', n >= GETS[i][0])); inp.setAttribute('aria-valuetext', `${n} people, ${p.n}, ${p.sum(n)} euros a month`);
+    if (!first) { clearTimeout(tell); tell = setTimeout(() => { sr.textContent = `${p.n}, ${p.sum(n)} euros a month. ${GETS.filter(([m]) => n >= m).length} of ${GETS.length} things in it.`; }, 500); } if (calm) { shown = n; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(run); } };
+  go.onclick = () => { sr.textContent = `${$('h2').textContent} is yours for a month. Nothing to pay today.`; go.textContent = 'Yours until next month'; }; inp.addEventListener('input', () => put()); new ResizeObserver(draw).observe(st); put(1); draw();
+  if (!calm) new IntersectionObserver(([e]) => { run.on = e.isIntersecting; if (run.on && !raf) { last = performance.now(); raf = requestAnimationFrame(run); } }).observe(s);
+})();
+</script>

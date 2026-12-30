@@ -1,0 +1,14 @@
+{
+  "name": "anti-slop",
+  "owner": {
+    "name": "MrChartist"
+  },
+  "plugins": [
+    {
+      "name": "anti-slop-design-pro",
+      "source": "./",
+      "description": "On Purpose: a design skill, 929 working parts, an MCP server and a check after every interface edit."
+    }
+  ],
+  "description": "On Purpose, a design kit for people who build with AI."
+}

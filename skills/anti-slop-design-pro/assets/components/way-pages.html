@@ -1,0 +1,63 @@
+<!--
+id: way-pages
+title: Page 24 of 312, and any other
+use: a long list people come back to and point at: an archive, a catalogue, search results, a ledger
+not: a feed nobody returns to, or fewer than three pages; show it all
+motion: the row changes at once; the marker slides to the new number in 300ms, the pictures come from the side you went to
+keys: Tab goes through the numbers; in the field type a page and press Enter, arrows up and down go by one
+picture: your own; as many as go on a page
+-->
+<style>
+.c-way-pages{container-type:inline-size;position:relative;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-way-pages .head{padding:clamp(20px,2.8cqi,30px) clamp(20px,3cqi,32px) clamp(16px,2.2cqi,24px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 24px}
+.c-way-pages h2{margin:0;font:var(--display-weight) clamp(2.1rem,6cqi,3.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-way-pages .say{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
+.c-way-pages ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:3px;min-height:0}.c-way-pages li{position:relative;min-height:0;overflow:hidden}
+.c-way-pages ol img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%}.c-way-pages ol span{position:absolute;left:12px;top:12px;padding:8px 12px;border-radius:99px;background:rgb(12 14 16/.46);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 1px 0 rgb(255 255 255/.22);color:#fff;font-size:.9375rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.c-way-pages .come{animation:c-way-pages-come .3s var(--ease-out)}@keyframes c-way-pages-come{from{opacity:.2;translate:calc(var(--from)*22px) 0}}
+/* The pager is one pane of glass over the plates. */
+.c-way-pages nav{position:absolute;z-index:2;left:50%;bottom:clamp(12px,2cqi,22px);translate:-50% 0;display:flex;align-items:center;gap:6px;padding:7px;border-radius:min(var(--radius-plate),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge),0 26px 50px -16px rgb(0 0 0/.6)}
+.c-way-pages :is(.by,.nums button){display:grid;place-items:center;min-width:46px;height:46px;padding:0 8px;border:0;border-radius:min(var(--radius-control),99px);background:none;color:inherit;font:600 1rem/1 var(--font-body);font-variant-numeric:tabular-nums;cursor:pointer}
+.c-way-pages .by{flex:none;width:52px;height:52px;background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring),box-shadow .2s}.c-way-pages .by:active{scale:.94;box-shadow:var(--soft-down)}.c-way-pages .by[aria-disabled=true]{box-shadow:none;background:var(--well);color:var(--muted);scale:1}
+.c-way-pages svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-way-pages .tray{position:relative;display:flex;align-items:center}
+.c-way-pages .nums{position:relative;display:flex}.c-way-pages .nums i{width:26px;align-self:center;font-style:normal;text-align:center}.c-way-pages .nums button{position:relative;z-index:1}.c-way-pages .nums [aria-current]{color:var(--ink)}
+.c-way-pages .mark{position:absolute;inset:0 auto 0 0;width:calc(var(--w,46)*1px);translate:calc(var(--x,0)*1px) 0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:translate .42s var(--spring),width .3s}
+.c-way-pages form{display:flex;align-items:center;gap:8px;padding:0 16px 0 6px}
+.c-way-pages input{width:4.1ch;box-sizing:content-box;height:46px;padding:0 10px;border:0;border-radius:min(var(--radius-control),99px);background:none;color:inherit;font:600 1.0625rem/1 var(--font-body);font-variant-numeric:tabular-nums;text-align:right;appearance:textfield}.c-way-pages input::-webkit-inner-spin-button{appearance:none}.c-way-pages form span{font-weight:500;white-space:nowrap}
+.c-way-pages .nums+form{margin-left:2px}
+@media (hover:hover){.c-way-pages .by:not([aria-disabled=true]):hover{box-shadow:var(--soft-over)}.c-way-pages .nums button:hover{color:var(--ink)}.c-way-pages input:not(:focus):hover{background:color-mix(in oklab,var(--ink) 7%,transparent)}}
+.c-way-pages :is(button,input):focus-visible{outline:3px solid var(--ink);outline-offset:0}.c-way-pages input:focus{background:var(--surface);box-shadow:var(--soft-edge)}
+@container (min-width:46rem){.c-way-pages ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:46rem){.c-way-pages .nums{display:none}.c-way-pages nav{width:calc(100% - 24px);justify-content:space-between}.c-way-pages .nums+form{margin:0;box-shadow:none;padding:0 20px 0 14px}}
+@media (forced-colors:active){.c-way-pages .mark{border:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-way-pages .come{animation:none}.c-way-pages :is(.mark,.by){transition:none}}
+</style>
+<section class="c-way-pages" aria-labelledby="way-pages-h">
+  <div class="head"><h2 id="way-pages-h">The plate cabinet</h2><p class="say" role="status"></p></div>
+  <ol></ol>
+  <nav aria-label="Pages"><button class="by" type="button" data-by="-1" aria-label="The page before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+    <div class="tray"><div class="nums"></div><form novalidate><input type="number" inputmode="numeric" min="1" aria-label="Go to page"><span></span></form></div>
+    <button class="by" type="button" data-by="1" aria-label="The next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></nav>
+</section>
+<script type="module" async>
+/* Yours comes from a server. Here fourteen plates stand in for 1,872. */
+const PLATES = ['pictures/plate-1.webp', 'pictures/plate-2.webp', 'pictures/plate-3.webp', 'pictures/plate-4.webp', 'pictures/plate-5.webp', 'pictures/plate-6.webp', 'pictures/plate-7.webp', 'pictures/plate-8.webp', 'pictures/plate-9.webp', 'pictures/plate-10.webp', 'pictures/plate-11.webp', 'pictures/plate-12.webp', 'pictures/plate-13.webp', 'pictures/plate-14.webp'], OF = 312, EACH = 6;
+for (const s of document.querySelectorAll('.c-way-pages')) {
+  const ol = s.querySelector('ol'), nums = s.querySelector('.nums'), field = s.querySelector('input'), lang = document.documentElement.lang || undefined, n = (v) => v.toLocaleString(lang); let at = 24;
+  field.max = OF; s.querySelector('form span').textContent = `of ${n(OF)}`; nums.innerHTML = '<span class="mark"></span>';
+  const place = () => { const b = nums.querySelector('[aria-current]'); if (b?.offsetWidth) { nums.style.setProperty('--x', b.offsetLeft); nums.style.setProperty('--w', b.offsetWidth); } };
+  const go = (to, focus) => {
+    const p = Math.max(1, Math.min(OF, Math.round(to) || at)), dir = Math.sign(p - at), first = (p - 1) * EACH + 1; at = p; field.value = p;
+    ol.innerHTML = Array.from({ length: EACH }, (_, i) => `<li><img src="${PLATES[(first + i - 1) * 9 % PLATES.length]}" alt=""><span>No. ${n(first + i)}</span></li>`).join(''); ol.classList.remove('come'); if (dir) { ol.offsetWidth; ol.style.setProperty('--from', dir); ol.classList.add('come'); }
+    s.querySelector('.say').textContent = `Plates ${n(first)} to ${n(first + EACH - 1)} of ${n(OF * EACH)}`;
+    /* First, last, and the ones beside you: always seven places, so nothing jumps under the pointer. */
+    const l = p < 5 ? [1, 2, 3, 4, 5, 0, OF] : p > OF - 4 ? [1, 0, OF - 4, OF - 3, OF - 2, OF - 1, OF] : [1, 0, p - 1, p, p + 1, 0, OF];
+    nums.replaceChildren(nums.firstChild, ...l.map((v) => { if (!v) return Object.assign(document.createElement('i'), { textContent: '…' }); const b = Object.assign(document.createElement('button'), { type: 'button', textContent: v, ariaLabel: `Page ${v}` }); if (v === p) b.setAttribute('aria-current', 'page'); return b; })); place(); if (focus) nums.querySelector('[aria-current]').focus();
+    for (const b of s.querySelectorAll('.by')) b.ariaDisabled = String(at + +b.dataset.by < 1 || at + +b.dataset.by > OF);
+  };
+  for (const b of s.querySelectorAll('.by')) b.onclick = () => { if (b.ariaDisabled !== 'true') go(at + +b.dataset.by); };
+  nums.onclick = (e) => { const b = e.target.closest('button'); if (b) go(+b.textContent, true); }; s.querySelector('form').onsubmit = (e) => { e.preventDefault(); go(+field.value); field.select(); }; field.onfocus = () => field.select(); field.onblur = () => { field.value = at; };
+  field.onkeydown = (e) => { const d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); go(at + d); } if (e.key === 'Escape') { field.value = at; field.select(); } };
+  go(at); new ResizeObserver(place).observe(s); document.fonts?.ready.then(place);
+}
+</script>

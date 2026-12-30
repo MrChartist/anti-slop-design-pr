@@ -1,0 +1,56 @@
+<!--
+id: foot-tiny
+title: One line, and all the rest folded into it
+use: a portfolio, a letter, an app page, any page that ends in quiet and still owes people the links
+not: a shop where people come down here on purpose; give them the open list
+motion: the line itself grows into the sheet on a spring, upwards, over the last of the page, so nothing on the page moves; the words follow 30ms apart, and it shuts faster than it opened
+keys: Enter on the line opens it and goes to the first link, Escape shuts it and comes back
+picture: place-20.webp, a picture that is nearly nothing
+-->
+<style>
+.c-foot-tiny{--k:#1d2f57;container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:#d7e2f3;color:var(--k);font-family:var(--font-body)}
+.c-foot-tiny .in{position:relative;height:clamp(34rem,66.7cqi,46rem);overflow:clip}
+.c-foot-tiny .in>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transition:scale .9s var(--ease-out),filter .5s}
+.c-foot-tiny.open .in>img{scale:1.045;filter:blur(3px)}
+.c-foot-tiny h2{position:absolute;inset:clamp(30px,5cqi,54px) 20px auto;margin:0;text-align:center;font:var(--display-weight) clamp(2rem,4.8cqi,3.2rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-foot-tiny footer{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:var(--w,25rem);height:var(--h,60px);max-width:calc(100% - 28px);box-sizing:border-box;overflow:clip;border-radius:30px;corner-shape:var(--corner);background:linear-gradient(rgb(255 255 255/.8),rgb(255 255 255/.58));-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.9),inset 0 1.5px .5px #fff,0 0 0 .5px rgb(29 47 87/.1),0 26px 50px -22px rgb(29 47 87/.55);transition:width .34s var(--ease-out),height .34s var(--ease-out),border-radius .3s}
+.c-foot-tiny.open footer{--w:min(56rem,100cqi - 40px);--h:var(--full,24rem);border-radius:44px;transition:width .5s var(--spring),height .52s var(--spring),border-radius .3s}
+.c-foot-tiny .line{all:unset;box-sizing:border-box;position:absolute;inset:auto 0 0;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;height:60px;padding:0 9px 0 26px;cursor:pointer;font-weight:600;font-size:1.0625rem;letter-spacing:-.012em;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.c-foot-tiny .line .more{display:grid;opacity:.92}.c-foot-tiny .line .more span{grid-area:1/1;text-align:right;transition:opacity .2s}.c-foot-tiny .line .more .shut,.c-foot-tiny.open .line .more .see{opacity:0}.c-foot-tiny.open .line .more .shut{opacity:1}
+.c-foot-tiny .dot{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--k);color:#fff;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 6px 12px -5px rgb(29 47 87/.7);transition:rotate .5s var(--spring),scale .3s var(--spring)}.c-foot-tiny .dot svg{width:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.c-foot-tiny.open .dot{rotate:135deg}.c-foot-tiny .line:active .dot{scale:.88}
+@media (hover:hover){.c-foot-tiny:not(.open) footer:hover{--w:26.5rem}.c-foot-tiny .all a:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.24em}}
+.c-foot-tiny .line:focus-visible{outline:3px solid var(--k);outline-offset:-5px;border-radius:30px}
+.c-foot-tiny .all{position:absolute;left:0;right:0;bottom:60px;display:grid;grid-template-columns:1.9fr 1fr 1fr;gap:20px 28px;padding:clamp(24px,3.6cqi,38px) clamp(24px,3.8cqi,40px) 26px;visibility:hidden;transition:visibility 0s .2s}.c-foot-tiny.open .all{visibility:visible;transition:none}
+.c-foot-tiny .all>*>*{opacity:0;transform:translateY(16px);transition:opacity .12s,transform .2s}.c-foot-tiny.open .all>*>*{opacity:1;transform:none;transition:opacity .3s calc(90ms + var(--n)*30ms),transform .5s var(--spring) calc(70ms + var(--n)*30ms)}
+.c-foot-tiny .all a{display:grid;align-items:center;min-height:48px;color:inherit;text-decoration:none;font-weight:600;font-size:1.0625rem}.c-foot-tiny .all .big a{min-height:64px;font:var(--display-weight) clamp(1.9rem,4cqi,2.7rem)/1 var(--font-display);letter-spacing:-.045em;font-stretch:var(--display-stretch)}
+.c-foot-tiny .all a:focus-visible{outline:3px solid var(--k);outline-offset:1px;border-radius:12px}
+.c-foot-tiny .all p{margin:0;line-height:1.5;padding-top:12px;font-weight:550;text-wrap:pretty}
+@container (max-width:44rem){.c-foot-tiny .in{height:41rem}.c-foot-tiny .line{padding-left:22px}.c-foot-tiny footer{bottom:14px}.c-foot-tiny.open footer{--w:100cqi}.c-foot-tiny .all{grid-template-columns:1fr 1fr;gap:6px 16px}.c-foot-tiny .all .big{grid-column:1/-1}.c-foot-tiny .all .big a{min-height:56px}}
+@container (max-width:27rem){.c-foot-tiny .line{font-size:1rem;gap:9px}.c-foot-tiny:not(.open) .y{display:none}.c-foot-tiny.open .more{width:0;overflow:clip}}
+@media (prefers-reduced-transparency:reduce){.c-foot-tiny footer{background:#eef3fb;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){.c-foot-tiny,.c-foot-tiny *,.c-foot-tiny.open footer,.c-foot-tiny.open .all>*>*{transition:none!important}}
+/* With no script there is nothing to open it, so it lies open. */
+.c-foot-tiny:not(.js) .in{height:auto;min-height:41rem;display:flex;flex-direction:column;justify-content:flex-end;padding-top:14rem;box-sizing:border-box}.c-foot-tiny:not(.js) footer{position:relative;left:auto;bottom:auto;translate:none;width:auto;height:auto;margin:0 14px 14px;flex:none}.c-foot-tiny:not(.js) .all{position:static;visibility:visible}.c-foot-tiny:not(.js) .all>*>*{opacity:1;transform:none}.c-foot-tiny:not(.js) .line{display:none}
+</style>
+<div class="c-foot-tiny"><div class="in">
+  <img src="pictures/place-20.webp" alt="A bridge and a city, nearly gone in blue fog">
+  <h2>By ten it had lifted, and we could see how far we had come.</h2>
+  <footer aria-label="Foot of the page">
+    <div class="all" id="foot-tiny-all"><nav class="big" aria-label="Foot of the page"><a href="#/walks">All forty walks</a><a href="#/book">The book of them</a><a href="#/letter">One letter a month</a></nav><nav aria-label="Small things"><a href="#/maps">Maps to print</a><a href="#/dogs">With a dog</a><a href="#/mistakes">Found a mistake</a></nav><div><a href="tel:01632960109">01632 960 109</a><a href="#/privacy">Privacy</a><p>Made on foot, by two people and a flask.</p></div></div>
+    <button class="line" type="button" aria-expanded="false" aria-controls="foot-tiny-all"><span class="c"></span><span class="more"><span class="see">Everything else</span><span class="shut" aria-hidden="true">Fold it up</span></span><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+  </footer>
+  <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
+</div></div>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-foot-tiny')) {
+  const $ = (q) => s.querySelector(q), line = (s.classList.add('js'), $('.line')), all = $('.all'), say = $('[role=status]'), id = `foot-tiny-${Math.random().toString(36).slice(2, 7)}`; all.id = id; line.setAttribute('aria-controls', id);
+  $('.c').textContent = `Slow Morning © ${new Date().getFullYear()}`; $('.c').innerHTML = $('.c').textContent.replace(/ ©.*/, '<span class="y">$&</span>'); let n = 0; for (const g of all.children) for (const e of g.children) e.style.setProperty('--n', n++);
+  const open = (o, inside) => { if (o) { s.classList.add('open'); fit(); } else s.classList.remove('open'); line.ariaExpanded = String(o); $('.see').ariaHidden = String(o); $('.shut').ariaHidden = String(!o); say.textContent = o ? 'Everything else, eight links' : 'Folded up'; if (o && inside) all.querySelector('a').focus({ preventScroll: true }); };
+  /* The sheet is as tall as what is in it, once it is as wide as it will be. */
+  const fit = () => { const w = Math.min(896, s.clientWidth - 40, s.clientWidth <= 704 ? s.clientWidth - 28 : 9e3); all.style.width = `${w}px`; s.style.setProperty('--full', `${all.offsetHeight + 60}px`); };
+  line.onclick = () => open(!s.classList.contains('open'), line.matches(':focus-visible')); new ResizeObserver(fit).observe(s); fit();
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && s.classList.contains('open')) { open(false); line.focus({ preventScroll: true }); } });
+  document.addEventListener('pointerdown', (e) => { if (s.classList.contains('open') && !e.target.closest('.c-foot-tiny footer')) open(false); });
+  s.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a) { e.preventDefault(); say.textContent = `Opening: ${a.textContent}`; } });
+}
+</script>

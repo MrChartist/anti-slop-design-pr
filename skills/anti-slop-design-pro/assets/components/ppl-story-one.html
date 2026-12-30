@@ -1,0 +1,54 @@
+<!--
+id: ppl-story-one
+title: One person, one photograph, and five questions that move the light
+use: somebody worth two minutes: a maker, a founder, the woman on the old photograph in your hall
+not: without a large photograph and answers you can prove
+motion: the photograph moves to the answer in 900ms and the light arrives a moment after it; without motion both are simply there
+keys: the questions are one list, Tab goes through, Enter asks; arrows go up and down
+picture: person-duke.webp, by Howard Hollem, August 1942. Every answer can be seen in it or stands in its caption; the places are numbers in the script
+-->
+<style>
+.c-ppl-story-one{container-type:inline-size;position:relative;isolation:isolate;font:500 1.0625rem/1.42 var(--font-body)}
+.c-ppl-story-one *{box-sizing:border-box}
+.c-ppl-story-one :where(h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-ppl-story-one :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ppl-story-one :where(p){text-wrap:pretty}
+.c-ppl-story-one button{font:inherit;color:inherit}
+.c-ppl-story-one button{padding:0;border:0;background:none;text-align:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-ppl-story-one a{color:inherit;-webkit-tap-highlight-color:transparent}
+.c-ppl-story-one img{display:block;max-width:none}
+.c-ppl-story-one :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-ppl-story-one [hidden]{display:none!important}
+.c-ppl-story-one .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ppl-story-one{overflow:hidden;height:clamp(43rem,66.7cqi,50rem);border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .13 .02 60);color:#fff}
+.c-ppl-story-one .p{position:absolute;z-index:-2;right:0;top:0;width:72%;height:100%;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}
+.c-ppl-story-one .p img{position:absolute;inset:0;width:100%;height:100%;height:auto;aspect-ratio:4/5;transform-origin:0 0;transition:transform .9s cubic-bezier(.4,0,.1,1),filter .9s;will-change:transform}
+.c-ppl-story-one .p::after{content:"";position:absolute;inset:-60%;background:radial-gradient(circle var(--r,60rem) at 50% 50%,#0000 30%,oklch(from var(--accent) .13 .02 60/.82) 100%);translate:var(--lx,0) var(--ly,0);transition:translate 1.1s cubic-bezier(.3,0,.1,1) .08s}
+.c-ppl-story-one::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,oklch(from var(--accent) .13 .02 60) 26%,#0000 60%)}
+.c-ppl-story-one .w{display:flex;flex-direction:column;justify-content:center;height:100%;width:min(33rem,54%);padding:0 0 0 clamp(22px,4.4cqi,52px)}
+.c-ppl-story-one .o{display:block;width:100%;min-height:52px;padding:7px 0;font-size:clamp(1.5rem,3cqi,2.05rem);line-height:1.14;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);opacity:.62;transition:opacity .3s,font-size .45s var(--ease-out)}
+.c-ppl-story-one .on .o{opacity:1;font-size:clamp(2.7rem,6.3cqi,4.5rem);line-height:.98;padding:16px 0 10px}
+.c-ppl-story-one .o:focus-visible{border-radius:10px;opacity:1}
+.c-ppl-story-one .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease-out)}
+.c-ppl-story-one .on .a{grid-template-rows:1fr}
+.c-ppl-story-one .a p{overflow:hidden;font-size:1.1875rem;font-weight:550;max-width:24em;opacity:0;transition:opacity .2s}
+.c-ppl-story-one .on .a p{opacity:1;transition:opacity .4s .25s}
+.c-ppl-story-one .on .a p::after{content:"";display:block;height:20px}
+@media (hover:hover){.c-ppl-story-one .o:hover{opacity:1}}
+@container (max-width:39.99rem){.c-ppl-story-one{height:49rem}.c-ppl-story-one .p{width:100%;height:25rem;-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}.c-ppl-story-one::before{background:linear-gradient(#0000 18rem,oklch(from var(--accent) .13 .02 60) 25rem)}.c-ppl-story-one .w{width:auto;padding:0 22px 22px;justify-content:end}.c-ppl-story-one .o{min-height:46px;font-size:1.4rem;padding:5px 0}.c-ppl-story-one .on .o{font-size:2.6rem;padding:12px 0 8px}}
+@media (prefers-reduced-motion:reduce){.c-ppl-story-one *,.c-ppl-story-one ::before,.c-ppl-story-one ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-ppl-story-one" aria-labelledby="ppl-story-one-h"><div class="p"><img src="pictures/person-duke.webp" alt="Doris Duke at a workbench, sleeves rolled up, her eyes on what is in her hands"></div><div class="w"><h2 class="sr" id="ppl-story-one-h">One photograph, five questions</h2><div class="l"></div></div></section>
+<script type="module" async>
+/* question, answer, the point of the photograph it is about (across, down, 0 to 1), how close, brightness, how wide the light is in rem */
+const ASK = [['Who is she?', 'Doris Duke, at her bench at the Naval Air Base in Corpus Christi, Texas.', .52, .4, 1, 1.04, 62], ['What does she do?', 'She takes spark plugs that have flown, and makes them good again.', .82, .36, 1.75, 1.05, 46], ['What does the patch say?', 'We keep them flying. It has one wing.', .7, .59, 2.5, 1.12, 38], ['And on her wrist?', 'A thin gold chain. She keeps it on for work.', .68, .66, 2.3, 1.02, 38], ['Who was there?', 'Howard Hollem, with colour film, in August 1942. He worked for the government, so the picture is everybody’s.', .5, .36, 1.42, .98, 48]];
+for (const s of document.querySelectorAll('.c-ppl-story-one')) {
+  const l = s.querySelector('.l'), box = s.querySelector('.p'), img = box.querySelector('img'); let now = 0;
+  l.innerHTML = ASK.map(([q, a], i) => `<div class="i"><button class="o" type="button" aria-expanded="false" aria-controls="ppl-story-one-a${i}">${q}</button><div class="a" id="ppl-story-one-a${i}"><p>${a}</p></div></div>`).join(''); const all = [...l.children];
+  /* The point goes to the middle of what is free, as far as the photograph reaches. */
+  const put = () => { const [, , x, y, z, b, r] = ASK[now], W = box.clientWidth, H = box.clientHeight, k = Math.max(1, H / (W * 1.25)) * z, w = W * k, h = w * 1.25, slim = s.clientWidth < 640, mx = W * (slim ? .5 : .6), my = H * (slim ? .46 : .47), tx = Math.min(0, Math.max(W - w, mx - x * w)), ty = Math.min(0, Math.max(H - h, my - y * h));
+    img.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${k.toFixed(4)})`; img.style.filter = `brightness(${b})`; box.style.setProperty('--r', `${r * (slim ? .6 : 1)}rem`); box.style.setProperty('--lx', `${(x * w + tx - W / 2).toFixed(0)}px`); box.style.setProperty('--ly', `${(y * h + ty - H / 2).toFixed(0)}px`); };
+  const ask = (i, focus) => { now = (i + all.length) % all.length; all.forEach((e, k) => { const y = k === now; e.classList.toggle('on', y); e.querySelector('.o').ariaExpanded = String(y); e.querySelector('.a').inert = !y; }); if (focus) all[now].querySelector('.o').focus({ preventScroll: true }); put(); };
+  all.forEach((e, i) => { e.querySelector('.o').onclick = () => ask(i); }); l.addEventListener('keydown', (e) => { const n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (n) { e.preventDefault(); ask(now + n, true); } }); new ResizeObserver(put).observe(box); ask(0);
+}
+</script>

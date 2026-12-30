@@ -1,0 +1,77 @@
+<!--
+id: move-ink-spread
+title: A new colour spreads like ink from the place you pressed
+use: changing the colour of a whole page or card: a theme, a cover, a team, a season
+not: small changes of state, or a switch people press many times an hour
+motion: the ink runs out from the finger, fast and then slower, along the fibres of the paper, 1.4 seconds; the words change colour exactly where it has reached them. Press again on the way and the next ink starts on top while the first still runs
+keys: Tab to the five dishes, Enter pours one out from where it stands
+scene: a sheet printed in one ink, a tide that runs off its edges with the photograph sea-1.webp printed into it, and five porcelain dishes; colours of your own go into the list in the script
+-->
+<style>
+.c-move-ink-spread{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:clamp(36rem,66.6cqi,58rem);border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-move-ink-spread *{box-sizing:border-box}.c-move-ink-spread [hidden]{display:none!important}
+.c-move-ink-spread h2{margin:0;font:var(--display-weight) var(--h,clamp(2.5rem,6cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-move-ink-spread p{margin:0;font-weight:500;font-size:1.0625rem;text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){.c-move-ink-spread *,.c-move-ink-spread ::before,.c-move-ink-spread ::after{transition:none!important;animation:none!important}}
+.c-move-ink-spread{--g:oklch(from var(--accent) .945 .02 92);--i:oklch(from var(--accent) .3 .08 258);background:var(--g);color:var(--i);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-move-ink-spread canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+/* The sea itself, printed into the tide in whatever ink lies there */
+.c-move-ink-spread .sea{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;scale:1 -1;filter:grayscale(1) contrast(1.35) brightness(1.02);mix-blend-mode:hard-light;opacity:.66;pointer-events:none;-webkit-mask:linear-gradient(0deg,#000 60%,#0000 84%);mask:linear-gradient(0deg,#000 60%,#0000 84%)}.c-move-ink-spread .wv{position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:hard-light}.c-move-ink-spread:not(.gl) .wv{display:none}
+.c-move-ink-spread .in{position:absolute;inset:clamp(22px,4cqi,40px) clamp(20px,4cqi,44px);display:grid;grid-template-rows:auto 1fr auto;cursor:pointer;user-select:none;-webkit-user-select:none}
+.c-move-ink-spread h2{--h:clamp(2.75rem,8.8cqi,8rem);max-width:9ch;line-height:1}.c-move-ink-spread p{max-width:24ch;font-size:clamp(1.0625rem,1.75cqi,1.6rem)}
+.c-move-ink-spread .low{grid-row:3;display:flex;justify-content:space-between;align-items:end;gap:20px}
+.c-move-ink-spread.gl :is(h2,p){color:#0000}
+.c-move-ink-spread .set{display:flex;gap:clamp(6px,1.3cqi,18px);margin:0 -4px -4px 0}
+/* A small white dish: glaze outside, the ink lies a little deeper and has the window in it. */
+.c-move-ink-spread .pot{all:unset;box-sizing:border-box;position:relative;flex:none;width:clamp(50px,6.4cqi,92px);aspect-ratio:1;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;background:radial-gradient(circle,#0000 57%,rgb(0 0 0/.16) 62%,#0000 70%),linear-gradient(150deg,#fff 20%,#e4e6e8 62%,#c6cacf);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.8),inset 0 -2px 3px rgb(0 0 0/.12),0 1px 2px rgb(0 0 0/.3),0 6px 9px -3px rgb(0 0 0/.4),0 20px 26px -10px rgb(0 0 0/.55);transition:translate .35s var(--spring),box-shadow .3s}
+.c-move-ink-spread .pot::before{content:"";position:absolute;inset:16%;border-radius:50%;background:radial-gradient(70% 60% at 62% 84%,rgb(255 255 255/.24),#0000),radial-gradient(circle at 50% 56%,var(--c) 52%,color-mix(in oklab,var(--c),#000 34%) 100%);box-shadow:inset 0 3px 5px rgb(0 0 0/.42),0 1px .5px rgb(255 255 255/.9)}
+.c-move-ink-spread .pot::after{content:"";position:absolute;left:28%;top:25%;width:25%;height:15%;border-radius:50% 46% 40% 54%;rotate:-32deg;background:linear-gradient(#fff,rgb(255 255 255/.5));filter:blur(.8px);opacity:.92}
+/* The one the sheet is covered with is poured out: a thin rest stays in the dish. */
+.c-move-ink-spread .pot[aria-pressed=true]::before{background:radial-gradient(circle at 50% 58%,color-mix(in oklab,var(--c) 34%,#fff) 0 44%,color-mix(in oklab,var(--c) 78%,#fff) 66%,color-mix(in oklab,var(--c) 40%,#fff) 72%);box-shadow:inset 0 3px 5px rgb(0 0 0/.24),0 1px .5px rgb(255 255 255/.9)}.c-move-ink-spread .pot[aria-pressed=true]::after{opacity:.6}
+.c-move-ink-spread .pot:active{translate:0 2px}.c-move-ink-spread .pot:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #000,0 0 0 9px #000}
+@media (hover:hover){.c-move-ink-spread .pot:hover{translate:0 -4px}}
+@container (max-width:40rem){.c-move-ink-spread h2{--h:14.6cqi}.c-move-ink-spread .low{flex-direction:column;align-items:start;gap:16px}.c-move-ink-spread .set{align-self:stretch;justify-content:space-between;margin:0}.c-move-ink-spread .pot{width:min(56px,15cqi)}}
+@media (forced-colors:active){.c-move-ink-spread.gl :is(h2,p){color:CanvasText}.c-move-ink-spread canvas{display:none}}
+</style>
+<section class="c-move-ink-spread" aria-labelledby="move-ink-spread-h">
+  <canvas aria-hidden="true"></canvas><div class="wv" aria-hidden="true"><img class="sea" src="pictures/sea-1.webp" alt=""></div>
+  <div class="in"><h2 id="move-ink-spread-h">Which ink for the tide tables?</h2><div class="low"><p role="status">Printed in harbour blue. Press the paper to try the next one.</p><div class="set" role="group" aria-label="Inks"></div></div></div>
+</section>
+<script type="module">
+// name, the sheet covered with it, what is printed on it: lightness, chroma, hue
+const INKS = [['Bare paper', [.945, .02, 92], [.3, .08, 258]], ['Madder', [.5, .175, 27], [.95, .035, 82]], ['Indigo', [.31, .115, 266], [.92, .055, 205]], ['Moss', [.43, .085, 148], [.94, .075, 112]], ['Marigold', [.82, .15, 78], [.29, .075, 38]]];
+const FRAG = `precision highp float;uniform vec2 z;uniform float q;uniform sampler2D m;uniform vec3 bg,bi,g[4],k[4];uniform vec3 a[4];
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){vec2 p=vec2(gl_FragCoord.x,z.y-gl_FragCoord.y)/q;float t=texture2D(m,gl_FragCoord.xy/z).a;
+vec2 r=mat2(.951,.309,-.309,.951)*p;float fib=n(r*vec2(.03,.2))*.4+n(r*vec2(.07,.55)+7.)*.35+n(r*vec2(.16,1.1)+3.)*.25,cloud=n(p*.011+5.)*.6+n(p*.03)*.4,wash=n(p*.0042+1.7)*.62+n(p*.013+8.)*.38,grain=h(floor(p*q));
+vec3 c=mix(bg,bi,t);
+/* Ink pools: a slow wash of light and dark, darker where it stopped last, a thin fringe of its own water running ahead along the fibres. */
+for(int i=0;i<4;i++){float R=a[i].z;if(R<=0.)continue;vec2 d=mat2(.951,.309,-.309,.951)*(p-a[i].xy);float D=length(d*vec2(.9,1.1)),s=min(R,260.)*.0038+.12;
+D+=((fib-.5)*30.+(cloud-.5)*150.+(n(p*.019+2.)-.5)*90.+(n(p*.06+4.)-.5)*26.)*s;float e=R-D,on=smoothstep(-1.,4.,e),wet=exp(-max(e,0.)*.035)*on,line=exp(-abs(e-3.)*.3)*on,damp=smoothstep(-46.,0.,e)*(1.-on);
+vec3 w=mix(g[i],k[i],t);w*=1.-.3*wet-.16*line;w+=(1.-w)*.09*smoothstep(0.,90.,e)*exp(-e*.009);c=mix(c,c*mix(vec3(1.),g[i]*.5+.5,.55),damp*damp);c=mix(c,w,on);}
+c*=1.+(wash-.5)*mix(.17,.035,dot(c,vec3(.3,.5,.2)));c*=1.-.022*(fib-.4)-.012*(grain-.5);gl_FragColor=vec4(c,1);}`;
+for (const s of document.querySelectorAll('.c-move-ink-spread')) {
+  const $ = (q) => s.querySelector(q), cv = $('canvas'), sheet = $('.in'), say = $('p'), set = $('.set'), calm = matchMedia('(prefers-reduced-motion:reduce)'), ok = ([l, c, h]) => `oklch(from var(--accent) ${l} ${c} ${h})`;
+  set.innerHTML = INKS.map(([n, g], i) => `<button class="pot" type="button" aria-label="${n}" aria-pressed="${!i}" style="--c:${i ? ok(g) : 'oklch(from var(--accent) .84 .02 230)'}"></button>`).join('');
+  const pots = [...set.querySelectorAll('.pot')], text = document.createElement('canvas'), tc = text.getContext('2d'); let now = 0, base = 0, runs = [], W = 0, H = 0, q = 1, gl, U, rgb;
+  const paint = (i) => { s.style.setProperty('--g', ok(INKS[i][1])); s.style.setProperty('--i', ok(INKS[i][2])); };
+  try { gl = cv.getContext('webgl', { antialias: false }); const pr = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'], [gl.FRAGMENT_SHADER, FRAG]]) { const x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); gl.attachShader(pr, x); } gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw 0; gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'p'), 2, gl.FLOAT, false, 0, 0); U = (n) => gl.getUniformLocation(pr, n);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); s.classList.add('gl'); } catch { gl = null; }
+  // The tide and the words are set once in black; the ink decides for every point which two colours meet there. What stands in the water is left out of the print.
+  const type = () => { if (!gl) return; text.width = cv.width; text.height = cv.height; tc.setTransform(q, 0, 0, q, 0, 0); const o = s.getBoundingClientRect(), r = document.createRange(), slim = W < 640; tc.fillStyle = '#000';
+    let line = `M0 ${H}`; tc.beginPath(); tc.moveTo(0, H); for (let x = 0; x < W + 2; x += 2) { const u = x / W, up = .5 + .5 * Math.cos((u - (slim ? .7 : .57)) / .45 * 6.2832); const y = H * (slim ? .635 - .115 * up : .74 - (u < .345 ? 0 : .31 * up)); tc.lineTo(x, y); line += `L${x} ${y.toFixed(1)}`; } tc.lineTo(W, H); tc.fill(); $('.wv').style.clipPath = `path('${line}L${W} ${H}Z')`;
+    for (const el of s.querySelectorAll('h2,p')) { const st = getComputedStyle(el), node = el.firstChild; tc.globalCompositeOperation = el === say ? 'destination-out' : 'source-over'; tc.font = `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`; if ('fontStretch' in tc) try { const f = parseFloat(st.fontStretch); tc.fontStretch = f < 70 ? 'extra-condensed' : f < 85 ? 'condensed' : f > 110 ? 'expanded' : 'normal'; } catch { /* as it comes */ } tc.textBaseline = 'alphabetic'; const up = tc.measureText('H').fontBoundingBoxAscent; for (let i = 0; i < node.length; i++) { r.setStart(node, i); r.setEnd(node, i + 1); const b = r.getBoundingClientRect(); if (b.width) tc.fillText(node.data[i], b.left - o.left, b.top - o.top + up); } }
+    tc.globalCompositeOperation = 'source-over';
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, text); };
+  const draw = () => { if (!gl || !W) return; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U('z'), cv.width, cv.height); gl.uniform1f(U('q'), q); gl.uniform3fv(U('bg'), rgb[base][0]); gl.uniform3fv(U('bi'), rgb[base][1]); const a = [], g = [], k = []; for (let i = 0; i < 4; i++) { const r = runs[i]; a.push(...(r ? [r.x, r.y, r.r] : [0, 0, 0])); g.push(...rgb[r ? r.n : 0][0]); k.push(...rgb[r ? r.n : 0][1]); } gl.uniform3fv(U('a[0]'), a); gl.uniform3fv(U('g[0]'), g); gl.uniform3fv(U('k[0]'), k); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  const step = (dt) => { const far = Math.hypot(W, H) * 1.5 + 160; runs.forEach((r) => { r.r += ((far - r.r) * 1.05 + 60) * dt; }); let i = runs.length; while (i--) if (runs[i].r > r1(runs[i])) { base = runs[i].n; runs.splice(0, i + 1); break; } return runs.length > 0; };
+  const r1 = (r) => Math.max(...[[0, 0], [W, 0], [0, H], [W, H]].map(([x, y]) => Math.hypot(x - r.x, y - r.y))) * 1.12 + 190;
+  let raf = 0, last = 0; const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }, tick = (now) => { let dt = Math.min(.2, (now - last) / 1000), on = true; last = now; for (; dt > 0 && on; dt -= .004) on = step(Math.min(dt, .004)); draw(); raf = on ? requestAnimationFrame(tick) : 0; };
+  const pourOut = (n, x, y) => { if (n === now) return; now = n; pots.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); paint(n); say.textContent = n ? `${INKS[n][0]}. ${INKS[(n + 1) % 5][0]} is next.` : 'Bare paper again, printed in harbour blue. Madder is next.'; if (!gl) return; type(); if (calm.matches) { base = n; runs = []; draw(); cv.animate([{ opacity: .3 }, { opacity: 1 }], 220); return; } if (runs.length > 3) base = runs.shift().n; runs.push({ n, x, y, r: 1 }); run(); };
+  pots.forEach((b, i) => b.addEventListener('click', (e) => { e.stopPropagation(); const o = s.getBoundingClientRect(), r = b.getBoundingClientRect(); pourOut(i, r.left + r.width / 2 - o.left, r.top + r.height * .3 - o.top); }));
+  sheet.addEventListener('click', (e) => { if (e.target.closest('.pot')) return; const o = s.getBoundingClientRect(); pourOut((now + 1) % 5, e.clientX - o.left, e.clientY - o.top); });
+  const size = () => { q = Math.min(2, devicePixelRatio || 1); W = s.clientWidth; H = s.clientHeight; if (!gl) return; cv.width = W * q; cv.height = H * q; const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), hold = document.createElement('i'); s.append(hold); rgb = INKS.map((k) => [1, 2].map((j) => { hold.style.backgroundColor = ok(k[j]); c.fillStyle = getComputedStyle(hold).backgroundColor; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3).map((x) => x / 255); })); hold.remove(); type(); draw(); };
+  new ResizeObserver(size).observe(s); document.fonts?.ready.then(size);
+}
+</script>

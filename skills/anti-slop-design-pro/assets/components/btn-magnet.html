@@ -1,0 +1,48 @@
+<!--
+id: btn-magnet
+title: A button that leans towards the hand
+use: one large round invitation over a picture, on a page people visit once: a film, a place, a show
+not: tools, forms, lists or anything pressed twice a day; a target that moves is a nuisance there
+motion: within reach it leans a third of the way to the pointer on a spring, the words a little more than the button; on touch and with reduced motion it stays still
+keys: Tab reaches it, Enter or Space goes in and comes back
+picture: your own, wide, with one thing worth going closer to
+-->
+<style>
+.c-btn-magnet{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:end;min-height:min(42rem,86vh);padding:clamp(20px,4.4cqi,48px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000;font-family:var(--font-body)}
+.c-btn-magnet>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:58% 50%;transform-origin:58% 44%;transition:scale 1.1s var(--ease-out)}
+.c-btn-magnet.in>img{scale:2.1}
+.c-btn-magnet::after{content:"";position:absolute;inset:40% 0 0;z-index:-1;background:linear-gradient(#0000,rgb(0 0 0/.5) 70%);pointer-events:none}
+.c-btn-magnet h2{margin:0;max-width:13ch;font:var(--display-weight) clamp(2.5rem,8.6cqi,5.75rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 40px rgb(0 0 0/.45)}
+.c-btn-magnet p{margin:14px 0 0;min-height:1.5em;font-weight:500;text-shadow:0 1px 14px rgb(0 0 0/.8)}
+.c-btn-magnet .pull{all:unset;box-sizing:border-box;position:absolute;right:clamp(24px,13cqi,150px);top:clamp(40px,12cqi,120px);width:clamp(132px,19cqi,188px);aspect-ratio:1;border-radius:min(var(--radius-control),50%);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* The target stays put; only its face leans, so it can never run away from the pointer. */
+.c-btn-magnet .face{display:grid;place-items:center;width:100%;height:100%;border-radius:inherit;translate:calc(var(--x,0)*1px) calc(var(--y,0)*1px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .4s var(--spring)}
+.c-btn-magnet .word{display:grid;justify-items:center;gap:8px;translate:calc(var(--x,0)*.35px) calc(var(--y,0)*.35px);font-weight:600;font-size:clamp(1.0625rem,2cqi,1.3rem);letter-spacing:-.015em}
+.c-btn-magnet svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.c-btn-magnet svg path{transition:rotate .5s var(--spring);transform-origin:center}
+.c-btn-magnet.in svg path{rotate:180deg}
+.c-btn-magnet .pull:active .face{scale:.94}
+.c-btn-magnet .pull:focus-visible .face{outline:3px solid #fff;outline-offset:5px;box-shadow:0 0 0 11px rgb(0 0 0/.5)}
+@media (hover:hover){.c-btn-magnet .pull:hover .face{scale:1.05}.c-btn-magnet .pull:active .face{scale:.96}}
+@container (max-width:34rem){.c-btn-magnet .pull{right:auto;left:50%;translate:-50% 0;top:22%}}
+@media (forced-colors:active){.c-btn-magnet .face{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-magnet :is(img,.face,svg path){transition:none}.c-btn-magnet .face,.c-btn-magnet .word{translate:none}}
+</style>
+<section class="c-btn-magnet" aria-labelledby="btn-magnet-h">
+  <img src="pictures/poppies.webp" alt="Red poppies in tall grass against a deep blue sky, the sun behind them">
+  <div><h2 id="btn-magnet-h">June lasts nine days here</h2><p role="status">The path is open from sunrise.</p></div>
+  <button class="pull" type="button" aria-pressed="false"><span class="face"><span class="word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span class="t">Go closer</span></span></span></button>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-btn-magnet')) {
+  const b = s.querySelector('.pull'), t = s.querySelector('.t'), say = s.querySelector('p'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  // A spring for each direction: where it is, how fast, where it wants to be.
+  let x = 0, y = 0, vx = 0, vy = 0, tx = 0, ty = 0, on = 0, was = 0;
+  const step = (now) => { const n = Math.min(4, Math.max(1, Math.round((now - was) / 8.33))); was = now; for (let i = 0; i < n; i++) { vx = (vx + (tx - x) * .045) * .84; vy = (vy + (ty - y) * .045) * .84; x += vx; y += vy; }
+    const still = Math.hypot(vx, vy, tx - x, ty - y) < .05; if (still) { x = tx; y = ty; } b.style.setProperty('--x', x.toFixed(2)); b.style.setProperty('--y', y.toFixed(2)); on = still || !s.isConnected ? 0 : requestAnimationFrame(step); };
+  const to = (a, c) => { tx = a; ty = c; if (!on) { was = performance.now(); on = requestAnimationFrame(step); } };
+  s.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || calm.matches) return; const r = b.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, far = Math.hypot(dx, dy) / (r.width * 1.25), k = far < 1 ? .36 * (1 - far ** 3) : 0; to(dx * k, dy * k); });
+  s.addEventListener('pointerleave', () => to(0, 0));
+  b.addEventListener('click', () => { const go = s.classList.toggle('in'); b.ariaPressed = String(go); t.textContent = go ? 'Step back' : 'Go closer'; say.textContent = go ? 'Each flower is open for a single day.' : 'The path is open from sunrise.'; });
+}
+</script>

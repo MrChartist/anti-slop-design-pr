@@ -1,0 +1,43 @@
+<!--
+id: feature-list
+title: A long list, one of them shown
+use: six to twelve things that all matter, where a name says most and a picture says the rest
+not: three things; show all three. Or a list whose pictures are all the same screenshot
+motion: the picture changes over 220ms where it is; on a phone the row opens to its own height
+keys: up and down walk the list, the picture follows; every row is a radio, so one is always shown
+picture: one for each row
+-->
+<style>
+.c-longlist{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-longlist .w{display:grid;gap:22px;padding:12px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-longlist h3{margin:0;font:var(--display-weight) clamp(1.85rem,4.4cqi,2.75rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:14ch;padding:clamp(14px,3cqi,30px) clamp(10px,2cqi,22px) 0}
+.c-longlist ul{list-style:none;margin:0;padding:0;display:grid;gap:2px;align-content:start}
+.c-longlist li{border-radius:var(--r-s);corner-shape:var(--corner);transition:background-color .2s}.c-longlist li:has(:checked){background:var(--soft);box-shadow:var(--soft-edge)}
+.c-longlist label{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:0 clamp(12px,2cqi,22px);border-radius:var(--r-s);corner-shape:var(--corner);cursor:pointer;color:var(--muted);font-size:1.125rem;font-weight:600;-webkit-tap-highlight-color:transparent}
+.c-longlist label span{margin-left:auto;font-weight:500;font-size:1rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-longlist input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-longlist label:has(:checked){color:var(--ink)}.c-longlist label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px;z-index:1}
+.c-longlist .open{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s var(--ease-move)}.c-longlist li:has(:checked) .open{grid-template-rows:1fr}.c-longlist .open>div{min-height:0;overflow:clip;visibility:hidden;transition:visibility .26s}.c-longlist li:has(:checked) .open>div{visibility:visible}
+.c-longlist .open p{margin:0;padding:0 clamp(12px,2cqi,22px) 16px;max-width:44ch;font-weight:500;line-height:1.45}.c-longlist .open img{display:block;width:calc(100% - 16px);aspect-ratio:3/2;object-fit:cover;margin:0 8px 8px;border-radius:calc(var(--r-s) - 4px);corner-shape:var(--corner)}
+.c-longlist .big{display:none}
+@media (hover:hover){.c-longlist label:hover{color:var(--ink)}}
+@container (min-width:48rem){
+  .c-longlist .w{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;column-gap:clamp(18px,3cqi,34px)}.c-longlist ul{padding:0 0 clamp(6px,1.4cqi,14px) clamp(0px,.6cqi,6px)}
+  .c-longlist .open img{display:none}.c-longlist .big{position:relative;isolation:isolate;display:block;grid-column:2;grid-row:1/3;min-height:36rem;overflow:hidden;border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);background:#000}.c-longlist .big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.05;transition:opacity .22s linear,scale .5s var(--ease-out)}.c-longlist .big img.on{opacity:1;scale:1}
+  .c-longlist .big b{position:absolute;left:16px;bottom:16px;z-index:1;padding:11px 20px;border-radius:min(var(--radius-control),99px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600;font-variant-numeric:tabular-nums}
+}
+@media (forced-colors:active){.c-longlist li:has(:checked){outline:2px solid}}
+@media (prefers-reduced-motion:reduce){.c-longlist :is(li,.open,.open>div,.big img){transition:none}.c-longlist .big img{scale:1}}
+</style>
+<div class="c-longlist"><div class="w"><h3>Seven walks that start at the same door</h3><ul></ul><div class="big" aria-hidden="true"></div></div></div>
+<script type="module" async>
+const WALKS = [['The red boats', '2 km', 'Flat, on planks. Push the pram, take the bread for the ducks home again.', 'place-1', 'Red kayaks on a jetty by a misty lake'], ['The round lake', '6 km', 'Once round, in the shade. The water is as cold as it looks.', 'place-3', 'A turquoise lake among fir trees, from above'], ['Above the fog', '9 km', 'Leave at five. By nine it has gone and so has the reason to come.', 'place-4', 'Hills and trees coming out of morning fog'], ['The boathouse', '11 km', 'Soup is sold from the boathouse until three, cash only.', 'place-5', 'A wooden boathouse on a lake under grey mountains'], ['Two lakes in one', '14 km', 'Best in the last hour of light, when there is no wind.', 'place-7', 'Purple evening light, mountains mirrored in a lake'], ['The white one', '19 km', 'You only look at it. Turning back at the gate is the plan.', 'place-8', 'A snow-covered mountain under a purple sky'], ['The long sand', '23 km', 'Two litres of water each, and a hat. There is nothing on the way.', 'place-9', 'Sand dunes to the horizon at sunset']];
+for (const [k, r] of [...document.querySelectorAll('.c-longlist')].entries()) {
+  const ul = r.querySelector('ul'), big = r.querySelector('.big');
+  // The address of a picture is written in full once, so whatever moves pictures about can find it.
+  const SRC = { 'place-1': 'pictures/place-1.webp', 'place-3': 'pictures/place-3.webp', 'place-4': 'pictures/place-4.webp', 'place-5': 'pictures/place-5.webp', 'place-7': 'pictures/place-7.webp', 'place-8': 'pictures/place-8.webp', 'place-9': 'pictures/place-9.webp' };
+  ul.innerHTML = WALKS.map(([n, d, t, p, alt], i) => `<li><label><input type="radio" name="walk-${k}" value="${i}"${i ? '' : ' checked'}>${n}<span>${d}</span></label><div class="open"><div><p>${t}</p><img src="${SRC[p]}" alt="${alt}" loading="lazy"></div></div></li>`).join('');
+  big.innerHTML = WALKS.map(([, , , p], i) => `<img src="${SRC[p]}" alt="" class="${i ? '' : 'on'}">`).join('') + '<b></b>'; const tell = (i) => { const h = Math.max(1, Math.round(parseInt(WALKS[i][1]) / 2.25)) / 2; big.lastChild.textContent = h === .5 ? 'Half an hour' : `About ${String(h).replace('.5', '½')} hours`; }; tell(0);
+  r.addEventListener('change', (e) => { [...big.querySelectorAll('img')].forEach((im, i) => im.classList.toggle('on', i === +e.target.value)); tell(+e.target.value); });
+}
+</script>

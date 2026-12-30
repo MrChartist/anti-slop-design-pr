@@ -1,0 +1,74 @@
+<!--
+id: ground-tidepool
+title: A rock pool at low tide, with the light running over the sand
+use: the sea, a bath, a swimming school, a walk with children; a bright page that wants something alive under the words
+not: behind long text or a form; or a page about money or bad news
+motion: the net of light wanders over the bottom as it does in shallow water; a touch sends one ring out, and what lies below bends as it passes. It stops with the round button, out of view, and when motion is not wanted
+keys: the button makes a ring in the middle of the pool; the round button stops the movement
+scene: water over sand, drawn on the graphics card at half size; the words stand where the water is shallowest
+-->
+<style>
+.c-ground-tidepool{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.42}.c-ground-tidepool *{box-sizing:border-box}.c-ground-tidepool [hidden]{display:none!important}
+.c-ground-tidepool h2{margin:0;font:var(--display-weight) var(--h,clamp(2.9rem,8cqi,5.6rem))/.97 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-ground-tidepool p{margin:0;font-weight:500;text-wrap:pretty}
+.c-ground-tidepool .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ground-tidepool :focus-visible{outline:3px solid var(--ring,currentColor);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.c-ground-tidepool *,.c-ground-tidepool ::before,.c-ground-tidepool ::after{transition:none!important;animation:none!important}}
+.c-ground-tidepool{--ink:oklch(from var(--accent) .25 .06 225);--sun:oklch(from var(--accent) .985 .03 100);--sand:oklch(from var(--accent) .895 .045 88);--wet:oklch(from var(--accent) .74 .06 78);--sea:oklch(from var(--accent) .62 .11 205);--star:oklch(from var(--accent) .7 .2 38);--ring:var(--ink);color:var(--ink);background:linear-gradient(120deg,var(--sand) 30%,var(--sea))}
+.c-ground-tidepool .in{position:relative;isolation:isolate;display:grid;align-content:space-between;gap:40px;min-height:clamp(34rem,66.7cqi,40.5rem);padding:clamp(22px,4cqi,46px)}
+.c-ground-tidepool canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.c-ground-tidepool .say{justify-self:start;pointer-events:none}.c-ground-tidepool h2{--h:clamp(3.1rem,8.6cqi,6rem);max-width:8ch}.c-ground-tidepool p{margin-top:18px;max-width:27ch;font-size:1.1875rem;font-weight:550}
+.c-ground-tidepool .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.c-ground-tidepool .go{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:54px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--on,#000);background:linear-gradient(rgb(255 255 255/.2),#0000 50%,rgb(0 0 0/.1)),var(--go,#fff);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),inset 0 -1.5px 2px rgb(0 0 0/.16),0 1px 2px rgb(0 0 0/.3),0 14px 24px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring)}.c-ground-tidepool .go:active{scale:.965}.c-ground-tidepool .go:focus-visible{outline:3px solid var(--ring,currentColor);outline-offset:3px}
+.c-ground-tidepool .go{--go:var(--ink);--on:#fff}
+.c-ground-tidepool .gl{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:48px;min-width:48px;padding:0 20px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--glass-ink);background:linear-gradient(rgb(0 0 0/.16) 0 0),var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .35s var(--spring)}.c-ground-tidepool .gl:active{scale:.95}.c-ground-tidepool .gl:focus-visible{outline:3px solid var(--ring,#fff);outline-offset:3px}
+.c-ground-tidepool .stop{padding:0;border-radius:50%}.c-ground-tidepool .stop svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.c-ground-tidepool .stop .p,.c-ground-tidepool.still .stop .s{display:none}.c-ground-tidepool.still .stop .p{display:block;fill:currentColor}@media (prefers-reduced-motion:reduce){.c-ground-tidepool .stop{display:none}}.c-ground-tidepool .stop{margin-left:auto}
+@container (max-width:34rem){.c-ground-tidepool h2{font-size:14.500cqi}.c-ground-tidepool p{font-size:1.0625rem;max-width:24ch}}
+</style>
+<section class="c-ground-tidepool" aria-label="Rock pool walk"><div class="in">
+  <canvas aria-hidden="true"></canvas>
+  <div class="say"><h2>Low tide, bare feet</h2><p>Two hours among the rock pools with someone who knows what is under the stones.</p></div>
+  <div class="row"><button type="button" class="go" aria-pressed="false">Keep me a place</button><button type="button" class="gl touch">Touch the water</button><button type="button" class="gl stop" aria-label="Stop the movement"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M8.500 6v12M15.500 6v12"/><path class="p" d="M8.500 5.500 18 12l-9.500 6.500z"/></svg></button></div><span class="vh" role="status"></span>
+</div></section>
+<script type="module" async>
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const program = (gl, v, f) => { const P = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, '#version 300 es\nprecision highp float;' + src); gl.compileShader(h); gl.attachShader(P, h); } gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(P)); const at = {}; return { P, u: (n) => at[n] ??= gl.getUniformLocation(P, n) }; };
+const FULL = 'void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}';
+const rgb = (s, names) => { const g = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), i = s.appendChild(document.createElement('i')), l = names.map((n) => { i.style.color = `var(${n})`; g.fillStyle = getComputedStyle(i).color; g.fillRect(0, 0, 1, 1); return [...g.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255); }); i.remove(); return l.flat(); };
+// Moves only while it is in view, wanted and not stopped
+const run = (s, frame) => { let seen = false, still = false, raf = 0, last = 0; const tick = (n) => { const dt = Math.min(.1, (n - last) / 1000); last = n; raf = requestAnimationFrame(tick); frame(dt); }, live = () => { const on = seen && !still && !document.hidden && !calm.matches; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } else if (!on) { cancelAnimationFrame(raf); raf = 0; } }; new IntersectionObserver(([e]) => { seen = e.isIntersecting; live(); }).observe(s); document.addEventListener('visibilitychange', live); calm.addEventListener('change', live); const b = s.querySelector('.stop'); if (b) b.onclick = () => { still = s.classList.toggle('still'); b.ariaLabel = still ? 'Let it move again' : 'Stop the movement'; live(); }; return () => raf > 0; };
+const FRAG = `uniform vec2 r;uniform float t,wide;uniform vec3 c[5],ring[6];out vec4 o;
+float h(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+vec2 h2(vec2 p){float a=h(p);return vec2(a,h(p+a*17.+3.));}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+/* light through ripples gathers on lines: the borders between cells that wander */
+float net(vec2 p,float T){vec2 i=floor(p),f=fract(p);float a=9.,b=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(x,y),q=h2(i+g);q=g+.5+.42*sin(T+6.283*q)-f;float d=dot(q,q);if(d<a){b=a;a=d;}else b=min(b,d);}float v=sqrt(b)-sqrt(a);return exp(-v*11.)+.34*exp(-v*3.4);}
+float stone(vec2 p,vec2 s,float a,float k){p=mat2(cos(a),-sin(a),sin(a),cos(a))*p/s;return length(p)+.1*sin(atan(p.y,p.x)*3.+k)+.05*sin(atan(p.y,p.x)*5.+k*2.);}
+void main(){vec2 u=gl_FragCoord.xy/r;u.y=1.-u.y;float H=wide>.5?620.:560.;vec2 p=vec2(u.x*r.x/r.y,u.y)*H,g=vec2(0);if(wide<.5)p*=1.;
+for(int i=0;i<6;i++){vec2 d=p-ring[i].xy;float A=ring[i].z,l=length(d)+.01,q=l-A*150.;g+=d/l*cos(q/9.)*exp(-q*q/1500.)*exp(-A*.85)*smoothstep(0.,.12,A)*step(A,6.);}
+vec2 w=vec2(n(p/90.+t*.12),n(p/90.+7.-t*.1))-.5,q=p+w*7.+g*15.;
+float deep=wide>.5?smoothstep(.34,1.05,u.x*.86+u.y*.22):smoothstep(.42,1.02,u.y*.94+u.x*.1);
+float rip=sin(q.y*.115+q.x*.035+3.4*n(q/110.)+n(q/34.)*1.2);vec3 a=mix(c[1],c[2],.24+.2*rip*(.35+deep)+.2*n(q/70.));a*=.965+.07*h(floor(q*1.3));a=mix(a,c[2]*.62,step(.986,h(floor(q/2.1)))*.5);
+float S=r.x/r.y*H,sh=0.;
+for(int i=0;i<9;i++){float k=float(i);vec2 z=h2(vec2(k,4.)),m=wide>.5?vec2(S*(.56+.44*fract(k*.618+.12)),H*(.05+.108*k)):vec2(S*(.06+.94*fract(k*.618+.3)),H*(.5+.06*k));vec2 s=vec2(20.+34.*h(vec2(k,9.)),15.+22.*h(vec2(k,2.)));float A=k*1.7;
+float d=stone(q-m-vec2(6,11),s*1.05,A,k);a*=1.-.42*smoothstep(1.25,.8,d);d=stone(q-m,s,A,k);float in_=smoothstep(1.03,.97,d);vec2 e=(q-m)/max(s.x,s.y);float lit=.62+.5*clamp(.5-e.y*.9-e.x*.4,0.,1.)-.2*d*d;vec3 b=mix(c[0]*.5+c[3]*.22,c[2]*.72,h(vec2(k,6.)));b=mix(b,c[0]*.92,step(.93,sin(q.x*.05*(1.+z.x)+q.y*.09+k*2.+n(q/20.)*2.))*.7);b*=lit*(.92+.16*n(q/3.));a=mix(a,b,in_);}
+vec3 St=vec3(0);float Si=0.;vec2 m=wide>.5?vec2(S*.735,H*.37):vec2(S*.76,H*.56),d=q-m;for(int j=0;j<2;j++){vec2 e=d-(j<1?vec2(6,10):vec2(0));float R=wide>.5?1.:.78,l=length(e)/R,T=atan(e.y,e.x)+.32+.06*sin(l*.05),s=abs(mod(T,1.2566)-.6283),x=l*sin(.6283-s),y=l*cos(.6283-s),W=21.*(1.-smoothstep(10.,86.,y)*.62)-x,I=smoothstep(-1.,1.5,min(W,88.-y+x*.2));if(j<1)a*=1.-.5*smoothstep(-6.,6.,min(W,88.-y));else{float bump=.72+.34*smoothstep(0.,14.,W)+.12*sin(y*.62)*smoothstep(9.,2.,x)-.14*(e.y+e.x*.4)/80.;St=c[4]*bump+.1*smoothstep(.4,1.,sin(y*.62)*smoothstep(5.,0.,x));Si=I;a=mix(a,St,I);}}
+float L=net(q/118.+w*.5,t*.55)*.72+net(q/71.+4.-w*.6,-t*.7)*.42;L*=.8+.4*n(p/210.+t*.05);
+a=mix(a,a*c[3]*1.62,deep*.92);a=mix(a,c[3],deep*.3);a=mix(a,St*vec3(.93,1.,1.06),Si*.78);a+=c[0]*L*mix(.17,.44,deep)*(1.-.25*deep);a+=c[0]*max(0.,-g.y*.8-g.x*.4)*.42;a-=max(0.,g.y)*.09;a+=c[0]*.05*smoothstep(.62,.8,n(p/vec2(200,60)+t*.09));
+o=vec4(a,1);}`;
+for (const s of document.querySelectorAll('.c-ground-tidepool')) {
+  const cv = s.querySelector('canvas'), gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' }), say = s.querySelector('[role=status]'), go = s.querySelector('.go');
+  go.onclick = () => { const on = go.ariaPressed !== 'true'; go.ariaPressed = String(on); go.textContent = on ? 'A place is kept' : 'Keep me a place'; say.textContent = on ? 'A place is kept for you. Press again to give it back.' : 'Your place is given back.'; const a = go.getBoundingClientRect(); ring?.(a.x + a.width / 2, a.y + a.height / 2); };
+  let ring; if (!gl) { cv.remove(); s.querySelectorAll('.touch,.stop').forEach((e) => e.remove()); continue; }
+  cv.addEventListener('webglcontextlost', () => { cv.hidden = true; });
+  const { P, u } = program(gl, FULL, FRAG), R = new Float32Array(18).fill(99); gl.useProgram(P); let T = 14, at = 0, wide = 1;
+  const draw = () => { gl.uniform1f(u('t'), T); gl.uniform3fv(u('ring'), R); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  // On a machine without a graphics chip: the same picture from half the points
+  let less = 1, slow = [0, 0]; const ease = (dt) => { slow[0] += dt; if (++slow[1] < 12) return; if (slow[0] / 12 > .045 && less === 1) { less = .7; size(); } slow = [0, 0]; };
+  const on = run(s, (dt) => { ease(dt); T += dt; for (let i = 2; i < 18; i += 3) R[i] += dt; draw(); });
+  ring = (x, y) => { const b = s.getBoundingClientRect(), k = (wide ? 620 : 560) / b.height; R.set([(x - b.x) * k, (y - b.y) * k, on() ? 0 : .5], at++ % 6 * 3); if (!on()) draw(); };
+  // One ring where it is touched, and one for every step while the finger is drawn through it
+  let was; cv.onpointerdown = (e) => { was = [e.clientX, e.clientY]; ring(...was); }; cv.onpointermove = (e) => { if (e.buttons && was && Math.hypot(e.clientX - was[0], e.clientY - was[1]) > 70) { was = [e.clientX, e.clientY]; ring(...was); } };
+  s.querySelector('.touch').onclick = () => { const b = s.getBoundingClientRect(); ring(b.x + b.width * (wide ? .72 : .6), b.y + b.height * (wide ? .5 : .66)); say.textContent = 'A ring runs out over the pool.'; };
+  const size = () => { const w = s.clientWidth, h = s.clientHeight, k = Math.min(devicePixelRatio || 1, 2, 2400 / Math.max(w, h)) * less; wide = w > 560 ? 1 : 0; cv.width = w * k; cv.height = h * k; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(u('r'), cv.width, cv.height); gl.uniform1f(u('wide'), wide); gl.uniform3fv(u('c'), rgb(s, ['--sun', '--sand', '--wet', '--sea', '--star'])); draw(); }; new ResizeObserver(size).observe(s);
+}
+</script>

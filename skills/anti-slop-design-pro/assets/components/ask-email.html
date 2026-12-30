@@ -1,0 +1,63 @@
+<!--
+id: ask-email
+title: An email box that shows what comes
+use: a letter people would miss: say what is in it, how often it comes, and show the last ones
+not: “news and offers”, or a box that covers the page before anybody has read a word
+motion: the sheet on top goes to the back of the pile in 360ms; the field turns into the answer where it stands
+keys: Enter in the field sends; the pile is one button that shows the letter before
+picture: one from each letter you have really sent
+-->
+<style>
+.c-ask-email{container-type:inline-size;font-family:var(--font-body)}
+.c-ask-email .in{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(28px,5cqi,60px);padding:clamp(24px,5cqi,60px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(80% 90% at 74% -8%,oklch(from var(--surface) min(1,calc(l + .05)) c h),#0000 70%),color-mix(in oklab,var(--surface),var(--ink) 5%);box-shadow:var(--plate-edge)}
+.c-ask-email h2{margin:0;font:var(--display-weight) clamp(2rem,5.4cqi,3.5rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:12ch}
+.c-ask-email .say{display:grid;align-content:center;gap:20px;min-width:0}.c-ask-email .say p{margin:0;max-width:38ch;font-size:clamp(1.0625rem,1.7cqi,1.3rem)}.c-ask-email .say .what{color:var(--muted);font-weight:500}
+.c-ask-email form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:4px}
+.c-ask-email .box{display:flex;gap:6px;padding:6px;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}
+.c-ask-email .box:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.c-ask-email input{flex:1;min-width:0;min-height:50px;padding:0 4px 0 20px;border:0;outline:0;background:none;color:var(--ink);font:500 max(16px,1.0625rem)/1.2 var(--font-body)}
+.c-ask-email input::placeholder{color:var(--muted);opacity:1}
+.c-ask-email .go{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-ask-email .go:active{scale:.965;box-shadow:var(--dim-down)}.c-ask-email .go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-ask-email .go{min-height:50px}
+.c-ask-email .hint{min-height:3em;margin:0 0 0 20px;font-size:var(--text-1);line-height:1.5;font-weight:500;color:var(--muted)}.c-ask-email .bad{color:var(--wrong)}
+.c-ask-email .hint button{all:unset;cursor:pointer;padding:10px 2px;margin:-10px 0;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:.25em}.c-ask-email .hint button:focus-visible{outline:3px solid var(--ink);border-radius:6px}
+/* The pile: the last three letters, the newest on top. */
+.c-ask-email .pile{all:unset;box-sizing:border-box;position:relative;display:block;width:min(100%,20rem);aspect-ratio:4/5;margin:8px auto 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-ask-email .pile:focus-visible{outline:3px solid var(--ink);outline-offset:12px;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-ask-email .sheet{position:absolute;inset:0;z-index:calc(3 - var(--k));display:flex;flex-direction:column;gap:14px;padding:14px 14px 18px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge);box-shadow:0 0 0 .5px color-mix(in srgb,var(--ink) 12%,transparent),0 1px 2px color-mix(in srgb,var(--ink) 10%,transparent),0 22px 34px -20px color-mix(in srgb,var(--ink) 52%,transparent);rotate:calc(var(--k)*4deg - 1.5deg);translate:calc(var(--k)*14px) calc(var(--k)*-10px);scale:calc(1 - var(--k)*.03);transition:rotate .36s var(--ease-out),translate .36s var(--ease-out),scale .36s var(--ease-out)}
+.c-ask-email .sheet img{width:100%;flex:1 1 0;height:0;min-height:0;object-fit:cover;object-position:50% 34%;border-radius:calc(var(--r-m) - 14px);corner-shape:var(--corner)}
+.c-ask-email .sheet .t{padding:0 8px}.c-ask-email .sheet b{display:block;text-wrap:balance;font:var(--display-weight) 1.4rem/1.1 var(--font-display);letter-spacing:-.03em}.c-ask-email .sheet small{display:block;margin-bottom:5px;font-size:var(--text-1);font-weight:500;color:var(--muted)}
+.c-ask-email .off{animation:c-ask-email-off .36s var(--ease-move)}
+@keyframes c-ask-email-off{0%{z-index:4;rotate:-1.5deg;translate:0 0}50%{z-index:4;rotate:-9deg;translate:-46% 3%}51%{z-index:0}}
+@media (hover:hover){.c-ask-email .pile:hover .sheet{rotate:calc(var(--k)*6deg - 2.5deg);translate:calc(var(--k)*22px) calc(var(--k)*-13px)}}
+.c-ask-email .pile:active .sheet{scale:calc(.985 - var(--k)*.03)}
+.c-ask-email [hidden]{display:none}
+@container (min-width:46rem){.c-ask-email .say .hint{font-size:max(.9375rem,1.3cqi)}.c-ask-email .pile{width:min(100%,34cqi,27rem)}.c-ask-email .sheet b{font-size:max(1.4rem,2.3cqi)}.c-ask-email .in{min-height:clamp(34rem,60cqi,56rem);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}}
+@container (max-width:26rem){.c-ask-email .pile{width:min(80%,16rem)}.c-ask-email .box:not([hidden]){display:grid;gap:10px;padding:0;background:none;box-shadow:none;border-radius:0}.c-ask-email .box:has(input:focus-visible){outline:0}.c-ask-email input{min-height:54px;padding:0 20px;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}.c-ask-email input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-ask-email .hint{margin-left:4px}}
+@media (prefers-reduced-motion:reduce){.c-ask-email :is(.sheet,.go){transition:none}.c-ask-email .off{animation:none}}
+</style>
+<section class="c-ask-email"><div class="in">
+  <div class="say"><h2>What to plant, on the first Sunday</h2><p class="what">One letter a month, five minutes long. What to sow, what to leave alone, and one plant looked at closely.</p>
+    <form novalidate><div class="box"><input type="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" aria-label="Your email address" aria-describedby="ask-email-h"><button class="go">Send it to me</button></div><p class="hint" id="ask-email-h" role="status"></p></form></div>
+  <button class="pile" type="button"></button>
+</div></section>
+<script type="module" async>
+const LETTERS = [['December', 'Lift the lilies before the frost does', 'pictures/plate-6.webp'], ['November', 'Prune the plums, but never now', 'pictures/plate-7.webp'], ['October', 'Auriculas want a roof, not a fire', 'pictures/plate-3.webp']];
+for (const s of document.querySelectorAll('.c-ask-email')) {
+  const $ = (q) => s.querySelector(q), form = $('form'), field = $('input'), hint = $('.hint'), pile = $('.pile'), lang = document.documentElement.lang || undefined; let top = 0;
+  const now = new Date(), sunday = (y, m) => { const d = new Date(y, m, 1); d.setDate(1 + (7 - d.getDay()) % 7); return d; }; let next = sunday(now.getFullYear(), now.getMonth()); if (next <= now) next = sunday(now.getFullYear(), now.getMonth() + 1);
+  const when = next.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' }), calm = `The next one goes out on ${when}. Every letter ends with a way out.`; hint.textContent = calm;
+  pile.innerHTML = LETTERS.map(([m, t, src]) => `<span class="sheet"><img src="${src}" alt=""><span class="t"><small>${m}</small><b>${t}</b></span></span>`).join('');
+  const lay = () => { [...pile.children].forEach((e, i) => e.style.setProperty('--k', (i - top + 3) % 3)); pile.setAttribute('aria-label', `The letter of ${LETTERS[top][0]}: ${LETTERS[top][1]}. Show the one before`); }; lay();
+  pile.onclick = () => { const e = pile.children[top]; top = (top + 1) % 3; lay(); e.classList.remove('off'); void e.offsetWidth; e.classList.add('off'); };
+  // Slips people make. We ask; we never correct behind their back.
+  const SLIPS = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.co': 'gmail.com', 'hotmial.com': 'hotmail.com', 'outlok.com': 'outlook.com', 'yaho.com': 'yahoo.com', 'icloud.co': 'icloud.com' };
+  const said = (t, bad) => { hint.textContent = t; hint.classList.toggle('bad', !!bad); field.setAttribute('aria-invalid', !!bad); };
+  const look = () => { const v = field.value.trim(), [a, d] = v.split('@'), fix = SLIPS[d?.toLowerCase()]; if (fix) { said('Did you mean '); const b = Object.assign(document.createElement('button'), { type: 'button', textContent: `${a}@${fix}` }); b.onclick = () => { field.value = b.textContent; said('Better. Now send it.'); field.focus(); }; hint.append(b, '?'); return 'slip'; } if (!v) return 'It needs an address to go to.'; if (!v.includes('@')) return 'There is no @ in it yet.'; if (!a) return 'The part before the @ is missing.'; if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'The part after the @ looks unfinished.'; return ''; };
+  field.oninput = () => { if (hint.textContent !== calm) said(calm); }; field.onblur = () => { if (field.value.trim() && !hint.querySelector('button')) look(); };
+  let asked = '';
+  form.onsubmit = (e) => { e.preventDefault(); const bad = look(); if (bad === 'slip' && asked !== field.value) { asked = field.value; return; } if (bad && bad !== 'slip') { said(bad, true); return field.focus(); }
+    const to = field.value.trim(); $('.box').hidden = true; hint.style.margin = 0; said(`Now open the letter we just sent to ${to} and press yes. After that, ${when}.`); s.dispatchEvent(new CustomEvent('answer', { bubbles: true, detail: to })); hint.tabIndex = -1; hint.focus({ preventScroll: true }); };
+}
+</script>

@@ -1,0 +1,58 @@
+<!--
+id: foot-letters
+title: The last word, in letters that hang on threads
+use: a sign maker, a type foundry, a print shop, a festival: a short word people will want to touch
+not: a word longer than eight letters, or a page about something sad
+motion: each letter is a weight on its own thread; the hand pushes it as hard as it moves, letters knock into each other, all come to rest by themselves
+keys: the button swings them; the word is read as one word
+scene: a painted wall in the first colour, white enamel letters and one of steel
+-->
+<style>
+.c-foot-letters{--wall:oklch(from var(--color-1,var(--accent)) .47 min(c,.14) h);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:#fff;background:radial-gradient(90% 100% at 28% 0,oklch(from var(--wall) .55 c h),var(--wall) 55%,oklch(from var(--wall) .38 c h));font-family:var(--font-body)}
+.c-foot-letters .hang{position:relative;height:clamp(24rem,50cqi,35rem);touch-action:pan-y;cursor:grab}
+.c-foot-letters .hang svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.c-foot-letters .hang text{font:640 var(--f,200px) var(--font-display);font-stretch:var(--display-stretch);text-anchor:middle}
+.c-foot-letters .cast{filter:blur(13px);opacity:.5;translate:20px 44px}.c-foot-letters .cast :is(text,line){fill:color-mix(in oklab,var(--wall) 20%,#000);stroke:color-mix(in oklab,var(--wall) 20%,#000)}.c-foot-letters .cast text{stroke:none}.c-foot-letters line{stroke:rgb(255 255 255/.7);stroke-width:1.5}
+/* The rail they hang from */
+.c-foot-letters .rail{position:absolute;z-index:1;inset:0 0 auto;height:18px;background:linear-gradient(#fbfcfd,#ccd2d9 40%,#7d858f);box-shadow:0 14px 22px -4px rgb(0 0 0/.4)}
+.c-foot-letters .low{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px 32px;padding:0 clamp(20px,4.6cqi,52px) 18px}
+.c-foot-letters .say{margin:0;font-size:1.1875rem;font-weight:550;max-width:36ch;text-wrap:balance}
+.c-foot-letters nav{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;font-weight:600}.c-foot-letters nav a{display:grid;align-items:center;min-height:46px;color:inherit;text-decoration:none}.c-foot-letters nav span{margin-left:auto;font-weight:500}
+@media (hover:hover){.c-foot-letters nav a:hover{text-decoration:underline;text-underline-offset:.35em}}
+.c-foot-letters button{all:unset;box-sizing:border-box;min-height:52px;padding:0 26px;display:grid;place-items:center;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,#eceff3);color:#17191c;box-shadow:0 1px 1px rgb(0 0 0/.12),0 14px 24px -12px rgb(0 0 0/.6);font-weight:600;cursor:pointer;transition:scale .35s var(--spring)}.c-foot-letters button:active{scale:.95}
+.c-foot-letters :is(a,button):focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:10px}.c-foot-letters button:focus-visible{border-radius:min(var(--radius-control),99px)}
+@container (max-width:44rem){.c-foot-letters .hang{height:27rem}.c-foot-letters .low{grid-template-columns:minmax(0,1fr)}.c-foot-letters button{justify-self:start}.c-foot-letters nav{display:grid;grid-template-columns:1fr 1fr}.c-foot-letters nav span{grid-column:1/-1;margin:6px 0 0}}
+@media (prefers-reduced-motion:reduce){.c-foot-letters button{transition:none}}
+</style>
+<footer class="c-foot-letters" data-word="So long" aria-label="Foot of the page">
+  <i class="rail" aria-hidden="true"></i><div class="hang" role="img"><svg class="cast"></svg><svg class="set"></svg></div>
+  <div class="low"><p class="say" role="status">Letters for shopfronts, boats and gravestones. The l is steel, mind your hand.</p><button type="button">Give them a push</button>
+    <nav aria-label="The workshop"><a href="#/made">Our signs</a><a href="#/order">Order a word</a><a href="#/mend">Mend a sign</a><a href="#/yard">Come to the yard</a><a href="tel:01632960166">01632 960 166</a><a href="#/privacy">Privacy</a><span></span></nav></div>
+</footer>
+<script type="module" async>
+/* White enamel, and the third letter left as it came out of the saw. */
+const PAINT = (k) => k === 2 ? '#a9b1ba' : '#f7f5ef', EDGE = (k) => k === 2 ? '#5f6872' : 'oklch(from var(--wall) .78 calc(c*.35) h)';
+for (const s of document.querySelectorAll('.c-foot-letters')) {
+  const $ = (q) => s.querySelector(q), hang = $('.hang'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, word = s.dataset.word, words = word.split(' '); let L = [], run = 0, was = 0; hang.ariaLabel = word; $('nav span').textContent = `Plumb Signs © ${new Date().getFullYear()}`;
+  const c = document.createElement('canvas').getContext('2d');
+  /* Hung so that the feet of a line stand level: every thread is as long as its letter is short. */
+  const build = () => {
+    const W = hang.clientWidth, H = hang.clientHeight, slim = W < 700, rows = slim ? words : [word], st = getComputedStyle(s), face = (f) => { c.font = `640 ${f}px ${st.getPropertyValue('--font-display')}`; }, gap = .035; face(100);
+    const long = Math.max(...rows.map((r) => [...r].reduce((n, ch) => n + c.measureText(ch).width + gap * 100, 0))), f = Math.min((W - (slim ? 44 : 110)) / long * 100, H * (slim ? .42 : .72)); face(f); hang.style.setProperty('--f', `${f}px`); L = []; let k = 0;
+    rows.forEach((r, n) => { const wide = [...r].reduce((q, ch) => q + c.measureText(ch).width + gap * f, 0), foot = slim ? H * (n ? .86 : .44) : H * .84; let x = slim && !n ? 24 : slim ? W - wide - 14 : (W - wide) / 2; for (const ch of r) { const m = c.measureText(ch), w = m.width + gap * f; if (ch !== ' ') { const up = m.actualBoundingBoxAscent, top = foot - up; L.push({ ch, x: x + w / 2, foot, top, len: top + up / 2, up, r: (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) / 2, row: n, paint: PAINT(k), edge: EDGE(k++), a: 0, v: 0 }); } x += w; } });
+    const deep = Math.max(6, Math.round(f / 17)); $('.cast').innerHTML = L.map((l) => `<g><line x1="${l.x}" x2="${l.x}" y1="0" y2="${l.top + 3}"/><text x="${l.x}" y="${l.foot}">${l.ch}</text></g>`).join('');
+    $('.set').innerHTML = `<defs><linearGradient id="foot-letters-lit" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>${L.map((l) => `<g><line x1="${l.x}" x2="${l.x}" y1="0" y2="${l.top + 3}"/>${Array.from({ length: deep }, (_, i) => `<text x="${l.x + (deep - i) * .8}" y="${l.foot + (deep - i)}" style="fill:color-mix(in oklab,${l.edge},#000 ${26 - i / deep * 26}%)">${l.ch}</text>`).join('')}<text x="${l.x}" y="${l.foot}" style="fill:${l.paint}">${l.ch}</text><text x="${l.x}" y="${l.foot}" fill="url(#foot-letters-lit)">${l.ch}</text></g>`).join('')}`;
+    [...$('.set').querySelectorAll('g')].forEach((g, i) => { L[i].g = g; L[i].sh = $('.cast').children[i]; }); draw();
+  };
+  const draw = () => { for (const l of L) { const t = `rotate(${(-l.a * 180 / Math.PI).toFixed(3)} ${l.x} 0)`; l.g.setAttribute('transform', t); l.sh.setAttribute('transform', t); } };
+  const step = (t) => { let dt = Math.min(.2, (t - was) / 1000), busy = false; was = t; for (; dt > 0; dt -= .004) { for (const l of L) { l.v += (-2600 / l.len * Math.sin(l.a) - l.v * .55) * .004; l.a += l.v * .004; }
+      for (let i = 1; i < L.length; i++) { const p = L[i - 1], q = L[i]; if (p.row !== q.row) continue; const px = p.x + Math.sin(p.a) * p.len + p.r, qx = q.x + Math.sin(q.a) * q.len - q.r, over = px - qx; if (over > 0 && p.v * p.len > q.v * q.len) { const u = p.v * p.len, w = q.v * q.len; p.v = w * .86 / p.len; q.v = u * .86 / q.len; p.a -= over / 2 / p.len; q.a += over / 2 / q.len; } } }
+    for (const l of L) busy ||= Math.abs(l.v) > .004 || Math.abs(l.a) > .002; if (!busy) for (const l of L) l.a = l.v = 0; draw(); run = busy ? requestAnimationFrame(step) : 0; };
+  const wake = () => { if (!run) { was = performance.now(); run = requestAnimationFrame(step); } };
+  let last = null; const over = (e) => { const r = hang.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, now = e.timeStamp; if (last && !calm) { const v = (x - last.x) / Math.max(8, now - last.t) * 1000; for (const l of L) { const cx = l.x + Math.sin(l.a) * l.len, a = Math.min(x, last.x), b = Math.max(x, last.x); if (y > l.top - 10 && y < l.foot + 14 && b > cx - l.r && a < cx + l.r && Math.abs(v) > 40) { const want = Math.max(-2.4, Math.min(2.4, v / l.len * .8)); if (Math.abs(want) > Math.abs(l.v) || want * l.v < 0) l.v += (want - l.v) * .5; wake(); } } } last = { x, y, t: now }; };
+  hang.addEventListener('pointermove', over); hang.addEventListener('pointerdown', (e) => { last = null; over(e); const r = hang.getBoundingClientRect(), x = e.clientX - r.left; if (!calm) for (const l of L) if (Math.abs(x - l.x) < l.r + 6 && e.clientY - r.top > l.top) { l.v += x < l.x ? 1.5 : -1.5; wake(); } }); hang.addEventListener('pointerleave', () => { last = null; });
+  $('button').onclick = () => { if (calm) { $('.say').textContent = 'They stay still, as your device asks.'; return; } L[0].v = -1.8; wake(); };
+  s.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a) $('.say').textContent = `Opening: ${a.textContent}`; });
+  document.fonts.ready.then(() => { let w = 0; new ResizeObserver(() => { if (w !== hang.clientWidth) { w = hang.clientWidth; build(); } }).observe(hang); });
+}
+</script>

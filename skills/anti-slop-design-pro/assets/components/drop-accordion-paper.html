@@ -1,0 +1,76 @@
+<!--
+id: drop-accordion-paper
+title: A paper leaflet that unfolds into the list of stops
+use: choosing one of five to eight things that come in an order: stops on a line, courses, days, chapters
+not: a long list, or choices in no order; the fold says that one follows the other
+motion: the folds drop one after the other on a spring, about 500ms; each catches or loses the light as it turns, and the hem can be pulled by hand
+keys: Enter or the down arrow unfolds, arrows go from stop to stop, Enter takes it, Escape folds it up and goes back to the cover
+scene: a printed timetable on a pale blue table
+-->
+<style>
+.c-drop-accordion-paper{--ink:oklch(from var(--accent) .27 .07 256);--red:oklch(from var(--accent) .555 .2 30);--paper:oklch(from var(--accent) .965 .022 92);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:31rem;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(80% 90% at 74% -8%,oklch(from var(--accent) .95 .03 228),#0000 70%),linear-gradient(oklch(from var(--accent) .86 .065 232),oklch(from var(--accent) .76 .09 240));font-family:var(--font-body)}
+.c-drop-accordion-paper .say{position:absolute;left:clamp(20px,5cqi,56px);bottom:clamp(24px,5cqi,52px);width:min(46cqi,27rem)}
+.c-drop-accordion-paper h2{margin:0;font:var(--display-weight) clamp(2.6rem,8.4cqi,5.6rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-drop-accordion-paper .say p{margin:1.1rem 0 0;max-width:32ch;font-size:1.125rem;font-weight:500;line-height:1.45;text-wrap:balance}.c-drop-accordion-paper .say b{font-weight:650}
+.c-drop-accordion-paper .leaf{--h:63px;position:absolute;right:clamp(20px,7cqi,84px);top:26px;width:min(21.5rem,43cqi);perspective:1100px;perspective-origin:50% 30%}
+.c-drop-accordion-paper .f{position:absolute;inset:0 0 auto;height:var(--h);transform-origin:50% 0;display:flex;align-items:center;gap:14px;box-sizing:border-box;padding:0 22px 0 88px;border:0;background:var(--paper);color:var(--ink);font:600 1.125rem/1.1 var(--font-body);letter-spacing:-.012em;text-align:left;cursor:pointer;backface-visibility:hidden;-webkit-tap-highlight-color:transparent;outline:0}
+.c-drop-accordion-paper .f small{margin-left:auto;font-size:.9375rem;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-drop-accordion-paper .f svg{position:absolute;left:0;top:0;width:88px;height:100%;overflow:visible;fill:none;stroke-width:5;stroke-linecap:butt}
+.c-drop-accordion-paper .f path{stroke:oklch(from var(--red) .84 .05 h);transition:stroke .3s}.c-drop-accordion-paper .f.by .a,.c-drop-accordion-paper .f.by:not(.is) .b{stroke:var(--red)}
+.c-drop-accordion-paper .f circle{fill:var(--paper);stroke:oklch(from var(--red) .84 .05 h);stroke-width:3;transition:stroke .3s,fill .3s}.c-drop-accordion-paper .f.by circle{stroke:var(--red)}.c-drop-accordion-paper .f.is circle{fill:var(--red)}
+/* The light on a fold: up faces get it, down faces lose it; the crease keeps a line of its own. */
+.c-drop-accordion-paper .f::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgb(0 0 0/.3),rgb(0 0 0/.15) 30%,rgb(0 0 0/.09));opacity:var(--dark,0)}
+.c-drop-accordion-paper .f:nth-child(odd of .o)::after{background:linear-gradient(rgb(0 0 0/.07),#0000 34%,rgb(255 255 255/.4))}
+.c-drop-accordion-paper .o{border-top:1px solid rgb(0 0 0/.07)}.c-drop-accordion-paper .o.is{font-weight:700}
+.c-drop-accordion-paper .o:is(.at,:focus-visible)>span{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:.3em}
+.c-drop-accordion-paper .cover{z-index:3;height:calc(var(--h) + 8px);padding:0 20px 0 24px;border-radius:5px 5px 0 0;background:linear-gradient(rgb(255 255 255/.22),#0000 60%),var(--red);color:#fff;font-size:1.25rem;box-shadow:0 1px 0 rgb(0 0 0/.16),0 9px 12px -7px rgb(0 0 0/.42)}
+.c-drop-accordion-paper .cover:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.c-drop-accordion-paper .cover b{font-weight:650;padding-right:14px;border-right:1.5px solid rgb(255 255 255/.5)}.c-drop-accordion-paper .cover svg{position:static;width:22px;height:22px;margin-left:auto;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .4s var(--spring)}.c-drop-accordion-paper .cover[aria-expanded=true] svg{rotate:180deg}
+.c-drop-accordion-paper .folds{position:absolute;inset:calc(var(--h) + 8px) 0 auto;transform-style:preserve-3d}
+.c-drop-accordion-paper .hem{position:absolute;z-index:2;left:50%;top:var(--y,0px);translate:-50% 0;width:112px;height:44px;cursor:grab;touch-action:none}.c-drop-accordion-paper .hem::before{content:"";position:absolute;left:0;right:0;top:-1px;height:20px;border-radius:0 0 12px 12px;background:linear-gradient(rgb(0 0 0/.18),#0000 60%),var(--paper);box-shadow:0 5px 8px -3px rgb(0 0 0/.35)}.c-drop-accordion-paper .hem::after{content:"";position:absolute;left:38px;right:38px;top:7px;height:3px;border-radius:3px;background:var(--red)}
+.c-drop-accordion-paper .cast{position:absolute;z-index:-1;left:2%;right:-3%;top:34px;height:calc(var(--y,0px) + 64px);border-radius:12px;background:oklch(from var(--accent) .4 .1 250/.5);filter:blur(20px);translate:12px 12px}
+@media (hover:hover){.c-drop-accordion-paper .o:hover>span{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:.3em}}
+@container (max-width:44rem){.c-drop-accordion-paper .leaf{--h:49px;left:20px;right:20px;width:auto;top:22px}.c-drop-accordion-paper .say{left:20px;right:20px;width:auto;bottom:20px}.c-drop-accordion-paper h2{font-size:2.3rem}.c-drop-accordion-paper h2 br{display:none}.c-drop-accordion-paper .say p{margin-top:.4rem;max-width:none;font-size:1rem;line-height:1.35}}
+@media (forced-colors:active){.c-drop-accordion-paper .f{border:1px solid ButtonText}.c-drop-accordion-paper .o.is{outline:2px solid Highlight;outline-offset:-4px}}
+@media (prefers-reduced-motion:reduce){.c-drop-accordion-paper :is(path,circle,.cover svg){transition:none}}
+.c-drop-accordion-paper .say :is(h2,p){overflow-wrap:anywhere}
+</style>
+<section class="c-drop-accordion-paper" aria-label="Bus 14 to the coast">
+  <div class="say" role="status"><h2></h2><p></p></div>
+  <div class="leaf"><span class="cast"></span>
+    <button type="button" class="f cover" aria-haspopup="listbox" aria-expanded="true"><b>14</b><span>To the coast</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" style="stroke:#fff"/></svg></button>
+    <div class="folds" role="listbox" aria-label="Get off at"></div><span class="hem"></span>
+  </div>
+</section>
+<script type="module" async>
+const STOPS = [['Mill Lane', 4, 'Four stops from bread. The bakery shuts when it is empty.'], ['Lock House', 9, 'The canal path starts behind the shed with the blue door.'], ['Reed Bank', 15, 'Boots. The boards are under water until April.'], ['Saltmarsh', 22, 'Get down on the left. The sea is over the bank, you will hear it.'], ['Pilot Row', 27, 'Fish on the step at four, if the boats went out.'], ['Land’s Stop', 34, 'The driver has his tea here. You have eleven minutes.']];
+const X = [30, 48, 30, 54, 38, 26, 44];
+for (const s of document.querySelectorAll('.c-drop-accordion-paper')) {
+  const $ = (q) => s.querySelector(q), cover = $('.cover'), folds = $('.folds'), hem = $('.hem'), leaf = $('.leaf'), calm = matchMedia('(prefers-reduced-motion:reduce)'), N = STOPS.length;
+  let on = 3, open = true, o = 1, v = 0, raf = 0, last = 0, held = null;
+  folds.innerHTML = STOPS.map(([n, m], i) => { const a = X[i], b = X[i + 1], c = (a + b) / 2; return `<button type="button" class="f o" role="option" tabindex="-1"><svg viewBox="0 0 88 62" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M${a} -.5C${a} 14 ${c} 16 ${c} 31"/><path class="b" d="M${c} 31C${c} 46 ${b} 48 ${b} 62.5"/><circle cx="${c}" cy="31" r="8"/></svg><span>${n}</span><small>${m} min</small></button>`; }).join('');
+  const f = [...folds.children];
+  const say = () => { const [n, m, t] = STOPS[on]; f.forEach((e, i) => { e.classList.toggle('by', i <= on); e.classList.toggle('is', i === on); e.setAttribute('aria-selected', i === on); }); $('h2').innerHTML = `Off at <br>${n}`; $('.say p').innerHTML = `<b>${m} minutes, €${(1.2 + m * .05).toFixed(2)}.</b> ${t}`; };
+  /* One strip, hinged: each fold starts where the last one ended, in height and in depth. */
+  const draw = () => {
+    const h = f[0].offsetHeight; let y = 0, z = 0;
+    f.forEach((e, i) => { const k = Math.max(0, Math.min(1.06, o * (1 + (N - 1) * .12) - i * .12)), a = (88 - 66 * k) * Math.PI / 180, d = i % 2 ? -1 : 1; e.style.transform = `translate3d(0,${y.toFixed(2)}px,${z.toFixed(2)}px) rotateX(${(d * a * 180 / Math.PI).toFixed(2)}deg)`; e.style.setProperty('--dark', Math.min(1, .35 + Math.sin(a) * 1.3).toFixed(3)); y += h * Math.cos(a); z += d * h * Math.sin(a); });
+    leaf.style.setProperty('--y', `${y.toFixed(1)}px`); hem.style.top = `calc(var(--h) + 8px + ${y.toFixed(1)}px)`;
+  };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; for (const to = open ? 1 : 0; dt > 0; dt -= .004) { v += (170 * (to - o) - 19 * v) * .004; o += v * .004; if (o < 0) { o = 0; v *= -.2; } } if (Math.abs((open ? 1 : 0) - o) < .001 && Math.abs(v) < .01) { o = open ? 1 : 0; v = 0; draw(); raf = 0; return; } draw(); raf = requestAnimationFrame(step); };
+  const go = (to, focus) => { open = to; cover.setAttribute('aria-expanded', to); folds.inert = !to; if (calm.matches) { o = +to; v = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } if (focus) (to ? f[on] : cover).focus({ preventScroll: true }); };
+  const pick = (i) => { on = i; say(); go(false, true); };
+  cover.onclick = () => go(!open, open || undefined);
+  cover.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); go(true, true); } });
+  cover.addEventListener('click', (e) => { if (!e.detail && open) f[on].focus({ preventScroll: true }); });
+  folds.addEventListener('click', (e) => { const i = f.indexOf(e.target.closest('.o')); if (i >= 0) pick(i); });
+  folds.addEventListener('keydown', (e) => { const i = f.indexOf(document.activeElement), k = { ArrowDown: Math.min(N - 1, i + 1), ArrowUp: i - 1, Home: 0, End: N - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); (f[k] || cover).focus({ preventScroll: true }); });
+  document.addEventListener('keydown', (e) => { const a = document.activeElement; if (e.key === 'Escape' && open && (s.contains(a) || a === document.body)) go(false, s.contains(a)); });
+  document.addEventListener('pointerdown', (e) => { if (open && !leaf.contains(e.target)) go(false); });
+  /* The hem in the hand: the paper opens as far as it is pulled. */
+  hem.addEventListener('pointerdown', (e) => { e.preventDefault(); hem.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); raf = 0; held = { y: e.clientY, o, was: open, t: e.timeStamp, d: 0 }; });
+  hem.addEventListener('pointermove', (e) => { if (!held) return; const n = Math.max(0, Math.min(1.05, held.o + (e.clientY - held.y) / (f[0].offsetHeight * N))), dt = Math.max(8, e.timeStamp - held.t) / 1000; held.d = (n - o) / dt; held.t = e.timeStamp; held.moved ||= Math.abs(e.clientY - held.y) > 4; o = n; draw(); });
+  for (const x of ['pointerup', 'pointercancel']) hem.addEventListener(x, () => { if (!held) return; const h = held; held = null; v = Math.max(-6, Math.min(6, h.d)); go(h.moved ? o + v * .12 > .5 : !h.was); });
+  new ResizeObserver(draw).observe(s); say(); draw();
+}
+</script>

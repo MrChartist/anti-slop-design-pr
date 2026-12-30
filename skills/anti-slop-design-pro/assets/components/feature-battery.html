@@ -1,0 +1,68 @@
+<!--
+id: feature-battery
+title: A week of road, lit as far as the battery goes
+use: how long something lasts for somebody: a battery, a tank, a bag of coffee, data on a phone
+not: when it is the same for everybody
+motion: the light runs along the road to where it now ends, in half a second or as fast as you drag
+keys: arrows choose how bright and how long; the words say the day it goes dark
+picture: place-17, a road winding through a dark valley
+-->
+<style>
+.c-feature-battery{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-feature-battery *{box-sizing:border-box}.c-feature-battery [hidden]{display:none!important}
+.c-feature-battery h2{margin:0;font:var(--display-weight) var(--h,clamp(2rem,5.6cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-feature-battery p{margin:0;font-weight:500;text-wrap:pretty}
+.c-feature-battery .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-feature-battery .in{position:relative;height:clamp(38rem,66.8cqi,60rem);color:#fff;background:oklch(from var(--accent) .16 .025 255)}
+.c-feature-battery .pic{position:absolute;left:0;top:0;width:max(100cqi,56rem);aspect-ratio:1280/860}
+.c-feature-battery .pic>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c-feature-battery .pic img{filter:brightness(.42) saturate(.75) contrast(1.05)}.c-feature-battery .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(oklch(from var(--accent) .2 .06 262/.62),oklch(from var(--accent) .16 .05 262/.2) 50%,oklch(from var(--accent) .13 .03 262/.75) 96%)}
+.c-feature-battery .pic img,.c-feature-battery .pic::after{-webkit-mask:linear-gradient(#000 78%,#0000 99%);mask:linear-gradient(#000 78%,#0000 99%)}.c-feature-battery .pic canvas{z-index:1}
+.c-feature-battery .pic ol{z-index:2;list-style:none;margin:0;padding:0}.c-feature-battery .pic li{position:absolute;display:grid;justify-items:center;translate:-50% -100%;font-weight:600;font-size:max(13px,var(--f));opacity:.86;transition:opacity .4s}
+.c-feature-battery .pic li::after{content:"";width:1.5px;height:var(--p);background:linear-gradient(#fff,rgb(255 255 255/.25))}.c-feature-battery .pic li.lit{opacity:1}.c-feature-battery .pic li span{padding:0 0 2px;text-shadow:0 1px 6px rgb(0 0 0/.8)}
+.c-feature-battery h2{position:absolute;z-index:3;left:clamp(20px,4.6cqi,52px);top:clamp(24px,4.2cqi,46px);--h:clamp(2.2rem,6.6cqi,4.6rem);text-shadow:0 2px 24px rgb(0 0 0/.35)}
+.c-feature-battery .ctl{position:absolute;z-index:3;right:clamp(12px,2.6cqi,28px);top:clamp(12px,2.6cqi,28px);width:clamp(21rem,34cqi,28rem);font-size:clamp(1rem,1.6cqi,1.1875rem);padding:20px 22px 22px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-feature-battery .ctl p{min-height:2.9em}
+.c-feature-battery fieldset{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 4px;padding:4px;border:0;border-radius:99px;background:rgb(0 0 0/.34);box-shadow:inset 0 1px 3px rgb(0 0 0/.5),0 1px 0 rgb(255 255 255/.16)}
+.c-feature-battery label.m{position:relative;display:grid;place-items:center;min-height:44px;border-radius:99px;font-weight:600;cursor:pointer;transition:background-color .25s,color .25s}.c-feature-battery .m input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
+.c-feature-battery .m:has(:checked){background:oklch(from var(--accent) .87 .13 82);color:oklch(from var(--accent) .25 .05 70);box-shadow:inset 0 1px 1px rgb(255 255 255/.7),0 2px 5px rgb(0 0 0/.4)}.c-feature-battery .m:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.c-feature-battery .min{display:grid;font-weight:600;margin-top:12px}.c-feature-battery .min span{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.c-feature-battery .min input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:grab}
+.c-feature-battery .min input::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,oklch(from var(--accent) .87 .13 82) var(--a),rgb(0 0 0/.4) 0);box-shadow:inset 0 1px 2px rgb(0 0 0/.4),0 1px 0 rgb(255 255 255/.16)}
+.c-feature-battery .min input::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,oklch(from var(--accent) .87 .13 82) var(--a),rgb(0 0 0/.4) 0)}
+.c-feature-battery .min input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:linear-gradient(#fff,oklch(from var(--accent) .88 .02 80));box-shadow:0 1px 2px rgb(0 0 0/.5),0 8px 12px -3px rgb(0 0 0/.6)}
+.c-feature-battery .min input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgb(0 0 0/.5)}.c-feature-battery .min input:focus-visible{outline:3px solid #fff;outline-offset:0;border-radius:99px}
+@container (max-width:36rem){.c-feature-battery .in{height:auto;padding:20.4rem 0 12px}.c-feature-battery .pic{width:29rem;top:0;left:-2px}.c-feature-battery h2{top:22px}.c-feature-battery .ctl{position:relative;right:auto;top:auto;width:auto;margin:0 12px}.c-feature-battery .pic li::after{height:calc(var(--p)*.55)}.c-feature-battery .pic li{font-size:max(12px,calc(var(--f) - 2px))}}
+@media (forced-colors:active){.c-feature-battery .m:has(:checked){outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-feature-battery *,.c-feature-battery ::before,.c-feature-battery ::after{transition:none!important;animation:none!important}}
+.c-feature-battery h2{max-width:48%;overflow-wrap:anywhere}@container (max-width:36rem){.c-feature-battery h2{max-width:none;right:20px}}
+</style>
+<section class="c-feature-battery" aria-labelledby="feature-battery-h"><div class="in">
+  <div class="pic"><img src="pictures/place-17.webp" alt="A road winding through a dark valley to a lake"><canvas aria-hidden="true"></canvas><ol aria-hidden="true"></ol></div>
+  <h2 id="feature-battery-h"></h2>
+  <div class="ctl"><fieldset><legend class="sr">How bright</legend><label class="m"><input type="radio" name="feature-battery-m" value="0.8">Low</label><label class="m"><input type="radio" name="feature-battery-m" value="2" checked>Middle</label><label class="m"><input type="radio" name="feature-battery-m" value="5">Full</label></fieldset>
+  <label class="min"><span>Riding in the dark<output></output></span><input type="range" min="10" max="180" step="5" value="65" aria-label="Riding in the dark, minutes a day"></label><p role="status"></p></div>
+</div></section>
+<script type="module" async>
+let n = 0;
+for (const s of document.querySelectorAll('.c-feature-battery')) {
+  // 10 Wh in the lamp; the road traced in the picture, 1280 by 860, with its width; where each day ends on it
+  const WH = 10, ROAD = [[-10, 779, 27], [100, 765, 25], [200, 752, 23], [300, 740, 21], [400, 726, 20], [500, 712, 19], [600, 698, 19], [660, 688, 19], [730, 670, 20], [800, 643, 21], [850, 619, 21], [890, 597, 20], [914, 582, 17], [905, 575, 12], [868, 571, 6], [790, 569, 3], [715, 566, 5], [620, 557, 6], [540, 548, 6], [498, 541, 7], [540, 534, 5], [610, 527, 6], [660, 520, 8], [683, 511, 8], [668, 502, 6], [640, 494, 5], [632, 488, 5], [638, 477, 4], [658, 465, 4], [682, 459, 3]], END = [[250, 746], [500, 712], [740, 666], [908, 577], [676, 564], [556, 532], [682, 459]];
+  const $ = (q) => s.querySelector(q), cv = $('canvas'), c = cv.getContext('2d'), min = $('.min input'), h2 = $('h2'), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; n++; for (const r of s.querySelectorAll('[type=radio]')) r.name = `feature-battery-m${n}`;
+  const L = [0]; for (let i = 1; i < ROAD.length; i++) L[i] = L[i - 1] + Math.hypot(ROAD[i][0] - ROAD[i - 1][0], ROAD[i][1] - ROAD[i - 1][1]);
+  const at = (l) => { let i = 1; while (i < L.length - 1 && L[i] < l) i++; const k = Math.max(0, Math.min(1, (l - L[i - 1]) / (L[i] - L[i - 1]))), a = ROAD[i - 1], b = ROAD[i]; return a.map((v, j) => v + (b[j] - v) * k); };
+  const stops = [0, ...END.map(([x, y]) => { let b = 0, m = 1e9; for (let l = 0; l <= L.at(-1); l += 2) { const p = at(l), d = Math.hypot(p[0] - x, p[1] - y); if (d < m) { m = d; b = l; } } return b; })], along = (d) => { d = Math.min(7, d); const i = Math.min(6, Math.floor(d)); return stops[i] + (stops[i + 1] - stops[i]) * (d - i); };
+  const name = (i, w) => new Date(Date.now() + i * 864e5).toLocaleDateString(document.documentElement.lang || undefined, { weekday: w });
+  const POLE = [58, 52, 46, 34, 14, 26, 20], SIZE = [16, 16, 15, 14, 13, 13, 13]; $('ol').innerHTML = END.map(([x, y], i) => `<li style="left:${x / 12.8}%;top:${(y - 4) / 8.6}%;--p:${POLE[i]}px;--f:${SIZE[i]}px"><span>${name(i, 'short')}</span></li>`).join(''); const li = [...s.querySelectorAll('li')];
+  let now = 0, to = 0, on = false, last = 0;
+  const paint = () => { const k = cv.width / 1280; c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, 1280, 860); const e = along(now); c.lineCap = 'butt'; c.globalCompositeOperation = 'lighter';
+    // The lit road as one shape, thrown twice: soft and wide on the heather, then the asphalt itself
+    if (e > 3) { const l = [], r = []; for (let d = 0; ; d = Math.min(e, d + 6)) { const p = at(d), q = at(d + 3), o = at(Math.max(0, d - 3)), a = Math.atan2(q[1] - o[1], q[0] - o[0]), h = p[2] * .46; l.push([p[0] + Math.sin(a) * h, p[1] - Math.cos(a) * h]); r.unshift([p[0] - Math.sin(a) * h, p[1] + Math.cos(a) * h]); if (d === e) break; }
+      const sh = new Path2D(); [...l, ...r].forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y)); sh.closePath(); c.shadowOffsetX = 3000 * k; c.fillStyle = '#000'; c.translate(-3000, 0); for (const [b, a] of [[170, 1], [90, .8], [26, .8], [8, .7]]) { c.shadowBlur = b * k; c.shadowColor = `rgb(255 ${b > 100 ? 128 : 158} ${b > 100 ? 40 : 66}/${a})`; c.fill(sh); } c.translate(3000, 0); c.shadowColor = 'rgb(0 0 0/0)'; c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgb(255 205 128/.88)'; c.fill(sh); c.globalCompositeOperation = 'lighter'; }
+    const p = at(e), r = 26 + p[2] * 3, g = c.createRadialGradient(p[0], p[1] - 4, 0, p[0], p[1] - 4, r); g.addColorStop(0, 'rgb(255 244 210/.95)'); g.addColorStop(.12, 'rgb(255 214 130/.6)'); g.addColorStop(1, 'rgb(255 170 60/0)'); if (now < 7) { c.fillStyle = g; c.fillRect(p[0] - r, p[1] - r - 4, r * 2, r * 2); } c.globalCompositeOperation = 'source-over'; li.forEach((x, i) => x.classList.toggle('lit', now >= i + .98)); };
+  const run = (t) => { const dt = Math.max(0, Math.min(.2, (t - last) / 1000)); last = t; now += (to - now) * (1 - Math.exp(-9 * dt)); if (Math.abs(to - now) < .004) now = to; paint(); if (now !== to) requestAnimationFrame(run); else on = false; };
+  const show = () => { const w = +$(':checked').value, m = +min.value, day = w * m / 60, d = WH / day, i = Math.floor(d + 1e-9), left = Math.round((d - i) * m), hm = m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; $('.min output').textContent = `${hm} a day`; min.style.setProperty('--a', `calc(15px + (100% - 30px)*${(m - 10) / 170})`); min.setAttribute('aria-valuetext', `${hm} a day`); h2.innerHTML = d >= 7 ? 'Light for all<br>of the week' : i === 0 ? `Dark before<br>${name(0, 'long')} is over` : `Dark on<br>${name(i, 'long')}`; const f = (v) => v.toLocaleString(document.documentElement.lang || undefined, { maximumFractionDigits: 1 });
+    say.textContent = `${f(WH)} Wh in the lamp, ${f(day)} used a day: ${f(d)} days. ${d >= 7 ? 'Charge it on Sunday, or forget to.' : `${left ? `It goes out ${left} min into the ride.` : 'It goes out as you set off.'}`}`; to = Math.min(7, d); if (calm) { now = to; return paint(); } if (!on) { on = true; last = performance.now(); requestAnimationFrame(run); } };
+  s.addEventListener('input', show); new ResizeObserver(() => { cv.width = Math.min(2, devicePixelRatio || 1) * cv.clientWidth; cv.height = cv.width * 860 / 1280; paint(); }).observe(cv); show();
+}
+</script>

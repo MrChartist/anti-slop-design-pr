@@ -1,0 +1,37 @@
+<!--
+id: sec-strip
+title: A sentence that walks past, with photographs as tall as the room between the words
+use: one sentence with some weight, between two quieter parts of a page; once per page
+not: news, offers or anything somebody has to read to the end
+motion: the words drift at walking pace; you can take hold of them, throw them and stop them. They stop by themselves out of sight, and stand still for reduced motion
+keys: Stop and Go on, one button
+picture: made-7, food-1, sea-1, green-4
+-->
+<style>
+.c-sec-strip{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:oklch(from var(--accent) .25 .045 45);font-family:var(--font-body)}
+.c-sec-strip .in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;min-height:clamp(35rem,66.7cqi,64rem);padding:clamp(26px,4.4cqi,48px) 0 clamp(20px,3cqi,32px);background:radial-gradient(90% 80% at 50% 8%,oklch(from var(--accent) .97 .025 78),oklch(from var(--accent) .88 .05 62))}
+.c-sec-strip .see{display:grid;align-items:center;overflow:hidden;touch-action:pan-y;cursor:grab}.c-sec-strip .see:active{cursor:grabbing}
+.c-sec-strip .rail{display:flex;width:max-content;user-select:none;-webkit-user-select:none}
+.c-sec-strip p{display:flex;align-items:center;gap:.3em;margin:0;padding-right:.3em;white-space:nowrap;--tall:clamp(20rem,50cqi,46rem);height:var(--tall);font:var(--display-weight) clamp(4rem,12.4cqi,12rem)/1.14 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch)}
+.c-sec-strip img{flex:none;width:calc(var(--tall)*var(--w,.82));max-width:78cqi;height:100%;object-fit:cover;object-position:var(--o,50% 50%);border-radius:var(--r-l);corner-shape:var(--corner);-webkit-user-drag:none;transition:width .5s var(--spring)} /* antislop-allow: layout-animation — one picture opens under the pointer and pushes the words apart; that is the point */
+@media (hover:hover){.c-sec-strip img:hover{width:calc(var(--tall)*(var(--w,.82) + .16))}}
+.c-sec-strip button{display:block;min-height:52px;margin:clamp(20px,3.4cqi,36px) auto 0;padding:0 28px;border:0;border-radius:min(var(--radius-control),99px);background:#fff;box-shadow:inset 0 -1px 1px rgb(80 40 10/.08),0 10px 22px -12px rgb(80 40 10/.5);color:inherit;font:600 1rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring)}.c-sec-strip button:active{scale:.95}.c-sec-strip button:focus-visible{outline:3px solid currentColor;outline-offset:3px}.c-sec-strip [hidden]{display:none}
+.c-sec-strip.still .see{cursor:auto;padding:0 clamp(22px,5cqi,56px)}.c-sec-strip.still .rail{width:auto}.c-sec-strip.still p{display:block;height:auto;white-space:normal;padding:0;font-size:clamp(3.2rem,9.6cqi,6.4rem);line-height:1.02;text-wrap:balance}.c-sec-strip.still img{display:inline-block;margin:0 .12em;vertical-align:-.06em;height:.74em;width:1.4em;border-radius:99px}
+@media (prefers-reduced-motion:reduce){.c-sec-strip :is(img,button){transition:none}}
+</style>
+<section class="c-sec-strip" aria-label="What we make"><div class="in"><div class="see"><div class="rail"><p>made by hand <img src="pictures/made-7.webp" style="--o:49% 50%;--w:1.04" alt="" draggable="false"> used every day <img src="pictures/food-1.webp" style="--o:52% 40%;--w:.74" alt="" draggable="false"> mended for life <img src="pictures/green-4.webp" style="--o:56% 50%;--w:.7" alt="" draggable="false"> and never by sea <img src="pictures/sea-1.webp" style="--w:.9" alt="" draggable="false"></p></div></div><button type="button">Stop</button></div></section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-sec-strip')) {
+  const see = s.querySelector('.see'), rail = s.querySelector('.rail'), one = rail.firstElementChild, b = s.querySelector('button'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let x = 0, v = -60, on = true, near = false, grip, hist = [], raf = 0, last;
+  const fill = () => { const still = calm.matches; s.classList.toggle('still', still); b.hidden = still; while (rail.children.length > 1) rail.lastChild.remove(); rail.style.transform = ''; if (still) return; for (let i = 0; i < 2; i++) { const c = one.cloneNode(true); c.ariaHidden = 'true'; rail.append(c); } };
+  /* It opens on the first photograph, to the right of the middle, with the words before it still in view. */
+  const home = () => { const i = one.querySelector('img'); x = see.clientWidth * .86 - i.offsetLeft - i.offsetWidth / 2; };
+  const wrap = () => { const n = one.offsetWidth; if (!n) return 0; const y = ((x % n) - n) % n, d = y - x; x = y; return d; };
+  const tick = (now) => { const dt = Math.min(.05, (now - last) / 1000); last = now; if (grip === undefined) { v += ((on ? -60 : 0) - v) * (1 - Math.exp(-dt * 2.6)); x += v * dt; } wrap(); rail.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`; raf = near && !calm.matches ? requestAnimationFrame(tick) : 0; };
+  const go = () => { if (near && !raf && !calm.matches) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  b.onclick = () => { on = !on; b.textContent = on ? 'Stop' : 'Go on'; };
+  see.addEventListener('pointerdown', (e) => { if (e.button || calm.matches) return; e.preventDefault(); grip = e.clientX - x; hist = [[e.timeStamp, e.clientX]]; see.setPointerCapture(e.pointerId); }); see.addEventListener('pointermove', (e) => { if (grip === undefined) return; x = e.clientX - grip; grip -= wrap(); hist.push([e.timeStamp, e.clientX]); while (hist.length > 2 && e.timeStamp - hist[0][0] > 80) hist.shift(); });
+  const up = (e) => { if (grip === undefined) return; grip = undefined; const dt = (e.timeStamp - hist[0][0]) / 1000; v = dt > .008 ? Math.max(-3000, Math.min(3000, (e.clientX - hist[0][1]) / dt)) : 0; }; see.addEventListener('pointerup', up); see.addEventListener('pointercancel', up);
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; go(); }).observe(s); calm.addEventListener('change', () => { fill(); go(); }); fill(); home();
+}
+</script>

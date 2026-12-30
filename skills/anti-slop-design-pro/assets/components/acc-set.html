@@ -1,0 +1,89 @@
+<!--
+id: acc-set
+title: Settings that save themselves
+use: an account with a handful of choices in a few groups, found by section or by searching
+not: a long task that must be submitted as a whole; a single switch
+motion: the switch springs, 350ms; "Saved" rises with a way to undo and leaves after six seconds
+keys: arrows move along the sections, Space turns a switch, typing in search narrows at once, Control or Command and Z undoes
+picture: the place the settings are about, dimmed at the top so the title reads; everything you touch lies on one frosted sheet
+-->
+<style>
+.c-acc-set{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#2f3a40;color:var(--ink);padding:clamp(22px,4cqi,44px) clamp(10px,2.4cqi,26px) clamp(10px,2.4cqi,26px)}
+.c-acc-set .bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.c-acc-set::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(8 20 30/.42),rgb(8 20 30/.1) 15rem,#0000 24rem calc(100% - 7rem),rgb(0 0 0/.5))}
+.c-acc-set header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-4);padding-inline:clamp(4px,1.6cqi,18px);color:#fff}
+.c-acc-set h2{margin:0;font:var(--display-weight) clamp(3rem,10cqi,8rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-acc-set [type=search]{box-sizing:border-box;width:min(20rem,100%);height:56px;padding:0 24px;border:0;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:var(--glass-ink);font:500 max(16px,1.125rem) var(--font-body)}.c-acc-set [type=search]::placeholder{color:inherit;opacity:.85}.c-acc-set [type=search]:focus-visible{outline-color:#fff}
+.c-acc-set :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-acc-set .cols{--muted:color-mix(in oklab,var(--ink) 80%,#0000);padding:clamp(8px,1.8cqi,18px);border-radius:min(var(--r-l),44px);corner-shape:var(--corner);background:color-mix(in oklab,var(--ground) 90%,#0000);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
+.c-acc-set .tabs{display:flex;flex-wrap:wrap;gap:2px;align-content:start}
+.c-acc-set .tabs button{display:flex;align-items:center;gap:.7rem;min-height:clamp(48px,5.4cqi,68px);padding:0 1.1rem;border:0;border-radius:min(var(--radius-control),99px);background:none;color:inherit;font:600 clamp(1rem,1.7cqi,1.375rem) var(--font-body);cursor:pointer;text-align:left}
+.c-acc-set .tabs button[aria-selected=true]{background:var(--soft);box-shadow:var(--soft-edge)}
+.c-acc-set svg{width:1.25rem;height:1.25rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-acc-set .panels{display:grid;gap:var(--space-2);align-content:start;min-height:16rem}
+.c-acc-set section{border-radius:var(--r-m);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);padding:6px clamp(16px,3cqi,26px)}
+.c-acc-set h3{position:absolute;clip-path:inset(50%);font:var(--display-weight) var(--text-3)/1.1 var(--font-display)}
+.c-acc-set label{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:clamp(76px,9cqi,112px);padding:8px 0;cursor:pointer;font-weight:600;font-size:clamp(1.125rem,2cqi,1.6rem);line-height:1.25}.c-acc-set label:last-child{border:0}
+.c-acc-set label small{display:block;color:var(--muted);font-weight:500;font-size:clamp(1rem,1.5cqi,1.25rem);line-height:1.4}
+.c-acc-set input[type=checkbox]{appearance:none;flex:none;width:66px;height:38px;margin:0;border-radius:99px;background:var(--well);box-shadow:var(--well-edge);cursor:pointer;transition:background .2s}
+.c-acc-set input[type=checkbox]::before{content:"";display:block;width:34px;height:34px;margin:2px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.35),0 4px 10px -3px rgb(0 0 0/.3);transition:translate .35s var(--spring),width .2s}
+.c-acc-set input:checked{background:var(--accent)}.c-acc-set input:checked::before{translate:28px}
+.c-acc-set input:active::before{width:40px}.c-acc-set input:checked:active::before{translate:22px}
+.c-acc-set select{flex:none;max-width:11rem;height:44px;padding:0 .9rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:inherit;font:600 1rem var(--font-body)}
+.c-acc-set .none{margin:0;color:var(--muted)}
+.c-acc-set .toast{position:absolute;right:clamp(14px,3cqi,34px);bottom:clamp(14px,3cqi,34px);z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;width:min(20rem,calc(100% - 28px));box-sizing:border-box;padding:6px 6px 6px 22px;border-radius:min(var(--radius-control),99px);background:var(--ink);color:var(--ground);box-shadow:var(--frost-edge);visibility:hidden;opacity:0;translate:0 14px;transition:.3s var(--spring)}
+.c-acc-set .toast.on{visibility:visible;opacity:1;translate:0}
+.c-acc-set .toast button{min-height:44px;padding:0 1.1rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--ground);color:var(--ink);font:600 1rem var(--font-body);cursor:pointer}
+.c-acc-set .toast :focus-visible{outline-color:var(--ground);outline-offset:-4px}
+.c-acc-set [hidden]{display:none!important}
+.c-acc-set>small{display:block;margin-top:var(--space-3);color:#fff;text-align:start;padding-inline:clamp(4px,1.6cqi,18px)}@container (min-width:44rem){.c-acc-set header{padding-top:clamp(3rem,10cqi,10rem)}.c-acc-set .panels{min-height:0}.c-acc-set>small{max-width:50%}}
+@container (max-width:30rem){.c-acc-set .tabs button{gap:.4rem;padding:0 .7rem;font-size:var(--text-1)}.c-acc-set .tabs svg{display:none}}
+@container (min-width:44rem){.c-acc-set .cols{grid-template-columns:clamp(13rem,20cqi,18rem) minmax(0,1fr);gap:var(--space-4)}.c-acc-set .tabs{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.c-acc-set .toast,.c-acc-set input,.c-acc-set input::before{transition:none}}
+@media (forced-colors:active){.c-acc-set input[type=checkbox]{border:1px solid}.c-acc-set input[type=checkbox]::before{background:CanvasText}.c-acc-set [aria-selected=true]{outline:2px solid}}
+.c-acc-set{--text-1:.9375rem}
+</style>
+<div class="c-acc-set">
+  <img class="bg" src="pictures/place-1.webp" alt="A red canoe lying upside down on a wooden jetty, mist on the lake behind">
+  <header><h2>Settings</h2><input type="search" aria-label="Search the settings" placeholder="Search settings"></header>
+  <div class="cols">
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button type="button" role="tab" id="acc-set-t0" aria-controls="acc-set-p0" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg>Messages</button>
+      <button type="button" role="tab" id="acc-set-t1" aria-controls="acc-set-p1" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 016 0v3"/></svg>Privacy</button>
+      <button type="button" role="tab" id="acc-set-t2" aria-controls="acc-set-p2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 019.500 4 8 8 0 1020 14.500z"/></svg>Reading</button>
+    </div>
+    <div class="panels">
+      <section id="acc-set-p0" role="tabpanel" aria-labelledby="acc-set-t0"><h3>Messages</h3>
+        <label><span>Boat is free<small>When the canoe you asked for comes back</small></span><input type="checkbox" role="switch" checked></label>
+        <label><span>Weather on the lake<small>The evening before your trip</small></span><input type="checkbox" role="switch" checked></label>
+        <label><span>Club letter<small>Once a month, by email</small></span><input type="checkbox" role="switch"></label></section>
+      <section id="acc-set-p1" role="tabpanel" aria-labelledby="acc-set-t1" hidden><h3>Privacy</h3>
+        <label><span>Show me on the crew list<small>Other members see your first name</small></span><input type="checkbox" role="switch" checked></label>
+        <label><span>Share where the boat is<small>Only while it is out, only with the club</small></span><input type="checkbox" role="switch"></label>
+        <label><span>Keep trip history<small>Off means each trip is forgotten after a week</small></span><input type="checkbox" role="switch" checked></label></section>
+      <section id="acc-set-p2" role="tabpanel" aria-labelledby="acc-set-t2" hidden><h3>Reading</h3>
+        <label><span>Larger text<small>Everywhere in your account</small></span><input type="checkbox" role="switch"></label>
+        <label><span>Less movement<small>Things appear without sliding</small></span><input type="checkbox" role="switch"></label>
+        <label><span>Distances<small>Used on maps and in trip notes</small></span><select><option>Kilometres</option><option>Miles</option><option>Nautical miles</option></select></label></section>
+      <p class="none" hidden>No setting has those words. Try “boat” or “text”.</p>
+    </div>
+  </div>
+  <div class="toast"><span aria-hidden="true">Saved</span><button type="button">Undo</button></div>
+  <small>A sample: your choices are kept only until you leave.</small>
+  <span role="status" style="position:absolute;clip-path:inset(50%)"></span>
+</div>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-acc-set')) {
+  const $ = (s) => r.querySelector(s), tabs = [...r.querySelectorAll('[role=tab]')], panels = [...r.querySelectorAll('section')], q = $('[type=search]'), toast = $('.toast'), live = $('[role=status]'), past = []; let at = 0, t;
+  const value = (c) => c.type === 'checkbox' ? c.checked : c.value, last = new Map([...r.querySelectorAll('section :is(input,select)')].map((c) => [c, value(c)]));
+  const draw = () => { const w = q.value.trim().toLowerCase(); let found = 0; panels.forEach((p, i) => { let n = 0; for (const l of p.querySelectorAll('label')) { const hit = !w || l.querySelector('span').textContent.toLowerCase().includes(w); l.hidden = !hit; n += hit; } p.hidden = w ? !n : i !== at; found += n; }); $('.none').hidden = !w || found > 0; tabs.forEach((b, i) => { b.setAttribute('aria-selected', !w && i === at); }); };
+  const pick = (i, focus) => { at = (i + 3) % 3; q.value = ''; tabs.forEach((b, k) => { b.tabIndex = k === at ? 0 : -1; }); draw(); if (focus) tabs[at].focus(); };
+  tabs.forEach((b, i) => { b.onclick = () => pick(i); b.onkeydown = (e) => { const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: 2 }[e.key]; if (to !== undefined) { e.preventDefault(); pick(to, true); } }; });
+  q.oninput = draw;
+  const hide = () => { clearTimeout(t); if (toast.contains(document.activeElement)) return void (t = setTimeout(hide, 3000)); toast.classList.remove('on'); };
+  const say = (text) => { toast.firstElementChild.textContent = text; live.textContent = text; toast.lastElementChild.hidden = !past.length; toast.classList.add('on'); clearTimeout(t); t = setTimeout(hide, 6000); };
+  r.addEventListener('change', (e) => { const c = e.target; if (!last.has(c)) return; past.push([c, last.get(c)]); last.set(c, value(c)); say('Saved'); r.dispatchEvent(new CustomEvent('saved', { bubbles: true })); });
+  const undo = () => { const p = past.pop(); if (!p) return; const [c, v] = p; if (c.type === 'checkbox') c.checked = v; else c.value = v; last.set(c, v); say(`Undone: ${c.closest('label').querySelector('span').firstChild.textContent}`); c.focus({ preventScroll: true }); };
+  toast.lastElementChild.onclick = undo; r.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'z' && e.target !== q) { e.preventDefault(); undo(); } });
+}
+</script>

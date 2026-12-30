@@ -1,0 +1,48 @@
+<!--
+id: card-recipe-scale
+title: A dish and a slider for how many are eating; the amounts change in steps you can really buy and cut
+use: one recipe on a card, where the first question is always how many of us there are
+not: baking, where the exact gram matters; or a recipe with many stages
+motion: the slider follows the hand; an amount that changes rolls over in 250ms, the rest stay still
+keys: arrows for one more or one fewer, Home for one, End for sixteen
+picture: the food itself, close, with a calm dark side for the words
+-->
+<style>
+.c-card-recipe-scale{container-type:inline-size;font-family:var(--font-body);color:#fff}
+.c-card-recipe-scale .k{position:relative;isolation:isolate;overflow:hidden;height:clamp(42rem,66.8cqi,60rem);border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
+.c-card-recipe-scale img{position:absolute;inset:0 0 0 auto;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-2;scale:1.12;transform-origin:20% 90%}
+.c-card-recipe-scale .k::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(0 0 0/.86),rgb(0 0 0/.62) 34%,rgb(0 0 0/.04) 62%),linear-gradient(#0000 68%,rgb(0 0 0/.6))}
+.c-card-recipe-scale .l{position:absolute;left:clamp(24px,4.4cqi,50px);top:clamp(24px,4cqi,44px);bottom:150px;width:46%;display:grid;grid-template-rows:auto 1fr;align-items:end}
+.c-card-recipe-scale h2{margin:0;font:var(--display-weight) clamp(2rem,4.6cqi,4rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-card-recipe-scale h2 small{display:block;margin-top:10px;font:500 1.0625rem/1.4 var(--font-body);letter-spacing:0}
+.c-card-recipe-scale ul{list-style:none;margin:0;padding:0}.c-card-recipe-scale li{display:grid;grid-template-columns:4.1ch minmax(0,1fr);align-items:baseline;column-gap:.35em;padding:3px 0;font-size:clamp(1.5rem,3.3cqi,2.2rem);font-weight:500;letter-spacing:-.03em;line-height:1.28}
+.c-card-recipe-scale li b{position:relative;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;overflow:hidden;color:oklch(from var(--accent) .9 .17 118)}.c-card-recipe-scale li b.r{animation:c-card-recipe-scale-r .3s var(--ease-out)}@keyframes c-card-recipe-scale-r{from{translate:0 .5em;opacity:0}}
+.c-card-recipe-scale .foot{position:absolute;inset:auto clamp(16px,2.6cqi,28px) clamp(16px,2.6cqi,28px);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 24px;padding:14px 16px 14px 26px;border-radius:min(calc(var(--r-l)*.8),54px);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-card-recipe-scale output{display:flex;align-items:baseline;gap:10px;min-width:9.6rem;font-weight:600;font-size:1.0625rem}.c-card-recipe-scale output b{font:var(--display-weight) 3.6rem/1 var(--font-display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.c-card-recipe-scale input{-webkit-appearance:none;appearance:none;width:100%;height:64px;margin:0;border-radius:99px;cursor:grab;background:linear-gradient(90deg,oklch(from var(--accent) .78 .17 125) calc(32px + var(--p)*(100% - 64px)),rgb(0 0 0/.3) 0);box-shadow:inset 0 2px 5px rgb(0 0 0/.4),inset 0 -1px 0 rgb(255 255 255/.22)}
+.c-card-recipe-scale input::-webkit-slider-thumb{-webkit-appearance:none;width:56px;height:56px;margin:0 4px;border-radius:50%;background:linear-gradient(168deg,#fff,rgb(255 255 255/.9));box-shadow:inset 0 -3px 5px rgb(0 0 0/.12),0 1px 2px rgb(0 0 0/.3),0 8px 18px -6px rgb(0 0 0/.6)}.c-card-recipe-scale input::-moz-range-thumb{width:56px;height:56px;border:0;border-radius:50%;background:#fff;box-shadow:0 8px 18px -6px rgb(0 0 0/.6)}
+.c-card-recipe-scale small{text-wrap:balance}
+.c-card-recipe-scale input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-card-recipe-scale .note{position:absolute;right:clamp(24px,4cqi,46px);bottom:calc(clamp(16px,2.6cqi,28px) + 112px);width:min(24ch,36cqi);margin:0;padding:12px 18px;box-sizing:border-box;border-radius:20px;background:rgb(0 0 0/.55);font-weight:500;line-height:1.35;text-wrap:balance}
+@container (max-width:39.99rem){.c-card-recipe-scale .k{height:47rem}.c-card-recipe-scale img{height:46%;scale:1;object-position:50% 80%}.c-card-recipe-scale .k::before{background:linear-gradient(rgb(0 0 0/.6),rgb(0 0 0/.1) 20%,rgb(0 0 0/.1) 32%,#000 46%)}.c-card-recipe-scale .l{width:auto;right:20px;bottom:calc(74px + 8.25rem)}.c-card-recipe-scale .note{left:14px;right:14px;width:auto;bottom:calc(74px + 5rem);padding:0 10px;background:none;text-align:left;font-size:1rem;min-height:2.7em}.c-card-recipe-scale .foot{grid-template-columns:1fr;gap:6px;padding:12px 14px 14px;inset-inline:14px;bottom:14px}.c-card-recipe-scale output{padding-left:8px}.c-card-recipe-scale output b{font-size:2.6rem}.c-card-recipe-scale input{height:56px}.c-card-recipe-scale input::-webkit-slider-thumb{width:48px;height:48px}.c-card-recipe-scale input{background:linear-gradient(90deg,oklch(from var(--accent) .78 .17 125) calc(28px + var(--p)*(100% - 56px)),rgb(0 0 0/.3) 0)}}
+@media (prefers-reduced-transparency:reduce){.c-card-recipe-scale .foot{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(0 0 0/.86)}}
+@media (prefers-reduced-motion:reduce){.c-card-recipe-scale li b.r{animation:none}}
+</style>
+<section class="c-card-recipe-scale" aria-label="Guacamole for as many as you are"><div class="k"><img src="pictures/food-3.webp" alt="A halved avocado with its stone, and a whole one behind it, on brown cloth">
+  <div class="l"><h2>Guacamole<small></small></h2><ul></ul></div><p class="note" role="status"></p>
+  <div class="foot"><output for="card-recipe-scale-n"><b></b><span></span></output><input id="card-recipe-scale-n" type="range" min="1" max="16" value="4" aria-label="How many are eating"></div></div></section>
+<script type="module" async>
+// For one: how much, the smallest step worth cutting or measuring, and the words for one and for more.
+const PER = [[.75, .5, 'avocado', 'avocados', 'ripe '], [.375, .5, 'lime', 'limes', ''], [.125, .25, 'red onion', 'red onions', ''], [.25, .5, 'tomato', 'tomatoes', ''], [.25, .5, 'green chilli', 'green chillies', ''], [.125, .25, 'spoon of salt', 'spoons of salt', '']];
+const frac = (n) => { const w = Math.floor(n), f = { .25: '¼', .5: '½', .75: '¾' }[n - w] || ''; return `${w || (f ? '' : 0)}${f}`; };
+for (const s of document.querySelectorAll('.c-card-recipe-scale')) {
+  const $ = (q) => s.querySelector(q), r = $('input'); r.removeAttribute('id'); $('output').removeAttribute('for'); const old = [];
+  $('ul').innerHTML = PER.map(() => '<li><b></b><span></span></li>').join(''); const L = [...s.querySelectorAll('li')];
+  const show = () => {
+    const n = +r.value; let far = null; s.style.setProperty('--p', (n - 1) / 15);
+    PER.forEach(([per, st, one, many, how], i) => { const x = per * n, v = Math.max(st, Math.round(x / st + .001) * st), t = frac(v), b = L[i].firstChild; if (i < 2 && Math.abs(v - x) > .001 && (!far || Math.abs(v - x) > Math.abs(far[1] - far[0]))) far = [x, v, many]; if (t !== old[i]) { b.textContent = t; b.classList.remove('r'); if (old[i]) { void b.offsetWidth; b.classList.add('r'); } old[i] = t; } L[i].lastChild.textContent = how + (v > 1 ? many : one); });
+    $('output b').textContent = n; $('output span').textContent = n === 1 ? 'person' : 'people'; const min = 5 * Math.round((8 + PER[0][0] * n * 1.8) / 5); $('small').textContent = `${min} minutes with a fork and one bowl`; r.setAttribute('aria-valuetext', `${n} ${n === 1 ? 'person' : 'people'}`);
+    $('.note').textContent = far ? `The sum says ${+far[0].toFixed(2)} ${far[2]}. Take ${frac(far[1])}, nobody will count.` : 'That comes out even. Keep one stone in the bowl.';
+  };
+  r.oninput = show; show();
+}
+</script>

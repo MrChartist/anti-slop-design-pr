@@ -1,0 +1,62 @@
+<!--
+id: feature-camera-modes
+title: One photograph seen four ways, and what was done to it each time
+use: showing what a camera, an editor or a filter does, when you are willing to say how
+not: as proof of a real lens; this is one picture and some arithmetic, and it says so
+motion: the picture moves to its new crop in 700ms, the four words slide so the chosen one stands large; the slider acts at once. Calm: straight there
+keys: arrows go through the four words, Tab to the slider, arrows set how strong
+picture: red-chair.webp, with the outline of the chair kept beside it
+-->
+<style>
+.c-feature-camera-modes{--k:.7;container-type:inline-size;font:550 1.0625rem/1.4 var(--font-body);color:#fff}
+.c-feature-camera-modes .st{position:relative;isolation:isolate;overflow:hidden;height:46rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
+.c-feature-camera-modes .ph{--w:max(100cqi,58rem);position:absolute;left:50%;top:0;z-index:-1;width:var(--w);aspect-ratio:1024/683;margin-left:calc(var(--w)*-.5);transform-origin:0 0;transition:transform .7s var(--ease-out);will-change:transform;-webkit-mask:linear-gradient(#000 80%,#0000 99%);mask:linear-gradient(#000 80%,#0000 99%)}
+.c-feature-camera-modes .ph>*{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s}
+.c-feature-camera-modes .far{filter:blur(calc(var(--k)*13px)) saturate(1.1);opacity:0}.c-feature-camera-modes .cut{clip-path:url(#feature-camera-modes-cut);opacity:0}
+.c-feature-camera-modes [data-m="0"] :is(.far,.cut){opacity:1}
+.c-feature-camera-modes .dark{opacity:0;background:linear-gradient(oklch(from var(--accent) .4 .09 262),oklch(from var(--accent) .3 .07 275));mix-blend-mode:multiply}
+.c-feature-camera-modes .glow{opacity:0;-webkit-mask:radial-gradient(34% 46% at 30% 86%,#000,rgb(0 0 0/.5) 45%,#0000);mask:radial-gradient(34% 46% at 30% 86%,#000,rgb(0 0 0/.5) 45%,#0000);filter:sepia(.35) saturate(1.7) brightness(1.12) contrast(1.1)}
+.c-feature-camera-modes .warm{opacity:0;background:radial-gradient(26% 34% at 27% 84%,oklch(from var(--accent) .8 .15 68/.6),#0000);mix-blend-mode:screen}
+.c-feature-camera-modes [data-m="1"] .dark{opacity:calc(.35 + var(--k)*.65)}.c-feature-camera-modes [data-m="1"] .glow{opacity:.95}.c-feature-camera-modes [data-m="1"] .warm{opacity:calc(.3 + var(--k)*.4)}
+.c-feature-camera-modes .st::after{content:"";position:absolute;inset:46% 0 0;z-index:-1;background:linear-gradient(#0000,rgb(0 0 0/.6) 52%,rgb(0 0 0/.86));pointer-events:none}
+/* The whole photograph, small, with the piece you are looking at drawn on it. */
+.c-feature-camera-modes .map{position:absolute;top:clamp(1rem,2.4cqi,1.7rem);right:clamp(1rem,2.4cqi,1.7rem);display:grid;gap:8px;padding:8px 8px 10px;border-radius:26px;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);text-align:center;font-weight:600;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.c-feature-camera-modes .map div{position:relative;overflow:hidden;border-radius:18px;width:11rem;aspect-ratio:1024/683}.c-feature-camera-modes .map img{display:block;width:100%;height:100%;filter:brightness(.62)}
+.c-feature-camera-modes .map i{position:absolute;border-radius:5px;box-shadow:0 0 0 2px #fff,0 0 0 99px rgb(0 0 0/.3);transition:left .7s var(--ease-out),top .7s var(--ease-out),width .7s var(--ease-out),height .7s var(--ease-out);-webkit-backdrop-filter:brightness(1.6);backdrop-filter:brightness(1.6)}
+.c-feature-camera-modes .low{position:absolute;inset:auto 0 0;display:grid;gap:clamp(1rem,2vw,1.4rem);padding:0 clamp(1.3rem,4cqi,2.8rem) clamp(1.3rem,3.4cqi,2.2rem)}
+.c-feature-camera-modes fieldset{display:flex;align-items:baseline;gap:clamp(1rem,3.2cqi,2.4rem);margin:0;padding:0;border:0;min-width:0}.c-feature-camera-modes legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-feature-camera-modes label.m{position:relative;display:block;font:var(--display-weight) clamp(1.35rem,3cqi,2rem)/1 var(--font-display);letter-spacing:-.035em;opacity:.78;cursor:pointer;transition:font-size .5s var(--spring),opacity .3s,letter-spacing .5s}.c-feature-camera-modes label.m::before{content:"";position:absolute;inset:-14px -8px}
+.c-feature-camera-modes label.m:has(:checked){font-size:clamp(4.2rem,15.4cqi,10.6rem);line-height:.86;letter-spacing:-.055em;opacity:1}
+.c-feature-camera-modes label.m input{position:absolute;inset:-14px -8px;width:calc(100% + 16px);height:calc(100% + 28px);margin:0;opacity:0;cursor:inherit}
+.c-feature-camera-modes label.m:has(:focus-visible){outline:3px solid #fff;outline-offset:8px;border-radius:12px}
+.c-feature-camera-modes .b{display:grid;grid-template-columns:1fr minmax(0,20rem);align-items:end;gap:1rem 3rem}
+.c-feature-camera-modes p{margin:0;max-width:31rem;min-height:2.8em;text-wrap:pretty}
+.c-feature-camera-modes .amt{position:relative;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 1.4rem;border-radius:99px;overflow:hidden;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600;font-variant-numeric:tabular-nums}
+.c-feature-camera-modes .amt::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(255 255 255/.34),rgb(255 255 255/.5)) 0/calc(var(--k)*100%) 100% no-repeat}.c-feature-camera-modes .amt :is(span,output){position:relative;pointer-events:none}
+.c-feature-camera-modes .amt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.c-feature-camera-modes .amt:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+@container (max-width:40rem){.c-feature-camera-modes .st{height:44rem}.c-feature-camera-modes .ph{--w:63rem}.c-feature-camera-modes .b{grid-template-columns:1fr}.c-feature-camera-modes p{min-height:4.2em}.c-feature-camera-modes fieldset{flex-wrap:wrap;gap:.9rem 1.3rem}.c-feature-camera-modes label.m:has(:checked){order:1;flex:1 0 100%;font-size:21cqi}.c-feature-camera-modes .map div{width:7.4rem}}
+@media (forced-colors:active){.c-feature-camera-modes .amt input{opacity:1}}
+@media (prefers-reduced-motion:reduce){.c-feature-camera-modes *{transition:none!important}}
+</style>
+<section class="c-feature-camera-modes" aria-label="One photograph, four ways">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="feature-camera-modes-cut" clipPathUnits="objectBoundingBox"><path transform="scale(.001)" d="M562 107 580 108 581 111 588 114 594 124 595 130 599 135 599 146 600 152 602 154 602 286 599 288 599 293 602 296 602 439 607 448 623 448 625 455 631 464 642 464 645 474 652 485 667 483 682 473 685 476 690 466 695 473 701 473 703 469 724 469 726 464 787 464 789 469 795 470 802 479 803 511 799 517 799 524 792 533 792 537 787 546 788 552 784 558 784 572 786 575 783 578 785 589 783 590 783 622 779 657 785 666 799 665 801 669 808 673 808 769 797 783 793 799 787 807 787 889 782 895 775 922 771 928 760 937 748 941 742 947 733 950 732 953 723 955 720 959 714 959 695 969 680 974 675 978 662 981 655 988 644 991 540 991 523 921 518 898 518 871 504 849 500 855 493 855 483 864 446 864 444 861 444 829 438 820 383 820 379 810 368 796 359 796 353 808 336 814 333 820 312 820 311 817 311 758 299 744 296 731 297 725 294 720 291 706 292 700 288 691 279 649 274 622 274 618 278 612 272 605 264 565 221 310 216 264 209 236 209 220 207 218 207 212 200 201 200 190 209 177 232 158 255 161 273 152 307 143 446 124 524 126 549 110Z"/></clipPath></svg>
+  <div class="st"><div class="ph" data-m="0"><img src="pictures/red-chair.webp" alt="A red armchair by a wall of records, with tulips and a lit candle in front"><img class="far" src="pictures/red-chair.webp" alt=""><img class="cut" src="pictures/red-chair.webp" alt=""><span class="dark"></span><img class="glow" src="pictures/red-chair.webp" alt=""><span class="warm"></span></div>
+    <div class="map" aria-hidden="true"><div><img src="pictures/red-chair.webp" alt=""><i></i></div><span></span></div>
+    <div class="low"><fieldset><legend>Way of seeing</legend><label class="m"><input type="radio" name="feature-camera-modes" value="0" checked>Portrait</label><label class="m"><input type="radio" name="feature-camera-modes" value="1">Night</label><label class="m"><input type="radio" name="feature-camera-modes" value="2">Wide</label><label class="m"><input type="radio" name="feature-camera-modes" value="3">Close</label></fieldset>
+      <div class="b"><p role="status"></p><label class="amt"><span></span><output></output><input type="range" min="0" max="100" value="70"></label></div></div></div>
+</section>
+<script type="module" async>
+/* For each way: what is said, what the slider is called, where it starts, how far in, and the point it looks at. */
+const WAYS = [['The chair is cut out by hand and the rest is blurred. A real lens does it with glass, and gets the edges right for nothing.', 'Blur', 70, () => 1.22, .5, .4], ['We turned the daylight down and left the candles. A filter cannot find light that never reached the picture.', 'Dark', 78, () => 1.38, .4, .72], ['All of the photograph, edge to edge. Nothing is added at the sides, because we do not know what was there.', 'Out', 100, (k) => 1.35 - k * .35, .5, .5], ['No lens moved. We cut a piece out and made it bigger, which is why it goes soft.', 'In', 45, (k) => 2 + k * 3.4, .267, .79]];
+for (const s of document.querySelectorAll('.c-feature-camera-modes')) {
+  const st = s.querySelector('.st'), ph = s.querySelector('.ph'), say = s.querySelector('p'), amt = s.querySelector('.amt input'), name = s.querySelector('.amt span'), out = s.querySelector('.amt output'), box = s.querySelector('.map i'), much = s.querySelector('.map span'), ks = WAYS.map((w) => w[2]); let m = 0;
+  const put = () => {
+    const W = st.clientWidth, H = st.clientHeight, w = ph.offsetWidth, h = ph.offsetHeight, k = ks[m] / 100, [, , , zoom, fx, fy] = WAYS[m], z = Math.max(zoom(k), H * .84 / h), seen = H * (W < 640 ? .56 : .7), ox = (W - w) / 2;
+    /* The point it looks at goes to the middle of what the words leave free, as far as the picture reaches. */
+    const x = Math.min(-ox, Math.max(W - w * z - ox, W / 2 - fx * w * z - ox)), y = Math.min(0, Math.max(H * .84 - h * z, seen / 2 - fy * h * z)); ph.style.transform = `translate(${x}px,${y}px) scale(${z})`; s.style.setProperty('--k', k);
+    const l = -(x + ox) / (w * z), t = -y / (h * z), a = Math.min(1, W / (w * z)), b = Math.min(1 - t, H / (h * z)); Object.assign(box.style, { left: `${l * 100}%`, top: `${t * 100}%`, width: `${a * 100}%`, height: `${b * 100}%` }); much.textContent = `${Math.round(a * b * 100)}% of it`; out.textContent = m > 1 ? `${Math.round(a * 1024)} of 1024 dots` : `${ks[m]}`; amt.setAttribute('aria-valuetext', `${name.textContent} ${ks[m]}, showing ${Math.round(a * b * 100)} percent of the photograph`);
+  };
+  const go = (n) => { m = n; ph.dataset.m = n; say.textContent = WAYS[n][0]; name.textContent = WAYS[n][1]; amt.value = ks[n]; put(); };
+  s.querySelector('fieldset').addEventListener('change', (e) => go(+e.target.value)); amt.addEventListener('input', () => { ks[m] = +amt.value; put(); }); new ResizeObserver(put).observe(st); go(0);
+}
+</script>

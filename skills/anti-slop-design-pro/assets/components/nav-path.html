@@ -1,0 +1,130 @@
+<!--
+id: nav-path
+title: Where you are, and what is beside it
+use: things kept inside other things, three levels deep or more: buildings, folders, catalogues
+not: two levels; a link back to the list is enough. Not for steps in a form
+motion: a list grows out of the name it changes, on a spring; the path itself never moves
+keys: Tab walks the path; Enter on an arrow opens what is beside it; arrows, Home, End and typing find one; Escape returns
+picture: one of the thing at the end of the path, filling the frame
+-->
+<style>
+.c-path{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:start;width:100%;aspect-ratio:3/2;min-height:36rem;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
+/* The place itself fills the frame; the way to it is a pane of glass across the top. */
+.c-path>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.c-path .card{margin:clamp(10px,1.6cqi,18px);border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner)}
+.c-path:has(>img:not([hidden])) .card{background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}
+@container (min-width:52rem){.c-path>img:not([hidden])~.card{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:end}}
+.c-path>img[hidden]{display:none}
+.c-path :is(ol,ul){list-style:none;margin:0;padding:0}
+.c-path nav{padding:clamp(10px,1.6cqi,22px) clamp(18px,3cqi,44px) clamp(12px,2cqi,30px)}
+.c-path ol{display:flex;flex-wrap:wrap;align-items:center;margin-left:-10px}
+.c-path ol li{display:flex;align-items:center;min-width:0}
+.c-path ol li:not(:last-child,.first)::before{content:"";flex:none;width:2px;height:1.2em;margin:0 5px;border-radius:2px;background:currentColor;opacity:.3;rotate:18deg}
+.c-path li[hidden],.c-path .measure>li:last-child{display:none}
+.c-path .measure{flex-wrap:nowrap;white-space:nowrap}
+.c-path .measure>li{flex:none}
+.c-path .list a>span{overflow-wrap:anywhere}
+.c-path nav a{display:flex;align-items:center;min-height:44px;padding:4px 10px;color:color-mix(in srgb,var(--ink) 78%,var(--muted));font-size:1.125rem;font-weight:600;letter-spacing:-.01em;line-height:1.2;text-decoration:none;overflow-wrap:anywhere;border-radius:min(var(--radius-control),22px)}
+.c-path nav a:has(+button){padding-right:2px}
+.c-path ol button{flex:none;display:grid;place-items:center;width:32px;height:44px;padding:0;border:0;border-radius:min(var(--radius-control),22px);background:none;color:inherit;font:inherit;cursor:pointer}
+.c-path ol button::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;transition:rotate var(--t-small) var(--ease-out),translate var(--t-small) var(--ease-out)}
+.c-path ol [aria-expanded=true]::after{rotate:225deg;translate:0 2px}
+.c-path ol .more button{display:flex;gap:4px;align-items:center;justify-content:center;width:44px}
+.c-path .more button::after,.c-path .more button::before,.c-path .more i{content:"";flex:none;width:5px;height:5px;border:0;border-radius:50%;background:currentColor;translate:none;rotate:none}
+@media (pointer:coarse){.c-path ol button{width:44px}}
+/* The end of the path is the title of the page, so the name is said once. */
+.c-path ol li:last-child{flex-basis:100%;padding:6px 0 0 10px}
+.c-path h2{margin:0;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:clamp(2.75rem,8.6cqi,8rem);line-height:.96;overflow-wrap:break-word;min-width:0;outline-offset:6px}
+.c-path li:last-child button{width:52px;height:52px;margin:.6cqi 0 0 clamp(10px,1.6cqi,18px);background:var(--soft);box-shadow:var(--soft-edge)}
+.c-path li:last-child button::after{width:10px;height:10px;border-width:0 2px 2px 0}
+/* No room left: the one thing kept is the way back. */
+.c-path .tight .up a::before{content:"";flex:none;width:9px;height:9px;margin-right:.5em;border:solid currentColor;border-width:0 0 2px 2px;rotate:45deg}
+.c-path .tight .up::before{display:none}
+.c-path nav :focus-visible{outline:3px solid var(--ink);outline-offset:-2px;border-radius:min(var(--radius-control),22px)}
+.c-path .page{padding:0 clamp(18px,3cqi,44px) clamp(20px,3cqi,40px) calc(clamp(18px,3cqi,44px) + 3px)}
+.c-path .page p{margin:0;max-width:42ch;font-size:clamp(1.125rem,1.9cqi,1.625rem);font-weight:500;line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}
+.c-path .page ul:not(:empty){margin-top:20px}.c-path .page ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr));gap:12px}
+.c-path .page a{display:flex;align-items:center;min-height:64px;padding:0 20px;border-radius:min(var(--radius-control),24px);background:var(--soft);box-shadow:var(--soft-edge);color:inherit;font-size:1.0625rem;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.c-path .page a:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+@media (hover:hover){.c-path ol button:hover{background:color-mix(in oklab,currentColor 9%,transparent)}.c-path nav li:last-child button:hover{background:var(--soft);box-shadow:var(--soft-over)}.c-path nav a:hover{color:var(--ink)}.c-path .page a:hover{background:color-mix(in oklab,var(--ink) 11%,var(--surface))}}
+.c-path .list{position:fixed;inset:auto;margin:0;box-sizing:border-box;min-width:15rem;max-width:min(22rem,100vw - 16px);max-height:min(21rem,70vh);overflow:auto;scrollbar-width:none;overscroll-behavior:contain;padding:8px;border:0;border-radius:min(var(--radius-plate),28px);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge),0 26px 60px -18px rgb(0 0 0/.42);opacity:0;scale:.96;transition:opacity .12s,scale .35s var(--spring)}
+.c-path .list:popover-open{opacity:1;scale:1}
+@starting-style{.c-path .list:popover-open{opacity:0;scale:.96}}
+.c-path .list a{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:6px 10px;min-height:48px;padding:4px 16px 4px calc(10px + var(--deep,0) * 14px);border-radius:min(var(--radius-control),20px);color:inherit;font-weight:500;letter-spacing:-.01em;text-decoration:none;overflow-wrap:anywhere}
+.c-path .list small{color:var(--muted);font-size:.9375rem}
+.c-path .list [aria-current]{font-weight:700}
+.c-path .list [aria-current]::before{content:"";justify-self:center;width:6px;height:12px;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:45deg;translate:0 -2px}
+.c-path .list a>span{grid-column:2}
+.c-path .list a:is(:hover,:focus-visible){background:color-mix(in oklab,currentColor 8%,transparent);outline:none}
+.c-path .list a:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.c-path .list a:is(:hover,:focus-visible) small{color:inherit}
+@media (prefers-reduced-motion:reduce){.c-path .list,.c-path ol button::after{transition:none}}
+</style>
+<div class="c-path">
+  <img src="pictures/room-4.webp" alt="A white kitchen, the sink and its tap under a window">
+  <div class="card"><nav aria-label="Where you are"><ol>
+    <li class="first"><a href="#/hallam-court">Hallam Court</a></li>
+    <li><a href="#/hallam-court/block-c">Block C</a></li>
+    <li><a href="#/hallam-court/block-c/second-floor">Second floor</a></li>
+    <li class="up"><a href="#/hallam-court/block-c/second-floor/flat-34">Flat 34</a></li>
+    <li><h2 tabindex="-1" aria-current="page">Kitchen tap</h2></li>
+  </ol></nav>
+  <div class="page"><p>It drips. Tomasz comes on Thursday morning with a new washer.</p></div></div>
+  <div class="list" popover id="c-path-list"></div>
+</div>
+<script type="module" async>
+// Replace `inside` with your own: it gives the names one level below a path, and `note` a few words about one of them.
+const floors = ['Ground floor', 'First floor', 'Second floor', 'Third floor', 'Fourth floor'];
+const inside = (p) => [['Hallam Court'], ['Block A', 'Block B', 'Block C'], floors, Array.from({ length: 12 }, (_, i) => `Flat ${floors.indexOf(p[2]) * 12 + i + 1}`), ['Boiler', 'Front door', 'Kitchen tap', 'Windows']][p.length] || [];
+const note = { 'Flat 29': 'empty', 'Flat 36': 'tap drips', 'Front door': 'lock changed in June', 'Kitchen tap': 'Tomasz comes on Thursday' };
+const says = { Boiler: 'Serviced on 14 May. The next service is due before the end of next May.', 'Front door': 'The lock was changed in June. Two keys are with the tenant and one is in the office.', 'Kitchen tap': 'It drips. Tomasz comes on Thursday morning with a new washer.', Windows: 'All six open and shut. The bedroom one sticks when it rains.' };
+const shows = { 'Kitchen tap': ['pictures/room-4.webp', 'A white kitchen, the sink and its tap under a window'], Windows: ['pictures/room-1.webp', 'A bedroom with two tall windows'] };
+const kind = ['places', 'blocks', 'floors', 'flats', 'things in this flat'], el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createElement(tag), o); e.append(...kids); return e; };
+for (const s of document.querySelectorAll('.c-path')) {
+  const nav = s.querySelector('nav'), ol = s.querySelector('ol'), list = s.querySelector('.list'), pic = s.querySelector('img'), pageBox = s.querySelector('.page');
+  let path = [...ol.querySelectorAll('a,h2')].map((x) => x.textContent), from = null, typed = '', t;
+  const href = (p) => `#/${p.map((x) => x.toLowerCase().replaceAll(' ', '-')).join('/')}`;
+  const link = (p, o) => { const a = el('a', { href: href(p) }, ...(o ? [el('span', { textContent: p.at(-1) })] : [p.at(-1)])); a.path = p; if (o && note[p.at(-1)]) a.append(' ', el('small', { textContent: note[p.at(-1)] })); return a; };
+  const opener = (name, fill) => { const b = el('button', { type: 'button', ariaLabel: name, ariaExpanded: 'false' }); b.setAttribute('aria-controls', list.id); b.fill = fill; return b; };
+  const go = (p) => { path = p; draw(); ol.querySelector('h2').focus({ preventScroll: true }); };
+
+  function draw() {
+    ol.replaceChildren(...path.map((name, i) => {
+      const p = path.slice(0, i + 1), last = i === path.length - 1, li = el('li', { className: !i ? 'first' : i === path.length - 2 ? 'up' : '' }), title = last && el('h2', { tabIndex: -1, textContent: name }); title && title.setAttribute('aria-current', 'page');
+      li.append(title || link(p)); const near = inside(p.slice(0, -1));
+      if (near.length > 1) li.append(opener(`Other ${kind[i]}, now ${name}`, () => near.map((x) => { const a = link([...p.slice(0, -1), x], true); if (x === name) a.setAttribute('aria-current', 'true'); return a; })));
+      return li;
+    }));
+    const see = shows[path.at(-1)]; pic.hidden = !see; if (see) [pic.src, pic.alt] = see; const kids = inside(path); pageBox.replaceChildren(el('p', { textContent: kids.length ? `${kids.length} ${kind[path.length]}.` : says[path.at(-1)] }), el('ul', {}, ...kids.map((k) => el('li', {}, link([...path, k]))))); fit();
+  }
+  // Take levels out of the middle first, then the top. The one above stays to the last: it is the way back.
+  function fit() {
+    ol.querySelector('.more')?.remove(); ol.classList.remove('tight'); const all = [...ol.children].slice(0, -1); for (const li of all) li.hidden = false;
+    ol.classList.add('measure'); const wide = all.map((li) => li.getBoundingClientRect().width); ol.classList.remove('measure');
+    const room = ol.clientWidth, need = () => all.reduce((n, li, i) => n + (li.hidden ? 0 : wide[i]), all.some((li) => li.hidden) ? 60 : 0);
+    for (const li of [...all.slice(1, -1), ...all.slice(0, all.length > 1 ? 1 : 0)]) if (need() > room) li.hidden = true;
+    if (!all.some((li) => li.hidden)) return;
+    const m = el('li', { className: all[0].hidden ? 'more first' : 'more' }, opener('Levels above', () => all.map((x, i) => x.hidden && Object.assign(link(path.slice(0, i + 1), true), { deep: i })).filter(Boolean)));
+    m.firstChild.append(document.createElement('i')); (all[0].hidden ? all.at(-1) : all[0]).after(m); ol.classList.toggle('tight', all[0].hidden);
+  }
+  let was = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== was) { was = w; if (list.matches(':popover-open')) list.hidePopover(); fit(); } }).observe(nav);
+
+  const place = () => { const r = from.getBoundingClientRect(), a = from.closest('li').getBoundingClientRect(), x = Math.max(8, Math.min(a.left, innerWidth - list.offsetWidth - 8)), low = Math.max(r.bottom, a.bottom), up = low + list.offsetHeight + 8 > innerHeight && r.top > list.offsetHeight; list.style.left = `${x}px`; list.style.top = `${up ? r.top - list.offsetHeight - 4 : low + 4}px`; list.style.transformOrigin = `${r.left + r.width / 2 - x}px ${up ? '100%' : '0'}`; };
+  let shut = 0; // Pressing the arrow already dismisses the list, so a press just after that is a wish to close it.
+  ol.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || (from === b && performance.now() - shut < 250 && e.detail)) return;
+    from = b; list.setAttribute('aria-label', b.ariaLabel); list.setAttribute('role', 'group'); list.replaceChildren(...b.fill()); for (const a of list.children) if (a.deep) a.style.setProperty('--deep', a.deep);
+    list.showPopover(); b.ariaExpanded = 'true'; place(); const on = list.querySelector('[aria-current]') || list.firstChild; list.scrollTop = on.offsetTop - list.clientHeight / 2; on.focus({ preventScroll: true });
+  });
+  list.addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') { shut = performance.now(); from.ariaExpanded = 'false'; if (list.contains(document.activeElement)) from.focus({ preventScroll: true }); } });
+  list.addEventListener('keydown', (e) => {
+    const all = [...list.children], i = all.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); all[(to + all.length) % all.length].focus(); }
+    else if (e.key === 'Tab') { e.preventDefault(); list.hidePopover(); }
+    else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) { clearTimeout(t); typed += e.key.toLowerCase(); t = setTimeout(() => { typed = ''; }, 600); all.find((x) => x.textContent.toLowerCase().includes(typed))?.focus(); }
+  });
+  s.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); if (list.matches(':popover-open')) list.hidePopover(); go(a.path); }); // Demo only: real links load real pages.
+  addEventListener('scroll', (e) => { if (e.target !== list && list.matches(':popover-open')) place(); }, { passive: true, capture: true });
+  draw(); document.fonts?.ready.then(fit);
+}
+</script>

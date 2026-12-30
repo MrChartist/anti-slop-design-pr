@@ -1,0 +1,58 @@
+<!--
+id: nav-hide
+title: A bar that steps aside while you read
+use: long reading: a journal, a recipe, a guide, where the bar is in the way until it is wanted
+not: a shop or a tool where people reach for the bar all the time; let it stay
+motion: slips up on a spring after 40px of reading on, and is back after 12px of turning back
+keys: Tab into the bar brings it back at once and it stays while the focus is in it
+picture: your own, wide, at the top of the piece
+-->
+<style>
+.c-nav-hide{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:36rem;aspect-ratio:3/2;max-height:max(36rem,min(100svh,64rem));overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-nav-hide .hold{position:sticky;top:0;height:0;z-index:2}
+.c-nav-hide header{display:flex;align-items:center;gap:4px;width:min(100% - 24px,46rem);margin:0 auto;translate:0 clamp(12px,2.2cqi,20px);padding:6px 6px 6px 22px;border-radius:min(var(--radius-control),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);transition:translate var(--t-spring) var(--spring),visibility .3s}
+.c-nav-hide .away{translate:0 calc(-100% - 30px);visibility:hidden;transition:translate .3s var(--ease-move),visibility .3s}
+.c-nav-hide .name{margin-right:auto;display:flex;align-items:center;min-height:46px;font:var(--display-weight) 1.25rem/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);color:inherit;text-decoration:none}
+.c-nav-hide nav{display:flex}
+.c-nav-hide nav a{display:grid;place-items:center;min-height:46px;padding:0 16px;border-radius:min(var(--radius-control),99px);color:inherit;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.c-nav-hide .keep{display:grid;grid-auto-flow:column;place-content:center;align-items:center;gap:8px;min-height:46px;padding:0 20px 0 16px;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:inherit;font:600 1rem/1 var(--font-body);letter-spacing:-.01em;cursor:pointer;transition:scale .35s var(--spring),box-shadow .2s}
+.c-nav-hide .keep:active{scale:.96;box-shadow:var(--soft-down)}
+.c-nav-hide .keep svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.c-nav-hide .keep[aria-pressed=true]{background:var(--well);box-shadow:var(--soft-down)}.c-nav-hide .keep[aria-pressed=true] svg{fill:currentColor}
+@media (hover:hover){.c-nav-hide .keep:not([aria-pressed=true]):hover{box-shadow:var(--soft-over)}.c-nav-hide nav a:hover{background:color-mix(in oklab,var(--ink) 8%,transparent)}}
+.c-nav-hide :focus-visible{outline:3px solid var(--ink);outline-offset:-3px}.c-nav-hide:focus-visible{outline-color:var(--accent);outline-offset:3px}
+.c-nav-hide .top{position:relative;isolation:isolate;height:clamp(28rem,56cqi,60rem);color:#fff}
+.c-nav-hide .top img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}.c-nav-hide .top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 34%,rgb(0 0 0/.56) 68%,rgb(0 0 0/.74))}
+.c-nav-hide h2{position:absolute;inset:auto clamp(20px,5cqi,80px) clamp(24px,4.4cqi,64px);margin:0;max-width:13ch;font:var(--display-weight) clamp(2.9rem,9cqi,8.5rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-nav-hide article{padding:clamp(22px,2.6cqi,40px) clamp(20px,5cqi,56px) 5rem}
+.c-nav-hide article>*{margin:0 auto 1.1em;max-width:36rem}
+.c-nav-hide article p{font-size:1.125rem;line-height:1.62;text-wrap:pretty}.c-nav-hide article .lead{text-wrap:balance;font-size:1.3125rem;font-weight:550;line-height:1.4;letter-spacing:-.012em}
+@container (max-width:34rem){.c-nav-hide nav a:not(.stay){display:none}.c-nav-hide nav a{padding:0 12px}}
+@media (prefers-reduced-motion:reduce){.c-nav-hide :is(header,.away,.keep){transition:none}}
+</style>
+<div class="c-nav-hide" tabindex="0" role="region" aria-label="Sample website">
+  <div class="hold"><header><a class="name" href="#/">Low Cloud</a><nav aria-label="Main"><a class="stay" href="#/walks">Walks</a><a href="#/maps">Maps</a><a href="#/weather">Weather</a></nav><button class="keep" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-4.5L6 20V5.5a1 1 0 0 1 1-1z"/></svg><span>Keep</span></button></header></div>
+  <div class="top"><img src="pictures/place-23.webp" alt="Mist rising through an autumn wood on a steep hillside"><h2>The valley that fills up at night</h2></div>
+  <article><p class="lead">Read on and the bar steps aside. Turn back a little and it is there.</p>
+    <p>Cold air is heavy. On a still night it slides down the slopes, meets at the bottom, and by four in the morning the whole valley is a bowl of it.</p>
+    <p>From the road there is nothing to see. You have to be on the ridge, and you have to be there before the sun is, which means leaving the car at five and walking the first half by torch.</p>
+    <p>The path goes up through the plantation. It is steep for twenty minutes and then it is not. You come out of the last trees above the fog, and the ones below you are islands.</p>
+    <p>It lasts about two hours. First the edges go thin, then a hole opens over the river, then somebody’s roof is there. By ten it is an ordinary valley with a road in it.</p>
+    <p>Go in October, after a clear day with no wind. Take something hot. Do not take the shortcut down: it is wet, and it is not shorter.</p></article>
+</div>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-nav-hide')) {
+  const head = s.querySelector('header'), keep = s.querySelector('.keep'); let last = 0, went = 0;
+  const away = (on) => head.classList.toggle('away', on);
+  /* In a real page listen on window and read scrollY. The bounce at either end is not reading, so it is cut off. */
+  s.addEventListener('scroll', () => {
+    const y = Math.max(0, Math.min(s.scrollTop, s.scrollHeight - s.clientHeight)), d = y - last; last = y; if (!d) return; went = Math.sign(d) === Math.sign(went) ? went + d : d;
+    if (y < 60 || went < -12) away(false); else if (went > 40 && !head.contains(document.activeElement)) away(true);
+  }, { passive: true });
+  /* Out of sight it cannot be tabbed to, so the first Tab in the page brings it. */
+  s.addEventListener('keydown', (e) => { if (e.key === 'Tab' && head.classList.contains('away')) { away(false); head.style.transition = 'none'; head.offsetWidth; head.style.transition = ''; } }); head.addEventListener('focusin', () => away(false));
+  s.addEventListener('focusin', (e) => { if (e.target === s && e.relatedTarget) away(false); });
+  keep.onclick = () => { const on = keep.ariaPressed !== 'true'; keep.ariaPressed = String(on); keep.lastElementChild.textContent = on ? 'Kept' : 'Keep'; };
+  head.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); if (a.className === 'name') s.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } }); // Demo only: real links load real pages.
+}
+</script>

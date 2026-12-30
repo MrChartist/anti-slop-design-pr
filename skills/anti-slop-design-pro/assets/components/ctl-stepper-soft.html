@@ -1,0 +1,51 @@
+<!--
+id: ctl-stepper-soft
+title: A very large number between two soft discs
+use: one whole number that matters: guests, loaves, days, tickets
+not: a form with several numbers; a row of small steppers is calmer there
+motion: the numbers roll like a wheel; a disc held down runs faster the longer it is held; at the end the number leans past the limit and springs back, and the disc gives without a click
+keys: a spin button: up and down one, Page keys five, Home and End
+-->
+<style>
+.c-ctl-stepper-soft{--t:oklch(from var(--accent) .29 .09 255);--k:oklch(from var(--accent) .9 .045 240);container-type:inline-size;position:relative;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(70% 80% at 50% 0,oklch(from var(--accent) .93 .035 235),#0000),oklch(from var(--accent) .84 .065 242);color:var(--t);font-family:var(--font-body)}
+.c-ctl-stepper-soft .in{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;height:35rem;padding:0 clamp(18px,6cqi,70px)}
+.c-ctl-stepper-soft h2{position:absolute;inset:clamp(26px,4.6cqi,48px) 0 auto;margin:0;text-align:center;font:var(--display-weight) clamp(1.75rem,3.4cqi,2.375rem)/1.1 var(--font-display);letter-spacing:-.04em}
+.c-ctl-stepper-soft .wheel{position:relative;height:clamp(15rem,34cqi,21rem);outline:none;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;border-radius:var(--r-m);-webkit-mask:linear-gradient(#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(#0000,#000 9%,#000 91%,#0000)}
+.c-ctl-stepper-soft .wheel span{position:absolute;inset:-.06em 0 .06em;display:grid;place-items:center;font:var(--display-weight) clamp(12rem,35cqi,22.5rem)/1 var(--font-display);letter-spacing:-.075em;text-indent:-.05em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums;will-change:transform}
+.c-ctl-stepper-soft .in:has(.wheel:focus-visible)::after{content:"";position:absolute;inset:14px;border:4px solid var(--t);border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);pointer-events:none}
+.c-ctl-stepper-soft button{all:unset;position:relative;z-index:1;display:grid;place-items:center;width:clamp(96px,14cqi,144px);aspect-ratio:1;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 50% 8%,oklch(from var(--accent) .985 .012 235),var(--k) 62%,oklch(from var(--accent) .86 .06 242));box-shadow:inset 0 2px 1.5px rgb(255 255 255/.95),inset 0 -3px 5px oklch(from var(--accent) .5 .1 250/.2),0 1px 2px oklch(from var(--accent) .4 .1 250/.4),0 10px 16px -4px oklch(from var(--accent) .4 .1 250/.32),0 36px 44px -16px oklch(from var(--accent) .4 .11 250/.6),-12px -16px 34px oklch(from var(--accent) .97 .02 235/.7);transition:box-shadow .18s,scale .3s var(--spring);touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.c-ctl-stepper-soft button.down{scale:.955;box-shadow:inset 0 7px 16px oklch(from var(--accent) .4 .1 250/.5),inset 0 2px 4px oklch(from var(--accent) .4 .1 250/.4),0 1px 1px rgb(255 255 255/.8),0 0 0 0 #0000}
+.c-ctl-stepper-soft button[aria-disabled=true]{box-shadow:inset 0 1px 1px rgb(255 255 255/.8),0 1px 2px oklch(from var(--accent) .4 .1 250/.3),0 6px 10px -5px oklch(from var(--accent) .4 .1 250/.35)}.c-ctl-stepper-soft button[aria-disabled=true] svg{opacity:.36}
+.c-ctl-stepper-soft svg{width:34%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.c-ctl-stepper-soft .sum{text-wrap:balance;position:absolute;inset:auto 0 clamp(26px,4.6cqi,46px);margin:0;padding:0 24px;text-align:center;font-weight:600;font-size:1.1875rem;line-height:1.4;font-variant-numeric:tabular-nums}
+@container (max-width:36rem){.c-ctl-stepper-soft .in{height:38rem;grid-template:minmax(0,1fr) auto/1fr 1fr;padding:84px 26px 100px}.c-ctl-stepper-soft .wheel{grid-area:1/1/2/3;height:18rem}.c-ctl-stepper-soft .wheel span{font-size:64cqi}.c-ctl-stepper-soft button{width:122px;grid-row:2;justify-self:center}}
+@media (forced-colors:active){.c-ctl-stepper-soft button{border:3px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-ctl-stepper-soft button{transition:none}}
+</style>
+<section class="c-ctl-stepper-soft" aria-label="Bread for Saturday"><div class="in">
+  <h2>Loaves for Saturday</h2>
+  <button type="button" class="less" tabindex="-1" aria-label="One fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12h15"/></svg></button>
+  <div class="wheel" role="spinbutton" tabindex="0" aria-label="Loaves" aria-valuemin="1" aria-valuemax="24"></div>
+  <button type="button" class="more" tabindex="-1" aria-label="One more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12h15M12 4.500v15"/></svg></button>
+  <p class="sum" role="status"></p>
+</div></section>
+<script type="module" async>
+const MIN = 1, MAX = 24, PRICE = 4.2;
+for (const s of document.querySelectorAll('.c-ctl-stepper-soft')) {
+  const wheel = s.querySelector('.wheel'), less = s.querySelector('.less'), more = s.querySelector('.more'), sum = s.querySelector('.sum'), calm = matchMedia('(prefers-reduced-motion:reduce)'), S = Array.from({ length: 3 }, () => wheel.appendChild(Object.assign(document.createElement('span'), { ariaHidden: 'true' })));
+  let n = 4, x = 4, v = 0, H = 1, raf = 0, last = 0, held = false, y0, x0, hold, wall = 0;
+  // x runs between the numbers; the three nearest are drawn, each as far off as it is from x.
+  const draw = () => { const c = Math.round(x); S.forEach((e, k) => { const m = c + k - 1, d = m - x; if (m < MIN || m > MAX) { e.style.opacity = 0; return; } if (e.textContent !== String(m)) e.textContent = m; const over = x < MIN ? x - MIN : x > MAX ? x - MAX : 0; e.style.opacity = Math.max(0, 1 - Math.abs(d) * (over ? .5 : 1.35)); e.style.transform = `translateY(${d * H * .92}px) scale(${1 - Math.min(.25, Math.abs(d) * .2)},${1 - Math.min(.25, Math.abs(d) * .2) + Math.abs(over) * .5})`; }); };
+  const tell = () => { wheel.ariaValueNow = n; wheel.ariaValueText = `${n} ${n > 1 ? 'loaves' : 'loaf'}`; less.ariaDisabled = String(n === MIN); more.ariaDisabled = String(n === MAX); sum.textContent = wall ? wall > 0 ? 'Twenty-four is all the oven holds.' : 'One is the least we bake.' : `€${(n * PRICE).toFixed(2)}, at €${PRICE.toFixed(2)} a loaf. Ready at eight.`; };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000 || .016); last = t; if (!held) for (; dt > 0; dt -= .004) { v += ((n - x) * 210 - v * 20) * .004; x += v * .004; } draw(); if (held || Math.abs(v) + Math.abs(n - x) > .003) raf = requestAnimationFrame(step); else { raf = 0; x = n; v = 0; draw(); } };
+  const go = () => { if (calm.matches && !held) { x = n; v = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const set = (m) => { const to = Math.max(MIN, Math.min(MAX, m)); wall = m > MAX ? 1 : m < MIN ? -1 : 0; if (to === n && wall) { v += wall * 5.5; navigator.vibrate?.([4, 30, 4]); } else if (to !== n) { navigator.vibrate?.(5); wall = 0; } n = to; tell(); go(); };
+  for (const [b, d] of [[less, -1], [more, 1]]) { const run = (ms) => { hold = setTimeout(() => { if (n + d < MIN || n + d > MAX) { set(n + d); return; } set(n + d); run(Math.max(55, ms * .84)); }, ms); };
+    b.addEventListener('pointerdown', (e) => { if (e.button) return; b.classList.add('down'); clearTimeout(hold); set(n + d); run(420); }); for (const t of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(t, () => { b.classList.remove('down'); clearTimeout(hold); }); b.addEventListener('contextmenu', (e) => e.preventDefault()); b.onclick = (e) => { if (!e.detail && !e.pointerType) set(n + d); }; }
+  wheel.addEventListener('pointerdown', (e) => { e.preventDefault(); wheel.focus({ preventScroll: true, focusVisible: false }); wheel.setPointerCapture(e.pointerId); held = true; y0 = e.clientY; x0 = x; v = 0; wall = 0; go(); });
+  wheel.addEventListener('pointermove', (e) => { if (!held) return; const q = x0 + (y0 - e.clientY) / (H * .42), o = q > MAX ? q - MAX : q < MIN ? q - MIN : 0; x = o ? (o > 0 ? MAX : MIN) + Math.sign(o) * (1 - Math.exp(-Math.abs(o) * .5)) * .34 : q; const m = Math.max(MIN, Math.min(MAX, Math.round(q))), w = Math.abs(o) > .3 ? Math.sign(o) : 0; if (m !== n || w !== wall) { if (m !== n) navigator.vibrate?.(5); n = m; wall = w; tell(); } });
+  for (const t of ['pointerup', 'pointercancel']) wheel.addEventListener(t, () => { held = false; go(); });
+  wheel.onkeydown = (e) => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5 }[e.key]; if (d) { e.preventDefault(); set(Math.abs(d) > 1 && n !== MIN && n !== MAX ? Math.max(MIN, Math.min(MAX, n + d)) : n + d); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); set(e.key === 'Home' ? MIN : MAX); } };
+  new ResizeObserver(() => { H = wheel.clientHeight; draw(); }).observe(wheel); tell();
+}
+</script>

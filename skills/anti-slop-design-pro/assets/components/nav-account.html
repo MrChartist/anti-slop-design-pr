@@ -1,0 +1,80 @@
+<!--
+id: nav-account
+title: Search, notices and account in one bar
+use: a site people sign in to and come back to: a library, a club, a school, a bank
+not: a site nobody signs in to, or one where nothing ever happens to tell people about
+motion: a panel grows out of its own button, 260ms, and is gone in 120ms; on a phone the search opens over the bar
+keys: slash goes to the search; Enter opens a panel and puts you in it, Escape shuts it and goes back to its button
+picture: your own covers, one for each; here the title is printed over a photograph
+-->
+<style>
+.c-nav-account{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-nav-account header{position:absolute;inset:clamp(10px,1.6cqi,16px) clamp(10px,1.6cqi,16px) auto;z-index:2;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 22px}
+.c-nav-account header::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:min(var(--radius-control),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}
+.c-nav-account .name{margin-right:auto;font:var(--display-weight) 1.3125rem/48px var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);color:inherit;text-decoration:none;white-space:nowrap}
+.c-nav-account svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-nav-account .find{position:relative;width:min(38cqi,22rem);display:block}
+.c-nav-account .find svg{position:absolute;left:15px;top:13px;pointer-events:none}
+.c-nav-account input{width:100%;height:48px;padding:0 44px 0 47px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);color:inherit;font:500 1rem/1 var(--font-body);appearance:none}.c-nav-account input::placeholder{color:var(--muted);opacity:1}.c-nav-account input::-webkit-search-cancel-button{display:none}
+.c-nav-account kbd{position:absolute;right:12px;top:12px;width:24px;height:24px;display:grid;place-items:center;border-radius:7px;background:var(--soft);box-shadow:var(--soft-edge);color:var(--muted);font:600 .8125rem/1 var(--font-body);pointer-events:none}.c-nav-account .find:focus-within kbd{visibility:hidden}
+.c-nav-account .key{position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:min(var(--radius-control),50%);background:var(--soft);box-shadow:var(--soft-edge);color:inherit;font:600 1rem/1 var(--font-body);cursor:pointer;transition:scale .35s var(--spring),box-shadow .2s}
+.c-nav-account .key:active{scale:.94}.c-nav-account .key[aria-expanded=true]{background:var(--well);box-shadow:var(--soft-down)}
+.c-nav-account .n{position:absolute;top:-3px;right:-3px;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);font-size:.8125rem;line-height:21px;font-variant-numeric:tabular-nums;transition:scale .35s var(--spring)}.c-nav-account .n:empty{scale:0}
+@media (hover:hover){.c-nav-account .key:not([aria-expanded=true]):hover{box-shadow:var(--soft-over)}.c-nav-account .pan :is(li button,.do):hover{background:color-mix(in oklab,var(--ink) 7%,transparent)}}
+.c-nav-account .pan{position:absolute;top:calc(100% + 10px);right:0;width:min(23rem,100%);padding:8px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);visibility:hidden;opacity:0;scale:.9;transform-origin:calc(100% - var(--from,24px)) 0;transition:opacity .12s linear,scale .12s linear,visibility .12s}
+.c-nav-account .pan.on{visibility:visible;opacity:1;scale:1;transition:opacity .12s linear,scale .3s var(--spring)}
+.c-nav-account .pan>div{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 6px 0 14px}.c-nav-account h3{margin:0;font:var(--display-weight) 1.25rem/1.1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-nav-account ul{list-style:none;margin:0;padding:0}
+.c-nav-account .do{min-height:44px;padding:0 12px;border:0;border-radius:min(var(--radius-control),99px);background:none;color:var(--color-1-text,inherit);font:600 .9375rem/1 var(--font-body);cursor:pointer}.c-nav-account .do[aria-disabled=true]{color:var(--muted)}
+.c-nav-account .pan li button{display:grid;grid-template-columns:10px minmax(0,1fr);gap:0 12px;width:100%;min-height:60px;padding:10px 14px;border:0;border-radius:var(--r-s);corner-shape:var(--corner);background:none;color:inherit;font:600 1rem/1.3 var(--font-body);letter-spacing:-.01em;text-align:left;cursor:pointer}
+.c-nav-account .pan li button::before{content:"";width:10px;height:10px;margin-top:5px;border-radius:50%;background:var(--accent);transition:scale .3s var(--spring)}.c-nav-account .pan li .read::before{scale:0}.c-nav-account .pan li .read{font-weight:500}
+.c-nav-account .pan small{grid-column:2;color:var(--muted);font-size:.9375rem;font-weight:500}
+.c-nav-account .me li button{grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:50px}.c-nav-account .me li button::before{display:none}.c-nav-account .me li small{grid-column:auto}
+.c-nav-account :focus-visible{outline:3px solid var(--ink);outline-offset:2px}.c-nav-account .pan :focus-visible{outline-offset:-3px}
+.c-nav-account .page{height:100%;overflow:hidden auto;scrollbar-width:none;padding:clamp(6.4rem,13cqi,8.4rem) clamp(18px,3.4cqi,36px) 3rem}.c-nav-account .page:focus-visible{outline-offset:-4px}
+.c-nav-account h2{margin:0;font:var(--display-weight) clamp(2.3rem,6.4cqi,5rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-nav-account .say{margin:8px 0 26px;font-size:1.0625rem;font-weight:500}
+.c-nav-account .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(14px,2.4cqi,34px)}.c-nav-account .shelf [hidden]{display:none}
+/* A cover is one photograph, its title printed on it, and the fold beside the spine. */
+.c-nav-account .shelf div{container-type:inline-size}
+.c-nav-account .shelf span{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:4px 14px 14px 4px;box-shadow:0 1px 2px rgb(0 0 0/.3),0 30px 44px -20px rgb(0 0 0/.6)}
+.c-nav-account .shelf img{display:block;width:100%;height:100%;object-fit:cover}
+.c-nav-account .shelf span::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgb(255 255 255/.3),rgb(255 255 255/.06) 2.4%,rgb(0 0 0/.34) 4%,#0000 7%),linear-gradient(rgb(0 0 0/.74),rgb(0 0 0/.5) 34%,#0000 66%);box-shadow:inset 0 1px 0 rgb(255 255 255/.3)}
+.c-nav-account .shelf b{position:absolute;z-index:1;inset:8cqi 7cqi auto 10cqi;color:#fff;font:var(--display-weight) clamp(1.25rem,11.6cqi,3.5rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 1px 14px rgb(0 0 0/.4)}
+.c-nav-account .shelf small{display:block;margin-top:14px;font-size:1.0625rem;font-weight:550}
+@container (min-width:46rem){.c-nav-account .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:36rem){.c-nav-account .find{width:48px}.c-nav-account kbd{display:none}.c-nav-account .find:not(:focus-within,.has){border-radius:50%;box-shadow:var(--soft-edge);background:var(--soft)}.c-nav-account .find:not(:focus-within,.has) svg{left:13px}.c-nav-account .find:not(:focus-within,.has) input{padding:0;opacity:0;cursor:pointer}.c-nav-account .find:is(:focus-within,.has){position:absolute;z-index:1;inset:6px 6px 6px;width:auto}.c-nav-account .find:is(:focus-within,.has) input{background:color-mix(in oklab,var(--surface),var(--ink) 5%)}}
+@media (prefers-reduced-motion:reduce){.c-nav-account :is(.key,.n,.pan,.pan.on,.pan li button::before){transition:none}}
+</style>
+<div class="c-nav-account">
+  <header><a class="name" href="#/">Reading Room</a>
+    <label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><input type="search" placeholder="Title or subject" aria-label="Search the shelves" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
+    <button class="key bell" type="button" aria-expanded="false" aria-controls="nav-account-n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span class="n"></span></button>
+    <button class="key self" type="button" aria-expanded="false" aria-controls="nav-account-m" aria-label="Your account">MP</button>
+    <div class="pan" id="nav-account-n" role="group" aria-label="Notices" style="--from:78px"><div><h3>Notices</h3><button class="do" type="button">All read</button></div><ul></ul></div>
+    <div class="pan me" id="nav-account-m" role="group" aria-label="Your account"><div><h3>Meera Pillai</h3></div><ul><li><button type="button" data-do="loans">On loan <small>3 books</small></button></li><li><button type="button" data-do="renew">Renew all three <small>due 9 May</small></button></li><li><button type="button" data-do="card">Show your card <small>ends in 118</small></button></li><li><button type="button" data-do="out">Sign out</button></li></ul></div>
+  </header>
+  <div class="page" tabindex="0" role="region" aria-label="Shelves"><h2>New on the shelf</h2><p class="say" role="status">Six books, all of them in today.</p><div class="shelf"></div></div>
+</div>
+<script type="module" async>
+const BOOKS = [['The sky without a telescope', 'Stars, evenings', 'pictures/sky-4.webp'], ['Bread while you sleep', 'Baking', 'pictures/food-2.webp'], ['The quiet side of Saturn', 'Planets', 'pictures/saturn.webp'], ['One field of wheat', 'A year outdoors', 'pictures/place-25.webp'], ['Under the shoal', 'The sea', 'pictures/sea-4.webp'], ['The white season', 'Winter, walking', 'pictures/place-18.webp']];
+const NEWS = [['“One field of wheat” is in', 'Kept for you at the desk until Friday'], ['Two books are due on Monday', 'Nobody is waiting for them, so you can renew'], ['The room shuts at four on Thursday', 'The boiler is being looked at'], ['Your card was renewed', 'Good until next April']];
+for (const s of document.querySelectorAll('.c-nav-account')) {
+  const $ = (q) => s.querySelector(q), head = $('header'), find = $('.find'), q = $('input'), say = $('.say'), shelf = $('.shelf'), bell = $('.bell'), list = $('.pan ul'), all = $('.do'), keys = [bell, $('.self')], pans = [...s.querySelectorAll('.pan')];
+  shelf.innerHTML = BOOKS.map(([t, w, p]) => `<div><span><img src="${p}" alt=""><b>${t}</b></span><small>${w}</small></div>`).join('');
+  list.innerHTML = NEWS.map(([t, w], i) => `<li><button type="button"${i > 1 ? ' class="read"' : ''}>${t}<small>${w}</small></button></li>`).join('');
+  const count = () => { const n = list.querySelectorAll('button:not(.read)').length; $('.n').textContent = n || ''; bell.ariaLabel = n ? `Notices, ${n} new` : 'Notices, nothing new'; all.ariaDisabled = String(!n); };
+  const read = (b) => { b.classList.add('read'); count(); }; for (const b of list.querySelectorAll('button')) b.onclick = () => read(b); all.onclick = () => list.querySelectorAll('button').forEach(read); count();
+  const show = (i, back) => { const was = keys.findIndex((k) => k.ariaExpanded === 'true'); keys.forEach((k, j) => { k.ariaExpanded = String(j === i); pans[j].classList.toggle('on', j === i); }); if (i >= 0) pans[i].querySelector('li button').focus({ preventScroll: true }); else if (back && was >= 0) keys[was].focus(); };
+  keys.forEach((k, i) => { k.onclick = () => show(k.ariaExpanded === 'true' ? -1 : i, true); });
+  s.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (e.target === q) { q.value = ''; look(); q.blur(); } else show(-1, true); }
+    if (e.key === '/' && e.target !== q) { e.preventDefault(); show(-1); q.focus(); }
+    const p = e.target.closest('.pan'), n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (p && n) { e.preventDefault(); const l = [...p.querySelectorAll('li button')], i = l.indexOf(e.target); l[(i + n + l.length) % l.length].focus(); }
+  });
+  document.addEventListener('pointerdown', (e) => { if (!head.contains(e.target)) show(-1); }); head.addEventListener('focusout', (e) => { if (e.relatedTarget && !head.contains(e.relatedTarget)) show(-1); });
+  const look = () => { const t = q.value.trim().toLowerCase(); let n = 0; find.classList.toggle('has', !!t); [...shelf.children].forEach((d) => { d.hidden = !d.textContent.toLowerCase().includes(t); n += !d.hidden; }); say.textContent = !t ? 'Six books, all of them in today.' : n ? `${n} ${n === 1 ? 'book' : 'books'} for “${q.value.trim()}”.` : `Nothing for “${q.value.trim()}”. Ask at the desk, we can send for it.`; };
+  q.oninput = look; q.onfocus = () => show(-1);
+  pans[1].addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const renew = b.dataset.do === 'renew'; if (renew) b.querySelector('small').textContent = 'due 30 May'; say.textContent = { loans: 'Three books are at home with you.', renew: 'Renewed. All three are due on 30 May.', card: 'Hold the card ending in 118 under the reader.', out: 'Signed out on this device.' }[b.dataset.do]; if (!renew) show(-1, true); });
+  head.querySelector('.name').onclick = (e) => { e.preventDefault(); $('.page').scrollTop = 0; }; // Demo only: real links load real pages.
+}
+</script>

@@ -1,0 +1,64 @@
+<!--
+id: nav-tab-dip
+title: Tab bar that dips under a travelling ball
+use: a phone app of four or five places used many times a day, where the bar may have some character
+not: next to a raised middle button; two round things fight
+motion: the dip and the ball run to the new place together on one spring, the dip going flatter the faster it runs; a finger can carry the ball along
+keys: Tab reaches each place, Enter opens it
+picture: one a place, filling the screen
+-->
+<style>
+.c-nav-tab-dip{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .33 .06 215)}
+.c-nav-tab-dip .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,25rem);height:44rem;margin:clamp(34px,5cqi,56px) 0;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.16),0 50px 80px -34px rgb(0 0 0/.6)}
+.c-nav-tab-dip svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@container (max-width:34rem){.c-nav-tab-dip .phone{width:100%;margin:0;border-radius:0;box-shadow:none}.c-nav-tab-dip .air{display:none}}
+.c-nav-tab-dip .pics{position:absolute;inset:0 0 44px;overflow:hidden}.c-nav-tab-dip .pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s var(--ease-out)}.c-nav-tab-dip .pics .on{opacity:1}
+.c-nav-tab-dip .pics::after{content:"";position:absolute;inset:0;background:linear-gradient(oklch(from var(--accent) .22 .05 225/.68),oklch(from var(--accent) .26 .06 225/.54) 30%,#0000 62%)}
+.c-nav-tab-dip .say{position:absolute;inset:34px 28px auto}
+.c-nav-tab-dip h2{margin:0;font:var(--display-weight) 6.5rem/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-nav-tab-dip h2 small{margin-left:.12em;font-size:.36em}
+.c-nav-tab-dip .say p{margin:12px 0 0 4px;max-width:22ch;font-size:1.125rem;font-weight:550}
+.c-nav-tab-dip nav{position:absolute;inset:auto 0 0;height:96px;color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none}
+.c-nav-tab-dip .bar{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:var(--surface);stroke:none;filter:drop-shadow(0 -10px 22px rgb(0 0 0/.24))}
+.c-nav-tab-dip .ball{position:absolute;top:-25px;left:-31px;width:62px;height:62px;border-radius:50%;background:var(--hot);box-shadow:var(--hot-edge);cursor:grab}
+.c-nav-tab-dip ul{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0 22px;list-style:none}
+.c-nav-tab-dip nav a{position:relative;display:block;height:84px;color:inherit;font-size:.875rem;font-weight:600;text-align:center;text-decoration:none;border-radius:var(--r-s);-webkit-tap-highlight-color:transparent}
+.c-nav-tab-dip nav a svg{position:absolute;top:22px;left:calc(50% - 12px)}.c-nav-tab-dip nav a span{position:absolute;inset:auto 0 14px}
+.c-nav-tab-dip nav a:not([aria-current]) span{color:var(--muted)}
+.c-nav-tab-dip nav a:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+@media (forced-colors:active){.c-nav-tab-dip .ball{background:Highlight}.c-nav-tab-dip .bar{fill:Canvas;stroke:CanvasText}}
+@media (prefers-reduced-motion:reduce){.c-nav-tab-dip img{transition:none}}
+.c-nav-tab-dip .air{position:absolute;inset:-6%;z-index:-1;width:112%;height:112%;object-fit:cover;object-position:50% 50%;filter:blur(3px)}
+@container (max-width:34rem){.c-nav-tab-dip .air{display:none}}
+</style>
+<div class="c-nav-tab-dip"><img class="air" src="pictures/sea-2.webp" alt=""><div class="phone">
+  <div class="pics"><img src="pictures/sea-1.webp" alt=""><img src="pictures/sky-3.webp" alt=""><img src="pictures/sea-3.webp" alt=""><img src="pictures/city-4.webp" alt=""></div>
+  <div class="say" aria-live="polite"><h2></h2><p></p></div>
+  <nav aria-label="Harbour"><svg class="bar" aria-hidden="true"><path/></svg><div class="ball"></div><ul>
+    <li><a href="#/tide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 16.5c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/></svg><span>Tide</span></a></li>
+    <li><a href="#/wind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h10.5a2.7 2.7 0 1 0-2.6-3.5M3 14h15a2.6 2.6 0 1 1-2.5 3.4M3 18.5h7"/></svg><span>Wind</span></a></li>
+    <li><a href="#/swim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17" cy="8.5" r="2.2"/><path d="m4 13 5-6 6 6M3 18c3 0 3-1.8 6-1.8s3 1.8 6 1.8 3-1.8 6-1.8"/></svg><span>Swim</span></a></li>
+    <li><a href="#/light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5h18M6.5 18.5a5.5 5.5 0 0 1 11 0M12 6.5V9M4.8 10.3l1.5 1.5M19.2 10.3l-1.5 1.5"/></svg><span>Light</span></a></li></ul></nav></div></div>
+<script type="module" async>
+const PAGES = [['2.4<small>m</small>', 'And rising. High water at ten past two.'], ['6', 'From the west. Down to four by the evening.'], ['14°', 'In at the jetty, out by the ladder.'], ['16:31', 'The sun goes behind the bridge.']];
+for (const s of document.querySelectorAll('.c-nav-tab-dip')) {
+  const $ = (q) => s.querySelector(q), nav = $('nav'), ball = $('.ball'), path = $('.bar path'), links = [...s.querySelectorAll('nav a')], pics = s.querySelectorAll('.pics img'); let at = -1, x = 0, v = 0, to = 0, W = 0, raf = 0, last = 0, held = null;
+  const mid = (i) => 22 + (W - 44) / 4 * (i + .5), near = (px) => Math.max(0, Math.min(3, Math.floor((px - 22) / ((W - 44) / 4))));
+  const draw = () => {
+    const f = 1 - Math.min(.4, Math.abs(v) / 3600), a = Math.max(8, x - 58), b = Math.min(W - 8, x + 58), r = Math.min(28, a), q = Math.min(28, W - b); // f: how deep the dip is, less when it runs
+    path.setAttribute('d', `M0 ${r}Q0 0 ${r} 0H${a}C${x - 45} 0 ${x - 39} ${4 * f} ${x - 37} ${14 * f}A38 ${38 * f} 0 0 0 ${x + 37} ${14 * f}C${x + 39} ${4 * f} ${x + 45} 0 ${b} 0H${W - q}Q${W} 0 ${W} ${q}V97H0Z`);
+    const up = (f - 1) * 38;
+    ball.style.translate = `${x}px ${up}px`;
+    links.forEach((l, i) => { const near = Math.max(0, 1 - Math.abs(x - mid(i)) / 44), g = l.firstChild.style; g.translate = `0 ${near * (up - 28)}px`; g.color = near > .45 ? 'var(--hot-ink)' : ''; });
+  };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; for (; dt > 0; dt -= .004) { v += ((to - x) * 260 - v * 23) * .004; x += v * .004; } if (Math.abs(to - x) < .2 && Math.abs(v) < 4 && !held) { x = to; v = raf = 0; } else raf = requestAnimationFrame(step); draw(); };
+  const run = () => { if (matchMedia('(prefers-reduced-motion:reduce)').matches) { x = to; v = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const go = (i) => { to = mid(i); run(); if (i === at) return; at = i; links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))); pics.forEach((p, k) => p.classList.toggle('on', k === i)); $('h2').innerHTML = PAGES[i][0]; $('.say p').textContent = PAGES[i][1]; };
+  nav.addEventListener('pointerdown', (e) => { if (!e.button) held = { x: e.clientX, moved: false }; });
+  nav.addEventListener('pointermove', (e) => { if (!held || (!held.moved && Math.abs(e.clientX - held.x) < 6)) return; if (!held.moved) { held.moved = true; nav.setPointerCapture(e.pointerId); } to = Math.max(mid(0), Math.min(mid(3), e.clientX - nav.getBoundingClientRect().left)); run(); });
+  const drop = (e) => { const h = held; held = null; if (h?.moved) { go(near(to)); nav.addEventListener('click', (c) => { c.preventDefault(); c.stopPropagation(); }, { capture: true, once: true }); setTimeout(() => nav.dispatchEvent(new Event('click'))); } };
+  nav.addEventListener('pointerup', drop); nav.addEventListener('pointercancel', drop); nav.addEventListener('dragstart', (e) => e.preventDefault());
+  nav.addEventListener('click', (e) => { const a = e.target.closest?.('a'); if (a) { e.preventDefault(); go(links.indexOf(a)); } });
+  new ResizeObserver(() => { W = nav.clientWidth; x = to = mid(Math.max(0, at)); draw(); }).observe(nav); W = nav.clientWidth; x = mid(0); go(0);
+}
+</script>

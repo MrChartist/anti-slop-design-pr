@@ -1,0 +1,84 @@
+<!--
+id: shop-compare-two
+title: Two teapots, and the seam between them goes to the one you lean towards
+use: exactly two things people hesitate between
+not: three or more, or two that differ in nothing but the price
+motion: the seam follows the hand 1:1; the pot that wins comes nearer, the other steps back, and every difference moves with the seam
+keys: the seam is a slider, arrows lean a little, Home and End lean all the way
+picture: thing-2.webp and thing-9.webp, cut out; both on a colour that is not their own
+-->
+<style>
+.c-shop-compare-two{container-type:inline-size;position:relative;isolation:isolate;font:500 1.0625rem/1.42 var(--font-body)}
+.c-shop-compare-two *{box-sizing:border-box}
+.c-shop-compare-two :where(h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-shop-compare-two :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-shop-compare-two :where(p){text-wrap:pretty}
+.c-shop-compare-two button{font:inherit;color:inherit}
+.c-shop-compare-two button{padding:0;border:0;background:none;text-align:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-shop-compare-two a{color:inherit;-webkit-tap-highlight-color:transparent}
+.c-shop-compare-two img{display:block;max-width:none}
+.c-shop-compare-two :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-shop-compare-two [hidden]{display:none!important}
+.c-shop-compare-two .go{display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}
+.c-shop-compare-two .go:active{scale:.96}
+.c-shop-compare-two{--p:50;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .36 .11 262);touch-action:pan-y}
+.c-shop-compare-two::before{content:"";display:block;height:clamp(44rem,66.7cqi,66rem)}
+.c-shop-compare-two .a,.c-shop-compare-two .b{position:absolute;inset:0}
+.c-shop-compare-two .a{color:#fff;background:radial-gradient(50cqi 26rem at 24% 26%,oklch(from var(--accent) .52 .14 258),#0000),oklch(from var(--accent) .35 .11 262)}
+.c-shop-compare-two .b{color:oklch(from var(--accent) .24 .07 60);background:radial-gradient(50cqi 26rem at 76% 26%,oklch(from var(--accent) .94 .1 96),#0000),oklch(from var(--accent) .86 .15 88);clip-path:inset(0 0 0 calc(var(--p)*1%))}
+.c-shop-compare-two .pot{position:absolute;top:7.6rem;width:min(44cqi,27rem);height:17rem;translate:-50%;scale:var(--s);transform-origin:50% 100%}
+.c-shop-compare-two .a .pot{left:calc(var(--p)*.5%)}
+.c-shop-compare-two .b .pot{left:calc((100 + var(--p))*.5%)}
+.c-shop-compare-two .pot img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 20px 14px rgb(0 0 0/.35))}
+.c-shop-compare-two h2,.c-shop-compare-two h3{font-size:clamp(1.9rem,5cqi,3.5rem);line-height:.95}
+.c-shop-compare-two .hd{position:absolute;z-index:1;pointer-events:none;top:clamp(22px,3.6cqi,38px);white-space:nowrap}
+.c-shop-compare-two .a .hd{left:clamp(18px,4cqi,44px)}
+.c-shop-compare-two .b .hd p{margin-left:auto}
+.c-shop-compare-two .b .hd{right:clamp(18px,4cqi,44px);text-align:right}
+.c-shop-compare-two .hd p{font-weight:600;margin-top:6px;white-space:normal;max-width:11em;line-height:1.3}
+.c-shop-compare-two .d{position:absolute;top:calc(17rem + 9.2rem);display:grid;width:26rem;gap:0;opacity:var(--v,1)}
+.c-shop-compare-two .a .d{right:calc(100% - var(--p)*1% + 44px);text-align:right}
+.c-shop-compare-two .b .d{left:calc(var(--p)*1% + 44px)}
+.c-shop-compare-two .d dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-shop-compare-two .d div{height:4.7rem;display:grid;align-content:center}
+.c-shop-compare-two .d b{display:block;font-size:clamp(1.55rem,3.6cqi,2.35rem);line-height:1.05;font-weight:inherit;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-shop-compare-two .d small{display:block;height:1.4em;font-size:1rem;font-weight:550;opacity:var(--o);white-space:nowrap}
+.c-shop-compare-two .seam{position:absolute;z-index:2;left:calc(var(--p)*1%);top:0;bottom:0;width:60px;margin-left:-30px;cursor:ew-resize;touch-action:pan-y}
+.c-shop-compare-two .seam::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:14px;margin-left:-7px;background:linear-gradient(90deg,rgb(255 255 255/.75),rgb(255 255 255/.1) 30% 65%,rgb(255 255 255/.5));-webkit-backdrop-filter:blur(3px) brightness(1.15);backdrop-filter:blur(3px) brightness(1.15);box-shadow:0 0 22px rgb(0 0 0/.25)}
+.c-shop-compare-two .seam i{position:absolute;left:0;top:15rem;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -12px rgb(0 0 0/.55)}
+.c-shop-compare-two .seam svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-shop-compare-two .seam:focus-visible{outline:0}
+.c-shop-compare-two .seam:focus-visible i{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #000}
+.c-shop-compare-two .go{position:absolute;bottom:clamp(18px,3cqi,30px);transition:opacity .25s,scale .35s var(--spring),visibility .25s}
+.c-shop-compare-two .a .go{left:clamp(18px,4cqi,44px);color:#000;background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -12px rgb(0 0 0/.55)}
+.c-shop-compare-two .b .go{right:clamp(18px,4cqi,44px);color:#fff;background:linear-gradient(rgb(255 255 255/.24),#0000 60%),#000;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 1px 2px rgb(0 0 0/.3),0 16px 26px -14px rgb(0 0 0/.7)}
+.c-shop-compare-two .go.off{opacity:0;visibility:hidden}
+.c-shop-compare-two .same{position:absolute;z-index:3;left:50%;translate:-50%;bottom:clamp(18px,3cqi,30px)}
+.c-shop-compare-two .same button{min-height:54px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;color:#000;background:rgb(255 255 255/.86);box-shadow:inset 0 1px 1px #fff,0 14px 26px -12px rgb(0 0 0/.5);white-space:nowrap}
+.c-shop-compare-two .same ul{position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50%;width:22rem;padding:18px 24px;border-radius:var(--r-m);corner-shape:var(--corner);color:#000;background:#fff;box-shadow:0 24px 50px -16px rgb(0 0 0/.55);font-weight:600;line-height:1.75;transform-origin:50% 100%;animation:c-shop-compare-two-in .35s cubic-bezier(.2,1.2,.4,1)}
+@keyframes c-shop-compare-two-in{from{opacity:0;scale:.9}}
+.c-shop-compare-two .hd p{text-wrap:balance}
+@container (min-width:46rem){.c-shop-compare-two>*{--q:min(1cqi,15.8px);font-size:clamp(1rem,1.65cqi,1.6rem)}.c-shop-compare-two :is(h2,h3){font-size:calc(var(--q)*6.6)}.c-shop-compare-two .pot{top:calc(var(--q)*11.6);width:calc(var(--q)*37);height:calc(var(--q)*21)}.c-shop-compare-two .d{top:calc(var(--q)*33.6);width:44cqi}.c-shop-compare-two .d div{height:calc(var(--q)*6)}.c-shop-compare-two .d b{font-size:calc(var(--q)*3.5)}.c-shop-compare-two .d small{font-size:.96em}.c-shop-compare-two .seam i{top:calc(var(--q)*19)}}
+@container (max-width:45.99rem){.c-shop-compare-two .go{bottom:92px}.c-shop-compare-two .same{bottom:20px}.c-shop-compare-two::before{height:54rem}}
+@container (max-width:39.99rem){.c-shop-compare-two .hd p{display:none}.c-shop-compare-two .d b{font-size:1.4rem}.c-shop-compare-two .pot{height:11rem;top:5rem;width:min(43cqi,20rem)}.c-shop-compare-two .seam i{top:9.6rem}.c-shop-compare-two .d{top:17.6rem;width:18rem}.c-shop-compare-two .a .d{right:calc(100% - var(--p)*1% + 26px)}.c-shop-compare-two .b .d{left:calc(var(--p)*1% + 26px)}.c-shop-compare-two .d div{height:5.2rem}.c-shop-compare-two .d small{font-size:.94rem}.c-shop-compare-two .go{padding:0 20px}.c-shop-compare-two::before{height:51rem}}
+@media (prefers-reduced-motion:reduce){.c-shop-compare-two *,.c-shop-compare-two ::before,.c-shop-compare-two ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-shop-compare-two" aria-labelledby="shop-compare-two-h"><div class="a"><div class="hd"><h2 id="shop-compare-two-h">The lake</h2><p>After a pot made in Naples, about 1790</p></div><div class="pot"><img src="pictures/thing-2.webp" alt="A pale yellow teapot with a lake painted on its side and a small animal on the lid" draggable="false"></div><dl class="d"></dl><button class="go off" type="button">Take the lake, €132</button></div>
+  <div class="b"><div class="hd"><h3>The red</h3><p>After a pot made in Chelsea, about 1752</p></div><div class="pot"><img src="pictures/thing-9.webp" alt="A white teapot with red scrolls and a green flower" draggable="false"></div><dl class="d"></dl><button class="go off" type="button">Take the red, €148</button></div>
+  <div class="seam" role="slider" tabindex="0" aria-label="Lean towards one of them" aria-valuemin="0" aria-valuemax="100"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></i></div><div class="same"><button type="button" aria-expanded="false" aria-controls="shop-compare-two-s">Four things are the same</button><ul id="shop-compare-two-s" hidden><li>Porcelain, thin at the lip</li><li>A lid that stays on when you pour</li><li>Five years of spare lids</li><li>Free to send back for a month</li></ul></div></section>
+<script type="module" async>
+/* Only what differs: what it is, then for each of the two the fact, and what it means at the table. Sample things, sample facts. */
+const ROWS = [['Holds', ['Four cups', 'one pot, two people, two rounds'], ['Six cups', 'enough for the neighbours']], ['Pours', ['In a thin line', 'slow, and never on the cloth'], ['In a wide one', 'quick, mind the saucer']], ['Washing', ['By hand', 'the painting would mind a machine'], ['In the machine', 'the lower basket, any day']], ['Price', ['€132', '€33 a cup'], ['€148', '€24.67 a cup']]];
+for (const s of document.querySelectorAll('.c-shop-compare-two')) {
+  const $ = (q) => s.querySelector(q), seam = $('.seam'), A = $('.a'), B = $('.b'), box = $('.same'), more = box.querySelector('button'), ul = box.querySelector('ul'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let p = 50, raf = 0; const LO = () => s.clientWidth < 640 ? 30 : 29;
+  [A, B].forEach((e, i) => { e.querySelector('.d').innerHTML = ROWS.map((r) => `<div><dt>${r[0]}</dt><dd><b>${r[i + 1][0]}</b><small>${r[i + 1][1]}</small></dd></div>`).join(''); });
+  const put = (v) => { const slim = s.clientWidth < 640, lo = LO(); p = Math.max(lo, Math.min(100 - lo, v)); const l = (p - 50) / (50 - lo), k = (x) => Math.max(0, Math.min(1, x)); s.style.setProperty('--p', p.toFixed(2)); A.style.setProperty('--s', (1 + l * .12).toFixed(3)); B.style.setProperty('--s', (1 - l * .12).toFixed(3)); A.style.setProperty('--v', slim ? k(1 + l * 2.6) : 1); B.style.setProperty('--v', slim ? k(1 - l * 2.6) : 1); A.style.setProperty('--o', k(slim ? l * 3 - .9 : l * 2 + 1).toFixed(2)); B.style.setProperty('--o', k(slim ? -l * 3 - .9 : 1 - l * 2).toFixed(2));
+    A.querySelector('.go').classList.toggle('off', l < .3); B.querySelector('.go').classList.toggle('off', l > -.3); for (const [e, x] of [[A, l], [B, -l]]) e.querySelector('.hd').style.opacity = k(1 + (x + .5) * 2.4); seam.ariaValueNow = Math.round(50 + l * 50); seam.ariaValueText = Math.abs(l) < .12 ? 'In the middle' : `${Math.abs(l) > .7 ? 'Far' : 'A little'} towards ${l > 0 ? 'the lake' : 'the red'}`; };
+  const glide = (to) => { cancelAnimationFrame(raf); if (calm) return put(to); let last = performance.now(); const go = (n) => { const dt = Math.min(.2, (n - last) / 1000); last = n; put(p + (to - p) * (1 - Math.exp(-dt * 9))); if (Math.abs(p - to) > .15) raf = requestAnimationFrame(go); else put(to); }; raf = requestAnimationFrame(go); };
+  let x0, p0; seam.addEventListener('pointerdown', (e) => { e.preventDefault(); seam.focus({ preventScroll: true }); cancelAnimationFrame(raf); seam.setPointerCapture(e.pointerId); x0 = e.clientX; p0 = p; }); seam.addEventListener('pointermove', (e) => { if (seam.hasPointerCapture(e.pointerId)) put(p0 + (e.clientX - x0) / s.clientWidth * 100); });
+  /* Pressing a pot leans towards it. */
+  [A, B].forEach((e, i) => { e.querySelector('.pot').onclick = () => glide(i ? LO() : 100 - LO()); e.querySelector('.go').onclick = (ev) => { ev.target.textContent = 'A sample, nothing is ordered'; }; });
+  seam.addEventListener('keydown', (e) => { const d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key], to = { Home: LO(), End: 100 - LO() }[e.key]; if (d || to) { e.preventDefault(); to ? glide(to) : put(p + d); } });
+  more.onclick = () => { ul.hidden = !ul.hidden; more.ariaExpanded = String(!ul.hidden); }; box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ul.hidden) more.click(); }); new ResizeObserver(() => put(p)).observe(s); put(50);
+}
+</script>

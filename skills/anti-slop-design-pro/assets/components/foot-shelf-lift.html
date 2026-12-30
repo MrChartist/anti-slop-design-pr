@@ -1,0 +1,52 @@
+<!--
+id: foot-shelf-lift
+title: The page folds back like a bed sheet, and the footer lies under it
+use: linen, beds, a hotel, a slow shop: a long page whose last picture may be turned down
+not: a page where people need the footer often; they would have to turn the sheet each time
+motion: the sheet folds over at its lower edge and goes up exactly as far as you scroll; it bends through half a turn in two dozen strips and shows its striped back; nothing runs by itself
+keys: the arrows scroll and so fold; a link under the sheet that gets the focus turns the sheet down
+picture: room-1.webp, the last picture of the page
+-->
+<style>
+.c-foot-shelf-lift{container-type:inline-size;position:relative;isolation:isolate;height:41rem;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:#1a2467;color:#fff;font-family:var(--font-body)}
+.c-foot-shelf-lift:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-foot-shelf-lift .long{height:69rem}.c-foot-shelf-lift .stage{position:sticky;top:0;height:41rem;overflow:clip}
+.c-foot-shelf-lift footer{position:absolute;z-index:0;isolation:isolate;inset:0;padding:0 clamp(22px,4.6cqi,52px) clamp(14px,2.4cqi,26px);display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(90% 70% at 50% 108%,#4a5bd0,#0000),linear-gradient(#111a52,#25318a)}
+.c-foot-shelf-lift footer::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgb(6 8 34/.85) calc(var(--fold) + 20px),#0000 calc(var(--fold) + 190px))}
+.c-foot-shelf-lift footer>*{position:relative;z-index:1}
+.c-foot-shelf-lift h2{margin:0;font:var(--display-weight) clamp(3.6rem,13.4cqi,8.9rem)/.86 var(--font-display);letter-spacing:-.06em;font-stretch:var(--display-stretch)}
+.c-foot-shelf-lift footer p{margin:clamp(14px,2cqi,22px) 0 clamp(22px,3.4cqi,38px);font-weight:550;font-size:1.1875rem}
+.c-foot-shelf-lift nav{display:flex;flex-wrap:wrap;gap:0 clamp(18px,2.8cqi,32px);align-items:center;font-weight:600;font-size:1.0625rem}.c-foot-shelf-lift nav a{display:grid;align-items:center;min-height:48px;color:inherit;text-decoration:none}.c-foot-shelf-lift nav span{margin-left:auto;font-weight:500}
+@media (hover:hover){.c-foot-shelf-lift nav a:hover{text-decoration:underline;text-underline-offset:.3em}}.c-foot-shelf-lift nav a:focus-visible{outline:3px solid #fff;outline-offset:1px;border-radius:10px}
+/* The sheet: strips laid along the bend, each turned as far as the sheet is turned there. */
+.c-foot-shelf-lift .sheet{position:absolute;z-index:1;inset:0;perspective:1500px;perspective-origin:50% 40%;pointer-events:none}
+.c-foot-shelf-lift .strip{position:absolute;left:0;width:100%;height:var(--h);top:0;transform-origin:50% 0}
+.c-foot-shelf-lift .side{position:absolute;inset:0 0 -1px;overflow:hidden}.c-foot-shelf-lift .over .front,.c-foot-shelf-lift .strip:not(.over) .back{visibility:hidden}.c-foot-shelf-lift .strip:last-child .back{overflow:visible;box-shadow:0 -14px 30px 4px rgb(10 15 56/.55);clip-path:inset(-60px 0 0)}
+.c-foot-shelf-lift .front>div{position:absolute;left:0;width:100%;height:41rem;top:calc(var(--i)*var(--h)*-1)}.c-foot-shelf-lift .front img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.c-foot-shelf-lift .front .word{position:absolute;right:clamp(20px,4.6cqi,52px);top:clamp(24px,4cqi,44px);width:min(46cqi,8.6em);margin:0;color:#1b2340;font:var(--display-weight) clamp(2.3rem,5.4cqi,3.6rem)/1 var(--font-display);letter-spacing:-.01em;font-stretch:var(--display-stretch);text-align:right;text-wrap:balance}
+.c-foot-shelf-lift .back{transform:rotateX(180deg);background:repeating-linear-gradient(90deg,rgb(120 110 90/.05) 0 1px,#0000 1px 3px),linear-gradient(#fffdf8,#f3eee3)}
+.c-foot-shelf-lift .side::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(10 15 56/var(--d0,0)),rgb(10 15 56/var(--d1,0)))}.c-foot-shelf-lift .back::after{background:linear-gradient(rgb(20 26 80/var(--e1,0)),rgb(20 26 80/var(--e0,0)))}
+.c-foot-shelf-lift .say{position:absolute;opacity:0;pointer-events:none}
+@container (max-width:40rem){.c-foot-shelf-lift .front .word{left:22px;right:22px;width:auto;text-align:left;font-size:11.4cqi}.c-foot-shelf-lift .front img{object-position:78% 50%}.c-foot-shelf-lift h2{font-size:clamp(4rem,20cqi,8rem)}.c-foot-shelf-lift nav{display:grid;grid-template-columns:1fr 1fr}.c-foot-shelf-lift nav span{margin:0}.c-foot-shelf-lift .front>div::after{content:"";position:absolute;inset:0 0 60%;background:linear-gradient(rgb(255 255 255/.75),#0000)}.c-foot-shelf-lift .front .word{z-index:1}}
+</style>
+<div class="c-foot-shelf-lift" tabindex="0" role="region" aria-label="The end of the page"><div class="long"><div class="stage">
+  <footer aria-label="Foot of the page"><h2>Sleep<br>on it</h2><p>Thirty nights at home, then decide. We pay the way back.</p>
+    <nav aria-label="Foot of the page"><a href="#/sheets">Sheets</a><a href="#/blankets">Blankets</a><a href="#/washing">Washing them</a><a href="#/send-back">Send it back</a><a href="tel:01632960155">01632 960 155</a><a href="#/privacy">Privacy</a><span></span></nav></footer>
+  <div class="sheet"></div><span class="say" role="status"></span>
+</div></div></div>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-foot-shelf-lift')) {
+  const $ = (q) => s.querySelector(q), stage = $('.stage'), sheet = $('.sheet'), N = 24, all = [];
+  $('nav span').textContent = `Plain Linen © ${new Date().getFullYear()}`;
+  for (let i = 0; i < N; i++) { const e = document.createElement('div'); e.className = 'strip'; e.style.setProperty('--i', i); e.innerHTML = `<div class="side front"><div><img src="pictures/room-1.webp" alt="${i ? '' : 'A white bedroom with tall windows and one made bed'}"><p class="word"${i ? ' aria-hidden="true"' : ''}>Washed soft before it gets to you</p></div></div><div class="side back"></div>`; sheet.append(e); all.push(e); }
+  /* Below the fold the sheet bends through half a turn over R, then lies flat on itself, going up. */
+  const draw = () => {
+    const H = stage.clientHeight, h = H / N, p = Math.min(1, s.scrollTop / Math.max(1, s.scrollHeight - s.clientHeight)), R = 190, fold = H - 165 - p * (H * .74 - 125), bend = (y) => { const x = Math.min(1, Math.max(0, (y - fold) / R)); return 178 * x; };
+    sheet.style.setProperty('--h', `${h}px`); s.style.setProperty('--fold', `${Math.min(H, fold + R * .32)}px`);
+    let y = 0, z = 0; all.forEach((e, i) => { const a = bend((i + .5) * h), r = a * Math.PI / 180; e.style.transform = `translate3d(0,${y.toFixed(2)}px,${z.toFixed(2)}px) rotateX(${a.toFixed(2)}deg)`; y += h * Math.cos(r); z += h * Math.sin(r); e.classList.toggle('over', a > 97); [i * h, (i + 1) * h].forEach((y, k) => { const c = Math.cos(bend(y) * Math.PI / 180); e.style.setProperty(`--d${k}`, (.55 * (1 - Math.max(0, c)) ** 1.3).toFixed(3)); e.style.setProperty(`--e${k}`, (.5 * Math.max(0, 1 + c) ** 1.6).toFixed(3)); }); });
+  };
+  s.addEventListener('scroll', draw, { passive: true }); new ResizeObserver(draw).observe(s); draw();
+  $('footer').addEventListener('focusin', () => s.scrollTo({ top: s.scrollHeight, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }));
+  s.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a) { e.preventDefault(); $('.say').textContent = `Opening: ${a.textContent}`; } });
+}
+</script>

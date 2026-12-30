@@ -1,0 +1,60 @@
+<!--
+id: card-member
+title: A member’s card with real foil in it
+use: something people carry: a membership, a season ticket, a gift card, a library card
+not: a payment card with a real number on it, or a badge that opens nothing
+motion: the card leans up to 12 degrees after the hand and the foil lines light up where the lamp would hit them; locked, it frosts over in 300ms
+keys: the arrows lean it, Escape lays it flat; the number and the lock are buttons below it
+-->
+<style>
+.c-card-member{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-card-member .in{--ink:#fff;--muted:rgb(255 255 255/.9);--soft:linear-gradient(rgb(255 255 255/.28),rgb(255 255 255/.14));--soft-edge:inset 0 1.5px 1px -.5px rgb(255 255 255/.75),inset 0 0 0 .5px rgb(255 255 255/.34),0 14px 24px -14px rgb(0 0 0/.6);--soft-over:inset 0 1.5px 1px -.5px #fff,inset 0 0 0 .5px rgb(255 255 255/.5),0 18px 28px -14px rgb(0 0 0/.65);--soft-down:inset 0 3px 7px rgb(0 0 0/.4),inset 0 0 0 .5px rgb(255 255 255/.34);position:relative;isolation:isolate;box-sizing:border-box;min-height:clamp(33rem,66.8cqi,60rem);align-content:center;overflow:hidden;display:grid;justify-items:center;gap:clamp(26px,4cqi,40px);padding:clamp(30px,6cqi,72px) clamp(14px,4cqi,48px) clamp(24px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .26 .04 196);color:#fff;perspective:1300px}
+.c-card-member .in>img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:50% 62%;z-index:-1;filter:blur(7px) brightness(.56) saturate(1.2)}
+.c-card-member .card{--rx:0;--ry:0;position:relative;width:min(100%,clamp(30rem,62cqi,54rem));aspect-ratio:1.586;container-type:inline-size;transform:rotateX(calc(var(--rx)*1deg)) rotateY(calc(var(--ry)*1deg));border-radius:clamp(14px,4.4cqi,24px);corner-shape:var(--corner);color:#fff;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:radial-gradient(90% 130% at 12% 0,oklch(from var(--accent) .4 calc(c*.7) h),oklch(from var(--accent) .2 calc(c*.5) h) 62%,oklch(from var(--accent) .15 calc(c*.4) h));box-shadow:inset 0 0 0 1px rgb(255 255 255/.13),inset 0 1.5px 1px -.5px rgb(255 255 255/.65),0 1px 2px rgb(0 0 0/.35),calc(var(--ry)*-1.5px) calc(28px + var(--rx)*1.4px) 38px -18px rgb(0 0 0/.6)}
+.c-card-member .card:focus-visible{outline:3px solid var(--ink);outline-offset:7px}
+/* Three layers, clipped as one: the engraved lines, the same lines in foil only where the lamp hits, and the gloss. */
+.c-card-member .face{position:absolute;inset:0;overflow:hidden;border-radius:inherit;corner-shape:inherit}.c-card-member .face>div{position:absolute;inset:0}
+.c-card-member .lines{background:rgb(255 255 255/.17);mask:var(--art) 50%/cover}
+.c-card-member .foil{mask:var(--art) 50%/cover;background:linear-gradient(105deg,oklch(from var(--accent) .9 .08 calc(h + 150)),oklch(from var(--accent) .97 .04 calc(h + 110)) 26%,oklch(from var(--accent) .84 .13 calc(h + 170)) 50%,oklch(from var(--accent) .96 .06 calc(h + 60)) 74%,oklch(from var(--accent) .88 .1 calc(h + 140))) calc(50% + var(--ry)*5%) 0/220% 100%}
+.c-card-member .foil::after,.c-card-member .hit{content:"";position:absolute;inset:0}
+.c-card-member .spot{mask:radial-gradient(46% 78% at calc(62% - var(--ry)*4.4%) calc(34% + var(--rx)*4.4%),#000 24%,rgb(0 0 0/.55) 58%,#0000)}
+.c-card-member .gloss{background:linear-gradient(112deg,#0000 40%,rgb(255 255 255/.05) 45%,rgb(255 255 255/.2) 50%,rgb(255 255 255/.04) 55%,#0000 60%) calc(50% + var(--ry)*4%) 0/260% 100%}
+.c-card-member .w{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;padding:6.4cqi 7cqi}
+.c-card-member h3{margin:0;font:var(--display-weight) 8cqi/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;line-height:1.02;text-shadow:0 1px 6px rgb(0 0 0/.35)}.c-card-member .kind{text-align:right;text-shadow:0 1px 4px rgb(0 0 0/.5);font-weight:600;font-size:max(13px,3.5cqi)}
+.c-card-member .no{align-self:end;grid-row:3;font-family:var(--font-display);font-size:6.2cqi;font-weight:500;letter-spacing:.03em;font-variant-numeric:tabular-nums lining-nums;text-shadow:0 1px 4px rgb(0 0 0/.5);white-space:nowrap}.c-card-member .to{align-self:end;grid-row:3;text-align:right;font-weight:600;font-size:max(13px,3.5cqi);line-height:1.25;text-shadow:0 1px 4px rgb(0 0 0/.5)}
+.c-card-member .ice{display:grid;place-items:center;background:rgb(255 255 255/.14);backdrop-filter:blur(9px) saturate(.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.c-card-member .shut .ice{opacity:1;visibility:visible}.c-card-member .ice span{display:grid;place-items:center;width:17cqi;height:17cqi;border-radius:50%;color:#000;background:#fff;box-shadow:0 8px 18px -6px rgb(0 0 0/.6)}.c-card-member svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.c-card-member .ice svg{width:48%;height:48%}
+.c-card-member .do{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.c-card-member .do button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-card-member .do button:active{scale:.965;box-shadow:var(--soft-down)}.c-card-member .do button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-card-member .do button:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-card-member .do [aria-pressed=true]{box-shadow:var(--soft-down)}
+.c-card-member .say{margin:-12px 0 0;min-height:1.5em;font-weight:500;font-size:clamp(1.0625rem,1.6cqi,1.25rem);text-shadow:0 1px 12px rgb(0 0 0/.6);text-align:center;text-wrap:balance;color:var(--muted)}
+@media (forced-colors:active){.c-card-member .card{border:1px solid CanvasText}}
+@media (prefers-reduced-motion:reduce){.c-card-member :is(.ice,.do button){transition:none}}
+</style>
+<section class="c-card-member"><div class="in"><img src="pictures/place-24.webp" alt="">
+  <div class="card" tabindex="0" role="group" aria-label="Your card for the harbour baths. The arrow keys lean it">
+    <div class="face"><div class="lines"></div><div class="spot"><div class="foil hit"></div></div><div class="gloss"></div></div>
+    <div class="w"><h3>Harbour<br>baths</h3><span class="kind">All year</span><span class="no"></span><span class="to"></span></div>
+    <div class="face ice"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.500 11h13v9h-13Z"/></svg></span></div></div>
+  <div class="do"><button class="num" type="button" aria-pressed="false">Show the number</button><button class="lock" type="button" aria-pressed="false">Lock the card</button></div><p class="say" role="status">Hold it up at the door, or say the last four.</p>
+</div></section>
+<script type="module" async>
+const NUMBER = '2206 0417 1938';
+// The engraving: one line drawn round a wheel in a wheel, forty times over, each a little turned. Change the numbers for your own.
+const wheel = (cx, cy, R, r, d, turns, grow) => { let p = ''; for (let i = 0; i <= turns * 90; i++) { const t = i / 90 * Math.PI * 2, k = 1 + grow * i / (turns * 90), x = ((R - r) * Math.cos(t) + d * Math.cos((R - r) / r * t)) * k, y = ((R - r) * Math.sin(t) - d * Math.sin((R - r) / r * t)) * k; p += `${i ? 'L' : 'M'}${(cx + x).toFixed(1)} ${(cy + y).toFixed(1)}`; } return p; };
+const waves = Array.from({ length: 17 }, (_, j) => { let p = ''; for (let x = -10; x <= 650; x += 10) p += `${x < 0 ? 'M' : 'L'}${x} ${(300 + j * 7 + Math.sin(x / 58 + j * .32) * (16 - j * .5)).toFixed(1)}`; return p; }).join('');
+const art = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 634 400"><g fill="none" stroke="#000" stroke-width="1.15"><path d="${wheel(452, 168, 105, 37, 74, 37, .12)}"/><path d="${waves}"/></g></svg>`)}")`;
+for (const s of document.querySelectorAll('.c-card-member')) {
+  const $ = (q) => s.querySelector(q), card = $('.card'), num = $('.num'), lock = $('.lock'), say = $('.say'), calm = matchMedia('(prefers-reduced-motion:reduce)'), MAX = 12; let to = [0, 0], at = [0, 0], v = [0, 0], run = 0, last = 0, open = false; card.style.setProperty('--art', art); const y = new Date().getFullYear(); $('.to').innerHTML = `Until<br>31 Dec ${y}`;
+  const put = () => { card.style.setProperty('--rx', at[0].toFixed(2)); card.style.setProperty('--ry', at[1].toFixed(2)); };
+  const step = (t) => { const dt = Math.min(.032, (t - last) / 1000); last = t; let still = true; for (const i of [0, 1]) { v[i] += ((to[i] - at[i]) * 140 - v[i] * 14) * dt; at[i] += v[i] * dt; if (Math.abs(to[i] - at[i]) > .02 || Math.abs(v[i]) > .1) still = false; } if (still) { at = [...to]; v = [0, 0]; } put(); run = still ? 0 : requestAnimationFrame(step); };
+  const lean = (a, b) => { to = [a, b].map((n) => Math.max(-MAX, Math.min(MAX, n))); if (calm.matches) { at = [...to]; return put(); } if (!run) { last = performance.now(); run = requestAnimationFrame(step); } };
+  const follow = (e) => { const c = card.getBoundingClientRect(); lean(-(e.clientY - c.top - c.height / 2) / c.height * 2 * MAX, (e.clientX - c.left - c.width / 2) / c.width * 2 * MAX); };
+  card.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' ? !calm.matches || e.buttons : e.buttons) follow(e); }); card.addEventListener('pointerdown', follow); for (const x of ['pointerleave', 'pointercancel']) card.addEventListener(x, () => lean(0, 0)); card.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') lean(0, 0); });
+  card.onkeydown = (e) => { const d = { ArrowUp: [4, 0], ArrowDown: [-4, 0], ArrowLeft: [0, -4], ArrowRight: [0, 4] }[e.key]; if (d) { e.preventDefault(); lean(to[0] + d[0], to[1] + d[1]); } if (e.key === 'Escape') lean(0, 0); }; card.addEventListener('blur', () => lean(0, 0));
+  const show = () => { $('.no').textContent = open ? NUMBER : `•••• •••• ${NUMBER.slice(-4)}`; num.ariaPressed = String(open); num.textContent = open ? 'Hide the number' : 'Show the number'; };
+  num.onclick = () => { open = !open; show(); say.textContent = open ? 'Shown until you hide it.' : 'Hidden again.'; };
+  lock.onclick = () => { const on = card.classList.toggle('shut'); if (on) { open = false; show(); } num.disabled = on; num.style.opacity = on ? .45 : ''; lock.ariaPressed = String(on); lock.textContent = on ? 'Unlock it' : 'Lock the card'; say.textContent = on ? 'Locked. It opens no doors until you unlock it.' : 'Open again.'; };
+  show();
+}
+</script>

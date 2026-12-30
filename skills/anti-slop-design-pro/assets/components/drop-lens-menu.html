@@ -1,0 +1,65 @@
+<!--
+id: drop-lens-menu
+title: Picture that lifts out of the wall with its menu
+use: a wall of pictures where each can be kept, changed or taken away
+not: a wall where one press should simply open the picture
+motion: the pressed picture comes forward on a spring, 420ms, and all the others go out of focus; hold, slide on to a line and let go is one movement
+keys: Tab goes along the pictures, Enter opens the menu, up and down move in it, Escape puts the picture back
+picture: your own; eight that touch each other, so mix light and dark
+-->
+<style>
+.c-drop-lens-menu{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-drop-lens-menu .wall{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:50%;transition:filter .35s,scale .45s var(--ease-out)}
+.c-drop-lens-menu .wall button{position:relative;padding:0;border:0;overflow:hidden;background:#000;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.c-drop-lens-menu img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:filter .4s}.c-drop-lens-menu .grey img{filter:grayscale(1) contrast(1.08)}
+.c-drop-lens-menu .wall button:focus-visible{outline:4px solid #fff;outline-offset:-8px;border-radius:var(--r-s)}
+@media (hover:hover){.c-drop-lens-menu .wall button img{transition:filter .4s,scale .6s var(--ease-out)}.c-drop-lens-menu .wall button:hover img{scale:1.045}}
+.c-drop-lens-menu .wall i,.c-drop-lens-menu .lift i{position:absolute;left:14px;top:14px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:#000;scale:0;transition:scale .35s var(--spring)}.c-drop-lens-menu .kept i{scale:1}.c-drop-lens-menu i svg{width:21px;height:21px;fill:currentColor}
+.c-drop-lens-menu.up .wall{filter:blur(18px) brightness(.62) saturate(1.2);scale:1.06}
+.c-drop-lens-menu .lift{position:absolute;z-index:2;overflow:hidden;pointer-events:none;border-radius:var(--r-m);corner-shape:var(--corner);box-shadow:0 2px 6px rgb(0 0 0/.3),0 50px 80px -20px rgb(0 0 0/.85);display:none}.c-drop-lens-menu.up .lift{display:block}
+.c-drop-lens-menu .menu{position:absolute;z-index:3;width:252px;padding:7px;border-radius:var(--r-m);corner-shape:var(--corner);color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);display:none}.c-drop-lens-menu.up .menu{display:block}
+.c-drop-lens-menu .menu button{display:flex;align-items:center;justify-content:space-between;width:100%;height:50px;padding:0 14px 0 16px;border:0;border-radius:calc(var(--r-m) - 7px);corner-shape:var(--corner);background:none;color:#fff;font:600 1.0625rem var(--font-body);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-drop-lens-menu .menu .on,.c-drop-lens-menu .menu button:focus-visible{outline:0;background:#fff;color:#000}.c-drop-lens-menu .menu hr{height:1px;margin:6px 14px;border:0;background:rgb(255 255 255/.24)}
+.c-drop-lens-menu .menu svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-drop-lens-menu .hint{position:absolute;left:50%;bottom:22px;translate:-50% 0;margin:0;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 22px;border-radius:min(var(--radius-control),99px);color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);font-weight:600;white-space:nowrap;transition:opacity .2s}.c-drop-lens-menu.up .hint{opacity:0}
+.c-drop-lens-menu .hint button{height:44px;margin-right:-18px;padding:0 18px;border:0;border-radius:min(var(--radius-control),99px);background:#fff;color:#000;font:600 1rem var(--font-body);cursor:pointer}.c-drop-lens-menu .hint button[hidden]{display:none}.c-drop-lens-menu .hint button:focus-visible{outline:3px solid #000;outline-offset:-5px}
+@container (max-width:40rem){.c-drop-lens-menu .wall{grid-template-columns:1fr 1fr;grid-auto-rows:25%}}
+@media (forced-colors:active){.c-drop-lens-menu .menu{border:1px solid}.c-drop-lens-menu .menu .on{outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-drop-lens-menu *{transition:none!important}}
+</style>
+<div class="c-drop-lens-menu"><div class="wall" role="group" aria-label="The wall"></div>
+  <div class="lift" aria-hidden="true"></div><div class="menu" role="menu" aria-label="With this picture"></div>
+  <p class="hint"><span role="status">Hold a picture</span><button type="button" hidden>Put it back</button></p></div>
+<script type="module" async>
+const WALL = [['Sun on cloth', 'pictures/room-2.webp'], ['The butte', 'pictures/place-22.webp'], ['Leaves', 'pictures/green-2.webp'], ['Red wood', 'pictures/place-11.webp'], ['Storm coming in', 'pictures/sky-3.webp'], ['Plate and tomato', 'pictures/food-4.webp'], ['White chair', 'pictures/made-5.webp'], ['The cove', 'pictures/place-24.webp']];
+const PIC = { keep: '<path d="M12 19.500C7 15.500 4 12.700 4 9.300A4.200 4.200 0 0 1 12 7.300a4.200 4.200 0 0 1 8 2c0 3.400-3 6.200-8 10.200Z"/>', grey: '<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16Z" fill="currentColor"/>', first: '<path d="M5 5v14M20 12H9.500M13.500 7.500 9 12l4.500 4.500"/>', off: '<path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.8 12a1.500 1.500 0 0 0 1.500 1.300h6.400a1.500 1.500 0 0 0 1.500-1.300l.8-12"/>' }, svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+for (const s of document.querySelectorAll('.c-drop-lens-menu')) {
+  const $ = (q) => s.querySelector(q), wall = $('.wall'), lift = $('.lift'), menu = $('.menu'), calm = matchMedia('(prefers-reduced-motion:reduce)'), kept = new Set([5]), grey = new Set(); let order = WALL.map((_, i) => i), open = null, hold = 0, press = null, undo = null, quiet = false;
+  const cls = (i) => `${kept.has(i) ? 'kept ' : ''}${grey.has(i) ? 'grey' : ''}`, inside = (i) => `<img src="${WALL[i][1]}" alt="" draggable="false"><i>${svg(PIC.keep)}</i>`, tile = (i) => wall.querySelector(`[data-i="${i}"]`);
+  const draw = () => { const was = new Map([...wall.children].map((b) => [b.dataset.i, [b.offsetLeft, b.offsetTop]])); wall.innerHTML = order.map((i) => `<button type="button" data-i="${i}" class="${cls(i)}" aria-haspopup="menu" aria-label="${WALL[i][0]}${kept.has(i) ? ', kept' : ''}">${inside(i)}</button>`).join(''); if (!calm.matches && was.size) for (const b of wall.children) { const w = was.get(b.dataset.i); b.animate(w ? [{ translate: `${w[0] - b.offsetLeft}px ${w[1] - b.offsetTop}px` }, { translate: '0px 0px' }] : [{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.3,1.1,.4,1)' }); } };
+  const tell = (t, back) => { $('[role=status]').textContent = t; undo = back; $('.hint button').hidden = !back; };
+  const rect = (e) => [e.offsetLeft, e.offsetTop, e.offsetWidth, e.offsetHeight];
+  const show = (i) => {
+    const b = tile(i), [x, y, w, h] = rect(b), W = s.clientWidth, H = s.clientHeight, slim = W < 560; open = i; lift.innerHTML = inside(i); lift.className = `lift ${cls(i)}`;
+    menu.innerHTML = [['keep', kept.has(i) ? 'Let it go' : 'Keep'], ['grey', grey.has(i) ? 'In colour' : 'Black and white'], ...(order[0] === i ? [] : [['first', 'Hang it first']]), 0, ['off', 'Take it down']].map((o) => (o ? `<button type="button" role="menuitem" tabindex="-1" data-do="${o[0]}">${o[1]}${svg(PIC[o[0]])}</button>` : '<hr>')).join('');
+    s.classList.add('up'); wall.inert = true; const mh = menu.offsetHeight, mw = 252, k = slim ? Math.min((W - 60) / w, (H - mh - 60) / h, 1.5) : Math.min(1.28, (H - 48) / h), lw = w * k, lh = h * k; let lx = Math.max(16, Math.min(W - lw - 16, x + w / 2 - lw / 2)), ly = Math.max(16, Math.min(H - lh - 16, y + h / 2 - lh / 2)), mx, my;
+    if (slim) { lx = (W - lw) / 2; ly = Math.max(16, Math.min(H - lh - mh - 28, ly)); mx = Math.max(16, Math.min(W - mw - 16, (W - mw) / 2)); my = ly + lh + 12; } else { mx = lx + lw + 14; if (mx + mw > W - 14) mx = lx - mw - 14; my = Math.max(16, Math.min(H - mh - 16, ly + lh / 2 - mh / 2)); }
+    lift.style.cssText = `left:${lx}px;top:${ly}px;width:${lw}px;height:${lh}px`; menu.style.cssText = `left:${mx}px;top:${my}px;transform-origin:${slim ? '50% 0' : mx > lx ? '0 50%' : '100% 50%'}`;
+    if (!calm.matches) { lift.animate([{ transform: `translate(${x - lx + (w - lw) / 2}px,${y - ly + (h - lh) / 2}px) scale(${1 / k})` }, { transform: 'none' }], { duration: 440, easing: 'cubic-bezier(.25,1.35,.4,1)' }); menu.animate([{ opacity: 0, scale: .6 }, { opacity: 1, scale: 1 }], { duration: 360, delay: 40, easing: 'cubic-bezier(.25,1.3,.4,1)', fill: 'backwards' }); }
+  };
+  const shut = (focus) => { if (open === null) return; const i = open, b = tile(i); open = null; wall.inert = false; s.classList.remove('up'); if (focus) b?.focus({ preventScroll: true }); };
+  const act = (what) => { const i = open, n = WALL[i][0]; if (what === 'keep') { kept.has(i) ? kept.delete(i) : kept.add(i); tell(kept.has(i) ? `${n}, kept` : `${n}, let go`); } if (what === 'grey') { grey.has(i) ? grey.delete(i) : grey.add(i); tell(grey.has(i) ? `${n}, in black and white` : `${n}, in colour`); } if (what === 'first') { order = [i, ...order.filter((k) => k !== i)]; tell(`${n} hangs first`); } if (what === 'off') { const was = [...order]; order = order.filter((k) => k !== i); tell(`${n} is down`, () => { order = was; tell(`${n} is back`); }); } shut(); draw(); (tile(i) || wall.firstElementChild)?.focus({ preventScroll: true, focusVisible: false }); };
+  const lines = () => [...menu.querySelectorAll('button')], over = (e) => { const b = document.elementFromPoint(e.clientX, e.clientY)?.closest('.menu button'); lines().forEach((l) => l.classList.toggle('on', l === b)); return b && menu.contains(b) ? b : null; };
+  wall.addEventListener('contextmenu', (e) => e.preventDefault());
+  wall.addEventListener('pointerdown', (e) => { const b = e.target.closest('button'); if (!b) return; quiet = false; press = { x: e.clientX, y: e.clientY }; clearTimeout(hold); hold = setTimeout(() => { if (!press) return; press.up = quiet = true; navigator.vibrate?.(8); show(+b.dataset.i); }, e.button === 2 ? 0 : 300); });
+  addEventListener('pointermove', (e) => { if (!press) return; if (press.up) over(e); else if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) { clearTimeout(hold); press = null; } });
+  s.addEventListener('touchmove', (e) => { if (press?.up) e.preventDefault(); }, { passive: false });
+  addEventListener('pointerup', (e) => { if (!press) return; const p = press; press = null; clearTimeout(hold); if (!p.up) return; const b = over(e); if (b) act(b.dataset.do); else lines()[0]?.focus({ preventScroll: true, focusVisible: false }); }); addEventListener('pointercancel', () => { clearTimeout(hold); if (!press?.up) press = null; });
+  wall.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || quiet || open !== null) return; show(+b.dataset.i); lines()[0].focus({ preventScroll: true }); });
+  menu.addEventListener('pointermove', (e) => { if (!press && e.pointerType === 'mouse') over(e); }); menu.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) act(b.dataset.do); });
+  s.addEventListener('pointerdown', (e) => { if (open !== null && !menu.contains(e.target)) shut(true); });
+  s.addEventListener('keydown', (e) => { if (open === null) return; const l = lines(), k = l.indexOf(document.activeElement), n = { ArrowDown: (k + 1) % l.length, ArrowUp: (k - 1 + l.length) % l.length, Home: 0, End: l.length - 1 }[e.key]; if (n !== undefined) { e.preventDefault(); l.forEach((b) => b.classList.remove('on')); l[n].focus(); } else if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); shut(true); } });
+  $('.hint button').addEventListener('click', () => { undo?.(); draw(); wall.firstElementChild.focus({ preventScroll: true, focusVisible: false }); });
+  new ResizeObserver(() => shut()).observe(s); draw();
+}
+</script>

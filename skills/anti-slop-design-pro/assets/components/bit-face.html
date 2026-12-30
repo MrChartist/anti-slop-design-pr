@@ -1,0 +1,62 @@
+<!--
+id: bit-face
+title: A face, and whether they are here
+use: beside a name, a message or a seat: who it is, and if they can answer now
+not: where nobody can be away, or as a row of faces that nobody is meant to tell apart
+motion: the mark for here or away changes with a small swell
+keys: each person is a button; pressing says in words what the mark shows
+-->
+<style>
+.c-bit-face{container-type:inline-size;font-family:var(--font-body)}
+.c-bit-face .scene{position:relative;isolation:isolate;overflow:clip;display:grid;align-content:end;gap:14px;min-height:36rem;padding:clamp(10px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:var(--ink)}
+.c-bit-face .scene>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-bit-face .card{padding:clamp(16px,3.4cqi,28px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+.c-bit-face h2{margin:0 0 4px;font:var(--display-weight) clamp(1.8rem,5cqi,2.8rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-bit-face .say{margin:0;min-height:1.5em;color:color-mix(in oklab,currentColor 90%,transparent);font-weight:500}
+.c-bit-face ul{display:flex;flex-wrap:wrap;gap:8px clamp(4px,2cqi,20px);margin:20px 0 0;padding:0;list-style:none;align-items:flex-end}
+.c-bit-face button{all:unset;box-sizing:border-box;display:grid;justify-items:center;gap:8px;min-width:76px;padding:8px 4px;border-radius:var(--r-m);corner-shape:var(--corner);cursor:pointer;font-weight:600;font-size:.875rem;text-align:center;transition:scale .35s var(--spring)}
+.c-bit-face button:active{scale:.95}.c-bit-face button:focus-visible{outline:3px solid var(--ink)}
+.c-bit-face .face{--d:64px;position:relative;display:grid;place-items:center;width:var(--d);height:var(--d);border-radius:50%;background:var(--well);box-shadow:0 0 0 2px var(--plate),0 10px 18px -10px rgb(0 0 0/.6)}
+.c-bit-face .lg{--d:104px}.c-bit-face .md{--d:80px}.c-bit-face .sm{--d:44px}.c-bit-face .xs{--d:28px}
+.c-bit-face .face img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.c-bit-face .face b{font:600 calc(var(--d)*.36) var(--font-display);color:#fff;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(120% 120% at 30% 18%,oklch(from var(--accent) .64 .12 var(--hue,h)),oklch(from var(--accent) .38 .11 var(--hue,h)) 70%);box-shadow:inset 0 1.5px 1px rgb(255 255 255/.4)}
+/* Here is a full dot, away is an empty ring with a slice: shape says it as well as colour. */
+.c-bit-face .face i{position:absolute;right:-1px;bottom:-1px;width:max(9px,calc(var(--d)*.22));aspect-ratio:1;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px var(--plate);transition:scale .4s var(--spring)}
+.c-bit-face .away .face i{background:var(--plate);border:2.5px solid var(--muted);box-sizing:border-box}
+.c-bit-face .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.c-bit-face .row .pile{display:flex;align-items:center;padding-left:12px}.c-bit-face .pile .face{margin-left:-12px}
+.c-bit-face .sizes{display:flex;align-items:center;gap:14px}
+@media (hover:hover){.c-bit-face button:hover{background:var(--well)}}
+@media (forced-colors:active){.c-bit-face .face{border:1px solid CanvasText}.c-bit-face .face i{background:Highlight;forced-color-adjust:none}.c-bit-face .away .face i{background:Canvas;border-color:CanvasText}}
+@media (prefers-reduced-motion:reduce){.c-bit-face :is(button,i){transition:none}}
+.c-bit-face button{font-size:1rem}.c-bit-face .say{font-size:1.0625rem}.c-bit-face h2{letter-spacing:-.05em}
+@container (min-width:46rem){.c-bit-face .scene{min-height:clamp(41rem,66.7cqi,74rem);padding:clamp(20px,3.6cqi,64px);align-content:center}.c-bit-face .card{padding:clamp(24px,3.2cqi,56px)}.c-bit-face .row{padding-block:clamp(14px,1.8cqi,30px)}.c-bit-face h2{font-size:clamp(2.8rem,6cqi,6.4rem)}.c-bit-face .say{font-size:clamp(1.0625rem,1.7cqi,1.7rem)}.c-bit-face ul{flex-wrap:nowrap;justify-content:space-between;margin-top:clamp(20px,2.6cqi,44px)}.c-bit-face ul .face{--d:7.6cqi}.c-bit-face ul .md{--d:9.8cqi}.c-bit-face ul .lg{--d:12.8cqi}.c-bit-face button{font-size:clamp(1.0625rem,1.6cqi,1.6rem)}}
+@container (max-width:33.99rem){.c-bit-face ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;align-items:end;gap:18px 6px}}
+</style>
+<section class="c-bit-face" aria-label="What hangs in the portrait room"><div class="scene">
+  <img src="pictures/painting.webp" alt="A painting of a wide waterfall in autumn woods">
+  <div class="card"><h2>The portrait room</h2><p class="say" role="status">Press a face to see who is in.</p>
+    <ul>
+      <li><button type="button" data-n="Noor" data-w="at the desk by the door"><span class="face lg"><b style="--hue:322">NH</b><i></i></span>Noor</button></li>
+      <li><button type="button" data-n="Vincent" data-w="1887, by himself, on the north wall"><span class="face lg"><img src="pictures/vincent.webp" alt=""><i></i></span>Vincent</button></li>
+      <li><button type="button" class="away" data-n="Bo" data-w="at lunch, back at two"><span class="face md"><b style="--hue:232">BL</b><i></i></span>Bo</button></li>
+      <li><button type="button" data-n="Marble" data-w="in the niche on the stairs"><span class="face md"><img src="pictures/head-3.webp" alt=""><i></i></span>Marble</button></li>
+      <li><button type="button" class="away" data-n="Kofi" data-w="with the school class until noon"><span class="face"><b style="--hue:178">KM</b><i></i></span>Kofi</button></li>
+      <li><button type="button" data-n="Nobleman" data-w="on the plinth by the window"><span class="face"><img src="pictures/head-1.webp" alt=""><i></i></span>Nobleman</button></li>
+    </ul></div>
+  <div class="card row"><div class="pile" aria-hidden="true"></div><p class="say count"></p><div class="sizes" aria-hidden="true"><span class="face md"><b style="--hue:12">YT</b></span><span class="face sm"><b style="--hue:12">YT</b></span><span class="face xs"><b style="--hue:12">YT</b></span></div></div>
+</div></section>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-bit-face')) {
+  const all = [...r.querySelectorAll('ul button')], say = r.querySelector('.say'), count = r.querySelector('.count'), pile = r.querySelector('.pile');
+  const paint = () => {
+    for (const b of all) b.ariaLabel = `${b.dataset.n}, ${b.classList.contains('away') ? 'away' : 'here'}`;
+    const here = all.filter((b) => !b.classList.contains('away')); count.textContent = `${here.length} of ${all.length} here now`;
+    pile.replaceChildren(...here.map((b) => { const f = b.firstElementChild.cloneNode(true); f.className = 'face sm'; f.querySelector('i').remove(); return f; }));
+  };
+  r.querySelector('ul').onclick = (e) => { const b = e.target.closest('button'); if (b) say.textContent = `${b.dataset.n} is ${b.classList.contains('away') ? 'away' : 'here'}: ${b.dataset.w}.`; };
+  // In a real page this is called by whatever knows who is connected.
+  r.addEventListener('presence', (e) => { const b = all.find((x) => x.dataset.n === e.detail.name); if (!b) return; b.classList.toggle('away', !e.detail.here); b.dataset.w = e.detail.where || b.dataset.w; paint(); });
+  paint();
+}
+</script>

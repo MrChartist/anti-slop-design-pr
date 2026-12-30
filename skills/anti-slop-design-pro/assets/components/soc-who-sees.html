@@ -1,0 +1,57 @@
+<!--
+id: soc-who-sees
+title: Who may see it: draw a ring of light round the people, and count them
+use: at the moment something is shared, when it can go to nobody, a few, many or anyone at all
+not: rules with names and exceptions; that is a list
+motion: the ring follows the hand and every dot lights as the ring reaches it; the number counts what is really inside
+keys: the ring is one slider: arrows let in one more person, Page Up and Down go from one group to the next, End is anybody
+picture: green-3.webp, the thing being shared, in the middle
+scene: one dot for each person, near or far by how often you write to each other. The people are samples
+-->
+<style>
+.c-soc-who-sees{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-soc-who-sees *{box-sizing:border-box}
+.c-soc-who-sees :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-soc-who-sees :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-soc-who-sees :where(p){text-wrap:pretty}
+.c-soc-who-sees button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-soc-who-sees img{display:block;max-width:none}
+.c-soc-who-sees :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-soc-who-sees [hidden]{display:none!important}
+.c-soc-who-sees .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-soc-who-sees{height:45rem;color:#fff;background:oklch(from var(--accent) .3 .105 268)}
+.c-soc-who-sees canvas{position:absolute;inset:0;width:100%;height:100%}
+.c-soc-who-sees .ring{position:absolute;left:0;top:0;border-radius:50%;cursor:grab;touch-action:none;outline:0}.c-soc-who-sees .ring:active{cursor:grabbing}
+.c-soc-who-sees .ring::after{content:"";position:absolute;left:14.65%;top:85.35%;width:48px;height:48px;margin:-24px;border-radius:50%;background:radial-gradient(circle at 40% 26%,#fff,oklch(from var(--accent) .9 .04 268));box-shadow:0 2px 4px rgb(0 0 0/.3),0 12px 24px -6px rgb(0 0 0/.6)}
+.c-soc-who-sees .ring:focus-visible::after{outline:3px solid #fff;outline-offset:4px}
+.c-soc-who-sees .pic{position:absolute;left:0;top:0;width:var(--q);height:var(--q);margin:calc(var(--q)/-2);border-radius:50%;object-fit:cover;object-position:32% 50%;box-shadow:0 0 0 5px #fff,0 18px 40px -8px rgb(0 0 0/.55);pointer-events:none}
+.c-soc-who-sees .say{position:absolute;left:clamp(20px,4cqi,46px);top:clamp(20px,3.6cqi,38px);pointer-events:none;max-width:17rem}
+.c-soc-who-sees .n{display:block;font-size:clamp(5.6rem,18cqi,12.5rem);line-height:.8;letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin:0 0 .12em -.04em;white-space:nowrap}.c-soc-who-sees .n.wd{letter-spacing:-.055em}
+.c-soc-who-sees h2{font-size:clamp(1.5rem,3.2cqi,2.1rem);line-height:1.08}.c-soc-who-sees .say p{margin-top:10px;text-wrap:balance}
+.c-soc-who-sees .go{position:absolute;left:clamp(16px,3.8cqi,44px);bottom:clamp(16px,3.4cqi,38px);height:60px;padding:0 30px;border-radius:99px;background:#fff;color:oklch(from var(--accent) .26 .1 268);font-weight:650;box-shadow:inset 0 -2px 4px rgb(0 0 0/.08),0 14px 26px -10px rgb(0 0 0/.6);transition:scale .3s var(--spring)}.c-soc-who-sees .go:active{scale:.97}
+@container (max-width:39.99rem){.c-soc-who-sees .say{max-width:none;right:20px}.c-soc-who-sees .go{right:16px}}
+@media (prefers-reduced-motion:reduce){.c-soc-who-sees *,.c-soc-who-sees ::before,.c-soc-who-sees ::after{transition:none!important;animation:none!important}}
+.c-soc-who-sees :is(.pic,.ring):not([style]){visibility:hidden}
+</style>
+<section class="c-soc-who-sees" aria-labelledby="soc-who-sees-h"><canvas aria-hidden="true"></canvas><div class="ring" role="slider" tabindex="0" aria-label="How many may see it" aria-valuemin="0"></div><img class="pic" src="pictures/green-3.webp" alt="A tree in a misty meadow">
+  <div class="say"><span class="n d">23</span><h2 id="soc-who-sees-h">Your friends, all of them</h2><p>They can see it and write something under it.</p></div><button class="go" type="button">Show it to 23 people</button><p class="sr" role="status"></p></section>
+<script type="module" async>
+/* How many stand in each circle, how far out it reaches (of the way to the last one), what it is called. */
+const RINGS = [[4, .2, 'The four you write to every day'], [19, .46, 'Your friends, all of them'], [118, .97, 'Everybody who follows you']], ALL = RINGS.reduce((a, r) => a + r[0], 0);
+for (const s of document.querySelectorAll('.c-soc-who-sees')) {
+  const $ = (q) => s.querySelector(q), cv = $('canvas'), q = cv.getContext('2d'), ring = $('.ring'), n = $('.n'), h = $('h2'), p = $('.say p'), go = $('.go'), pic = $('.pic'), st = $('[role=status]'); let W = 0, H = 0, cx = 0, cy = 0, q0 = 0, R = 0, r = 0, dots = [], count = 0, done = false, raf = 0;
+  const rnd = ((a) => () => (a = a * 16807 % 2147483647) / 2147483647)(77);
+  const lay = () => { if (s.clientWidth === W || s.clientWidth < 200) return; W = s.clientWidth; H = s.clientHeight; const slim = W < 640, k = Math.min(2, devicePixelRatio || 1); cv.width = W * k; cv.height = H * k; q.setTransform(k, 0, 0, k, 0, 0); cx = slim ? W * .5 : W - Math.min(H * .5 + 14, W * .34); cy = slim ? H * .585 : H * .5; q0 = slim ? 80 : 140; R = slim ? W * .5 - 14 : Math.min(H * .5 - 14, W * .34 - 14); s.style.setProperty('--q', `${q0}px`); pic.style.translate = `${cx}px ${cy}px`; const g = Math.PI * (3 - Math.sqrt(5)); let a = q0 / 2 + 18, i = 0; const keep = done || dots.length ? count : 23; dots = [];
+    for (const [c, f] of RINGS) { const b = q0 / 2 + (R - q0 / 2) * f; for (let j = 0; j < c; j++) { const d = Math.sqrt(a * a + (b * b - a * a) * (j + .5) / c), t = i++ * g + .4; dots.push({ x: cx + Math.cos(t) * d, y: cy + Math.sin(t) * d, d, z: (slim ? 4 : 6.5) * (c < 5 ? 2 : c < 30 ? 1.35 : 1) * (.86 + rnd() * .28), u: 0 }); } a = b + 6; } dots.sort((x, y) => x.d - y.d); for (const [i, d] of dots.entries()) d.u = i < keep ? 1 : 0; set(at(keep)); };
+  /* The ring for so many: half way between the last one in and the first one out. */
+  const at = (c) => c > ALL ? R * 1.2 : c < 1 ? q0 / 2 + 8 : c >= ALL ? R * 1.02 : (dots[c - 1].d + dots[c].d) / 2;
+  const set = (v) => { r = Math.max(q0 / 2 + 8, Math.min(R * 1.2, v)); const any = r > R * 1.1, c = any ? ALL + 1 : dots.filter((d) => d.d < r).length; const z = any ? R * 1.2 : r; ring.style.cssText = `width:${2 * z}px;height:${2 * z}px;transform:translate(${cx - z}px,${cy - z}px)`; if (c !== count || !n.textContent) { count = c; done = false; const i = RINGS.findIndex((_, k) => c <= RINGS.slice(0, k + 1).reduce((a, x) => a + x[0], 0)); n.classList.toggle('wd', any || !c); n.textContent = any ? 'All' : c || 'You'; h.textContent = any ? 'Anybody with the link' : !c ? 'Nobody else' : c === 4 ? RINGS[0][2] : c === 23 ? RINGS[1][2] : c === ALL ? RINGS[2][2] : c < 4 ? 'Of the four you write to every day' : c < 23 ? `Your four, and ${c - 4} of your friends` : `Your friends, and ${c - 23} who follow you`; p.textContent = any ? 'They can pass it on. You will not know who has seen it.' : !c ? 'It stays with you, like a note in a drawer.' : i === 2 ? 'They can see it, not pass it on.' : 'They can see it and write something under it.'; go.textContent = any ? 'Put it out for anybody' : !c ? 'Keep it to myself' : `Show it to ${c === 1 ? 'one person' : `${c} people`}`; ring.ariaValueMax = ALL + 1; ring.ariaValueNow = c; ring.setAttribute('aria-valuetext', any ? 'Anybody with the link' : c ? `${c} people. ${h.textContent}` : 'Only you'); } if (!raf) raf = requestAnimationFrame(draw); };
+  const calm = matchMedia('(prefers-reduced-motion:reduce)'), col = (l, c, u, a = 1) => `oklch(from ${C} ${l} ${c} ${u}/${a})`, C = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#00f';
+  const draw = () => { raf = 0; q.clearRect(0, 0, W, H); const any = count > ALL, z = any ? Math.hypot(W, H) : r, g = q.createRadialGradient(cx, cy, q0 / 3, cx, cy, z); g.addColorStop(0, col(.78, .13, 295)); g.addColorStop(.55, col(.58, .2, 285)); g.addColorStop(1, col(.46, .2, 275)); q.fillStyle = g; q.beginPath(); q.arc(cx, cy, z, 0, 7); q.fill(); if (!any) { q.lineWidth = 2; q.strokeStyle = 'rgb(255 255 255/.9)'; q.stroke(); } let more = false;
+    for (const d of dots) { const to = any || d.d < r ? 1 : 0; if (d.u !== to) { d.u = calm.matches ? to : d.u + (to - d.u) * .24; if (Math.abs(d.u - to) < .02) d.u = to; else more = true; } q.beginPath(); q.arc(d.x, d.y, d.z * (.8 + d.u * .32), 0, 7); q.fillStyle = d.u > .5 ? '#fff' : col(.55, .13, 268); q.fill(); } if (more) raf = requestAnimationFrame(draw); };
+  let g = null; ring.onpointerdown = (e) => { if (e.button) return; const b = s.getBoundingClientRect(), d = Math.hypot(e.clientX - b.left - cx, e.clientY - b.top - cy); e.preventDefault(); ring.focus({ preventScroll: true, focusVisible: false }); ring.setPointerCapture(e.pointerId); g = d > r - 44 ? r - d : 0; if (!g) set(d); }; ring.onpointermove = (e) => { if (g === null) return; const b = s.getBoundingClientRect(); set(Math.hypot(e.clientX - b.left - cx, e.clientY - b.top - cy) + g); }; ring.onpointerup = ring.onpointercancel = () => { g = null; };
+  ring.onkeydown = (e) => { const stop = [0, 4, 23, ALL, ALL + 1], c = { ArrowRight: count + 1, ArrowUp: count + 1, ArrowLeft: count - 1, ArrowDown: count - 1, Home: 0, End: ALL + 1, PageUp: stop.find((x) => x > count) ?? count, PageDown: stop.findLast((x) => x < count) ?? 0 }[e.key]; if (c !== undefined) { e.preventDefault(); set(at(Math.max(0, Math.min(ALL + 1, c)))); } };
+  go.onclick = () => { done = true; const t = !count ? 'Kept. Only you can see it.' : `Shown to ${count > ALL ? 'anybody with the link' : count === 1 ? 'one person' : `${count} people`}. Draw the ring in to take it back.`; p.textContent = t; st.textContent = t; go.textContent = 'Done'; };
+  new ResizeObserver(lay).observe(s);
+}
+</script>

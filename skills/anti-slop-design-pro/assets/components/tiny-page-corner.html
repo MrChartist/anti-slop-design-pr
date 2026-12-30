@@ -1,0 +1,66 @@
+<!--
+id: tiny-page-corner
+title: A page whose corner turns over to a back worth reading
+use: a picture with a second side: the recipe behind the fruit, the note behind the photo, the small print behind the ticket
+not: text everybody must see; put that on the front
+motion: the paper folds along the line halfway between the corner and the finger, as paper does. Let go and it falls to the side it leans to, with the speed of the hand
+keys: Tab to the corner, Enter turns the page over and back; arrow left and right turn it bit by bit
+picture: plate-4.webp, peaches on a branch; any picture that has a story on its back
+-->
+<style>
+.c-tiny-page-corner{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:34rem;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-tiny-page-corner *{box-sizing:border-box}.c-tiny-page-corner [hidden]{display:none!important}
+.c-tiny-page-corner h2{margin:0;font:var(--display-weight) var(--h,clamp(2.5rem,6cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-tiny-page-corner p{margin:0;font-weight:500;font-size:1.0625rem;text-wrap:pretty}
+.c-tiny-page-corner .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-tiny-page-corner{color:oklch(from var(--accent) .26 .05 25);background:radial-gradient(80% 80% at 30% 6%,oklch(from var(--accent) .86 .06 150),oklch(from var(--accent) .7 .075 155))}
+.c-tiny-page-corner .sheet{position:absolute;inset:clamp(16px,3.2cqi,34px) auto clamp(16px,3.2cqi,34px) 50%;width:min(100% - 2*clamp(14px,4cqi,44px),42rem);translate:calc(-50% + var(--go,0px)) 0;filter:drop-shadow(0 20px 22px rgb(0 0 0/.26))}
+.c-tiny-page-corner .side{position:absolute;inset:0;overflow:hidden;background:oklch(from var(--accent) .965 .02 84)}
+.c-tiny-page-corner .front{will-change:clip-path}.c-tiny-page-corner .front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.c-tiny-page-corner .ear{position:absolute;z-index:3;left:-100%;bottom:0;width:48px;height:48px;pointer-events:none;opacity:0;clip-path:polygon(0 0,100% 0,100% 100%);background:linear-gradient(45deg,#0000 50%,rgb(0 0 0/.4) 51%,rgb(255 255 255/.4) 66%,#0000 80%),oklch(from var(--accent) .42 .055 40)}.c-tiny-page-corner.over .ear{opacity:1}
+.c-tiny-page-corner .front h2{--h:clamp(2.25rem,8.4cqi,4.5rem);position:absolute;left:clamp(18px,3.4cqi,34px);bottom:clamp(18px,3.2cqi,32px);background:oklch(from var(--accent) .965 .02 84);padding:.14em .24em .2em;margin-left:-.1em;border-radius:3px}
+.c-tiny-page-corner .under{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px;border-radius:2px;background:oklch(from var(--accent) .62 .08 156);box-shadow:inset 0 0 30px rgb(0 0 0/.12);color:#fff;font-weight:600}
+.c-tiny-page-corner .back{left:0;top:0;transform-origin:0 0;will-change:transform,clip-path;padding:clamp(22px,4.4cqi,44px);display:grid;align-content:space-between;gap:12px}
+.c-tiny-page-corner .back .t{font:600 clamp(1.625rem,5cqi,2.625rem)/1.2 var(--font-display);letter-spacing:-.03em}.c-tiny-page-corner .back ol{margin:0;padding:0;list-style:none;display:grid;gap:clamp(8px,1.4cqi,14px);max-width:31em}.c-tiny-page-corner .back li,.c-tiny-page-corner .back p{font-size:clamp(1rem,2cqi,1.125rem);line-height:1.42;text-wrap:pretty}.c-tiny-page-corner .back li b{font-weight:700}.c-tiny-page-corner .back p{max-width:26em;font-weight:600}
+.c-tiny-page-corner .shade{position:absolute;inset:0;pointer-events:none}
+.c-tiny-page-corner .grab{all:unset;position:absolute;z-index:4;width:88px;height:88px;margin:-44px 0 0 -44px;cursor:grab;touch-action:none;border-radius:50%;-webkit-tap-highlight-color:transparent}.c-tiny-page-corner .grab:active{cursor:grabbing}.c-tiny-page-corner .grab:focus-visible{outline:3px solid oklch(from var(--accent) .3 .08 25);outline-offset:-4px}
+@container (max-width:58rem){.c-tiny-page-corner .back p{margin-left:36px}}
+@container (max-width:40rem){.c-tiny-page-corner .back p{margin-left:32px}.c-tiny-page-corner .front img{height:112%}}
+@media (prefers-reduced-motion:reduce){.c-tiny-page-corner .side{transition:none}}
+@media (forced-colors:active){.c-tiny-page-corner .grab{border:2px solid ButtonText}}
+.c-tiny-page-corner{height:auto;min-height:0}.c-tiny-page-corner::before{content:"";display:block;height:38rem}@container (min-width:46rem){.c-tiny-page-corner::before{height:clamp(41rem,66.7cqi,74rem)}}.c-tiny-page-corner h2{letter-spacing:-.05em}@container (min-width:46rem){.c-tiny-page-corner .sheet{width:min(100% - 12cqi,72rem)}.c-tiny-page-corner .front h2{--h:clamp(3.4rem,8.6cqi,9rem)}.c-tiny-page-corner .back .t{font-size:clamp(2.2rem,5.4cqi,5.6rem)}.c-tiny-page-corner .back li,.c-tiny-page-corner .back p{font-size:clamp(1.125rem,1.9cqi,1.9rem)}}
+</style>
+<section class="c-tiny-page-corner" aria-labelledby="tiny-page-corner-h">
+  <div class="sheet"><div class="side front"><img src="pictures/plate-4.webp" alt="Old print of ripe peaches on a branch"><h2 id="tiny-page-corner-h">Peach jam</h2><i class="shade"></i></div>
+    <div class="side back" inert><div class="t">Six jars, one afternoon</div><ol><li><b>Two kilos of peaches,</b> the ones nobody would buy. Skins off under hot water.</li><li><b>One kilo of sugar</b> and two lemons. Leave it all in the pot until the sugar has gone.</li><li><b>Boil it hard for twenty minutes.</b> A drop on a cold plate should wrinkle when you push it.</li></ol><p>Do not double it. I did once, and we ate it with spoons.</p><i class="shade"></i></div>
+    <i class="ear"></i><button class="grab" type="button" aria-expanded="false" aria-label="Turn the page over"></button></div>
+  <p class="vh" role="status"></p>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-tiny-page-corner')) {
+  const $ = (q) => s.querySelector(q), sheet = $('.sheet'), front = $('.front'), back = $('.back'), grab = $('.grab'), say = $('[role=status]'), fs = front.querySelector('.shade'), bs = back.querySelector('.shade'), calm = matchMedia('(prefers-reduced-motion:reduce)'), cl = (x, a, b) => Math.max(a, Math.min(b, x));
+  let W = 0, H = 0, x = 0, y = 0, vx = 0, vy = 0, to = null, hold = null, go2 = 0, gv = 0, side = 0, hint = false; const rest = () => (side ? { x: -W, y: H } : { x: W - (hint ? 74 : 46), y: H - (hint ? 60 : 38) });
+  // Everything on one side of the line that lies halfway between the corner and the place it was pulled to.
+  const cut = (P, m, n, sign) => { const out = [], d = (p) => ((p[0] - m[0]) * n[0] + (p[1] - m[1]) * n[1]) * sign; P.forEach((p, i) => { const q = P[(i + 1) % P.length], a = d(p), b = d(q); if (a >= 0) out.push(p); if ((a >= 0) !== (b >= 0)) { const t = a / (a - b); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); } }); return out; }, poly = (P) => `polygon(${P.length > 2 ? P.map((p) => `${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join() : '0 0'})`;
+  // Paper does not stretch: the corner stays within reach of the bound edge.
+  const reach = (p) => { let { x: a, y: b } = p; const r1 = Math.hypot(a, b - H); if (r1 > W) { a *= W / r1; b = H + (b - H) * W / r1; } const D = Math.hypot(W, H), r2 = Math.hypot(a, b); if (r2 > D) { a *= D / r2; b *= D / r2; } return [a, b]; };
+  const draw = () => { const [cx, cy] = reach({ x, y }), dx = W - cx, dy = H - cy, d = Math.hypot(dx, dy) || 1, n = [dx / d, dy / d], m = [(W + cx) / 2, (H + cy) / 2], S = [[0, 0], [W, 0], [W, H], [0, H]], c = m[0] * n[0] + m[1] * n[1], full = W - cx > 2 * W - 1; front.style.clipPath = full ? 'polygon(0 0)' : poly(cut(S, m, n, -1));
+    // The back is the sheet mirrored in the fold; its own text runs the right way round, so it is mirrored once in itself first.
+    const a = 1 - 2 * n[0] * n[0], b = -2 * n[0] * n[1], e = 1 - 2 * n[1] * n[1], tx = 2 * c * n[0], ty = 2 * c * n[1]; back.style.transform = `matrix(${-a},${-b},${b},${e},${(tx + a * W).toFixed(2)},${(ty + b * W).toFixed(2)})`; const F = cut(S, m, n, 1).map((p) => [W - p[0], p[1]]); back.style.clipPath = poly(F); const t = cl(d / (2 * W), 0, 1);
+    // Light: a soft roll along the fold on the back, and the shadow the raised part throws on what lies beside it.
+    const ang = Math.atan2(n[1], -n[0]) * 57.2958 + 90, w = 22 + 70 * Math.sin(Math.PI * cl(t, .06, 1)), L = Math.abs(W * Math.sin(ang / 57.2958)) + Math.abs(H * Math.cos(ang / 57.2958)), mx = W - m[0], at = L / 2 + ((mx - W / 2) * Math.sin(ang / 57.2958) - (m[1] - H / 2) * Math.cos(ang / 57.2958)), k = Math.sin(Math.PI * t) * .9 + .1; bs.style.background = `linear-gradient(${ang.toFixed(1)}deg,rgb(0 0 0/${(.3 * k).toFixed(2)}) ${at.toFixed(0)}px,rgb(255 255 255/${(.7 * k).toFixed(2)}) ${(at + w * .35).toFixed(0)}px,rgb(0 0 0/${(.16 * k).toFixed(2)}) ${(at + w).toFixed(0)}px,rgb(0 0 0/${(.03 * k).toFixed(2)}) ${(at + w * 2).toFixed(0)}px)`; if (full) bs.style.background = 'none';
+    const g = Math.atan2(n[1], n[0]) * 57.2958 + 90, G = Math.abs(W * Math.sin(g / 57.2958)) + Math.abs(H * Math.cos(g / 57.2958)), f = G / 2 + ((m[0] - W / 2) * Math.sin(g / 57.2958) - (m[1] - H / 2) * Math.cos(g / 57.2958)), z = 24 + d * .16; fs.style.background = `linear-gradient(${g.toFixed(1)}deg,#0000 ${(f - d / 2 - z).toFixed(0)}px,rgb(0 0 0/${(.34 * k + .06).toFixed(2)}) ${(f - d / 2 + 1).toFixed(0)}px)`;
+    if (full) back.style.clipPath = `polygon(0 0,${W}px 0,${W}px ${H}px,48px ${H}px,0 ${H - 48}px)`; s.classList.toggle('over', full); sheet.style.setProperty('--go', `${go2.toFixed(1)}px`); grab.style.left = `${cl(full ? 22 - W : cx, 22 - go2, W - 8)}px`; grab.style.top = `${full ? H - 22 : cl(cy, 30, H - 4)}px`; };
+  const set = (v) => { side = v; grab.setAttribute('aria-expanded', !!v); grab.setAttribute('aria-label', v ? 'Turn the page back' : 'Turn the page over'); front.inert = !!v; back.inert = !v; };
+  const step = (dt) => { const r = hold ?? rest(), K = hold ? 900 : 72, C = hold ? 58 : 15.5; vx += ((r.x - x) * K - vx * C) * dt; vy += ((r.y - y) * K - vy * C) * dt; x += vx * dt; y += vy * dt; if (!hold || hold.back) { const t = hold ? cl((W - x) / 2, 0, W) : side ? W : 0; gv += ((t - go2) * K - gv * C) * dt; go2 += gv * dt; } if (!hold && Math.abs((side ? W : 0) - go2) < .6 && Math.abs(gv) < 8 && Math.abs(r.x - x) < .6 && Math.abs(r.y - y) < .6 && Math.abs(vx) + Math.abs(vy) < 8) { x = r.x; y = r.y; go2 = side ? W : 0; vx = vy = gv = 0; return false; } return true; };
+  let raf = 0, last = 0; const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }, tick = (now) => { let dt = Math.min(.2, (now - last) / 1000), on = true; last = now; for (; dt > 0 && on; dt -= .004) on = step(Math.min(dt, .004)); draw(); raf = on ? requestAnimationFrame(tick) : 0; };
+  const go = (v) => { set(v); say.textContent = v ? 'The back: six jars, one afternoon.' : 'The front: peach jam.'; if (calm.matches) { ({ x, y } = rest()); go2 = side ? W : 0; draw(); sheet.animate([{ opacity: 0 }, { opacity: 1 }], 240); } else { if (Math.abs(vy) < 200) vy -= 620; run(); } };
+  const at = (e) => { const b = sheet.getBoundingClientRect(); return [e.clientX - b.left + go2, e.clientY - b.top]; };
+  grab.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); grab.focus({ preventScroll: true, focusVisible: false }); grab.setPointerCapture(e.pointerId); const [a, b] = at(e); hold = { x, y, back: !!side, ox: x + go2 - a, oy: y - b, a0: a, b0: b, far: false }; });
+  grab.addEventListener('pointermove', (e) => { if (!hold) return; const [a, b] = at(e); if (Math.hypot(a - hold.a0, b - hold.b0) > 6) hold.far = true; if (!hold.far) return; hold.x = hold.back ? 2 * (a + hold.ox) - W : a + hold.ox - go2; hold.y = Math.min(H, b + hold.oy); if (calm.matches) { x = hold.x; y = hold.y; if (hold.back) go2 = cl((W - x) / 2, 0, W); draw(); } else run(); });
+  const drop = (e) => { if (!hold) return; const h = hold; hold = null; if (!h.far) { if (e.type === 'pointerup') go(side ? 0 : 1); } else go(x + vx * .22 < W * (side ? 0 : .12) ? 1 : 0); }; grab.addEventListener('pointerup', drop); grab.addEventListener('pointercancel', drop); grab.addEventListener('click', (e) => { if (e.detail === 0) go(side ? 0 : 1); });
+  grab.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !calm.matches) { hint = true; run(); } }); grab.addEventListener('pointerleave', () => { hint = false; if (!calm.matches) run(); });
+  grab.addEventListener('keydown', (e) => { const d = { ArrowLeft: 1, ArrowRight: 0 }[e.key]; if (d == null) return; e.preventDefault(); if (d !== side) go(d); });
+  const size = () => { W = sheet.clientWidth; H = sheet.clientHeight; ({ x, y } = rest()); go2 = side ? W : 0; draw(); }; new ResizeObserver(size).observe(sheet); size();
+}
+</script>

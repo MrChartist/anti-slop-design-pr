@@ -1,0 +1,39 @@
+<!--
+id: hero-name
+title: One person, and their name as large as the wall
+use: one person's page: an artist, a singer, a candidate, a chef, a show about one of them
+not: a name nobody is looking for. Here it is a real self-portrait with its painter's real name
+motion: the wall and the person move by different amounts as the pointer or the phone's scroll moves, so they stand apart; still for reduced motion
+keys: the three dates are links
+picture: vincent.webp, one person with the background cut away
+-->
+<style>
+.c-name{--mx:0;--my:0;position:relative;isolation:isolate;container-type:inline-size;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:clamp(42rem,100svh,62rem);padding:clamp(18px,2.4cqi,32px);overflow:clip;color:#fff4e2;background:radial-gradient(circle 70cqi at 50% 34%,#e2743a,#b9401a 58%,#8f2d12);font-family:var(--font-body)}
+.c-name header{display:flex;justify-content:space-between;align-items:center;font-weight:600}.c-name a{color:inherit;text-decoration:none}.c-name nav{display:flex;gap:26px}.c-name header a{display:grid;place-items:center;min-height:44px}
+.c-name h1{position:absolute;z-index:-2;left:50%;top:11%;margin:0;white-space:nowrap;translate:calc(-50% + var(--mx)*-14px) calc(var(--my)*-8px);font:var(--display-weight) var(--f,24cqi)/.8 var(--font-display);letter-spacing:-.055em;font-stretch:var(--display-stretch)}
+.c-name .who{position:absolute;z-index:-1;left:50%;bottom:0;height:83%;aspect-ratio:1220/1500;translate:calc(-50% + var(--mx)*18px) calc(8px + var(--my)*8px);filter:drop-shadow(0 30px 50px rgb(60 10 0/.5))}
+.c-name .who img{width:100%;height:100%;display:block;-webkit-mask:linear-gradient(90deg,#000 80%,#0000 99%);mask:linear-gradient(90deg,#000 80%,#0000 99%)}
+.c-name::after{content:"";position:absolute;inset:62% 0 0;z-index:-1;background:linear-gradient(#0000,rgb(54 12 4/.86))}
+.c-name .foot{grid-row:3;display:grid;grid-template-columns:minmax(0,19rem) auto;justify-content:space-between;align-items:end;gap:20px}.c-name .foot p{margin:0;font-size:var(--text-3);line-height:1.38;text-wrap:balance}
+.c-name ul{display:flex;gap:8px;margin:0;padding:8px;list-style:none;border-radius:30px;corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-name li a{display:grid;align-content:center;justify-items:center;min-width:92px;min-height:76px;padding:0 14px;border-radius:23px;corner-shape:var(--corner);font-weight:600;line-height:1.3;transition:scale .35s var(--spring),background-color .15s}.c-name li b{font:var(--display-weight) 1.7rem/1 var(--font-display);letter-spacing:-.03em}.c-name li a:active{scale:.95}.c-name li:first-child a{background:linear-gradient(#fff,#ffeedd);color:#5b1a06}
+@media (hover:hover){.c-name li:not(:first-child) a:hover{background:rgb(255 255 255/.18)}}
+.c-name a:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:20px}
+@container (max-width:44rem){.c-name h1{top:92px}.c-name .who{height:auto;width:128cqi;bottom:19%}.c-name .foot{grid-template-columns:minmax(0,1fr)}.c-name li{flex:1}.c-name li a{min-width:0;padding:0 6px}.c-name nav a:not(:last-child){display:none}.c-name::after{inset:52% 0 0;background:linear-gradient(#0000,rgb(54 12 4/.94) 60%)}}
+</style>
+<section class="c-name" aria-label="Vincent, a show">
+  <header><b>South Wing</b><nav><a href="#/rooms">Rooms</a><a href="#/hours">Hours</a><a href="#/tickets">Tickets</a></nav></header>
+  <h1>Vincent</h1><div class="who"><img src="pictures/vincent.webp" alt="Van Gogh's self-portrait of 1887: red beard, green eyes, a coat made of small strokes" width="1220" height="1500"></div>
+  <div class="foot"><p>He had no money for a model, so he sat for himself. Paris, 1887, oil on board.</p><ul aria-label="Evenings with places left"><li><a href="#/thu"><b>14</b>Thu 19:00</a></li><li><a href="#/fri"><b>15</b>Fri 19:00</a></li><li><a href="#/sun"><b>17</b>Sun 11:00</a></li></ul></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-name')) {
+  const h = s.querySelector('h1'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  /* As wide as the wall, whatever the typeface, measured once */
+  const fit = () => { h.style.setProperty('--f', '100px'); const w = h.getBoundingClientRect().width; if (w) h.style.setProperty('--f', `${Math.min(100 * s.clientWidth * .95 / w, s.clientHeight * .5)}px`); };
+  document.fonts.ready.then(fit); new ResizeObserver(fit).observe(s); new MutationObserver(fit).observe(document.head, { subtree: true, childList: true, characterData: true });
+  let tx = 0, ty = 0, x = 0, y = 0, raf = 0, last; const step = (now) => { const k = 1 - Math.exp(-Math.min(.2, (now - last) / 1000) * 7); last = now; x += (tx - x) * k; y += (ty - y) * k; s.style.setProperty('--mx', x.toFixed(3)); s.style.setProperty('--my', y.toFixed(3)); raf = Math.abs(tx - x) + Math.abs(ty - y) > .003 ? requestAnimationFrame(step) : 0; }, go = (a, b) => { if (calm.matches) return; tx = a; ty = b; if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  s.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const r = s.getBoundingClientRect(); go((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); }); s.addEventListener('pointerleave', () => go(0, 0));
+  addEventListener('scroll', () => { if (matchMedia('(hover:none)').matches) go(0, Math.max(-1, Math.min(3, -s.getBoundingClientRect().top / innerHeight * 4))); }, { passive: true, capture: true });
+}
+</script>

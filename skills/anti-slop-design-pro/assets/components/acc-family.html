@@ -1,0 +1,44 @@
+<!--
+id: acc-family
+title: Who may do what at home, said back as one plain sentence
+use: a few people who share one thing: a house, an account, a car, a till
+not: a company with roles and hundreds of people
+motion: the chosen disc grows on a spring and the words of the sentence change where they stand; a switch slides in under half a second
+keys: arrows move between the people, Tab to the switches, Space turns one; the sentence is read out once after each change
+-->
+<style>
+.c-acc-family{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);--f:oklch(from var(--accent) .915 .115 108);--k:oklch(from var(--accent) .27 .06 120);background:radial-gradient(80% 60% at 50% 0,oklch(from var(--f) .98 .07 h),#0000),var(--f);color:var(--k)}
+.c-acc-family .rm{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 50%;pointer-events:none}
+.c-acc-family::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,oklch(from var(--f) .985 .03 h/.72) 18%,oklch(from var(--f) .985 .03 h/.5) 36%,oklch(from var(--f) .985 .03 h/0) 58%)}
+.c-acc-family .in{display:grid;align-content:space-between;min-height:66.6cqi;box-sizing:border-box;justify-items:center;padding:clamp(24px,3.6cqi,42px) clamp(16px,3.6cqi,42px) clamp(18px,3.6cqi,42px)}
+.c-acc-family .who{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2.4cqi,28px);height:9.5rem;margin:0;padding:0;border:0;min-width:0}
+.c-acc-family .who label{position:relative;display:grid;place-items:center;width:clamp(68px,13cqi,8rem);aspect-ratio:1;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;font-weight:600;font-size:clamp(1rem,2cqi,1.1875rem);background:linear-gradient(168deg,oklch(from var(--f) .985 .05 h),oklch(from var(--f) .9 .1 h));box-shadow:inset 0 2px 1px rgb(255 255 255/.9),inset 0 -3px 6px oklch(from var(--k) l c h/.09),0 2px 3px oklch(from var(--k) l c h/.16),0 20px 30px -14px oklch(from var(--k) l c h/.46);scale:.86;transition:scale .5s var(--spring),color .2s,background .2s}
+.c-acc-family .who label:has(:checked){scale:1.14;color:var(--f);background:linear-gradient(168deg,oklch(from var(--k) .42 .08 h),var(--k));box-shadow:inset 0 1.5px 1px rgb(255 255 255/.34),0 24px 34px -16px var(--k)}
+.c-acc-family .who label:has(:focus-visible){outline:3px solid var(--k);outline-offset:5px}.c-acc-family .who input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.c-acc-family h2{margin:clamp(18px,2.8cqi,30px) 0 0;min-height:3.1em;max-width:20ch;display:grid;align-content:center;text-align:center;font:var(--display-weight) clamp(2.1rem,7cqi,6rem)/1 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);letter-spacing:-.05em;text-wrap:balance}.c-acc-family h2 em{font-style:normal;color:oklch(from var(--k) .5 .13 130)}
+.c-acc-family .not{margin:0;min-height:3em;font-weight:600;font-size:clamp(1.0625rem,1.8cqi,1.5rem);line-height:1.5;text-align:center;text-wrap:balance;max-width:52ch}
+.c-acc-family .ab{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:clamp(16px,2.6cqi,28px)}
+.c-acc-family .s{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:10px 14px 10px 24px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.125rem;line-height:1.25;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:oklch(from var(--f) .97 .04 h/.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1.5px 4px oklch(from var(--k) l c h/.24),0 1px 0 rgb(255 255 255/.6);transition:background .3s,box-shadow .3s}
+.c-acc-family .s[aria-checked=true]{background:linear-gradient(168deg,oklch(from var(--f) .99 .035 h),oklch(from var(--f) .95 .07 h));box-shadow:inset 0 1.5px 1px #fff,inset 0 -2px 4px oklch(from var(--k) l c h/.06),0 1px 2px oklch(from var(--k) l c h/.18),0 14px 24px -14px oklch(from var(--k) l c h/.5)}
+.c-acc-family .s:focus-visible{outline:3px solid var(--k);outline-offset:3px}.c-acc-family .s:active i::after{scale:1.16 1}
+.c-acc-family .s i{flex:none;position:relative;width:62px;height:38px;border-radius:99px;background:oklch(from var(--k) l c h/.2);box-shadow:inset 0 2px 4px oklch(from var(--k) l c h/.3);transition:background .25s}.c-acc-family .s i::after{content:"";position:absolute;left:4px;top:4px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 6px oklch(from var(--k) l c h/.5);transition:translate .42s var(--spring),scale .2s}.c-acc-family [aria-checked=true] i{background:oklch(from var(--k) .56 .17 138)}.c-acc-family [aria-checked=true] i::after{translate:24px}
+@container (max-width:46rem){.c-acc-family .ab{grid-template-columns:1fr 1fr}}
+@container (max-width:34rem){.c-acc-family .ab{grid-template-columns:1fr;gap:8px}.c-acc-family .s{min-height:58px}.c-acc-family .who{height:7.5rem;gap:4px}.c-acc-family .who label{width:20cqi;max-width:90px}.c-acc-family .who label:has(:checked){scale:1.06}}
+@media (forced-colors:active){.c-acc-family .s{border:2px solid ButtonText}.c-acc-family [aria-checked=true] i{background:Highlight;forced-color-adjust:none}.c-acc-family .who label:has(:checked){outline:4px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-acc-family :is(.who label,.s,.s i),.c-acc-family .s i::after{transition:none!important}}
+@container (min-width:46rem){.c-acc-family .in{justify-items:start}.c-acc-family .who{height:8.4rem;margin-left:8px}.c-acc-family h2{text-align:left;max-width:12.5ch;margin-top:0;font-size:clamp(2.1rem,6.5cqi,6rem);min-height:4em}.c-acc-family .not{text-align:left;max-width:36ch;min-height:0}}
+@container (max-width:46rem){.c-acc-family::before{background:linear-gradient(oklch(from var(--f) .985 .03 h/.66) 50%,oklch(from var(--f) .985 .03 h/.2))}}
+</style>
+<section class="c-acc-family" aria-label="Who may do what at home, sample people"><img class="rm" src="pictures/room-2.webp" alt=""><div class="in"><fieldset class="who" aria-label="Who"></fieldset><h2 aria-live="polite"></h2><p class="not"></p><div class="ab" role="group" aria-label="May do"></div></div></section>
+<script type="module" async>
+// The words must run on after "Ida can" and after "She has to ask before …".
+const CAN = [['Front door', 'open the front door', 'opening the front door'], ['Heating', 'turn up the heating', 'turning up the heating'], ['Buy things, to €10', 'buy things up to €10', 'buying anything'], ['Any film', 'watch any film', 'watching a grown-up film'], ['Let guests in', 'let guests in', 'letting guests in'], ['See who is home', 'see who is home', 'looking who is home']];
+const WHO = [['Ida', 'She has', [1, 0, 0, 0, 0, 1]], ['Otto', 'He has', [1, 1, 1, 0, 0, 1]], ['Vera', 'She has', [1, 1, 1, 1, 1, 1]], ['Sitter', 'They have', [1, 1, 0, 0, 0, 0]]], list = (a, w = 'and') => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} ${w} ${a.at(-1)}`; let own = 0;
+for (const s of document.querySelectorAll('.c-acc-family')) {
+  const h = s.querySelector('h2'), not = s.querySelector('.not'), may = WHO.map((w) => [...w[2]]); let at = 0; own++;
+  s.querySelector('.who').innerHTML = WHO.map(([n], i) => `<label><input type="radio" name="acc-family-who-${own}"${i ? '' : ' checked'}><span>${n}</span></label>`).join(''); s.querySelector('.ab').innerHTML = CAN.map(([n]) => `<button class="s" type="button" role="switch"><span>${n}</span><i></i></button>`).join(''); const sw = [...s.querySelectorAll('.s')];
+  const tell = () => { const [n, has] = WHO[at], name = n === 'Sitter' ? 'The sitter' : n, m = may[at], y = CAN.filter((_, i) => m[i]).map((c) => c[1]), no = CAN.filter((_, i) => !m[i]).map((c) => c[2]); sw.forEach((b, i) => { b.ariaChecked = String(!!m[i]); });
+    h.innerHTML = `<span>${!no.length ? `${name} can do <em>everything</em> you can` : !y.length ? `${name} can <em>come in when you open</em>` : y.length > 3 ? `${name} can do all but <em>${no.length > 1 ? 'two things' : 'one thing'}</em>` : `${name} can <em>${list(y)}</em>`}</span>`; not.textContent = no.length ? `${has} to ask before ${list(no, 'or')}.` : 'Nothing has to be asked first. You can change that here at any time.'; };
+  s.querySelectorAll('.who input').forEach((r, i) => { r.onchange = () => { at = i; tell(); }; }); sw.forEach((b, i) => { b.onclick = () => { may[at][i] = may[at][i] ? 0 : 1; tell(); }; }); tell();
+}
+</script>

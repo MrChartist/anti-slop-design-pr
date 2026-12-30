@@ -1,0 +1,80 @@
+<!--
+id: dat-small
+title: Small charts in rows, on one scale
+use: the same thing measured in five to twelve places, days or people, when somebody looks for the odd one out
+not: two or three series; put them in one chart. Never a scale of its own for each row
+motion: the hour you point at runs through every row with no delay; rows outside the hours you asked for fade in 200ms
+keys: every row is a slider: left and right go through the hours, up and down to the row above or below at the same hour
+-->
+<style>
+.c-dat-small{--a:var(--accent);--b:oklch(from var(--accent) .66 .15 calc(h + 172));--c:color-mix(in oklab,var(--ink) 90%,var(--surface));--t:oklch(from var(--accent) calc(.36 + .61*clamp(0,(.65 - l)*999,1)) calc(.07 - .05*clamp(0,(.65 - l)*999,1)) h);margin:0;container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-dat-small :is(h2,h3,h4,p,figure,ul,ol,dl,dd){margin:0;padding:0}.c-dat-small :is(ul,ol){list-style:none}.c-dat-small [hidden]{display:none!important}.c-dat-small .off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-dat-small button{touch-action:manipulation}
+.c-dat-small .card{--rh:clamp(52px,6cqi,104px);--nm:clamp(6.6rem,11.6cqi,12rem);--no:clamp(6rem,11cqi,11rem);--text-1:clamp(.9375rem,1.5cqi,1.4rem);position:relative;font-size:clamp(1rem,1.7cqi,1.6rem);padding:clamp(20px,3.2cqi,56px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-dat-small .top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px}.c-dat-small .top>.as{grid-area:1/2}.c-dat-small .top>:is(h2,h3){grid-column:1/-1}
+.c-dat-small .q{color:var(--muted);font-weight:500;text-wrap:balance}
+.c-dat-small h3{font:var(--display-weight) clamp(2rem,5.9cqi,5.9rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;min-height:1.04em;margin-top:.14em}
+.c-dat-small .as{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 18px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;line-height:1.15;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-dat-small .as:active{scale:.965;box-shadow:var(--soft-down)}.c-dat-small .as:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-dat-small .as:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-dat-small .as{font-size:var(--text-1);padding:0 16px 0 13px;flex:none}.c-dat-small .as svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-dat-small .tbl{overflow:auto;overscroll-behavior:contain;border-radius:12px}.c-dat-small .tbl:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.c-dat-small .tbl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:var(--text-1);font-weight:500}.c-dat-small .tbl caption{text-align:left;color:var(--muted);padding:12px 0 8px}
+.c-dat-small .tbl :is(th,td){padding:0 10px;height:38px;text-align:right;white-space:nowrap;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,#0000)}.c-dat-small .tbl :is(th,td):first-child{text-align:left;padding-left:2px}.c-dat-small .tbl thead th{position:sticky;top:0;background:var(--surface);font-weight:600;color:var(--muted)}.c-dat-small .tbl tbody th{font-weight:600}
+.c-dat-small .when{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:max-content;max-width:100%;padding:4px;border:0;margin:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);--i:0}
+.c-dat-small .when::before{content:"";position:absolute;inset-block:4px;left:4px;width:calc((100% - 8px)/var(--n,3));border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);translate:calc(var(--i)*100%);transition:translate .42s var(--spring)}
+.c-dat-small .when label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 16px;font-weight:600;font-size:var(--text-1);letter-spacing:-.01em;text-align:center;line-height:1.15;cursor:pointer;color:var(--muted);transition:color .2s;-webkit-tap-highlight-color:transparent}.c-dat-small .when label:has(:checked){color:var(--ink)}
+.c-dat-small .when input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-dat-small .when label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:1px;border-radius:min(var(--radius-control),99px)}
+.c-dat-small .when:has(label:nth-of-type(2) :checked){--i:1}.c-dat-small .when:has(label:nth-of-type(3) :checked){--i:2}.c-dat-small .when:has(label:nth-of-type(4) :checked){--i:3}.c-dat-small .when:has(label:nth-of-type(5) :checked){--i:4}
+.c-dat-small .when{margin:18px 0 6px}
+.c-dat-small .rows{position:relative;margin-top:clamp(56px,6cqi,100px)}
+.c-dat-small .row{position:relative;display:grid;grid-template-columns:var(--nm) minmax(0,1fr) var(--no);align-items:end;grid-template-rows:var(--rh)}.c-dat-small .row:not(.best,.at) small{display:none}.c-dat-small .best>span{color:var(--ink)}
+.c-dat-small .row small{font-size:.9em}.c-dat-small .row>span{padding-bottom:.2em;font-weight:600;font-size:1.05em;transition:color .15s}.c-dat-small .row>span:last-of-type{text-align:right;font-weight:500;color:var(--muted)}.c-dat-small .row b{font-size:1.2em;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.c-dat-small .plot{position:relative;height:calc(var(--rh)*1.42);align-self:end}
+.c-dat-small .plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
+.c-dat-small .hill{fill:color-mix(in oklab,var(--accent) 26%,var(--t));opacity:.92}.c-dat-small .edge{stroke:color-mix(in oklab,var(--accent) 62%,var(--t));stroke-width:1.8;vector-effect:non-scaling-stroke}
+.c-dat-small .best .hill{fill:color-mix(in oklab,var(--accent) 74%,var(--t));opacity:1}.c-dat-small .best .edge{stroke:var(--accent);stroke-width:2.6}
+.c-dat-small input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;cursor:crosshair;appearance:none;touch-action:pan-y}.c-dat-small .plot:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.c-dat-small .plot>i{position:absolute;left:var(--x);bottom:var(--y);width:clamp(12px,1.5cqi,24px);height:clamp(12px,1.5cqi,24px);translate:-50% 50%;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2.5px var(--surface);pointer-events:none;opacity:0}
+.c-dat-small .best .plot>i,.c-dat-small .at .plot>i{opacity:1}
+.c-dat-small .rod{position:absolute;top:-22px;bottom:0;left:var(--nm);right:var(--no);pointer-events:none}.c-dat-small .rod i{position:absolute;inset-block:0;left:var(--x);border-left:1.5px solid color-mix(in srgb,var(--ink) 55%,#0000)}
+.c-dat-small .rod span{position:absolute;left:var(--x);top:-8px;translate:-50% -50%;padding:.25em .7em;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);font-size:var(--text-1);font-weight:600;font-variant-numeric:tabular-nums}
+.c-dat-small .shade{position:absolute;inset-block:0;left:var(--nm);right:var(--no);pointer-events:none}.c-dat-small .shade i{position:absolute;inset-block:-14px 0;background:color-mix(in oklab,var(--surface) 72%,#0000);transition:width .3s var(--ease-out)}.c-dat-small .shade i:first-child{left:-2px;width:var(--l)}.c-dat-small .shade i:last-child{right:-2px;width:var(--r)}
+.c-dat-small .hrs{display:flex;justify-content:space-between;margin:.5em var(--no) 0 var(--nm);font-size:var(--text-1);font-weight:500;color:var(--muted)}
+.c-dat-small .note{margin-top:.5em;font-size:var(--text-1);font-weight:500;color:var(--muted)}
+@container (max-width:36rem){.c-dat-small .card{--nm:2.9rem;--no:2.5rem}.c-dat-small :is(.long,.row small){display:none}.c-dat-small .when{width:100%}.c-dat-small .when label{padding:0 6px}}
+@media (forced-colors:active){.c-dat-small .hill,.c-dat-small .edge,.c-dat-small .plot>i{forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-dat-small *{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-dat-small{overflow-wrap:break-word}.c-dat-small :where(*){min-width:0}.c-dat-small :is(button,a,td,th,label,li){overflow-wrap:anywhere}
+@container (min-width:46rem){.c-dat-small .when{position:absolute;z-index:1;top:clamp(20px,3.2cqi,56px);right:calc(clamp(20px,3.2cqi,56px) + 8.4em);margin:0;max-width:46cqi}.c-dat-small .q{max-width:36cqi}.c-dat-small .card:has(.fig[hidden]) .when{display:none}}
+</style>
+<figure class="c-dat-small"><div class="card">
+  <div class="top"><p class="q">When is the pool quietest?</p><button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg><span>Table</span></button><h3 role="status"></h3></div>
+  <div class="fig"><fieldset class="when"><legend class="off">When you could go</legend><label>Any time<input type="radio" name="dat-small-when" value="7,21" checked></label><label>Before nine<input type="radio" name="dat-small-when" value="7,8"></label><label>After five<input type="radio" name="dat-small-when" value="17,21"></label></fieldset>
+    <div class="rows"><div class="shade" aria-hidden="true"><i></i><i></i></div><div class="rod" aria-hidden="true"><i></i><span></span></div></div><div class="hrs" aria-hidden="true"><span>7:00</span><span>14:00</span><span>21:00</span></div><p class="off">People in the water, hour by hour. All seven rows go from 0 to 120.</p></div>
+  <div class="tbl" tabindex="0" role="region" aria-label="People in the water, as a table" hidden></div>
+</div></figure>
+<script type="module" async>
+const table = (cap, head, rows) => `<table><caption>${cap}</caption><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+const flip = (s, get) => { const b = s.querySelector('.as'), f = s.querySelector('.fig'), t = s.querySelector('.tbl'), draw = () => { if (!t.hidden) t.innerHTML = get(); }; b.onclick = () => { const on = t.hidden; if (on) t.style.height = `${Math.max(f.offsetHeight, 320)}px`; t.hidden = !on; f.hidden = on; b.lastChild.textContent = on ? 'Chart' : 'Table'; draw(); }; return draw; };
+const curve = (p) => { const m = p.map((_, i) => { if (!i || i === p.length - 1) return 0; const a = (p[i][1] - p[i - 1][1]) / (p[i][0] - p[i - 1][0]), b = (p[i + 1][1] - p[i][1]) / (p[i + 1][0] - p[i][0]); return a * b > 0 ? 2 * a * b / (a + b) : 0; }), f = (n) => n.toFixed(2); return p.map(([x, y], i) => { if (!i) return `${f(x)} ${f(y)}`; const [a, b] = p[i - 1], d = (x - a) / 3; return `C${f(a + d)} ${f(b + m[i - 1] * d)} ${f(x - d)} ${f(y - m[i] * d)} ${f(x)} ${f(y)}`; }).join(''); };
+// Sample week: people counted in the water at each full hour, from seven in the morning to nine in the evening.
+const WEEK = [['Monday', [52, 61, 34, 22, 26, 31, 24, 18, 27, 58, 84, 96, 88, 61, 30]], ['Tuesday', [44, 55, 28, 19, 17, 21, 14, 9, 22, 49, 71, 82, 79, 52, 26]], ['Wednesday', [49, 58, 41, 38, 45, 52, 47, 66, 88, 97, 92, 85, 77, 50, 24]], ['Thursday', [41, 50, 29, 21, 24, 28, 19, 16, 25, 55, 79, 91, 86, 58, 29]], ['Friday', [36, 44, 26, 20, 23, 27, 22, 25, 39, 60, 68, 59, 43, 27, 12]], ['Saturday', [15, 28, 57, 83, 101, 108, 96, 99, 112, 104, 81, 56, 38, 23, 13]], ['Sunday', [11, 24, 62, 95, 113, 116, 98, 91, 106, 97, 70, 44, 29, 18, 10]]], TOP = 120, H = 7, N = 14;
+document.querySelectorAll('.c-dat-small').forEach((s, nth) => {
+  const $ = (q) => s.querySelector(q), rows = $('.rows'), x = (i) => i / N * 100, y = (v) => 100 - v / TOP * 100; let from = 7, to = 21, best;
+  s.querySelectorAll('.when input').forEach((i) => { i.name += nth; });
+  rows.insertAdjacentHTML('afterbegin', WEEK.map(([d, v]) => { const c = curve(v.map((n, i) => [x(i), y(n)])); return `<div class="row"><span>${d.slice(0, 3)}<span class="long">${d.slice(3)}</span></span><div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="hill" d="M0 100L${c}L100 100Z"/><path class="edge" d="M${c}"/></svg><i></i><input type="range" min="0" max="${N}" value="7" aria-label="${d}, hour by hour"></div><span><b></b><small></small></span></div>`; }).join(''));
+  const list = [...s.querySelectorAll('.row')], say = (d, i) => `${WEEK[d][0]} at ${i + H}:00: ${WEEK[d][1][i]} people`;
+  const at = (i, d) => { $('.rod').style.setProperty('--x', `${x(i)}%`); $('.rod span').textContent = `${i + H}:00`; list.forEach((r, k) => { const v = WEEK[k][1][i], p = r.querySelector('.plot'), n = r.querySelector('input'); p.style.setProperty('--x', `${x(k === best.d && d === undefined ? best.i : i)}%`); p.style.setProperty('--y', `${v / TOP * 100}%`); r.querySelector('b').textContent = v; r.querySelector('small').textContent = ' people'; n.value = i; n.setAttribute('aria-valuetext', say(k, i)); r.classList.toggle('at', k === d); }); };
+  const answer = () => {
+    best = { v: 999 }; WEEK.forEach(([, v], d) => v.forEach((n, i) => { if (i + H >= from && i + H <= to && n < best.v) best = { v: n, d, i }; }));
+    $('h3').textContent = `${WEEK[best.d][0]} at ${best.i + H}:00, with ${best.v === 9 ? 'nine' : best.v} people.`; list.forEach((r, k) => r.classList.toggle('best', k === best.d));
+    $('.shade').style.setProperty('--l', `${x(from - H)}%`); $('.shade').style.setProperty('--r', `${x(21 - to)}%`); at(best.i);
+  };
+  s.addEventListener('change', (e) => { if (e.target.type !== 'radio') return; [from, to] = e.target.value.split(',').map(Number); answer(); });
+  list.forEach((r, d) => { const n = r.querySelector('input'); n.addEventListener('input', () => at(+n.value, d)); n.addEventListener('focus', () => n.matches(':focus-visible') && at(+n.value, d)); n.addEventListener('blur', () => at(best.i));
+    n.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const b = n.getBoundingClientRect(); at(Math.max(0, Math.min(N, Math.round((e.clientX - b.left) / b.width * N))), d); }); n.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && at(best.i));
+    n.addEventListener('keydown', (e) => { const t = list[d + { ArrowDown: 1, ArrowUp: -1 }[e.key]]; if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); const i = +n.value; if (t) { t.querySelector('input').focus(); at(i, list.indexOf(t)); } } }); });
+  answer(); flip(s, () => table('People in the water at each full hour.', ['Hour', ...WEEK.map(([d]) => d)], Array.from({ length: N + 1 }, (_, i) => [`${i + H}:00`, ...WEEK.map(([, v]) => v[i])])));
+});
+</script>

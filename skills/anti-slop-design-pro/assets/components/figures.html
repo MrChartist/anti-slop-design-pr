@@ -1,0 +1,108 @@
+<!--
+id: figures
+title: Numbers beside what they are measured against
+use: the few numbers somebody opens a page to check, each with its limit, its past or its whole
+not: numbers that change no decision; write them in a sentence or leave them out
+motion: seats that are not in the group you point at dim in 120ms; the reading on the curve follows the pointer with no delay
+keys: Tab reaches each group and lights its seats, Space keeps it lit; arrows, Home and End read the curve day by day; Escape puts it back to today
+-->
+<style>
+.c-fig{--m:#fff;--g:oklch(from var(--accent) .8 .13 76);--s:oklch(from var(--accent) .66 .15 40);--ink:#fff;--muted:rgb(255 255 255/.9);--surface:oklch(from var(--accent) .22 .004 40);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;font-family:var(--font-body);color:#fff}
+.c-fig>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 100%;filter:brightness(1.1) blur(5px)}
+.c-fig::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(0 0 0/.72) 40%,rgb(0 0 0/.2))}
+.c-fig .all{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(10px,1.2cqi,18px);padding:clamp(12px,2cqi,30px)}
+.c-fig h3,.c-fig p,.c-fig figure{margin:0}
+.c-fig figure{padding:clamp(20px,2.6cqi,40px);border-radius:calc(var(--r-l)*.8);corner-shape:var(--corner);background:linear-gradient(160deg,rgb(255 255 255/.2),rgb(255 255 255/.07) 60%,rgb(255 255 255/.12));-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 1.5px 1px rgb(255 255 255/.4),inset 0 0 0 .5px rgb(255 255 255/.26),0 30px 50px -26px #000}
+.c-fig .big{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-inline:clamp(8px,1.6cqi,26px);padding-block:clamp(14px,1.7cqi,30px)}
+.c-fig h3{margin:0;font:var(--display-weight) 1.5rem/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;line-height:1.15}
+.c-fig .big h3{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.36em;font-size:var(--text-4);line-height:1.05}
+.c-fig .big h3 b{display:inline-block;font-size:clamp(5.4rem,14cqi,14rem);font-weight:inherit;line-height:.9;letter-spacing:-.04em;font-variant-numeric:lining-nums}
+.c-fig p{color:var(--muted);max-width:44ch;margin-top:8px;font-size:1.0625rem;font-weight:500;text-wrap:balance}
+.c-fig .stage{width:44%;margin:20px auto -7%;padding:9px 0 12px;text-align:center;font-size:1rem;font-weight:600;background:linear-gradient(#fff,rgb(255 255 255/.86));color:oklch(from var(--accent) .2 .02 70);border-radius:10px 10px 44% 44%/10px 10px 70% 70%;box-shadow:0 0 60px oklch(from var(--accent) .85 .12 76/.7)}
+.c-fig .seats{display:block;width:100%;height:auto;overflow:visible}
+.c-fig circle{fill:none;stroke:color-mix(in srgb,var(--ink) 55%,transparent);stroke-width:1.4;transition:opacity 120ms}
+.c-fig :is(.m,.g,.s){stroke:none}.c-fig circle.m{fill:var(--m)}.c-fig circle.g{fill:var(--g)}.c-fig circle.s{fill:var(--s)}
+.c-fig .who{display:flex;gap:4px;margin-top:26px}
+.c-fig .who button{all:unset;box-sizing:border-box;flex:var(--n) 1 0;min-width:0;min-height:70px;line-height:1.3;overflow-wrap:anywhere;cursor:pointer;display:flex;flex-direction:column;font-weight:500;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.c-fig .who button::before{content:"";height:30px;margin-bottom:9px;border-radius:9px;corner-shape:var(--corner);background:linear-gradient(rgb(255 255 255/.22),#0000 60%),var(--w);box-shadow:inset 0 1px 1px rgb(255 255 255/.35),inset 0 -2px 3px rgb(0 0 0/.16),0 1px 2px rgb(0 0 0/.2)}
+.c-fig .who button b{font-weight:600;font-variant-numeric:tabular-nums}
+.c-fig .who button[aria-pressed=true]::before{outline:2.5px solid var(--ink);outline-offset:2px}
+.c-fig .who button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+.c-fig .plot{position:relative;margin:22px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);height:clamp(10.5rem,14.6cqi,17rem);border-bottom:1px solid color-mix(in srgb,var(--ink) 24%,transparent)}
+.c-fig .plot svg{width:100%;height:100%;overflow:visible;fill:none;grid-area:1/1}
+.c-fig .plot path{stroke-width:3.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.c-fig .now{stroke:var(--m)}.c-fig .then{stroke:color-mix(in srgb,var(--ink) 55%,transparent);stroke-dasharray:1 7;stroke-width:3!important}.c-fig .full{stroke:color-mix(in srgb,var(--ink) 24%,transparent);stroke-width:1!important}
+.c-fig .area{fill:color-mix(in srgb,var(--m) 14%,transparent);stroke:none}
+.c-fig .plot small{position:absolute;top:6px;left:0;font-size:1rem;font-weight:500;color:var(--muted)}
+.c-fig .ends{position:relative;grid-area:1/2;width:7.5rem;font-size:1rem;font-weight:500;line-height:1.2}
+.c-fig .ends span{position:absolute;left:16px;bottom:var(--y);translate:0 50%}
+.c-fig .ends b{font-weight:600;font-variant-numeric:tabular-nums}
+.c-fig .day{grid-area:1/1;position:relative;pointer-events:none}
+.c-fig .day::before{content:"";position:absolute;inset-block:0;left:var(--x);border-left:1px solid color-mix(in srgb,var(--ink) 60%,transparent)}
+.c-fig .day i{position:absolute;left:var(--x);bottom:var(--y);width:16px;height:16px;translate:-50% 50%;border-radius:50%;background:radial-gradient(circle at 36% 28%,rgb(255 255 255/.7),#0000 55%),var(--m);box-shadow:0 0 0 3px var(--surface),0 4px 8px 1px rgb(0 0 0/.35)}
+.c-fig .day i+i{width:12px;height:12px;background:var(--surface);box-shadow:inset 0 0 0 3px color-mix(in oklab,var(--ink) 60%,var(--surface)),0 0 0 2px var(--surface)}
+.c-fig .plot input{grid-area:1/1;width:100%;height:100%;margin:0;opacity:0;appearance:none;cursor:crosshair;touch-action:pan-y}
+.c-fig .plot:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:6px;border-radius:8px}
+.c-fig .span{display:flex;justify-content:space-between;margin-right:7.5rem;font-size:1rem;font-weight:500;color:var(--muted)}
+.c-fig .bar{position:relative;height:40px;margin:22px 0 0;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.4);box-shadow:inset 0 1px 3px #000,0 1px 0 rgb(255 255 255/.2)}
+.c-fig .bar::before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc(var(--at) - 8px);border-radius:min(var(--radius-control),99px);background:linear-gradient(rgb(255 255 255/.22),#0000 60%),var(--m);box-shadow:inset 0 1px 1px rgb(255 255 255/.35),0 1px 3px rgb(0 0 0/.3)}
+.c-fig .bar::after{content:"";position:absolute;inset-block:-7px;left:var(--need);width:4px;margin-left:-2px;border-radius:9px;background:var(--g);box-shadow:0 0 0 2px oklch(from var(--accent) .22 .004 40)}
+.c-fig .marks{display:flex;justify-content:space-between;gap:14px;margin-top:14px;font-size:1rem;font-weight:600;line-height:1.3}
+.c-fig .marks span:first-child{text-align:right;padding-right:0}.c-fig .marks span+span{text-align:right;white-space:nowrap;font-weight:500;color:var(--muted)}
+@container (max-width:30rem){.c-fig .who button{font-size:var(--text-1);white-space:nowrap}.c-fig .ends{width:7.2rem;font-size:.9375rem}.c-fig .ends span{white-space:nowrap;left:12px}.c-fig .span{margin-right:7.2rem}}
+@container (min-width:52rem){.c-fig .all{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.c-fig .big{grid-row:span 2}}
+@media (forced-colors:active){.c-fig :is(circle,.who button::before,.bar::before,.day i){forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-fig circle{transition:none}}
+</style>
+<section class="c-fig" aria-label="Tonight’s house"><img src="pictures/seats.webp" alt=""><div class="all">
+  <figure class="big">
+    <h3><b>28</b> seats left tonight</h3>
+    <p>312 of 340 are sold. When 10 are left, open the balcony.</p>
+    <div class="stage" aria-hidden="true">Stage</div>
+    <svg class="seats" viewBox="0 0 580 262" role="img" aria-label="Seating plan. The 28 empty seats are at the ends of the rows."></svg>
+    <div class="who" role="group" aria-label="Who bought them. Choose one to see where they sit."></div>
+  </figure>
+  <figure>
+    <h3>41 ahead of the last play</h3>
+    <p data-read></p>
+    <div class="plot">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <small aria-hidden="true">340, every seat</small>
+      <div class="day" aria-hidden="true"><i></i><i></i></div>
+      <div class="ends" aria-hidden="true"></div>
+      <input type="range" min="0" max="21" value="21" aria-label="Tickets sold, day by day">
+    </div>
+    <div class="span" aria-hidden="true"><span>3 weeks before</span><span>Tonight</span></div>
+  </figure>
+  <figure>
+    <h3>£780 more than tonight costs</h3>
+    <div class="bar" style="--at:91.500%;--need:77.200%" role="img" aria-label="£4,980 taken. Tonight costs £4,200. A full house would be £5,440."></div>
+    <div class="marks" style="--need:77.200%" aria-hidden="true"><span>Tonight costs £4,200</span><span>Full £5,440</span></div>
+    <p>£4,980 is in so far.</p>
+  </figure>
+</div></section>
+<script type="module" async>
+// Sample numbers that agree with each other: the three groups add up to 312, and both charts start at nothing.
+const groups = [['m', 'Members', 171], ['g', 'Public', 94], ['s', 'Schools', 47]], now = [18, 31, 40, 52, 66, 74, 81, 97, 112, 121, 130, 139, 158, 176, 188, 197, 209, 226, 249, 271, 296, 312], then = [30, 44, 51, 60, 71, 80, 86, 95, 104, 110, 118, 125, 137, 149, 158, 166, 174, 187, 205, 226, 251, 271], seats = 340;
+for (const root of document.querySelectorAll('.c-fig')) {
+  const $ = (q) => root.querySelector(q), y = (v) => v / seats * 100, all = [];
+  for (let r = 0; r < 10; r++) for (let i = 0, n = 25 + 2 * r, R = 262 + 19 * r; i < n; i++) { const a = (i - (n - 1) / 2) * 13.6 / R; all.push({ x: 290 + R * Math.sin(a), y: R * Math.cos(a) - 190, r, i, far: Math.abs(a) * 9 + Math.abs(r - 4) * .55 + ((r * 7 + i * 13) % 11) * .13 }); }
+  // The school came together, members booked the middle first, and what is left is at the edges.
+  for (const s of all) if (s.r > 7 && s.i > 8 && s.i < (s.r === 8 ? 33 : 32)) s.who = 's';
+  all.filter((s) => !s.who).sort((a, b) => a.far - b.far).forEach((s, k) => { s.who = k < 171 ? 'm' : k < 265 ? 'g' : ''; });
+  $('.seats').innerHTML = all.map((s) => `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${s.who ? 5.6 : 4.8}" class="${s.who}"/>`).join('');
+  $('.who').innerHTML = groups.map(([k, name, n]) => `<button type="button" aria-pressed="false" data-k="${k}" style="--n:${n};--w:var(--${k})"><span>${name}</span><b>${n}</b></button>`).join('');
+  let kept = '';
+  const light = (k) => root.querySelectorAll('circle').forEach((c) => { c.style.opacity = !k || c.classList.contains(k) ? '' : .18; });
+  const who = $('.who');
+  who.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; kept = kept === b.dataset.k ? '' : b.dataset.k; for (const x of who.children) x.ariaPressed = String(x.dataset.k === kept); light(kept); });
+  who.addEventListener('pointerover', (e) => { const b = e.target.closest('button'); if (b && e.pointerType === 'mouse') light(b.dataset.k); }); who.addEventListener('pointerleave', () => light(kept));
+  who.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) light(e.target.dataset.k); }); who.addEventListener('focusout', () => light(kept));
+  const d = (v) => v.map((n, i) => `${i ? 'L' : 'M'}${(i / 21 * 100).toFixed(2)} ${(100 - y(n)).toFixed(2)}`).join('');
+  $('.plot svg').innerHTML = `<path class="area" d="${d(now)}L100 100H0Z"/><path class="full" d="M0 0H100"/><path class="then" d="${d(then)}"/><path class="now" d="${d(now)}"/>`;
+  $('.ends').innerHTML = `<span style="--y:${y(312)}%"><b>312</b> tonight</span><span style="--y:${y(271)}%"><b>271</b> last play</span>`;
+  const slide = $('.plot input'), read = (i) => { const n = now[i] - then[i], left = 21 - i; $('[data-read]').textContent = `${left ? `${left} day${left > 1 ? 's' : ''} before` : 'Tonight'}: ${now[i]} sold, ${n ? `${Math.abs(n)} ${n > 0 ? 'ahead' : 'behind'}` : 'level'}`; slide.setAttribute('aria-valuetext', $('[data-read]').textContent); const [a, b] = $('.day').children; $('.day').style.setProperty('--x', `${i / 21 * 100}%`); a.style.setProperty('--y', `${y(now[i])}%`); b.style.setProperty('--y', `${y(then[i])}%`); };
+  slide.addEventListener('input', () => read(+slide.value)); slide.addEventListener('pointermove', (e) => { const b = slide.getBoundingClientRect(); read(Math.max(0, Math.min(21, Math.round((e.clientX - b.left) / b.width * 21)))); });
+  const back = () => { slide.value = 21; read(21); }; slide.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && back()); slide.addEventListener('keydown', (e) => { if (e.key === 'Escape') back(); }); read(21);
+}
+</script>

@@ -1,0 +1,73 @@
+<!--
+id: card-gift
+title: A gift card you load with a dial, sign, and slide into its sleeve
+use: giving money or time to someone, where the giving should feel like something
+not: topping up your own account
+motion: the dial turns with the hand and clicks at every five; the name appears on the card as it is typed; the card slides into the sleeve and the sleeve gives a little
+keys: arrows turn the dial by five, Page Up and Page Down by twenty; Enter in the name field puts it in the sleeve
+scene: a gold-edged card and a cream sleeve on green
+-->
+<style>
+.c-card-gift{--v:.3;--in:0;--gold:oklch(from var(--accent) .8 .11 86);--deep:oklch(from var(--accent) .25 .055 162);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:#fff;background:radial-gradient(70% 80% at 34% -10%,oklch(from var(--accent) .56 .11 160),#0000),oklch(from var(--accent) .36 .08 163)}
+.c-card-gift::before{content:"";display:block;height:36rem}
+.c-card-gift .pair{position:absolute;left:clamp(2rem,6cqi,4.4rem);top:50%;width:min(31rem,52cqi);height:28rem;translate:0 -50%}
+.c-card-gift .card{position:absolute;left:4%;width:92%;top:0;height:18.8rem;border-radius:20px;overflow:hidden;translate:0 calc(var(--in)*9.1rem);transition:translate .5s var(--spring),rotate .5s var(--spring);rotate:calc((1 - var(--in))*-2.5deg);background:radial-gradient(90% 120% at 84% -10%,oklch(from var(--accent) .66 .17 25),#0000 62%),linear-gradient(150deg,oklch(from var(--accent) .52 .19 18),oklch(from var(--accent) .33 .13 8));box-shadow:inset 0 0 0 1.5px var(--gold),inset 0 2px 1px 1px rgb(255 255 255/.4),0 2px 3px rgb(0 0 0/.4),0 26px 34px -16px rgb(0 0 0/.65)}
+.c-card-gift .card svg{position:absolute;right:-3.5rem;top:-3.4rem;width:21rem;fill:none;stroke:var(--gold);stroke-width:.55;opacity:.75;rotate:calc(var(--v)*150deg)}
+.c-card-gift .sum{position:absolute;left:1.6rem;top:1.15rem;font:var(--display-weight) clamp(4.2rem,9cqi,5.4rem)/.86 var(--font-display);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.c-card-gift .sum small{font-size:.5em;vertical-align:.62em;margin-right:.06em;letter-spacing:0}
+.c-card-gift .to{position:absolute;left:1.8rem;right:1.8rem;bottom:4.1rem;font:var(--display-weight) 1.9rem/1.1 var(--font-display);letter-spacing:var(--display-tracking);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-card-gift .sheen{position:absolute;inset:0;background:linear-gradient(112deg,#0000 calc(20% + var(--v)*40%),rgb(255 255 255/.24) calc(29% + var(--v)*40%),#0000 calc(38% + var(--v)*40%))}
+/* The sleeve: a back, then the card, then a front with a thumb cut. */
+.c-card-gift .rear{position:absolute;inset:14.9rem 0 0;border-radius:14px;background:oklch(from var(--accent) .72 .045 80);box-shadow:0 30px 40px -18px rgb(0 0 0/.6)}
+.c-card-gift .face{position:absolute;inset:15.6rem 0 0;border-radius:6px 6px 14px 14px;background:linear-gradient(90deg,rgb(0 0 0/.09),#0000 3% 97%,rgb(0 0 0/.1)),linear-gradient(#fff,oklch(from var(--accent) .945 .025 84) 16%,oklch(from var(--accent) .9 .035 80));-webkit-mask:radial-gradient(3.4rem 2.7rem at 50% 0,#0000 98%,#000);mask:radial-gradient(3.4rem 2.7rem at 50% 0,#0000 98%,#000);color:var(--deep);transition:translate .5s var(--spring)}
+.c-card-gift .drop{position:absolute;inset:0;filter:drop-shadow(0 -2px 3px rgb(0 0 0/.34));pointer-events:none}
+.c-card-gift .drop p{position:absolute;inset:auto 1.9rem 1.6rem;margin:0;font-weight:600;font-size:1.0625rem;line-height:1.4;color:var(--deep)}
+.c-card-gift .drop b{display:block;font:var(--display-weight) clamp(1.7rem,4.2cqi,2.5rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);margin-bottom:.4rem}
+.c-card-gift .set{position:absolute;right:clamp(1.6rem,6.4cqi,5rem);top:0;bottom:0;width:17rem;display:flex;flex-direction:column;justify-content:center;gap:1.3rem}
+.c-card-gift .dial{position:relative;align-self:center;width:15rem;height:15rem;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;border-radius:50%}
+.c-card-gift .dial:active{cursor:grabbing}
+.c-card-gift .dial>svg{position:absolute;inset:0;width:100%;height:100%}
+.c-card-gift .dial line{stroke:rgb(255 255 255/.34);stroke-width:2;stroke-linecap:round}.c-card-gift .dial .lit{stroke:var(--gold);stroke-width:2.6}
+.c-card-gift .knob{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 50% 12%,rgb(255 255 255/.75),#0000 46%),conic-gradient(from 10deg,oklch(from var(--gold) .9 c h),oklch(from var(--gold) .62 c h) 12%,oklch(from var(--gold) .93 .07 h) 27%,oklch(from var(--gold) .64 c h) 42%,oklch(from var(--gold) .9 c h) 56%,oklch(from var(--gold) .58 c h) 71%,oklch(from var(--gold) .92 .08 h) 86%,oklch(from var(--gold) .9 c h));box-shadow:inset 0 1px 1px #fff,inset 0 -3px 5px rgb(0 0 0/.3),0 2px 2px rgb(0 0 0/.4),0 20px 24px -8px rgb(0 0 0/.6)}
+.c-card-gift .knob::before{content:"";position:absolute;inset:9%;border-radius:50%;background:linear-gradient(oklch(from var(--gold) .72 c h),oklch(from var(--gold) .9 .09 h));box-shadow:inset 0 2px 3px rgb(0 0 0/.35),0 1px 0 rgb(255 255 255/.7)}
+.c-card-gift .knob i{position:absolute;inset:0;rotate:calc(-135deg + var(--v)*270deg)}
+.c-card-gift .knob i::after{content:"";position:absolute;left:50%;top:14%;width:7px;height:22%;translate:-50% 0;border-radius:4px;background:var(--deep);box-shadow:0 1px 0 rgb(255 255 255/.6)}
+.c-card-gift label{font-weight:600;font-size:.9375rem;display:grid;gap:7px}
+.c-card-gift input{all:unset;box-sizing:border-box;width:100%;min-height:50px;padding:0 18px;border-radius:min(var(--radius-control),16px);font-size:1.0625rem;font-weight:500;background:oklch(from var(--accent) .27 .06 163);box-shadow:inset 0 2px 5px rgb(0 0 0/.4),0 1px 0 rgb(255 255 255/.2)}
+.c-card-gift input::placeholder{color:rgb(255 255 255/.68)}
+.c-card-gift .go{all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:54px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;color:var(--deep);background:linear-gradient(#fff,oklch(from var(--accent) .92 .03 84));box-shadow:inset 0 -2px 3px rgb(0 0 0/.1),0 1px 2px rgb(0 0 0/.35),0 14px 22px -10px rgb(0 0 0/.6);transition:scale .35s var(--spring)}
+.c-card-gift .go:active{scale:.965}
+.c-card-gift.done .dial{filter:saturate(.45) brightness(.8);pointer-events:none}
+.c-card-gift :is(.dial,input,.go):focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:60rem){.c-card-gift .set{width:32cqi}.c-card-gift .dial{width:12.5rem;height:12.5rem}}
+@container (max-width:46rem){.c-card-gift::before{height:51rem}.c-card-gift .pair{left:20px;right:20px;width:auto;top:1.7rem;height:22.6rem;translate:0 0}.c-card-gift .card{height:16.4rem}.c-card-gift .card svg{opacity:.45}.c-card-gift .rear{inset:12.1rem 0 0}.c-card-gift .face{inset:12.7rem 0 0}.c-card-gift .sum{font-size:4rem;left:1.3rem;top:.95rem}.c-card-gift .to{left:1.4rem;bottom:4.3rem;font-size:1.5rem}.c-card-gift .card{translate:0 calc(var(--in)*6.1rem)}.c-card-gift .drop p{inset:auto 1.4rem 1.3rem}.c-card-gift .set{top:25.4rem;bottom:1.4rem;left:20px;right:20px;width:auto;gap:.9rem;justify-content:flex-start}.c-card-gift .dial{width:12.2rem;height:12.2rem}}
+@media (forced-colors:active){.c-card-gift :is(.go,input,.dial){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-card-gift *{transition:none!important}}
+</style>
+<section class="c-card-gift" aria-label="A gift card for the bookshop">
+  <div class="pair"><div class="rear"></div>
+    <div class="card"><svg viewBox="0 0 100 100" aria-hidden="true"></svg><span class="sheen"></span><div class="sum"></div><div class="to"></div></div>
+    <div class="drop"><div class="face"></div><p role="status"></p></div></div>
+  <form class="set"><div class="dial" role="slider" tabindex="0" aria-label="Amount" aria-valuemin="10" aria-valuemax="150"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><div class="knob"><i></i></div></div>
+    <label>Who is it for<input type="text" autocomplete="off" maxlength="22" placeholder="A first name will do"></label><button class="go" type="submit">Put it in the sleeve</button></form>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-card-gift')) {
+  const $ = (q) => s.querySelector(q), MIN = 10, MAX = 150, dial = $('.dial'), sum = $('.sum'), to = $('.to'), input = $('input'), go = $('.go'), say = $('.drop p'), face = $('.face'), BOOK = 14; let v = 0, done = false, grab;
+  $('.card svg').innerHTML = Array.from({ length: 24 }, (_, i) => `<ellipse cx="50" cy="50" rx="44" ry="17" transform="rotate(${i * 7.5} 50 50)"/>`).join('');
+  $('.dial svg').innerHTML = Array.from({ length: 29 }, (_, i) => `<line x1="100" y1="${i % 2 ? 9 : 5}" x2="100" y2="16" transform="rotate(${-135 + i * 270 / 28} 100 100)"/>`).join(''); const ticks = [...s.querySelectorAll('.dial line')];
+  const line = (a, b) => { const e = document.createElement('b'); e.textContent = a; say.replaceChildren(e, b); };
+  const set = (n) => { n = Math.max(MIN, Math.min(MAX, Math.round(n / 5) * 5)); if (n === v) return; v = n; sum.innerHTML = `<small>€</small>${n}`; s.style.setProperty('--v', ((n - MIN) / (MAX - MIN)).toFixed(4)); ticks.forEach((t, i) => t.classList.toggle('lit', MIN + i * 5 <= n)); const k = Math.floor(n / BOOK); dial.ariaValueNow = n; dial.ariaValueText = `${n} euros`; if (!done) line('Bookshop', k ? `About ${k} ${k === 1 ? 'paperback' : 'paperbacks'} at €${BOOK}` : 'Most of a paperback'); };
+  const name = () => { to.textContent = input.value.trim() ? `For ${input.value.trim()}` : 'For …'; };
+  const put = (y) => { done = y; s.classList.toggle('done', y); s.style.setProperty('--in', y ? 1 : 0); go.textContent = y ? 'Take it out again' : 'Put it in the sleeve'; input.disabled = y; dial.tabIndex = y ? -1 : 0; dial.ariaDisabled = String(y); if (y) { line(`€${v} for ${input.value.trim()}`, `Good until ${new Date(new Date().setFullYear(new Date().getFullYear() + 3)).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}`); face.animate({ translate: ['0 0', '0 7px', '0 0'] }, { duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 380, delay: 170, easing: 'ease-out' }); } else { const n = v; v = 0; set(n); } };
+  $('.set').onsubmit = (e) => { e.preventDefault(); if (done) return put(false); if (!input.value.trim()) { line('One thing missing', 'Write a name on it first'); return input.focus(); } put(true); go.focus({ preventScroll: true, focusVisible: e.submitter ? undefined : true }); };
+  input.oninput = name;
+  // The hand turns the knob, wherever on it the finger lies: only the change of angle counts.
+  const ang = (e) => { const r = dial.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+  dial.addEventListener('pointerdown', (e) => { if (e.button || done) return; e.preventDefault(); dial.focus({ preventScroll: true, focusVisible: false }); dial.setPointerCapture(e.pointerId); grab = { a: ang(e), v }; });
+  dial.addEventListener('pointermove', (e) => { if (!grab) return; const a = ang(e), d = ((a - grab.a + 540) % 360) - 180; grab.a = a; grab.v = Math.max(MIN, Math.min(MAX, grab.v + d / 270 * (MAX - MIN))); set(grab.v); });
+  for (const t of ['pointerup', 'pointercancel']) dial.addEventListener(t, () => { grab = undefined; });
+  dial.onkeydown = (e) => { const n = { ArrowUp: v + 5, ArrowRight: v + 5, ArrowDown: v - 5, ArrowLeft: v - 5, PageUp: v + 20, PageDown: v - 20, Home: MIN, End: MAX }[e.key]; if (n === undefined || done) return; e.preventDefault(); set(n); };
+  set(45); name();
+}
+</script>

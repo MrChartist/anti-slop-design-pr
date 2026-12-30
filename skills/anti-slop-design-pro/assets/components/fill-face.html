@@ -1,0 +1,65 @@
+<!--
+id: fill-face
+title: Faces for people with no photograph
+use: members, guests, authors and seats, where some have a picture and some never will
+not: as decoration, or for things that are not people
+motion: the face follows the name as it is typed; the big one swells once when the name is kept
+keys: type a name and press Enter; each face has its name read out
+-->
+<style>
+.c-fill-face{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-fill-face .page{display:grid;gap:clamp(22px,4cqi,48px);padding:clamp(16px,4.4cqi,48px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(90% 80% at 0 0,color-mix(in oklab,var(--accent) 14%,var(--ground)),var(--well) 75%)}
+@container (min-width:46rem){.c-fill-face .page{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:center}}
+.c-fill-face .you{display:grid;justify-items:center;gap:18px;padding:30px 20px 20px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);text-align:center}
+.c-fill-face .face{container-type:inline-size;display:grid;place-items:center;flex:none;width:var(--d,5.5rem);aspect-ratio:1;border-radius:50%;overflow:hidden;color:#fff;background:radial-gradient(120% 120% at 30% 18%,oklch(from var(--accent) .66 .13 var(--hue,h)),oklch(from var(--accent) .5 .13 var(--hue,h)) 46%,oklch(from var(--accent) .36 .11 var(--hue,h)));box-shadow:inset 0 1.5px 1px rgb(255 255 255/.4),inset 0 -3px 8px rgb(0 0 0/.2),0 12px 22px -12px rgb(0 0 0/.55)}
+.c-fill-face .face span{font:600 38cqi/1 var(--font-display);letter-spacing:-.02em;text-shadow:0 1px 2px rgb(0 0 0/.25)}
+.c-fill-face .face img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.c-fill-face .you .face{--d:10rem}
+.c-fill-face .you .face.pop{animation:c-fill-face-pop .5s var(--spring)}@keyframes c-fill-face-pop{40%{scale:1.08}}
+.c-fill-face form{display:flex;flex-wrap:wrap;gap:10px;width:100%}
+.c-fill-face input{flex:1 1 9rem;min-width:0;min-height:52px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:600 max(16px,1em) var(--font-body)}.c-fill-face input::placeholder{color:var(--muted);font-weight:500}
+.c-fill-face button{flex:1 0 auto;min-height:52px;padding:0 1.5em;border:0;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);font:600 1rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring)}.c-fill-face button:active{scale:.96}
+.c-fill-face :is(input,button):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-fill-face h2{margin:0 0 6px;font:var(--display-weight) clamp(2rem,5cqi,3.2rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-fill-face .note{margin:0 0 26px;color:var(--muted);font-weight:500;max-width:46ch}
+.c-fill-face ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.5rem,1fr));gap:22px 8px;margin:0;padding:0;list-style:none}
+.c-fill-face li{display:grid;justify-items:center;align-content:start;gap:10px;text-align:center;font-weight:600;font-size:.875rem;line-height:1.25;overflow-wrap:anywhere}.c-fill-face li small{display:block;font-weight:500;color:var(--muted)}
+.c-fill-face .stack{display:flex;align-items:center;flex-wrap:wrap;margin-top:28px;padding-left:14px}.c-fill-face .stack .face{--d:3rem;margin-left:-14px;outline:3px solid var(--ground)}.c-fill-face .stack p{margin:0 0 0 14px;font-weight:600}
+@media (forced-colors:active){.c-fill-face .face,.c-fill-face button{border:1px solid CanvasText}}
+@media (prefers-reduced-motion:reduce){.c-fill-face button{transition:none}.c-fill-face .you .face.pop{animation:none}}
+/* A very long word breaks and stays in its box */
+.c-fill-face button{flex:1 1 auto;white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.c-fill-face .page{background:radial-gradient(80% 90% at 0 0,color-mix(in oklab,var(--accent) 10%,var(--surface)),var(--surface) 70%)}.c-fill-face .note{font-size:1.0625rem;text-wrap:balance}.c-fill-face li{font-size:1.0625rem}.c-fill-face .you .face{--d:clamp(11rem,19cqi,19rem)}.c-fill-face .stack p{font-size:1.0625rem}.c-fill-face .stack .face{outline-color:var(--surface)}
+.c-fill-face .face{background:radial-gradient(90% 70% at 34% 8%,rgb(255 255 255/.34),#0000 70%),radial-gradient(120% 120% at 30% 18%,oklch(from var(--accent) .68 .14 var(--hue,h)),oklch(from var(--accent) .5 .14 var(--hue,h)) 50%,oklch(from var(--accent) .36 .12 var(--hue,h)))}
+@container (min-width:46rem){.c-fill-face .page{min-height:clamp(41rem,66.7cqi,74rem);box-sizing:border-box}.c-fill-face h2{font-size:clamp(3rem,6cqi,6rem);letter-spacing:-.05em}.c-fill-face ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.2cqi,34px) 8px}.c-fill-face li .face{--d:clamp(5.8rem,10cqi,10.5rem)}.c-fill-face .note{margin-bottom:22px}.c-fill-face .stack{margin-top:22px}}
+</style>
+<section class="c-fill-face" aria-label="Faces from names"><div class="page">
+  <div class="you"><span class="face" role="img"><span></span></span><form><input aria-label="Your name" placeholder="Your name" autocomplete="off" maxlength="40"><button>Sign the book</button></form></div>
+  <div><h2>The visitors’ book</h2><p class="note" role="status">Some people choose a picture, some never will. Both get a face.</p>
+    <ul>
+      <li><span class="face"><img src="pictures/poppy-close.webp" alt="A poppy, close up"></span><span>Ada Lind</span></li>
+      <li data-name="Inès Moreau"></li>
+      <li><span class="face"><img src="pictures/place-8.webp" alt="A white mountain"></span><span>Tom Varga</span></li>
+      <li data-name="Noor Haddad"></li><li data-name="Bo"></li>
+      <li><span class="face"><img src="pictures/thing-1.webp" alt="A thing from the shelf"></span><span>Mina Roy</span></li>
+      <li data-name="Kofi Mensah"></li><li data-name="Yuki Tanabe"></li>
+    </ul>
+    <div class="stack"></div>
+  </div>
+</div></section>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-fill-face')) {
+  const ul = r.querySelector('ul'), form = r.querySelector('form'), input = form.querySelector('input'), mine = r.querySelector('.you .face'), note = r.querySelector('.note'), stack = r.querySelector('.stack');
+  // Initials from the first and last word; the colour from all of the name, so it never changes on a person.
+  const initials = (n) => { const w = n.trim().split(/[\s-]+/).filter(Boolean); return (w.length ? [w[0], ...(w.length > 1 ? [w.at(-1)] : [])] : ['?']).map((x) => Array.from(x)[0].toLocaleUpperCase()).join(''); };
+  const turn = (n) => { let h = 7; for (const c of n.trim().toLowerCase()) h = (h * 31 + c.codePointAt(0)) % 9973; return [12, 38, 150, 178, 205, 232, 262, 292, 322, 348][h % 10]; };
+  const paint = (el, n) => { n ? el.style.setProperty('--hue', turn(n)) : el.style.removeProperty('--hue'); el.firstElementChild.textContent = initials(n); };
+  const face = (n) => { const f = document.createElement('span'); f.className = 'face'; f.ariaHidden = 'true'; f.append(document.createElement('span')); paint(f, n); return f; };
+  for (const li of ul.querySelectorAll('[data-name]')) li.append(face(li.dataset.name), Object.assign(document.createElement('span'), { textContent: li.dataset.name }));
+  const count = () => { const all = [...ul.children], shown = all.slice(0, 5).map((li) => li.firstElementChild.cloneNode(true)); shown.forEach((f) => f.ariaHidden = 'true'); stack.replaceChildren(...shown, Object.assign(document.createElement('p'), { textContent: `${all.length} in the book` })); };
+  const live = () => { const n = input.value.trim(); paint(mine, n); mine.ariaLabel = n ? `Face for ${n}` : 'Your face, drawn when you type your name'; };
+  input.addEventListener('input', live);
+  form.onsubmit = (e) => { e.preventDefault(); const n = input.value.trim(); if (!n) return input.focus(); const li = document.createElement('li'); li.append(face(n), Object.assign(document.createElement('span'), { textContent: n })); ul.prepend(li); count(); note.textContent = `${n} is in the book.`; mine.classList.remove('pop'); void mine.offsetWidth; mine.classList.add('pop'); input.value = ''; };
+  live(); count();
+}
+</script>

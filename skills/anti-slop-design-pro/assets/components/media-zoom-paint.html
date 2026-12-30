@@ -1,0 +1,71 @@
+<!--
+id: media-zoom-paint
+title: A painting you can go into, with a small map of where you are
+use: one large picture whose details reward a closer look, such as a painting, a map or a panorama
+not: small pictures; going in only shows dots
+motion: it glides in and out in 460ms around the place you pressed, follows a hand one to one and runs on when let go
+keys: Tab to the painting, arrows move over it, plus and minus go in and out, 0 shows it all; Next face goes from one to the next
+picture: one, 1800 wide or more, with its title and maker from the credits; list the places worth going to
+-->
+<style>
+.c-media-zoom-paint{position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:#fff;background:#000}
+.c-media-zoom-paint .view{position:relative;height:36rem;overflow:hidden;border-radius:inherit;corner-shape:inherit;cursor:grab;outline:0;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.c-media-zoom-paint[data-in] .view{touch-action:none}.c-media-zoom-paint .view:active{cursor:grabbing}
+.c-media-zoom-paint .view>img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none;will-change:transform}
+.c-media-zoom-paint .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgb(0 0 0/.5),#0000 34% 55%,rgb(0 0 0/.72));border-radius:inherit;corner-shape:inherit;transition:opacity .3s}
+.c-media-zoom-paint[data-in] .shade{opacity:.55}
+.c-media-zoom-paint h2{position:absolute;left:clamp(20px,4.2cqi,46px);top:2.2rem;margin:0;pointer-events:none;font:var(--display-weight) clamp(2.5rem,5cqi,3.6rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 30px rgb(0 0 0/.6);transition:opacity .25s,translate .4s var(--ease-out)}
+.c-media-zoom-paint[data-in] h2{opacity:0;translate:0 -12px}
+.c-media-zoom-paint .cap{position:absolute;left:clamp(20px,4.2cqi,46px);bottom:2rem;max-width:min(29rem,46cqi);margin:0;pointer-events:none;font-weight:540;line-height:1.4;text-shadow:0 1px 12px rgb(0 0 0/.9)}
+.c-media-zoom-paint .cap b{display:block;font-weight:640;text-wrap:balance}
+.c-media-zoom-paint .map{--b:12.500rem;position:absolute;right:clamp(14px,2.6cqi,28px);top:clamp(14px,2.6cqi,28px);width:var(--b);padding:7px;border-radius:18px;corner-shape:var(--corner);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-media-zoom-paint .sheet{position:relative;aspect-ratio:9/5;overflow:hidden;border-radius:12px;corner-shape:var(--corner);cursor:crosshair;touch-action:none}
+.c-media-zoom-paint .sheet img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.c-media-zoom-paint .here{position:absolute;left:0;top:0;border-radius:5px;box-shadow:0 0 0 2px #fff,0 0 0 200px rgb(0 0 0/.5);pointer-events:none}
+.c-media-zoom-paint .map span{display:block;padding:7px 6px 2px;font-size:.9375rem;font-weight:600;font-variant-numeric:tabular-nums}
+.c-media-zoom-paint .hand{position:absolute;right:clamp(14px,2.6cqi,28px);bottom:clamp(14px,2.6cqi,28px);display:flex;gap:10px}
+.c-media-zoom-paint .hand>*{border-radius:99px;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-media-zoom-paint button{all:unset;box-sizing:border-box;display:grid;place-items:center;min-width:52px;min-height:52px;border-radius:99px;font-weight:620;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .3s var(--spring),opacity .2s}
+.c-media-zoom-paint .hand .face{padding:0 26px;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.88));box-shadow:inset 0 -2px 4px rgb(0 0 0/.1),0 14px 26px -10px #000}
+.c-media-zoom-paint button:active{scale:.94}.c-media-zoom-paint button[aria-disabled=true]{opacity:.45}
+.c-media-zoom-paint button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.c-media-zoom-paint button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-media-zoom-paint .view:focus-visible+.shade{box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000}
+@container (max-width:44rem){.c-media-zoom-paint .view{height:40rem}.c-media-zoom-paint .map{--b:9.500rem;top:auto;bottom:5.400rem}.c-media-zoom-paint .hand{left:14px}.c-media-zoom-paint .hand .face{flex:1}.c-media-zoom-paint .cap{bottom:5.700rem;max-width:calc(100% - 9.500rem - 48px);font-size:.92rem;transition:opacity .25s}.c-media-zoom-paint[data-in] .cap{opacity:0}}
+@media (prefers-reduced-motion:reduce){.c-media-zoom-paint *{transition:none!important}}
+</style>
+<section class="c-media-zoom-paint" aria-labelledby="media-zoom-paint-h">
+  <div class="view" role="group" tabindex="0" aria-label="The painting. Arrows move over it, plus and minus go in and out"><img src="pictures/syndics.webp" width="1800" height="1000" alt="Six men in black look up from a table with a red carpet; five wear tall hats, one behind them is bareheaded" draggable="false"></div>
+  <div class="shade"></div><h2 id="media-zoom-paint-h">They look up as&nbsp;you&nbsp;come&nbsp;in</h2>
+  <p class="cap"><b>The Sampling Officials of the Amsterdam Drapers’ Guild, known as The&nbsp;Syndics,&nbsp;1662</b>Rembrandt van Rijn. Rijksmuseum.</p>
+  <div class="map"><div class="sheet"><img src="pictures/syndics.webp" alt="" draggable="false"><i class="here"></i></div><span role="status"></span></div>
+  <div class="hand"><button class="face" type="button">Next face</button><div style="display:flex"><button class="less" type="button" aria-label="Step back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button class="more" type="button" aria-label="Go closer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+</section>
+<script type="module" async>
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-media-zoom-paint')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
+  const FACES = [[.093, .395], [.318, .315], [.42, .455], [.528, .315], [.583, .47], [.808, .4]], IW = 1800, IH = 1000, MAX = 5;
+  const $ = (q) => s.querySelector(q), view = $('.view'), img = $('.view img'), here = $('.here'), sheet = $('.sheet'), say = $('.map span'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  // z is how far in, x and y the middle of what is seen, as parts of the painting
+  let z = 1, x = .5, y = .5, W = 1, H = 1, base = 1, raf = 0, face = -1, v = [0, 0], timer; const P = new Map(); let old;
+  const hold = () => { z = Math.max(1, Math.min(MAX, z)); const a = W / 2 / (IW * base * z), b = H / 2 / (IH * base * z); x = Math.max(a, Math.min(1 - a, x)); y = Math.max(b, Math.min(1 - b, y)); return [a, b]; };
+  const draw = () => { const [a, b] = hold(), k = base * z; img.style.transform = `translate(${(W / 2 - x * IW * k).toFixed(2)}px,${(H / 2 - y * IH * k).toFixed(2)}px) scale(${k.toFixed(4)})`; const w = sheet.clientWidth, h = sheet.clientHeight; here.style.cssText = `width:${a * 2 * w}px;height:${b * 2 * h}px;transform:translate(${(x - a) * w}px,${(y - b) * h}px)`; s.toggleAttribute('data-in', z > 1.15); $('.less').setAttribute('aria-disabled', z <= 1.001); $('.more').setAttribute('aria-disabled', z >= MAX - .001);
+    clearTimeout(timer); timer = setTimeout(() => { const n = Math.round(a * b * 400); say.textContent = face >= 0 ? `Face ${face + 1} of 6` : `You see ${n}% of it`; }, 140); };
+  const glide = (X, Y, Z) => { cancelAnimationFrame(raf); if (calm.matches) { [x, y, z] = [X, Y, Z]; return draw(); } const a = [x, y, Math.log(z)], keep = [x, y, z]; [x, y, z] = [X, Y, Z]; hold(); const b = [x, y, Math.log(z)]; [x, y, z] = keep; const T = performance.now(), step = (t) => { const q = Math.max(0, Math.min(1, (t - T) / 460)), e = 1 - (1 - q) ** 3; x = a[0] + (b[0] - a[0]) * e; y = a[1] + (b[1] - a[1]) * e; z = Math.exp(a[2] + (b[2] - a[2]) * e); draw(); if (q < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
+  const spot = (cx, cy) => { const r = view.getBoundingClientRect(), k = base * z; return [x + (cx - r.left - W / 2) / (IW * k), y + (cy - r.top - H / 2) / (IH * k)]; };
+  const zoom = (f, cx, cy, soft) => { const n = Math.max(1, Math.min(MAX, z * f)), g = z / n, [px, py] = cx === undefined ? [x, y] : spot(cx, cy); face = -1; const X = px + (x - px) * g, Y = py + (y - py) * g; if (soft) glide(X, Y, n); else { [x, y, z] = [X, Y, n]; draw(); } };
+  const mid = () => { const l = [...P.values()]; return { x: l.reduce((n, p) => n + p.x, 0) / l.length, y: l.reduce((n, p) => n + p.y, 0) / l.length, d: l.length > 1 ? Math.hypot(l[0].x - l[1].x, l[0].y - l[1].y) : 0, t: performance.now() }; };
+  view.addEventListener('pointerdown', (e) => { if (e.button) return; if (e.pointerType === 'mouse') e.preventDefault(); view.focus({ preventScroll: true, focusVisible: false }); cancelAnimationFrame(raf); view.setPointerCapture(e.pointerId); P.set(e.pointerId, { x: e.clientX, y: e.clientY }); old = mid(); v = [0, 0]; });
+  view.addEventListener('pointermove', (e) => { if (!P.has(e.pointerId)) return; P.set(e.pointerId, { x: e.clientX, y: e.clientY }); const m = mid(), k = base * z; if (old.d && m.d) zoom(m.d / old.d, m.x, m.y); const dx = (m.x - old.x) / (IW * k), dy = (m.y - old.y) / (IH * k), dt = Math.max(8, m.t - old.t); x -= dx; y -= dy; if (dx || dy) face = -1; v = [-dx / dt * 1000, -dy / dt * 1000]; old = m; draw(); });
+  const lift = (e) => { if (!P.delete(e.pointerId)) return; if (P.size) { old = mid(); return; } if (calm.matches || performance.now() - old.t > 80) return; let last = performance.now(); const run = (t) => { const dt = Math.min(.05, (t - last) / 1000); last = t; x += v[0] * dt; y += v[1] * dt; v = v.map((n) => n * Math.exp(-dt * 5)); draw(); if (Math.hypot(...v) > .004) raf = requestAnimationFrame(run); }; raf = requestAnimationFrame(run); };
+  view.addEventListener('pointerup', lift); view.addEventListener('pointercancel', lift);
+  view.addEventListener('dblclick', (e) => zoom(z > MAX * .7 ? 1 / MAX : 2, e.clientX, e.clientY, true));
+  view.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(Math.exp(-e.deltaY * .01), e.clientX, e.clientY); }, { passive: false });
+  view.onkeydown = (e) => { const [a, b] = hold(), d = { ArrowLeft: [-a, 0], ArrowRight: [a, 0], ArrowUp: [0, -b], ArrowDown: [0, b] }[e.key]; if (d) { face = -1; glide(x + d[0] * .5, y + d[1] * .5, z); } else if (e.key === '+' || e.key === '=') zoom(1.6, undefined, 0, true); else if (e.key === '-') zoom(1 / 1.6, undefined, 0, true); else if (e.key === '0') zoom(1 / MAX, undefined, 0, true); else return; e.preventDefault(); };
+  $('.more').onclick = () => zoom(1.6, undefined, 0, true); $('.less').onclick = () => zoom(1 / 1.6, undefined, 0, true);
+  $('.face').onclick = () => { face = (face + 1) % 6; glide(...FACES[face], Math.max(1, Math.min(MAX, H / (IH * base) * (W < 600 ? 2.5 : 3.4)))); };
+  const jump = (e, soft) => { const r = sheet.getBoundingClientRect(), a = (e.clientX - r.left) / r.width, b = (e.clientY - r.top) / r.height; face = -1; if (soft) glide(a, b, Math.max(z, 2)); else { cancelAnimationFrame(raf); x = a; y = b; draw(); } }; let at;
+  sheet.addEventListener('pointerdown', (e) => { e.preventDefault(); sheet.setPointerCapture(e.pointerId); at = e; jump(e, true); }); sheet.addEventListener('pointermove', (e) => { if (at && Math.hypot(e.clientX - at.clientX, e.clientY - at.clientY) > 4) jump(e); }); for (const n of ['pointerup', 'pointercancel']) sheet.addEventListener(n, () => { at = undefined; });
+  new ResizeObserver(() => { W = view.clientWidth; H = view.clientHeight; base = Math.max(W / IW, H / IH); draw(); }).observe(view);
+})();
+</script>

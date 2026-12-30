@@ -1,0 +1,74 @@
+<!--
+id: wait-pull
+title: Pull down to look again
+use: a list that changes while you are away, read with a thumb: arrivals, a log, messages
+not: a page that updates by itself, or anything where the finger already drags the other way
+motion: the list follows the finger and resists more the further it goes; past the line it says so, let go and it springs back to wait, then the new row slides in
+keys: the Refresh button does the same without pulling
+picture: your own, wide; the list floats to one side of it
+-->
+<style>
+.c-wait-pull{container-type:inline-size;font-family:var(--font-body)}
+.c-wait-pull .scene{position:relative;isolation:isolate;overflow:clip;display:grid;gap:clamp(20px,4cqi,48px);padding:clamp(12px,4.4cqi,52px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-wait-pull .scene>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.c-wait-pull .scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.3),rgb(0 0 0/.12) 40%,rgb(0 0 0/.5))}
+@container (min-width:46rem){.c-wait-pull .scene{grid-template-columns:minmax(0,1fr) minmax(0,25rem);align-items:center}}
+.c-wait-pull h2{margin:8px 6px 14px;font:var(--display-weight) clamp(2.4rem,7cqi,4.6rem)/.98 var(--font-display);letter-spacing:-.045em;font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 30px rgb(0 0 0/.35)}
+.c-wait-pull .intro p{margin:0 6px;max-width:30ch;font-weight:500;text-shadow:0 1px 12px rgb(0 0 0/.6)}
+.c-wait-pull .panel{min-width:0;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);--ink:var(--glass-ink);--muted:color-mix(in oklab,var(--glass-ink) 86%,#0000);--soft:rgb(255 255 255/.17);--soft-edge:inset 0 1px 0 rgb(255 255 255/.34),inset 0 0 0 .5px rgb(255 255 255/.16),0 5px 12px -6px rgb(0 0 0/.4);--soft-over:inset 0 1px 0 rgb(255 255 255/.5),inset 0 0 0 1px rgb(255 255 255/.3);--soft-down:inset 0 2px 7px rgb(0 0 0/.4);color:var(--glass-ink);background:linear-gradient(rgb(0 0 0/.26),rgb(0 0 0/.26)),var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-wait-pull .head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 14px 12px 22px}
+.c-wait-pull .head p{margin:0;font-weight:600;letter-spacing:-.01em}.c-wait-pull .head small{display:block;font-weight:500;color:var(--muted);font-size:.8125rem;font-variant-numeric:tabular-nums}
+.c-wait-pull button{min-height:44px;padding:0 1.2em;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);font:600 .9375rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring),box-shadow .18s}
+.c-wait-pull button:active{scale:.96;box-shadow:var(--soft-down)}.c-wait-pull button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (hover:hover){.c-wait-pull button:hover{box-shadow:var(--soft-over)}}
+.c-wait-pull .well{position:relative;height:27rem;margin:0 6px 6px;overflow:clip;border-radius:var(--r-m);corner-shape:var(--corner);background:rgb(0 0 0/.16)}
+.c-wait-pull .why{position:absolute;inset:0 0 auto;height:var(--y,0px);display:flex;align-items:center;justify-content:center;gap:10px;overflow:clip;font-weight:600;font-size:.875rem;color:var(--muted)}
+.c-wait-pull .why svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;rotate:calc(var(--p,0)*270deg - 90deg)}.c-wait-pull .why circle:first-child{opacity:.18}.c-wait-pull .why circle+circle{stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--p,0)*.82)}
+.c-wait-pull .busy .why svg{animation:c-wait-pull-turn .9s linear infinite}
+@keyframes c-wait-pull-turn{to{rotate:630deg}}
+.c-wait-pull ul{height:100%;margin:0;padding:8px;list-style:none;overflow:auto;overscroll-behavior:contain;translate:0 var(--y,0px);cursor:grab;user-select:none;-webkit-user-select:none;transition:translate .42s var(--spring)}
+.c-wait-pull ul:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.c-wait-pull .held ul{cursor:grabbing;transition:none}.c-wait-pull .why{transition:height .42s var(--spring)}.c-wait-pull .held .why{transition:none}
+.c-wait-pull li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 18px;margin-bottom:8px;border-radius:var(--r-s);corner-shape:var(--corner);background:rgb(255 255 255/.12);box-shadow:inset 0 1px 0 rgb(255 255 255/.24),inset 0 0 0 .5px rgb(255 255 255/.12);font-weight:600;letter-spacing:-.01em}.c-wait-pull li span{grid-column:1/-1;font-weight:500;color:var(--muted);font-size:.875rem}.c-wait-pull li time{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500;font-size:.875rem}
+.c-wait-pull li.new{animation:c-wait-pull-in .4s var(--ease-out)}@keyframes c-wait-pull-in{from{opacity:0;translate:0 -20px}}
+@media (forced-colors:active){.c-wait-pull :is(button,li,.well){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-wait-pull :is(ul,.why,button){transition:none}.c-wait-pull li.new,.c-wait-pull .busy .why svg{animation:none}}
+.c-wait-pull :is(h2,p){min-width:0;overflow-wrap:anywhere}
+.c-wait-pull .head p{font-size:1.125rem}.c-wait-pull .head small,.c-wait-pull li span,.c-wait-pull li time,.c-wait-pull .why{font-size:1rem}.c-wait-pull li{font-size:1.125rem}.c-wait-pull button{font-size:1rem;min-height:48px}.c-wait-pull .intro p{font-size:clamp(1.0625rem,1.8cqi,1.75rem);line-height:1.4}
+@container (min-width:46rem){.c-wait-pull .scene{min-height:clamp(41rem,66.7cqi,74rem);box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,clamp(25rem,43cqi,44rem))}.c-wait-pull h2{font-size:clamp(3.2rem,7.4cqi,8rem)}.c-wait-pull .intro{align-self:end}.c-wait-pull .panel{height:0;min-height:100%;align-self:stretch;display:grid;grid-template-rows:auto minmax(0,1fr)}.c-wait-pull .well{height:auto}}
+</style>
+<section class="c-wait-pull" aria-label="Log of the bird hide"><div class="scene">
+  <img src="pictures/room-5.webp" alt="The evening sea, seen from a bench inside a dark wooden hide">
+  <div class="intro"><h2>Seen from the hide</h2><p>Whoever sits there writes it down. Pull the list down to see what is new.</p></div>
+  <div class="panel">
+    <div class="head"><p>Today<small class="when" role="status">Updated a while ago</small></p><button type="button">Refresh</button></div>
+    <div class="well"><div class="why" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9" pathLength="1"/></svg><span></span></div>
+      <ul tabindex="0" aria-label="Sightings"><li>Gannet<time>16:40</time><span>Two, diving far out</span></li><li>Grey heron<time>15:05</time><span>Standing on the last rock</span></li><li>Oystercatcher<time>13:50</time><span>Seven, all facing the wind</span></li><li>Eider<time>11:20</time><span>A raft of them, asleep</span></li><li>Osprey<time>09:15</time><span>Took a fish, flew east</span></li><li>Turnstone<time>08:02</time><span>Turning stones</span></li></ul></div>
+  </div>
+</div></section>
+<script type="module" async>
+const MORE = [['Cormorant', 'Drying its wings on a post'], ['Red kite', 'High over the grass'], ['Little egret', 'At the edge, very white'], ['Swallows', 'Low over the water, dozens'], ['Otter', 'Not a bird. Written down anyway.']];
+for (const r of document.querySelectorAll('.c-wait-pull')) {
+  const $ = (q) => r.querySelector(q), well = $('.well'), ul = $('ul'), line = $('.why span'), when = $('.when'), LINE = 64, lang = document.documentElement.lang || undefined; let from = null, y = 0, busy = false, n = 0;
+  const set = (v) => { y = v; well.style.setProperty('--y', `${v.toFixed(1)}px`); well.style.setProperty('--p', Math.min(1, v / LINE).toFixed(3)); };
+  // The further it goes the harder it gets, and it never goes further than this.
+  const resist = (d) => d <= 0 ? 0 : 120 * (1 - Math.exp(-d / 150));
+  const refresh = () => {
+    if (busy) return; busy = true; well.classList.add('busy'); set(LINE); line.textContent = 'Looking'; when.textContent = 'Looking for new sightings';
+    setTimeout(() => {
+      const now = new Date().toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }); busy = false; well.classList.remove('busy'); set(0);
+      if (n >= MORE.length) { when.textContent = `Nothing new at ${now}`; return; }
+      const [a, b] = MORE[n++], li = document.createElement('li'); li.className = 'new'; li.innerHTML = `${a}<time>${now}</time><span>${b}</span>`; ul.prepend(li); ul.scrollTop = 0; when.textContent = `Updated ${now}. New: ${a}.`;
+    }, 1100);
+  };
+  const start = (at) => { if (!busy && ul.scrollTop <= 0) from = at; };
+  const move = (at) => { if (from == null) return false; const d = at - from; if (d <= 0 && !y) return false; well.classList.add('held'); set(resist(d)); line.textContent = y >= LINE ? 'Let go to refresh' : 'Pull to refresh'; return true; };
+  const end = () => { if (from == null) return; from = null; well.classList.remove('held'); y >= LINE ? refresh() : set(0); };
+  well.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' || e.button) return; e.preventDefault(); well.setPointerCapture(e.pointerId); start(e.clientY); });
+  well.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') move(e.clientY); });
+  for (const t of ['pointerup', 'pointercancel']) well.addEventListener(t, (e) => { if (e.pointerType !== 'touch') end(); });
+  // A finger has to scroll too, so it is only taken over when the list is at its top and going down.
+  well.addEventListener('touchstart', (e) => start(e.touches[0].clientY), { passive: true }); well.addEventListener('touchmove', (e) => { if (move(e.touches[0].clientY) && e.cancelable) e.preventDefault(); }, { passive: false }); well.addEventListener('touchend', end); well.addEventListener('touchcancel', end);
+  $('button').onclick = refresh;
+}
+</script>

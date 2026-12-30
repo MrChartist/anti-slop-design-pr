@@ -1,0 +1,50 @@
+<!--
+id: soc-point-like
+title: Show what you like in it: everybody's light falls on the part they mean
+use: a picture with several things in it that people should answer: a room, a dish, a poster, a design on its way
+not: a portrait; nobody wants to be told which part of them is liked
+motion: your light opens where you press in 450ms and the brightest part of the picture is where most people looked
+keys: the five things are buttons under the picture, Enter puts your light on one; the same again takes it back
+picture: red-chair.webp; which part of it is what stands in the script. The 23 other lights are samples
+-->
+<style>
+.c-soc-point-like{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-soc-point-like *{box-sizing:border-box}
+.c-soc-point-like :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-soc-point-like :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-soc-point-like :where(p){text-wrap:pretty}
+.c-soc-point-like button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-soc-point-like img{display:block;max-width:none}
+.c-soc-point-like :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-soc-point-like [hidden]{display:none!important}
+.c-soc-point-like .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-soc-point-like{height:45rem;color:#fff;background:oklch(from var(--accent) .14 .03 30)}
+.c-soc-point-like .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.c-soc-point-like canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:manipulation}
+.c-soc-point-like .me{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px;border-radius:50%;box-shadow:inset 0 0 0 3px #fff,0 2px 10px rgb(0 0 0/.5),inset 0 0 8px rgb(0 0 0/.3);display:grid;place-items:center;pointer-events:none}.c-soc-point-like .me::before{content:"";width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.5)}
+.c-soc-point-like .say{position:absolute;right:clamp(20px,4cqi,44px);top:clamp(22px,4cqi,40px);width:min(21rem,44%);text-align:right;pointer-events:none;text-shadow:0 1px 14px rgb(0 0 0/.6)}.c-soc-point-like .say h2{font-size:clamp(2.2rem,5.4cqi,3.8rem)}.c-soc-point-like .say p{margin-top:12px;font-weight:600;text-wrap:balance}
+.c-soc-point-like ul{position:absolute;left:clamp(10px,2.6cqi,26px);right:clamp(10px,2.6cqi,26px);bottom:clamp(10px,2.6cqi,26px);display:flex;gap:6px;padding:7px;border-radius:34px;color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+.c-soc-point-like li{flex:1}.c-soc-point-like li button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:99px;font-weight:600;transition:background .2s,color .2s}.c-soc-point-like li b{font-weight:600;font-variant-numeric:tabular-nums;opacity:.86}.c-soc-point-like [aria-pressed=true]{background:#fff;color:oklch(from var(--accent) .2 .05 30)}
+@media (hover:hover){.c-soc-point-like li button:not([aria-pressed=true]):hover{background:rgb(255 255 255/.16)}}
+@container (max-width:39.99rem){.c-soc-point-like ul{flex-wrap:wrap}.c-soc-point-like li{flex:1 1 30%}.c-soc-point-like li button{height:46px;gap:7px;font-size:1rem}.c-soc-point-like .say{left:20px;width:auto;text-align:left}}
+@media (forced-colors:active){.c-soc-point-like [aria-pressed=true]{outline:3px solid Highlight}}
+</style>
+<section class="c-soc-point-like" aria-labelledby="soc-point-like-h"><img class="bg" src="pictures/red-chair.webp" alt="A red wing chair with a patterned cushion, yellow tulips and two candles in front, shelves behind"><canvas aria-hidden="true"></canvas><div class="me" hidden></div>
+  <div class="say" role="status"><h2 id="soc-point-like-h">Press what you like in it</h2><p></p></div><ul></ul></section>
+<script type="module" async>
+/* name, the middle of it (across and down, 0 to 1), how far it reaches, and where the others pressed */
+const PART = [['Chair', .36, .27, .2, [[.33, .2], [.38, .3], [.3, .34], [.42, .22], [.62, .72], [.35, .25], [.7, .55], [.4, .17], [.32, .27]]], ['Tulips', .09, .6, .12, [[.08, .6], [.11, .58], [.21, .54], [.09, .63], [.2, .56], [.13, .66]]], ['Cushion', .53, .57, .09, [[.52, .55], [.55, .6], [.5, .58], [.54, .53]]], ['Candles', .32, .87, .11, [[.35, .85], [.21, .82], [.34, .88]]], ['Shelf', .77, .3, .15, [[.73, .28]]]], N = PART.reduce((a, p) => a + p[4].length, 0);
+for (const s of document.querySelectorAll('.c-soc-point-like')) {
+  const $ = (q) => s.querySelector(q), bg = $('.bg'), cv = $('canvas'), q = cv.getContext('2d'), me = $('.me'), h = $('h2'), p = $('.say p'), ul = $('ul'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let W = 0, H = 0, k = 1, ox = 0, oy = 0, w = 1024, hh = 683, mine = null, u = 0, raf = 0, on = -1;
+  ul.innerHTML = PART.map(([n]) => `<li><button type="button" aria-pressed="false">${n} <b></b></button></li>`).join(''); const B = [...ul.querySelectorAll('button')];
+  const px = (x, y) => [ox + x * w * k, oy + y * hh * k];
+  /* The dark is drawn over the picture; each light takes some of it away, so where many meet it is brightest. */
+  const draw = () => { q.clearRect(0, 0, W, H); q.globalCompositeOperation = 'source-over'; q.fillStyle = 'rgb(6 3 8/.84)'; q.fillRect(0, 0, W, H); q.globalCompositeOperation = 'destination-out'; const lit = ([x, y], r, a) => { const [X, Y] = px(x, y), g = q.createRadialGradient(X, Y, 0, X, Y, Math.max(0, r)); g.addColorStop(0, `rgb(0 0 0/${a})`); g.addColorStop(.4, `rgb(0 0 0/${a * .62})`); g.addColorStop(1, 'rgb(0 0 0/0)'); q.fillStyle = g; q.fillRect(X - r, Y - r, 2 * r, 2 * r); }, z = k * w; for (const P of PART) for (const d of P[4]) lit(d, z * .16, .4); if (mine && u) lit(mine, z * .24 * u, 1); };
+  const tell = () => { const c = PART.map((P, i) => P[4].length + (i === on)); B.forEach((b, i) => { b.ariaPressed = String(i === on); b.lastChild.textContent = c[i]; b.ariaLabel = `${PART[i][0]}, ${c[i]} lights${i === on ? ', yours is here' : ''}`; }); if (!mine) { h.textContent = 'Press what you like in it'; p.textContent = `${N} people have. ${c[0]} of them mean the chair.`; return; } const all = N + 1; if (on < 0) { h.textContent = 'Only you like that'; p.textContent = `${N} others, and none of them saw it.`; } else { const o = c[on] - 1, n = PART[on][0].toLowerCase(), many = /s$/.test(n); h.textContent = `You and ${o === 1 ? 'one more' : `${o} others`}`; p.textContent = `${c[on]} of ${all} like the ${n}. Press ${many ? 'them' : 'it'} again to take yours back.`; } };
+  const grow = () => { cancelAnimationFrame(raf); if (calm.matches) { u = 1; draw(); return; } const t0 = performance.now(), f = (t) => { const v = Math.min(1, (t - t0) / 450); u = 1 - (1 - v) ** 3; draw(); if (v < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
+  const put = (x, y, i) => { if (mine && i === on && i >= 0) { mine = null; on = -1; me.hidden = true; draw(); tell(); return; } mine = [x, y]; on = i; const [X, Y] = px(x, y); me.hidden = false; me.style.translate = `${X}px ${Y}px`; if (!calm.matches) me.animate([{ scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.3,1.4,.5,1)' }); grow(); tell(); };
+  const near = (x, y) => { let b = -1, d = 9; PART.forEach((P, i) => { for (const [a, c] of [[P[1], P[2]], ...P[4]]) { const e = Math.hypot(x - a, (y - c) * hh / w) / P[3] * (a === P[1] ? 1 : 1.6); if (e < 1 && e < d) { d = e; b = i; } } }); return b; };
+  cv.onclick = (e) => { const b = s.getBoundingClientRect(), x = (e.clientX - b.left - ox) / w / k, y = (e.clientY - b.top - oy) / hh / k; put(x, y, near(x, y)); }; B.forEach((b, i) => { b.onclick = () => put(PART[i][1], PART[i][2], i); });
+  const lay = () => { W = s.clientWidth; H = s.clientHeight; w = bg.naturalWidth || w; hh = bg.naturalHeight || hh; k = Math.max(W / w, H / hh); ox = (W - w * k) * .4; oy = (H - hh * k) / 2; const r = Math.min(2, devicePixelRatio || 1); cv.width = W * r; cv.height = H * r; q.setTransform(r, 0, 0, r, 0, 0); if (mine) { const [X, Y] = px(...mine); me.style.translate = `${X}px ${Y}px`; } draw(); }; new ResizeObserver(lay).observe(s); bg.onload = lay; tell();
+}
+</script>

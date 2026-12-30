@@ -1,0 +1,52 @@
+<!--
+id: ask-phone
+title: The number, as large as it goes
+use: when talking is the fastest way: repairs, a clinic, a farm shop, anything with an urgent side
+not: when nobody picks up, or a call centre; print the real wait or leave it out
+motion: the three keys go in together when the number is pressed, and come back on a small spring
+keys: the number is one link that calls; the next button copies it; after hours the field takes yours, Enter asks for a call
+-->
+<style>
+.c-phone{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-phone{padding:clamp(10px,1.6cqi,14px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(70% 70% at 50% 0,oklch(from var(--surface) min(1,calc(l + .05)) c h),#0000 76%),color-mix(in oklab,var(--surface),var(--ink) 9%)}
+/* Three keys, one link: they are pressed together, and the light on them goes out together. */
+.c-phone .num{display:grid;grid-template-columns:3fr 3fr;gap:10px;color:inherit;text-decoration:none;font:var(--display-weight) min(23cqi,11rem)/1 var(--font-display);font-stretch:var(--display-stretch);font-variant-numeric:lining-nums;letter-spacing:-.02em;border-radius:calc(var(--r-l) - 12px);-webkit-tap-highlight-color:transparent}
+.c-phone .num span{display:grid;place-items:center;padding-block:.26em .22em;border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);transition:box-shadow .16s,scale .35s var(--spring)}.c-phone .num span:first-child{grid-column:1/-1}
+.c-phone .num span:last-child{padding-right:.09em;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+@media (hover:hover){.c-phone .num:hover span:not(:last-child){box-shadow:var(--soft-over)}}
+.c-phone .num:active span{scale:.985;box-shadow:var(--soft-down)}.c-phone .num:active span:last-child{box-shadow:var(--dim-down)}.c-phone .num:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.c-phone .foot{display:grid;gap:18px;padding:clamp(22px,4cqi,36px) clamp(10px,3cqi,30px) clamp(12px,3cqi,26px)}
+.c-phone h3{margin:0;font:var(--display-weight) clamp(1.6rem,4cqi,2.4rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-phone h3:focus{outline:0}.c-phone p{margin:8px 0 0;font-weight:500;color:color-mix(in oklab,var(--ink) 86%,#0000)}
+.c-phone form{display:flex;flex-wrap:wrap;align-items:end;gap:10px}.c-phone label{display:grid;flex:1 1 13rem;gap:8px;font-weight:600}.c-phone input{box-sizing:border-box;width:100%;min-width:0;min-height:52px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:inherit;font-size:max(16px,1em);font-variant-numeric:tabular-nums}
+.c-phone .go{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-phone .go:active{scale:.965;box-shadow:var(--dim-down)}.c-phone .go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-phone .copy{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-phone .copy:active{scale:.965;box-shadow:var(--soft-down)}.c-phone .copy:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-phone .copy:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-phone .copy{justify-self:start}.c-phone input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-phone [hidden]{display:none}
+@container (max-width:30rem){.c-phone .go,.c-phone .copy{width:100%}.c-phone form{width:100%}}
+@container (min-width:44rem){.c-phone .num{grid-template-columns:5.3fr 3.3fr 3.3fr;font-size:13.4cqi}.c-phone .num{height:clamp(20rem,52cqi,46rem)}.c-phone .num span,.c-phone .num span:first-child{grid-column:auto;padding-block:0}.c-phone h3{font-size:clamp(2rem,4.4cqi,3.6rem)}.c-phone p{font-size:1.125rem}.c-phone .foot{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+@media (prefers-reduced-motion:reduce){.c-phone :is(.num span,.go,.copy){transition:none}}
+</style>
+<!-- data-open: the hours somebody is really there, by day, Sunday first. The sample number is one set aside for examples. -->
+<div class="c-phone" data-open="|8-18|8-18|8-18|8-18|8-16|9-12" data-who="|Marta|Marta|Jo|Jo|Marta|Jo">
+  <a class="num" href="tel:01632960114" aria-label="Call 01632 960 114"><span>01632</span><span>960</span><span>114</span></a>
+  <div class="foot"><div><h3></h3><p></p></div><button class="copy">Copy the number</button><form hidden><label>Your number<input type="tel" autocomplete="tel" required minlength="6"></label><button class="go">Ring me first</button></form></div>
+</div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-phone')) {
+  const $ = (s) => r.querySelector(s), hours = r.dataset.open.split('|').map((x) => x && x.split('-').map(Number)), who = r.dataset.who.split('|'), h = $('h3'), p = $('p'), copy = $('.copy'), lang = document.documentElement.lang || undefined, at = (n) => `${n}:00`;
+  let asked = false;
+  // As large as it goes: whatever the typeface, the tightest block is full to nine tenths.
+  const num = $('.num'), fit = () => { num.style.fontSize = ''; const g = document.createRange(), s = Math.min(...[...num.children].map((b) => { g.selectNodeContents(b); return b.clientWidth / g.getBoundingClientRect().width; })) * .88; num.style.fontSize = `${parseFloat(getComputedStyle(num).fontSize) * Math.min(s * .94, 1.6)}px`; };
+  document.fonts.ready.then(fit); let wide = 0; new ResizeObserver(([e]) => { if (Math.abs(e.contentRect.width - wide) > 1) { wide = e.contentRect.width; requestAnimationFrame(fit); } }).observe(r);
+  const draw = () => {
+    const d = new Date(), day = d.getDay(), t = d.getHours() + d.getMinutes() / 60, o = hours[day], open = !!o && t >= o[0] && t < o[1];
+    if (open) { h.textContent = `${who[day]} picks up`; p.textContent = `Until ${at(o[1])} today. Say what broke and where you are.`; }
+    else if (!asked) { let k = o && t < o[0] ? 0 : 1; while (!hours[(day + k) % 7]) k++; const n = (day + k) % 7, name = k === 0 ? 'today' : k === 1 ? 'tomorrow' : new Date(+d + k * 864e5).toLocaleDateString(lang, { weekday: 'long' }); h.textContent = `Nobody is in until ${at(hours[n][0])} ${name}`; p.textContent = `Leave your number and ${who[n]} rings you first.`; }
+    $('form').hidden = open || asked; copy.hidden = !open; setTimeout(draw, 60000 - Date.now() % 60000);
+  };
+  draw();
+  copy.onclick = async () => { try { await navigator.clipboard.writeText('01632 960 114'); copy.textContent = 'Copied'; } catch { getSelection().selectAllChildren($('.num')); copy.textContent = 'Selected, now copy it'; } setTimeout(() => { copy.textContent = 'Copy the number'; }, 2500); };
+  $('form').onsubmit = (e) => { e.preventDefault(); asked = true; h.textContent = 'You are first on the list'; h.tabIndex = -1; p.textContent = `We ring ${$('input').value} as soon as somebody is in.`; $('form').hidden = true; h.focus(); };
+}
+</script>

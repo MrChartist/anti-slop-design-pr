@@ -1,0 +1,78 @@
+<!--
+id: shop-size-help
+title: Which size: your own measure laid against ours, to the centimetre
+use: things that have to fit a body: bicycles by the leg, jumpers by the chest, coats, trousers
+not: things in one size, or a shop that has not measured its own
+motion: your measure follows the hand 1:1; the bicycle grows to the next size on a spring and the number rolls
+keys: Tab to the measure, arrows by half a centimetre; then two rows of answers, arrows choose
+picture: the thing from the side on level ground; GROUND, BAR and CM say where the ground and the bar are on it and how many dots make a centimetre
+-->
+<style>
+.c-shop-size-help{container-type:inline-size;position:relative;isolation:isolate;font:500 1.0625rem/1.42 var(--font-body)}
+.c-shop-size-help *{box-sizing:border-box}
+.c-shop-size-help :where(h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-shop-size-help :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-shop-size-help :where(p){text-wrap:pretty}
+.c-shop-size-help :is(button,input){font:inherit;color:inherit}
+.c-shop-size-help button{padding:0;border:0;background:none;text-align:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-shop-size-help a{color:inherit;-webkit-tap-highlight-color:transparent}
+.c-shop-size-help img{display:block;max-width:none}
+.c-shop-size-help :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-shop-size-help [hidden]{display:none!important}
+.c-shop-size-help .go{display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}
+.c-shop-size-help .go:active{scale:.96}
+.c-shop-size-help{--y:oklch(from var(--accent) .84 .15 76);--e:clamp(20px,4cqi,64px);overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#1d2226}
+.c-shop-size-help .in{--h:max(40rem,64.8cqi);--h:clamp(38.900rem,64.8cqi,62.300rem);--g:clamp(32rem,53.4cqi,51.300rem);--cm:calc(var(--h)*.00646);position:relative;min-height:clamp(40rem,66.7cqi,64rem);display:flex;flex-direction:column;justify-content:space-between}
+/* The bicycle and everything measured on it share one box, so a centimetre is a centimetre. */
+.c-shop-size-help .m{position:absolute;z-index:-1;height:var(--h);width:calc(var(--h)*2);left:calc(var(--cx,58%) - var(--h)*1.22);top:calc(var(--g) - var(--h)*.927)}
+.c-shop-size-help .m img{width:100%;height:100%;transform-origin:61% 92.7%;scale:var(--s,1);transition:scale .6s cubic-bezier(.3,1.2,.4,1);-webkit-mask:linear-gradient(#000 93.5%,#0000);mask:linear-gradient(#000 93.5%,#0000)}
+.c-shop-size-help .in::before{content:"";position:absolute;inset:auto 0 0;z-index:-2;height:calc(100% - var(--g));background:linear-gradient(#6d6264,#2c282b 70%)}
+.c-shop-size-help .m i{position:absolute;pointer-events:none}
+.c-shop-size-help .leg{left:63.4%;bottom:7.3%;width:12px;margin-left:-6px;height:calc(var(--leg)*var(--cm));border-radius:9px 9px 2px 2px;background:linear-gradient(90deg,rgb(255 255 255/.5),#0000 60%),var(--y);box-shadow:0 0 0 1px rgb(0 0 0/.16),0 8px 16px -4px rgb(0 0 0/.7)}
+.c-shop-size-help .top1{left:calc(63.4% - var(--h)*.3);width:calc(var(--h)*.45);height:3px;border-radius:3px;bottom:calc(7.3% + var(--leg)*var(--cm) - 3px);background:var(--y);box-shadow:0 1px 3px rgb(0 0 0/.6)}
+.c-shop-size-help .air{left:calc(63.4% - var(--h)*.3);width:calc(var(--h)*.45);bottom:calc(7.3% + var(--bar)*var(--cm));height:calc(var(--air)*var(--cm));background:var(--y);opacity:.42;transition:bottom .6s cubic-bezier(.3,1.2,.4,1)}
+.c-shop-size-help .lab{position:absolute;font-weight:650;white-space:nowrap;pointer-events:none;font-size:clamp(1.0625rem,1.9cqi,1.75rem);line-height:1.2;text-shadow:0 1px 6px rgb(0 0 0/.6)}
+.c-shop-size-help .l2{left:63.4%;translate:-55%;bottom:calc(7.3% + var(--leg)*var(--cm) + 10px);color:oklch(from var(--y) .9 .11 h)}.c-shop-size-help .l1{left:calc(63.4% + 18px);bottom:calc(7.3% + 34*var(--cm));padding:.42em .8em .46em;border-radius:99px;background:rgb(12 16 19/.86);box-shadow:0 0 0 .5px rgb(255 255 255/.2);text-shadow:none}
+.c-shop-size-help .m input{position:absolute;left:calc(63.4% - var(--h)*.36);width:calc(var(--h)*.45);bottom:calc(7.3% + 72*var(--cm) - 26px);height:calc(20*var(--cm) + 52px);margin:0;opacity:0;cursor:ns-resize;touch-action:pan-x;writing-mode:vertical-lr;direction:rtl}
+.c-shop-size-help .grip{position:absolute;left:calc(63.4% - var(--h)*.3);bottom:calc(7.3% + var(--leg)*var(--cm) - 1.5px);width:56px;height:56px;translate:-50% 50%;border-radius:50%;display:grid;place-items:center;color:#000;background:linear-gradient(#fff,oklch(from var(--accent) .93 .01 80));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.3),0 16px 30px -10px rgb(0 0 0/.8);pointer-events:none;transition:scale .3s var(--spring)}
+.c-shop-size-help .grip svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-shop-size-help .m:has(input:active) .grip{scale:1.12}.c-shop-size-help .m:has(:focus-visible) .grip{outline:3px solid #fff;outline-offset:3px}
+.c-shop-size-help .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;padding:calc(var(--e)*.95) var(--e) 0}
+.c-shop-size-help h2{font-size:clamp(2.4rem,5.8cqi,5.8rem);line-height:.98;max-width:7em}
+.c-shop-size-help .why{grid-column:1;margin-top:.8em;max-width:15.5em;min-height:4.3em;font-size:clamp(1.0625rem,1.8cqi,1.6875rem);line-height:1.35;font-weight:550}
+.c-shop-size-help .big{grid-area:1/2/3/3;align-self:start;text-align:right;overflow:hidden}.c-shop-size-help .big small{display:block;font-size:clamp(1.0625rem,1.8cqi,1.6875rem);font-weight:600;line-height:1.2}
+.c-shop-size-help .big b{display:block;font-size:clamp(6rem,12.6cqi,12.5rem);line-height:.92;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.c-shop-size-help .big b.new{animation:c-shop-size-help-in .5s cubic-bezier(.3,1.3,.4,1)}
+@keyframes c-shop-size-help-in{from{translate:0 var(--d,60%);opacity:0}}
+.c-shop-size-help .qs{display:grid;grid-template-columns:1.25fr 1fr auto;align-items:end;gap:14px clamp(14px,2cqi,34px);margin:0 clamp(10px,1.8cqi,30px) clamp(10px,1.8cqi,30px);padding:clamp(14px,1.6cqi,26px) clamp(14px,1.8cqi,28px);border-radius:calc(var(--r-l) - clamp(10px,1.8cqi,24px));corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-shop-size-help legend{font-weight:600;font-size:clamp(.9375rem,1.5cqi,1.3125rem);margin:0 0 8px 6px}
+.c-shop-size-help .s{display:flex;padding:4px;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.34);box-shadow:inset 0 1px 3px rgb(0 0 0/.5),0 1px 0 rgb(255 255 255/.16)}
+.c-shop-size-help .s label{position:relative;flex:1;display:grid;place-items:center;min-height:46px;padding:0 12px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:clamp(1rem,1.5cqi,1.3125rem);cursor:pointer;transition:background-color .2s}
+.c-shop-size-help .s label:has(:checked){background:#fff;color:#000;box-shadow:0 1px 2px rgb(0 0 0/.3),0 8px 14px -8px rgb(0 0 0/.6)}
+.c-shop-size-help .s label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.c-shop-size-help .s input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-shop-size-help .go{color:#1a0e00;background:linear-gradient(rgb(255 255 255/.4),#0000 60%),var(--y);box-shadow:inset 0 1px .5px rgb(255 255 255/.7),0 12px 20px -12px rgb(0 0 0/.8)}
+@container (max-width:52rem){.c-shop-size-help .qs{grid-template-columns:1fr 1fr}.c-shop-size-help .go{grid-column:1/-1}}
+@container (max-width:39.99rem){.c-shop-size-help .in{--h:92cqi;--g:35.500rem;--cx:50%;min-height:55rem}.c-shop-size-help .top{padding:24px 20px 0}.c-shop-size-help .why{grid-column:1/-1;min-height:4.2em;max-width:none}.c-shop-size-help .big{grid-area:1/2}.c-shop-size-help .big b{font-size:5.6rem}.c-shop-size-help h2{font-size:2.3rem}.c-shop-size-help .qs{grid-template-columns:minmax(0,1fr)}.c-shop-size-help .grip{width:50px;height:50px}.c-shop-size-help .lab{font-size:1rem}.c-shop-size-help .l1{left:calc(63.4% + 11px)}.c-shop-size-help .m img{-webkit-mask:linear-gradient(#0000,#000 14% 93.5%,#0000);mask:linear-gradient(#0000,#000 14% 93.5%,#0000)}}
+@media (forced-colors:active){.c-shop-size-help .leg{background:Highlight;forced-color-adjust:none}.c-shop-size-help .s label:has(:checked){outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-shop-size-help *,.c-shop-size-help ::before,.c-shop-size-help ::after{transition:none!important;animation:none!important}}
+/* A very long word breaks and stays in its box */
+.c-shop-size-help{overflow-wrap:break-word}.c-shop-size-help :where(*){min-width:0}.c-shop-size-help :is(button,a,td,th,label,li){overflow-wrap:anywhere}
+/* A very long word breaks and stays in its box */
+.c-shop-size-help .go{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}
+</style>
+<section class="c-shop-size-help" aria-labelledby="shop-size-help-h"><div class="in"><div class="m"><img src="pictures/bicycle-1.webp" alt="A white bicycle with a brown saddle, from the side, in front of a dark wall"><i class="air"></i><i class="leg"></i><i class="top1"></i><span class="lab l1"></span><span class="lab l2"></span><input type="range" min="74" max="91" step=".5" value="83" aria-label="Your inside leg, from the ground up"><span class="grip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></span></div>
+  <div class="top"><h2 id="shop-size-help-h">Take the one that fits</h2><p class="why" role="status"></p><div class="big" aria-hidden="true"><small>Frame</small><b class="d"></b></div></div>
+  <div class="qs"><fieldset><legend>Room over the bar</legend><div class="s"><label><input type="radio" name="shop-size-help-sit" value="1">Little</label><label><input type="radio" name="shop-size-help-sit" value="3" checked>Some</label><label><input type="radio" name="shop-size-help-sit" value="6">Plenty</label></div></fieldset><fieldset><legend>In which shoes</legend><div class="s"><label><input type="radio" name="shop-size-help-shoe" value="0" checked>Flat</label><label><input type="radio" name="shop-size-help-shoe" value="2">Thick</label></div></fieldset><button class="go" type="button"></button></div></div></section>
+<script type="module" async>
+/* Sample frames: the size, and how high the bar stands above the ground in centimetres. The one in the picture is the 56. A thick sole lifts you by two. */
+const SIZES = [['50', 74], ['52', 76], ['54', 78], ['56', 80], ['58', 82], ['60', 84], ['62', 86]], SHOWN = 80, cm = (n) => `${+n.toFixed(1)} cm`;
+for (const s of document.querySelectorAll('.c-shop-size-help')) {
+  const $ = (q) => s.querySelector(q), m = $('.m'), r = $('.m input'), big = $('.big b'), go = $('.go'), pick = (n) => +s.querySelector(`[name$="${n}"]:checked`).value; let now = -1, kept = false;
+  const put = () => { const v = +r.value, want = pick('sit'), sole = pick('shoe'), leg = v + sole, air = (i) => leg - SIZES[i][1]; let i = 0; SIZES.forEach((_, j) => { if (Math.abs(air(j) - want) < Math.abs(air(i) - want)) i = j; }); const [n, h] = SIZES[i], a = air(i), next = SIZES[a > want ? i + 1 : i - 1], other = a > want ? i + 1 : i - 1, set = (p, x) => m.style.setProperty(p, x);
+    set('--leg', leg); set('--bar', h); set('--air', Math.max(0, a)); set('--s', h / SHOWN); $('.l1').textContent = `Your leg, ${cm(v)}`; $('.l2').textContent = a > 0 ? `${cm(a)} of air` : 'No air'; r.ariaValueText = `${cm(v)}, so frame ${n}`;
+    $('.why').textContent = `${a > 0 ? `Frame ${n} leaves you ${cm(a)} over the bar` : `The bar of frame ${n} is ${a ? `${cm(-a)} too high` : 'exactly as high as you are'}`}${sole ? ', soles counted in' : ''}. ${Math.abs(a - want) < .3 ? 'That is what you asked for.' : next ? `You asked for ${want}. The ${next[0]} would leave ${air(other) > 0 ? cm(air(other)) : 'none'}.` : `You asked for ${want}, and we make none that comes closer.`}`;
+    if (i !== now) { big.textContent = n; if (now >= 0) { big.style.setProperty('--d', i > now ? '60%' : '-60%'); big.classList.remove('new'); void big.offsetWidth; big.classList.add('new'); } now = i; kept = false; } go.textContent = kept ? `Frame ${n} is kept for you` : `Show me frame ${n}`; };
+  s.addEventListener('input', put); go.onclick = () => { kept = true; put(); }; put();
+}
+</script>

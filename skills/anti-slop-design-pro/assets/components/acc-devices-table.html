@@ -1,0 +1,74 @@
+<!--
+id: acc-devices-table
+title: Where you are signed in, as things standing on a table
+use: the list of devices in an account, where one of them may not be yours
+not: fifty machines in a company; that is a table with a search
+motion: a screen goes dark from its edge in 400ms; brought back, it lights up again
+keys: every device is a button that switches it off or, straight after, on again
+picture: what is on four of the screens; the devices stand side by side in their true sizes
+-->
+<style>
+.c-acc-devices-table{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.4;color:var(--ink);background:radial-gradient(70% 60% at 50% 46%,oklch(from var(--surface) calc(l + .05) c h),#0000),linear-gradient(color-mix(in oklab,var(--surface),var(--ink) 9%),color-mix(in oklab,var(--surface),var(--ink) 2%) 70%,color-mix(in oklab,var(--surface),var(--ink) 11%));box-shadow:var(--plate-edge)}
+.c-acc-devices-table *{box-sizing:border-box}
+.c-acc-devices-table .in{--u:calc((100cqi - 2*var(--p))/94);--p:clamp(20px,4.4cqi,72px);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,5.4cqi,88px);padding:clamp(28px,4.2cqi,64px) var(--p) clamp(28px,3.8cqi,60px)}
+.c-acc-devices-table header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 32px;align-items:start}
+.c-acc-devices-table h2{margin:0;font:var(--display-weight) clamp(2.2rem,7.2cqi,7rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-acc-devices-table p{margin:14px 0 0;max-width:34ch;min-height:2.8em;font-size:clamp(1.125rem,1.85cqi,1.7rem);font-weight:500;text-wrap:pretty;color:var(--muted)}
+.c-acc-devices-table .go{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:50px;padding:8px 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;overflow-wrap:anywhere;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--shine-ink);background:var(--shine);box-shadow:var(--shine-edge);transition:scale .35s var(--spring),opacity .2s}
+.c-acc-devices-table .go:active{scale:.965}.c-acc-devices-table :is(.go,.d):focus-visible{outline:3px solid var(--ink);outline-offset:4px}.c-acc-devices-table .go[aria-disabled=true]{opacity:.45;cursor:default}
+.c-acc-devices-table .row{display:flex;justify-content:space-between;align-items:flex-end}
+.c-acc-devices-table .d{all:unset;box-sizing:border-box;flex:none;width:calc(var(--s,var(--w))*var(--u));border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-acc-devices-table .bd{position:relative;display:block;width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));transition:translate .4s var(--spring)}
+.c-acc-devices-table .d:active .bd{translate:0 1px}@media (hover:hover){.c-acc-devices-table .d:hover .bd{translate:0 -4px}}
+/* where it touches the table */
+.c-acc-devices-table .bd::before{content:"";position:absolute;z-index:-1;inset:auto -3% -9px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.42),rgb(0 0 0/.16) 55%,#0000);filter:blur(3px)}
+.c-acc-devices-table .cap{display:block;margin-top:clamp(20px,2.4cqi,38px);min-height:4.2em;font-weight:500;font-size:clamp(.9375rem,1.35cqi,1.25rem);line-height:1.35;white-space:nowrap;color:var(--muted)}.c-acc-devices-table .cap b{display:block;font-weight:600;font-size:1.1em;letter-spacing:-.01em;color:var(--ink)}
+.c-acc-devices-table .cap .odd{color:oklch(from var(--ink) calc(.6 + (l - .5)*.66) .15 27);font-weight:600}
+/* A device from the front: a thin metal rim, black glass, and the picture let into it */
+.c-acc-devices-table .rim{position:absolute;inset:0;border-radius:var(--r);corner-shape:var(--corner);background:#0b0b0d;box-shadow:inset 0 0 0 1.5px var(--m,oklch(from var(--accent) .5 .008 260)),inset 0 0 0 2.5px #000,0 0 0 .5px rgb(0 0 0/.5),0 24px 40px -22px rgb(0 0 0/.5)}
+.c-acc-devices-table .sc{position:absolute;inset:var(--i);border-radius:var(--q);corner-shape:var(--corner);overflow:hidden;color:#fff;text-align:center;font-weight:600}
+.c-acc-devices-table .sc img{display:block;width:100%;height:100%;object-fit:cover}
+.c-acc-devices-table .sc::before{content:"";position:absolute;inset:-1px;z-index:1;background:radial-gradient(farthest-corner,#0000 calc(var(--adt-open)*100% - 40%),#060608 calc(var(--adt-open)*100%));--adt-open:1.4;transition:--adt-open .4s var(--ease-out)}
+@property --adt-open{syntax:"<number>";inherits:false;initial-value:1.4}
+.c-acc-devices-table .off .sc::before{--adt-open:0}
+/* and the light of the room on a dark one */
+.c-acc-devices-table .sc::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(120deg,rgb(255 255 255/.14),#0000 46%);opacity:0;transition:opacity .4s}.c-acc-devices-table .off .sc::after{opacity:1}
+.c-acc-devices-table .sc time{position:absolute;inset:0 0 auto;padding:18% 0 34%;background:linear-gradient(rgb(0 0 0/.74) 46%,#0000);font:var(--display-weight) max(15px,calc(1.9*var(--u)))/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.c-acc-devices-table .lap .rim,.c-acc-devices-table .lap .sc{bottom:calc(var(--i) + .95*var(--u))}.c-acc-devices-table .lap .rim{bottom:calc(.95*var(--u));border-bottom-left-radius:0;border-bottom-right-radius:0}
+.c-acc-devices-table .lap .bd{margin-left:calc(2.3*var(--u))}.c-acc-devices-table .lap .base{position:absolute;inset:auto -7% 0;height:calc(1.15*var(--u));border-radius:2px 2px calc(1*var(--u)) calc(1*var(--u))/2px 2px 100% 100%;background:linear-gradient(90deg,rgb(0 0 0/.36),#0000 2.5% 97.5%,rgb(0 0 0/.36)),linear-gradient(oklch(from var(--accent) .93 .004 260),oklch(from var(--accent) .78 .006 260) 34%,oklch(from var(--accent) .5 .008 260));box-shadow:0 .5px 0 rgb(0 0 0/.4)}
+.c-acc-devices-table .lap .base::after{content:"";position:absolute;left:43%;right:43%;top:0;height:42%;border-radius:0 0 6px 6px;background:rgb(0 0 0/.24)}
+.c-acc-devices-table .rd .rim{background:oklch(from var(--accent) .27 .006 260)}.c-acc-devices-table .rd .sc{background:oklch(from var(--accent) .9 .008 95);color:oklch(from var(--accent) .24 .01 95)}
+.c-acc-devices-table .rd .sc span{position:absolute;inset:0;display:grid;place-content:center;padding:0 8%;font:var(--display-weight) max(15px,calc(1.95*var(--u)))/1.1 var(--font-display);letter-spacing:-.02em}
+.c-acc-devices-table .rd.off .sc::before{background:oklch(from var(--accent) .74 .008 95)}
+@container (max-width:50rem){.c-acc-devices-table .cap{font-size:.875rem}}
+@container (max-width:44rem){.c-acc-devices-table .in{--u:calc((100cqi - 40px)/44);gap:26px;padding:26px 20px 22px}.c-acc-devices-table header{display:contents}.c-acc-devices-table h2{font-size:clamp(2.1rem,10cqi,3rem)}.c-acc-devices-table .go{order:3;width:100%}.c-acc-devices-table p{margin-top:10px}
+.c-acc-devices-table .row{display:grid;grid-template-columns:1fr 1fr;gap:20px 0;align-items:end;justify-items:center}.c-acc-devices-table .d{display:grid;justify-items:center;text-align:center;width:auto}.c-acc-devices-table .lap{grid-column:1/-1}.c-acc-devices-table .lap .bd{margin:0}.c-acc-devices-table .cap{margin-top:16px;min-height:0;font-size:.9375rem}.c-acc-devices-table .d:nth-child(n+4) .cap{min-height:4.05em}}
+@media (forced-colors:active){.c-acc-devices-table .bd{border:2px solid}.c-acc-devices-table .go{border:2px solid}}
+@media (prefers-reduced-motion:reduce){.c-acc-devices-table *,.c-acc-devices-table ::before,.c-acc-devices-table ::after{transition:none!important;animation:none!important}}
+@container (min-width:44rem) and (max-width:52rem){.c-acc-devices-table .d:nth-child(n+3) .cap{white-space:normal}}
+</style>
+<section class="c-acc-devices-table" aria-labelledby="acc-devices-table-h"><div class="in">
+  <header><div><h2 id="acc-devices-table-h"></h2><p role="status"></p></div><button class="go" type="button"></button></header>
+  <div class="row">
+    <button class="d lap" type="button" style="--s:36.8;--w:32;--h:22.4;--r:calc(1.1*var(--u));--i:calc(.7*var(--u));--q:calc(.5*var(--u))"><span class="bd"><span class="rim"></span><span class="sc"><img src="pictures/place-24.webp" alt=""></span><span class="base"></span></span><span class="cap"></span></button>
+    <button class="d" type="button" style="--w:17.6;--h:24.2;--r:calc(1.5*var(--u));--i:calc(.95*var(--u));--q:calc(.65*var(--u))"><span class="bd"><span class="rim"></span><span class="sc"><img src="pictures/food-6.webp" alt=""></span></span><span class="cap"></span></button>
+    <button class="d rd" type="button" style="--s:13.2;--w:12.6;--h:17.4;--r:calc(.9*var(--u));--i:calc(.9*var(--u)) calc(.9*var(--u)) calc(2*var(--u));--q:2px"><span class="bd"><span class="rim"></span><span class="sc"><span aria-hidden="true">The late ferry</span></span></span><span class="cap"></span></button>
+    <button class="d" type="button" style="--s:11.8;--w:8.4;--h:17.3;--r:calc(1.35*var(--u));--i:calc(.42*var(--u));--q:calc(.98*var(--u))"><span class="bd"><span class="rim"></span><span class="sc"><img src="pictures/place-26.webp" alt=""><time></time></span></span><span class="cap"></span></button>
+    <button class="d odd" type="button" style="--s:11.8;--w:8.4;--h:17.3;--r:calc(1.35*var(--u));--i:calc(.42*var(--u));--q:calc(.98*var(--u));--m:oklch(from var(--accent) .8 .13 85)"><span class="bd"><span class="rim"></span><span class="sc"><img src="pictures/place-9.webp" alt=""><time></time></span></span><span class="cap"></span></button>
+  </div>
+</div></section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-acc-devices-table')) {
+  const $ = (q) => s.querySelector(q), B = [...s.querySelectorAll('.d')], h = $('h2'), say = $('[role=status]'), go = $('.go'), now = new Date(), ago = (min) => { const t = new Date(now - min * 6e4), hm = t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); return min < 60 ? `${min} minutes ago` : t.toDateString() === now.toDateString() ? `today, ${hm}` : min < 2880 && new Date(now - 864e5).toDateString() === t.toDateString() ? `yesterday, ${hm}` : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }); };
+  // what it is, when it was last used, and whether it is one you know
+  const D = [['This laptop', 0], ['Kitchen tablet', 1500], ['The old reader', 33000], ['Your phone', 12], ['Phone in Lyon', 95, true]], on = D.map(() => true), N = ['No', 'One', 'Two', 'Three', 'Four', 'Five']; let last = null;
+  for (const t of s.querySelectorAll('time')) t.textContent = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  const tell = (what) => { const n = on.filter(Boolean).length; h.textContent = `${N[n]} ${n > 1 ? 'screens know' : 'screen knows'} you`;
+    B.forEach((b, i) => { const [name, m, odd] = D[i]; b.classList.toggle('off', !on[i]); b.querySelector('.cap').innerHTML = `<b>${name}</b>${i ? on[i] ? `${ago(m)}${odd ? '<br><span class="odd">Not yours?</span>' : ''}` : 'signed out' : 'you are here'}`; b.ariaLabel = i ? `${name}, ${on[i] ? `last used ${ago(m)}. Sign it out` : 'signed out. Sign it in again'}` : `${name}, you are here`; });
+    const undo = last !== null; go.textContent = undo ? 'Bring it back' : n > 1 ? 'Sign out all the others' : 'Only this one left'; go.setAttribute('aria-disabled', !undo && n < 2);
+    say.textContent = what || 'Touch a screen and it is signed out, wherever it is.'; };
+  B.forEach((b, i) => { b.onclick = () => { if (!i) return tell('This is the one in front of you. It stays on.'); on[i] = !on[i]; last = on[i] ? null : [i]; tell(on[i] ? `${D[i][0]} is signed in again.` : D[i][2] ? 'Dark. If it was not you, change your password as well: it was known there.' : `${D[i][0]} is dark. Next time it has to ask you.`); }; });
+  go.onclick = () => { if (last) { for (const i of last) on[i] = true; last = null; return tell('Back on, as it was.'); } const l = D.map((_, i) => i).filter((i) => i && on[i]); if (!l.length) return; for (const i of l) on[i] = false; last = l; tell(`${N[l.length]} ${l.length > 1 ? 'screens' : 'screen'} signed out. This laptop stays.`); };
+  tell();
+}
+</script>

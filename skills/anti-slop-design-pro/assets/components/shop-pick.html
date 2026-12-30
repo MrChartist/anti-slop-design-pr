@@ -1,0 +1,77 @@
+<!--
+id: shop-pick
+title: Choose a size and a colour
+use: shoes and clothes, where the size decides whether there is anything to buy
+not: things in one size; or colours you can only show as a dot
+motion: the canvas takes the new dye in 400ms; a pressed size sinks in at once
+keys: colours and sizes are two groups, arrows go through each; sold-out sizes can be chosen too, and answer
+picture: the thing in its palest colour; DYE holds the outline of the parts that take colour
+-->
+<style>
+.c-shop-pick{container-type:inline-size;font-family:var(--font-body);color:var(--ink);line-height:1.4}
+.c-shop-pick *{box-sizing:border-box}.c-shop-pick [hidden]{display:none!important}
+.c-shop-pick form{overflow:clip;margin:0;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-shop-pick .see{position:relative;isolation:isolate;overflow:hidden;height:clamp(22rem,56cqi,37rem);color:#000}
+.c-shop-pick .pic{position:absolute;left:50%;bottom:0;width:max(100cqi,34rem);aspect-ratio:3/2;translate:-50% 0;isolation:isolate}.c-shop-pick .pic img{display:block;width:100%;height:100%}
+.c-shop-pick .pic svg{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}.c-shop-pick .pic .gems{mix-blend-mode:screen;opacity:var(--gems);transition:opacity .4s}
+.c-shop-pick .pic path{fill:var(--dye);stroke:var(--dye);stroke-width:1.6;stroke-linejoin:round;transition:fill .4s,stroke .4s}
+.c-shop-pick .head{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:start;gap:20px;padding:clamp(20px,4cqi,42px)}
+.c-shop-pick h2{margin:0;font:var(--display-weight) clamp(2rem,6cqi,4rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:9ch}
+.c-shop-pick .price{margin:0;font:var(--display-weight) clamp(1.4rem,3cqi,2rem)/1.1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-shop-pick .set{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:clamp(20px,3.4cqi,36px) clamp(16px,4cqi,42px) clamp(18px,3.6cqi,38px)}
+.c-shop-pick fieldset{min-width:0;margin:0;padding:0;border:0}.c-shop-pick legend{padding:0 0 12px;font-weight:600}.c-shop-pick legend b{font-weight:500;color:var(--muted)}
+.c-shop-pick .dyes{display:flex;gap:8px}
+.c-shop-pick .dyes label{position:relative;width:56px;height:56px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-shop-pick input{position:absolute;z-index:1;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+/* A swatch is the canvas itself, dyed, close by. */
+.c-shop-pick .dyes i{position:absolute;inset:4px;isolation:isolate;overflow:hidden;border-radius:50%;box-shadow:0 0 0 .5px rgb(0 0 0/.25),0 1px 2px rgb(0 0 0/.25),0 5px 9px -4px rgb(0 0 0/.4);transition:inset .2s var(--ease-out)}.c-shop-pick .dyes img{position:absolute;width:620px;max-width:none;left:-190px;top:-265px}.c-shop-pick .dyes i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--dye);mix-blend-mode:multiply}
+.c-shop-pick .dyes label:has(:checked)::before{content:"";position:absolute;inset:0;border:2px solid var(--ink);border-radius:50%}.c-shop-pick .dyes label:has(:checked) i{inset:7px}
+.c-shop-pick .sizes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:5px;border-radius:32px;background:var(--well);box-shadow:var(--well-edge)}
+.c-shop-pick .sizes label{position:relative;display:grid;place-items:center;min-height:52px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:clamp(1.0625rem,1.7cqi,1.5rem);font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .2s;-webkit-tap-highlight-color:transparent}@media (hover:hover){.c-shop-pick .sizes label:not(.gone,:has(:checked)):hover{background:color-mix(in srgb,var(--surface) 60%,#0000)}}
+.c-shop-pick .sizes .gone{color:var(--muted);font-weight:500;text-decoration:line-through;text-decoration-thickness:1.5px}
+.c-shop-pick .sizes label:has(:checked){background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}.c-shop-pick .sizes .gone:has(:checked){background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-shop-pick label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.c-shop-pick .do{display:grid;gap:12px;align-content:start}.c-shop-pick .say{margin:0;min-height:2.8em;font-weight:500;text-wrap:pretty}.c-shop-pick .say b{font-weight:600}
+.c-shop-pick button{font:600 1rem/1.2 var(--font-body);min-height:54px;padding:8px 22px;border:0;border-radius:min(var(--radius-control),99px);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring),box-shadow .15s}.c-shop-pick button:active{scale:.97}.c-shop-pick button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-shop-pick .go{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}.c-shop-pick .go:active{box-shadow:var(--dim-down)}.c-shop-pick .other{background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}.c-shop-pick .other:active{box-shadow:var(--soft-down)}
+/* With room the photograph is the page, and what can be chosen lies on it as one sheet of frosted glass. */
+@container (min-width:52rem){.c-shop-pick form{position:relative;background:#3d3532}.c-shop-pick .see{height:clamp(36rem,66.7cqi,64rem)}.c-shop-pick .pic{bottom:16%;-webkit-mask:linear-gradient(#000 86%,#0000);mask:linear-gradient(#000 86%,#0000)}
+.c-shop-pick h2{font-size:clamp(3rem,6.4cqi,6.2rem)}.c-shop-pick .price{font-size:clamp(2rem,4.4cqi,4.4rem)}
+.c-shop-pick .set{--m:clamp(12px,1.8cqi,30px);position:absolute;inset:auto var(--m) var(--m);grid-template-columns:auto minmax(0,1fr);align-items:end;gap:clamp(12px,1.6cqi,26px) clamp(24px,3cqi,52px);padding:clamp(14px,1.8cqi,30px);border-radius:calc(var(--r-l) - var(--m));corner-shape:var(--corner);background:color-mix(in srgb,var(--surface) 80%,#0000);-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);box-shadow:inset 0 1px 1px rgb(255 255 255/.5),0 30px 50px -24px rgb(0 0 0/.7)}
+.c-shop-pick .set fieldset:nth-of-type(2){order:3;grid-column:1/-1}.c-shop-pick .set fieldset:nth-of-type(2) legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.c-shop-pick .set legend{padding:0 0 6px 4px;font-size:clamp(1.0625rem,1.6cqi,1.4375rem)}.c-shop-pick .sizes{grid-template-columns:repeat(12,minmax(0,1fr))}
+.c-shop-pick .do{display:flex;align-items:center;justify-content:flex-end;gap:12px}.c-shop-pick .say{min-height:0;margin-right:6px;font-size:clamp(1.0625rem,1.6cqi,1.4375rem);text-align:right;text-wrap:balance}.c-shop-pick .do button{flex:none;min-height:clamp(54px,5.4cqi,76px);font-size:clamp(1.0625rem,1.6cqi,1.4375rem);padding:8px 26px}}
+@media (prefers-reduced-transparency:reduce){.c-shop-pick .set{background:var(--surface)!important}}
+@media (prefers-reduced-motion:reduce){.c-shop-pick :is(path,.gems,button,i,label){transition:none!important}}
+@media (forced-colors:active){.c-shop-pick .sizes label{border:1px solid}.c-shop-pick label:has(:checked){outline:3px solid Highlight}.c-shop-pick .gone{border-style:dashed!important}}
+</style>
+<section class="c-shop-pick" aria-labelledby="shop-pick-h"><form>
+  <div class="see"><div class="pic"><img src="pictures/made-4.webp" alt=""><svg viewBox="0 0 960 640" aria-hidden="true"><path/></svg><svg class="gems" viewBox="0 0 960 640" aria-hidden="true"><clipPath id="shop-pick-clip"><path/></clipPath><filter id="shop-pick-lit" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="5.72" intercept="-5"/><feFuncG type="linear" slope="5.72" intercept="-5"/><feFuncB type="linear" slope="5.72" intercept="-5"/></feComponentTransfer></filter><image filter="url(#shop-pick-lit)" href="pictures/made-4.webp" width="960" height="640" clip-path="url(#shop-pick-clip)"/></svg></div>
+    <div class="head"><h2 id="shop-pick-h">The Saturday shoe</h2><p class="price"></p></div></div>
+  <div class="set"><fieldset><legend>Colour: <b class="c"></b></legend><div class="dyes"></div></fieldset><fieldset><legend>Size: <b class="z"></b></legend><div class="sizes"></div></fieldset>
+    <div class="do"><p class="say" role="status"></p><button class="go" type="submit"></button><button class="other" type="button" hidden></button></div></div>
+</form></section>
+<script type="module" async>
+// The outline of the canvas on the photograph: the near shoe, then the far one. Laces, eyelets and rubber stay as they are.
+const DYE = 'M174 360L190 376 215 392 240 400.500 262 404.500 285 404 305 399 325 389 338 379 348 371 363 367 382 367 398 366 410 371 425 371 430 360 428 349 442 346 460 352 451 364 442 367 446 379 456 388 467 385 464 378 470 369 480 368 490 376 484 390 479 399 484 407 495 414 508 409 518 398 524 398 520 412 522 421 532 430 542 426 547 412 550 402 558 401 561 415 559 431 567 444 576 450 584 441 586 426 590 433 592 447 598 456 608 465 617 466 622 454 622 444 632 447 646 450 660 459 672 472 680 480 660 482 640 484 625 489 600 492 580 496 560 499.500 500 501 400 501 300 500 200 498 150 495 131 493 127 478 127 462 135 452 147 425 153 402 160 383 166 364 170 359ZM284 382L289 357 302 335 312 322 325 310 333 302 360 304 385 301 405 294 425 282 447 275 462 280 480 283 497 281 510 285 530 292 560 300 585 307 620 317 650 320 672 321 683 331 691 335 640 336 600 339 560 344 530 347 517 346 520 337 515 328 505 326 499 334 492 325 480 323 462 325 450 333 440 332 420 326 400 324 388 326 372 335 356 348 342 364 332 375 318 380 300 383Z';
+// name, dye laid over the white canvas, and how many there are of 36, 37 … 47 (sample numbers)
+const SIZES = Array.from({ length: 12 }, (_, i) => 36 + i), PRICE = 9500, COLOURS = [['Chalk', '#fff', [2, 4, 6, 8, 9, 9, 7, 5, 4, 2, 1, 0]], ['Brick', 'oklch(from var(--accent) .7 .15 35)', [0, 3, 5, 6, 0, 4, 1, 0, 3, 2, 0, 0]], ['Moss', 'oklch(from var(--accent) .68 .085 135)', [1, 0, 3, 4, 5, 6, 5, 3, 0, 1, 1, 0]], ['Night', 'oklch(from var(--accent) .42 .085 265)', [0, 0, 2, 5, 7, 8, 0, 6, 4, 0, 2, 0]]];
+// The corners of the outline are guides; the line runs smoothly from the middle of one side to the next.
+const round = (d) => d.split('Z').filter(Boolean).map((part) => { const v = part.match(/[\d.]+/g).map(Number), p = v.flatMap((x, i) => i % 2 ? [] : [[x, v[i + 1]]]), mid = (i) => { const a = p[i], b = p[(i + 1) % p.length]; return `${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2}`; }; return `M${mid(p.length - 1)}${p.map((q, i) => `Q${q[0]} ${q[1]} ${mid(i)}`).join('')}Z`; }).join('');
+for (const [n, s] of [...document.querySelectorAll('.c-shop-pick')].entries()) {
+  const $ = (q) => s.querySelector(q), money = (c) => new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 }).format(c / 100), go = $('.go'), other = $('.other'), say = $('.say'), asked = new Set(); let c = 1, z = 5, done = '', to = null;
+  s.querySelectorAll('path').forEach((e) => e.setAttribute('d', round(DYE))); $('.price').textContent = money(PRICE);
+  $('.dyes').innerHTML = COLOURS.map(([name, dye], i) => `<label style="--dye:${dye}"><input type="radio" name="shop-pick-c${n}" value="${i}" aria-label="${name}"${i === c ? ' checked' : ''}><i><img src="pictures/made-4.webp" alt=""></i></label>`).join('');
+  $('.sizes').innerHTML = SIZES.map((v, i) => `<label>${v}<input type="radio" name="shop-pick-z${n}" value="${i}"${i === z ? ' checked' : ''}></label>`).join('');
+  const has = (cc, zz) => COLOURS[cc][2][zz], draw = () => {
+    const [name, dye, stock] = COLOURS[c], left = stock[z], size = SIZES[z], key = `${c}/${z}`; s.style.setProperty('--dye', dye); s.style.setProperty('--gems', c ? .55 : 0); $('.pic img').alt = `A pair of canvas shoes with white soles, colour: ${name.toLowerCase()}`; $('.c').textContent = name; $('.z').textContent = left ? size : `${size}, sold out`;
+    [...$('.sizes').children].forEach((l, i) => { l.classList.toggle('gone', !stock[i]); l.firstElementChild.setAttribute('aria-label', stock[i] ? `${SIZES[i]}` : `${SIZES[i]}, sold out`); });
+    // Sold out is an answer, not an end: the same size in another colour, or else the nearest size in this one.
+    const alt = [0, 1, 2, 3].filter((i) => i !== c && has(i, z)).sort((a, b) => has(b, z) - has(a, z))[0], near = [1, -1].map((d) => z + d).find((i) => stock[i]); to = left ? null : alt != null ? [alt, z] : near != null ? [c, near] : null;
+    other.hidden = !to; if (to) other.textContent = to[1] === z ? `Show me ${size} in ${COLOURS[to[0]][0].toLowerCase()}` : `Try ${SIZES[to[1]]}`;
+    go.textContent = left ? (done === key ? 'In your basket' : `Put ${size} in the basket`) : asked.has(key) ? 'We will write to you once' : `Write to me when ${size} is back`;
+    say.innerHTML = done === key ? `<b>${name}, ${size}</b> is yours for ${money(PRICE)}.` : left ? `<b>${left === 1 ? 'The last pair' : left < 4 ? `${left} pairs left` : 'Here now'}.</b> Leaves today, free to send back.` : `<b>${size} in ${name.toLowerCase()} is gone.</b> ${asked.has(key) ? 'One letter when it is back, and nothing else.' : to ? (to[1] === z ? `But ${COLOURS[to[0]][0].toLowerCase()} has it.` : 'No colour has it today.') : 'No colour has it today.'}`;
+  };
+  s.addEventListener('change', (e) => { if (e.target.name.startsWith('shop-pick-c')) c = +e.target.value; else z = +e.target.value; draw(); });
+  other.onclick = () => { [c, z] = to; $('.dyes').querySelectorAll('input')[c].checked = true; $('.sizes').querySelectorAll('input')[z].checked = true; draw(); $('.sizes').querySelectorAll('input')[z].focus({ preventScroll: true }); };
+  $('form').onsubmit = (e) => { e.preventDefault(); const key = `${c}/${z}`, left = has(c, z); if (left) done = key; else asked.add(key); draw(); s.dispatchEvent(new CustomEvent(left ? 'basket' : 'wait', { bubbles: true, detail: { colour: COLOURS[c][0], size: SIZES[z] } })); }; draw();
+}
+</script>

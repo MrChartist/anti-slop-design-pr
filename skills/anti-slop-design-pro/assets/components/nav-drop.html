@@ -1,0 +1,81 @@
+<!--
+id: nav-drop
+title: A glass bar whose marker is a drop of water
+use: a pool, an aquarium, a spa, a drink: a small site with three to five short names
+not: long names, or more places than fit side by side on a phone
+motion: the drop runs ahead and its tail holds on; the neck thins, snaps when the way is long, and the bead left behind catches up, about 600ms; held, it follows the hand one to one
+keys: Tab goes along the places, Enter sends the drop there
+picture: your own, deep and dark, one for each place; the first is an animal cut out
+-->
+<style>
+.c-nav-drop{--deep:oklch(from var(--accent) .27 .085 245);container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--deep);color:#fff;font-family:var(--font-body)}
+.c-nav-drop .page{position:absolute;inset:0;z-index:-1;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}.c-nav-drop .page.on{opacity:1;visibility:visible}
+.c-nav-drop .page>img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-nav-drop .page:first-child{background:radial-gradient(70% 80% at 62% 22%,oklch(from var(--accent) .56 .13 245),#0000),var(--deep)}
+.c-nav-drop .page::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 55% at 50% 100%,rgb(0 0 0/.55),#0000)}.c-nav-drop .page:not(:first-child)::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgb(0 0 0/.34),#0000 60%)}
+.c-nav-drop h2{position:absolute;z-index:1;inset:clamp(26px,5cqi,54px) 0 auto;margin:0;text-align:center;font:var(--display-weight) clamp(5.4rem,25cqi,17rem)/.86 var(--font-display);letter-spacing:-.06em;font-stretch:var(--display-stretch)}
+/* The jellyfish is cut out, so the word stands behind it. */
+.c-nav-drop .page .animal{position:absolute;z-index:2;left:50%;top:17%;height:62%;width:auto;max-width:none;translate:-30% 0;animation:c-nav-drop-sway 9s ease-in-out infinite alternate;filter:drop-shadow(0 40px 50px rgb(0 0 0/.34))}
+@keyframes c-nav-drop-sway{from{transform:translateY(9px) rotate(-3deg)}to{transform:translateY(-11px) rotate(3deg)}}
+.c-nav-drop .say{position:absolute;left:clamp(20px,6cqi,64px);bottom:196px;margin:0;max-width:16rem;text-wrap:balance;font-weight:500;font-size:1.125rem;line-height:1.4;text-shadow:0 1px 18px rgb(0 0 0/.8)}
+.c-nav-drop nav{--h:92px;position:absolute;inset:auto 0 38px;margin:auto;width:min(46rem,100% - 40px);height:var(--h);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.c-nav-drop .pane{position:absolute;inset:0;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+.c-nav-drop ul{position:absolute;inset:0;display:flex;margin:0;padding:0 10px;list-style:none}.c-nav-drop li{flex:1;display:grid}
+.c-nav-drop :is(a,li span){display:grid;place-items:center;border-radius:99px;color:#fff;text-decoration:none;font:var(--display-weight) clamp(1.0625rem,2.5cqi,1.5rem)/1 var(--font-display);letter-spacing:-.03em;font-stretch:var(--display-stretch);-webkit-tap-highlight-color:transparent}
+.c-nav-drop a:focus-visible{outline:3px solid #fff;outline-offset:-11px}
+.c-nav-drop :is(.wet,svg){position:absolute;inset:0;pointer-events:none}.c-nav-drop svg{width:100%;height:100%;overflow:visible}.c-nav-drop .shade{filter:blur(9px);translate:0 13px;opacity:.55}
+/* Where the drop lies the words are seen through water: the same words again, dark, cut to its outline. */
+.c-nav-drop .wet{inset:-20px -24px;background:radial-gradient(60% 120% at 50% -10%,#fff,rgb(255 255 255/.4) 80%),linear-gradient(oklch(from var(--accent) .95 .03 225),oklch(from var(--accent) .8 .085 228) 78%,oklch(from var(--accent) .93 .05 215))}.c-nav-drop .wet ul{inset:20px 24px}.c-nav-drop .wet span{color:oklch(from var(--accent) .27 .09 245)}
+.c-nav-drop.held nav{cursor:grabbing}
+@container (max-width:36rem){.c-nav-drop nav{--h:78px;bottom:18px;width:calc(100% - 24px)}.c-nav-drop ul{padding:0 6px}.c-nav-drop h2{font-size:29cqi;top:34px}.c-nav-drop .say{inset:auto 24px 116px;max-width:none;text-align:center;text-wrap:balance;font-size:1.0625rem}.c-nav-drop .page .animal{height:auto;width:96%;top:20%;translate:-47% 0}}
+@media (forced-colors:active){.c-nav-drop .wet{background:Highlight;forced-color-adjust:none}.c-nav-drop .pane{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-nav-drop .page{transition:none}.c-nav-drop .page .animal{animation:none}}
+</style>
+<div class="c-nav-drop">
+  <div class="view">
+    <div class="page on"><h2>Jellies</h2><img class="animal" src="pictures/jelly.webp" alt="A blue jellyfish with white spots and pale, curled arms"></div>
+    <div class="page"><img src="pictures/sea-4.webp" alt="A shoal of small fish in a kelp forest, light coming from above"><h2>Kelp</h2></div>
+    <div class="page"><img src="pictures/sea-1.webp" alt="Surf running up a sandy beach, seen from above"><h2>Surf</h2></div>
+    <div class="page"><img src="pictures/sea-3.webp" alt="A wooden jetty running out into a still lake"><h2>Visit</h2></div>
+  </div>
+  <p class="say" role="status">No heart, no brain, and nowhere it has to be. Hall two, in the dark.</p>
+  <nav aria-label="Main">
+    <span class="pane"></span>
+    <ul class="go"><li><a href="#/jellies" aria-current="page">Jellies</a></li><li><a href="#/kelp">Kelp</a></li><li><a href="#/surf">Surf</a></li><li><a href="#/visit">Visit</a></li></ul>
+    <svg class="shade" aria-hidden="true"><path/></svg>
+    <div class="wet" aria-hidden="true"><ul><li><span>Jellies</span></li><li><span>Kelp</span></li><li><span>Surf</span></li><li><span>Visit</span></li></ul></div>
+    <svg class="rim" aria-hidden="true"><defs><linearGradient id="nav-drop-rim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient></defs><path fill="none" stroke="url(#nav-drop-rim)" stroke-width="2"/></svg>
+  </nav>
+</div>
+<script type="module" async>
+const SAYS = ['No heart, no brain, and nowhere it has to be. Hall two, in the dark.', 'Fed by the top window, at eleven and at three. Stand on the left.', 'A wave every nine seconds. The front row gets wet, so sit in it.', 'Walk to the end of the jetty and ring. We are open until six.'];
+for (const s of document.querySelectorAll('.c-nav-drop')) {
+  const $ = (q) => s.querySelector(q), nav = $('nav'), wet = $('.wet'), lines = nav.querySelectorAll('path'), links = [...nav.querySelectorAll('a')], pages = [...s.querySelectorAll('.page')], calm = matchMedia('(prefers-reduced-motion:reduce)');
+  let at = 0, W = 0, H = 0, w = 0, pad = 10, x = 0, v = 0, q = 0, u = 0, apart = false, raf = 0, last = 0, held = null, moved = false;
+  const mid = (i) => pad + w * (i + .5), top = Math.max, cap = (px, y, c, a, r) => Math.hypot(top(Math.abs(px - c) - a, 0), y) - r;
+  /* Two round bodies, a leading one and a tail, melted together where they are near: that is all a drop is. The outline is found column by column. */
+  const draw = () => {
+    const g = Math.abs(x - q), t = Math.min(1, g / (w * .85)), f = t * t * (3 - 2 * t), r = H / 2 - 9, a = top(w / 2 - 3 - r, 4), r1 = r * (1 - .16 * f), a1 = a * (1 - .45 * f), r2 = r * (1 - .6 * f), a2 = a * (1 - f), k = Math.min(46, g * 1.1);
+    const D = (px, y) => { const A = cap(px, y, x, a1, r1), B = cap(px, y, q, a2, r2), h = k ? top(k - Math.abs(A - B), 0) / k : 0; return Math.min(A, B) - h * h * k / 4; };
+    const L = Math.min(x - a1 - r1, q - a2 - r2) - 14, R = top(x + a1 + r1, q + a2 + r2) + 14, runs = []; let run = null, was = L;
+    const edge = (o, i) => { for (let n = 0; n < 14; n++) { const m = (o + i) / 2; D(m, 0) < 0 ? i = m : o = m; } return i; }, tall = (px) => { let lo = 0, hi = r + 14; for (let n = 0; n < 12; n++) { const m = (lo + hi) / 2; D(px, m) < 0 ? lo = m : hi = m; } return [px, lo]; };
+    for (let c = L; c <= R; c += 2) { const into = D(c, 0) < 0; if (into && !run) { const e = edge(was, c); run = [[e, 0], ...[.12, .5, 1.1].map((d) => tall(e + d))]; } if (into) run.push(tall(c)); if (!into && run) { const e = edge(c, was); run = run.filter(([p]) => p < e - 1.2); run.push(...[1.1, .5, .12].map((d) => tall(e - d)), [e, 0]); runs.push(run); run = null; } was = c; }
+    apart = runs.length > 1; const m = H / 2, path = (dx, dy) => runs.map((l) => `M${[...l.map(([p, y]) => [p, m - y]), ...l.slice(1, -1).reverse().map(([p, y]) => [p, m + y])].map(([p, y]) => `${(p + dx).toFixed(1)} ${(y + dy).toFixed(1)}`).join('L')}Z`).join('');
+    const d = path(0, 0); for (const l of lines) l.setAttribute('d', d); wet.style.clipPath = `path("${path(24, 20)}")`;
+  };
+  const near = (p) => top(0, Math.min(links.length - 1, Math.round((p - pad) / w - .5)));
+  const tick = (now) => {
+    let dt = Math.min(.2, (now - last) / 1000); last = now; const to = held ? top(mid(0), Math.min(mid(links.length - 1), held.to)) : mid(at), [k, c] = held ? [1100, 60] : [150, 19], [k2, c2] = apart ? [250, 25] : [58, 13];
+    for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); v += ((to - x) * k - v * c) * h; x += v * h; u += ((x - q) * k2 - (u - v * .2) * c2) * h; q += u * h; }
+    const rest = Math.abs(to - x) + Math.abs(x - q) < .3 && Math.abs(v) + Math.abs(u) < 5; if (rest) { x = q = to; v = u = 0; } draw(); raf = rest || !s.isConnected ? 0 : requestAnimationFrame(tick);
+  };
+  const wake = () => { if (calm.matches) { x = q = held ? top(mid(0), Math.min(mid(links.length - 1), held.to)) : mid(at); v = u = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const go = (i) => { if (i !== at) $('.say').textContent = SAYS[i]; at = i; links.forEach((a, n) => { n === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); pages[n].classList.toggle('on', n === i); }); wake(); };
+  links.forEach((a, i) => { a.draggable = false; a.onclick = (e) => { e.preventDefault(); if (!moved || !e.detail) go(i); }; });
+  nav.addEventListener('pointerdown', (e) => { moved = false; const p = e.clientX - nav.getBoundingClientRect().left; if (e.button || Math.abs(p - x) > w / 2) return; held = { by: x - e.clientX, to: x, x0: e.clientX, id: e.pointerId }; });
+  nav.addEventListener('pointermove', (e) => { if (!held) return; if (!moved && Math.abs(e.clientX - held.x0) > 5) { moved = true; nav.setPointerCapture(held.id); s.classList.add('held'); } if (moved) { held.to = e.clientX + held.by; wake(); } });
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { if (!held) return; const i = near(held.to + top(-w * .4, Math.min(w * .4, v * .06))); held = null; s.classList.remove('held'); if (moved) go(i); });
+  const fit = () => { W = nav.clientWidth; H = nav.clientHeight; pad = parseFloat(getComputedStyle($('.go')).paddingLeft); w = (W - pad * 2) / links.length; if (!raf) { x = q = mid(at); draw(); } };
+  new ResizeObserver(fit).observe(nav); fit();
+}
+</script>

@@ -1,0 +1,126 @@
+<!--
+id: nav-contents
+title: Contents drawn to the length of each part
+use: a page that takes three minutes or more to read, with named parts
+not: a short page, or parts nobody jumps between
+motion: the bars fill exactly as the page moves, with nothing added; picking a part scrolls there, or jumps under reduced motion
+keys: Tab walks the parts; Enter goes there and moves focus to its heading; on narrow width Escape closes the list
+picture: one wide one of the place itself, sharp enough to lie under the list
+-->
+<style>
+.c-cont{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge);width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overscroll-behavior:contain}
+.c-cont:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-cont .cols{display:grid;grid-template-columns:minmax(0,1fr)}.c-cont ol{list-style:none;margin:0;padding:0}
+.c-cont nav{position:sticky;top:0;z-index:1;padding:10px}
+/* The frost is on ::before, so the list can have its own ground. */
+.c-cont nav::before{content:"";position:absolute;inset:10px;z-index:-1;border-radius:min(var(--radius-control),26px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}
+.c-cont nav a{display:block;padding:11px 0;color:var(--ink);font-size:1.1875rem;font-weight:600;letter-spacing:-.015em;line-height:1.2;text-decoration:none;transition:color .15s}
+/* Longer part, longer bar. The scale is the same for all of them, so the longest one fills the column. */
+.c-cont nav a i{display:block;width:calc(var(--long,1) * 82%);min-width:14px;height:7px;margin-top:9px;overflow:hidden;border-radius:5px;background:color-mix(in oklab,var(--ink) 15%,transparent)}
+.c-cont :is(nav a,.strip) i::after{content:"";display:block;height:100%;border-radius:inherit;background:var(--accent);transform-origin:0 0;scale:var(--read,0) 1}
+.c-cont nav [aria-current]{color:var(--ink)}
+.c-cont .left{display:none;margin:0 0 14px;font:var(--display-weight) 1.875rem/1.05 var(--font-display);letter-spacing:-.03em}
+.c-cont nav :focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:14px}
+@media (hover:hover){.c-cont nav a:hover{color:var(--ink)}}
+/* Narrow: one line that names the part, with the same bars laid end to end. It opens into the full list. */
+.c-cont .now{display:grid;grid-template-columns:auto 12px minmax(0,1fr);align-items:center;gap:6px 11px;width:100%;min-height:60px;padding:9px 20px 11px;border:0;background:none;color:inherit;font:600 1rem/1.3 var(--font-body);letter-spacing:-.01em;text-align:left;cursor:pointer}
+.c-cont .now::before{content:"";grid-area:1/2;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;transition:rotate var(--t-small) var(--ease-out),translate var(--t-small) var(--ease-out)}
+.c-cont .open .now::before{rotate:225deg;translate:0 2px}
+.c-cont .now b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600}
+.c-cont .now small{text-align:right;white-space:nowrap;font-size:.9375rem;font-weight:500;color:color-mix(in oklab,var(--ink) 80%,transparent);font-variant-numeric:tabular-nums}
+.c-cont .strip{grid-column:1/-1;display:flex;gap:4px;height:6px}.c-cont .strip i{flex:var(--long,1) 1 0;min-width:3px;overflow:hidden;border-radius:6px;background:color-mix(in oklab,var(--ink) 13%,transparent)}
+.c-cont .all{position:absolute;top:calc(100% - 2px);left:10px;right:10px;max-height:calc(38rem - 100% - 10px);overflow:auto;scrollbar-width:none;overscroll-behavior:contain;padding:12px 20px 18px;border-radius:min(var(--radius-plate),28px);background:var(--surface);box-shadow:var(--plate-edge),0 26px 60px -18px rgb(0 0 0/.42);visibility:hidden;opacity:0;scale:.97;transform-origin:50% 0;transition:opacity .13s,scale .13s,visibility .13s}
+.c-cont .open .all{visibility:visible;opacity:1;scale:1;transition:scale .35s var(--spring),opacity .12s}
+.c-cont .all a{min-height:44px}
+.c-cont article{padding:26px 22px 9rem}.c-cont article>*{margin:0 0 18px;max-width:36rem;font-size:1.0625rem;line-height:1.62;text-wrap:pretty}
+.c-cont .cols>img{grid-area:1/1/2/-1;display:block;width:100%;height:clamp(19rem,50cqi,50rem);object-fit:cover;object-position:50% 40%}
+.c-cont nav{grid-row:1/3;grid-column:1;align-self:start}.c-cont article{grid-row:2;grid-column:1}
+.c-cont article .lead{font-size:1.3125rem;line-height:1.45;letter-spacing:-.012em}
+.c-cont article h2{margin-bottom:22px;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:clamp(2.5rem,6.2cqi,5.5rem);line-height:.98;text-wrap:balance}
+.c-cont article h3{margin:44px 0 12px;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:1.75rem;line-height:1.1;text-wrap:balance;scroll-margin-top:7rem;outline-offset:6px}
+.c-cont h3:focus{outline:none}.c-cont h3:focus-visible{outline:3px solid var(--accent);border-radius:4px}
+@container (min-width:46rem){
+.c-cont .cols{grid-template-columns:23.5rem minmax(0,1fr)}.c-cont article{grid-column:2}
+.c-cont nav{align-self:start;box-sizing:border-box;padding:18px 0 18px 18px}
+.c-cont nav::before{inset:18px 0 18px 18px;border-radius:min(var(--radius-plate),32px)}
+.c-cont .now{display:none}
+.c-cont .all{position:static;max-height:none;padding:28px 26px 18px;background:none;box-shadow:none;visibility:visible;opacity:1;scale:1;transition:none}
+.c-cont .left{display:block}.c-cont .all a{min-height:0}
+.c-cont article{padding:clamp(24px,3cqi,44px) clamp(24px,4cqi,60px) 14rem clamp(24px,3.4cqi,52px)}.c-cont article h3{scroll-margin-top:2.6rem}
+}
+@media (forced-colors:active){.c-cont :is(nav a,.strip) i{border:1px solid CanvasText}.c-cont :is(nav a,.strip) i::after{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-cont :is(.all,.open .all,.now::before,nav a){transition:none}}
+</style>
+<div class="c-cont" tabindex="0" role="region" aria-label="Before you rent a flat">
+ <div class="cols">
+  <img src="pictures/room-6.webp" alt="An empty corner room high up, with the city in its windows at sunset">
+  <nav aria-label="Contents">
+    <button class="now" type="button" aria-expanded="false" aria-controls="c-cont-all"><b>Contents</b><small></small><span class="strip" aria-hidden="true"></span></button>
+    <div class="all" id="c-cont-all"><p class="left"></p><ol>
+      <li><a href="#c-cont-water">Turn on every tap</a></li>
+      <li><a href="#c-cont-damp">Look for damp behind things</a></li>
+      <li><a href="#c-cont-noise">Come back in the evening</a></li>
+      <li><a href="#c-cont-heat">Ask what heating cost last winter</a></li>
+      <li><a href="#c-cont-paper">Read these four lines of the contract</a></li>
+      <li><a href="#c-cont-keys">On the day you get the keys</a></li>
+    </ol></div>
+  </nav>
+  <article>
+    <h2>Twenty minutes in a flat before you rent it</h2>
+    <p class="lead">Most viewings are over in a few minutes, and the agent does the talking. Ask for twenty and spend them on the things you cannot change after you move in.</p>
+    <h3 id="c-cont-water">Turn on every tap</h3>
+    <p>Run the shower and the kitchen tap together. If the shower drops to a thread, it will do that every morning.</p>
+    <h3 id="c-cont-damp">Look for damp behind things</h3>
+    <p>Fresh paint in one corner is worth a question. Damp comes back through paint within a few months, so a wall painted last week tells you nothing.</p>
+    <p>Move the sofa a hand away from an outside wall and look down. Open the cupboard under the sink and put your palm flat on the back. Look at the seals around the windows, where black spots show first, and at the ceiling of the bathroom.</p>
+    <p>Then smell. A flat that has been aired for an hour before you came still smells of damp inside a closed wardrobe. If there is a plug-in scent in every room, ask to come back without it.</p>
+    <p>Damp on one wall can be a broken gutter, which is mended in a day. Damp on every wall is the building. Ask which it is and ask for the answer in writing.</p>
+    <h3 id="c-cont-noise">Come back in the evening</h3>
+    <p>A street at eleven in the morning is a different street at eleven at night. Stand outside for five minutes after eight. Listen for the bar, the bus stop, the dog and the lift.</p>
+    <p>If you can, talk to someone going in. People who live there will tell you in one minute what the agent will not.</p>
+    <h3 id="c-cont-heat">Ask what heating cost last winter</h3>
+    <p>Ask for the bill for January, because a yearly average hides it. Then find out how the heating is turned on: some buildings decide for you.</p>
+    <h3 id="c-cont-paper">Read these four lines of the contract</h3>
+    <p>You will be told it is a standard contract. Four lines are different every time, and they are where the money goes.</p>
+    <p>The first says how much notice you must give, and whether you can leave before the end of the year. The second says what happens to the rent after twelve months: look for a number, or for the name of an index.</p>
+    <p>The third is the deposit. It should say who holds it, when it comes back, and what can be taken out of it. The words “normal wear” should be there. If they are not, ask for them.</p>
+    <p>The last one is repairs. A good line gives a time: a boiler in two days, a tap in two weeks. A bad line says “as soon as possible”, which has no end.</p>
+    <p>Write your questions on the paper itself and send a photograph of it. An answer by message is easier to find in a year than one given on the stairs.</p>
+    <h3 id="c-cont-keys">On the day you get the keys</h3>
+    <p>Before you carry anything in, film every room slowly, with the taps, the oven and the inside of the cupboards. Read the meters into the film. Send it to the owner the same day.</p>
+  </article>
+ </div>
+</div>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-cont')) {
+  const nav = s.querySelector('nav'), btn = s.querySelector('.now'), strip = s.querySelector('.strip'), links = [...s.querySelectorAll('.all a')], heads = links.map((a) => s.querySelector(a.hash)), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const bars = links.map((a) => [a.appendChild(document.createElement('i')), strip.appendChild(document.createElement('i'))]); for (const [i] of bars) i.ariaHidden = 'true';
+  // How long a part is: its words, not its height, so a picture or a wide screen does not change the bars.
+  const parts = heads.map((h) => { let n = 0; for (let e = h.nextElementSibling; e && !heads.includes(e); e = e.nextElementSibling) n += e.textContent.split(/\s+/).length; return n; }), most = Math.max(...parts);
+  bars.forEach((pair, i) => { for (const b of pair) b.style.setProperty('--long', parts[i] / most); });
+  const open = (on) => { nav.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };
+  let tops = [], end = 1, at = -2, to = null;
+  const measure = () => { const y = s.getBoundingClientRect().top - s.scrollTop; tops = heads.map((h) => h.getBoundingClientRect().top - y); end = s.querySelector('article').lastElementChild.getBoundingClientRect().bottom - y; follow(); };
+  // In a real page listen on `window` and read `scrollY`; here the frame is what scrolls.
+  function follow() {
+    // Eyes rest about a third of the way down. Over the last screen the line runs on to the bottom, or the end could never be reached.
+    const h = s.clientHeight, room = s.scrollHeight - h, done = s.scrollTop >= room - 2, line = s.scrollTop + h * (.3 + .7 * Math.max(0, 1 - (room - s.scrollTop) / h)), read = tops.map((y, i) => (done ? 1 : Math.max(0, Math.min(1, (line - y) / ((tops[i + 1] ?? end) - y)))));
+    bars.forEach((pair, i) => { for (const b of pair) b.style.setProperty('--read', read[i].toFixed(3)); });
+    const i = to ?? (done ? heads.length - 1 : tops.findLastIndex((y) => y <= line));
+    const min = Math.ceil(parts.reduce((n, w, k) => n + w * (1 - read[k]), 0) / 200), left = done ? 'You have read all of it' : min < 2 ? 'Less than a minute left' : `About ${min} minutes left`;
+    if (s.querySelector('.left').textContent !== left) { s.querySelector('.left').textContent = left; btn.querySelector('small').textContent = done ? 'Finished' : min < 2 ? 'under 1 min' : `${min} min left`; }
+    if (i === at) return; at = i; links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'))); btn.querySelector('b').textContent = i < 0 ? 'Contents' : links[i].firstChild.textContent;
+  }
+  s.addEventListener('scroll', follow, { passive: true }); new ResizeObserver(measure).observe(s.querySelector('article')); document.fonts?.ready.then(measure);
+  // A part that was picked stays the current one until the reader moves the page again.
+  for (const x of ['wheel', 'touchmove', 'pointerdown', 'keydown']) s.addEventListener(x, (e) => { if (!nav.contains(e.target)) to = null; }, { passive: true });
+
+  nav.addEventListener('click', (e) => {
+    if (e.target.closest('.now')) return open(btn.ariaExpanded !== 'true');
+    const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const i = links.indexOf(a), h = heads[i]; open(false); to = i; follow();
+    h.tabIndex = -1; h.focus({ preventScroll: true }); s.scrollTo({ top: tops[i] - parseFloat(getComputedStyle(h).scrollMarginTop), behavior: calm.matches ? 'auto' : 'smooth' });
+  });
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.ariaExpanded === 'true') { open(false); btn.focus(); } });
+  document.addEventListener('pointerdown', (e) => { if (!nav.contains(e.target)) open(false); }); nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget) && !e.relatedTarget.contains(nav)) open(false); });
+}
+</script>

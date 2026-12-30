@@ -1,0 +1,133 @@
+<!--
+id: page-one-thing
+title: A page for one thing: it tips, opens and changes colour as you go down, and the price stays in the glass
+use: a maker with one product, or the one product that deserves its own address
+not: a range; six of these in a row tire anybody
+motion: the jug follows the scroll with a little weight: it pours, a pane of glass slides over it and shows the inside, it comes near, it swings when it is glazed anew
+keys: the page is one scrolling field; the words at the top jump to their part, colours are radio buttons; with less motion the jug changes place without travelling
+picture: jug.webp, made for this kit in white, shine and shadow, and glazed here
+-->
+<style>
+.c-page-one-thing{container-type:inline-size;position:relative;isolation:isolate;font:500 1.0625rem/1.42 var(--font-body)}
+.c-page-one-thing *{box-sizing:border-box}
+.c-page-one-thing :where(h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-page-one-thing :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-page-one-thing :where(p){text-wrap:pretty}
+.c-page-one-thing :is(button,input){font:inherit;color:inherit}
+.c-page-one-thing button{padding:0;border:0;background:none;text-align:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-page-one-thing a{color:inherit;-webkit-tap-highlight-color:transparent}
+.c-page-one-thing img{display:block;max-width:none}
+.c-page-one-thing :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-page-one-thing [hidden]{display:none!important}
+.c-page-one-thing .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-page-one-thing .go{display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}
+.c-page-one-thing .go:active{scale:.96}
+/* It scrolls inside a frame 46rem high. On a page of its own give the root height:100svh. */
+.c-page-one-thing{--ink:oklch(from var(--accent) .2 .07 262);--ground:oklch(from var(--accent) .89 .13 92);overflow:hidden;height:46rem;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(70cqi 34rem at 50% 30%,rgb(255 255 255/.55),#0000),var(--ground);transition:background-color .7s,color .5s}
+.c-page-one-thing .sc{position:absolute;inset:0;overflow:hidden auto;scroll-behavior:smooth;scrollbar-width:none}
+.c-page-one-thing .sc:focus-visible{outline-offset:-6px;border-radius:inherit}
+/* Six screens of scrolling, one stage: the words wait in their places and take turns, so none of them ever crosses the jug. */
+.c-page-one-thing .run{height:calc(46rem*6)}
+.c-page-one-thing .st{position:sticky;top:0;height:46rem;overflow:hidden}
+.c-page-one-thing .j,.c-page-one-thing .shw{pointer-events:none}
+.c-page-one-thing .j{position:absolute;left:0;top:0;width:var(--w,min(50cqi,30rem));height:calc(var(--w,min(50cqi,30rem))*1.02);margin:calc(var(--w,min(50cqi,30rem))*-.51) 0 0 calc(var(--w,min(50cqi,30rem))*-.5);transform-origin:44% 56%;will-change:transform}
+.c-page-one-thing .j canvas,.c-page-one-thing .j svg,.c-page-one-thing .sh{position:absolute;inset:0;width:100%;height:100%}
+.c-page-one-thing .sh{object-fit:cover;object-position:100% 0;left:0;top:0;will-change:transform}
+.c-page-one-thing .shw{position:absolute;left:0;top:0;width:var(--w,min(50cqi,30rem));height:calc(var(--w,min(50cqi,30rem))*1.02);margin:calc(var(--w,min(50cqi,30rem))*-.51) 0 0 calc(var(--w,min(50cqi,30rem))*-.5);overflow:hidden}
+.c-page-one-thing .shw img{height:100%;width:300%;margin-left:-200%}
+.c-page-one-thing .pane{position:absolute;top:2%;height:96%;left:6%;width:76%;border-radius:min(var(--r-l),44px);corner-shape:var(--corner);background:linear-gradient(115deg,rgb(255 255 255/.36),rgb(255 255 255/.04) 30% 70%,rgb(255 255 255/.26));box-shadow:inset 0 0 0 1px rgb(255 255 255/.7),inset 3px 4px 1px -2px #fff,inset -3px -3px 1px -2px rgb(255 255 255/.8),0 34px 50px -24px rgb(0 0 0/.42)}
+.c-page-one-thing .wt{fill:oklch(from var(--accent) .56 .13 235/.92)}
+.c-page-one-thing .tp{fill:oklch(from var(--accent) .86 .07 225)}
+.c-page-one-thing .air{stroke-width:14}
+.c-page-one-thing .j text{font:650 34px var(--font-body);fill:#fff}
+.c-page-one-thing section{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:opacity,transform;padding:clamp(92px,11cqi,120px) clamp(20px,4.4cqi,52px) 9.5rem;display:grid;align-content:center}
+.c-page-one-thing section.now{pointer-events:auto}
+.c-page-one-thing section>*{max-width:21em}
+.c-page-one-thing h2,.c-page-one-thing h3{font-size:clamp(2.75rem,8.2cqi,5.9rem);line-height:.92}
+.c-page-one-thing h3{font-size:clamp(2.4rem,6.6cqi,4.6rem)}
+.c-page-one-thing section p{font-size:1.1875rem;margin-top:18px;max-width:19em}
+.c-page-one-thing .hi{align-content:start;justify-items:center;text-align:center;padding-top:clamp(74px,7.4cqi,86px)}
+.c-page-one-thing .hi h2{font-size:clamp(5.4rem,26cqi,19rem);line-height:.8;max-width:none;white-space:nowrap}
+.c-page-one-thing .hi p{position:absolute;left:clamp(20px,4.4cqi,52px);bottom:8.6rem;font-weight:600;text-align:left;max-width:11em;margin:0}
+.c-page-one-thing .r{justify-items:end}
+.c-page-one-thing .r>*{width:min(40cqi,21em)}
+.c-page-one-thing .l>*{width:min(40cqi,21em)}
+@container (min-width:46rem){.c-page-one-thing .r>p{width:40cqi;max-width:none;padding-right:max(0px,40cqi - 19em)}}
+.c-page-one-thing .m{align-content:end;justify-items:center;text-align:center;padding-bottom:8.4rem}
+.c-page-one-thing .cs{display:flex;gap:4px;margin-top:20px;padding:5px;border-radius:min(var(--radius-control),99px);background:linear-gradient(rgb(255 255 255/.44),rgb(255 255 255/.2));box-shadow:inset 0 0 0 .5px rgb(255 255 255/.7),inset 0 1.5px 1px rgb(255 255 255/.8),inset 0 -5px 10px -6px rgb(255 255 255/.6),0 16px 34px -16px rgb(0 0 0/.45);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.c-page-one-thing .cs label{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;cursor:pointer}
+.c-page-one-thing .cs i{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgb(255 255 255/.85),#0000 46%),var(--c);box-shadow:inset 0 -4px 8px rgb(0 0 0/.22),0 1px 3px rgb(0 0 0/.3);transition:scale .35s var(--spring)}
+.c-page-one-thing .cs input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-page-one-thing .cs :checked+i{scale:1.18;outline:3px solid #fff}
+.c-page-one-thing .cs label:has(:focus-visible){outline:3px solid currentColor}
+.c-page-one-thing .ask{justify-items:center;text-align:center;align-content:end;padding-bottom:7rem}
+.c-page-one-thing .ask .tk{display:flex;align-items:center;gap:12px;min-height:58px;margin-top:22px;padding:0 26px 0 12px;border-radius:min(var(--radius-control),99px);font-weight:600;background:linear-gradient(rgb(255 255 255/.44),rgb(255 255 255/.2));box-shadow:inset 0 0 0 .5px rgb(255 255 255/.7),inset 0 1.5px 1px rgb(255 255 255/.8),inset 0 -5px 10px -6px rgb(255 255 255/.6),0 16px 34px -16px rgb(0 0 0/.45);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.c-page-one-thing .tk i{width:52px;height:34px;border-radius:99px;background:rgb(0 0 0/.24);box-shadow:inset 0 1px 3px rgb(0 0 0/.4);position:relative;transition:background-color .25s}
+.c-page-one-thing .tk i::after{content:"";position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgb(0 0 0/.35);transition:translate .35s var(--spring)}
+.c-page-one-thing .tk[aria-checked=true] i{background:oklch(from var(--accent) .5 .14 155)}
+.c-page-one-thing .tk[aria-checked=true] i::after{translate:18px}
+.c-page-one-thing .ft{position:relative;z-index:1;color:#fff;background:oklch(from var(--accent) .2 .07 262);padding:clamp(34px,5cqi,60px) clamp(20px,4.4cqi,52px) 8.6rem;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:26px 40px}
+.c-page-one-thing .ft h3{font-size:clamp(1.7rem,3.6cqi,2.5rem);line-height:1.05}
+.c-page-one-thing .ft b{display:block;font-weight:650}
+.c-page-one-thing .ft button{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.c-page-one-thing .ft>p:last-child{grid-column:1/-1;border-top:1px solid rgb(255 255 255/.24);padding-top:18px}
+.c-page-one-thing nav{position:absolute;z-index:3;inset:clamp(12px,2cqi,20px) clamp(12px,2cqi,20px) auto;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
+.c-page-one-thing nav>*{pointer-events:auto}
+.c-page-one-thing nav b{font-size:1.25rem;font-weight:650;padding-left:clamp(8px,2.4cqi,32px)}
+.c-page-one-thing nav div{display:flex;padding:4px;border-radius:min(var(--radius-control),99px);background:linear-gradient(rgb(255 255 255/.44),rgb(255 255 255/.2));box-shadow:inset 0 0 0 .5px rgb(255 255 255/.7),inset 0 1.5px 1px rgb(255 255 255/.8),inset 0 -5px 10px -6px rgb(255 255 255/.6),0 16px 34px -16px rgb(0 0 0/.45);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.c-page-one-thing nav button{min-height:46px;padding:0 16px;border-radius:min(var(--radius-control),99px);font-weight:600;transition:background-color .25s}
+.c-page-one-thing nav button[aria-current=true]{background:rgb(255 255 255/.75);color:#000}
+.c-page-one-thing .bar{position:absolute;z-index:3;left:50%;translate:-50%;bottom:clamp(12px,2cqi,20px);display:flex;align-items:center;gap:8px 18px;padding:9px 9px 9px 26px;border-radius:min(var(--radius-control),40px);color:var(--ink);background:linear-gradient(rgb(255 255 255/.8),rgb(255 255 255/.56));box-shadow:inset 0 0 0 .5px rgb(255 255 255/.8),inset 0 2px 1px rgb(255 255 255/.95),inset 0 -6px 12px -6px rgb(255 255 255/.8),0 24px 44px -18px rgb(0 0 0/.5);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);color:#000}
+.c-page-one-thing .bar p{font-weight:600;line-height:1.25;white-space:nowrap}
+.c-page-one-thing .bar strong{font-size:1.75rem;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-weight:var(--display-weight);font-variant-numeric:tabular-nums;min-width:3.3em;text-align:right}
+.c-page-one-thing .n{display:flex;align-items:center;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.08)}
+.c-page-one-thing .n button{width:48px;height:48px;border-radius:50%;font-size:1.5rem;line-height:1;text-align:center}
+.c-page-one-thing .n output{min-width:1.3em;text-align:center;font-weight:650;font-variant-numeric:tabular-nums}
+.c-page-one-thing .n [disabled]{opacity:.35}
+.c-page-one-thing .bar .go{color:#fff;background:linear-gradient(rgb(255 255 255/.24),#0000 60%),#000;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 1px 2px rgb(0 0 0/.3),0 16px 26px -14px rgb(0 0 0/.7)}
+@media (hover:hover){.c-page-one-thing nav button:not([aria-current=true]):hover{background:rgb(255 255 255/.3)}}
+@container (max-width:45.99rem){.c-page-one-thing .r,.c-page-one-thing .l{align-content:end;justify-items:start;padding-bottom:9rem}.c-page-one-thing .r>*,.c-page-one-thing .l>*{width:auto}.c-page-one-thing .ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.c-page-one-thing .ft h3{grid-column:1/-1}}
+@container (max-width:39.99rem){.c-page-one-thing nav b{display:none}.c-page-one-thing nav{justify-content:center}.c-page-one-thing nav button{padding:0 14px}.c-page-one-thing .bar{left:12px;right:12px;translate:none;padding:9px 9px 9px 18px;gap:8px}.c-page-one-thing .bar p{display:none}.c-page-one-thing .bar strong{min-width:0;flex:1;text-align:left;font-size:1.5rem}.c-page-one-thing .bar .go{padding:0 20px}.c-page-one-thing .n button{width:44px}.c-page-one-thing .hi{padding-top:6.4rem}.c-page-one-thing .hi p{bottom:6.6rem;right:20px;max-width:none;text-align:center}.c-page-one-thing .r,.c-page-one-thing .l{padding-bottom:7.4rem}.c-page-one-thing .m,.c-page-one-thing .ask{padding-bottom:7.2rem}.c-page-one-thing .cs label{width:50px;height:50px}.c-page-one-thing .cs i{width:36px;height:36px}.c-page-one-thing section p{margin-top:12px;font-size:1.125rem}}
+@media (scripting:none){.c-page-one-thing .run,.c-page-one-thing .st{height:auto}.c-page-one-thing .st{position:static}.c-page-one-thing section{position:static;opacity:1;pointer-events:auto;min-height:24rem}.c-page-one-thing :is(.j,.shw,.bar,.cs,.tk){display:none}}
+@media (prefers-reduced-motion:reduce){.c-page-one-thing .sc{scroll-behavior:auto}}
+@media (prefers-reduced-transparency:reduce){.c-page-one-thing .bar,.c-page-one-thing nav div,.c-page-one-thing .cs{background:#fff;color:#000}}
+@media (prefers-reduced-motion:reduce){.c-page-one-thing *,.c-page-one-thing ::before,.c-page-one-thing ::after{transition:none!important;animation:none!important}}
+</style>
+<div class="c-page-one-thing"><div class="sc" tabindex="0" role="region" aria-label="The jug, a page to scroll">
+  <div class="run"><div class="st">
+  <section class="hi" aria-labelledby="page-one-thing-h"><h2 id="page-one-thing-h">One jug</h2><p>It is all we make. Go down, it shows you why.</p></section>
+  <div class="shw" aria-hidden="true"><img src="pictures/jug.webp" alt=""></div><div class="j" aria-hidden="true"><canvas></canvas>
+    <svg viewBox="0 0 860 877"><defs><clipPath class="cin"><path d="M262 172C262 250 262 330 232 392 200 455 158 495 157 552 158 610 190 660 222 706 250 738 320 746 384 746 450 746 520 738 546 698 574 650 606 610 607 552 606 500 575 440 540 392 512 345 506 270 505 172 440 190 330 190 262 172Z"/></clipPath><clipPath class="cp"><rect y="0" width="654" height="877"/></clipPath></defs><g class="cut"><g><path class="air" d="M262 172C262 250 262 330 232 392 200 455 158 495 157 552 158 610 190 660 222 706 250 738 320 746 384 746 450 746 520 738 546 698 574 650 606 610 607 552 606 500 575 440 540 392 512 345 506 270 505 172 440 190 330 190 262 172Z" stroke-width="13"/><g class="in"><rect class="wt" x="120" y="0" width="520" height="700"/><ellipse class="tp" cx="380" rx="300" ry="13"/><path d="M262 330h44M262 455h36M262 580h36" stroke="#fff" stroke-width="5" stroke-linecap="round"/><text x="322" y="313">1.2 litres</text><text x="322" y="467">0.8</text><text x="322" y="592">0.4</text></g></g></g></svg><div class="pane"></div></div>
+  <section class="r"><h3>It stops when you stop</h3><p>The lip is pinched by hand while the clay is wet. Tip it back and the last drop runs home, not down the side.</p></section>
+  <section class="l"><h3>Four glasses, not five</h3><p>1.2 litres up to the neck. Full, it weighs 2.1 kilos, and that is as much as a wrist likes to hold out over a table.</p></section>
+  <section class="r"><h3>A whole hand goes in</h3><p>The handle leaves 11 centimetres. Four fingers fit, and they still fit in a rubber glove.</p></section>
+  <section class="m"><h3 class="cn" aria-live="polite"></h3><fieldset class="cs" role="radiogroup" aria-label="Colour of the jug"></fieldset></section>
+  <section class="ask"><h3>Put it on the table</h3><p>Three working days to your door, €5 for one or for six. If it breaks on the way, we send another and you keep the pieces.</p><button class="tk" type="button" role="switch" aria-checked="false"><i></i>With a ribbon, €4</button></section></div></div>
+  <footer class="ft"><h3>One jug, one kiln, one page</h3><p><b>The jug</b>24 cm high, stoneware, any machine</p><p><b>Back</b>A month to change your mind</p><button type="button" data-to="0">Up to the top</button><p>A sample page. The jug was drawn by a computer, and nothing here can be bought.</p></footer>
+</div><nav aria-label="Parts of this page"><b>One jug</b><div><button type="button" data-to="1">Pouring</button><button type="button" data-to="2">Inside</button><button type="button" data-to="4">Colours</button></div></nav>
+<div class="bar"><p></p><strong></strong><div class="n"><button type="button" data-d="-1" aria-label="One jug fewer">−</button><output></output><button type="button" data-d="1" aria-label="One jug more">+</button></div><button class="go" type="button"></button></div><span class="sr" role="status"></span></div>
+<script type="module" async>
+const PRICE = 48, RIBBON = 4, POST = 5, INK = 'oklch(from var(--accent) .2 .07 262)', GLAZE = [['Cobalt', 'oklch(from var(--accent) .47 .19 262)', 'oklch(from var(--accent) .89 .13 92)', INK], ['Tomato', 'oklch(from var(--accent) .62 .21 30)', 'oklch(from var(--accent) .87 .07 225)', INK], ['Butter', 'oklch(from var(--accent) .88 .14 92)', 'oklch(from var(--accent) .4 .15 264)', '#fff'], ['Leaf', 'oklch(from var(--accent) .62 .14 150)', 'oklch(from var(--accent) .86 .09 5)', 'oklch(from var(--accent) .25 .09 5)'], ['Chalk', '#fff', 'oklch(from var(--accent) .68 .17 38)', 'oklch(from var(--accent) .18 .06 35)']];
+/* Where the jug is in each part: x and y in hundredths of the frame, degrees, size; first wide, then narrow. */
+const WIDE = [[50, 60, 0, 1.02], [31, 46, -56, 1.05], [71, 47, 0, 1.12], [7, 62, 0, 2.05], [50, 35, 0, .84], [50, 32, 0, .66]], SLIM = [[53, 55, 0, 1.06], [54, 35, -52, .84], [55, 35, 0, .92], [16, 35, 0, 1.3], [53, 42, 0, 1], [52, 32, 0, .74]];
+const pic = new Image(); pic.src = 'pictures/jug.webp'; let set = 0;
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-page-one-thing')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
+  const $ = (q) => s.querySelector(q), sc = $('.sc'), j = $('.j'), shw = $('.shw'), c = $('canvas'), me = set++, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, parts = ['hi', 'r', 'l', 'r', 'm', 'ask'].map((x, i) => s.querySelectorAll('section')[i]), money = (n) => `€${n}`; let tone = 0, n = 1, bag = false, t = 0, raf = 0, swing = 0, sv = 0, last = 0;
+  $('.cin').id = `page-one-thing-${me}-in`; $('.cp').id = `page-one-thing-${me}-p`; $('.in').setAttribute('clip-path', `url(#page-one-thing-${me}-in)`); $('.cut').setAttribute('clip-path', `url(#page-one-thing-${me}-p)`);
+  $('.cs').innerHTML = GLAZE.map(([name, c], i) => `<label style="--c:${c}"><input type="radio" name="page-one-thing-${me}" value="${i}" aria-label="${name}"${i ? '' : ' checked'}><i></i></label>`).join('');
+  const real = (x) => { const i = document.createElement('i'); i.style.color = x; s.append(i); const v = getComputedStyle(i).color; i.remove(); return v; };
+  const glaze = () => { const go = () => { c.width = 860; c.height = 877; const q = c.getContext('2d'), d = (x) => q.drawImage(pic, x, 0, 860, 877, 0, 0, 860, 877); d(0); q.globalCompositeOperation = 'multiply'; q.fillStyle = real(GLAZE[tone][1]); q.fillRect(0, 0, 860, 877); q.globalCompositeOperation = 'destination-in'; d(0); q.globalCompositeOperation = 'source-over'; d(860); }; pic.complete && pic.naturalWidth ? go() : pic.addEventListener('load', go, { once: true }); const [name, g, bg, ink] = GLAZE[tone]; s.style.setProperty('--ground', bg); s.style.setProperty('--ink', ink); $('.cn').textContent = name; $('.air').style.fill = `color-mix(in oklab,${g} 46%,#000)`; $('.air').style.stroke = `color-mix(in oklab,${g} 22%,#fff)`; };
+  const sum = (say) => { const all = n * PRICE + ($('.tk').ariaChecked === 'true' ? RIBBON : 0); $('.bar p').innerHTML = bag ? 'In your bag,<br>a sample' : `In ${GLAZE[tone][0].toLowerCase()}${$('.tk').ariaChecked === 'true' ? ',<br>with a ribbon' : ',<br>post is ' + money(POST)}`; $('strong').textContent = money(all); $('output').textContent = n; $('[data-d="-1"]').disabled = n < 2; $('[data-d="1"]').disabled = n > 5; $('.bar .go').textContent = bag ? 'Take it out' : 'Take it'; if (say) $('.sr').textContent = say; };
+  const mix = (a, b, k) => a + (b - a) * k, clamp = (x) => Math.max(0, Math.min(1, x)), soft = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const want = () => Math.min(parts.length - 1, sc.scrollTop / sc.clientHeight);
+  const draw = () => { parts.forEach((e, q) => { const d = t - q, o = clamp(1.9 - Math.abs(d) * 4.6); e.style.opacity = o; e.style.transform = calm ? '' : `translateY(${(-d * 90).toFixed(1)}px)`; e.classList.toggle('now', o > .5); for (const b of e.querySelectorAll('button,a')) b.tabIndex = o > .05 ? 0 : -1; }); const W = s.clientWidth, H = sc.clientHeight, P = W < 736 ? SLIM : WIDE, i = Math.max(0, Math.min(P.length - 2, Math.floor(t))), k = soft((t - i - .12) / .76), v = P[i].map((x, q) => mix(x, P[i + 1][q], k)), w = Math.min(W < 736 ? W * .84 : W * .5, H * .66, 480); s.style.setProperty('--w', `${w}px`); const at = `translate3d(${W * v[0] / 100}px,${H * v[1] / 100}px,0)`; j.style.transform = `${at} rotate(${v[2] + swing}deg) scale(${v[3]})`; shw.style.transform = `${at} scale(${v[3]})`; shw.style.opacity = clamp(1 + v[2] / 14);
+    /* The pane comes from the right, stays while the inside is read, and leaves to the left. */
+    const q = mix(1.7, 0, soft((t - 1.5) / .42)) - soft((t - 2.2) / .42) * 1.9, L = 52 + q * 654, y = mix(730, 332, soft((t - 1.72) / .3)); $('.pane').style.transform = `translateX(${q * 100}%)`; $('.pane').style.visibility = Math.abs(q) > 1.6 ? 'hidden' : ''; $('.cp rect').setAttribute('x', L); $('.wt').setAttribute('y', y); $('.tp').setAttribute('cy', y); };
+  const run = () => { if (raf) return; last = performance.now(); const go = (now) => { let dt = Math.min(.1, (now - last) / 1000); last = now; const to = want(), goal = calm ? Math.round(to) : to; t = calm ? goal : mix(t, goal, 1 - Math.exp(-dt * 11)); for (; dt > 0; dt -= .008) { sv += (-160 * swing - 7 * sv) * .008; swing += sv * .008; } if (calm) swing = sv = 0; draw(); const cur = Math.round(to); for (const b of s.querySelectorAll('nav button')) { const me = +b.dataset.to; b.setAttribute('aria-current', String(cur === me || me === 2 && cur === 3)); } raf = Math.abs(goal - t) > .0008 || Math.abs(swing) + Math.abs(sv) > .05 ? requestAnimationFrame(go) : 0; }; raf = requestAnimationFrame(go); };
+  sc.addEventListener('scroll', run, { passive: true }); new ResizeObserver(() => { t = want(); draw(); run(); }).observe(s);
+  /* Tab reaches the words that wait: the page goes to them. */
+  parts.forEach((e, i) => e.addEventListener('focusin', () => { if (Math.abs(want() - i) > .3) sc.scrollTo({ top: i * sc.clientHeight }); })); $('.cs').addEventListener('change', (e) => { tone = +e.target.value; sv = 130; glaze(); sum(); run(); });
+  s.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.to) { sc.scrollTo({ top: +b.dataset.to * sc.clientHeight }); if (b.dataset.to === '0') sc.focus({ preventScroll: true }); } else if (b.dataset.d) { n = Math.max(1, Math.min(6, n + +b.dataset.d)); bag = false; sum(`${n} jugs, ${n * PRICE} euro`); } else if (b.matches('.tk')) { b.ariaChecked = String(b.ariaChecked !== 'true'); sum(); } else { bag = !bag; sum(bag ? `${n} in your bag. This is a sample, nothing is ordered.` : 'Taken out again.'); } }); glaze(); sum();
+})();
+</script>

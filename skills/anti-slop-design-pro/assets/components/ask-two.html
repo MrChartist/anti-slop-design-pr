@@ -1,0 +1,48 @@
+<!--
+id: ask-two
+title: Two doors, and what is behind each
+use: a page that speaks to two kinds of people who want opposite things: lend and borrow, teach and learn, hire and look
+not: three or more kinds, or a second door nobody takes; then say the main thing and link the other
+motion: the door you press widens in 460ms and the other makes room; the words behind it rise in as it opens
+keys: Tab to a door, Enter or Space opens it; arrows go from one to the other
+picture: one for each door, upright, with somebody or something to stand for it
+-->
+<style>
+.c-ask-two{--gap:clamp(8px,1.4cqi,14px);container-type:inline-size;font-family:var(--font-body)}
+.c-ask-two h2{margin:0;font:var(--display-weight) clamp(2rem,5.6cqi,3.6rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;margin-bottom:clamp(18px,3cqi,32px)}
+.c-ask-two .doors{display:flex;gap:var(--gap);height:clamp(28rem,54cqi,36rem)}
+.c-ask-two .door{position:relative;isolation:isolate;overflow:hidden;flex:1 1 0;min-width:0;min-height:0;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000;transition:flex-grow .34s var(--ease-out)}
+.c-ask-two .open{flex-grow:2.6}
+.c-ask-two .door>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:var(--p,50% 50%);transition:scale .9s var(--ease-out)}.c-ask-two .open>img{scale:1.04}
+.c-ask-two .door::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 26%,rgb(0 0 0/.62))}
+.c-ask-two .who{all:unset;box-sizing:border-box;position:absolute;inset:0;display:grid;align-content:end;padding:clamp(20px,3.4cqi,36px);font:var(--display-weight) clamp(1.5rem,3.6cqi,2.4rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 24px rgb(0 0 0/.5);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:opacity .2s var(--ease-out)}
+.c-ask-two .who i{position:absolute;top:clamp(14px,2.2cqi,22px);right:clamp(14px,2.2cqi,22px);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:rotate .4s var(--spring),scale .4s var(--spring)}.c-ask-two .who svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-ask-two .who:active i{scale:.92}@media (hover:hover){.c-ask-two .who:hover i{rotate:45deg}}
+.c-ask-two .who:focus-visible{outline:3px solid #fff;outline-offset:-10px;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-ask-two .open .who{opacity:0;pointer-events:none;transition-delay:0s}.c-ask-two .open .who:focus-visible{opacity:1;color:#0000;text-shadow:none}
+.c-ask-two .in{position:absolute;inset:auto clamp(12px,2.2cqi,24px) clamp(12px,2.2cqi,24px);max-width:30rem;display:grid;gap:14px;justify-items:start;padding:clamp(20px,3cqi,30px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:opacity .26s .16s,translate .4s .12s var(--ease-out),visibility .3s}
+.c-ask-two.js .door:not(.open) .in{opacity:0;visibility:hidden;translate:0 26px;transition-delay:0s}
+.c-ask-two .in b{margin:0;font:var(--display-weight) clamp(1.6rem,3.6cqi,2.25rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-ask-two .in p{margin:0;max-width:40ch;font-weight:500}
+.c-ask-two .open .in{transition:opacity .26s .16s,translate .4s .12s var(--ease-out)}
+.c-ask-two .go{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:linear-gradient(#fff,rgb(255 255 255/.9));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5)}
+.c-ask-two .go:active{scale:.965;box-shadow:inset 0 3px 7px rgb(0 0 0/.24)}.c-ask-two .go:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px rgb(0 0 0/.55)}
+@media (hover:hover){.c-ask-two .door:not(.open):hover>img{scale:1.03}}
+@container (max-width:44rem){.c-ask-two .doors{flex-direction:column;height:42rem}.c-ask-two .open{flex-grow:3.4}}
+@media (prefers-reduced-motion:reduce){.c-ask-two :is(.door,.door>img,.who,.who i,.in,.go){transition:none}}
+.c-ask-two:not(.js) .who{align-content:start;padding-right:90px}
+</style>
+<section class="c-ask-two" aria-labelledby="ask-two-h"><h2 id="ask-two-h">Which one are you today?</h2>
+  <div class="doors">
+    <div class="door" style="--p:58% 30%"><img src="pictures/person-paint.webp" alt="A man holds a paint sample up against a wall of samples in many colours"><button class="who" type="button" aria-expanded="false">I want it painted<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></i></button>
+      <div class="in"><b>Send us a picture of the thing</b><p>A door, a boat, a shop sign. You get a price by the evening and three samples by post, painted by the hand that will do it.</p><a class="go" href="#send">Send a picture</a></div></div>
+    <div class="door" style="--p:62% 40%"><img src="pictures/person-wing.webp" alt="A woman leans over an aeroplane wing and paints a large white star on it"><button class="who" type="button" aria-expanded="false">I want to paint it myself<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></i></button>
+      <div class="in"><b>Four evenings and one good brush</b><p>You start with a straight line and go home with a sign of your own. Eight people, paint on us, bring an apron.</p><a class="go" href="#evenings">See the evenings</a></div></div>
+  </div>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-ask-two')) {
+  s.classList.add('js'); const doors = [...s.querySelectorAll('.door')], who = doors.map((d) => d.querySelector('.who'));
+  const open = (i) => doors.forEach((d, k) => { d.classList.toggle('open', k === i); who[k].setAttribute('aria-expanded', k === i); });
+  who.forEach((b, i) => { b.onclick = () => open(i); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d && who[i + d]) { e.preventDefault(); who[i + d].focus(); open(i + d); } }; });
+}
+</script>

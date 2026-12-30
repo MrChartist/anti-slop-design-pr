@@ -1,0 +1,114 @@
+<!--
+id: dialog-sheet
+title: Dialog on a desk, sheet in a hand
+use: a short task that needs the page behind it to wait, in three sizes: a yes or no, a list to check, a whole plan
+not: anything long, or a plain question that undo would answer
+motion: grows from the button that opened it; on a phone it rises, follows the finger, rests at half or full height and can be thrown away
+keys: Escape closes, focus is kept inside and given back (native dialog); arrows on the handle change the height
+picture: your own, wide; a second one for the whole plan
+-->
+<style>
+.c-dialog-sheet{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;min-height:36rem;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-4);padding:clamp(18px,4cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-dialog-sheet>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.c-dialog-sheet::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.65),rgb(0 0 0/.1) 45%,rgb(0 0 0/.7))}
+.c-dialog-sheet h2{margin:0;font:var(--display-weight) clamp(2.2rem,8.4cqi,4.8rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-dialog-sheet h2+p{margin:.9rem 0 0;font-size:var(--text-3);font-weight:500}
+.c-dialog-sheet .row{display:flex;flex-wrap:wrap;gap:10px}
+.c-sheetbtn{font:600 1rem var(--font-body);min-height:48px;padding:0 1.4rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);cursor:pointer;transition:scale .35s var(--spring)}
+.c-sheetbtn:active{scale:.96}
+.c-sheetbtn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-sheetbtn.quiet{background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-dialog-sheet>.row .c-sheetbtn:focus-visible{outline-color:#fff}
+.c-dialog-sheet>.row .quiet{background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-sheet{border:0;padding:0;color:var(--ink);background:var(--surface);border-radius:var(--r-l);corner-shape:var(--corner);box-shadow:var(--frost-edge);width:min(30rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:hidden;overscroll-behavior:contain;opacity:0;scale:.9;transform-origin:var(--from,50% 50%);transition:opacity var(--t-small) var(--ease-out),scale var(--t-panel) var(--ease-out),translate var(--t-panel) var(--ease-out),overlay var(--t-panel) allow-discrete,display var(--t-panel) allow-discrete}
+.c-sheet[open]{display:flex;flex-direction:column;opacity:1;scale:1}
+@starting-style{.c-sheet[open]{opacity:0;scale:.9}}
+.c-sheet::backdrop{background:rgb(0 0 0/.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity var(--t-panel) var(--ease-out),overlay var(--t-panel) allow-discrete,display var(--t-panel) allow-discrete}
+.c-sheet[open]::backdrop{opacity:1}
+@starting-style{.c-sheet[open]::backdrop{opacity:0}}
+.c-sheet[data-size=large]{width:min(42rem,calc(100vw - 2rem))}
+.c-sheet[data-size=full]{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+.c-sheet .in{min-height:0;overflow:auto;padding:clamp(20px,5vw,34px)}.c-sheet .in[hidden]{display:none}
+.c-sheet[data-size=full] .in{box-sizing:border-box;width:min(36rem,100%);margin:auto}
+.c-sheet h2{font:var(--display-weight) clamp(1.6rem,6vw,2.2rem)/1.08 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;margin:0 0 var(--space-2)}
+.c-sheet p{margin:0 0 var(--space-4);color:var(--muted);text-wrap:balance}
+.c-sheet .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.c-sheet ol{display:grid;gap:8px;margin:0 0 var(--space-4);padding:0;list-style:none}
+.c-sheet li label{display:flex;align-items:center;gap:1rem;min-height:56px;padding:0 1.1rem;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);font-weight:600;cursor:pointer}.c-sheet li small{margin-left:auto;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.c-sheet li input{width:22px;height:22px;margin:0;accent-color:var(--accent)}
+.c-sheet .bay{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:32rem;margin:0 0 var(--space-4);padding:14px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
+.c-sheet .bay b{display:grid;place-items:center;aspect-ratio:1;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);font:600 var(--text-3) var(--font-body);font-variant-numeric:tabular-nums}.c-sheet .bay b.new{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
+.c-sheet .bay i{display:grid;place-items:center;aspect-ratio:1;border-radius:var(--r-s);corner-shape:var(--corner);border:1.5px dashed var(--muted);opacity:.5}
+.c-sheet .grab{display:none}
+@media (max-width:40rem){
+  .c-sheet,.c-sheet[data-size]{width:100%;max-width:none;margin:auto 0 0;border-radius:var(--r-l) var(--r-l) 0 0;scale:1!important;opacity:1;translate:0 100%;padding-bottom:env(safe-area-inset-bottom)}
+  .c-sheet[data-size=large],.c-sheet[data-size=full]{height:calc(100dvh - 12px);max-height:calc(100dvh - 12px)}
+  .c-sheet[open]{translate:0 calc(var(--rest,0px) + var(--drag,0px))}
+  @starting-style{.c-sheet[open]{translate:0 100%;opacity:1}}
+  .c-sheet.held{transition:none}
+  .c-sheet .grab{flex:none;display:grid;place-items:center;width:100%;height:44px;margin-bottom:-12px;padding:0;border:0;background:none;color:var(--muted);touch-action:none;cursor:grab}
+  .c-sheet .grab::before{content:"";width:40px;height:5px;border-radius:3px;background:currentColor;opacity:.6}
+  .c-sheet .grab:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+  .c-sheet .in{padding-top:var(--space-2)}
+  .c-sheet .acts>*{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.c-sheet,.c-sheet::backdrop{transition:opacity 120ms linear;scale:1!important}.c-sheetbtn{transition:none}}
+</style>
+<section class="c-dialog-sheet">
+  <img src="pictures/city-1.webp" alt="Light trails on a city road at dusk">
+  <div><h2>The 16:00 truck<br>is loading</h2><p>Bay 3, eight orders, one of them late.</p></div>
+  <div class="row"><button class="c-sheetbtn" data-open="move-order" data-size="small">Move this order</button><button class="c-sheetbtn quiet" data-open="move-order" data-size="large">Check the stops</button><button class="c-sheetbtn quiet" data-open="move-order" data-size="full">Loading plan</button></div>
+</section>
+<dialog class="c-sheet" id="move-order" data-size="small" aria-labelledby="move-title">
+  <button type="button" class="grab" aria-label="Height of the sheet: arrows up and down"></button>
+  <form method="dialog" class="in" data-v="small">
+    <h2 id="move-title">Move order 8841 to the 18:30 truck?</h2>
+    <p>It leaves from bay 3. The customer is told the new time.</p>
+    <div class="acts"><button class="c-sheetbtn quiet" value="keep" data-first>Leave it</button><button class="c-sheetbtn" value="move">Move it</button></div>
+  </form>
+  <form method="dialog" class="in" data-v="large" hidden>
+    <h2 id="dialog-sheet-stops">Five stops before six</h2>
+    <p>Tick each one as the driver confirms it.</p>
+    <ol><li><label><input type="checkbox" data-first>Mill Lane School<small>16:20</small></label></li><li><label><input type="checkbox">Hallam Road Stores<small>16:45</small></label></li><li><label><input type="checkbox">The Old Dairy<small>17:05</small></label></li><li><label><input type="checkbox">Station Yard Café<small>17:30</small></label></li><li><label><input type="checkbox">Ford Street Kitchen<small>17:50</small></label></li></ol>
+    <div class="acts"><button class="c-sheetbtn">Done</button></div>
+  </form>
+  <form method="dialog" class="in" data-v="full" hidden>
+    <h2 id="dialog-sheet-plan">Loading plan, 16:00</h2>
+    <p>Last in is first out. Order 8841, marked, goes by the door.</p>
+    <div class="bay" role="img" aria-label="Truck floor, crates by order number; 8841 is by the door"><b>8836</b><b>8838</b><b>8839</b><i></i><b>8834</b><b>8835</b><i></i><i></i><b>8840</b><b class="new">8841</b><b>8842</b><i></i></div>
+    <div class="acts"><button class="c-sheetbtn quiet" value="keep" data-first>Close</button><button class="c-sheetbtn">Plan is right</button></div>
+  </form>
+</dialog>
+<script type="module" async>
+const phone = () => matchMedia('(max-width:40rem)').matches;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-open]');
+  if (b) {
+    const d = document.getElementById(b.dataset.open), size = b.dataset.size || 'small'; d.dataset.size = size; let v;
+    for (const p of d.querySelectorAll('.in')) { p.hidden = p.dataset.v !== size; if (!p.hidden) v = p; }
+    d.setAttribute('aria-labelledby', v.querySelector('h2').id); d.style.removeProperty('--from');
+    d.style.setProperty('--rest', size === 'large' && phone() ? `${innerHeight - 12 - innerHeight / 2}px` : '0px'); d.showModal(); v.querySelector('[data-first]').focus({ preventScroll: true });
+    if (!phone() && size !== 'full') { const r = b.getBoundingClientRect(), x = d.offsetLeft, y = d.offsetTop; d.style.setProperty('--from', `${r.x + r.width / 2 - x}px ${r.y + r.height / 2 - y}px`); }
+  }
+  if (e.target.matches('dialog.c-sheet') && e.clientX + e.clientY) { const r = e.target.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.target.close(); }
+});
+for (const d of document.querySelectorAll('.c-sheet')) {
+  const g = d.querySelector('.grab'); let y0, seen = [];
+  const rest = () => parseFloat(d.style.getPropertyValue('--rest')) || 0, stops = () => d.dataset.size === 'small' ? [0] : [0, d.offsetHeight - innerHeight / 2], go = (y) => d.style.setProperty('--rest', `${y}px`);
+  g.addEventListener('pointerdown', (e) => { e.preventDefault(); g.focus({ preventScroll: true }); y0 = e.clientY; seen = [[e.timeStamp, y0]]; g.setPointerCapture(e.pointerId); d.classList.add('held'); });
+  g.addEventListener('pointermove', (e) => { if (y0 === undefined) return; seen.push([e.timeStamp, e.clientY]); if (seen.length > 30) seen.shift(); const dy = e.clientY - y0, top = -rest(); d.style.setProperty('--drag', `${dy > top ? dy : top + (dy - top) / 6}px`); });
+  const end = (e) => {
+    if (y0 === undefined) return; const y = e.type === 'pointercancel' ? seen.at(-1)[1] : e.clientY, at = rest() + y - y0; y0 = undefined; d.classList.remove('held');
+    // The speed of a throw is what the finger did in the last 80ms; before that it may have rested.
+    const from = seen.findLast((s) => e.timeStamp - s[0] >= 80) || seen[0], v = (y - from[1]) / Math.max(16, Math.min(96, e.timeStamp - from[0]));
+    const all = [...stops(), d.offsetHeight], low = stops().at(-1), shut = low + Math.min(120, (d.offsetHeight - low) * 0.3);
+    let to; if (v > 0.4 && at > 24) to = all.find((s) => s > at + 8) ?? d.offsetHeight; else if (v < -0.4) to = [...all].reverse().find((s) => s < at - 8) ?? 0; else to = at > shut ? d.offsetHeight : stops().reduce((a, b) => Math.abs(b - at) < Math.abs(a - at) ? b : a);
+    d.style.removeProperty('--drag'); if (to >= d.offsetHeight) d.close(); else go(to);
+  };
+  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+  g.addEventListener('keydown', (e) => { const s = stops(), i = e.key === 'ArrowUp' ? 0 : e.key === 'ArrowDown' ? s.length - 1 : -1; if (i >= 0) { e.preventDefault(); go(s[i]); } });
+  // Measured inside the sheet, so it holds while the sheet is still on its way up.
+  d.addEventListener('focusin', (e) => { if (e.target !== g && rest() && innerHeight - d.offsetHeight + rest() + e.target.getBoundingClientRect().bottom - d.getBoundingClientRect().top > innerHeight) go(0); });
+  d.addEventListener('close', () => d.style.removeProperty('--drag'));
+}
+</script>

@@ -1,0 +1,54 @@
+<!--
+id: btn-price-roll
+title: A buy button whose price rolls when the size changes
+use: one thing in a few sizes or kinds, each with its own price, where the choice and the buying sit together
+not: more than four prices, or a price that depends on several choices; show the sum instead
+motion: each figure of the price rolls to its place, the last one first, 500ms; the print grows on the wall on a spring; the difference is said once and goes
+keys: arrows change the size, Tab goes on to the button, Enter buys
+picture: a plain wall with one thing of known size in it, and the picture that is for sale
+-->
+<style>
+.c-btn-price-roll{--t:oklch(from var(--accent) .25 .02 250);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .78 .006 260);color:var(--t);font-family:var(--font-body)}
+/* The room is taller than wide: its empty left side is laid down twice more, turned, to make the wall go on. */
+.c-btn-price-roll .in{height:35rem}
+.c-btn-price-roll .room{position:absolute;right:0;top:-84px;height:800px;width:600px;z-index:-1}
+.c-btn-price-roll .room>img,.c-btn-price-roll .on{position:absolute;top:0;height:800px;width:600px;max-width:none}.c-btn-price-roll .room>img{left:0}
+.c-btn-price-roll .on{width:240px;overflow:hidden;right:599px;scale:-1 1}.c-btn-price-roll .on+.on{right:838px;scale:1}.c-btn-price-roll .on img{height:800px;width:600px;max-width:none}
+.c-btn-price-roll .art{position:absolute;left:36%;top:30.5%;width:calc(var(--cm)*3.3px);aspect-ratio:3/2;translate:-50% -50%;padding:calc(var(--cm)*.17px);background:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.2),2px 3px 3px rgb(0 0 0/.22),14px 24px 34px -8px rgb(0 0 0/.42);transition:width .55s var(--spring),padding .55s var(--spring)}.c-btn-price-roll .art img{display:block;width:100%;height:100%;object-fit:cover;box-shadow:inset 0 0 0 1px rgb(0 0 0/.2)}
+.c-btn-price-roll h2{position:absolute;left:clamp(24px,5cqi,56px);top:clamp(24px,4.6cqi,50px);margin:0;font:var(--display-weight) clamp(3rem,7cqi,5rem)/.94 var(--font-display);letter-spacing:-.055em;font-stretch:var(--display-stretch)}
+.c-btn-price-roll .buy-it{position:absolute;left:clamp(24px,5cqi,56px);bottom:clamp(24px,4.6cqi,50px);width:21.5rem}
+.c-btn-price-roll fieldset{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 12px;padding:5px;border:0;border-radius:34px;background:rgb(255 255 255/.42);box-shadow:inset 0 1px 3px rgb(0 0 0/.22),0 1px 0 rgb(255 255 255/.5)}
+.c-btn-price-roll label{position:relative;display:grid;place-items:center;height:56px;border-radius:28px;font-weight:600;font-size:1.0625rem;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-btn-price-roll label:has(:checked){background:linear-gradient(#fff,oklch(from var(--accent) .95 .004 250));box-shadow:0 1px 1px rgb(0 0 0/.16),0 8px 14px -6px rgb(0 0 0/.36)}.c-btn-price-roll label:has(:focus-visible){outline:3px solid var(--t);outline-offset:2px}
+.c-btn-price-roll input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.c-btn-price-roll button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;width:100%;height:92px;padding:0 32px;border-radius:min(var(--radius-control),46px);color:#fff;background:radial-gradient(80% 90% at 50% -20%,rgb(255 255 255/.34),#0000 70%),oklch(from var(--accent) .24 .035 220);box-shadow:inset 0 1px .5px rgb(255 255 255/.5),inset 0 -2px 4px rgb(0 0 0/.4),0 2px 3px rgb(0 0 0/.3),0 26px 40px -16px rgb(0 0 0/.65);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:scale .3s var(--spring)}
+.c-btn-price-roll button:active{scale:.98;box-shadow:inset 0 4px 10px rgb(0 0 0/.6)}.c-btn-price-roll button:focus-visible{outline:3px solid var(--t);outline-offset:4px}
+.c-btn-price-roll .do{font-weight:600;font-size:1.1875rem}.c-btn-price-roll .sum{display:flex;font:var(--display-weight) 3rem/1 var(--font-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.c-btn-price-roll .sum i{display:block;height:1.1em;overflow:hidden;font-style:normal;-webkit-mask:linear-gradient(#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(#0000,#000 14%,#000 86%,#0000);transition:width .4s var(--ease-out),opacity .3s}.c-btn-price-roll .sum i[data-off]{width:0!important;opacity:0}.c-btn-price-roll .sum u{display:grid;text-decoration:none;line-height:1.1;transition:translate .6s var(--spring)}
+.c-btn-price-roll .note{min-height:1.5em;margin:0 0 12px 6px;font-weight:600;font-size:1.0625rem;transition:opacity .4s}
+@container (max-width:46rem){.c-btn-price-roll .in{height:45rem}.c-btn-price-roll h2{font-size:2.5rem;line-height:1}.c-btn-price-roll h2 br{display:none}.c-btn-price-roll .room{top:-46px;scale:.84;transform-origin:100% 0}.c-btn-price-roll .art{left:46%;top:31.5%}.c-btn-price-roll .buy-it{left:16px;right:16px;bottom:16px;width:auto;max-width:26rem;margin:auto}.c-btn-price-roll::after{content:"";position:absolute;z-index:-1;inset:58% 0 0;background:linear-gradient(#0000,oklch(from var(--accent) .72 .008 260) 50%)}}
+@container (max-width:34rem){.c-btn-price-roll .room{right:50%;margin-right:-300px;transform-origin:50% 0}}
+@media (forced-colors:active){.c-btn-price-roll label:has(:checked){outline:2px solid Highlight}.c-btn-price-roll button{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-price-roll *{transition:none!important}}
+</style>
+<section class="c-btn-price-roll" style="--cm:60" aria-label="A print of the surf"><div class="in">
+  <div class="room"><img src="pictures/made-5.webp" alt="A wooden chair in an empty white room"><span class="on"><img src="pictures/made-5.webp" alt=""></span><span class="on"><img src="pictures/made-5.webp" alt=""></span><span class="art"><img src="pictures/sea-1.webp" alt="The print: surf running up a beach, seen from above"></span></div>
+  <h2>Surf, <br>for a wall</h2>
+  <div class="buy-it">
+    <p class="note" role="status">60 by 40 cm. The chair is for size.</p>
+    <fieldset aria-label="Size"><label><input type="radio" name="btn-price-roll-size" value="0">Small</label><label><input type="radio" name="btn-price-roll-size" value="1" checked>Middle</label><label><input type="radio" name="btn-price-roll-size" value="2">Large</label></fieldset>
+    <button type="button"><span class="do">Send it to me</span><span class="sum" aria-hidden="true"></span></button>
+  </div>
+</div></section>
+<script type="module" async>
+const SIZES = [['small', 30, 20, 38], ['middle', 60, 40, 74], ['large', 90, 60, 126]];
+let own = 0;
+for (const s of document.querySelectorAll('.c-btn-price-roll')) {
+  const $ = (q) => s.querySelector(q), sum = $('.sum'), b = $('button'), note = $('.note'), R = s.querySelectorAll('input'); own++; for (const r of R) r.name += own; R[1].checked = true; let i = 1, sent = false, t;
+  sum.innerHTML = `<span>€</span>${[0, 1, 2].map((k) => `<i style="transition-delay:${(2 - k) * 50}ms"><u style="transition-delay:${(2 - k) * 60}ms">${Array.from({ length: 10 }, (_, d) => `<span>${d}</span>`).join('')}</u></i>`).join('')}`;
+  const cols = sum.querySelectorAll('i');
+  const roll = () => { const p = String(SIZES[i][3]).padStart(3, ' '); cols.forEach((c, k) => { c.toggleAttribute('data-off', p[k] === ' '); c.firstChild.style.translate = `0 ${-(+p[k] || 0) * 10}%`; }); b.setAttribute('aria-label', sent ? `On its way. Press to take it back` : `Send it to me, ${SIZES[i][0]}, €${SIZES[i][3]}`); $('.do').textContent = sent ? 'On its way' : 'Send it to me'; };
+  for (const r of R) r.onchange = () => { const was = i; i = +r.value; sent = false; s.style.setProperty('--cm', SIZES[i][1]); const d = SIZES[i][3] - SIZES[was][3]; note.style.opacity = 1; note.textContent = `€${Math.abs(d)} ${d > 0 ? 'more' : 'less'} than the ${SIZES[was][0]} one.`; clearTimeout(t); t = setTimeout(() => { note.textContent = `${SIZES[i][1]} by ${SIZES[i][2]} cm. The chair is for size.`; }, 3200); roll(); };
+  b.onclick = () => { sent = !sent; clearTimeout(t); note.textContent = sent ? `The ${SIZES[i][0]} one is on its way. Press again to take it back.` : 'Taken back. Nothing is sent.'; roll(); };
+  roll();
+}
+</script>

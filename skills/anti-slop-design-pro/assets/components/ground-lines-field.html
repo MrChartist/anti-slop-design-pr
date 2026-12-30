@@ -1,0 +1,46 @@
+<!--
+id: ground-lines-field
+title: Lit cords that make room for the words and for your hand
+use: a page with one short thing to say, which people may even type themselves
+not: behind paragraphs, or next to charts; lines read as data there
+motion: the lines run on slowly and part round the pointer on a spring; type, and they make room for the new word as it grows
+scene: the cords are yellow in any look; the page gives the type
+keys: Tab into the words and type; the lines follow. A button holds them still, and they stand where less motion is asked for
+-->
+<style>
+.c-ground-lines-field{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);--f:#2a1503;--c0:#4a2a02;--c1:#8a5200;--c2:#cf8a00;--c3:#f0ad12;--c4:#ffcf45;--c5:#fff3c4;background:#4a2a02;color:#fff}
+.c-ground-lines-field canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.c-ground-lines-field .in{display:grid;grid-template-rows:1fr auto;min-height:clamp(43rem,66.7cqi,72rem)}
+.c-ground-lines-field h2{align-self:center;justify-self:center;margin:4.5rem clamp(22px,8cqi,90px) 0;max-width:100%;min-width:2ch;text-align:center;font:var(--display-weight) clamp(3.8rem,16.4cqi,17rem)/.88 var(--font-display);letter-spacing:-.062em;font-stretch:var(--display-stretch);outline:none;caret-color:var(--c4);overflow-wrap:anywhere;cursor:text}
+.c-ground-lines-field .ft{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(20px,3.4cqi,38px) clamp(20px,3.4cqi,36px)}
+.c-ground-lines-field p{margin:0;padding:10px 20px;border-radius:min(var(--radius-control),99px);background:var(--f);font-weight:600;font-size:clamp(1.0625rem,1.5cqi,1.5rem);line-height:1.4}
+.c-ground-lines-field button{all:unset;display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:50%;cursor:pointer;background:#fff;color:var(--f);-webkit-tap-highlight-color:transparent}.c-ground-lines-field button:focus-visible{outline:3px solid #fff;outline-offset:4px}.c-ground-lines-field svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;stroke-width:2.6}.c-ground-lines-field [aria-pressed=true] .b,.c-ground-lines-field [aria-pressed=false] .a{display:none}
+.c-ground-lines-field h2:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:12px}
+@media (forced-colors:active){.c-ground-lines-field canvas{display:none}.c-ground-lines-field h2:focus{outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-ground-lines-field button{display:none}}
+</style>
+<section class="c-ground-lines-field" aria-label="A line of your own"><canvas aria-hidden="true"></canvas><div class="in"><h2 contenteditable="plaintext-only" role="textbox" aria-label="Your words" spellcheck="false">Make room</h2><div class="ft"><p>Type your own words.</p><button type="button" aria-pressed="false" aria-label="Hold the lines still"><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5l10 6.5-10 6.5z"/></svg></button></div></div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-ground-lines-field')) {
+  const cv = s.querySelector('canvas'), c = cv.getContext('2d'), h = s.querySelector('h2'), hold = s.querySelector('button'), calm = matchMedia('(prefers-reduced-motion:reduce)'), GAP = innerWidth < 600 ? 18 : 23, DX = 7; let W = 0, H = 0, N = 0, d = 1, t = 0, last = 0, raf = 0, seen = true, stop = false, cy = 0, T = [], B = [], Tw = [], Bw = [], tone = []; const P = { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, tx: 0, ty: 0, tr: 0 };
+  /* How far the words reach up and down from their middle, at each step across: measured from the letters' own lines, then softened. */
+  const measure = () => {
+    const o = s.getBoundingClientRect(), R = document.createRange(); R.selectNodeContents(h); const q = [...R.getClientRects()].filter((b) => b.width > 2), fs = parseFloat(getComputedStyle(h).fontSize), pad = fs * .1 + 16; const box = q.length ? q : [h.getBoundingClientRect()]; cy = (Math.min(...box.map((b) => b.top)) + Math.max(...box.map((b) => b.bottom))) / 2 - o.top; let up = new Float32Array(N), dn = new Float32Array(N);
+    for (const b of box) { const m = (b.top + b.bottom) / 2 - o.top + fs * .03, a = m - fs * .4 - pad, z = m + fs * .44 + pad; for (let i = 0; i < N; i++) { const x = i * DX; if (x > b.left - o.left - 26 && x < b.right - o.left + 26) { up[i] = Math.max(up[i], cy - a); dn[i] = Math.max(dn[i], z - cy); } } }
+    const soft = (a) => { const n = 13; for (let k = 0; k < 2; k++) { const b = new Float32Array(N); for (let i = 0; i < N; i++) { let v = 0; for (let j = -n; j <= n; j++) v += a[Math.max(0, Math.min(N - 1, i + j))]; b[i] = v / (2 * n + 1); } a = b.map((v, i) => Math.max(v, 0)); } return a; }; Tw = soft(up); Bw = soft(dn); if (!T.length || T.length !== N) { T = Tw.slice(); B = Bw.slice(); }
+  };
+  /* Each line is a cord: the same path drawn five times, from its shadow to its shine. The lamp stands over the words, or over the hand. */
+  const draw = () => {
+    c.setTransform(d, 0, 0, d, 0, 0); c.fillStyle = tone[0]; c.fillRect(0, 0, W, H); c.lineJoin = 'round'; const L = Math.ceil(H / GAP) + 12, lx = P.r > 1 ? P.x : W * .34, lamp = (a, b) => { const g = c.createLinearGradient(lx - W * .75, 0, lx + W * .75, 0); g.addColorStop(0, a); g.addColorStop(.5, b); g.addColorStop(1, a); return g; }, coat = [[GAP * .98, 1.5, tone[1]], [GAP * .8, 0, lamp(tone[2], tone[3])], [GAP * .5, -GAP * .13, lamp(tone[3], tone[4])], [GAP * .2, -GAP * .24, lamp(tone[4], tone[5])]];
+    for (let k = -6; k < L; k++) { const y0 = k * GAP + GAP / 2; const side = y0 < cy ? -1 : 1, Y = new Float32Array(N); for (let i = 0; i < N; i++) { const x = i * DX, wave = Math.sin(x * .0062 + k * .15 + t * .62) * 6 + Math.sin(x * .0023 - k * .09 - t * .36) * 10, e = Math.max(0, (y0 + wave - cy) * side), a = side < 0 ? T[i] : B[i]; Y[i] = cy + side * Math.sqrt(e * e + a * a); }
+      const over = P.r > 1 ? Y[Math.max(0, Math.min(N - 1, Math.round(P.x / DX)))] < P.y ? -1 : 1 : 0; const p = new Path2D(); for (let i = 0; i < N; i++) { const x = i * DX; let y = Y[i]; if (over) { const u = (x - P.x) / (P.r * 1.25), f = Math.exp(-(u ** 4)), v = (y - P.y) * over, b = P.r * f; if (f > .01) y = P.y + over * (v > 0 ? Math.sqrt(v * v + b * b) : v * (1 - f) + b); } i ? p.lineTo(x, y) : p.moveTo(x, y); }
+      for (const [w, dy, col] of coat) { c.save(); c.translate(0, dy); c.lineWidth = w; c.strokeStyle = col; c.stroke(p); c.restore(); } }
+  };
+  const step = (n) => { let e = Math.min(.12, (n - last) / 1000 || 0); last = n; if (!stop) t += e; const f = 1 - Math.exp(-e * 9); let left = 0; for (let i = 0; i < N; i++) { T[i] += (Tw[i] - T[i]) * f; B[i] += (Bw[i] - B[i]) * f; left = Math.max(left, Math.abs(Tw[i] - T[i])); } for (; e > 0; e -= .006) for (const [a, v, g, q, z] of [['x', 'vx', 'tx', 90, 15], ['y', 'vy', 'ty', 90, 15], ['r', 'vr', 'tr', 70, 11]]) { P[v] += ((P[g] - P[a]) * q - P[v] * z) * .006; P[a] += P[v] * .006; } draw(); raf = seen && s.isConnected && !document.hidden && (!stop || left > .2 || Math.abs(P.vr) + Math.abs(P.vx) + Math.abs(P.vy) + Math.abs(P.tr - P.r) > .5) ? requestAnimationFrame(step) : 0; };
+  const wake = () => { if (calm.matches) { T = Tw.slice(); B = Bw.slice(); P.x = P.tx; P.y = P.ty; P.r = P.tr; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const fit = () => { W = s.clientWidth; H = s.clientHeight; d = Math.min(2, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; N = Math.ceil(W / DX) + 2; { const g = getComputedStyle(s); tone = [0, 1, 2, 3, 4, 5].map((n) => g.getPropertyValue(`--c${n}`).trim()); } measure(); draw(); wake(); };
+  const at = (e) => { const b = s.getBoundingClientRect(), n = P.r < 4; P.tx = e.clientX - b.left; P.ty = e.clientY - b.top; if (n) { P.x = P.tx; P.y = P.ty; } P.tr = e.target.closest('h2,button') ? 0 : Math.min(84, W * .16); wake(); }, off = () => { P.tr = 0; wake(); }; s.addEventListener('pointermove', at); s.addEventListener('pointerdown', at); s.addEventListener('pointerleave', off); s.addEventListener('pointercancel', off); s.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') off(); });
+  if (h.contentEditable !== 'plaintext-only') h.contentEditable = 'true'; h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); h.blur(); } }); h.addEventListener('input', () => { if (h.textContent.length > 40) h.textContent = h.textContent.slice(0, 40); measure(); wake(); }); h.addEventListener('blur', () => { if (!h.textContent.trim()) { h.textContent = 'Make room'; measure(); wake(); } });
+  hold.onclick = () => { stop = !stop; hold.ariaPressed = String(stop); hold.ariaLabel = stop ? 'Let the lines run' : 'Hold the lines still'; wake(); }; new IntersectionObserver((v) => { seen = v[0].isIntersecting; if (seen) wake(); }).observe(s); document.addEventListener('visibilitychange', wake); new ResizeObserver(fit).observe(s); document.fonts?.ready.then(fit);
+}
+</script>

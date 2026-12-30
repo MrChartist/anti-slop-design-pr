@@ -1,0 +1,82 @@
+<!--
+id: feature-explode
+title: A lens that comes apart in your hand
+use: a product whose worth is inside it: a lens, a watch movement, a pump, a shoe
+not: things with two parts, or when nobody would ask what is in there
+motion: the parts slide along one axis 1:1 with the hand and settle on a spring; it opens once when it comes into view
+keys: arrows on the bar pull it apart, Tab goes from part to part and names each one
+scene: a camera lens, drawn, on dark cloth under one lamp
+-->
+<style>
+.c-feature-explode{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-feature-explode *{box-sizing:border-box}.c-feature-explode [hidden]{display:none!important}
+.c-feature-explode h2{margin:0;font:var(--display-weight) var(--h,clamp(2rem,5.6cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-feature-explode p{margin:0;font-weight:500;text-wrap:pretty}
+.c-feature-explode .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-feature-explode .in{height:36rem;color:oklch(from var(--accent) .95 .012 80);background:radial-gradient(52% 70% at 46% 38%,oklch(from var(--accent) .4 .022 62),#0000 76%),oklch(from var(--accent) .2 .012 60)}
+.c-feature-explode h2{position:absolute;z-index:2;left:clamp(20px,4.6cqi,52px);top:clamp(24px,4.2cqi,46px);--h:clamp(2.1rem,6cqi,4.1rem);pointer-events:none}
+.c-feature-explode svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-feature-explode svg:active{cursor:grabbing}.c-feature-explode .pt{outline:none;cursor:pointer}.c-feature-explode .pt .hit{fill:none;stroke:oklch(from var(--accent) .84 .13 76);stroke-width:2.5;opacity:0;transition:opacity .2s}
+.c-feature-explode .pt.on .hit{opacity:.95}.c-feature-explode .pt:focus-visible .hit{opacity:1;stroke:#fff;stroke-width:4.5}
+.c-feature-explode .say{position:absolute;z-index:2;right:clamp(20px,4.6cqi,52px);bottom:clamp(22px,3.8cqi,42px);width:min(19rem,100% - 40px);min-height:7.6rem;pointer-events:none}
+.c-feature-explode .say b{display:block;font:var(--display-weight) clamp(1.5rem,3cqi,2rem)/1.1 var(--font-display);letter-spacing:-.025em;margin-bottom:8px}
+.c-feature-explode .say p{color:oklch(from var(--accent) .82 .015 80)}.c-feature-explode .say span{color:oklch(from var(--accent) .95 .012 80);font-variant-numeric:tabular-nums}
+.c-feature-explode .pull{position:absolute;z-index:2;left:clamp(20px,4.6cqi,52px);bottom:clamp(16px,2.8cqi,30px);width:15rem}
+.c-feature-explode .pull input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:grab}
+.c-feature-explode .pull input::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:rgb(0 0 0/.5);box-shadow:inset 0 1px 2px rgb(0 0 0/.7),0 1px 0 rgb(255 255 255/.12)}
+.c-feature-explode .pull input::-moz-range-track{height:8px;border-radius:9px;background:rgb(0 0 0/.5);box-shadow:inset 0 1px 2px rgb(0 0 0/.7),0 1px 0 rgb(255 255 255/.12)}
+.c-feature-explode .pull input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:28px;margin-top:-10px;border-radius:99px;background:linear-gradient(oklch(from var(--accent) .98 .01 80),oklch(from var(--accent) .8 .02 76));box-shadow:inset 0 1px 1px #fff,0 2px 3px rgb(0 0 0/.5),0 10px 14px -4px rgb(0 0 0/.6)}
+.c-feature-explode .pull input::-moz-range-thumb{width:44px;height:28px;border:0;border-radius:99px;background:linear-gradient(oklch(from var(--accent) .98 .01 80),oklch(from var(--accent) .8 .02 76));box-shadow:0 2px 3px rgb(0 0 0/.5)}
+.c-feature-explode .pull input:focus-visible{outline:3px solid oklch(from var(--accent) .84 .13 76);outline-offset:2px;border-radius:99px}
+@container (max-width:44rem){.c-feature-explode .in{height:43rem}.c-feature-explode .pull{bottom:8.4rem;right:20px;width:auto}.c-feature-explode .say{left:20px;bottom:18px;min-height:7.2rem}}
+@media (forced-colors:active){.c-feature-explode .pull input{appearance:auto}}
+@media (prefers-reduced-motion:reduce){.c-feature-explode *,.c-feature-explode ::before,.c-feature-explode ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-feature-explode" aria-labelledby="feature-explode-h"><div class="in">
+  <h2 id="feature-explode-h">Seven parts.<br>Pull them apart.</h2>
+  <svg role="group" aria-label="A lens in seven parts"></svg>
+  <label class="pull"><span class="sr">Pull the parts from one another</span><input type="range" min="0" max="100" value="0" aria-valuetext="Together"></label>
+  <div class="say" role="status"></div>
+</div></section>
+<script type="module" async>
+let ids = 0;
+for (const s of document.querySelectorAll('.c-feature-explode')) {
+  const $ = (q) => s.querySelector(q), svg = $('svg'), bar = $('input'), say = $('.say'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, g = `feature-explode-${++ids}`, K = .3;
+  // name, what it does, grams, radius, length, where it sits together, where apart
+  const P = [['Front ring', 'Aluminium. It keeps a finger’s width between the glass and the table.', 38, 118, 30, -128, -440], ['Front glass', 'The big one. It gathers the light, and its thin coating keeps glare out.', 142, 93, 22, -92, -318], ['Second glass', 'Ground hollow. It puts right what the first one bends too far.', 61, 82, 12, -60, -214], ['Iris', 'Seven steel blades. Wide open at dusk, nearly shut at noon.', 17, 86, 8, -30, -122], ['Barrel', 'Everything slides in this. Turn it, and the glass moves by a hair.', 186, 112, 196, -98, -20], ['Rear glass', 'The last one. It lays the picture flat on the film.', 54, 66, 20, 66, 282], ['Mount', 'Brass under chrome. A third of a turn and it sits.', 72, 88, 26, 98, 396]], sum = P.reduce((a, p) => a + p[2], 0);
+  const lin = (n, st, a = 'x2="0" y2="1"') => `<linearGradient id="${g}${n}" ${a}>${st.map(([o, c, k = 1]) => `<stop offset="${o}" stop-color="oklch(${c})" stop-opacity="${k}"/>`).join('')}</linearGradient>`;
+  const body = (R, L) => `M0 ${-R}H${L}A${K * R} ${R} 0 0 1 ${L} ${R}H0A${K * R} ${R} 0 0 1 0 ${-R}Z`, disc = (R, c, x = 0) => `<ellipse cx="${x}" rx="${K * R}" ry="${R}" ${c}/>`, band = (R, a, b, f) => `<path d="M${a} ${-R}H${b}A${K * R} ${R} 0 0 1 ${b} ${R}H${a}A${K * R} ${R} 0 0 0 ${a} ${-R}Z" fill="${f}"/>`;
+  const oval = (R, x = 0) => `M${x} ${-R}A${K * R} ${R} 0 0 1 ${x} ${R}A${K * R} ${R} 0 0 1 ${x} ${-R}Z`, u = (n) => `url(#${g}${n})`;
+  // Ribs on a round thing stand closer towards the edges
+  const ribs = (R, a, b, n, c) => { let d = ''; for (let i = 1; i < n; i++) { const t = (i / n - .5) * Math.PI, x = K * R * Math.cos(t), y = R * Math.sin(t); d += `M${(a + x).toFixed(1)} ${y.toFixed(1)}H${(b + x).toFixed(1)}`; } return `<path d="${d}" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/><path d="${d}" stroke="rgb(255 255 255/.2)" stroke-width=".8" transform="translate(0 1.6)"/>`; };
+  const hoop = (R, L, hole, m) => `<path d="${body(R, L)}" fill="${u(m)}"/>`, face = (R, r, m) => `<path fill-rule="evenodd" d="${oval(R)}${oval(r)}" fill="${u(m)}"/><path d="${oval(R)}" fill="none" stroke="rgb(255 255 255/.4)" stroke-width="1"/>`;
+  const wall = (r, L, id) => `<clipPath id="${g}${id}"><path d="${oval(r)}"/></clipPath><g clip-path="${u(id)}"><path fill-rule="evenodd" d="M-60 -200H200V200H-60Z${oval(r, L)}" fill="${u('in')}"/></g>`;
+  const glass = (R, L, dome, c) => `<path d="${body(R, L)}" fill="${u('rim')}"/><path d="M0 ${-R}A${K * R + dome} ${R} 0 0 0 0 ${R}A${K * R} ${R} 0 0 0 0 ${-R}Z" fill="${u(c)}"/><path d="M0 ${-R}A${K * R + dome} ${R} 0 0 0 0 ${R}A${K * R} ${R} 0 0 0 0 ${-R}Z" fill="${u('sheen')}" stroke="rgb(255 255 255/.6)" stroke-width="1.1"/><path d="M${-K * R * .62 - dome * .5} ${-R * .52}Q${-K * R * .2 - dome * .3} ${-R * .86} ${K * R * .3} ${-R * .8}Q${-K * R * .1} ${-R * .64} ${-K * R * .62 - dome * .5} ${-R * .52}Z" fill="rgb(255 255 255/.72)"/><ellipse cx="${K * R * .3}" cy="${R * .62}" rx="${R * .06}" ry="${R * .13}" transform="rotate(38 ${K * R * .3} ${R * .62})" fill="oklch(.86 .13 170/.6)"/>`;
+  const blades = (R, r) => { let d = ''; for (let i = 0; i < 7; i++) { const a = i * Math.PI * 2 / 7, p = (q, t) => `${(q * Math.cos(t)).toFixed(1)} ${(q * Math.sin(t)).toFixed(1)}`; d += `<path d="M${p(R, a)}A${R} ${R} 0 0 1 ${p(R, a + 1.5)}L${p(r, a + 1.5)}L${p(r, a + .6)}Z" fill="oklch(${.42 + .16 * Math.cos(a - .6)} .012 250)" stroke="rgb(0 0 0/.55)" stroke-width="1.4"/>`; } return d; };
+  const draw = [
+    () => hoop(118, 30, 0, 'alu') + ribs(118, 7, 26, 46, 'rgb(0 0 0/.42)') + wall(97, 30, 'w0') + face(118, 97, 'aluf'),
+    () => glass(93, 22, 20, 'g1'), () => glass(82, 12, -6, 'g2'),
+    () => `<path d="${body(86, 8)}" fill="${u('blk')}"/><g transform="scale(${K} 1)"><circle r="86" fill="oklch(.3 .01 250)"/><mask id="${g}m"><rect x="-90" y="-90" width="180" height="180" fill="#fff"/><path d="${Array.from({ length: 7 }, (_, i) => `${i ? 'L' : 'M'}${(38 * Math.cos(i * Math.PI * 2 / 7 + .2)).toFixed(1)} ${(38 * Math.sin(i * Math.PI * 2 / 7 + .2)).toFixed(1)}`).join('')}Z" fill="#000"/></mask><g>${blades(80, 37)}</g><path d="${Array.from({ length: 7 }, (_, i) => `${i ? 'L' : 'M'}${(37 * Math.cos(i * Math.PI * 2 / 7 + .6)).toFixed(1)} ${(37 * Math.sin(i * Math.PI * 2 / 7 + .6)).toFixed(1)}`).join('')}Z" fill="oklch(.15 .01 60)"/><circle r="85" fill="none" stroke="rgb(255 255 255/.45)" stroke-width="2"/></g>`,
+    () => `<path d="${body(112, 196)}" fill="${u('blk')}"/>` + band(112, 0, 18, u('blk2')) + ribs(112, 30, 92, 58, 'rgb(0 0 0/.75)') + band(112, 104, 107, 'oklch(.7 .17 48)') + [['0.5', -46], ['1', -18], ['2', 12], ['∞', 42]].map(([t, y]) => `<text x="${134 + K * 112 * Math.sqrt(1 - (y / 112) ** 2) - 18}" y="${y + 5}" font-size="15" font-weight="600" fill="oklch(.9 .02 80)">${t}</text>`).join('') + band(112, 168, 196, u('alu')) + wall(97, 150, 'w4') + face(112, 97, 'blkf'),
+    () => glass(66, 20, 12, 'g3'),
+    () => `<path d="${body(88, 26)}" fill="${u('brs')}"/>` + band(88, 9, 11, 'rgb(0 0 0/.35)') + band(88, 18, 26, u('alu')) + wall(62, 26, 'w6') + face(88, 62, 'aluf') + [[-.9], [.35], [1.7], [2.9]].map(([a]) => `<ellipse cx="${(K * 75 * Math.cos(a)).toFixed(1)}" cy="${(75 * Math.sin(a)).toFixed(1)}" rx="1.9" ry="5" fill="rgb(0 0 0/.6)"/>`).join('')];
+  const metal = (l, c, h) => [[0, `${l * .5} ${c} ${h}`], [.1, `${l * .86} ${c} ${h}`], [.24, `${Math.min(1, l * 1.28)} ${c * .5} ${h}`], [.36, `${l * .9} ${c} ${h}`], [.62, `${l * .5} ${c} ${h}`], [.86, `${l * .3} ${c} ${h}`], [.95, `${l * .52} ${c} ${h}`], [1, `${l * .26} ${c} ${h}`]];
+  svg.innerHTML = `<defs>${lin('alu', metal(.76, .008, 80))}${lin('brs', metal(.76, .1, 84))}${lin('blk', metal(.36, .008, 70))}${lin('blk2', metal(.44, .008, 70))}${lin('aluf', [[0, '.96 .005 80'], [.5, '.68 .008 80'], [1, '.4 .01 70']], 'x2=".4" y2="1"')}${lin('blkf', [[0, '.56 .01 70'], [.5, '.3 .01 70'], [1, '.2 .01 70']], 'x2=".4" y2="1"')}${lin('in', [[0, '.1 .01 70'], [.6, '.2 .01 70'], [1, '.42 .012 70']])}${lin('rim', [[0, '.96 .03 200', .8], [.2, '.7 .05 210', .6], [.7, '.36 .06 220', .7], [1, '.86 .06 190', .7]])}${lin('g1', [[0, '.6 .13 300', .5], [.35, '.42 .1 250', .45], [.7, '.5 .11 190', .5], [1, '.86 .1 160', .55]], 'x2=".6" y2="1"')}${lin('g2', [[0, '.8 .09 90', .4], [.5, '.45 .08 210', .4], [1, '.7 .12 320', .5]], 'x2=".6" y2="1"')}${lin('g3', [[0, '.74 .12 170', .5], [.5, '.42 .09 240', .5], [1, '.7 .13 40', .5]], 'x2=".6" y2="1"')}<radialGradient id="${g}sheen" cx=".3" cy=".24" r=".9"><stop stop-color="rgb(255 255 255/.36)"/><stop offset=".45" stop-color="rgb(255 255 255/.05)"/><stop offset="1" stop-color="rgb(255 255 255/.18)"/></radialGradient><radialGradient id="${g}cast"><stop stop-color="rgb(0 0 0/.62)"/><stop offset="1" stop-color="rgb(0 0 0/0)"/></radialGradient><clipPath id="${g}cut" clipPathUnits="userSpaceOnUse"><path/></clipPath></defs><g class="all"><g class="sh"></g></g>`;
+  const all = $('.all'), cut = svg.querySelector(`#${g}cut path`), els = [], casts = P.map((p) => { const e = document.createElementNS(svg.namespaceURI, 'ellipse'); e.setAttribute('fill', u('cast')); $('.sh').append(e); return e; });
+  // Far to near, so that each part hides what is behind it. What sits in the barrel is seen only through its mouth.
+  for (const i of [6, 5, 4, 3, 2, 1, 0]) { const o = document.createElementNS(svg.namespaceURI, 'g'); if (i > 0 && i < 4) o.setAttribute('clip-path', u('cut')); const R = P[i][3], L = P[i][4]; o.innerHTML = `<g class="pt" role="button" tabindex="0" aria-pressed="false" aria-label="${P[i][0]}">${draw[i]()}<path class="hit" d="${((r, b) => `M-2 ${-r}H${L + 2}A${K * r} ${r} 0 0 1 ${L + 2} ${r}H-2A${K * r + b} ${r} 0 0 1 -2 ${-r}Z`)(R + 7, [0, 20, 0, 0, 0, 12, 0][i])}"/></g>`; all.append(o); els[i] = o.firstChild; }
+  let e = 0, v = 0, to = 0, on = false, last = 0, at = -1, tall = false, k = 1, moved = false;
+  const place = () => { const c = P[4][5] + (P[4][6] - P[4][5]) * e; cut.setAttribute('d', `M-900 -300H${c}V300H-900Z${oval(97, c)}`); P.forEach((p, i) => { const x = p[5] + (p[6] - p[5]) * e; els[i].setAttribute('transform', `translate(${x.toFixed(2)} 0)`); const m = casts[i]; m.setAttribute('cx', x + p[4] / 2); m.setAttribute('cy', 150); m.setAttribute('rx', p[4] / 2 + 62); m.setAttribute('ry', 26); }); const n = Math.round(Math.min(1, Math.max(0, e)) * 100); if (document.activeElement !== bar || !on) bar.value = n; bar.setAttribute('aria-valuetext', n < 2 ? 'Together' : n > 98 ? 'All seven apart' : `${n} percent apart`); };
+  const fit = () => { const w = svg.clientWidth, h = svg.clientHeight; tall = w < 700; svg.setAttribute('viewBox', `0 0 ${w} ${h}`); k = tall ? Math.min(.56, w / 700) : Math.min(1, w / 1110); all.setAttribute('transform', tall ? `translate(${w * .5} ${h * .425}) scale(${k}) rotate(-57)` : `translate(${w * .505} ${h * .5}) scale(${k}) rotate(-11)`); $('.sh').setAttribute('opacity', tall ? 0 : 1); place(); };
+  const run = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; for (; dt > 0; dt -= .004) { const h = Math.min(.004, dt); v += ((to - e) * 70 - v * 13) * h; e += v * h; } place(); if (Math.abs(v) + Math.abs(to - e) > .001) requestAnimationFrame(run); else { on = false; e = to; place(); } };
+  const go = (t) => { to = Math.min(1, Math.max(0, t)); if (calm) { e = to; return place(); } if (!on) { on = true; last = performance.now(); requestAnimationFrame(run); } };
+  const pick = (i) => { at = i; els.forEach((p, n) => { p.classList.toggle('on', n === i); p.setAttribute('aria-pressed', n === i); }); say.innerHTML = i < 0 ? `<b>${sum} grams</b><p>Touch a part and it tells you what it is for.</p>` : `<b>${P[i][0]}</b><p>${P[i][1]} <span>${P[i][2]} of ${sum} g.</span></p>`; };
+  els.forEach((p, i) => { p.onfocus = () => { if (p.matches(':focus-visible')) { pick(i); if (to < .5) go(1); } }; p.onkeydown = (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(i); } }; p.onpointerenter = (ev) => { if (ev.pointerType === 'mouse' && !ev.buttons) pick(i); }; p.onclick = () => { if (!moved) { pick(i); if (to < .4) go(1); } }; });
+  let d = null; svg.onpointerdown = (ev) => { if (ev.button) return; d = { x: ev.clientX, e, id: ev.pointerId }; moved = false; };
+  // The left half pulls to the left, the right half to the right
+  svg.onpointermove = (ev) => { if (!d) return; const x = ev.clientX - d.x; if (!moved && Math.abs(x) > 6) { moved = true; svg.setPointerCapture(d.id); } if (!moved) return; const r = svg.getBoundingClientRect(), side = d.x < r.left + r.width / 2 ? -1 : 1; go(d.e + side * x / (300 * k)); if (!calm) { e = to; v = 0; place(); } };
+  svg.onpointerup = svg.onpointercancel = () => { d = null; };
+  bar.oninput = () => { user = true; go(bar.value / 100); }; let user = false;
+  new ResizeObserver(fit).observe(svg); pick(-1); fit(); if (calm) go(1); else new IntersectionObserver(([n], o) => { if (n.isIntersecting) { o.disconnect(); if (!user) go(1); } }, { threshold: .4 }).observe(svg);
+}
+</script>

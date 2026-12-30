@@ -1,0 +1,60 @@
+<!--
+id: way-elevator
+title: Chapters as floors, with a lift that rides beside the page
+use: a shop, a museum, a menu or a report in four to seven parts that people picture as places
+not: one running text; floors make sense when each part is a room of its own
+motion: the car hangs where the page is; pressed, it rides there at one steady speed, a floor in about 350ms, and the room lights up as it stops
+keys: Tab to the floors, Enter rides; up and down go one floor when the lift has the focus
+picture: your own, one room or one thing for each floor
+-->
+<style>
+.c-way-elevator{--in:clamp(10px,1.9cqi,20px);--w:clamp(96px,17cqi,176px);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#0b0c0e;font-family:var(--font-body)}
+.c-way-elevator .page{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;outline:0}.c-way-elevator:has(>.page:focus-visible)::after{content:"";position:absolute;z-index:5;inset:4px;border:3px solid #fff;border-radius:var(--r-l);box-shadow:0 0 0 1px rgb(0 0 0/.5);pointer-events:none}
+.c-way-elevator section{position:relative;isolation:isolate;overflow:hidden;height:100%}
+.c-way-elevator section>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 50%);filter:brightness(var(--on,.34));transition:filter .6s}
+.c-way-elevator .lit{--on:1}
+.c-way-elevator section::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#0000 34%,rgb(0 0 0/.3) 60%,rgb(0 0 0/.76))}
+.c-way-elevator section div{position:absolute;left:calc(var(--in)*2 + 128px + clamp(6px,2.4cqi,26px));right:24px;bottom:clamp(24px,4cqi,44px)}
+.c-way-elevator h2{margin:0;font:var(--display-weight) clamp(2.6rem,9.4cqi,6.6rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 30px rgb(0 0 0/.35)}
+.c-way-elevator section p{margin:.9rem 0 0;max-width:30rem;font-size:1.0625rem;font-weight:500;line-height:1.45;text-wrap:pretty;text-shadow:0 1px 14px rgb(0 0 0/.5)}
+/* The shaft: one pane of glass, with a car that hangs on a rope. */
+.c-way-elevator .shaft{position:absolute;z-index:2;inset:var(--in) auto var(--in) var(--in);width:128px;padding:7px;border-radius:min(var(--radius-plate),30px);corner-shape:var(--corner);background:rgb(16 18 22/.42);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 1px 0 rgb(255 255 255/.34),inset 0 0 0 .5px rgb(255 255 255/.2),0 24px 50px -18px rgb(0 0 0/.6)}
+.c-way-elevator .well{position:relative;height:100%}
+.c-way-elevator .rope{position:absolute;left:50%;width:2px;margin-left:-1px;top:-7px;height:calc(var(--y,0)*1px + 9px);background:linear-gradient(90deg,rgb(255 255 255/.75),rgb(255 255 255/.3))}
+.c-way-elevator small{display:block;margin-top:7px;font:600 .9375rem/1 var(--font-body);letter-spacing:-.01em}
+.c-way-elevator .call{position:absolute;z-index:1;left:0;right:0;top:calc(var(--f)*(100%/5));height:20%;padding:0;border:0;border-radius:min(var(--radius-plate),23px);background:none;color:rgb(255 255 255/.86);font:var(--display-weight) 1.9rem/1 var(--font-display);letter-spacing:var(--display-tracking);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-way-elevator .call:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.c-way-elevator .car{position:absolute;z-index:2;left:0;right:0;top:0;height:20%;translate:0 calc(var(--y,0)*1px);display:grid;place-items:center;overflow:hidden;border-radius:min(var(--radius-plate),23px);corner-shape:var(--corner);pointer-events:none;color:#12151a;background:linear-gradient(#fff,#e4e7eb);box-shadow:inset 0 1px 0 #fff,0 2px 4px rgb(0 0 0/.2),0 14px 26px -8px rgb(0 0 0/.6);text-align:center;font:var(--display-weight) 2.3rem/1 var(--font-display);letter-spacing:var(--display-tracking)}
+/* The doors: they meet while it rides and part when it stops. */
+.c-way-elevator .car::before,.c-way-elevator .car::after{content:"";position:absolute;top:0;bottom:0;left:0;width:50%;background:linear-gradient(90deg,#c9ced4,#f1f3f5 60%,#d3d7dc);box-shadow:1px 0 0 rgb(0 0 0/.22);transform-origin:0 0;scale:var(--shut,0) 1;transition:scale .3s var(--ease-out)}.c-way-elevator .car::after{left:auto;right:0;transform-origin:100% 0}.c-way-elevator .ride .car{--shut:1}
+.c-way-elevator .car b{font-weight:inherit}
+@media (hover:hover){.c-way-elevator .call:hover{background:rgb(255 255 255/.12);color:#fff}}
+@container (max-width:40rem){.c-way-elevator .shaft{width:74px;padding:6px}.c-way-elevator small{display:none}.c-way-elevator section div{left:calc(var(--in)*2 + 78px);right:16px;bottom:24px}.c-way-elevator section p{font-size:1rem}}
+@media (forced-colors:active){.c-way-elevator .car{border:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-way-elevator section>img,.c-way-elevator .car::before,.c-way-elevator .car::after{transition:none}}
+</style>
+<div class="c-way-elevator">
+  <div class="page" tabindex="0" role="region" aria-label="The house, from the roof down">
+    <section data-n="4" data-w="Tea room"><img src="pictures/food-1.webp" alt="A flat white on a wooden counter"><div><h2>Tea room</h2><p>Under the roof. The lift comes up through the floor, so the cups rattle a little when somebody arrives.</p></div></section>
+    <section data-n="3" data-w="Chairs" style="--p:60% 50%"><img src="pictures/room-2.webp" alt="A pale armchair with a bent wooden arm beside a long curtain"><div><h2>Chairs</h2><p>Sit in all of them. Nobody will come and ask if you are being helped.</p></div></section>
+    <section data-n="2" data-w="Shoes" style="--p:64% 60%"><img src="pictures/made-4.webp" alt="A pair of white lace-up shoes on a dark table"><div><h2>Shoes</h2><p>Half sizes are in the drawers under the bench. Walk to the window and back.</p></div></section>
+    <section data-n="1" data-w="Watches"><img src="pictures/made-3.webp" alt="A black wristwatch with a blue face standing on a white table"><div><h2>Watches</h2><p>They do not all agree. We set them on Mondays. Repairs at the back, two weeks.</p></div></section>
+    <section data-n="0" data-w="Street"><img src="pictures/city-5.webp" alt="A cobbled lane between red brick houses"><div><h2>Street</h2><p>Out by the brass door. Umbrellas are on the left, borrowed ones on the right.</p></div></section>
+  </div>
+  <nav class="shaft" aria-label="Floors"><div class="well"><span class="rope"></span><span class="car" aria-hidden="true"><b></b></span></div></nav>
+  <p class="live" role="status" style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)"></p>
+</div>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-way-elevator')) {
+  const $ = (q) => s.querySelector(q), page = $('.page'), well = $('.well'), num = $('.car b'), live = $('.live'), parts = [...s.querySelectorAll('section')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let raf = 0, now = -1, idle;
+  const calls = parts.map((p, i) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'call', innerHTML: `${p.dataset.n}<small>${p.dataset.w}</small>`, onclick: () => ride(i) }); b.setAttribute('aria-label', `Floor ${p.dataset.n}: ${p.dataset.w}`); b.style.setProperty('--f', i); well.append(b); return b; });
+  const room = () => Math.max(1, page.scrollHeight - page.clientHeight);
+  /* The car is the scroll position, nothing else. */
+  const see = () => { const f = page.scrollTop / room() * (parts.length - 1), i = Math.round(f); well.style.setProperty('--y', (f * well.clientHeight / parts.length).toFixed(2)); if (i !== now) { now = i; num.innerHTML = calls[i].innerHTML; calls.forEach((c, k) => (k === i ? c.setAttribute('aria-current', 'location') : c.removeAttribute('aria-current'))); } parts.forEach((p, k) => p.classList.toggle('lit', Math.abs(k - f) < .5)); };
+  page.addEventListener('scroll', () => { see(); s.classList.add('ride'); clearTimeout(idle); idle = setTimeout(() => s.classList.remove('ride'), 140); }, { passive: true });
+  const ride = (i) => { cancelAnimationFrame(raf); const to = Math.min(room(), parts[i].offsetTop), from = page.scrollTop, n = Math.abs(to - from) / parts[0].offsetHeight, T = Math.min(1500, 260 + n * 340); live.textContent = `Floor ${parts[i].dataset.n}, ${parts[i].dataset.w}`; if (calm.matches || !n) { page.scrollTop = to; return; } const t0 = performance.now(), go = (t) => { const k = Math.min(1, (t - t0) / T), a = Math.min(.45, 170 / T), e = k < a ? k * k / (2 * a * (1 - a)) : k > 1 - a ? 1 - (1 - k) ** 2 / (2 * a * (1 - a)) : (k - a / 2) / (1 - a); page.scrollTop = from + (to - from) * e; if (k < 1) raf = requestAnimationFrame(go); }; raf = requestAnimationFrame(go); };
+  for (const x of ['wheel', 'pointerdown', 'touchstart']) page.addEventListener(x, () => cancelAnimationFrame(raf), { passive: true });
+  well.addEventListener('keydown', (e) => { const i = calls.indexOf(document.activeElement), k = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: parts.length - 1 }[e.key]; if (k === undefined || !calls[k]) return; e.preventDefault(); calls[k].focus({ preventScroll: true }); ride(k); });
+  new ResizeObserver(see).observe(page); see();
+}
+</script>

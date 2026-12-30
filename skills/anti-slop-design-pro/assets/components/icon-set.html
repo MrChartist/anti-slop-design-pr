@@ -1,0 +1,101 @@
+<!--
+id: icon-set
+title: Forty-eight icons that belong together
+use: one set for a whole product: same grid, same line, same corners. The drawings are Lucide, free under the ISC licence
+not: mixing two sets, or an icon where a word would be shorter to understand
+motion: on hover a few do what they mean, once: the bell swings, the heart beats, the arrow goes; under 500ms
+keys: type to find one, Tab to it, Enter copies its markup
+-->
+<style>
+.c-icon-set{--sw:1.75;container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:clamp(16px,3cqi,28px);padding:clamp(16px,3.4cqi,36px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);color:var(--ink);font-family:var(--font-body)}
+.c-icon-set>svg{position:absolute;width:0;height:0}
+.c-icon-set .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.c-icon-set .find{flex:1 1 13rem;min-width:0;height:52px;padding:0 22px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);color:inherit;font:500 1.0625rem var(--font-body)}.c-icon-set .find::placeholder{color:var(--muted);opacity:1}
+.c-icon-set fieldset{position:relative;display:flex;flex-wrap:wrap;margin:0;padding:4px;border:0;min-width:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}.c-icon-set legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-icon-set fieldset label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:min(var(--radius-control),99px);font-weight:600;cursor:pointer}.c-icon-set fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
+.c-icon-set fieldset label:has(:checked){background:var(--soft);box-shadow:var(--soft-edge)}
+.c-icon-set :is(.find,button):focus-visible,.c-icon-set label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.c-icon-set ul{display:grid;grid-template-columns:repeat(var(--in,4),minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+/* Forty-eight divides by 4, 6, 8 and 12, so the last row is always full */
+@container (max-width:17rem){.c-icon-set ul{--in:3}}@container (min-width:35rem){.c-icon-set ul{--in:6}}@container (min-width:47.5rem){.c-icon-set ul{--in:8}}@container (min-width:62rem){.c-icon-set ul{--in:12;gap:4px 0;grid-auto-rows:1fr}.c-icon-set li button{height:100%;align-content:center;padding:20px 0 14px;gap:18px}}
+.c-icon-set li button{all:unset;box-sizing:border-box;width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center;gap:12px;padding:20px 4px 14px;border-radius:var(--r-s);corner-shape:var(--corner);cursor:pointer;font-size:.9375rem;font-weight:500;color:var(--muted);transition:scale .35s var(--spring),background-color .15s}
+.c-icon-set li svg{width:clamp(32px,4.7cqi,52px);height:clamp(32px,4.7cqi,52px);color:var(--ink);fill:none;stroke:currentColor;stroke-width:var(--sw);stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+@container (max-width:34.9rem){.c-icon-set li button{font-size:.8125rem;padding-inline:0}}
+.c-icon-set li button:active{scale:.94}
+.c-icon-set[data-as=two] li svg{fill:color-mix(in oklab,var(--accent) 26%,var(--surface))}
+.c-icon-set[data-as=solid] li button:not([data-open]) svg{fill:currentColor;stroke-width:1.4}
+/* A filled icon keeps its inner lines by cutting them out in the colour behind it */
+.c-icon-set[data-as=solid] li button:not([data-open]) svg.cut{--k:currentColor;stroke:var(--surface);stroke-width:1.5}
+.c-icon-set .none,.c-icon-set .say{margin:0;font-weight:500;min-height:1.5em}.c-icon-set .none[hidden]{display:none}
+.c-icon-set li[hidden]{display:none}
+@media (min-width:62rem){.c-icon-set{box-sizing:border-box;min-height:45rem;grid-template-rows:auto 1fr auto}}
+@media (hover:hover){.c-icon-set li button:hover{background:var(--well)}
+.c-icon-set button:hover [data-m=swing]{animation:c-icon-set-swing .5s var(--ease-out);transform-origin:50% 10%}.c-icon-set button:hover [data-m=beat]{animation:c-icon-set-beat .44s var(--ease-out);transform-origin:50% 55%}.c-icon-set button:hover [data-m=turn]{animation:c-icon-set-turn .5s var(--ease-out);transform-origin:50% 50%}.c-icon-set button:hover [data-m=go]{animation:c-icon-set-go .4s var(--ease-out)}.c-icon-set button:hover [data-m=drop]{animation:c-icon-set-drop .4s var(--ease-out)}}
+@keyframes c-icon-set-swing{25%{rotate:14deg}55%{rotate:-10deg}80%{rotate:5deg}}@keyframes c-icon-set-beat{40%{scale:1.2}70%{scale:.95}}@keyframes c-icon-set-turn{to{rotate:90deg}}@keyframes c-icon-set-go{50%{translate:4px 0}}@keyframes c-icon-set-drop{50%{translate:0 3px}}
+@media (prefers-reduced-motion:reduce){.c-icon-set *{animation:none!important;transition:none!important}}
+</style>
+<section class="c-icon-set" data-as="two" aria-label="Icons">
+<svg aria-hidden="true">
+  <symbol id="icon-set-home" viewBox="0 0 24 24"><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/></symbol>
+  <symbol id="icon-set-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+  <symbol id="icon-set-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol>
+  <symbol id="icon-set-share" viewBox="0 0 24 24"><path fill="none" d="M12 2v13"/><path fill="none" d="m16 6-4-4-4 4"/><path fill="none" d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></symbol>
+  <symbol id="icon-set-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+  <symbol id="icon-set-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="icon-set-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="icon-set-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="icon-set-check" viewBox="0 0 24 24"><path fill="none" d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="icon-set-go" viewBox="0 0 24 24"><path fill="none" d="M5 12h14"/><path fill="none" d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="icon-set-down" viewBox="0 0 24 24"><path fill="none" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="icon-set-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="icon-set-person" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="icon-set-people" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+  <symbol id="icon-set-notices" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="icon-set-calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol>
+  <symbol id="icon-set-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="icon-set-place" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="icon-set-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+  <symbol id="icon-set-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path fill="none" d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/></symbol>
+  <symbol id="icon-set-message" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol>
+  <symbol id="icon-set-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="icon-set-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="icon-set-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+  <symbol id="icon-set-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
+  <symbol id="icon-set-sound" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+  <symbol id="icon-set-mic" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
+  <symbol id="icon-set-music" viewBox="0 0 24 24"><path fill="none" d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></symbol>
+  <symbol id="icon-set-bag" viewBox="0 0 24 24"><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/><path fill="none" d="M16 10a4 4 0 0 1-8 0"/><path fill="none" d="M3.103 6.034h17.794"/></symbol>
+  <symbol id="icon-set-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M6 14h2"/></symbol>
+  <symbol id="icon-set-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+  <symbol id="icon-set-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="icon-set-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+  <symbol id="icon-set-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></symbol>
+  <symbol id="icon-set-bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="icon-set-download" viewBox="0 0 24 24"><path fill="none" d="M12 15V3"/><path fill="none" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path fill="none" d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="icon-set-upload" viewBox="0 0 24 24"><path fill="none" d="M12 3v12"/><path fill="none" d="m17 8-5-5-5 5"/><path fill="none" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+  <symbol id="icon-set-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="icon-set-bin" viewBox="0 0 24 24"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path fill="none" d="M10 11v6m4-6v6"/><path fill="none" style="stroke:var(--k)" d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="icon-set-edit" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="icon-set-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path fill="none" style="stroke:var(--k)" d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="icon-set-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="icon-set-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="icon-set-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+  <symbol id="icon-set-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9"/></symbol>
+  <symbol id="icon-set-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
+  <symbol id="icon-set-leaf" viewBox="0 0 24 24"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"/><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"/></symbol>
+  <symbol id="icon-set-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
+</svg>
+  <div class="bar"><input class="find" type="search" placeholder="Find an icon" aria-label="Find an icon"><fieldset><legend>Drawn as</legend><label><input type="radio" name="icon-set" value="line">Line</label><label><input type="radio" name="icon-set" value="two" checked>Two tones</label><label><input type="radio" name="icon-set" value="solid">Filled</label></fieldset></div>
+  <ul></ul><p class="none" hidden>Nothing by that name. Try what it does: buy, send, talk.</p><p class="say" role="status">Press an icon to copy it.</p>
+</section>
+<script type="module" async>
+const ALSO = { bag: 'buy shop basket', card: 'pay money', share: 'send', mail: 'send letter write', message: 'talk chat', phone: 'call talk', place: 'map where', trash: 'delete', bin: 'delete remove', edit: 'write change', settings: 'options gear', notices: 'bell alert', person: 'account user me', people: 'team group', sound: 'volume loud', truck: 'delivery', package: 'box parcel', eye: 'see show', go: 'next arrow', close: 'cross', tag: 'price label', cloud: 'weather', sun: 'light day', moon: 'dark night', home: 'house start', bookmark: 'save', star: 'rate', heart: 'like love' };
+const MOVES = { notices: 'swing', phone: 'swing', heart: 'beat', star: 'beat', settings: 'turn', plus: 'turn', sun: 'turn', go: 'go', truck: 'go', down: 'drop', download: 'drop' }, OPEN = new Set('search menu close plus minus check go down share people upload download copy settings'.split(' ')), CUT = new Set('calendar clock place camera image card tag package truck mail eye lock home bin bag'.split(' '));
+for (const s of document.querySelectorAll('.c-icon-set')) {
+  const ul = s.querySelector('ul'), say = s.querySelector('.say'), find = s.querySelector('.find'), names = [...s.querySelectorAll('symbol')].map((x) => x.id.slice(9));
+  ul.innerHTML = names.map((n) => `<li><button type="button"${OPEN.has(n) ? ' data-open' : ''}><svg aria-hidden="true"${CUT.has(n) ? ' class="cut"' : ''}${MOVES[n] ? ` data-m="${MOVES[n]}"` : ''}><use href="#icon-set-${n}"/></svg>${n}</button></li>`).join('');
+  s.querySelector('fieldset').addEventListener('change', (e) => { s.dataset.as = e.target.value; });
+  find.addEventListener('input', () => { const q = find.value.trim().toLowerCase(); let n = 0; [...ul.children].forEach((li, i) => { const hit = !q || `${names[i]} ${ALSO[names[i]] || ''}`.includes(q); li.hidden = !hit; n += hit; }); s.querySelector('.none').hidden = n > 0; say.textContent = q && n ? `${n} found` : 'Press an icon to copy it.'; });
+  ul.addEventListener('click', async (e) => { const b = e.target.closest('button'); if (!b) return; const n = b.textContent, svg = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.querySelector(`#icon-set-${n}`).innerHTML.replaceAll(' style="stroke:var(--k)"', '')}</svg>`; try { await navigator.clipboard.writeText(svg); say.textContent = `The ${n} icon is copied.`; } catch { say.textContent = 'This browser did not allow copying.'; } });
+}
+</script>

@@ -1,0 +1,42 @@
+<!--
+id: tiny-copy-code
+title: A code as large as the screen; light runs through it and it is copied
+use: one code people carry to another place: a network password, a door, a voucher
+not: a list of codes, or a secret that must not be seen over a shoulder
+motion: from where it is pressed, light runs both ways through the letters in half a second, each one lifting as it passes. Without motion the letters light up together
+keys: the code is one button; Enter copies; what happened is read out
+-->
+<style>
+.c-tiny-copy-code{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font:550 1.0625rem/1.42 var(--font-body)}
+.c-tiny-copy-code :is(h2,h3){margin:0;font:var(--display-weight) 1em/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-tiny-copy-code p{margin:0}.c-tiny-copy-code [hidden]{display:none!important}
+.c-tiny-copy-code :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-tiny-copy-code{height:25rem;color:oklch(from var(--accent) .8 .07 245);background:radial-gradient(70cqi 22rem at 50% -20%,oklch(from var(--accent) .5 .16 262),#0000 76%),linear-gradient(oklch(from var(--accent) .28 .1 265),oklch(from var(--accent) .19 .07 268))}
+.c-tiny-copy-code h3{position:absolute;left:clamp(20px,3.6cqi,40px);top:clamp(20px,3.2cqi,34px);font-size:clamp(1.375rem,2.8cqi,1.875rem);line-height:1.1;color:#fff}
+.c-tiny-copy-code .code{all:unset;position:absolute;left:clamp(12px,2.4cqi,26px);right:clamp(12px,2.4cqi,26px);top:50%;translate:0 -50%;box-sizing:border-box;display:flex;justify-content:center;align-items:center;height:clamp(6.4rem,19cqi,11.6rem);border-radius:clamp(28px,5cqi,54px);corner-shape:var(--corner);cursor:pointer;font:600 clamp(2.3rem,12.4cqi,8.4rem)/1 var(--font-display);letter-spacing:-.03em;white-space:nowrap;background:linear-gradient(rgb(0 0 0/.34),rgb(0 0 0/.18));box-shadow:inset 0 2px 5px rgb(0 0 0/.5),inset 0 10px 24px -10px rgb(0 0 0/.5),0 1px 0 rgb(255 255 255/.16);-webkit-tap-highlight-color:transparent;transition:background .3s,scale .4s var(--spring)}
+.c-tiny-copy-code .code:focus-visible{outline:3px solid #fff;outline-offset:4px}.c-tiny-copy-code .code:active{scale:.988}@media (hover:hover){.c-tiny-copy-code .code:hover{background:linear-gradient(rgb(0 0 0/.28),rgb(0 0 0/.1))}}
+.c-tiny-copy-code .code b{display:inline-block;font-weight:inherit;padding-bottom:.08em}.c-tiny-copy-code.done .code b{color:#fff}
+.c-tiny-copy-code .code b.on{animation:c-tiny-copy-code-on .62s calc(var(--i)*38ms) var(--ease-out) both}
+@keyframes c-tiny-copy-code-on{0%{color:oklch(from var(--accent) .8 .07 245)}30%{color:#fff;transform:translateY(-.09em) scale(1.06);text-shadow:0 0 .12em #fff,0 0 .4em oklch(from var(--accent) .8 .15 225),0 0 .9em oklch(from var(--accent) .7 .18 240)}100%{color:#fff;text-shadow:0 0 .3em rgb(255 255 255/0)}}
+.c-tiny-copy-code .foot{position:absolute;inset:auto clamp(20px,3.6cqi,40px) clamp(20px,3.2cqi,32px);display:flex;align-items:center;gap:12px;min-height:28px;font-size:1.125rem;color:#fff}
+.c-tiny-copy-code .foot svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.c-tiny-copy-code .foot .tick{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s .45s var(--ease-out)}.c-tiny-copy-code.done .tick{stroke-dashoffset:0}.c-tiny-copy-code .foot .two{transition:opacity .2s .3s}.c-tiny-copy-code.done .two{opacity:0}
+@media (prefers-reduced-motion:reduce){.c-tiny-copy-code *{transition:none!important;animation:none!important}}
+.c-tiny-copy-code{height:auto;min-height:0}.c-tiny-copy-code::before{content:"";display:block;height:38rem}@container (min-width:46rem){.c-tiny-copy-code::before{height:clamp(41rem,66.7cqi,74rem)}}.c-tiny-copy-code{color:#fff;background:#000}.c-tiny-copy-code .bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 34%}.c-tiny-copy-code::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 26 50/.62),rgb(0 26 50/.1) 34% 66%,rgb(0 26 50/.7))}
+.c-tiny-copy-code h3{font-size:clamp(1.75rem,3.8cqi,4rem);letter-spacing:-.04em}.c-tiny-copy-code .code{height:clamp(9rem,27cqi,28rem);left:clamp(12px,3.6cqi,56px);right:clamp(12px,3.6cqi,56px);color:#fff;font-size:clamp(2.7rem,14.2cqi,16rem);letter-spacing:-.05em;border-radius:clamp(36px,6cqi,96px);background:rgb(0 28 56/.42);box-shadow:var(--glass-edge),0 40px 70px -34px rgb(0 0 0/.8);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+.c-tiny-copy-code .foot{font-size:clamp(1.125rem,1.7cqi,1.75rem);font-weight:600}
+@media (hover:hover){.c-tiny-copy-code .code:hover{background:rgb(0 28 56/.32)}}
+</style>
+<section class="c-tiny-copy-code" aria-label="Network password"><h3>For the house network</h3>
+  <img class="bg" src="pictures/sea-4.webp" alt="Small fish turning between tall kelp in blue water">
+  <button type="button" class="code" aria-label="Copy otter-58-tea"><b aria-hidden="true">o</b><b aria-hidden="true">t</b><b aria-hidden="true">t</b><b aria-hidden="true">e</b><b aria-hidden="true">r</b><b aria-hidden="true">-</b><b aria-hidden="true">5</b><b aria-hidden="true">8</b><b aria-hidden="true">-</b><b aria-hidden="true">t</b><b aria-hidden="true">e</b><b aria-hidden="true">a</b></button>
+  <div class="foot"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="two"><rect x="8.500" y="8.500" width="11" height="11" rx="3"/><path d="M15.500 5.700A3 3 0 0 0 13 4.500H7.500a3 3 0 0 0-3 3V13a3 3 0 0 0 1.200 2.500"/></g><path class="tick" pathLength="1" d="M5 12.800l4.600 4.500L19 7.500"/></svg><p role="status">Press it to copy.</p></div>
+</section>
+<script type="module" async>
+const CODE = 'otter-58-tea';
+for (const s of document.querySelectorAll('.c-tiny-copy-code')) {
+  const c = s.querySelector('.code'), say = s.querySelector('[role=status]'); let late; c.innerHTML = [...CODE].map((x) => `<b aria-hidden="true">${x}</b>`).join(''); const bits = [...c.children];
+  c.addEventListener('click', async (e) => { let ok = true; try { await navigator.clipboard.writeText(CODE); } catch { ok = false; } clearTimeout(late); s.classList.remove('done');
+    if (!ok) { getSelection().selectAllChildren(c); say.textContent = 'This page may not copy. It is selected: press Ctrl or Cmd and C.'; return; }
+    /* the light starts at the letter that was pressed */
+    const at = e.detail ? bits.map((b) => { const r = b.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - e.clientX); }).reduce((m, d, i, a) => d < a[m] ? i : m, 0) : 0; bits.forEach((b, i) => { b.classList.remove('on'); b.style.setProperty('--i', Math.abs(i - at)); }); void c.offsetWidth; bits.forEach((b) => b.classList.add('on')); s.classList.add('done'); say.textContent = 'Copied. Paste it where your phone asks.'; late = setTimeout(() => { s.classList.remove('done'); bits.forEach((b) => b.classList.remove('on')); say.textContent = 'Press it to copy.'; }, 6000); });
+}
+</script>

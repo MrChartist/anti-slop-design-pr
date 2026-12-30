@@ -1,0 +1,62 @@
+<!--
+id: nav-morph
+title: One panel that changes shape
+use: a product with three to five sides, each with a handful of pages: a bank, a tool, a phone company
+not: a single level of links, or so many that people need a search
+motion: opens in 110ms; going to the next word the same panel changes its size and place, on a spring, and nothing shuts in between
+keys: Enter opens a word, arrows go along the bar, Down goes into the panel, Escape shuts it
+picture: your own, wide; the thing people save for
+-->
+<style>
+.c-morph{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge);overflow:hidden;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));color:#fff;background:#000}
+.c-morph .back{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 20%}.c-morph::after{content:"";position:absolute;inset:0 0 34%;z-index:-1;background:linear-gradient(rgb(0 0 0/.5) 50%,#0000)}
+/* The frost is on ::before, so the panel can have its own; a blur inside a blur sees nothing. */
+.c-morph header{position:relative;z-index:2;display:flex;align-items:center;gap:10px;margin:clamp(10px,1.6cqi,18px);padding:7px 8px 7px 24px;color:var(--ink)}.c-morph header::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:min(var(--radius-control),32px);background:linear-gradient(color-mix(in srgb,var(--ground) 45%,#0000),color-mix(in srgb,var(--ground) 45%,#0000)),var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}
+.c-morph .name{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:1.5rem;line-height:1;color:inherit;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}.c-morph .bar{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.c-morph .bar button{display:flex;align-items:center;gap:.5em;min-height:48px;padding:0 17px;border:0;border-radius:min(var(--radius-control),99px);background:none;color:inherit;font:600 1rem/1 var(--font-body);letter-spacing:-.01em;white-space:nowrap;cursor:pointer}.c-morph .bar button::after{content:"";width:.42em;height:.42em;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -.12em;transition:rotate .2s var(--ease-out),translate .2s var(--ease-out)}
+.c-morph .bar [aria-expanded=true]{background:color-mix(in oklab,var(--ink) 9%,transparent)}.c-morph .bar [aria-expanded=true]::after{rotate:225deg;translate:0 .14em}
+.c-morph .in{color:inherit;font-weight:600;letter-spacing:-.01em;min-height:48px;padding:0 20px;display:flex;align-items:center;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);text-decoration:none;white-space:nowrap}
+.c-morph .pan{position:absolute;left:0;top:calc(100% + 8px);width:var(--w,20rem);height:var(--h,12rem);translate:var(--x,0) 0;color:var(--ink);border-radius:min(var(--radius-plate),30px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);overflow:clip;visibility:hidden;opacity:0;transition:opacity .15s linear,visibility .15s}
+.c-morph .pan.on{visibility:visible;opacity:1;transition:opacity .11s linear}.c-morph .pan.move{transition:opacity .11s linear,translate .4s var(--spring),width .4s var(--spring),height .4s var(--spring)}
+.c-morph .one{position:absolute;left:0;top:0;width:max-content;max-width:calc(100cqi - 48px);padding:10px;visibility:hidden;opacity:0;translate:calc(var(--from,0)*24px) 0;transition:opacity .12s linear,translate .3s var(--ease-out),visibility .12s}.c-morph .one.on{visibility:visible;opacity:1;translate:0;transition:opacity .16s linear,translate .3s var(--ease-out)}
+.c-morph .one ul{list-style:none;margin:0;padding:0}.c-morph .one a{display:grid;align-content:center;gap:2px;min-height:48px;padding:11px 16px;border-radius:min(var(--radius-plate),20px);color:inherit;text-decoration:none;font-weight:600;letter-spacing:-.01em}.c-morph .one small{font-size:.9375rem;font-weight:500;letter-spacing:0;color:var(--muted)}@media (hover:hover){.c-morph .one a:not(.hot):hover,.c-morph .bar button:not([aria-expanded=true]):hover{background:color-mix(in oklab,var(--ink) 7%,transparent)}}
+.c-morph .w1 ul{width:19rem}.c-morph .w2 ul{display:grid;grid-template-columns:15.5rem 15.5rem}.c-morph .w3{display:grid;grid-template-columns:15rem 14rem;gap:10px}
+.c-morph .w3 .hot{align-content:end;min-height:13rem;padding:20px;background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:1.625rem;line-height:1.05}.c-morph .w3 .hot small{color:inherit;margin-top:8px;font:500 .9375rem/1.3 var(--font-body)}
+.c-morph :focus-visible{outline:3px solid var(--ink);outline-offset:-3px}.c-morph .hot:focus-visible{outline-color:var(--hot-ink);outline-offset:-7px}
+.c-morph .text{position:absolute;inset:clamp(104px,13cqi,132px) clamp(20px,4cqi,44px) auto}.c-morph h2{margin:0;max-width:15ch;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:clamp(2.6rem,7cqi,4.75rem);line-height:.96;text-wrap:balance}.c-morph .text p{margin:14px 0 0;max-width:42ch;font-size:1.0625rem;font-weight:500;text-wrap:pretty}
+@container (max-width:46rem){.c-morph header{flex-wrap:wrap;gap:0;padding:7px 8px 8px 18px}.c-morph .text{top:150px}.c-morph header nav{order:3;width:calc(100% + 10px);margin-left:-10px}.c-morph .bar{justify-content:space-between}.c-morph .bar button{padding:0 14px}.c-morph .pan{width:auto;right:0;left:0;translate:none}.c-morph .one{width:100%;max-width:none}.c-morph .w1 ul{width:auto}.c-morph .one a{padding:8px 14px}.c-morph .w2 ul,.c-morph .w3{grid-template-columns:minmax(0,1fr)}.c-morph .w2 a{padding-block:5px}.c-morph .w3 .hot{min-height:7rem;padding:16px}}
+/* Without the script nothing can open a menu, so every page it holds is listed. */
+@media (scripting:none){.c-morph{overflow:auto}.c-morph header{flex-wrap:wrap}.c-morph header nav{order:3;width:100%}.c-morph .bar,.c-morph .text{display:none}.c-morph .pan,.c-morph .one{position:static;visibility:visible;opacity:1;translate:none;width:auto;height:auto;max-width:none}.c-morph .w1 ul{width:auto}.c-morph .w2 ul,.c-morph .w3{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}}
+@media (prefers-reduced-motion:reduce){.c-morph .pan,.c-morph .pan.on,.c-morph .pan.move,.c-morph .one,.c-morph .bar button::after{transition:none!important}}
+</style>
+<div class="c-morph"><img class="back" src="pictures/place-1.webp" alt="A red canoe on a jetty over still green water"><header><a class="name" href="#/">Penny</a>
+  <nav aria-label="Main"><ul class="bar"><li><button type="button" aria-expanded="false" aria-controls="morph-1">Pay</button></li><li><button type="button" aria-expanded="false" aria-controls="morph-2">Save</button></li><li><button type="button" aria-expanded="false" aria-controls="morph-3">For shops</button></li></ul>
+    <div class="pan">
+      <div class="one w1" id="morph-1"><ul><li><a href="#/send">Send money<small>There before you put the phone away</small></a></li><li><a href="#/split">Split a bill<small>Each pays their part, nobody is chased</small></a></li><li><a href="#/card">Your card<small>Freeze it, find it, change the code</small></a></li></ul></div>
+      <div class="one w2" id="morph-2"><ul><li><a href="#/pots">Pots<small>One for rent, one for the boat</small></a></li><li><a href="#/round">Round up<small>The coins from every coffee</small></a></li><li><a href="#/rate">Rates today<small>3.1% while you leave it</small></a></li><li><a href="#/kids">For children<small>From six, with a parent</small></a></li><li><a href="#/fixed">Lock it away<small>One year or three</small></a></li><li><a href="#/safe">How safe is it?<small>What the state covers</small></a></li></ul></div>
+      <div class="one w3" id="morph-3"><a class="hot" href="#/till">A till in your phone<small>1.2% a sale, nothing in a month without one</small></a><ul><li><a href="#/reader">Card readers</a></li><li><a href="#/bills">Send a bill</a></li><li><a href="#/books">For your bookkeeper</a></li><li><a href="#/fees">All fees, on one page</a></li></ul></div>
+    </div></nav><a class="in" href="#/in">Sign in</a></header>
+  <div class="text"><h2>One pot for rent, one for the boat</h2><p>Money you can move with a thumb. Open one word above, then go along the others.</p></div></div>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-morph')) {
+  const head = r.querySelector('header'), pan = r.querySelector('.pan'), btns = [...r.querySelectorAll('.bar button')], ones = [...r.querySelectorAll('.one')]; let now = -1, t, by;
+  const show = (i) => {
+    clearTimeout(t); if (i === now) return; const was = now; now = i;
+    btns.forEach((b, k) => b.setAttribute('aria-expanded', k === i)); pan.classList.toggle('on', i >= 0); if (i < 0) { ones.forEach((o) => o.classList.remove('on')); return; }
+    // Between two words it glides. From shut it is simply there, in the right place.
+    pan.classList.toggle('move', was >= 0); const o = ones[i], h = head.getBoundingClientRect(), b = btns[i].getBoundingClientRect(), w = o.offsetWidth;
+    pan.style.setProperty('--w', `${w}px`); pan.style.setProperty('--h', `${o.offsetHeight}px`); pan.style.setProperty('--x', `${Math.max(12, Math.min(b.left - h.left - 12, h.width - w - 12))}px`);
+    ones.forEach((x, k) => { x.style.setProperty('--from', was < 0 ? 0 : Math.sign(k - i)); x.classList.toggle('on', k === i); });
+  };
+  btns.forEach((b, i) => {
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(show, now < 0 ? 100 : 60, i); } });
+    b.addEventListener('pointerdown', (e) => { by = e.pointerType; });
+    b.onclick = (e) => { const byMouse = e.detail && by === 'mouse'; show(now === i && !byMouse ? -1 : i); };
+    b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = btns[(i + d + btns.length) % btns.length]; n.focus(); if (now >= 0) show(btns.indexOf(n)); } if (e.key === 'ArrowDown') { e.preventDefault(); show(i); ones[i].querySelector('a').focus(); } };
+  });
+  head.querySelector('nav').addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(show, 220, -1); } }); pan.addEventListener('pointerenter', () => clearTimeout(t));
+  head.addEventListener('keydown', (e) => { if (e.key === 'Escape' && now >= 0) { const b = btns[now]; show(-1); b.focus(); } });
+  head.querySelector('nav').addEventListener('focusout', (e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && !e.relatedTarget.contains(head)) show(-1); });
+  document.addEventListener('pointerdown', (e) => { if (now >= 0 && !head.contains(e.target)) show(-1); });
+}
+</script>

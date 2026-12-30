@@ -1,0 +1,50 @@
+<!--
+id: nav-grows
+title: The bar becomes the menu
+use: a site led by one large picture, with five to nine pages: a hotel, a car, a festival, a house for sale
+not: a shop with departments, or an app people move through all day
+motion: the card itself grows downwards, 300ms, and shrinks in 220ms; the links are there at once, they do not queue
+keys: Enter on Menu opens, Tab walks the links, Escape shuts it and goes back to Menu
+picture: your own, one large picture that can carry the page alone
+-->
+<style>
+.c-grows{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge);width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overscroll-behavior:contain}
+.c-grows .hold{display:flow-root;position:sticky;top:0;height:0;z-index:2}
+.c-grows header{margin:clamp(10px,1.6cqi,18px);border-radius:min(var(--radius-plate),34px);overflow:clip;background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}
+.c-grows .row{display:flex;align-items:center;gap:4px;min-height:64px;padding:0 8px 0 24px}
+.c-grows .name{margin-right:auto;display:flex;align-items:center;min-height:44px;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:1.5rem;line-height:1;color:inherit;text-decoration:none}
+.c-grows :is(.menu,.go){display:flex;align-items:center;gap:.7em;min-height:48px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:none;color:inherit;font:600 1rem/1 var(--font-body);letter-spacing:-.01em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:scale .35s var(--spring)}.c-grows :is(.menu,.go):active{scale:.96}.c-grows .go{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-grows .menu i{position:relative;width:18px;height:9px}.c-grows .menu i::before,.c-grows .menu i::after{content:"";position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:currentColor;transition:translate .25s var(--ease-move),rotate .25s var(--ease-move)}.c-grows .menu i::after{bottom:0}.c-grows [aria-expanded=true] i::before{translate:0 3.5px;rotate:45deg}.c-grows [aria-expanded=true] i::after{translate:0 -3.5px;rotate:-45deg}
+.c-grows .more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .22s cubic-bezier(.83,0,.17,1),visibility .22s}.c-grows .open .more{grid-template-rows:1fr;visibility:visible;transition-duration:.3s;transition-timing-function:var(--ease-out)}
+.c-grows .more>div{min-height:0;overflow:clip}.c-grows .in{display:grid;gap:14px;padding:clamp(6px,2cqi,28px) 24px 20px}
+.c-grows ul{list-style:none;margin:0;padding:0}.c-grows .big a{display:flex;align-items:center;min-height:50px;color:inherit;text-decoration:none;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:clamp(1.9rem,4cqi,2.75rem);line-height:1.2}
+.c-grows .big a:not([aria-current]){color:color-mix(in oklab,var(--ink) 74%,transparent)}.c-grows .big [aria-current]::after{content:"";flex:none;width:.24em;height:.24em;margin:.5em 0 0 .3em;border-radius:50%;background:var(--accent)}
+.c-grows .small{display:flex;flex-wrap:wrap;gap:0 24px}.c-grows .small a{display:flex;align-items:center;min-height:44px;color:inherit;font-weight:500;text-underline-offset:.25em;text-decoration-thickness:1px}
+.c-grows :focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:min(var(--radius-control),24px)}.c-grows .go:focus-visible{outline-offset:-7px;outline-color:var(--shine-ink)}.c-grows:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:var(--r-l)}
+@container (max-width:26rem){.c-grows .row{gap:0;padding-left:20px}.c-grows .name{font-size:1.3rem}.c-grows :is(.menu,.go){padding:0 15px}}
+@media (hover:hover){.c-grows .big:hover a{color:color-mix(in oklab,var(--ink) 74%,transparent)}.c-grows .big a:hover{color:var(--ink)}.c-grows .menu:hover{background:color-mix(in oklab,var(--ink) 8%,transparent)}}
+@container (min-width:46rem){.c-grows .in{grid-template-columns:minmax(0,1fr) auto;align-items:end}.c-grows .big ul{columns:2;column-gap:28px}.c-grows .big li{break-inside:avoid}.c-grows .big a{white-space:nowrap}.c-grows .big ul{max-width:40rem}.c-grows .small{display:grid;justify-content:end}}
+.c-grows .top{position:relative;display:grid;align-content:end;height:100%;padding:clamp(22px,4cqi,48px);color:#fff}.c-grows .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c-grows .top::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.52) 45%,rgb(0 0 0/.74))}
+.c-grows h2{position:relative;z-index:1;margin:0;max-width:12ch;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:clamp(2.75rem,9.6cqi,6.5rem);line-height:.95;text-wrap:balance}
+.c-grows .text{padding:clamp(30px,5cqi,60px) clamp(22px,4cqi,48px) clamp(36px,6cqi,72px);max-width:44rem;font-size:1.25rem;line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}.c-grows .text p{margin:0}
+@media (prefers-reduced-motion:reduce){.c-grows .more,.c-grows :is(.menu,.go),.c-grows .menu i::before,.c-grows .menu i::after{transition:none!important}}
+</style>
+<div class="c-grows" tabindex="0" role="region" aria-label="Sample website">
+  <div class="hold"><header><div class="row"><a class="name" href="#/">Matheson</a><button type="button" class="menu" aria-expanded="false" aria-controls="nav-grows-m"><i aria-hidden="true"></i>Menu</button><a class="go" href="#/stay">Stay a night</a></div>
+    <nav class="more" id="nav-grows-m" aria-label="Main"><div><div class="in">
+      <div class="big"><ul><li><a href="#/rooms" aria-current="page">Nine rooms</a></li><li><a href="#/lake">The lake at six</a></li><li><a href="#/table">Supper</a></li><li><a href="#/walks">Walks from here</a></li><li><a href="#/winter">In winter</a></li><li><a href="#/way">Getting here</a></li></ul></div>
+      <div class="small"><a href="tel:01632960131">01632 960 131</a><a href="#/changes">Change a booking</a></div></div></div></nav></header></div>
+  <div class="top"><img src="pictures/place-19.webp" alt="A rocky shore under a violet sky, mountains across the water"><h2>Nine rooms, all on the water</h2></div><div class="text"><p>Six look at the mountains and three at the woods, which is where the owls are. Breakfast is on the jetty until October.</p></div>
+</div>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-grows')) {
+  const head = r.querySelector('header'), b = r.querySelector('.menu'), set = (on, back) => { head.classList.toggle('open', on); b.setAttribute('aria-expanded', on); if (back) b.focus(); }, on = () => head.classList.contains('open');
+  b.onclick = () => set(!on());
+  r.addEventListener('keydown', (e) => { if (e.key === 'Escape' && on()) set(false, true); });
+  document.addEventListener('pointerdown', (e) => { if (on() && !head.contains(e.target)) set(false); });
+  head.addEventListener('focusout', (e) => { if (e.relatedTarget && !head.contains(e.relatedTarget) && !e.relatedTarget.contains(head)) set(false); });
+  // Reading on is an answer too: a real scroll shuts it.
+  let at = 0; r.addEventListener('scroll', () => { if (on() && Math.abs(r.scrollTop - at) > 60) set(false); if (!on()) at = r.scrollTop; }, { passive: true });
+  head.addEventListener('click', (e) => { const a = e.target.closest('.big a'); if (!a) return; for (const x of head.querySelectorAll('.big a')) x.removeAttribute('aria-current'); a.setAttribute('aria-current', 'page'); set(false); });
+}
+</script>

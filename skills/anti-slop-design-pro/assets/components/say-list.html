@@ -1,0 +1,79 @@
+<!--
+id: say-list
+title: What happened while you were away
+use: messages that can wait, kept in one place: bookings, replies, deliveries
+not: something that must be acted on now, which belongs where the thing is
+motion: a row follows the finger and leaves the way it was pushed, the ones below close up in 250ms; reading one takes its dot away
+keys: Enter reads a row, Delete or its Put away button puts it away, Undo brings it back
+-->
+<style>
+.c-say-list{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-say-list .scene{position:relative;isolation:isolate;overflow:clip;display:grid;justify-items:center;padding:clamp(10px,6cqi,64px) clamp(8px,3cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
+.c-say-list .scene>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-say-list .panel{box-sizing:border-box;width:min(100%,34rem);min-height:36rem;padding:clamp(8px,2cqi,14px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+.c-say-list header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 8px 4px 12px}
+.c-say-list h2{margin:0;font:var(--display-weight) 1.9rem/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-say-list h3{margin:18px 12px 8px;font:600 .875rem var(--font-body);color:color-mix(in oklab,currentColor 90%,transparent)}
+.c-say-list ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.c-say-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--soft-edge);touch-action:pan-y;transition:translate .42s var(--spring),opacity .2s}
+.c-say-list li.held{transition:none}
+.c-say-list button{min-height:44px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-say-list button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.c-say-list .read{display:grid;grid-template-columns:10px minmax(0,1fr);gap:0 12px;align-items:start;min-width:0;padding:14px 4px 14px 14px;text-align:left;border-radius:var(--r-m);corner-shape:var(--corner);user-select:none;-webkit-user-select:none}
+.c-say-list .dot{width:10px;height:10px;margin-top:.45em;border-radius:50%;background:var(--accent);transition:scale .3s var(--spring)}.c-say-list .seen .dot{scale:0}
+.c-say-list b{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;letter-spacing:-.01em}.c-say-list .seen b{font-weight:500}.c-say-list time{font-weight:500;font-size:.8125rem;color:var(--muted)}
+.c-say-list .read span span{display:block;font-size:.9375rem;color:var(--muted);line-height:1.4}
+.c-say-list .away{width:44px;margin-right:6px;border-radius:50%;color:var(--muted)}.c-say-list .away svg{width:18px;height:18px;margin:auto;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.c-say-list .all{padding:0 14px;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600;font-size:.875rem}.c-say-list .all:active{box-shadow:var(--soft-down)}
+.c-say-list .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding:6px 6px 6px 20px;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);font-weight:600}
+.c-say-list .bar button{padding:0 18px;border-radius:min(var(--radius-control),99px);background:color-mix(in oklab,var(--shine-ink) 16%,#0000);font-weight:600}.c-say-list .bar button:focus-visible{outline-color:currentColor}
+.c-say-list .none{margin:60px 16px;text-align:center;color:var(--muted);font-weight:500}
+.c-say-list [hidden]{display:none}
+@media (hover:hover){.c-say-list .away:hover{background:var(--well)}}
+@media (forced-colors:active){.c-say-list :is(li,.all,.bar){border:1px solid ButtonText}.c-say-list .dot{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-say-list :is(li,.dot){transition:none}}
+.c-say-list :is(h3,time,.all,.read span span){font-size:1rem}.c-say-list h2{font-size:clamp(1.9rem,5cqi,2.8rem);letter-spacing:-.05em}.c-say-list b{font-size:1.0625rem}
+@container (min-width:46rem){.c-say-list .scene{min-height:clamp(41rem,66.7cqi,74rem);padding:clamp(14px,2.4cqi,40px);align-content:center}.c-say-list .panel{width:min(100%,40rem);min-height:min(38rem,calc(clamp(41rem,66.7cqi,74rem) - 80px))}}
+@container (min-width:60rem){.c-say-list .scene{justify-items:start;padding-inline:clamp(28px,4.4cqi,84px)}}
+</style>
+<section class="c-say-list" aria-label="Notices"><div class="scene">
+  <img src="pictures/place-5.webp" alt="A wooden boathouse on a lake under high mountains">
+  <div class="panel">
+    <header><h2 tabindex="-1">Notices</h2><button type="button" class="all">Mark all read</button></header>
+    <section data-g><h3>Today</h3><ul>
+      <li><button type="button" class="read"><i class="dot"></i><span><b>The boat is booked<time>14:10</time></b><span>Saturday, 17:40 from the north jetty.</span></span></button></li>
+      <li><button type="button" class="read"><i class="dot"></i><span><b>Noor answered<time>11:32</time></b><span>“I will bring the second stove.”</span></span></button></li>
+      <li><button type="button" class="read"><i class="dot"></i><span><b>Your parcel is at the shop<time>09:05</time></b><span>Lamp oil, two litres. Kept until Friday.</span></span></button></li></ul></section>
+    <section data-g><h3>Earlier</h3><ul>
+      <li class="seen"><button type="button" class="read"><i class="dot"></i><span><b>Receipt for the deposit<time>Monday</time></b><span>£46.80, card ending 4417.</span></span></button></li>
+      <li class="seen"><button type="button" class="read"><i class="dot"></i><span><b>Water is back on<time>Sunday</time></b><span>The pump at Alder Street is mended.</span></span></button></li></ul></section>
+    <p class="none" hidden>Nothing waiting. You are up to date.</p>
+    <div class="bar" hidden><span></span><button type="button">Undo</button></div>
+    <p role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+  </div>
+</div></section>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-say-list')) {
+  const $ = (q) => r.querySelector(q), h = $('h2'), bar = $('.bar'), all = $('.all'), said = $('[role=status]'), gone = [];
+  for (const li of r.querySelectorAll('li')) li.insertAdjacentHTML('beforeend', '<button type="button" class="away"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'), li.lastChild.ariaLabel = `Put away: ${li.querySelector('b').firstChild.textContent}`;
+  const count = () => { const n = r.querySelectorAll('li:not(.seen)').length; h.textContent = n ? `${n} new` : 'Notices'; all.hidden = !n; for (const li of r.querySelectorAll('li')) li.querySelector('.read').ariaDescription = li.classList.contains('seen') ? 'Read' : 'Not read yet'; for (const g of r.querySelectorAll('[data-g]')) g.hidden = !g.querySelector('li'); $('.none').hidden = !!r.querySelector('li'); };
+  const slide = (change) => { const items = [...r.querySelectorAll('li,h3')], from = new Map(items.map((e) => [e, e.getBoundingClientRect().top])); change(); count(); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; for (const e of items) { const d = from.get(e) - e.getBoundingClientRect().top; if (e.isConnected && d) e.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 250, easing: 'cubic-bezier(.2,.8,.2,1)' }); } };
+  const putAway = async (li, way = -1) => {
+    if (li.dataset.going) return; li.dataset.going = 1; const ul = li.parentElement, lis = [...r.querySelectorAll('li')], i = lis.indexOf(li), had = li.contains(document.activeElement);
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) await li.animate([{ translate: getComputedStyle(li).translate }, { translate: `${way * 110}% 0`, opacity: 0 }], { duration: 180, easing: 'ease-in', fill: 'forwards' }).finished;
+    const at = [...ul.children].indexOf(li), name = li.querySelector('b').firstChild.textContent; gone.push({ li, ul, at });
+    slide(() => { li.getAnimations().forEach((a) => a.cancel()); li.style.translate = ''; li.remove(); });
+    bar.hidden = false; bar.firstElementChild.textContent = gone.length > 1 ? `${gone.length} put away` : 'Put away'; said.textContent = `${name}: put away`;
+    if (had) ((lis[i + 1] || lis[i - 1])?.querySelector('.read') || bar.querySelector('button')).focus({ preventScroll: true });
+  };
+  bar.querySelector('button').onclick = () => { const g = gone.pop(); if (!g) return; delete g.li.dataset.going; slide(() => g.ul.insertBefore(g.li, g.ul.children[g.at] || null)); bar.hidden = !gone.length; bar.firstElementChild.textContent = gone.length > 1 ? `${gone.length} put away` : 'Put away'; g.li.querySelector('.read').focus({ preventScroll: true }); said.textContent = 'Brought back'; };
+  let drag = null, dragged = false;
+  r.addEventListener('pointerdown', (e) => { const li = e.target.closest('li'); dragged = false; if (li && !e.button && !e.target.closest('.away')) drag = { li, x: e.clientX, y: e.clientY, id: e.pointerId, dx: 0, t: e.timeStamp, v: 0 }; });
+  r.addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x; if (!dragged) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return; dragged = true; drag.li.setPointerCapture(e.pointerId); drag.li.classList.add('held'); } drag.v = (dx - drag.dx) / Math.max(1, e.timeStamp - drag.t); drag.t = e.timeStamp; drag.dx = dx; drag.li.style.translate = `${dx}px 0`; drag.li.style.opacity = Math.max(.35, 1 - Math.abs(dx) / drag.li.offsetWidth); });
+  const drop = (e) => { if (!drag || e.pointerId !== drag.id) return; const { li, dx, v } = drag; drag = null; li.classList.remove('held'); li.style.opacity = ''; if (e.type === 'pointerup' && dragged && (Math.abs(dx) > li.offsetWidth * .35 || Math.abs(v) > .6 && Math.abs(dx) > 40)) putAway(li, Math.sign(dx)); else li.style.translate = ''; };
+  r.addEventListener('pointerup', drop); r.addEventListener('pointercancel', drop);
+  r.addEventListener('click', (e) => { const li = e.target.closest('li'); if (e.target.closest('.all')) { for (const x of r.querySelectorAll('li')) x.classList.add('seen'); count(); h.focus({ preventScroll: true }); said.textContent = 'All read'; return; } if (!li) return; if (e.target.closest('.away')) return putAway(li); if (dragged) { dragged = false; return; } li.classList.add('seen'); count(); });
+  r.addEventListener('keydown', (e) => { const li = e.target.closest('li'); if (li && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); putAway(li); } });
+  count();
+}
+</script>

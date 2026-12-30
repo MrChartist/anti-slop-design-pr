@@ -1,0 +1,83 @@
+<!--
+id: photo-story
+title: Pictures that keep their own shape
+use: three to twelve pictures that tell one thing in order, each with something to say
+not: a wall of hundreds, or pictures nobody would want to see larger
+motion: the picture itself travels from the page to full size in 300ms and back to its place in 200ms; between pictures it follows the finger
+keys: Enter enlarges; Left, Right, Home and End move between pictures; Escape puts the picture back, with focus on the one last seen
+picture: sky-4, city-1, city-2, city-4, food-1; nothing is cropped
+-->
+<style>
+.c-story{container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-story h3{margin:0 0 clamp(24px,4cqi,44px);max-width:11ch;font:var(--display-weight) clamp(2.9rem,9cqi,6.2rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-story img{display:block;width:100%;height:auto;aspect-ratio:var(--r);transform-origin:0 0;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-story .row,.c-story .page{display:flex;gap:clamp(24px,3.4cqi,38px) clamp(8px,1.2cqi,14px)}
+.c-story .page{flex-direction:column}
+/* Each picture grows by its own proportion, so a row is one height and nothing is cropped. */
+.c-story figure{flex:var(--r) 1 0;min-width:0;margin:0}
+.c-story figure button{display:block;width:100%;aspect-ratio:var(--r);padding:0;border:0;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:0 0 0 .5px rgb(0 0 0/.14),0 24px 44px -26px rgb(0 0 0/.6);cursor:zoom-in;transition:scale .45s var(--spring)}
+.c-story figure button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}.c-story figure button:active{scale:.985}
+@media (hover:hover){.c-story figure button:hover{scale:1.012}}
+.c-story figcaption{margin:14px 6px 0;max-width:32ch;font-weight:500;font-size:clamp(1.0625rem,1.85cqi,1.3125rem);line-height:1.4;color:color-mix(in oklab,var(--ink) 84%,var(--surface));text-wrap:pretty}.c-story figcaption b{display:block;margin-bottom:.15em;font:var(--display-weight) clamp(1.5rem,2.9cqi,2.1rem)/1.15 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;color:var(--ink)}
+@container (max-width:40rem){.c-story .page{gap:32px}.c-story .row{display:contents}}
+.c-story dialog{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:#fff;overflow:hidden}
+.c-story dialog::backdrop{background:none}
+.c-story .bg{position:absolute;inset:0;background:#0b0a0c}
+.c-story ol{position:absolute;inset:0;display:flex;margin:0;padding:0;list-style:none;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;outline:0}
+.c-story li{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:16px 16px var(--bar)}
+.c-story li img{width:min(100vw - 32px,(100dvh - var(--bar) - 16px)*var(--r))}
+.c-story .bar{position:absolute;inset:auto 0 0;min-height:9.5rem;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:end;padding:16px 20px 20px}
+.c-story .bar p{grid-column:1/-1;margin:0;max-width:60ch;font-weight:500;line-height:1.42;align-self:start;color:rgb(255 255 255/.8)}.c-story .bar p b{display:block;font:var(--display-weight) 1.5rem/1.2 var(--font-display);letter-spacing:var(--display-tracking);color:#fff}
+.c-story .bar span{align-self:center;font-weight:600;color:rgb(255 255 255/.72);font-variant-numeric:tabular-nums}
+.c-story .bar button{display:grid;place-items:center;min-width:52px;height:52px;padding:0 22px;border:0;border-radius:99px;background:rgb(255 255 255/.14);color:#fff;box-shadow:inset 0 1px 0 rgb(255 255 255/.24),0 0 0 .5px rgb(255 255 255/.12);font:600 1rem var(--font-body);cursor:pointer;transition:scale .3s var(--spring),opacity .15s}
+.c-story .bar button[data-by]{width:52px;padding:0}.c-story .bar svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-story .bar button:active{scale:.94}.c-story .bar button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-story .bar button[aria-disabled=true]{opacity:.34;cursor:default;scale:none}
+.c-story .bar button.x{background:linear-gradient(#fff,#e6e6ea);color:#0b0a0c}
+@media (min-width:44rem){.c-story .bar{min-height:6rem;grid-template-columns:minmax(0,1fr) auto auto auto auto;align-items:center;padding-inline:32px}.c-story .bar p{grid-column:auto;align-self:center}.c-story .bar span{margin-right:14px}}
+@media (prefers-reduced-motion:reduce){.c-story button{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-story{overflow-wrap:break-word}
+</style>
+<section class="c-story" aria-label="A night without sleep">
+  <h3>Awake from one to seven</h3>
+  <div class="page"><div class="row">
+    <figure style="--r:1.5"><button type="button" aria-label="Enlarge: The Milky Way over bare trees, a warm light on the horizon"><img src="pictures/sky-4.webp" alt="The Milky Way over bare trees, a warm light on the horizon" draggable="false"></button><figcaption><b>01:10</b> Where the last bus turns round. The light down there is the town.</figcaption></figure>
+    <figure style="--r:1.5"><button type="button" aria-label="Enlarge: Light trails of cars on a road between towers at night"><img src="pictures/city-1.webp" alt="Light trails of cars on a road between towers at night" draggable="false"></button><figcaption><b>02:00</b> Back on foot. Nobody walks here, so you walk here.</figcaption></figure>
+  </div><div class="row">
+    <figure style="--r:1.7778"><button type="button" aria-label="Enlarge: A skyline of towers under purple clouds"><img src="pictures/city-2.webp" alt="A skyline of towers under purple clouds" draggable="false"></button><figcaption><b>05:20</b> Windows go out in one house and come on in the next.</figcaption></figure>
+    <figure style="--r:1.3333"><button type="button" aria-label="Enlarge: A long bridge over still water, the sky turning orange"><img src="pictures/city-4.webp" alt="A long bridge over still water, the sky turning orange" draggable="false"></button><figcaption><b>06:05</b> Orange for four minutes, then it is only Tuesday.</figcaption></figure>
+    <figure style="--r:1.5"><button type="button" aria-label="Enlarge: A coffee in a glass, a wooden spoon beside it"><img src="pictures/food-1.webp" alt="A coffee in a glass, a wooden spoon beside it" draggable="false"></button><figcaption><b>07:10</b> First cup. Nobody asks where you have been.</figcaption></figure>
+  </div></div>
+  <dialog aria-label="Pictures, enlarged"><div class="bg"></div><ol tabindex="-1"></ol><div class="bar"><p aria-live="polite"></p><span></span><button type="button" data-by="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M14.500 5.500L8 12l6.500 6.500"/></svg></button><button type="button" data-by="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></button><button type="button" class="x">Close</button></div></dialog>
+</section>
+<script type="module" async>
+for (const root of document.querySelectorAll('.c-story')) {
+  const box = root.querySelector('dialog'), rail = box.querySelector('ol'), bg = box.querySelector('.bg'), bar = box.querySelector('.bar'), figs = [...root.querySelectorAll('figure')], homes = figs.map((f) => f.querySelector('button')), pics = homes.map((h) => h.firstElementChild);
+  const slides = figs.map((f) => { const li = document.createElement('li'); li.style.setProperty('--r', f.style.getPropertyValue('--r')); rail.append(li); return li; }); let at = 0, aim, closing = false;
+  const css = (k) => getComputedStyle(root).getPropertyValue(k).trim(), time = () => parseFloat(css('--t-panel')) ? 1 : 0;
+  /* There is one of each picture. It is moved, never copied: into its slide, and back into its place on the page. */
+  const all = (into, but) => pics.forEach((p, i) => { if (i !== but && p.parentNode !== into[i]) into[i].append(p); });
+  const fly = (p, from, to, ms) => { p.getAnimations().forEach((a) => a.cancel()); return p.animate([{ transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width})` }, { transform: 'none' }], { duration: ms * time(), easing: css('--ease-out'), fill: 'both' }); };
+  const fade = (on, ms) => [bg, bar].map((e) => { const now = getComputedStyle(e).opacity; e.getAnimations().forEach((a) => a.cancel()); return e.animate([{ opacity: on && ms ? Math.min(now, .999) * (box.dataset.shown ? 1 : 0) : now }, { opacity: on ? 1 : 0 }], { duration: ms, fill: 'both' }); });
+  const say = (i) => { at = i; bar.querySelector('p').innerHTML = figs[i].querySelector('figcaption').innerHTML; bar.querySelector('span').textContent = `${i + 1} of ${pics.length}`; for (const b of bar.querySelectorAll('[data-by]')) b.ariaDisabled = String(!pics[i + +b.dataset.by]); };
+  /* Room is kept for the longest caption, so the picture never changes size under the hand. */
+  const fit = () => { let most = 0; pics.forEach((_, i) => { say(i); most = Math.max(most, bar.offsetHeight); }); box.style.setProperty('--bar', `${most}px`); };
+  const show = (i, smooth) => { if (!pics[i]) return; say(i); aim = smooth && time() ? i : undefined; rail.scrollTo({ left: i * rail.clientWidth, behavior: smooth && time() ? 'smooth' : 'instant' }); };
+  const open = (i) => { const p = pics[i], from = p.getBoundingClientRect(); closing = false; delete box.dataset.shown; slides[i].append(p); box.showModal(); fit(); show(i); bar.querySelector('.x').focus(); fade(true, 160); box.dataset.shown = 1;
+    /* The others stay on the page until the ground has covered it, so no holes are seen. */
+    fly(p, from, p.getBoundingClientRect(), 300).finished.then(() => { if (box.open && !closing) all(slides, i); }, () => {}); };
+  const close = async () => { if (closing) return; closing = true; const i = at, p = pics[i], home = homes[i]; all(homes, i); if (!slides[i].contains(p)) slides[i].append(p);
+    home.scrollIntoView({ block: 'nearest', behavior: 'instant' }); const from = p.getBoundingClientRect(), to = home.getBoundingClientRect(); p.getAnimations().forEach((a) => a.cancel()); const rest = p.getBoundingClientRect(), t = (r) => `translate(${r.left - rest.left}px,${r.top - rest.top}px) scale(${r.width / rest.width})`;
+    fade(false, 180); await p.animate([{ transform: t(from) }, { transform: t(to) }], { duration: 200 * time(), easing: css('--ease-out'), fill: 'both' }).finished.catch(() => {});
+    p.getAnimations().forEach((a) => a.cancel()); all(homes); box.close(); closing = false; home.focus({ preventScroll: true }); };
+  homes.forEach((h, i) => h.addEventListener('click', () => open(i)));
+  /* On the way to a picture that was asked for, the ones passed are not named; a finger or a wheel takes over. */
+  for (const k of ['pointerdown', 'wheel']) rail.addEventListener(k, () => { aim = undefined; }, { passive: true });
+  let quiet; rail.addEventListener('scroll', () => { clearTimeout(quiet); quiet = setTimeout(() => { const i = Math.round(rail.scrollLeft / rail.clientWidth); if (aim !== undefined) { if (i === aim) aim = undefined; return; } if (box.open && !closing && i !== at && pics[i]) say(i); }, 80); }, { passive: true });
+  addEventListener('resize', () => { if (box.open) { const i = at; fit(); show(i); } });
+  box.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  box.addEventListener('keydown', (e) => { const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: pics.length - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); show(to, true); } if (e.key === 'Escape') { e.preventDefault(); close(); } });
+  box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b?.dataset.by) show(at + +b.dataset.by, true); else if (b || !e.target.closest('img,.bar')) close(); });
+}
+</script>

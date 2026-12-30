@@ -1,0 +1,47 @@
+<!--
+id: btn-cushion
+title: A soft living button that breathes, and breathes with you
+use: starting something quiet: a minute of breathing, a sleep story, the night light, do not disturb
+not: anything that must be done fast
+motion: it rises and sinks a little all the time; pressed, it takes the lead, four seconds up and six down, six times over
+keys: Tab to the jellyfish, Enter or Space starts and stops; the words In and Out say the same without the movement
+picture: something soft that breathes by itself, cut out, in the place where it lives; the light goes down for the minute
+-->
+<style>
+.c-btn-cushion{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:inline-size;height:28rem;color:#fff;background:oklch(from var(--accent) .42 .11 245)}
+.c-btn-cushion>img{position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;object-position:50% 40%}
+.c-btn-cushion .veil,.c-btn-cushion .night{position:absolute;inset:0;pointer-events:none}
+.c-btn-cushion .veil{background:linear-gradient(#0000 40%,rgb(0 22 60/.62)),radial-gradient(60% 80% at 100% 40%,#0000,rgb(0 26 70/.34))}
+.c-btn-cushion .night{background:radial-gradient(44% 60% at 66% 45%,oklch(from var(--accent) .4 .12 250/.5),oklch(from var(--accent) .13 .06 262/.94) 92%);opacity:0;transition:opacity 1.6s}
+.c-btn-cushion.on .night{opacity:1}
+.c-btn-cushion .bed{--cx:67%;--s:1;--t:4s;position:absolute;inset:0}
+.c-btn-cushion .puff{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:absolute;left:var(--cx);top:43%;width:min(24.5rem,60cqi);aspect-ratio:1200/1113;translate:-50% -50%;border-radius:50%;transition:scale .5s var(--spring)}
+.c-btn-cushion .puff:active{scale:.965;transition-duration:.16s}
+.c-btn-cushion .puff:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* The bell opens and draws in, the arms follow a moment later; the whole of it drifts up as it draws in, as it does in the sea. */
+.c-btn-cushion .body{position:absolute;inset:0;transform:translateY(calc((1 - var(--s))*90px)) rotate(calc((var(--s) - 1)*-26deg)) scale(var(--s));transition:transform var(--t) cubic-bezier(.45,0,.55,1);filter:drop-shadow(0 34px 34px rgb(0 20 60/.5))}
+.c-btn-cushion .body img{display:block;width:100%;height:100%;object-fit:contain;filter:brightness(1.06) saturate(1.06)}
+.c-btn-cushion .say{position:absolute;inset:auto auto clamp(22px,4cqi,44px) clamp(20px,4cqi,44px);max-width:46cqi;transition:color .8s}
+.c-btn-cushion h2{--h:clamp(2.5rem,7.5cqi,5rem);margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,6.4cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-btn-cushion p{margin:12px 0 0;font-weight:600;font-size:clamp(1.0625rem,2.4cqi,1.375rem);text-shadow:0 1px 12px rgb(0 20 60/.6)}
+@container (max-width:44rem){.c-btn-cushion .bed{--cx:52%}.c-btn-cushion .puff{width:min(21rem,76cqi);top:37%}.c-btn-cushion .say{max-width:none;right:20px}.c-btn-cushion h2{font-size:clamp(2.25rem,11cqi,3rem)}}
+@media (forced-colors:active){.c-btn-cushion .puff{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-cushion *,.c-btn-cushion ::before,.c-btn-cushion ::after{transition:none!important}.c-btn-cushion .bed{--s:1!important}}
+</style>
+<section class="c-btn-cushion" aria-labelledby="btn-cushion-h">
+  <img src="pictures/water-under.webp" alt=""><div class="veil"></div><div class="night"></div>
+  <div class="bed"><button class="puff" type="button" aria-pressed="false" aria-label="Breathe with the jellyfish for a minute"><span class="body"><img src="pictures/jelly.webp" alt=""></span></button></div>
+  <div class="say"><h2 id="btn-cushion-h">Drift a minute</h2><p role="status">Press it. It breathes, you follow.</p></div>
+</section>
+<script type="module" async>
+const N = ['', 'One breath', 'Two breaths', 'Three breaths', 'Four breaths', 'Five breaths', 'Six breaths'];
+for (const s of document.querySelectorAll('.c-btn-cushion')) {
+  s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
+  const $ = (q) => s.querySelector(q), b = $('.puff'), bed = $('.bed'), head = $('h2'), say = $('p'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, START = [head.textContent, say.textContent]; let up = false, left = 0, on = false, timer;
+  // One loop for both: at rest it breathes by itself, a little; pressed, deeply, and it counts. Six times ten seconds is a minute.
+  const breath = () => { if (!s.isConnected) return; if (on && !up && !left) return stop('That was a minute', 'Stay as long as you like.'); up = !up; const long = up ? 4000 : 6000; bed.style.setProperty('--t', `${long}ms`); bed.style.setProperty('--s', on ? (up ? 1.12 : .95) : up ? 1.025 : 1); if (on) { head.textContent = up ? 'In' : 'Out'; if (up) { say.textContent = `${N[left]} to go`; left--; } } if (on || !calm) timer = setTimeout(breath, long); };
+  const stop = (h, p) => { on = false; clearTimeout(timer); s.classList.remove('on'); b.ariaPressed = 'false'; [head.textContent, say.textContent] = [h, p]; up = true; breath(); };
+  b.onclick = () => { if (on) return stop(...START); on = true; left = 6; up = false; clearTimeout(timer); s.classList.add('on'); b.ariaPressed = 'true'; breath(); };
+  breath();
+}
+</script>

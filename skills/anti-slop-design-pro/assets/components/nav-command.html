@@ -1,0 +1,85 @@
+<!--
+id: nav-command
+title: Type or say what you want
+use: a restaurant, a hotel, a clinic, a library: a site where most people come to do one of a few things
+not: a site people come to look around in; give them places they can see
+motion: the glass grows down from the field in 320ms as results come; the preview crossfades
+keys: the / key goes to the field, arrows walk the results, Enter does the marked one, Escape clears and closes
+picture: your own room, dark and warm, and one for each dish
+-->
+<style>
+.c-nav-command{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:44rem;aspect-ratio:3/2;max-height:max(44rem,min(100svh,64rem));overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-command .room{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 58%;transform:scale(1.04);transform-origin:50% 50%;transition:scale .7s var(--ease-out),filter .5s}.c-nav-command .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(12 6 16/.74),rgb(12 6 16/.5) 26%,rgb(12 6 16/.12) 58%,rgb(12 6 16/.45))}
+.c-nav-command.open .room{scale:1.06;filter:brightness(.62)}
+.c-nav-command :is(h2,h3,p,ul,dl,dd){margin:0;padding:0}
+.c-nav-command h2{position:absolute;inset:clamp(44px,8cqi,86px) 20px auto;text-align:center;font:var(--display-weight) clamp(2.6rem,8.4cqi,5.5rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;transition:opacity .25s,translate .4s var(--ease-out)}
+.c-nav-command .box{position:absolute;left:0;right:0;top:clamp(168px,24cqi,248px);margin:auto;width:min(54rem,100% - 40px);border-radius:min(var(--radius-control),42px);overflow:hidden;background:linear-gradient(rgb(255 255 255/.14),rgb(255 255 255/.04) 84px),rgb(0 0 0/.42);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:var(--glass-edge);transition:top .42s var(--spring)}
+.c-nav-command.open h2{opacity:0;translate:0 -30px}.c-nav-command.open .box{top:clamp(16px,4cqi,44px)}
+.c-nav-command .ask{display:flex;align-items:center;gap:6px;height:84px;padding:0 16px 0 30px}
+.c-nav-command input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:none;color:#fff;font:var(--display-weight) clamp(1.25rem,3cqi,1.875rem)/1 var(--font-display);letter-spacing:-.03em;caret-color:currentColor}.c-nav-command input::placeholder{color:rgb(255 255 255/.78);opacity:1}
+.c-nav-command .box:has(input:focus-visible){outline:2px solid rgb(255 255 255/.85);outline-offset:-1px}
+.c-nav-command kbd{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgb(255 255 255/.14);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),inset 0 0 0 .5px rgb(255 255 255/.3);font:600 1.125rem/1 var(--font-body)}.c-nav-command.open kbd{display:none}
+.c-nav-command .mic,.c-nav-command .do{border:0;cursor:pointer;font:600 1.0625rem/1 var(--font-body);-webkit-tap-highlight-color:transparent}
+.c-nav-command .mic{display:grid;place-items:center;width:52px;height:52px;border-radius:99px;background:rgb(255 255 255/.94);color:#000}.c-nav-command .mic[hidden]{display:none}.c-nav-command .mic svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.c-nav-command .mic.on{background:var(--wrong);color:#fff}
+.c-nav-command .grow{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .34s var(--ease-out),visibility .34s}.c-nav-command.open .grow{grid-template-rows:1fr;visibility:visible}.c-nav-command .grow>div{overflow:hidden;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,21rem);gap:10px;padding:0 14px}.c-nav-command .grow>div::after{content:"";grid-column:1/-1;height:4px}
+.c-nav-command ul{list-style:none;align-self:start}.c-nav-command li{display:flex;align-items:center;gap:.5em;min-height:60px;padding:0 18px;border-radius:22px;font-weight:500;font-size:1.125rem;letter-spacing:-.01em;cursor:pointer}.c-nav-command li b{flex:none;font-weight:650}.c-nav-command li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:rgb(255 255 255/.86)}
+.c-nav-command li[aria-selected=true]{background:rgb(255 255 255/.94);color:#000}.c-nav-command li[aria-selected=true] span{color:rgb(0 0 0/.78)}
+.c-nav-command .see{position:relative;min-height:25rem;border-radius:26px;overflow:hidden;display:grid;align-content:end;gap:12px;padding:20px;box-sizing:border-box;background:#000}.c-nav-command .see img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c-nav-command .see::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0000,rgb(0 0 0/.7) 46%,rgb(0 0 0/.88))}.c-nav-command .see>:not(img){position:relative;z-index:1}
+.c-nav-command h3{font:var(--display-weight) 1.75rem/1.05 var(--font-display);letter-spacing:-.035em;text-wrap:balance}.c-nav-command dl{display:grid;gap:3px;font-weight:500}.c-nav-command dl div{display:flex;justify-content:space-between;gap:12px}.c-nav-command dt{color:rgb(255 255 255/.86)}.c-nav-command dd{font-weight:600;text-align:right}
+.c-nav-command .do{min-height:52px;border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.95);color:#000;box-shadow:inset 0 1px 0 #fff,0 10px 22px -10px rgb(0 0 0/.8);transition:scale .13s}.c-nav-command .do:active{scale:.97}.c-nav-command .do[disabled]{background:rgb(255 255 255/.18);color:#fff;box-shadow:none;cursor:default}.c-nav-command :is(.do,.mic):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-nav-command .hint{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 16px clamp(24px,4cqi,40px);transition:opacity .2s,visibility .2s}.c-nav-command.open .hint{opacity:0;visibility:hidden}
+.c-nav-command .hint button{min-height:48px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);color:#fff;font:600 1rem/1 var(--font-body);cursor:pointer}.c-nav-command .hint button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (hover:hover){.c-nav-command li:not([aria-selected=true]):hover{background:rgb(255 255 255/.12)}}
+@container (max-width:46rem){.c-nav-command .room{object-position:64% 50%}.c-nav-command .box{width:calc(100% - 24px);border-radius:34px}.c-nav-command .ask{height:72px;padding:0 10px 0 22px}.c-nav-command .grow>div{grid-template-columns:minmax(0,1fr);padding:0 10px}.c-nav-command .see{order:-1;min-height:19rem}.c-nav-command li{min-height:50px}.c-nav-command li:nth-child(n+5){display:none}.c-nav-command kbd{display:none}.c-nav-command .hint{padding-bottom:24px}}
+@media (forced-colors:active){.c-nav-command li[aria-selected=true]{background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.c-nav-command *{transition:none!important}}
+</style>
+<div class="c-nav-command">
+  <img class="room" src="pictures/food-4.webp" alt="A blue and white plate on a wooden charger, one small tomato on a fork"><div class="shade"></div>
+  <h2>What would you like?</h2>
+  <nav class="box" aria-label="Main">
+    <div class="ask"><input type="text" role="combobox" aria-label="Say what you want" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="A table, a dish, the way here"><kbd aria-hidden="true">/</kbd><button class="mic" type="button" aria-label="Say it instead" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></div>
+    <div class="grow"><div><ul role="listbox" aria-label="What we can do"></ul><div class="see"></div></div></div>
+  </nav>
+  <div class="hint"><button type="button">Table for four on Friday</button><button type="button">Soup</button><button type="button">How do I get there</button></div>
+  <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
+</div>
+<script type="module" async>
+const DAY = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'], NUM = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+/* Everything the site can do: verb, what, the words that find it, picture, title, facts, the button, what is said when it is done. */
+const DO = [
+  ['See', 'the menu', 'menu eat food dinner lunch card dish', 'pictures/food-3.webp', 'Tonight’s menu', [['Starters', '4'], ['Mains', '5'], ['With no meat', '4']], 'Open the menu', 'The menu is open.'],
+  ['Order', 'tomato soup', 'tomato soup bread croutons vegetarian lunch order', 'pictures/food-6.webp', 'Tomato soup', [['With bread and croutons', '€9.50'], ['Ready in', '10 min']], 'Order one to take away', 'One tomato soup, €9.50. Ready in ten minutes.'],
+  ['Order', 'a flat white', 'coffee flat white milk latte drink order', 'pictures/food-1.webp', 'Flat white', [['Two shots', '€3.80'], ['Ready in', '4 min']], 'Order one to take away', 'One flat white, €3.80. Ready in four minutes.'],
+  ['Buy', 'a loaf for home', 'bread loaf baguette bakery buy shop home', 'pictures/food-2.webp', 'Bread, from seven', [['Baguette', '€2.40'], ['Out of the oven', '7:00, 16:00']], 'Keep me a baguette', 'One baguette, €2.40, kept until closing.'],
+  ['Find', 'the way here', 'find way here where map address get there bus train parking directions how', 'pictures/city-5.webp', 'The lane behind the church', [['From the station', '9 min on foot'], ['Cars', 'Not in the lane']], 'Show me the way', 'The way is on your screen: nine minutes from the station.'],
+  ['Call', 'the kitchen', 'call phone ring telephone talk speak number kitchen', 'pictures/food-5.webp', '01632 960 184', [['Somebody answers', '9:00 to 22:00']], 'Call now', 'Calling 01632 960 184.'],
+];
+for (const s of document.querySelectorAll('.c-nav-command')) {
+  const $ = (q) => s.querySelector(q), field = $('input'), list = $('ul'), see = $('.see'), mic = $('.mic'), said = $('[role=status]'), id = `nav-command-${Math.random().toString(36).slice(2, 7)}`; let got = [], at = 0; list.id = id; field.setAttribute('aria-controls', id);
+  /* Reads “table for four on Friday at half past seven” the way a waiter would. */
+  const table = (t) => {
+    const w = t.split(/[^a-z0-9:]+/).filter(Boolean), num = (x) => NUM.indexOf(x) + 1 || (/^\d{1,2}$/.test(x) ? +x : 0); let day = w.findIndex((x) => x.length > 2 && DAY.some((d) => d.startsWith(x))), tm = t.match(/(?:at |^|\s)(\d{1,2})(?::(\d\d))\b/) || t.match(/\bat (\d{1,2})\b/), half = t.match(/half past (\w+)/), at7 = t.match(/\bat (\w+)/);
+    const ppl = num((t.match(/(?:for|party of) (\w+)/) || [])[1] || '') || num((t.match(/(\w+) (?:people|of us|guests|persons)/) || [])[1] || '');
+    if (!/\b(tab|tabl|table|book|reserve|seat|tonight|tomorrow)/.test(t) && !ppl && day < 0) return null; const now = new Date(), d = new Date(now); d.setHours(12, 0, 0, 0);
+    if (/tomorrow/.test(t)) d.setDate(d.getDate() + 1); else if (day >= 0) { const n = DAY.findIndex((x) => x.startsWith(w[day])); d.setDate(d.getDate() + ((n - d.getDay() + 7) % 7)); }
+    let h = 19, m = 30; if (half && num(half[1])) h = num(half[1]); else if (tm) { h = +tm[1]; m = +(tm[2] || 0); } else if (/\bnoon\b/.test(t)) { h = 12; m = 0; } else if (at7 && num(at7[1])) { h = num(at7[1]); m = 0; } if (h < 12) h += 12;
+    const shut = d.getDay() === 1; if (shut) d.setDate(d.getDate() + 1); const n = Math.min(ppl || 2, 12), late = h * 60 + m > 1290 || h < 12; if (late) { h = 19; m = 30; } const when = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), time = `${h}:${String(m).padStart(2, '0')}`;
+    return ['Book', `a table for ${NUM[n - 1] || n}, ${when.split(' ')[0]} at ${time}`, '', 'pictures/food-4.webp', shut ? 'We are shut on Mondays. The day after?' : late ? 'The kitchen is shut by then. Earlier?' : `A table for ${NUM[n - 1] || n}`, [['Day', when], ['Time', time], ['People', n]], 'Book it', `Booked: a table for ${NUM[n - 1] || n}, ${when} at ${time}.`];
+  };
+  const mark = (i) => { at = i; [...list.children].forEach((l, n) => l.setAttribute('aria-selected', n === i)); field.setAttribute('aria-activedescendant', got.length ? `${id}-${i}` : ''); const g = got[i]; if (!g) return; see.innerHTML = `<img src="${g[3]}" alt=""><h3>${g[4]}</h3><dl>${g[5].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><button class="do" type="button">${g[6]}</button>`; $('.do').onclick = act; if (!matchMedia('(prefers-reduced-motion:reduce)').matches) see.firstChild.animate([{ opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1 }], { duration: 320, easing: 'ease-out' }); };
+  const look = () => {
+    const t = field.value.trim().toLowerCase(), w = t.split(/[^a-z]+/).filter((x) => x.length > 1 && !/^(the|for|and|you|can|want|please|one|like|do|to|at|on|of|me|is|it|we|my|an)$/.test(x)), score = (d) => w.reduce((n, x) => n + (d[2].split(' ').some((k) => k.startsWith(x)) ? 2 : d[2].includes(x) ? 1 : 0), 0);
+    const tb = table(t || 'table tonight'), hits = DO.map((d) => [score(d), d]).filter(([n]) => n || !t).sort((a, b) => b[0] - a[0]).map(([, d]) => d); got = [...(tb ? [tb] : []), ...hits]; const none = !got.length; if (none) got = [['Ask', `us about “${field.value.trim().slice(0, 24)}”`, '', 'pictures/food-5.webp', 'That is one for a person', [['Somebody answers', '9:00 to 22:00']], 'Call 01632 960 184', 'Calling 01632 960 184.']]; got.push(...DO.filter((d) => !got.includes(d))); got.length = Math.min(got.length, 6);
+    list.replaceChildren(...got.map(([v, o], i) => { const l = document.createElement('li'); l.id = `${id}-${i}`; l.role = 'option'; const b = document.createElement('b'), n = document.createElement('span'); b.textContent = v; n.textContent = o; l.append(b, n); l.onclick = () => mark(i); return l; })); mark(0);
+  };
+  const open = (y) => { s.classList.toggle('open', y); field.setAttribute('aria-expanded', y); if (y) look(); }, act = () => { const b = $('.do'); b.disabled = true; b.textContent = 'Done'; $('h3').textContent = got[at][7]; said.textContent = got[at][7]; };
+  field.onfocus = () => open(true); field.oninput = () => open(true);
+  s.addEventListener('focusout', () => setTimeout(() => { if (!s.contains(document.activeElement)) open(false); })); $('.box').addEventListener('mousedown', (e) => { if (e.target !== field) e.preventDefault(); });
+  s.addEventListener('keydown', (e) => { const n = got.length; if (e.key === 'Escape') { e.preventDefault(); field.value = ''; open(false); field.blur(); document.activeElement.blur?.(); } if (e.target !== field || !n) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mark((at + (e.key === 'ArrowDown' ? 1 : n - 1)) % n); } if (e.key === 'Enter') { e.preventDefault(); act(); } });
+  document.addEventListener('keydown', (e) => { if (e.key !== '/' || e.target.closest?.('input,textarea,select,[contenteditable]')) return; const r = s.getBoundingClientRect(); if (r.bottom < 80 || r.top > innerHeight - 80) return; e.preventDefault(); field.focus({ preventScroll: true }); });
+  for (const b of s.querySelectorAll('.hint button')) b.onclick = () => { field.value = b.textContent; field.focus({ preventScroll: true }); open(true); };
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (R) { mic.hidden = false; let r = null; const off = () => { mic.classList.remove('on'); mic.setAttribute('aria-pressed', false); field.placeholder = 'A table, a dish, the way here'; r = null; };
+    mic.onclick = () => { if (r) return r.stop(); r = new R(); r.lang = 'en-GB'; r.interimResults = true; r.onresult = (e) => { field.value = [...e.results].map((x) => x[0].transcript).join(''); open(true); }; r.onerror = () => { off(); field.placeholder = 'I could not hear. Type it?'; said.textContent = field.placeholder; }; r.onend = () => { const t = field.placeholder; off(); if (/hear/.test(t)) field.placeholder = t; }; try { r.start(); } catch { return off(); } mic.classList.add('on'); mic.setAttribute('aria-pressed', true); field.placeholder = 'I am listening'; field.focus({ preventScroll: true }); }; }
+}
+</script>

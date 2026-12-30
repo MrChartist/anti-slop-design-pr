@@ -1,0 +1,63 @@
+<!--
+id: soc-like
+title: Like it, keep it, follow it, and take it back
+use: under one picture, film or piece of writing that people answer with a press
+not: anything where the count would be small enough to hurt; or a count you cannot stand by
+motion: the sign fills on a spring, 380ms; the number turns by one, up when given and down when taken back
+keys: Tab to each, Enter or Space gives it and takes it back; two quick presses on the picture also like it
+picture: the thing itself, as large as it can be
+-->
+<style>
+.c-soc-like{container-type:inline-size;font-family:var(--font-body)}
+.c-soc-like .in{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;gap:clamp(18px,3cqi,30px);min-height:min(46rem,86vh);padding:clamp(18px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-soc-like .in>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:50% 30%;-webkit-user-drag:none;touch-action:manipulation}
+.c-soc-like .in::after{content:"";position:absolute;inset:34% 0 0;z-index:-1;pointer-events:none;background:linear-gradient(#0000,rgb(0 0 0/.36) 50%,rgb(0 0 0/.68))}
+.c-soc-like h2{margin:0;max-width:11ch;font:var(--display-weight) clamp(2.5rem,8cqi,5.5rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 40px rgb(0 0 0/.4);pointer-events:none}
+.c-soc-like .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.c-soc-like .pair{display:flex;padding:6px;border-radius:min(var(--radius-control),36px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-soc-like button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 22px 0 18px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;font-variant-numeric:tabular-nums;transition:scale .35s var(--spring),background-color .2s,color .2s}
+.c-soc-like button:active{scale:.94}
+.c-soc-like .pair button[aria-pressed=true]{background:rgb(255 255 255/.18)}
+.c-soc-like svg{flex:none;width:26px;height:26px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.c-soc-like .fill{fill:currentColor;stroke:none;scale:0;transform-origin:12px 12px;transition:scale .38s var(--spring)}
+.c-soc-like [aria-pressed=true] .fill{scale:1}.c-soc-like [aria-pressed=true] svg{animation:c-soc-like-pop .38s var(--spring)}
+@keyframes c-soc-like-pop{from{scale:.72}}
+.c-soc-like .heart{color:oklch(from var(--wrong) .76 .17 h)}
+/* The number is a small window; the old one leaves as the new one comes, and the way it moves says which. */
+.c-soc-like .n{position:relative;display:inline-grid;overflow:hidden;line-height:1.5}.c-soc-like .n>*{grid-area:1/1}
+.c-soc-like .n .old{animation:c-soc-like-out .3s var(--ease-out) both}.c-soc-like .n .new{animation:c-soc-like-in .3s var(--ease-out)}
+@keyframes c-soc-like-out{to{translate:0 calc(var(--d)*-100%);opacity:0}}@keyframes c-soc-like-in{from{translate:0 calc(var(--d)*100%);opacity:0}}
+.c-soc-like .follow{min-height:68px;padding:0 30px;background:linear-gradient(#fff,rgb(255 255 255/.92));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5)}.c-soc-like .follow span{display:grid}.c-soc-like .follow span>*{grid-area:1/1;text-align:center}
+.c-soc-like .follow[aria-pressed=false] b:last-child,.c-soc-like .follow[aria-pressed=true] b:first-child{visibility:hidden}.c-soc-like .follow b{font-weight:600}
+.c-soc-like .follow[aria-pressed=true]{background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-soc-like [role=status]{flex-basis:100%;margin:0;min-height:1.5em;font-weight:500;text-shadow:0 1px 14px rgb(0 0 0/.9)}
+.c-soc-like .big{position:absolute;z-index:2;left:0;top:0;width:120px;height:120px;margin:-60px 0 0 -60px;fill:#fff;stroke:none;filter:drop-shadow(0 10px 24px rgb(0 0 0/.5));pointer-events:none}
+.c-soc-like :focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px rgb(0 0 0/.5)}
+@media (hover:hover){.c-soc-like .pair button:hover{background:rgb(255 255 255/.12)}.c-soc-like .pair button[aria-pressed=true]:hover{background:rgb(255 255 255/.24)}}
+@container (max-width:30rem){.c-soc-like .in{min-height:min(44rem,88vh)}.c-soc-like .row{display:grid}.c-soc-like .pair{justify-self:stretch}.c-soc-like .pair button{flex:1;justify-content:center;padding:0 10px}.c-soc-like .follow{justify-content:center;min-height:60px}}
+@media (forced-colors:active){.c-soc-like button{border:1px solid ButtonText}.c-soc-like [aria-pressed=true]{background:Highlight!important;forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-soc-like :is(button,.fill){transition:none}.c-soc-like :is(.n .old,.n .new,[aria-pressed=true] svg){animation:none}.c-soc-like .n .old{display:none}}
+</style>
+<section class="c-soc-like" aria-labelledby="soc-like-h"><div class="in">
+  <img src="pictures/sea-4.webp" alt="A school of small fish turning in the light of a kelp forest" draggable="false">
+  <h2 id="soc-like-h">The whole school turns at once</h2>
+  <div class="row"><div class="pair">
+      <button type="button" data-is="like" data-n="1204" aria-pressed="false" aria-label="Like"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 20.300S3.500 15.400 3.500 9.300A4.600 4.600 0 0 1 12 6.800a4.600 4.600 0 0 1 8.500 2.500c0 6.100-8.500 11-8.500 11z"/><path d="M12 20.300S3.500 15.400 3.500 9.300A4.600 4.600 0 0 1 12 6.800a4.600 4.600 0 0 1 8.500 2.500c0 6.100-8.500 11-8.500 11z"/></svg><span class="n"></span></button>
+      <button type="button" data-is="keep" data-n="86" aria-pressed="false" aria-label="Keep"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M6.500 5.500a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v15L12 16.300l-5.500 4.200z"/><path d="M6.500 5.500a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v15L12 16.300l-5.500 4.200z"/></svg><span class="n"></span></button></div>
+    <button class="follow" type="button" data-is="follow" aria-pressed="false" aria-label="Follow the reef"><span aria-hidden="true"><b>Follow the reef</b><b>Following</b></span></button>
+    <p role="status"></p></div>
+</div></section>
+<script type="module" async>
+// Put your own here. It is told what was pressed and whether it is on; if it throws, the press is taken back and said so.
+const send = async (what, on) => {};
+for (const s of document.querySelectorAll('.c-soc-like')) {
+  const $ = (q) => s.querySelector(q), say = $('[role=status]'), pic = $('.in>img'), like = $('[data-is=like]'), calm = matchMedia('(prefers-reduced-motion:reduce)'), num = (v) => new Intl.NumberFormat(document.documentElement.lang || undefined).format(v), on = (b) => b.ariaPressed === 'true';
+  const SAY = { like: (v, n) => v ? `You and ${num(n)} others like this.` : 'Taken back.', keep: (v) => v ? 'Kept in your list.' : 'Out of your list again.', follow: (v) => v ? 'You hear when there is a new one, about once a week.' : 'You hear nothing more.' };
+  // The count is always: the others, plus you if you are in. It can never drift.
+  const show = (b, d) => { const n = b.querySelector('.n'); if (!n) return; const t = num(+b.dataset.n + on(b)), next = Object.assign(document.createElement('span'), { textContent: t }); if (!d || calm.matches) return n.replaceChildren(next); const old = n.lastElementChild; old.className = 'old'; old.ariaHidden = 'true'; next.className = 'new'; n.style.setProperty('--d', d); n.replaceChildren(old, next); old.addEventListener('animationend', () => old.remove(), { once: true }); };
+  const turn = async (b, v) => { if (on(b) === v) return; b.ariaPressed = String(v); show(b, v ? 1 : -1); const what = b.dataset.is; say.textContent = SAY[what](v, +b.dataset.n); try { await send(what, v); s.dispatchEvent(new CustomEvent('given', { bubbles: true, detail: { what, on: v } })); } catch { b.ariaPressed = String(!v); show(b, v ? -1 : 1); say.textContent = 'That did not reach us. Nothing has changed.'; } };
+  for (const b of s.querySelectorAll('button')) { show(b); b.addEventListener('click', () => turn(b, !on(b))); }
+  // Two presses on the picture only ever give; nobody takes something back by accident.
+  let last = 0; pic.addEventListener('pointerup', (e) => { if (e.timeStamp - last > 320) { last = e.timeStamp; return; } last = 0; turn(like, true); if (calm.matches) return; const r = $('.in').getBoundingClientRect(), h = like.querySelector('svg').cloneNode(true); h.setAttribute('class', 'big'); h.querySelector('.fill').setAttribute('class', ''); h.style.translate = `${e.clientX - r.left}px ${e.clientY - r.top}px`; $('.in').append(h); h.animate([{ scale: .2, opacity: 0 }, { scale: 1.12, opacity: 1, offset: .3 }, { scale: 1, opacity: 1, offset: .65 }, { scale: 1.15, opacity: 0 }], { duration: 700, easing: 'ease-out' }).finished.catch(() => {}).then(() => h.remove()); });
+}
+</script>

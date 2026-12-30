@@ -1,0 +1,71 @@
+<!--
+id: command-palette
+title: Do anything by typing
+use: a tool people live in, with more than about fifteen actions
+not: a site people visit once
+motion: the panel rises from its button in 240ms; the list itself never moves, it is used all day long
+keys: Ctrl or Command K opens; arrows, Home and End move; Enter runs; Escape closes
+picture: your own tool, open behind the panel
+-->
+<style>
+.c-cmd{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#0d0a07;color:var(--ink);font-family:var(--font-body)}
+.c-cmd .view{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.c-cmd::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(rgb(0 0 0/.1),#0000 40%,rgb(0 0 0/.4))}
+.c-cmd dialog{position:absolute;inset:auto 12px clamp(98px,14cqi,132px);margin:0 auto;border:0;padding:0;width:min(37rem,100% - 24px);max-height:calc(100% - 120px);color:var(--ink);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);border-radius:min(var(--radius-plate),32px);corner-shape:var(--corner);box-shadow:var(--frost-edge),0 50px 90px -30px rgb(0 0 0/.7);overflow:clip}
+.c-cmd dialog.new{animation:c-cmd .24s var(--ease-out)}@keyframes c-cmd{from{opacity:0;translate:0 18px;scale:.98}}
+.c-cmd label{display:flex;align-items:center;gap:14px;height:56px;margin:8px 8px 6px;padding:0 17px;border-radius:min(var(--radius-control),24px);transition:background-color .15s}
+.c-cmd label:focus-within{background:var(--surface);box-shadow:inset 0 0 0 2px var(--accent)}
+.c-cmd svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-cmd input{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;color:inherit;font:500 1.375rem/1 var(--font-body);letter-spacing:-.015em;outline:none}.c-cmd input::placeholder{color:color-mix(in oklab,var(--ink) 70%,transparent);opacity:1}
+.c-cmd ul{list-style:none;margin:0;padding:0 10px 10px;max-height:24rem;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;scroll-padding:10px}
+.c-cmd li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:50px;padding:0 8px 0 15px;border-radius:min(var(--radius-control),22px);font-weight:500;font-size:1.0625rem;letter-spacing:-.01em;cursor:pointer}
+.c-cmd li[aria-selected=true]{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);font-weight:600}
+.c-cmd mark{background:none;color:inherit;font-weight:750}
+.c-cmd kbd{display:grid;place-items:center;min-width:34px;min-height:34px;box-sizing:border-box;padding:0 10px;border-radius:min(var(--radius-control),17px);background:color-mix(in oklab,var(--ink) 9%,transparent);color:inherit;font:600 .9375rem/1 var(--font-body);letter-spacing:0;white-space:nowrap}
+.c-cmd [aria-selected=true] kbd{background:color-mix(in oklab,var(--shine-ink) 18%,transparent)}
+.c-cmd .none{padding:6px 24px 28px;margin:0;font-weight:500}
+.c-cmd .open{position:absolute;left:0;right:0;bottom:clamp(20px,3.4cqi,36px);margin:auto;display:flex;gap:14px;align-items:center;width:min(100% - 24px,24rem);min-height:62px;padding:0 13px 0 22px;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge),0 20px 40px -14px rgb(0 0 0/.6);font:600 1.0625rem/1.2 var(--font-body);letter-spacing:-.01em;text-align:left;cursor:pointer;transition:scale .35s var(--spring)}.c-cmd .open:active{scale:.97}.c-cmd .open span{flex:1;min-width:0}
+.c-cmd .open:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (forced-colors:active){.c-cmd li[aria-selected=true]{outline:3px solid Highlight;outline-offset:-3px}}
+@media (prefers-reduced-motion:reduce){.c-cmd .open{transition:none}.c-cmd dialog.new{animation:none}}
+</style>
+<div class="c-cmd">
+  <img class="view" src="pictures/work-2.webp" alt="A crowded workshop at night, two lamps on over the benches">
+  <dialog open aria-label="Find an action">
+    <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="text" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-label="Type an action" placeholder="Move, print, call…" autocomplete="off" spellcheck="false"></label>
+    <ul id="cmd-list" role="listbox" aria-label="Actions"></ul>
+    <p class="none" role="status" hidden></p>
+  </dialog>
+  <button class="open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span role="status">Find an action</span><kbd>Ctrl K</kbd></button>
+</div>
+<script type="module" async>
+const ACTS = [['Move the job to Thursday', 'M'], ['Print the label', 'P'], ['Hand it to a colleague', 'H'], ['Wait for the part', 'W'], ['Call the customer', 'C'], ['Show bench 3', 'B 3'], ['Undo the last change', 'Ctrl Z']].map(([name, key]) => ({ name, key, run: () => document.dispatchEvent(new CustomEvent('command', { detail: name })) }));
+const mac = /Mac|iPhone|iPad/.test(navigator.platform), esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`);
+// Letters in order, words first: "mjt" finds "Move the Job to Thursday".
+const score = (name, s) => { const n = name.toLowerCase(), i = n.indexOf(s); if (!s) return [0, []]; if (i >= 0) return [i === 0 || n[i - 1] === ' ' ? 100 - i : 60 - i, Array.from(s, (_, k) => i + k)]; let p = -1, sc = 0; const hit = []; for (const c of s) { p = n.indexOf(c, p + 1); if (p < 0) return null; hit.push(p); sc += p === 0 || n[p - 1] === ' ' ? 4 : 1; } return [sc, hit]; };
+document.querySelectorAll('.c-cmd').forEach((s, nth) => {
+  const $ = (q) => s.querySelector(q), d = $('dialog'), q = $('input'), ul = $('ul'), none = $('.none'), open = $('.open'); let list = [], at = 0, back;
+  if (nth) { ul.id += `-${nth}`; q.setAttribute('aria-controls', ul.id); } if (mac) open.querySelector('kbd').textContent = '⌘K';
+  const draw = () => {
+    const w = q.value.trim().toLowerCase(); list = ACTS.map((a) => [a, score(a.name, w)]).filter(([, r]) => r).sort((a, b) => b[1][0] - a[1][0]); at = Math.min(at, Math.max(0, list.length - 1));
+    ul.innerHTML = list.map(([a, [, hit]], i) => `<li role="option" id="${ul.id}-${i}" aria-selected="${i === at}"><span>${[...a.name].map((c, k) => (hit.includes(k) ? `<mark>${esc(c)}</mark>` : esc(c))).join('').replaceAll('</mark><mark>', '')}</span><kbd>${esc(a.key)}</kbd></li>`).join('');
+    ul.hidden = !list.length; none.hidden = !!list.length; none.textContent = list.length ? '' : `No action matches “${q.value}”.`; go(at);
+  };
+  const go = (i) => { ul.children[at]?.setAttribute('aria-selected', 'false'); at = i; const li = ul.children[at]; li?.setAttribute('aria-selected', 'true'); q.setAttribute('aria-activedescendant', li ? li.id : ''); if (li) { if (li.offsetTop < ul.scrollTop) ul.scrollTop = 0; else if (li.offsetTop + li.offsetHeight > ul.scrollTop + ul.offsetTop + ul.clientHeight) ul.scrollTop = ul.scrollHeight; }
+  };
+  /* Here it opens inside its own picture. Over a whole tool, use d.showModal() in place of d.show(). */
+  const told = open.querySelector('span'), idle = told.textContent, close = () => { d.close(); open.focus({ preventScroll: true }); };
+  const show = () => { q.value = ''; at = 0; draw(); if (!d.open) { d.classList.add('new'); d.show(); } q.focus({ preventScroll: true }); };
+  /* It says what it did, in the place it was asked. */
+  const run = (i) => { const a = list[i]?.[0]; if (!a) return; close(); a.run(); clearTimeout(back); told.textContent = `Done: ${a.name.toLowerCase()}`; back = setTimeout(() => { told.textContent = idle; }, 3000); };
+  open.onclick = () => (d.open && s.contains(document.activeElement) && document.activeElement === q ? close() : show());
+  open.onpointerdown = (e) => { if (d.open) e.preventDefault(); };
+  if (!nth) addEventListener('keydown', (e) => { if ((mac ? e.metaKey : e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); d.open && document.activeElement === q ? close() : show(); } });
+  d.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
+  s.addEventListener('click', (e) => { if (d.open && !e.target.closest('dialog,.open')) d.close(); });
+  q.addEventListener('input', () => { at = 0; draw(); });
+  q.addEventListener('keydown', (e) => { const n = list.length, to = { ArrowDown: (at + 1) % n, ArrowUp: (at - 1 + n) % n, Home: 0, End: n - 1 }[e.key]; if (n && to !== undefined) { e.preventDefault(); go(to); } else if (e.key === 'Enter') { e.preventDefault(); run(at); } });
+  ul.addEventListener('pointermove', (e) => { const i = [...ul.children].indexOf(e.target.closest('li')); if (i >= 0 && i !== at) go(i); });
+  ul.addEventListener('click', (e) => run([...ul.children].indexOf(e.target.closest('li')))); draw();
+});
+</script>

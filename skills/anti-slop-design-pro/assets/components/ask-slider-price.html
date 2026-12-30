@@ -1,0 +1,68 @@
+<!--
+id: ask-slider-price
+title: Pay what you can, with a brass weight on a beam
+use: a price people may set for themselves, when you know what the thing costs you
+not: when the cost is made up, or paying little is meant to feel bad
+motion: the weight goes with the hand; the beam tips as a beam does and comes to rest
+keys: arrows move the weight by one euro, Page Up and Page Down by five
+scene: a beam on its edge, drawn; it lies level at the true cost
+-->
+<style>
+.c-ask-slider-price{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-ask-slider-price *{box-sizing:border-box}.c-ask-slider-price [hidden]{display:none!important}
+.c-ask-slider-price h2{margin:0;font:var(--display-weight) var(--h,clamp(2rem,5.6cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ask-slider-price p{margin:0;font-weight:500;text-wrap:pretty}
+.c-ask-slider-price .go{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--on);background:linear-gradient(rgb(255 255 255/.2),#0000 48%,rgb(0 0 0/.1)),var(--go);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),inset 0 -1.5px 2px rgb(0 0 0/.18),0 1px 2px rgb(0 0 0/.3),0 14px 22px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring)}
+.c-ask-slider-price .go:active{scale:.965;box-shadow:var(--dim-down)}
+.c-ask-slider-price .alt{all:unset;box-sizing:border-box;display:inline-grid;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-ask-slider-price :is(.go,.alt):focus-visible{outline:3px solid var(--ring,currentColor);outline-offset:3px;border-radius:min(var(--radius-control),99px)}
+.c-ask-slider-price .in{--v:9;height:clamp(38rem,66.8cqi,60rem);color:#fff;background:#000}
+.c-ask-slider-price .hall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;filter:brightness(1.35)}.c-ask-slider-price .in::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at calc(var(--at,40)*1%) 58%,oklch(from var(--accent) .8 .14 74/.34),#0000 80%),linear-gradient(#0000 52%,rgb(0 0 0/.72));pointer-events:none}.c-ask-slider-price .in>div{z-index:1}
+.c-ask-slider-price .say{position:absolute;left:clamp(20px,4.6cqi,52px);right:clamp(20px,4.6cqi,52px);top:clamp(22px,3.8cqi,42px);display:flex;justify-content:space-between;gap:24px}
+.c-ask-slider-price h2{max-width:17ch;--h:clamp(2rem,5.2cqi,4.6rem)}
+.c-ask-slider-price output{font:var(--display-weight) clamp(5rem,20cqi,18rem)/.76 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);font-variant-numeric:lining-nums tabular-nums;padding-top:.06em}
+/* The bar rests on one point, exactly under the cost. */
+.c-ask-slider-price .bal{position:absolute;left:clamp(26px,6cqi,90px);right:clamp(26px,6cqi,90px);top:63%;height:34px}
+.c-ask-slider-price .wedge{position:absolute;left:calc(var(--c)*100%);top:36px;width:30px;height:26px;translate:-50%;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.c-ask-slider-price .beam{position:absolute;inset:0;transform-origin:calc(var(--c)*100%) 100%}
+.c-ask-slider-price .bar{position:absolute;inset:0 -14px;border-radius:99px;background:linear-gradient(rgb(255 255 255/.44),rgb(255 255 255/.16) 50%,rgb(255 255 255/.26));-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 1.5px 1px rgb(255 255 255/.8),inset 0 0 0 .5px rgb(255 255 255/.5),0 24px 30px -10px rgb(0 0 0/.9)}
+.c-ask-slider-price .bar i{position:absolute;bottom:11px;width:1.5px;height:10px;background:rgb(255 255 255/.75);translate:-50%}.c-ask-slider-price .bar i.l{height:16px;bottom:9px}
+.c-ask-slider-price .nums span{position:absolute;top:46px;translate:-50%;font-weight:600;font-size:1.0625rem;font-variant-numeric:tabular-nums}
+/* What you pay: a bead you push along, lit like the seat it buys. */
+.c-ask-slider-price .w{position:absolute;left:calc((var(--v) - var(--lo))/(var(--hi) - var(--lo))*100%);bottom:-13px;width:60px;height:60px;translate:-50%;border-radius:50%;pointer-events:none;background:linear-gradient(#fff,oklch(from var(--accent) .93 .03 80));box-shadow:inset 0 2px 2px #fff,inset 0 -4px 7px rgb(80 50 0/.24),0 0 50px 6px oklch(from var(--accent) .85 .13 78/.7),0 14px 20px -4px rgb(0 0 0/.9)}
+.c-ask-slider-price input{position:absolute;z-index:2;left:-3.6rem;right:-3.6rem;top:-4rem;width:calc(100% + 7.2rem);height:10rem;margin:0;opacity:0;cursor:grab;-webkit-appearance:none;appearance:none;touch-action:pan-y}.c-ask-slider-price input:active{cursor:grabbing}
+.c-ask-slider-price input::-webkit-slider-thumb{-webkit-appearance:none;width:7.2rem;height:11.4rem}.c-ask-slider-price input::-moz-range-thumb{width:7.2rem;height:11.4rem;border:0}
+.c-ask-slider-price .bal:has(input:focus-visible) .w{outline:3px solid #fff;outline-offset:6px}
+.c-ask-slider-price .foot{position:absolute;left:clamp(20px,4.6cqi,52px);right:clamp(20px,4.6cqi,52px);bottom:clamp(18px,2.8cqi,30px);display:flex;align-items:center;justify-content:space-between;gap:14px 40px}.c-ask-slider-price .foot p{max-width:32em;font-size:clamp(1.0625rem,1.6cqi,1.375rem)}
+.c-ask-slider-price .go{--go:oklch(from var(--accent) .3 .05 45);--on:#fff;flex:none}
+@container (max-width:44rem){.c-ask-slider-price .in{height:38rem}.c-ask-slider-price .say{display:grid;gap:18px}.c-ask-slider-price h2{max-width:none}.c-ask-slider-price output{font-size:clamp(6rem,34cqi,11rem)}.c-ask-slider-price .bal{top:54%;left:44px;right:44px}.c-ask-slider-price .foot{display:grid}.c-ask-slider-price .foot p{min-height:4.4em}.c-ask-slider-price .nums .odd{display:none}}
+.c-ask-slider-price .go{--go:#fff;--on:#1a120a}
+@container (max-width:21.9rem){.c-ask-slider-price h2{--h:1.7rem}}
+@media (forced-colors:active){.c-ask-slider-price .bar,.c-ask-slider-price .w{border:2px solid}}
+@media (prefers-reduced-motion:reduce){.c-ask-slider-price *,.c-ask-slider-price ::before,.c-ask-slider-price ::after{transition:none!important;animation:none!important}}
+.c-ask-slider-price .nums .at{top:64px;padding:1px 10px;border-radius:99px;background:#fff;color:#1a120a}
+</style>
+<section class="c-ask-slider-price" aria-labelledby="ask-slider-price-h" data-cost="14" data-from="2" data-to="30"><form class="in"><img class="hall" src="pictures/seats.webp" alt="Rows of empty theatre seats in the dark">
+  <div class="say"><h2 id="ask-slider-price-h">A&nbsp;seat&nbsp;costs&nbsp;us&nbsp;<span class="c"></span>. You&nbsp;say&nbsp;what&nbsp;you&nbsp;pay.</h2><output aria-hidden="true"></output></div>
+  <div class="bal"><i class="wedge"></i><div class="beam"><div class="bar"></div><div class="nums" aria-hidden="true"></div><div class="w"></div></div><input type="range" step="1" aria-label="What you pay"></div>
+  <div class="foot"><p role="status"></p><button class="go"></button></div>
+</form></section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-ask-slider-price')) {
+  const $ = (q) => s.querySelector(q), r = $('input'), box = $('.in'), beam = $('.beam'), say = $('[role=status]'), cost = +s.dataset.cost, lo = +s.dataset.from, hi = +s.dataset.to, lang = document.documentElement.lang || undefined, money = (v) => v.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  $('.c').textContent = money(cost); r.min = lo; r.max = hi; r.value = lo + Math.round((cost - lo) * .58); box.style.setProperty('--c', (cost - lo) / (hi - lo)); box.style.setProperty('--lo', lo); box.style.setProperty('--hi', hi);
+  const x = (v) => (v - lo) / (hi - lo) * 100; let t = ''; for (let v = lo; v <= hi; v++) t += `<i class="${v % 4 === 2 ? 'l' : ''}" style="left:calc(14px + (100% - 28px)*${x(v) / 100})"></i>`; $('.bar').innerHTML = t;
+  t = ''; for (let v = lo; v <= hi; v += 4) t += Math.abs(v - cost) < 2 ? '' : `<span class="${(v - lo) / 4 % 2 ? 'odd' : ''}" style="left:${x(v)}%">${v}</span>`; $('.nums').innerHTML = `${t}<span class="at" style="left:${x(cost)}%">${cost}</span>`;
+  // The beam as a beam: the further from the edge it rests on, the harder it tips; a little friction brings it to rest.
+  let a = 0, v = 0, on = false, last = 0; const want = () => Math.max(-4.6, Math.min(4.6, (+r.value - cost) * .34)), tilt = () => { beam.style.transform = `rotate(${a.toFixed(3)}deg)`; };
+  const run = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; for (; dt > 0; dt -= .004) { const h = Math.min(.004, dt); v += ((want() - a) * 60 - v * 7) * h; a += v * h; } tilt(); if (Math.abs(v) + Math.abs(want() - a) > .01) requestAnimationFrame(run); else { on = false; a = want(); tilt(); } };
+  const draw = () => {
+    const p = +r.value, d = p - cost, m = money; box.style.setProperty('--v', p); box.style.setProperty('--at', 7 + x(p) * .86); $('output').textContent = m(p); $('.go').textContent = `Take a seat for ${m(p)}`;
+    const line = d < 0 ? `${m(p)} pays for part of your seat. The missing ${m(-d)} comes from people who gave more, and nobody at the door knows.` : d === 0 ? `${m(p)} is exactly what your seat costs us. The bar lies level.` : d < cost ? `${m(p)} pays for your seat and ${m(d)} of somebody else’s.` : `${m(p)} pays for your seat, and for a whole one for somebody else${d > cost ? `, with ${m(d - cost)} to spare` : ''}.`;
+    say.textContent = line; r.setAttribute('aria-valuetext', line); if (calm) { a = want(); return tilt(); } if (!on) { on = true; last = performance.now(); requestAnimationFrame(run); }
+  };
+  r.oninput = draw; a = want(); tilt(); draw();
+  r.onkeydown = (e) => { const k = { PageUp: 5, PageDown: -5 }[e.key]; if (k) { e.preventDefault(); r.value = +r.value + k; draw(); } };
+  box.onsubmit = (e) => { e.preventDefault(); say.textContent = `One seat, ${money(+r.value)}. It is paid at the door, in coins or by card.`; $('.go').textContent = 'Your seat is kept'; };
+}
+</script>

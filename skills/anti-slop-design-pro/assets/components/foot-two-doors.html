@@ -1,0 +1,63 @@
+<!--
+id: foot-two-doors
+title: Two doors of ribbed glass, and the one you lean to slides open
+use: when people want one of two things at the end: come by or write, buy or borrow, house or garden
+not: three choices, or one that matters far more; then use one button
+motion: the door you lean to slides into the wall in 700ms and what stood broken in its ribs comes clear; both stand ajar when nobody leans. With less motion it is open at once
+keys: Tab to a door opens it, Enter goes in
+picture: two with one clear thing in the middle: city-5.webp the lane, room-6.webp the desk
+-->
+<style>
+.c-foot-two-doors{--steel:#14110f;container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:#fff;background:linear-gradient(#26211e,var(--steel));font-family:var(--font-body)}
+.c-foot-two-doors .pair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.3cqi,22px);height:clamp(34rem,60.6cqi,70rem);padding:clamp(10px,1.3cqi,22px) clamp(10px,1.3cqi,22px) 0}
+.c-foot-two-doors .door{position:relative;isolation:isolate;overflow:hidden;min-width:0;display:block;color:#fff;text-decoration:none;box-shadow:0 0 0 1px #000,0 0 0 2px rgb(255 255 255/.12);-webkit-tap-highlight-color:transparent}
+.c-foot-two-doors .door img{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:var(--px,50%) 50%}
+.c-foot-two-doors canvas{position:absolute;inset:0;z-index:-2;width:100%;height:100%}
+.c-foot-two-doors .door::before{content:"";position:absolute;inset:0;z-index:-1;box-shadow:inset 0 14px 22px -8px rgb(0 0 0/.7),inset 0 0 0 1px rgb(0 0 0/.8);background:linear-gradient(#0000 52%,rgb(14 9 6/.82))}
+.c-foot-two-doors .word{position:absolute;inset:auto 0 0;padding:0 clamp(16px,2.6cqi,46px) clamp(16px,2.6cqi,44px);text-shadow:0 2px 22px rgb(14 6 2/.55)}
+.c-foot-two-doors h2{margin:0;font:var(--display-weight) clamp(3.4rem,10.4cqi,12rem)/.92 var(--font-display);letter-spacing:-.055em;font-stretch:var(--display-stretch);overflow-wrap:anywhere}
+.c-foot-two-doors .word span{display:block;margin-top:.7em;font-weight:600;font-size:clamp(1.0625rem,1.75cqi,1.8rem);line-height:1.3;text-wrap:balance}
+.c-foot-two-doors .low{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(18px,2.6cqi,44px);padding:clamp(6px,.9cqi,16px) clamp(20px,3.6cqi,66px);font-weight:600;font-size:clamp(1rem,1.5cqi,1.5rem)}.c-foot-two-doors .low a{display:grid;align-items:center;min-height:46px;color:inherit;text-decoration:none}.c-foot-two-doors .low p{margin:0 0 0 auto;font-weight:550}
+@media (hover:hover){.c-foot-two-doors .low a:hover{text-decoration:underline;text-underline-offset:.35em}}
+.c-foot-two-doors .low a:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}.c-foot-two-doors .door:focus-visible{outline:4px solid #fff;outline-offset:-10px}
+@container (max-width:44rem){.c-foot-two-doors .pair{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:44rem}.c-foot-two-doors h2{font-size:19cqi}.c-foot-two-doors .word span{margin-top:.4em}.c-foot-two-doors .low{display:grid;grid-template-columns:1fr 1fr;padding-block:10px 14px}.c-foot-two-doors .low p{grid-column:1/-1;margin:4px 0}}
+</style>
+<footer class="c-foot-two-doors" data-open="10" data-shut="18" data-days="2 3 4 5 6" aria-label="Foot of the page">
+  <div class="pair">
+    <a class="door" href="#/come-by" style="--px:52%"><img src="pictures/city-5.webp" alt="An empty cobbled lane between brick houses"><canvas aria-hidden="true"></canvas><div class="word"><h2>Come by</h2><span class="is"></span></div></a>
+    <a class="door" href="mailto:hello@lanternlane.example" style="--px:46%"><img src="pictures/room-6.webp" alt="A desk by high windows, the city lit by a low sun"><canvas aria-hidden="true"></canvas><div class="word"><h2>Write</h2><span>One of us four answers</span></div></a>
+  </div>
+  <div class="low"><a href="tel:01632960171">01632 960 171</a><a href="#/chairs">All chairs</a><a href="#/mending">Mending</a><a href="#/delivery">Delivery</a><a href="#/privacy">Privacy</a><p role="status"></p></div>
+</footer>
+<script type="module" async>
+/* Ribbed glass: each rib is a small lens and shows a wider slice of what is behind it, squeezed. 0 is shut, 1 is open. */
+const AJAR = .3, OPEN = .93;
+for (const s of document.querySelectorAll('.c-foot-two-doors')) {
+  const pair = s.querySelector('.pair'), doors = [...s.querySelectorAll('.door')], say = s.querySelector('.low p'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const glass = doors.map((d, side) => {
+    const im = d.querySelector('img'), cv = d.querySelector('canvas'), c = cv.getContext('2d'); let W = 0, H = 0, k = 1, x = AJAR, v = 0, to = AJAR, raf = 0, last = 0;
+    const draw = () => {
+      if (!W || !im.naturalWidth) return; c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, H);
+      /* the same crop as object-fit: cover */
+      const f = Math.max(W / im.naturalWidth, H / im.naturalHeight), px = parseFloat(d.style.getPropertyValue('--px')) / 100, ox = (im.naturalWidth * f - W) * px, oy = (im.naturalHeight * f - H) / 2, bar = Math.max(9, W * .017), w = W, a = side ? x * W : -x * W, n = Math.max(13, Math.round(W / 25)), g = (w - bar * 2) / n;
+      c.save(); c.beginPath(); c.rect(a, 0, w, H); c.clip();
+      for (let i = 0; i < n; i++) { const l = a + bar + i * g; if (l > W || l + g < 0) continue; const wide = g * 4.2, mid = l + g / 2 + (i % 2 ? 1 : -1) * g * .3; let sx = (mid - wide / 2 + ox) / f; sx = Math.max(0, Math.min(im.naturalWidth - wide / f, sx)); c.drawImage(im, sx, oy / f, wide / f, H / f, l, 0, g + .6, H); }
+      const veil = c.createLinearGradient(0, 0, 0, H); veil.addColorStop(0, 'rgb(255 255 255/.2)'); veil.addColorStop(1, 'rgb(255 250 240/.05)'); c.fillStyle = veil; c.fillRect(a, 0, w, H);
+      for (let i = 0; i < n; i++) { const l = a + bar + i * g; if (l > W || l + g < 0) continue; const r = c.createLinearGradient(l, 0, l + g, 0); r.addColorStop(0, 'rgb(0 0 0/.42)'); r.addColorStop(.14, 'rgb(255 255 255/.34)'); r.addColorStop(.32, 'rgb(255 255 255/.06)'); r.addColorStop(.72, 'rgb(0 0 0/.02)'); r.addColorStop(1, 'rgb(0 0 0/.36)'); c.fillStyle = r; c.fillRect(l, 0, g, H); }
+      const steel = (X, Y, w2, h2, up) => { const r = up ? c.createLinearGradient(X, 0, X + w2, 0) : c.createLinearGradient(0, Y, 0, Y + h2); r.addColorStop(0, '#4a4441'); r.addColorStop(.18, '#221e1c'); r.addColorStop(1, '#0c0a09'); c.fillStyle = r; c.fillRect(X, Y, w2, h2); };
+      steel(a, 0, w, bar, 0); steel(a, H - bar, w, bar, 0); steel(a, H * .56, w, bar * .72, 0); steel(a, 0, bar, H, 1); steel(a + w - bar, 0, bar, H, 1); c.restore();
+      /* the free edge: its shadow falls into the opening, and the pull is on it */
+      const e = side ? a : a + w, dir = side ? -1 : 1, sh = c.createLinearGradient(e, 0, e + dir * W * .09, 0); sh.addColorStop(0, 'rgb(0 0 0/.62)'); sh.addColorStop(1, 'rgb(0 0 0/0)'); c.fillStyle = sh; c.fillRect(Math.min(e, e + dir * W * .09), 0, W * .09, H);
+      const hx = side ? e + bar * 1.9 : e - bar * 2.9, hw = bar, hh = Math.min(H * .26, 190), hy = H * .3; c.fillStyle = 'rgb(0 0 0/.4)'; c.beginPath(); c.roundRect(hx + 5, hy + 8, hw, hh, hw / 2); c.fill(); const b = c.createLinearGradient(hx, 0, hx + hw, 0); b.addColorStop(0, '#7d5a22'); b.addColorStop(.3, '#fff0c4'); b.addColorStop(.55, '#d3a24d'); b.addColorStop(1, '#6b4512'); c.fillStyle = b; c.beginPath(); c.roundRect(hx, hy, hw, hh, hw / 2); c.fill();
+    };
+    const step = (t) => { let e = Math.min(.05, (t - last) / 1000); last = t; for (; e > 0; e -= .008) { v += ((to - x) * 70 - v * 15.4) * .008; x += v * .008; } draw(); raf = Math.abs(to - x) + Math.abs(v) > .001 ? requestAnimationFrame(step) : 0; };
+    const go = (n) => { to = n; if (calm.matches) { x = n; v = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+    new ResizeObserver(() => { W = d.clientWidth; H = d.clientHeight; k = Math.min(2, devicePixelRatio || 1); cv.width = W * k; cv.height = H * k; draw(); }).observe(d); if (im.complete) draw(); else im.addEventListener('load', draw, { once: true }); return go;
+  });
+  let is = null; const lean = (i) => { if (i === is) return; is = i; glass.forEach((go, n) => go(i === null ? AJAR : n === i ? OPEN : .1)); };
+  doors.forEach((d, i) => { d.addEventListener('pointerenter', () => lean(i)); d.addEventListener('focus', () => lean(i)); d.addEventListener('blur', () => lean(null)); }); pair.addEventListener('pointerleave', () => { const i = doors.indexOf(document.activeElement); lean(i < 0 || !doors[i].matches(':focus-visible') ? null : i); });
+  const now = new Date(), h = now.getHours() + now.getMinutes() / 60, { open, shut, days } = s.dataset, on = (d) => days.includes(d % 7), day = now.getDay(); let n = h < open && on(day) ? 0 : 1; while (!on(day + n)) n++;
+  s.querySelector('.is').textContent = on(day) && h >= open && h < shut ? `7 Lantern Lane, open until ${shut}:00` : `7 Lantern Lane, open ${n ? (n === 1 ? 'tomorrow' : new Intl.DateTimeFormat('en-GB', { weekday: 'long' }).format(new Date(+now + n * 864e5))) : 'today'} from ${open}:00`;
+  say.textContent = `Lantern Lane Chairs © ${now.getFullYear()}`; s.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a) say.textContent = `Opening: ${(a.querySelector('h2') || a).textContent}`; });
+}
+</script>

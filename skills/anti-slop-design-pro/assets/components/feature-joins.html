@@ -1,0 +1,59 @@
+<!--
+id: feature-joins
+title: Things that connect, seen carrying something
+use: your product talks to others people already use, and one thing they do shows up in all of them
+not: a cloud of logos with lines between; if nothing travels, write the list
+motion: a light runs along each line for as long as the line is long, about 600ms, and what it reaches changes when it gets there
+keys: one button sells one, the next takes it back; what changed is said in one sentence
+picture: the thing itself, cut out
+-->
+<style>
+.c-feature-joins{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-feature-joins .in{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5cqi,56px);padding:clamp(20px,4.6cqi,52px);border-radius:var(--r-l);corner-shape:var(--corner);overflow:hidden;background:radial-gradient(70% 90% at 50% -10%,oklch(from var(--surface) min(1,calc(l + .05)) c h),#0000 74%),color-mix(in oklab,var(--surface),var(--ink) 6%);box-shadow:var(--plate-edge)}
+.c-feature-joins .say{display:grid;gap:12px}.c-feature-joins h2{margin:0;font:var(--display-weight) clamp(1.9rem,5.2cqi,3.4rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:16ch}.c-feature-joins .say p{margin:0;max-width:46ch;min-height:3em;text-wrap:balance}
+.c-feature-joins .net{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px clamp(12px,3cqi,28px)}
+.c-feature-joins .wires{position:absolute;inset:0;z-index:-1;width:100%;height:100%;overflow:visible;fill:none;pointer-events:none}
+.c-feature-joins .wires .w{stroke:color-mix(in oklab,var(--ink) 24%,transparent);stroke-width:2;stroke-linecap:round}.c-feature-joins .wires .g{stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-dasharray:46 9999;opacity:0}
+.c-feature-joins .n{display:grid;align-content:space-between;gap:10px;min-height:clamp(8rem,19cqi,14rem);padding:clamp(16px,2cqi,22px) clamp(16px,2.2cqi,24px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .42s var(--spring)}.c-feature-joins .n.hit{scale:1.045}
+.c-feature-joins .n div{display:flex;align-items:center;gap:9px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.c-feature-joins .n b{font:var(--display-weight) clamp(1.75rem,4.4cqi,3rem)/1 var(--font-display);letter-spacing:-.045em;font-variant-numeric:lining-nums tabular-nums}.c-feature-joins .n small{display:block;margin-top:7px;font-size:1rem;line-height:1.3;font-weight:500;color:var(--muted)}
+.c-feature-joins .till{position:relative;grid-column:1/-1;grid-row:2;justify-self:center;display:grid;justify-items:center;gap:12px;width:min(100%,22rem);color:var(--ink)}
+.c-feature-joins .till img{filter:drop-shadow(0 3px 2px rgb(0 0 0/.2)) drop-shadow(0 20px 16px rgb(0 0 0/.24));width:100%;max-height:clamp(10.6rem,23.6cqi,16.4rem);object-fit:contain;transition:translate .42s var(--spring),scale .42s var(--spring)}.c-feature-joins .till.hit img{translate:0 -8px;scale:1.04}
+.c-feature-joins .till p{margin:10px 0 2px;font:var(--display-weight) 1.5rem/1.1 var(--font-display);letter-spacing:-.03em}
+.c-feature-joins .go{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-feature-joins .go:active{scale:.965;box-shadow:var(--dim-down)}.c-feature-joins .go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-feature-joins .go{width:100%}.c-feature-joins .go:disabled{background:var(--well);color:var(--muted);box-shadow:var(--well-edge);cursor:not-allowed}
+.c-feature-joins .back{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-feature-joins .back:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.c-feature-joins .back:disabled{visibility:hidden}.c-feature-joins .till .back{margin:-10px 0 -12px}
+@container (min-width:50rem){.c-feature-joins .net{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:28px clamp(44px,6cqi,72px)}.c-feature-joins .till{grid-column:2;grid-row:1/3;align-self:center}.c-feature-joins .n:nth-of-type(1){grid-area:1/1}.c-feature-joins .n:nth-of-type(2){grid-area:1/3}.c-feature-joins .n:nth-of-type(3){grid-area:2/1}.c-feature-joins .n:nth-of-type(4){grid-area:2/3}.c-feature-joins .in{align-content:space-between;box-sizing:border-box;min-height:min(66.8cqi,60rem)}.c-feature-joins .say{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;gap:28px}.c-feature-joins .say p{font-size:1.125rem}.c-feature-joins .say p{min-height:4.5em;align-content:end}}
+@media (prefers-reduced-motion:reduce){.c-feature-joins :is(.n,.till img,.go){transition:none}}
+</style>
+<section class="c-feature-joins" aria-labelledby="feature-joins-h"><div class="in">
+  <div class="say"><h2 id="feature-joins-h">Sell it once, tell nobody</h2><p role="status">Press the button. Watch what you no longer have to type.</p></div>
+  <div class="net"><svg class="wires" aria-hidden="true"></svg>
+    <article class="n" data-k="shelf"><div>The shelf</div><span><b></b><small></small></span></article>
+    <article class="n" data-k="web"><div>The web shop</div><span><b></b><small></small></span></article>
+    <article class="n" data-k="book"><div>The books</div><span><b></b><small></small></span></article>
+    <article class="n" data-k="post"><div>The maker</div><span><b></b><small></small></span></article>
+    <div class="till"><img src="pictures/thing-2.webp" alt="A pale yellow porcelain teapot with a landscape painted on it"><p>Teapot, €48</p><button class="go" type="button">Sell one</button><button class="back" type="button" disabled>Take it back</button></div>
+  </div>
+</div></section>
+<script type="module" async>
+// One sale, and what it does to each. The maker is asked for more when three are left.
+const START = 5, PRICE = 48, ASK = 3;
+for (const s of document.querySelectorAll('.c-feature-joins')) {
+  const $ = (q) => s.querySelector(q), net = $('.net'), wires = $('.wires'), till = $('.till'), nodes = [...s.querySelectorAll('.n')], say = $('.say p'), go = $('.go'), back = $('.back'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let sold = 0, turn = 0;
+  const put = (e, b, t) => { e.querySelector('b').textContent = b; e.querySelector('small').textContent = t; };
+  const says = { shelf: (n) => [`${START - n} left`, START - n ? 'Counted by the till' : 'Nothing to dust'], web: (n) => [START - n ? `${START - n} left` : 'Sold out', START - n ? 'The page says the same' : 'The page takes no orders'], book: (n) => [`€${n * PRICE}`, n ? `${n} ${n === 1 ? 'sale' : 'sales'} today, tax done` : 'No sales yet today'], post: (n) => [START - n <= ASK ? 'Asked' : 'Waiting', START - n <= ASK ? 'Six more, by Friday week' : `Hears from us at ${ASK}`] };
+  const draw = (e) => put(e, ...says[e.dataset.k](sold)); nodes.forEach(draw);
+  const lay = () => { const N = net.getBoundingClientRect(), T = till.getBoundingClientRect(), side = N.width > 700; wires.setAttribute('viewBox', `0 0 ${N.width} ${N.height}`);
+    wires.innerHTML = nodes.map((e, i) => { const r = e.getBoundingClientRect(), left = r.left + r.width / 2 < T.left + T.width / 2, up = i < 2; let d; if (side) { const x1 = (left ? T.left : T.right) - N.left, y1 = T.top + T.height * (up ? .36 : .64) - N.top, x2 = (left ? r.right : r.left) - N.left, y2 = r.top + r.height / 2 - N.top, m = (x1 + x2) / 2; d = `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`; } else { const x1 = T.left + T.width * (left ? .3 : .7) - N.left, y1 = (up ? T.top : T.bottom) - N.top, x2 = r.left + r.width / 2 - N.left, y2 = (up ? r.bottom : r.top) - N.top, m = (y1 + y2) / 2; d = `M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}`; } return `<path class="w" d="${d}"/><path class="g" d="${d}"/>`; }).join(''); };
+  const bump = (e) => { e.classList.add('hit'); setTimeout(() => e.classList.remove('hit'), 180); };
+  const send = (by) => {
+    sold += by; const mine = ++turn; go.disabled = sold === START; go.textContent = sold === START ? 'All five sold' : 'Sell one'; back.disabled = sold === 0; if (document.activeElement === document.body) (go.disabled ? back : go).focus({ preventScroll: true }); if (!calm.matches) bump(till);
+    say.textContent = by > 0 ? `Sold. ${START - sold ? `${START - sold} left` : 'None left'} on the shelf and on the web, €${sold * PRICE} in the books${START - sold === ASK ? ', and the maker has been asked for six more' : ''}.` : `Taken back. ${START - sold} on the shelf again, €${sold * PRICE} in the books.`;
+    [...wires.querySelectorAll('.g')].forEach((g, i) => { const e = nodes[i]; if (calm.matches) return draw(e); const L = g.getTotalLength(), ms = Math.min(700, 340 + L * 1.4); g.animate([{ strokeDashoffset: 46, opacity: 1 }, { strokeDashoffset: -L, opacity: 1 }], { duration: ms, easing: 'cubic-bezier(.4,0,.5,1)', direction: by > 0 ? 'normal' : 'reverse' }).finished.then(() => { if (mine === turn) draw(e); bump(e); }); });
+  };
+  go.onclick = () => send(1); back.onclick = () => send(-1); new ResizeObserver(lay).observe(net); lay();
+}
+</script>

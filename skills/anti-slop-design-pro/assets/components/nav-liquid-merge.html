@@ -1,0 +1,69 @@
+<!--
+id: nav-liquid-merge
+title: Drops of glass that run together into one bar when you scroll, and part again at the top
+use: a site that opens on one strong close picture: a nursery, a spa, a perfume, an aquarium
+not: more than five places, or a page that is mostly text at the top
+motion: each drop follows the scroll on its own spring, so they reach each other one by one; the glass between two that touch is worked out from the shapes themselves
+keys: Tab walks the drops from left to right, Enter goes to a page; the page scrolls with the arrows
+picture: one for each place, close and full to the edges
+-->
+<style>
+.c-nav-liquid-merge{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));color:#fff;font-family:var(--font-body)}
+.c-nav-liquid-merge .run{height:100%;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;overflow:hidden auto;scrollbar-width:none}
+.c-nav-liquid-merge nav{position:absolute;z-index:2;inset:clamp(12px,2.2cqi,24px) clamp(12px,2.2cqi,24px) auto;height:190px;pointer-events:none}
+.c-nav-liquid-merge nav>*{position:absolute;top:0;left:0}.c-nav-liquid-merge nav>:is(svg,.skin,.glow){width:100%;height:100%;overflow:visible;fill:none}
+.c-nav-liquid-merge .skin{background:linear-gradient(rgb(255 255 255/.16),rgb(255 255 255/.03) 40%),rgb(0 0 0/.24);-webkit-backdrop-filter:blur(13px) saturate(1.7) brightness(.78);backdrop-filter:blur(13px) saturate(1.7) brightness(.78)}
+.c-nav-liquid-merge .shade{filter:blur(14px);translate:0 16px}.c-nav-liquid-merge .shade path{fill:rgb(0 0 0/.42)}
+.c-nav-liquid-merge .glow svg{position:absolute;inset:0;width:100%;height:100%;fill:none;overflow:visible;filter:blur(5px)}.c-nav-liquid-merge .glow path{stroke:rgb(255 255 255/.5);stroke-width:9}
+.c-nav-liquid-merge .rim path{stroke:url(#nav-liquid-merge-rim);stroke-width:1.4}
+.c-nav-liquid-merge a{display:grid;grid-auto-flow:column;place-items:center;place-content:center;gap:10px;height:52px;padding:0 22px;border-radius:min(var(--radius-control),99px);color:inherit;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;pointer-events:auto;-webkit-tap-highlight-color:transparent;transition:color .2s,background-color .25s,box-shadow .25s}
+.c-nav-liquid-merge .name{font:max(var(--display-weight),560) 1.3125rem/1 var(--font-display);letter-spacing:var(--display-tracking);padding:0 20px 0 16px}.c-nav-liquid-merge .name svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-nav-liquid-merge a:not(.name)[aria-current]{background:rgb(255 255 255/.94);color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.1),0 3px 10px -3px rgb(0 0 0/.4)}
+.c-nav-liquid-merge a:focus-visible{outline:3px solid #fff;outline-offset:-3px}.c-nav-liquid-merge a:not(.name)[aria-current]:focus-visible{outline-color:#000;outline-offset:-6px}.c-nav-liquid-merge .run:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-nav-liquid-merge .leaf{position:relative;display:grid;align-content:end;justify-items:center;height:100%;padding:0 clamp(20px,4cqi,48px) clamp(30px,4.6cqi,54px);overflow:clip;text-align:center}
+.c-nav-liquid-merge .leaf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c-nav-liquid-merge .leaf::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 62% at 50% 104%,rgb(0 0 0/.8),rgb(0 0 0/.42) 52%,#0000)}
+.c-nav-liquid-merge .leaf>:not(img){position:relative;z-index:1;margin:0}
+.c-nav-liquid-merge h2{max-width:11ch;font:var(--display-weight) clamp(3.2rem,11.6cqi,8rem)/.9 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-liquid-merge .leaf p{margin-top:18px;max-width:38ch;font-size:clamp(1.0625rem,1.8cqi,1.5rem);font-weight:500;line-height:1.45;text-wrap:balance}
+@media (hover:hover){.c-nav-liquid-merge a:not([aria-current],.name):hover{background:rgb(255 255 255/.18)}}
+@container (max-width:39.99rem){.c-nav-liquid-merge .name span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.c-nav-liquid-merge .name{padding:0 12px}.c-nav-liquid-merge a{padding:0 14px;height:48px}.c-nav-liquid-merge .leaf::after{background:linear-gradient(#0000 40%,rgb(0 0 0/.74) 76%)}}
+@media (prefers-reduced-transparency:reduce){.c-nav-liquid-merge .skin{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(0 0 0/.84)}}
+@media (forced-colors:active){.c-nav-liquid-merge [aria-current]{outline:3px solid Highlight;outline-offset:-4px}.c-nav-liquid-merge .rim path{stroke:ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-nav-liquid-merge a{transition:none}}
+/* A very long word breaks and stays in its box */
+.c-nav-liquid-merge .leaf{box-sizing:border-box;height:auto;min-height:100%;padding-top:10rem}.c-nav-liquid-merge h2{overflow-wrap:anywhere}
+</style>
+<div class="c-nav-liquid-merge">
+  <nav aria-label="Main"><svg class="shade" aria-hidden="true"><path/></svg><div class="skin"></div><div class="glow" aria-hidden="true"><svg><path/></svg></div><svg class="rim" aria-hidden="true"><defs><linearGradient id="nav-liquid-merge-rim" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></linearGradient></defs><path/></svg>
+    <a class="name" href="#nav-liquid-merge-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10m0 4C7 14 4 11 4 5c5 0 8 3 8 9Zm0-3c0-4 3-7 8-7 0 5-3 8-8 8"/></svg><span>Low Garden</span></a><a href="#nav-liquid-merge-1">Sun</a><a href="#nav-liquid-merge-2">Shade</a><a href="#nav-liquid-merge-3">Mist</a><a href="#nav-liquid-merge-4">Visit</a></nav>
+  <div class="run" tabindex="0" role="region" aria-label="Low Garden, a sample nursery">
+    <section class="leaf" id="nav-liquid-merge-1"><img src="pictures/poppy-close.webp" alt="A red poppy, wide open, very close"><h2>All day in the sun</h2><p>Eighty kinds that want your best bed and forget to be watered.</p></section>
+    <section class="leaf" id="nav-liquid-merge-2"><img src="pictures/green-1.webp" alt="A straight path between tall pines in fog"><h2>Under tall trees</h2><p>What grows where nothing grows: a list for dry shade, tried here for nine winters.</p></section>
+    <section class="leaf" id="nav-liquid-merge-3"><img src="pictures/place-23.webp" alt="Cloud drifting through an autumn wood on a slope"><h2>Mist them, then wait</h2><p>Mornings only. In the evening the water stays on the leaf and the leaf goes brown.</p></section>
+    <section class="leaf" id="nav-liquid-merge-4"><img src="pictures/green-3.webp" alt="A dirt track through a green field to a tree in the mist"><h2>Down the track</h2><p>Friday to Sunday, nine until four. Park by the tree and bring a box.</p></section>
+  </div></div>
+<script type="module" async>
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-nav-liquid-merge')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
+  const nav = s.querySelector('nav'), run = s.querySelector('.run'), A = [...nav.querySelectorAll('a')], skin = nav.querySelector('.skin'), glow = nav.querySelector('.glow'), P = nav.querySelectorAll('.shade path,.glow path,.rim>path'), leaves = [...s.querySelectorAll('.leaf')], calm = matchMedia('(prefers-reduced-motion:reduce)');
+  // Where each drop hangs at the top of the page: share of the free width, height, and how thick the water is round the word.
+  const WIDE = [[0, 4, 9], [.5, 6, 9], [.665, 17, 9], [.83, 17, 9], [1, 6, 9]], SLIM = [[0, 2, 7], [.5, 2, 7], [1, 2, 7], [.24, 78, 7], [.76, 78, 7]], G = 5, NH = 190;
+  let W = 0, D = [], id = 0, last = 0, to = 0, bar = 0;
+  const lay = () => { W = nav.offsetWidth; const S = s.offsetWidth < 640 ? SLIM : WIDE, w = A.map((a) => a.offsetWidth), h = A[0].offsetHeight, all = w.reduce((a, b) => a + b, 0) + 12; bar = h + 12; let x = Math.max(0, (W - all) / 2) + 6; D = A.map((a, i) => { const [fx, fy, m] = S[i], o = { w: w[i], h, m, x0: m + fx * (W - w[i] - 2 * m), y0: fy + m, x1: x, y1: 6, t: D[i]?.t ?? to, v: 0, k: 150 - i * 19 }; x += w[i]; return o; }); };
+  const draw = () => {
+    const B = D.map((d, i) => { const t = d.t, x = d.x0 + (d.x1 - d.x0) * t, y = d.y0 + (d.y1 - d.y0) * t, r = Math.max(0, Math.min(1, t)), m = d.m + (6 - d.m) * r, e = r ** 3 * 30; A[i].style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`; const l = x - m - (i ? e : 0), rt = x + d.w + m + (i < D.length - 1 ? e : 0); return [(l + rt) / 2, y + d.h / 2, (rt - l) / 2, d.h / 2 + m]; });
+    const near = Math.sin(Math.PI * Math.max(0, Math.min(1, D.reduce((a, d) => a + d.t, 0) / D.length))), k = 1.5 + 34 * near + 10 * (1 - Math.max(0, Math.min(1, D[D.length - 1].t))), C = Math.ceil((W + 60) / G) + 1, R = Math.ceil((NH + 40) / G) + 1, F = new Float32Array(C * R);
+    for (let r = 0, n = 0; r < R; r++) for (let c = 0; c < C; c++, n++) { const X = c * G - 30, Y = r * G - 20; let d = 1e3; for (const [bx, by, hw, hh] of B) { const q = Math.max(0, Math.abs(X - bx) - (hw - hh)), dy = Y - by, e = Math.sqrt(q * q + dy * dy) - hh, u = Math.max(0, k - Math.abs(d - e)) / k; d = Math.min(d, e) - u * u * k * .25; } F[n] = d; }
+    // The line where the depth is nought, walked cell by cell and joined into closed paths.
+    const next = new Map(), pt = (a, b) => a < b ? `${a},${b}` : `${b},${a}`, at = (key) => { const [a, b] = key.split(',').map(Number), f = F[a] / (F[a] - F[b]), ax = a % C, ay = a / C | 0, bx = b % C, by = b / C | 0; return `${((ax + (bx - ax) * f) * G - 30).toFixed(1)} ${((ay + (by - ay) * f) * G - 20).toFixed(1)}`; };
+    for (let r = 0; r < R - 1; r++) for (let c = 0; c < C - 1; c++) { const a = r * C + c, q = [a, a + 1, a + C + 1, a + C], io = q.map((n) => F[n] < 0); if (io[0] === io[1] && io[1] === io[2] && io[2] === io[3]) continue; const outs = [], ins = []; for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; if (io[i] && !io[j]) outs.push(pt(q[i], q[j])); if (!io[i] && io[j]) ins.push(pt(q[i], q[j])); } outs.forEach((o, i) => next.set(o, ins[ins.length > 1 ? (i + 1) % 2 : 0])); }
+    let path = ''; while (next.size) { let [key] = next.keys(), d = 'M'; const pts = []; while (next.has(key)) { pts.push(at(key)); const n = next.get(key); next.delete(key); key = n; } path += d + pts.join('L') + 'Z'; }
+    skin.style.clipPath = glow.style.clipPath = `path('${path}')`; for (const e of P) e.setAttribute('d', path);
+  };
+  const step = (n) => { let dt = Math.min(.2, (n - last) / 1000), still = true; last = n; for (; dt > 0; dt -= .004) for (const d of D) { d.v += ((to - d.t) * d.k - d.v * 17) * .004; d.t += d.v * .004; } for (const d of D) if (Math.abs(to - d.t) > .0008 || Math.abs(d.v) > .006) still = false; else { d.t = to; d.v = 0; } draw(); id = still ? 0 : requestAnimationFrame(step); };
+  const go = () => { to = Math.max(0, Math.min(1, (run.scrollTop - 10) / 170)); if (calm.matches) { to = Math.round(to); D.forEach((d) => { d.t = to; }); draw(); } else if (!id) { last = performance.now(); id = requestAnimationFrame(step); } const i = Math.round(run.scrollTop / leaves[0].offsetHeight); A.slice(1).forEach((a, j) => i === j ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+  run.addEventListener('scroll', go, { passive: true });
+  nav.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); run.scrollTo({ top: Math.max(0, A.indexOf(a) - 1) * leaves[0].offsetHeight, behavior: calm.matches ? 'auto' : 'smooth' }); });
+  new ResizeObserver(() => { lay(); go(); draw(); }).observe(nav);
+})();
+</script>

@@ -1,0 +1,84 @@
+<!--
+id: plus-actions
+title: One button under the thumb that opens into a few
+use: a phone screen where people start one of two to five things, whatever they were looking at
+not: one action; put that on the button. A wide screen; there is room to show them
+picture: supper-1.webp, six dishes seen from above, cut out; three are on the table and three come from the button
+motion: they rise out of the button one after another, nearest first, 28ms apart; the plus turns into a cross; closing is at once; what was chosen comes down on to the table
+keys: Enter opens and goes to the nearest; arrows, Home and End move; Escape closes and goes back to the button
+-->
+<style>
+.c-plus{container-type:inline-size;font-family:var(--font-body)}
+/* The table, with the light of one lamp on the cloth. A weave you notice only from near. */
+.c-plus .all{position:relative;isolation:isolate;overflow:hidden;height:45rem;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:radial-gradient(90% 90% at 24% -8%,oklch(from var(--accent) .56 .1 232/.9),#0000 70%),repeating-linear-gradient(0deg,rgb(255 255 255/.022) 0 1px,#0000 1px 3px),repeating-linear-gradient(90deg,rgb(0 0 0/.04) 0 1px,#0000 1px 3px),oklch(from var(--accent) .33 .075 240)}
+.c-plus .words{position:absolute;left:clamp(22px,4.6cqi,52px);top:clamp(24px,4.4cqi,48px);width:min(40cqi,27rem)}
+.c-plus h2{margin:0;font:var(--display-weight) clamp(2.75rem,7.6cqi,5.25rem)/.98 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-plus .told{min-height:2.8em;margin:18px 0 0;max-width:20rem;font-weight:500;font-size:1.1875rem;line-height:1.4;text-wrap:balance}
+/* Six places at the table: middle, middle, and how wide, all in parts of the cloth. */
+.c-plus ul{list-style:none;margin:0;padding:0}
+.c-plus li{position:absolute;left:var(--x);top:var(--y);width:calc(var(--w)*1cqi);aspect-ratio:1;translate:-50% -50%;background:url(pictures/supper-1.webp) calc(var(--a)*50%) calc(var(--b)*100%)/300% 200%;filter:drop-shadow(0 2px 2px rgb(0 0 0/.4)) drop-shadow(8px 22px 18px rgb(0 10 25/.42))}
+.c-plus .p1{--x:62%;--y:31%;--w:30}.c-plus .p2{--x:40%;--y:73%;--w:31}.c-plus .p3{--x:88%;--y:25%;--w:22}.c-plus .p4{--x:14%;--y:74%;--w:24}.c-plus .p5{--x:67%;--y:79%;--w:26}.c-plus .p6{--x:89%;--y:58%;--w:21}
+.c-plus li.new{animation:c-plus-land .52s var(--spring)}
+@keyframes c-plus-land{from{scale:1.24;opacity:0;translate:-50% -74%}40%{opacity:1}}
+.c-plus .veil{position:absolute;inset:0;border-radius:inherit;background:oklch(from var(--accent) .2 .05 245/.66);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.c-plus.is-open .veil{opacity:1;visibility:visible}
+.c-plus .hand{position:absolute;right:clamp(16px,3cqi,32px);bottom:max(clamp(16px,3cqi,32px),env(safe-area-inset-bottom,0px));display:grid;justify-items:end;gap:14px;pointer-events:none}
+.c-plus [role=menu]{display:flex;flex-direction:column-reverse;align-items:flex-end;gap:10px;visibility:hidden}
+.c-plus.is-open [role=menu]{visibility:visible;pointer-events:auto}
+.c-plus button{border:0;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-plus [role=menuitem]{display:flex;align-items:center;gap:16px;min-height:76px;padding:0 8px 0 28px;border-radius:min(var(--radius-control),38px);background:linear-gradient(#fff,oklch(from var(--accent) .945 .012 235));color:oklch(from var(--accent) .24 .05 240);box-shadow:0 1px 2px rgb(0 0 0/.3),0 18px 34px -12px rgb(0 0 0/.6);font-weight:600;font-size:1.25rem;letter-spacing:-.02em;opacity:0;translate:0 calc(26px + var(--i)*14px);scale:.94;transform-origin:100% 100%}
+.c-plus.is-open [role=menuitem]{opacity:1;translate:0 0;scale:1;transition:translate .4s var(--spring) calc(var(--i)*28ms),scale .4s var(--spring) calc(var(--i)*28ms),opacity .13s calc(var(--i)*28ms)}
+.c-plus [role=menuitem] i{width:62px;height:62px;background:url(pictures/supper-1.webp) calc(var(--a)*50%) calc(var(--b)*100%)/300% 200%;filter:drop-shadow(0 3px 4px rgb(0 0 0/.3))}
+.c-plus [role=menuitem]:active{scale:.97!important;transition-duration:40ms}
+.c-plus .add{pointer-events:auto;display:grid;place-items:center;width:84px;height:84px;border-radius:min(var(--radius-control),42px);background:linear-gradient(#fff,oklch(from var(--accent) .93 .015 235));color:oklch(from var(--accent) .3 .075 240);box-shadow:inset 0 -3px 5px rgb(0 0 0/.1),0 2px 3px rgb(0 0 0/.35),0 20px 34px -10px rgb(0 0 0/.65);transition:scale .38s var(--spring),box-shadow .2s}
+.c-plus .add:active{scale:.93}
+.c-plus .add:active,.c-plus.is-open .add{box-shadow:inset 0 2px 6px rgb(0 0 0/.22),0 2px 3px rgb(0 0 0/.35)}
+.c-plus svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;transition:rotate .42s var(--spring)}
+.c-plus.is-open .add svg{rotate:135deg}
+.c-plus button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (hover:hover){.c-plus .add:hover:not(:active){scale:1.04}}
+@container (max-width:45.900rem){.c-plus .all{height:38rem}.c-plus .words{width:auto;right:22px}.c-plus .told{margin-top:10px;font-size:1.0625rem;max-width:none;min-height:1.4em}
+.c-plus .p1{--x:31%;--y:41%;--w:52}.c-plus .p2{--x:75%;--y:53%;--w:46}.c-plus .p3{--x:26%;--y:69%;--w:38}.c-plus .p4{--x:80%;--y:28%;--w:32}.c-plus .p5{--x:62%;--y:77%;--w:38}.c-plus .p6{--x:30%;--y:90%;--w:32}
+.c-plus .add{width:72px;height:72px}}
+@container (min-width:30rem) and (max-width:45.900rem){.c-plus .p1{--w:38}.c-plus .p2{--w:36}.c-plus .p3{--w:30}.c-plus .p4{--w:24}.c-plus .p5{--w:30}.c-plus .p6{--w:24}}
+@media (forced-colors:active){.c-plus button{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-plus :is(.veil,.add,.add svg,[role=menuitem]){transition:none!important}.c-plus li.new{animation:none}}
+</style>
+<section class="c-plus" aria-labelledby="c-plus-h"><div class="all">
+  <div class="words"><h2 id="c-plus-h">Lunch for four</h2><p class="told" role="status">Three things on the table. There is room for more.</p></div>
+  <ul aria-label="On the table">
+    <li class="p1" style="--a:1;--b:0" data-n="noodles" aria-label="A bowl of noodles in red broth"></li>
+    <li class="p2" style="--a:0;--b:0" data-n="pizza" aria-label="A pizza"></li>
+    <li class="p3" style="--a:1;--b:1" data-n="cake" aria-label="A slice of cake"></li>
+  </ul>
+  <div class="veil"></div>
+  <div class="hand">
+    <div role="menu" id="c-plus-menu" aria-label="Put on the table">
+      <button type="button" role="menuitem" tabindex="-1" data-n="coffee" data-says="A cup of coffee" style="--a:2;--b:1">Coffee<i aria-hidden="true"></i></button>
+      <button type="button" role="menuitem" tabindex="-1" data-n="soup" data-says="A bowl of dumpling soup" style="--a:2;--b:0">Dumpling soup<i aria-hidden="true"></i></button>
+      <button type="button" role="menuitem" tabindex="-1" data-n="cauliflower" data-says="A plate of cauliflower" style="--a:0;--b:1">Cauliflower<i aria-hidden="true"></i></button>
+    </div>
+    <button class="add" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="c-plus-menu" aria-label="Put something on the table"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
+  </div>
+</div></section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-plus')) {
+  const add = s.querySelector('.add'), items = [...s.querySelectorAll('[role=menuitem]')], ul = s.querySelector('ul'), isOpen = () => s.classList.contains('is-open'); items.forEach((x, i) => x.style.setProperty('--i', i));
+  const set = (on, back = true) => { if (on === isOpen()) return; s.classList.toggle('is-open', on); add.ariaExpanded = String(on); if (on) items[0].focus({ focusVisible: add.matches(':focus-visible') }); else if (back) add.focus({ focusVisible: false }); };
+  add.addEventListener('click', () => set(!isOpen())); s.querySelector('.veil').addEventListener('click', () => set(false));
+  s.addEventListener('keydown', (e) => { if (!isOpen()) return; const n = items.length, i = items.indexOf(document.activeElement); if (e.key === 'Escape') { set(false, false); add.focus({ focusVisible: true }); return; } if (e.key === 'Tab') return void set(false, false);
+    // They are stacked upwards from the button, so Up goes to the next one.
+    const to = { ArrowUp: i + 1, ArrowDown: i - 1 + n, Home: 0, End: n - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); items[(to + n) % n].focus(); } });
+  // What each of them does here. Your own page listens for `start` and does the real thing.
+  const told = s.querySelector('.told'), COUNT = ['Nothing', 'One thing', 'Two things', 'Three things', 'Four things', 'Five things', 'Six things'];
+  for (const x of items) x.addEventListener('click', () => {
+    set(false); const said = x.dataset.says; let free = [1, 2, 3, 4, 5, 6].find((n) => !ul.querySelector(`.p${n}`)), gone;
+    // A full table: what has stood there longest makes room.
+    if (!free) { gone = ul.firstElementChild; free = +gone.className.match(/\d/)[0]; gone.remove(); }
+    const li = Object.assign(document.createElement('li'), { className: `p${free} new`, ariaLabel: said }); li.dataset.n = x.dataset.n; li.style.cssText = `--a:${x.style.getPropertyValue('--a')};--b:${x.style.getPropertyValue('--b')}`; ul.append(li);
+    const n = ul.children.length; told.textContent = gone ? `The ${gone.dataset.n} made room for the ${x.dataset.n}.` : `${COUNT[n]} on the table.${n === 6 ? ' That is all it holds.' : ' There is room for more.'}`;
+    s.dispatchEvent(new CustomEvent('start', { bubbles: true, detail: x.dataset.n }));
+  });
+  s.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !s.contains(e.relatedTarget) && !e.relatedTarget.contains(s)) set(false, false); });
+}
+</script>

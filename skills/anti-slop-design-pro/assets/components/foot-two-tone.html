@@ -1,0 +1,60 @@
+<!--
+id: foot-two-tone
+title: Two colours that push each other aside
+use: a market or a platform with two kinds of people: those who buy and those who make, those who drive and those who ride
+not: one kind of people, or three; and not when one side is only a link
+motion: the edge between the colours is soft: it dents where the hand leans on it, and pressed it gives way to the side you chose, swings and settles; one spring for the edge, one for the dent
+keys: Tab to either word, Enter gives it the room, Escape makes them even again
+scene: two flat fields of colour with one soft edge between them
+-->
+<style>
+.c-foot-two-tone{--a:#0b4a34;--b:#cdf564;--h:clamp(35.5rem,60.4cqi,46rem);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:#eafbd0;font-family:var(--font-body)}
+.c-foot-two-tone .field{position:relative;height:var(--h);overflow:clip;background:radial-gradient(70% 90% at 12% 0,rgb(255 255 255/.12),#0000),var(--a);touch-action:pan-y}
+.c-foot-two-tone .side{position:absolute;inset:0}.c-foot-two-tone .makers{color:#0a3222;background:radial-gradient(60% 80% at 92% 0,rgb(255 255 255/.42),#0000),var(--b)}
+.c-foot-two-tone .room{position:absolute;inset:0;overflow:clip}
+.c-foot-two-tone .word{all:unset;box-sizing:border-box;position:absolute;left:0;bottom:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font:var(--display-weight) 20rem/.76 var(--font-display);letter-spacing:-.07em;font-stretch:var(--display-stretch);white-space:nowrap;padding:0 .1em .18em 0;transform-origin:0 100%}
+.c-foot-two-tone .word:focus-visible{outline:none}.c-foot-two-tone .word:focus-visible span{outline:6px solid currentColor;outline-offset:10px;border-radius:30px}
+.c-foot-two-tone .doors{position:absolute;top:clamp(20px,3.4cqi,36px);display:grid;transition:opacity .25s,visibility .25s}
+.c-foot-two-tone .doors p{margin:0 0 8px;max-width:21ch;text-wrap:balance;font-weight:550;font-size:1.125rem;line-height:1.4}
+.c-foot-two-tone .doors a{display:grid;align-items:center;min-height:48px;color:inherit;text-decoration:none;font:var(--display-weight) clamp(1.25rem,2.3cqi,1.5rem)/1.1 var(--font-display);letter-spacing:-.03em;white-space:nowrap}
+.c-foot-two-tone .makers .doors{text-align:right;justify-items:end}.c-foot-two-tone .makers .word{left:auto;right:0;transform-origin:100% 100%;padding:0 0 .18em .06em}
+.c-foot-two-tone .thin .doors{opacity:0;visibility:hidden}
+@media (hover:hover){.c-foot-two-tone a:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.26em}}.c-foot-two-tone a:focus-visible{outline:3px solid currentColor;outline-offset:1px;border-radius:10px}
+.c-foot-two-tone .foot{position:relative;background:#06281c;display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(18px,3cqi,34px);padding:8px clamp(20px,4cqi,44px) 12px;font-weight:600}.c-foot-two-tone .foot a{display:grid;align-items:center;min-height:48px;color:inherit;text-decoration:none}.c-foot-two-tone .foot span{margin-left:auto;font-weight:500}
+@container (max-width:40rem){.c-foot-two-tone .makers .doors{text-align:left;justify-items:start}.c-foot-two-tone .makers .word{left:0;right:auto;transform-origin:0 100%;padding:0 .1em .18em 0}.c-foot-two-tone .field{height:41rem}.c-foot-two-tone .doors{grid-template-columns:auto auto;gap:0 22px;justify-content:start}.c-foot-two-tone .doors a{font-size:1.125rem;letter-spacing:-.02em;min-height:44px}.c-foot-two-tone .doors p{grid-column:1/-1;max-width:none}.c-foot-two-tone .foot{display:grid;grid-template-columns:1fr 1fr}.c-foot-two-tone .foot span{margin:0;grid-column:1/-1;line-height:40px}}
+@media (prefers-reduced-motion:reduce){.c-foot-two-tone .doors{transition:none}}
+</style>
+<footer class="c-foot-two-tone" aria-label="Foot of the page">
+  <div class="field">
+    <div class="side buyers"><div class="room"><nav class="doors" aria-label="For people who buy"><p>One of each thing, from the person who made it.</p><a href="#/new">New this week</a><a href="#/how">How it gets to you</a><a href="#/wrong">Something is wrong</a></nav><button class="word" type="button" aria-expanded="false"><span>Buy</span></button></div></div>
+    <div class="side makers"><div class="room"><nav class="doors" aria-label="For people who make"><p>You make it, we find the door it belongs behind.</p><a href="#/begin">Show us your work</a><a href="#/fees">What we keep</a><a href="#/posting">Packing and posting</a></nav><button class="word" type="button" aria-expanded="false"><span>Make</span></button></div></div>
+  </div>
+  <div class="foot"><a href="tel:01632960134">01632 960 134</a><a href="#/people">Who we are</a><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a><span></span></div>
+  <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
+</footer>
+<script type="module">
+for (const s of document.querySelectorAll('.c-foot-two-tone')) {
+  const $ = (q) => s.querySelector(q), field = $('.field'), sides = [$('.buyers'), $('.makers')], rooms = sides.map((e) => e.firstElementChild), words = rooms.map((e) => e.querySelector('.word')), doors = rooms.map((e) => e.querySelector('.doors')), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  let W = 0, H = 0, tall = false, at = 1, x = null, v = 0, d = 0, dv = 0, lean = 0, m = 0, raf = 0, last = 0, wide = [0, 0], high = 0;
+  $('.foot span').textContent = `One Of Each © ${new Date().getFullYear()}`;
+  /* at: 0 the makers have the room, 1 even, 2 the buyers. x is the edge, d how far it is dented, m where. */
+  const L = () => (tall ? H : W), rest = () => L() * (at === 1 ? .5 : at ? .715 : .285);
+  const draw = () => {
+    const l = L(), c = tall ? W : H, r = c * .34, p = (a, b) => (tall ? `${b.toFixed(1)} ${a.toFixed(1)}` : `${a.toFixed(1)} ${b.toFixed(1)}`), e = x + d;
+    sides[1].style.clipPath = `path('M${p(l + 400, -600)}L${p(x, -600)}L${p(x, m - r * 1.6)}C${p(x, m - r * .7)} ${p(e, m - r * .62)} ${p(e, m)}C${p(e, m + r * .62)} ${p(x, m + r * .7)} ${p(x, m + r * 1.6)}L${p(x, c + 600)}L${p(l + 400, c + 600)}z')`;
+    [x, l - x].forEach((w, i) => { const k = rooms[i].style, pad = tall ? 20 : Math.min(44, W * .042); if (tall) { k.left = '0'; k.width = `${W}px`; k.top = i ? `${x}px` : '0'; k.height = `${w}px`; } else { k.top = '0'; k.height = `${H}px`; k.left = i ? `${x}px` : '0'; k.width = `${w}px`; }
+      const z = tall ? Math.min((W - pad * 2) / wide[i], Math.max(.2, (w - (w > H * .4 ? 196 : 34)) / high)) : Math.min(1.12, (w - pad * 2.5) / wide[i]); words[i].style.transform = `translate(${i && !tall ? -pad : pad}px,0) scale(${Math.max(.1, z).toFixed(4)})`; doors[i].style[i && !tall ? 'right' : 'left'] = `${pad}px`; rooms[i].classList.toggle('thin', w < (tall ? 250 : 300)); });
+  };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; const to = rest(); for (; dt > 0; dt -= .004) { v += ((to - x) * 105 - v * 14.5) * .004; x += v * .004; dv += ((lean - v * .075 - d) * 190 - dv * 13) * .004; d += dv * .004; } const still = Math.abs(to - x) < .2 && Math.abs(v) < 2 && Math.abs(lean - d) < .2 && Math.abs(dv) < 2; if (still) { x = to; v = dv = 0; d = lean; } draw(); raf = still || !s.isConnected ? 0 : requestAnimationFrame(tick); };
+  const wake = () => { if (calm.matches) { x = rest(); d = v = dv = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const go = (n) => { at = n; words[0].ariaExpanded = String(n === 2); words[1].ariaExpanded = String(n === 0); say.textContent = ['For people who make', 'Even again', 'For people who buy'][n]; wake(); };
+  words.forEach((w, i) => { w.onclick = () => go(at === (i ? 0 : 2) ? 1 : i ? 0 : 2); });
+  const push = (e) => { const r = field.getBoundingClientRect(), a = tall ? e.clientY - r.top : e.clientX - r.left, b = tall ? e.clientX - r.left : e.clientY - r.top, off = x - a, near = Math.max(0, 1 - Math.abs(off) / 190); if (Math.abs(d) < 6) m = b; else m += (b - m) * .4; lean = Math.sign(off) * near ** 1.4 * 66 * Math.min(1, Math.abs(off) / 14); wake(); };
+  field.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') push(e); }); field.addEventListener('pointerdown', (e) => { m = tall ? e.offsetX : e.clientY - field.getBoundingClientRect().top; if (e.pointerType !== 'mouse') { const r = field.getBoundingClientRect(); m = tall ? e.clientX - r.left : e.clientY - r.top; } }); field.addEventListener('pointerleave', () => { lean = 0; wake(); });
+  /* Anywhere on a colour counts as pressing its word. */
+  field.addEventListener('click', (e) => { if (e.target.closest('a,button')) return; const r = field.getBoundingClientRect(), a = tall ? e.clientY - r.top : e.clientX - r.left, i = a > x ? 1 : 0; go(at === (i ? 0 : 2) ? 1 : i ? 0 : 2); });
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && at !== 1) { const w = words[at ? 0 : 1]; go(1); w.focus({ preventScroll: true }); } });
+  s.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a) { e.preventDefault(); say.textContent = `Opening: ${a.textContent}`; } });
+  const fit = () => { for (const e of doors) e.removeAttribute('style'); W = field.clientWidth; H = field.clientHeight; tall = W <= 640; wide = words.map((w) => w.offsetWidth * .97); high = words[0].offsetHeight; if (!raf) x = rest(); m ||= (tall ? W : H) / 2; draw(); }; new ResizeObserver(fit).observe(field); document.fonts?.ready.then(fit); fit();
+}
+</script>

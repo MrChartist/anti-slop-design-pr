@@ -1,0 +1,64 @@
+<!--
+id: move-elastic-line
+title: A headline on three strings that can be plucked
+use: a headline that may be touched: an evening of music, a festival, a museum where hands are welcome
+not: long text, or a page where the words must stand still
+motion: draw a string and it follows the finger; let go and two waves run along it, turn at the pins and die down in about two seconds. The letters stand on the string and ride it. Stroke across all three and they answer one after the other
+keys: Tab to a string, Enter or Space plucks it; Sound turns the notes on, 196, 294 and 440 hertz
+picture: thing-1, a violin made by Nicolò Amati in Cremona in 1669
+scene: three gut strings between brass pins, with the violin lying under them
+-->
+<style>
+.c-move-elastic-line{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:clamp(36rem,62cqi,54rem);border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-move-elastic-line *{box-sizing:border-box}.c-move-elastic-line [hidden]{display:none!important}
+.c-move-elastic-line h2{margin:0;font:var(--display-weight) var(--h,clamp(2.5rem,6cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-move-elastic-line p{margin:0;font-weight:500;font-size:1.0625rem;text-wrap:pretty}
+.c-move-elastic-line .k{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:50px;padding:6px 24px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;line-height:1.2;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .25s,background-color .25s}
+.c-move-elastic-line .k:active{scale:.96}
+.c-move-elastic-line{--ink:oklch(from var(--accent) .96 .02 80);--red:oklch(from var(--accent) .84 .085 82);color:var(--ink);background:radial-gradient(60% 90% at 78% 30%,oklch(from var(--accent) .4 .07 48),#0000 80%),linear-gradient(110deg,oklch(from var(--accent) .16 .03 40),oklch(from var(--accent) .24 .045 40));touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.c-move-elastic-line h2{position:absolute;inset:0;--h:clamp(3.25rem,14.4cqi,7.6rem)}.c-move-elastic-line .w{position:absolute;left:clamp(26px,5cqi,58px);white-space:nowrap;line-height:1;transform:translateY(-100%)}.c-move-elastic-line .w b{display:inline-block;font-weight:inherit;will-change:transform;transform-origin:50% 84%}
+.c-move-elastic-line .vi{position:absolute;left:64%;top:46%;height:214%;max-height:92rem;width:auto;max-width:none;object-fit:contain;translate:-50% -50%;rotate:-90deg;z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(#0000 22%,rgb(0 0 0/.5) 38%,#000 46%);mask:linear-gradient(#0000 22%,rgb(0 0 0/.5) 38%,#000 46%);filter:drop-shadow(-40px 20px 34px rgb(0 0 0/.6))}
+.c-move-elastic-line svg.wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.c-move-elastic-line .wire path{fill:none;stroke-linecap:round}.c-move-elastic-line .wire .s{stroke:var(--red)}.c-move-elastic-line .wire .g{stroke:#fff;stroke-opacity:.55;stroke-width:1}.c-move-elastic-line .wire .u{stroke:rgb(0 0 0/.42)}
+.c-move-elastic-line .str{all:unset;position:absolute;left:0;right:0;height:56px;margin-top:-28px;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}.c-move-elastic-line .str:active{cursor:grabbing}.c-move-elastic-line .str:focus-visible{outline:3px solid var(--ink);outline-offset:-6px;border-radius:16px}
+.c-move-elastic-line .low{position:absolute;left:clamp(26px,5cqi,58px);right:clamp(20px,4cqi,44px);bottom:clamp(18px,3.4cqi,34px);display:flex;justify-content:space-between;align-items:center;gap:16px;pointer-events:none}.c-move-elastic-line .low p{max-width:44ch}
+.c-move-elastic-line .k{pointer-events:auto;color:oklch(from var(--accent) .22 .035 40);background:linear-gradient(#fff,oklch(from var(--accent) .93 .02 80));box-shadow:inset 0 1px 0 #fff,0 1px 2px rgb(0 0 0/.5),0 14px 24px -8px rgb(0 0 0/.7);white-space:nowrap}.c-move-elastic-line .k::before{content:"";width:10px;height:10px;border-radius:50%;background:rgb(0 0 0/.16);box-shadow:inset 0 1px 2px rgb(0 0 0/.4);transition:background-color .2s}.c-move-elastic-line .k[aria-pressed=true]::before{background:oklch(from var(--accent) .6 .2 40)}.c-move-elastic-line .k:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@container (max-width:40rem){.c-move-elastic-line .vi{left:108%;opacity:.85}.c-move-elastic-line h2{--h:19cqi;text-shadow:0 2px 16px rgb(0 0 0/.5)}.c-move-elastic-line .low{align-items:end}}
+@media (prefers-reduced-motion:reduce){.c-move-elastic-line .k,.c-move-elastic-line .k::before{transition:none}}
+</style>
+<section class="c-move-elastic-line" aria-labelledby="move-elastic-line-h">
+  <h2 id="move-elastic-line-h" aria-label="Please touch the strings"><span class="w" aria-hidden="true">Please</span><span class="w" aria-hidden="true">touch the</span><span class="w" aria-hidden="true">strings</span></h2>
+  <img class="vi" src="pictures/thing-1.webp" alt="" draggable="false">
+  <svg class="wire" aria-hidden="true"><defs><radialGradient id="move-elastic-line-p" cx=".38" cy=".28"><stop stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs></svg>
+  <button class="str" type="button" aria-label="Pluck the A string"></button><button class="str" type="button" aria-label="Pluck the D string"></button><button class="str" type="button" aria-label="Pluck the G string"></button>
+  <div class="low"><p role="status">Room 4, the instrument makers. Hands are welcome.</p><button class="k" type="button" aria-pressed="false">Sound</button></div>
+</section>
+<script type="module">
+const NS = 'http://www.w3.org/2000/svg', N = 72, NOTE = [['A', 440, 2.4], ['D', 293.66, 3.4], ['G', 196, 4.6]];
+for (const s of document.querySelectorAll('.c-move-elastic-line')) {
+  const $ = (q) => s.querySelector(q), wire = $('.wire'), say = $('p'), key = $('.k'), calm = matchMedia('(prefers-reduced-motion:reduce)'), cl = (x, a, b) => Math.max(a, Math.min(b, x)); let W = 0, H = 0, held = null, air, last0;
+  const S = [...s.querySelectorAll('.str')].map((b, i) => { const mk = (c, w) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('class', c); p.setAttribute('stroke-width', w); wire.append(p); return p; }, word = s.querySelectorAll('.w')[i], text = word.textContent; word.innerHTML = [...text].map((c) => `<b>${c === ' ' ? '&nbsp;' : c}</b>`).join('');
+    const o = { b, i, word, u: mk('u', NOTE[i][2]), p: mk('s', NOTE[i][2]), g: mk('g', 1), y: new Float32Array(N + 1), v: new Float32Array(N + 1), amp: 0, live: false, pins: [] }; for (let k = 0; k < 2; k++) for (const f of ['oklch(from var(--accent) .74 .1 84)', 'url(#move-elastic-line-p)']) { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 8); c.style.fill = f; wire.append(c); o.pins.push(c); } return o; });
+  const at = (o, x) => { const q = cl((x - o.x0) / (o.x1 - o.x0) * N, 0, N - .001), i = q | 0; return o.y[i] + (o.y[i + 1] - o.y[i]) * (q - i); };
+  const draw = () => { for (const o of S) { let d = ''; for (let i = 0; i <= N; i += 2) d += `${i ? 'L' : 'M'}${(o.x0 + (o.x1 - o.x0) * i / N).toFixed(1)} ${(o.at + o.y[i]).toFixed(2)}`; if (d === o.was) continue; o.was = d; o.p.setAttribute('d', d); o.g.setAttribute('d', d); o.u.setAttribute('d', d);
+      for (const l of o.l) { const y = at(o, l.x), m = (at(o, l.x + l.w * .4) - at(o, l.x - l.w * .4)) / (l.w * .8); l.e.style.transform = `translateY(${y.toFixed(2)}px) rotate(${(Math.atan(m) * 57.3).toFixed(2)}deg)`; } } };
+  // The wave equation on seventy-two points; high ripples die first, as they do on gut.
+  const step = (dt) => { let on = !!held; for (const o of S) { if (!o.live) continue; const C = 2600, y = o.y, v = o.v; let sum = 0;
+      if (held?.o === o) { const k = held.k, t = held.y; for (let i = 0; i <= N; i++) { const line = i <= k ? t * i / k : t * (N - i) / (N - k); y[i] += (line - y[i]) * (1 - Math.exp(-60 * dt)); v[i] = 0; } on = true; continue; }
+      for (let r = 0; r < 2; r++) { const h = dt / 2; for (let i = 1; i < N; i++) v[i] += (C * (y[i - 1] + y[i + 1] - 2 * y[i]) * (1 + o.i * -.12) + 14 * (v[i - 1] + v[i + 1] - 2 * v[i]) - 2.1 * v[i]) * h; for (let i = 1; i < N; i++) { y[i] += v[i] * h; } } for (let i = 1; i < N; i++) sum = Math.max(sum, Math.abs(y[i]) + Math.abs(v[i]) * .02);
+      if (sum < .12) { y.fill(0); v.fill(0); o.live = false; } else on = true; } return on; };
+  let raf = 0, last = 0; const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }, tick = (now) => { let dt = Math.min(.2, (now - last) / 1000), on = true; last = now; for (; dt > 0 && on; dt -= .004) on = step(Math.min(dt, .004)); draw(); raf = on ? requestAnimationFrame(tick) : 0; };
+  const ring = (o, f) => { const [n, hz] = NOTE[o.i]; say.textContent = `${n}, ${Math.round(hz)} hertz. ${['The thin one.', 'The middle one.', 'The thick one.'][o.i]}`; if (!air || key.ariaPressed !== 'true') return; const t = air.currentTime, out = air.createGain(); out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(.16 * cl(f, .25, 1), t + .006); out.gain.exponentialRampToValueAtTime(.0004, t + 2.2); out.connect(air.destination); [1, 2, 3, 4].forEach((m, j) => { const w = air.createOscillator(), g = air.createGain(); w.type = j ? 'sine' : 'triangle'; w.frequency.value = hz * m; g.gain.setValueAtTime([.8, .34, .2, .1][j], t); g.gain.exponentialRampToValueAtTime(.001, t + 2.2 / m); w.connect(g); g.connect(out); w.start(t); w.stop(t + 2.3); }); };
+  const pluck = (o, k, a) => { ring(o, Math.abs(a) / 40); if (calm.matches) { o.p.animate([{ opacity: .2 }, { opacity: 1 }], 400); return; } for (let i = 1; i < N; i++) o.y[i] += a * Math.pow(i <= k ? i / k : (N - i) / (N - k), 1.4); o.live = true; run(); };
+  key.onclick = () => { const on = key.getAttribute('aria-pressed') !== 'true'; key.setAttribute('aria-pressed', on); if (on) { air ??= new (window.AudioContext || window.webkitAudioContext)(); air.resume(); } };
+  const spot = (o, e) => { const r = s.getBoundingClientRect(); return { k: cl(Math.round((e.clientX - r.left - o.x0) / (o.x1 - o.x0) * N), 4, N - 4), y: cl(e.clientY - r.top - o.at, -H * .13, H * .13) }; };
+  S.forEach((o) => {
+    o.b.addEventListener('click', (e) => { if (!e.detail) pluck(o, N * .3 | 0, 30); });
+    o.b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); o.b.focus({ preventScroll: true, focusVisible: false }); o.b.setPointerCapture(e.pointerId); held = { o, ...spot(o, e), far: 0 }; o.live = true; if (!calm.matches) run(); });
+    o.b.addEventListener('pointermove', (e) => { if (held?.o !== o) return; Object.assign(held, spot(o, e)); held.far = Math.max(held.far, Math.abs(held.y)); });
+    const drop = () => { if (held?.o !== o) return; const { k, y, far } = held; held = null; if (calm.matches || far < 5) return pluck(o, k, 26); ring(o, Math.abs(y) / 40); run(); }; o.b.addEventListener('pointerup', drop); o.b.addEventListener('pointercancel', drop); });
+  // A hand that strokes across the strings sets off each one it passes, as hard as it goes.
+  s.addEventListener('pointermove', (e) => { const y = e.clientY - s.getBoundingClientRect().top; if (last0 != null && !held && !calm.matches && e.pointerType === 'mouse') for (const o of S) if ((last0 - o.at) * (y - o.at) < 0) pluck(o, spot(o, e).k, cl((y - last0) * .9, -34, 34)); last0 = y; }); s.addEventListener('pointerleave', () => { last0 = null; });
+  const size = () => { W = s.clientWidth; H = s.clientHeight; const f = parseFloat(getComputedStyle(s.querySelector('h2')).fontSize), gap = Math.max(f * 1.04, H * .235), top = Math.max(f * .96, H * .2), m = document.createElement('canvas').getContext('2d'); m.font = `${getComputedStyle(s.querySelector('h2')).fontWeight} 100px ${getComputedStyle(s.querySelector('h2')).fontFamily}`; const b = m.measureText('x'), foot = .5 + (b.fontBoundingBoxDescent - b.fontBoundingBoxAscent) / 200; S.forEach((o) => { o.x0 = 22; o.x1 = W - 22; o.at = top + gap * o.i; o.b.style.top = `${o.at}px`; o.word.style.top = `${o.at + f * foot - 1}px`; o.pins.forEach((c, j) => { c.setAttribute('cx', j < 2 ? o.x0 : o.x1); c.setAttribute('cy', o.at); }); const L = o.word.offsetLeft; o.l = [...o.word.children].map((e) => ({ e, w: e.offsetWidth, x: L + e.offsetLeft + e.offsetWidth / 2 })); o.u.setAttribute('transform', 'translate(0 7)'); o.was = ''; }); draw(); };
+  new ResizeObserver(size).observe(s); document.fonts?.ready.then(size);
+}
+</script>

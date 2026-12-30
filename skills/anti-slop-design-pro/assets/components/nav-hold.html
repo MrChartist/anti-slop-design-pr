@@ -1,0 +1,75 @@
+<!--
+id: nav-hold
+title: Hold a tab for its short cuts
+use: a phone app used every day, where each place has two or three things people do there again and again
+not: the only way to do something; each short cut must also be on its page
+motion: the held tab gives under the finger, then a tray springs up above it; the light in the tray follows the finger and letting go does it
+keys: Tab reaches each place, Enter opens it, arrow up raises its tray, up and down choose, Enter does it, Escape puts it away
+picture: one a place, wide; and one behind the phone
+-->
+<style>
+.c-nav-hold{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .5 .09 235)}
+.c-nav-hold .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,25rem);height:44rem;margin:clamp(34px,5cqi,56px) 0;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.16),0 50px 80px -34px rgb(0 0 0/.6)}
+.c-nav-hold svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@container (max-width:34rem){.c-nav-hold .phone{width:100%;margin:0;border-radius:0;box-shadow:none}.c-nav-hold .air{display:none}}
+.c-nav-hold .air{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-nav-hold .page{position:absolute;inset:0;transition:filter .3s,scale .45s var(--spring)}.c-nav-hold .up .page{filter:blur(7px);scale:.97}
+.c-nav-hold .say{position:absolute;inset:auto 26px 572px}
+.c-nav-hold h2{margin:0 0 10px;font:var(--display-weight) 3.3rem/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-hold .say p{margin:0;max-width:28ch;font-size:1.0625rem;font-weight:550;color:var(--muted)}
+.c-nav-hold .pics{position:absolute;inset:auto 14px 142px;height:408px;overflow:hidden;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-nav-hold .pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.05;transition:opacity .4s var(--ease-out),scale .7s var(--ease-out)}.c-nav-hold .pics img:first-child{object-position:88% 50%}.c-nav-hold .pics .on{opacity:1;scale:1}
+.c-nav-hold .how{position:absolute;inset:auto 0 105px;margin:0;font-size:.9375rem;font-weight:550;text-align:center;color:var(--muted)}
+.c-nav-hold nav{position:absolute;inset:auto 14px 16px;height:74px;border-radius:min(var(--radius-control),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.c-nav-hold nav i{position:absolute;inset:6px auto 6px 6px;width:calc((100% - 12px)/4);translate:calc(var(--at,0)*100%) 0;border-radius:inherit;background:var(--soft);box-shadow:var(--soft-edge);transition:translate .42s var(--spring)}
+.c-nav-hold ul{position:absolute;inset:6px;display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;list-style:none}
+.c-nav-hold nav a{display:grid;place-content:center;justify-items:center;gap:2px;height:62px;color:inherit;font-size:.875rem;font-weight:600;text-decoration:none;border-radius:min(var(--radius-control),99px);transition:scale .32s var(--ease-out);-webkit-tap-highlight-color:transparent}
+.c-nav-hold nav a svg{width:26px;height:26px}
+.c-nav-hold .held{scale:.84}.c-nav-hold .up .over{scale:1.12;transition:scale .4s var(--spring)}
+.c-nav-hold .tray{position:absolute;bottom:88px;left:0;width:214px;padding:8px;box-sizing:border-box;border-radius:var(--r-m);corner-shape:var(--corner);color:var(--shine-ink);background:var(--shine);box-shadow:var(--shine-edge),0 30px 60px -20px rgb(0 0 0/.6);translate:var(--x) 34px;scale:.3;opacity:0;visibility:hidden;transform-origin:var(--o) 110%;transition:scale .22s var(--ease-out),translate .22s var(--ease-out),opacity .16s,visibility 0s .22s}
+.c-nav-hold .up .tray{translate:var(--x) 0;scale:1;opacity:1;visibility:visible;transition:scale .42s var(--spring),translate .42s var(--spring),opacity .12s,visibility 0s}
+.c-nav-hold .tray b{position:absolute;inset:8px 8px auto;height:54px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--hot);box-shadow:var(--hot-edge);translate:0 calc(var(--lit,0)*54px);opacity:0;transition:translate .28s var(--spring),opacity .15s}.c-nav-hold .tray.some b{opacity:1}
+.c-nav-hold .tray button{position:relative;display:block;width:100%;height:54px;padding:0 16px;border:0;background:none;color:inherit;font:600 1.0625rem var(--font-body);text-align:left;cursor:pointer;border-radius:var(--r-s);transition:color .15s}.c-nav-hold .tray.some .lit{color:var(--hot-ink)}
+.c-nav-hold nav a:focus-visible{outline:3px solid var(--accent);outline-offset:-2px}.c-nav-hold .tray button:focus-visible{outline:3px solid currentColor;outline-offset:-5px}
+@media (forced-colors:active){.c-nav-hold nav,.c-nav-hold .tray{border:1px solid}.c-nav-hold nav i,.c-nav-hold .tray b{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-nav-hold :is(.page,.pics img,nav i,nav a,.tray,.tray *),.c-nav-hold .up :is(.tray,.over){transition:none}.c-nav-hold .up .page{scale:1}}
+</style>
+<div class="c-nav-hold"><img class="air" src="pictures/place-27.webp" alt=""><div class="phone">
+  <div class="page"><div class="say" role="status"><h2></h2><p></p></div>
+    <div class="pics"><img src="pictures/made-8.webp" alt="Black city bicycle against a white wall"><img src="pictures/place-17.webp" alt="Road winding down a glen"><img src="pictures/made-7.webp" alt="Worn leather satchel on a stone"><img src="pictures/made-4.webp" alt="White canvas shoes on a table"></div><p class="how">Hold a place for its short cuts</p></div>
+  <nav aria-label="Ride"><i></i><ul>
+    <li><a href="#/bike"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16" r="3.500"/><circle cx="18" cy="16" r="3.500"/><path d="m6 16 3.5-7h6L18 16M9.5 9l3 7H6M12.5 16l3-7-.7-2.5h2.2M8 6.5h3"/></svg>Bike</a></li>
+    <li><a href="#/ways"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/></svg>Ways</a></li>
+    <li><a href="#/bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5h16v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM4 10.5 5.5 7h13l1.5 3.5M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M12 10.5V14"/></svg>Bag</a></li>
+    <li><a href="#/me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.500"/><path d="M5 19.5c.8-3.8 3.5-5.5 7-5.5s6.2 1.7 7 5.5"/></svg>Me</a></li></ul>
+    <div class="tray" role="menu"></div></nav></div></div>
+<script type="module" async>
+// each place: what it says, and its three short cuts with what they lead to
+const PLACES = [[['In the hall', 'Locked. Tyres pumped on Sunday.'], ['Unlock it', 'It is open', 'Locks itself again in five minutes.'], ['Lights on', 'Lights are on', 'Front and back, until you stop.'], ['Ring the bell', 'Ringing', 'Listen by the stairs.']],
+  [['Down the glen', 'Nineteen kilometres, most of it down.'], ['Flattest', 'By the canal', 'Eleven kilometres and one small bridge.'], ['Shortest home', 'Past the mill', 'Four kilometres, twelve minutes.'], ['Again, like Friday', 'Friday’s way', 'Fourteen kilometres, round the lake.']],
+  [['Packed for a day', 'Pump, tube, one jumper.'], ['For rain', 'Packed for rain', 'Pump, tube, jacket, dry socks.'], ['For two days', 'Packed for two', 'Pump, tube, tent, the small stove.'], ['Empty it', 'Nothing in it', 'Even the crumbs.']],
+  [['Out since April', '612 kilometres this year.'], ['This week', '38 kilometres', 'Three rides, one of them wet.'], ['Shoes', 'White, size 41', 'Leave them by the door tonight.'], ['Rest today', 'Resting', 'Nobody asks until tomorrow.']]];
+for (const s of document.querySelectorAll('.c-nav-hold')) {
+  const $ = (q) => s.querySelector(q), phone = $('.phone'), nav = $('nav'), tray = $('.tray'), links = [...s.querySelectorAll('nav a')], pics = s.querySelectorAll('.pics img'); let from = null, wait = 0, up = -1, lit = -1, done = false;
+  const go = (i, [h, p] = PLACES[i][0]) => { nav.style.setProperty('--at', i); links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))); pics.forEach((x, k) => x.classList.toggle('on', k === i)); $('h2').textContent = h; $('.say p').textContent = p; };
+  const light = (n) => { if (n === lit) return; lit = n; if (n >= 0) { tray.style.setProperty('--lit', n); navigator.vibrate?.(4); } tray.classList.toggle('some', n >= 0); [...tray.querySelectorAll('button')].forEach((b, k) => b.classList.toggle('lit', k === n)); };
+  const close = (back) => { if (up < 0) return; phone.classList.remove('up'); if (back) links[up].focus({ preventScroll: true }); up = -1; light(-1); };
+  const raise = (i, key) => {
+    close(); up = i; const a = links[i], mid = a.parentNode.offsetLeft + 6 + a.offsetWidth / 2, x = Math.max(0, Math.min(nav.clientWidth - 214, mid - 107)); tray.innerHTML = `<b></b>${PLACES[i].slice(1).map(([w]) => `<button type="button" role="menuitem" tabindex="-1">${w}</button>`).join('')}`; tray.setAttribute('aria-label', `${a.textContent}, short cuts`);
+    tray.style.setProperty('--x', `${x}px`); tray.style.setProperty('--o', `${mid - x}px`); lit = -1; tray.classList.remove('some'); links.forEach((l, k) => { l.classList.remove('held'); l.classList.toggle('over', k === i); }); tray.offsetWidth; phone.classList.add('up'); navigator.vibrate?.(9); if (key) { light(2); tray.children[3].focus({ preventScroll: true }); }
+  };
+  const pick = (n, back) => { const i = up; close(back); go(i, PLACES[i][n + 1].slice(1)); };
+  const under = (e) => { const r = tray.getBoundingClientRect(), n = Math.floor((e.clientY - r.top - 8) / 54); return n >= 0 && n < 3 && e.clientX > r.left - 30 && e.clientX < r.right + 30 ? n : -1; };
+  nav.addEventListener('pointerdown', (e) => { const a = e.target.closest('a'); if (e.button || !a) return; done = false; if (up >= 0) { close(); done = true; return; } from = { x: e.clientX, y: e.clientY }; a.classList.add('held'); clearTimeout(wait); wait = setTimeout(() => { nav.setPointerCapture(e.pointerId); done = true; raise(links.indexOf(a)); }, 320); });
+  nav.addEventListener('pointermove', (e) => { if (!from) return; if (up < 0) { if (Math.hypot(e.clientX - from.x, e.clientY - from.y) > 12) end(); } else light(under(e)); });
+  const end = () => { clearTimeout(wait); from = null; links.forEach((a) => a.classList.remove('held')); };
+  nav.addEventListener('pointerup', (e) => { const was = from; end(); if (was && up >= 0 && lit >= 0) pick(lit); }); nav.addEventListener('pointercancel', () => { end(); close(); });
+  nav.addEventListener('contextmenu', (e) => e.preventDefault()); nav.addEventListener('dragstart', (e) => e.preventDefault());
+  nav.addEventListener('click', (e) => { const a = e.target.closest('a'), b = e.target.closest('.tray button'); if (a) { e.preventDefault(); if (!done || !e.detail) go(links.indexOf(a)); done = false; } else if (b && up >= 0) pick([...tray.querySelectorAll('button')].indexOf(b), true); });
+  nav.addEventListener('pointerover', (e) => { const b = e.target.closest('.tray button'); if (b && up >= 0 && !from) light([...tray.querySelectorAll('button')].indexOf(b)); });
+  phone.addEventListener('pointerdown', (e) => { if (!nav.contains(e.target)) close(); });
+  nav.addEventListener('keydown', (e) => { const i = links.indexOf(document.activeElement); if (e.key === 'ArrowUp' && i >= 0) { e.preventDefault(); return raise(i, true); } if (i >= 0 && { ArrowLeft: 1, ArrowRight: 1 }[e.key]) { e.preventDefault(); return links[(i + (e.key === 'ArrowLeft' ? 3 : 1)) % 4].focus(); }
+    if (up < 0) return; if (e.key === 'Escape') { e.preventDefault(); close(true); } else if (e.key === 'Tab') close(true); else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); light((lit + (e.key === 'ArrowUp' ? 2 : 1)) % 3); tray.children[lit + 1].focus({ preventScroll: true }); } });
+  go(0);
+}
+</script>

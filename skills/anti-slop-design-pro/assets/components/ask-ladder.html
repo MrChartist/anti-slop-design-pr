@@ -1,0 +1,69 @@
+<!--
+id: ask-ladder
+title: Pull yourself up to the offer you want
+use: two to four offers that really differ by how far they go: flights, tours, storeys, depth of a course
+not: prices for the same thing with more ticks in the list
+motion: the glass handle goes with your hand and drifts to the nearest height; the roofs sink away, then the fog, then only sky is left
+keys: the handle is a slider: arrows go up and down one height, Home and End to the ground and the top
+picture: place-21, place-4 and sky-1, one above the other
+-->
+<style>
+.c-ask-ladder{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-ask-ladder *{box-sizing:border-box}.c-ask-ladder [hidden]{display:none!important}
+.c-ask-ladder h2{margin:0;font:var(--display-weight) var(--h,clamp(2rem,5.6cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ask-ladder p{margin:0;font-weight:500;text-wrap:balance}
+.c-ask-ladder .go{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--on);background:linear-gradient(rgb(255 255 255/.2),#0000 48%,rgb(0 0 0/.1)),var(--go);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),inset 0 -1.5px 2px rgb(0 0 0/.18),0 1px 2px rgb(0 0 0/.3),0 14px 22px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring)}
+.c-ask-ladder .go:active{scale:.965;box-shadow:var(--dim-down)}
+.c-ask-ladder .alt{all:unset;box-sizing:border-box;display:inline-grid;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-ask-ladder :is(.go,.alt):focus-visible{outline:3px solid var(--ring,currentColor);outline-offset:3px;border-radius:min(var(--radius-control),99px)}
+.c-ask-ladder .in{--p:0;position:relative;height:clamp(34rem,66.8cqi,60rem);color:#fff;background:oklch(from var(--accent) .4 .05 230);touch-action:pan-y}
+.c-ask-ladder .v{position:absolute;left:-2%;top:-14%;width:104%;height:128%;object-fit:cover;pointer-events:none}
+.c-ask-ladder .in::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0000 76%,rgb(0 14 30/.34)),linear-gradient(90deg,rgb(0 14 30/.62),rgb(0 14 30/.36) 34%,#0000 58%);pointer-events:none}
+.c-ask-ladder .say{position:absolute;z-index:2;left:clamp(20px,4.6cqi,52px);top:clamp(24px,4.2cqi,46px);bottom:clamp(20px,3.8cqi,42px);width:min(26rem,50cqi);display:flex;flex-direction:column;align-items:start;gap:10px}
+.c-ask-ladder h2{--h:1.25rem;line-height:1.3;letter-spacing:-.01em}
+.c-ask-ladder .m{display:block;font:var(--display-weight) clamp(4.2rem,12.6cqi,8.6rem)/.92 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}.c-ask-ladder .m small{font-size:.42em;letter-spacing:-.02em;margin-left:.18em}
+.c-ask-ladder .say p{font-size:1.125rem;max-width:20em;min-height:4.4em}.c-ask-ladder .say p b{display:block;font-weight:600}
+.c-ask-ladder .go{--go:#fff;--on:oklch(from var(--accent) .27 .05 240);margin-top:auto}
+/* One capsule of glass from the ground to the top, and a handle that floats in it. */
+.c-ask-ladder .way{--t:clamp(4.4rem,7cqi,6rem);position:absolute;z-index:2;right:clamp(16px,4.6cqi,56px);top:clamp(24px,4.6cqi,56px);bottom:clamp(20px,4.6cqi,56px);width:var(--t);border-radius:99px;background:var(--glass);box-shadow:var(--glass-edge),0 24px 50px -20px rgb(0 10 30/.6);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-ask-ladder .bal{all:unset;position:absolute;left:6px;right:6px;aspect-ratio:1;bottom:calc(6px + var(--p)*(100% - var(--t)));border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;display:grid;place-items:center;color:oklch(from var(--accent) .27 .05 240);background:linear-gradient(#fff,oklch(from var(--accent) .93 .01 240));box-shadow:inset 0 1px 1px #fff,inset 0 -3px 6px rgb(0 20 50/.12),0 2px 4px rgb(0 10 30/.3),0 16px 26px -8px rgb(0 10 30/.6);transition:scale .35s var(--spring)}.c-ask-ladder .bal:active{cursor:grabbing;scale:.95}
+.c-ask-ladder .bal svg{width:42%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.c-ask-ladder .bal:focus-visible{outline:3px solid #fff;outline-offset:4px}
+/* Heights beside it: each one is a way there as well. */
+.c-ask-ladder .rail{position:absolute;right:calc(100% + 6px);top:calc(var(--t)/2 - 24px);bottom:calc(var(--t)/2 - 24px);width:7rem;display:flex;flex-direction:column;justify-content:space-between;list-style:none;margin:0;padding:0}
+.c-ask-ladder .rail li{display:flex;justify-content:flex-end}.c-ask-ladder .rail button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-end;min-height:48px;padding:0 14px;border-radius:99px;background:rgb(0 14 30/.52);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);margin-right:6px;font-weight:600;font-size:1.125rem;font-variant-numeric:tabular-nums;text-shadow:0 1px 10px rgb(0 10 30/.75);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:opacity .2s}
+.c-ask-ladder .rail [aria-current]{opacity:0}.c-ask-ladder .rail button:focus-visible{outline:3px solid #fff;outline-offset:2px;opacity:1}
+@container (max-width:44rem){.c-ask-ladder .in{height:40rem}.c-ask-ladder .in::before{background:linear-gradient(rgb(0 14 30/.6),rgb(0 14 30/.44) 40%,rgb(0 14 30/.2) 52%,rgb(0 10 20/.55) 84%)}.c-ask-ladder .say{width:auto;right:20px}.c-ask-ladder .m{font-size:clamp(4.2rem,22cqi,5.6rem)}.c-ask-ladder .say p{position:absolute;bottom:4.6rem;min-height:0;font-size:1.0625rem}.c-ask-ladder .go{width:100%}.c-ask-ladder .way{top:4.4rem;bottom:11.6rem;right:16px}}
+@media (forced-colors:active){.c-ask-ladder .rail [aria-current]{outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-ask-ladder *,.c-ask-ladder ::before,.c-ask-ladder ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-ask-ladder" aria-labelledby="ask-ladder-h"><div class="in">
+  <img class="v" src="pictures/place-21.webp" alt=""><img class="v" src="pictures/place-4.webp" alt=""><img class="v" src="pictures/sky-1.webp" alt="">
+  <div class="say"><h2 id="ask-ladder-h">How high shall we go?</h2><output class="m" aria-hidden="true"><span></span><small>m</small></output><p role="status"></p><button class="go" type="button"></button></div>
+  <div class="way"><button class="bal" type="button" role="slider" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="2" aria-label="Height"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.500 12 4.500l5 5M7 14.500l5 5 5-5"/></svg></button><ol class="rail"></ol></div>
+</div></section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-ask-ladder')) {
+  // metres, price, minutes, name, what it is like
+  const UP = [[30, 25, 10, 'On the rope, over the roofs', 'Ten minutes up and down. Children stand on the box.'], [300, 180, 60, 'Down the valley, with the wind', 'An hour. We come down where the wind likes, and the van is there.'], [1500, 290, 90, 'Above the cloud, before breakfast', 'Ninety minutes, off the ground half an hour before the sun. Bring a hat.']];
+  const $ = (q) => s.querySelector(q), box = $('.in'), b = $('.bal'), views = [...s.querySelectorAll('.v')], num = $('.m span'), say = $('[role=status]'), go = $('.go'), rail = $('.rail'), top = UP.length - 1, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, lang = document.documentElement.lang || undefined, money = (v) => v.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }), nf = new Intl.NumberFormat(lang);
+  rail.innerHTML = UP.map((u, i) => `<li><button type="button" data-i="${i}" aria-label="Go to ${nf.format(u[0])} metres">${nf.format(u[0])} m</button></li>`).reverse().join('');
+  let p = 0, want = 0, v = 0, on = false, last = 0, held = false, near = -1;
+  const draw = () => {
+    box.style.setProperty('--p', (p / top).toFixed(4));
+    views.forEach((e, i) => { const d = p - i; e.style.transform = `translateY(${Math.max(-10.5, Math.min(10.5, d * 15)).toFixed(2)}%)`; e.style.opacity = i ? Math.max(0, Math.min(1, (d + .82) / .62)) : 1; });
+    const q = Math.max(0, Math.min(top, p)), k = Math.min(top - 1, Math.floor(q)), a = UP[k][0], z = UP[k + 1][0], m = a * (z / a) ** (q - k), r = m < 100 ? 1 : 10; num.textContent = nf.format(Math.round(m / r) * r);
+    const n = Math.round(q); if (n !== near) { near = n; const u = UP[n]; say.innerHTML = `<b>${u[3]}</b>${u[4]}`; go.textContent = `Fly at ${nf.format(u[0])} m, ${money(u[1])} each`; b.setAttribute('aria-valuenow', n); b.setAttribute('aria-valuetext', `${nf.format(u[0])} metres, ${u[3]}, ${money(u[1])}`); for (const e of rail.querySelectorAll('button')) e.toggleAttribute('aria-current', +e.dataset.i === n); }
+  };
+  // Light and slow, like something that floats: a soft spring with much air in it.
+  const run = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; for (; dt > 0; dt -= .004) { const h = Math.min(.004, dt); v += ((want - p) * (held ? 260 : 30) - v * (held ? 30 : 9)) * h; p += v * h; } draw(); if (held || Math.abs(v) + Math.abs(want - p) > .003) requestAnimationFrame(run); else { p = want; v = 0; on = false; draw(); } };
+  const to = (n) => { want = Math.max(0, Math.min(top, n)); if (calm) { p = want; v = 0; return draw(); } if (!on) { on = true; last = performance.now(); requestAnimationFrame(run); } };
+  let y0 = 0, w0 = 0; b.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); b.focus({ preventScroll: true }); b.setPointerCapture(e.pointerId); held = true; y0 = e.clientY; w0 = p; };
+  b.onpointermove = (e) => { if (held) to(w0 + (y0 - e.clientY) / (b.parentElement.offsetHeight - b.offsetHeight - 12) * top); };
+  b.onpointerup = b.onpointercancel = () => { if (!held) return; held = false; to(Math.round(Math.max(0, Math.min(top, p + v * .16)))); };
+  b.onkeydown = (e) => { const n = { ArrowUp: near + 1, ArrowRight: near + 1, ArrowDown: near - 1, ArrowLeft: near - 1, Home: 0, End: top }[e.key]; if (n !== undefined) { e.preventDefault(); to(n); } };
+  rail.onclick = (e) => { const n = e.target.closest('button')?.dataset.i; if (n) to(+n); };
+  go.onclick = () => { const u = UP[near]; say.innerHTML = `<b>${nf.format(u[0])} metres, ${money(u[1])} each</b>We ring you the evening before, when we know the wind.`; };
+  draw();
+}
+</script>

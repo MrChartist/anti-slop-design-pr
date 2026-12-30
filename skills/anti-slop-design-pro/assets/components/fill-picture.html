@@ -1,0 +1,75 @@
+<!--
+id: fill-picture
+title: A drawn stand-in until the photograph comes
+use: places, rooms, walks and collections that have a name but no picture yet
+not: people, who get initials; or where the picture is the thing being bought, which should say it has none
+motion: the drawing changes as the name is typed, at once; nothing else moves
+keys: type a name; every shape is drawn from it, the same every time
+-->
+<style>
+.c-fill-picture{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-fill-picture .page{padding:clamp(10px,3cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-fill-picture header{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:end;margin:8px 8px clamp(18px,3cqi,28px)}
+.c-fill-picture h2{margin:0;max-width:13ch;font:var(--display-weight) clamp(2rem,5.6cqi,3.5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-fill-picture label{flex:1 1 15rem;max-width:22rem;font-weight:600;font-size:.9375rem}
+.c-fill-picture input{display:block;box-sizing:border-box;width:100%;min-height:52px;margin-top:6px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:600 1.0625rem var(--font-body)}
+.c-fill-picture input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-fill-picture .set{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.c-fill-picture .art{position:relative;display:block;overflow:clip;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well)}
+.c-fill-picture .art svg{position:absolute;inset:0;width:100%;height:100%}
+.c-fill-picture .wide{grid-column:1/-1;aspect-ratio:2/1}.c-fill-picture .square{aspect-ratio:1}.c-fill-picture .tall{aspect-ratio:1}
+@container (min-width:44rem){.c-fill-picture .set{grid-template-columns:repeat(4,minmax(0,1fr))}.c-fill-picture .wide{grid-column:span 3;grid-row:span 2;aspect-ratio:auto}}
+.c-fill-picture .wide b{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px);box-sizing:border-box;padding:12px 24px;border-radius:99px;overflow-wrap:anywhere;font:var(--display-weight) clamp(1.1rem,3.4cqi,1.75rem)/1.2 var(--font-display);letter-spacing:var(--display-tracking);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-fill-picture ul{display:grid;gap:4px 16px;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));margin:20px 0 0;padding:0;list-style:none}
+.c-fill-picture li button{display:flex;align-items:center;gap:14px;width:100%;padding:8px;border:0;border-radius:var(--r-m);corner-shape:var(--corner);background:none;color:inherit;font:600 1rem var(--font-body);text-align:left;cursor:pointer;transition:scale .35s var(--spring)}
+.c-fill-picture li .art{flex:none;width:60px;height:60px;border-radius:var(--r-s)}.c-fill-picture li small{display:block;font-weight:500;color:var(--muted);font-size:.8125rem}
+.c-fill-picture li button:active{scale:.97}.c-fill-picture li button:focus-visible{outline:3px solid var(--ink)}
+@media (hover:hover){.c-fill-picture li button:hover{background:var(--soft);box-shadow:var(--soft-edge)}}
+@media (forced-colors:active){.c-fill-picture .art{border:1px solid CanvasText}}
+@media (prefers-reduced-motion:reduce){.c-fill-picture button{transition:none}}
+.c-fill-picture .page{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:0;min-height:52rem;padding:clamp(10px,2cqi,32px);background:#000;box-shadow:none}
+.c-fill-picture .set{position:absolute;inset:0;z-index:-1;display:block}.c-fill-picture .set .wide{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+.c-fill-picture .side{display:flex;flex-direction:column;justify-content:space-between;gap:22px;align-self:end;margin-top:20rem;padding:clamp(18px,2.6cqi,40px);border-radius:min(var(--r-l),48px);corner-shape:var(--corner);background:linear-gradient(color-mix(in oklab,var(--surface) 44%,#0000) 0 0),var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+.c-fill-picture header{display:grid;gap:clamp(18px,2.4cqi,34px);margin:0}.c-fill-picture h2{max-width:none;font-size:clamp(2rem,4.1cqi,4rem);letter-spacing:-.045em}
+.c-fill-picture label{max-width:none;font-size:1rem}.c-fill-picture input{min-height:58px;font-size:1.25rem}
+.c-fill-picture ul{margin:0;gap:2px;grid-template-columns:minmax(0,1fr)}.c-fill-picture li button{font-size:1.0625rem;gap:16px}.c-fill-picture li small{font-size:1rem;color:color-mix(in oklab,var(--muted),var(--ink) 40%)}.c-fill-picture li .art{width:64px;height:64px;box-shadow:0 8px 14px -8px rgb(0 0 0/.6)}.c-fill-picture li button[aria-pressed=true]{background:var(--soft);box-shadow:var(--soft-edge)}
+.c-fill-picture .name{position:absolute;left:clamp(20px,4cqi,60px);top:clamp(20px,4cqi,60px);max-width:calc(100% - 40px);padding:.34em .8em .4em;border-radius:99px;overflow-wrap:anywhere;font:var(--display-weight) clamp(1.6rem,3.4cqi,3.4rem)/1.1 var(--font-display);letter-spacing:-.04em;color:var(--glass-ink);background:linear-gradient(rgb(10 8 14/.3) 0 0),var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+@container (min-width:46rem){.c-fill-picture .page{min-height:clamp(41rem,66.7cqi,74rem)}.c-fill-picture .side{align-self:stretch;justify-self:end;margin:0;width:min(27rem,40cqi)}.c-fill-picture .name{max-width:calc(56% - 40px)}}
+@container (min-width:46rem){.c-fill-picture .set .art svg{left:-34%;width:134%}}
+@container (max-width:46rem){.c-fill-picture .page{min-height:0;background:var(--plate);box-shadow:var(--plate-edge)}.c-fill-picture .set{inset:0 0 auto;height:20rem}.c-fill-picture .side{margin-top:15.5rem}}
+</style>
+<section class="c-fill-picture" aria-label="Places without a photograph"><div class="page">
+  <div class="set"><span class="art wide" role="img"></span></div>
+  <div class="side"><header><h2>No photograph yet? It still has a face.</h2><label>Name of the place<input value="Sedge Cottage" maxlength="40" autocomplete="off"></label></header>
+  <ul></ul></div>
+  <b class="name" aria-hidden="true"></b>
+</div></section>
+<script type="module" async>
+// The same name always gives the same drawing: the name is turned into a number, and the number into hills, water and a sun.
+const seed = (s) => { let h = 2166136261; for (const c of s.trim().toLowerCase()) h = Math.imul(h ^ c.codePointAt(0), 16777619); return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; };
+let n = 0;
+const draw = (el, name) => {
+  const R = seed(name || 'unnamed'), turn = Math.floor(R() * 360), night = R() < .28, id = `c-fill-${n++}`, col = (l, c, d = 0) => `oklch(from var(--accent) ${l} ${c} calc(h + ${turn + d}))`, stop = (at, c, o = 1) => `<stop offset="${at}" style="stop-color:${c};stop-opacity:${o}"/>`;
+  const sky = [night ? [.2, .06, 0] : [.66, .09, 0], night ? [.36, .07, 40] : [.84, .07, 34], night ? [.56, .08, 70] : [.95, .06, 66]].map((c) => col(...c));
+  const sunX = 74 + R() * 52, sunY = 16 + R() * 20, sunR = night ? 4 + R() * 3 : 5 + R() * 5, water = R() < .6, sun = night ? col(.95, .02) : 'oklch(from var(--accent) .98 .05 88)';
+  // A hillside is five waves on top of each other; the far ones are sharp and pale, the near ones round and dark.
+  const land = (base, rise, wide, sharp) => { const o = Array.from({ length: 5 }, () => R() * 6.283); return (x) => { let y = 0, a = 1, t = 0; o.forEach((p, i) => { const v = Math.sin(x / 200 * wide * 6.283 * 1.93 ** i + p); y += (sharp ? 1 - Math.abs(v) : (v + 1) / 2) * a; t += a; a *= sharp ? .47 : .3; }); return base - rise * y / t; }; };
+  let defs = '', back = '', front = ''; const hill = (f, i, top, low, end = 102) => { let d = `M0 ${end}`; for (let x = 0; x <= 200; x += 1.25) d += `L${x} ${f(x).toFixed(2)}`; defs += `<linearGradient id="${id}-${i}" x1="0" y1="0" x2="0" y2="1">${stop(0, top)}${stop(1, low)}</linearGradient>`; return `<path fill="url(#${id}-${i})" d="${d}L200 ${end}Z"/>`; };
+  const L = night ? [.44, .37, .3, .23, .13] : [.74, .64, .53, .42, .27], fog = (l, d) => col(Math.min(.95, l + (night ? .16 : .24)), .05, d), shore = water ? 77 : 102;
+  back += hill(land(66, 44, 1.1, true), 0, col(L[0], .06, 38), fog(L[0], 60), shore) + hill(land(71, 32, 1.7, true), 1, col(L[1], .07, 24), fog(L[1], 50), shore) + hill(land(76, 24, 1.5, false), 2, col(L[2], .075, 8), fog(L[2], 36), shore); if (!water) back += hill(land(86, 16, 1.3, false), 3, col(L[3], .08, -8), fog(L[3] - .1, 10));
+  const near = land(water ? 99 : 98, water ? 11 : 15, .8, false), dark = col(L[4], .055, -24); let trees = ''; const wood = R() * 6.283, many = 60 + Math.floor(R() * 50);
+  // Firs stand where one slow wave is high, so they make a wood and leave a clearing.
+  for (let i = 0; i < many; i++) { const x = R() * 204 - 2, k = Math.sin(x / 200 * 6.283 * 1.2 + wood); if (k < .05) continue; const h = (5 + R() * 9) * (.5 + k * .7), y = near(x) + 1.2, w = h * .17; trees += `M${x.toFixed(1)} ${(y - h).toFixed(1)}L${(x + w * .62).toFixed(1)} ${(y - h * .5).toFixed(1)}h${(-w * .24).toFixed(1)}L${(x + w).toFixed(1)} ${y.toFixed(1)}H${(x - w).toFixed(1)}L${(x - w * .38).toFixed(1)} ${(y - h * .5).toFixed(1)}h${(-w * .24).toFixed(1)}Z`; }
+  front += `<path style="fill:${dark}" d="${trees}"/>` + hill(near, 4, dark, col(L[4] * .7, .04, -24));
+  defs += `<linearGradient id="${id}-s" x1="0" y1="0" x2="0" y2="1">${stop(0, sky[0])}${stop(.55, sky[1])}${stop(1, sky[2])}</linearGradient><radialGradient id="${id}-g">${stop(0, sun, night ? .5 : .95)}${stop(.3, sun, night ? .16 : .42)}${stop(1, sun, 0)}</radialGradient>`;
+  const air = `<rect width="200" height="78" fill="url(#${id}-s)"/><circle cx="${sunX}" cy="${sunY}" r="${night ? 34 : 54}" fill="url(#${id}-g)"/><circle cx="${sunX}" cy="${sunY}" r="${sunR}" style="fill:${sun}"/>`;
+  let lake = ''; if (water) { defs += `<clipPath id="${id}-c"><path d="M0 77H200V102H0Z"/></clipPath><linearGradient id="${id}-w" x1="0" y1="0" x2="0" y2="1">${stop(0, sky[2], .1)}${stop(1, col(night ? .16 : .42, .07, 10), .72)}</linearGradient>`; lake = `<g clip-path="url(#${id}-c)"><g transform="translate(0 154) scale(1 -1)">${air}${back}</g><path fill="url(#${id}-w)" d="M0 77H200V102H0Z"/>`; for (let i = 0; i < 16; i++) { const w = 1.5 + R() * (3 + i * .9), y = 78 + i * 1.35; lake += `<path style="stroke:${sun};stroke-width:${(.14 + i * .02).toFixed(2)};stroke-linecap:round;opacity:${(.75 - i * .025).toFixed(2)}" d="M${(sunX - w / 2 + (R() - .5) * (3 + i * .5)).toFixed(1)} ${y.toFixed(1)}h${w.toFixed(1)}"/>`; } lake += '</g>'; }
+  el.style.background = `linear-gradient(${sky})`; el.querySelector('svg')?.remove(); el.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${air.replace('height="78"', 'height="102"')}${back}<rect width="200" height="102" fill="url(#${id}-g)" style="mix-blend-mode:soft-light"/>${lake}${front}</svg>`); el.dataset.drawn = `${turn}-${Math.round(sunX * 10)}-${Math.round(sunY * 10)}`;
+};
+for (const r of document.querySelectorAll('.c-fill-picture')) {
+  const input = r.querySelector('input'), list = r.querySelector('ul'), big = [...r.querySelectorAll('.set .art')];
+  const show = () => { const n = input.value.trim(); for (const el of big) { draw(el, n); el.ariaLabel = `Drawing standing in for ${n || 'a place with no name'}`; } r.querySelector('.name').textContent = n || 'No name yet'; for (const b of list.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.name === n); };
+  for (const [name, note] of [['Ferryman’s Loft', 'Sleeps two'], ['The Net Shed', 'Sleeps four'], ['Heron Point', 'By boat only'], ['Alder Bothy', 'No electricity']]) { const li = document.createElement('li'); li.innerHTML = `<button type="button"><span class="art" aria-hidden="true"></span><span>${name}<small>${note}</small></span></button>`; draw(li.querySelector('.art'), name); li.firstChild.dataset.name = name; li.firstChild.onclick = () => { input.value = name; show(); }; list.append(li); }
+  input.addEventListener('input', show); show();
+}
+</script>

@@ -1,0 +1,63 @@
+<!--
+id: find-sort
+title: Put them in another order
+use: a list people look at in more than one way: by age, by price, by size
+not: a table with columns; press its headings instead
+picture: nine cut-out photographs of old things, the first of them large
+motion: every thing travels to its new place in 420ms, all at once, so you can follow the one you were looking at
+keys: orders are radio buttons, arrows change them; pressing the one that is on turns it round
+-->
+<style>
+.c-sorts{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow-wrap:break-word;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--surface);font-family:var(--font-body);line-height:1.45}
+.c-sorts *{box-sizing:border-box;min-width:0}.c-sorts [hidden]{display:none!important}
+.c-sorts :is(button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-sorts svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-sorts button{font:inherit;font-weight:600;letter-spacing:-.01em;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-sorts .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-sorts h2{margin:0;font:var(--display-weight) var(--h)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-sorts{color:#fff;background:radial-gradient(70% 80% at 22% 8%,oklch(from var(--accent) .42 .05 h),#0000 78%),linear-gradient(oklch(from var(--accent) .25 .035 h),oklch(from var(--accent) .13 .025 h))}
+.c-sorts .in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:clamp(18px,2.4cqi,36px);min-height:clamp(38rem,66.7cqi,74rem);padding:clamp(18px,3.2cqi,52px)}
+.c-sorts .by{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.c-sorts .set{display:flex;max-width:100%;padding:5px;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.34);box-shadow:inset 0 2px 6px rgb(0 0 0/.4),0 1px 0 rgb(255 255 255/.12)}
+.c-sorts .set button{display:flex;align-items:center;justify-content:center;gap:.5em;min-height:46px;padding:0 1.15em;border-radius:min(var(--radius-control),99px);color:rgb(255 255 255/.86);white-space:nowrap;transition:color .2s,scale .35s var(--spring)}
+.c-sorts .set button:active{scale:.95}.c-sorts .set [aria-checked=true]{color:#000;background:linear-gradient(#fff,rgb(255 255 255/.92));box-shadow:inset 0 -2px 4px rgb(0 0 0/.08),0 2px 4px rgb(0 0 0/.16),0 16px 30px -12px rgb(0 0 0/.5)}
+.c-sorts .set svg{width:14px;height:15px;stroke-width:2.2;transition:rotate .2s var(--ease-move)}.c-sorts .set .turn svg{rotate:180deg}.c-sorts .set button:not([aria-checked=true]) svg{display:none}
+.c-sorts p{margin:0 0 0 auto;font-weight:600;font-size:clamp(1.0625rem,1.5cqi,1.3rem)}
+.c-sorts ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+.c-sorts li{display:grid;gap:2px;align-content:start;line-height:1.25}.c-sorts ol:not(.rows) li:first-child{align-content:end}
+.c-sorts li img{width:100%;height:9rem;object-fit:contain;object-position:0 100%;margin-bottom:14px;filter:drop-shadow(0 14px 12px rgb(0 0 0/.5))}
+.c-sorts li b{font-weight:600;letter-spacing:-.01em}
+.c-sorts li .main{order:-1;grid-row:2;font:var(--display-weight) clamp(1.5rem,2.7cqi,2.4rem)/1.1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-sorts li img{grid-row:1;align-self:end}.c-sorts li b{grid-row:3}.c-sorts li .less{grid-row:4;color:rgb(255 255 255/.86);font-size:.9375rem;font-weight:500;font-variant-numeric:tabular-nums}
+.c-sorts ol:not(.rows) li:first-child{grid-column:span 2}
+.c-sorts ol:not(.rows) li:first-child img{height:17rem}
+.c-sorts ol:not(.rows) li:first-child .main{font-size:clamp(4.4rem,10.5cqi,9.5rem);line-height:.96;letter-spacing:-.055em;margin-bottom:6px}
+.c-sorts ol:not(.rows) li:first-child b{font-size:clamp(1.25rem,2cqi,1.8rem)}.c-sorts ol:not(.rows) li:first-child .less{font-size:clamp(1rem,1.5cqi,1.3rem)}
+@container (min-width:56rem){.c-sorts ol:not(.rows){grid-template-columns:minmax(0,2.5fr) repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(16px,2cqi,34px) clamp(14px,1.8cqi,30px)}.c-sorts ol:not(.rows) li:first-child{grid-column:1;grid-row:span 2}.c-sorts ol:not(.rows) li img{height:min(13.5cqi,14rem)}.c-sorts ol:not(.rows) li:first-child img{height:min(31cqi,36rem)}}
+.c-sorts .rows{gap:6px;grid-template-columns:minmax(0,1fr);align-content:start}
+.c-sorts .rows li{grid-template-columns:64px minmax(0,1fr) auto;grid-template-rows:auto auto;grid-template-areas:"p n m" "p l m";align-items:center;column-gap:16px;padding:6px 18px 6px 8px;border-radius:var(--r-s);corner-shape:var(--corner);background:rgb(255 255 255/.07)}
+.c-sorts .rows img{grid-area:p;width:60px;height:52px;margin:0;object-position:50%;align-self:center;filter:none}.c-sorts .rows b{grid-area:n;align-self:end}.c-sorts .rows .main{grid-area:m;font-size:1.5rem}.c-sorts .rows .less{grid-area:l;align-self:start}
+@container (min-width:56rem){.c-sorts .rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.c-sorts .rows li{padding-block:14px}}
+@media (forced-colors:active){.c-sorts .set [aria-checked=true]{outline:2px solid Highlight}.c-sorts li{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-sorts *,.c-sorts ::before,.c-sorts ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-sorts" aria-label="Nine old things"><div class="in"><div class="by"><div class="set" role="radiogroup" aria-label="Order"></div><div class="set look" role="radiogroup" aria-label="Look"><button type="button" role="radio" aria-checked="true" value="">Pictures</button><button type="button" role="radio" aria-checked="false" value="rows" tabindex="-1">Lines</button></div><p aria-live="polite"></p></div><ol></ol></div></section>
+<script type="module" async>
+// [name, picture, year, price, centimetres]
+const HAS = [['Violin', 'pictures/thing-1.webp', 1669, 9000, 59], ['Teapot with a landscape', 'pictures/thing-2.webp', 1795, 340, 16], ['Embroidered shoes', 'pictures/thing-3.webp', 1700, 610, 24], ['Pocket watch', 'pictures/thing-4.webp', 1820, 275, 5], ['Pink quilted vase', 'pictures/thing-5.webp', 1885, 120, 26], ['Steel helmet', 'pictures/thing-6.webp', 1535, 7400, 35], ['Green velvet armchair', 'pictures/thing-7.webp', 1860, 890, 118], ['Painted fan', 'pictures/thing-8.webp', 1850, 95, 28], ['Red scroll teapot', 'pictures/thing-9.webp', 1753, 410, 14]];
+const lang = document.documentElement.lang || undefined, BY = { Age: [2, (n) => `${n}`, ['oldest first', 'newest first']], Price: [3, (n) => n.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }), ['cheapest first', 'dearest first']], Size: [4, (n) => `${n} cm`, ['smallest first', 'largest first']] };
+for (const r of document.querySelectorAll('.c-sorts')) {
+  const [set, look] = r.querySelectorAll('.set'), ol = r.querySelector('ol'), say = r.querySelector('p'); let by = 'Age', turn = false;
+  set.innerHTML = Object.keys(BY).map((k, i) => `<button type="button" role="radio" aria-checked="${!i}" value="${k}"${i ? ' tabindex="-1"' : ''}>${k}<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 12V2M2 6l4-4 4 4"/></svg></button>`).join('');
+  const li = HAS.map((x) => { const e = document.createElement('li'); e.innerHTML = `<img src="${x[1]}" alt=""><b>${x[0]}</b><span class="main"></span><span class="less"></span>`; return e; });
+  const show = (move, change = () => {}) => {
+    const was = new Map(li.map((e) => [e, e.getBoundingClientRect()])); change(); const [c, f, words] = BY[by], sorted = HAS.map((x, i) => [x[c], i]).sort((a, b) => (a[0] - b[0]) * (turn ? -1 : 1));
+    HAS.forEach((x, i) => { li[i].querySelector('.main').textContent = f(x[c]); li[i].querySelector('.less').textContent = Object.keys(BY).filter((k) => k !== by).map((k) => BY[k][1](x[BY[k][0]])).join(', '); }); ol.append(...sorted.map(([, i]) => li[i])); say.textContent = words[+turn];
+    for (const b of set.children) { b.setAttribute('aria-checked', b.value === by); b.tabIndex = b.value === by ? 0 : -1; b.classList.toggle('turn', turn); b.setAttribute('aria-label', b.value === by ? `${b.value}, ${words[+turn]}` : b.value); }
+    if (move && !matchMedia('(prefers-reduced-motion:reduce)').matches) for (const e of li) { e.getAnimations().forEach((a) => a.cancel()); const a = was.get(e), b = e.getBoundingClientRect(), x = a.x - b.x, y = a.y - b.y; if (x || y) e.animate([{ translate: `${x}px ${y}px` }, { translate: '0 0' }], { duration: 420, easing: 'cubic-bezier(.3,.75,.25,1)' }); }
+  };
+  const pick = (b) => { if (b.parentElement === look) { if (b.ariaChecked === 'true') return; show(true, () => { for (const x of look.children) { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; } ol.className = b.value; }); } else show(true, () => { turn = b.value === by && !turn; by = b.value; }); };
+  for (const g of [set, look]) { g.onclick = (e) => { const b = e.target.closest('button'); if (b) pick(b); }; g.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const l = [...g.children], n = l[(l.indexOf(document.activeElement) + d + l.length) % l.length]; n.focus(); pick(n); }; }
+  show();
+}
+</script>

@@ -1,0 +1,61 @@
+<!--
+id: btn-paper
+title: A ticket cut into the page, torn off by hand
+use: taking one of something there are few of: a place at an evening, a voucher, a number in a queue
+not: paying, or a page where the ticket costs something and that has not been said
+motion: the corner lifts on a spring under the pointer; a press tears it along the holes and it lands beside its gap in half a second
+keys: Tab to the ticket, Enter or Space tears it off; the button in the gap puts it back
+picture: what lies under the page, seen through the gap; dark and quiet
+-->
+<style>
+@property --btn-paper-c{syntax:"<length>";inherits:true;initial-value:18px}
+.c-btn-paper{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:inline-size;--ink:oklch(from var(--accent) .24 .06 50);--page:oklch(from var(--accent) .88 .15 92);min-height:28rem;color:var(--ink);background:var(--page)}
+.c-btn-paper .grain{position:absolute;inset:0;width:100%;height:100%;opacity:.34;mix-blend-mode:multiply;pointer-events:none}
+.c-btn-paper .say{position:absolute;left:clamp(22px,4.4cqi,48px);top:clamp(24px,4cqi,44px);bottom:clamp(22px,4cqi,44px);width:min(54cqi,36rem);display:flex;flex-direction:column}
+.c-btn-paper h2{--h:clamp(3rem,10.5cqi,7rem);margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,6.4cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;line-height:1.04}
+.c-btn-paper p{text-wrap:balance;margin:auto 0 0;max-width:min(19rem,33cqi);font-weight:600;font-size:1.0625rem;line-height:1.4}
+/* The gap: the page has thickness, so its top edge throws a shadow into it. */
+.c-btn-paper .cut{position:absolute;right:clamp(28px,6cqi,76px);top:3.25rem;width:17rem;height:21.5rem;perspective:900px}
+.c-btn-paper .gap{position:absolute;inset:0;overflow:hidden;border-radius:0 0 6px 6px;background:#000;-webkit-mask:radial-gradient(circle at 50% 0,#0000 3px,#000 3.6px) 0 0/12px 100%;mask:radial-gradient(circle at 50% 0,#0000 3px,#000 3.6px) 0 0/12px 100%}
+.c-btn-paper .gap img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.c-btn-paper .gap::after{content:"";pointer-events:none;position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 7px 9px rgb(0 0 0/.66),inset 5px 0 7px -2px rgb(0 0 0/.5),inset -5px 0 7px -2px rgb(0 0 0/.4),inset 0 -2px 0 oklch(from var(--accent) .95 .1 95)}
+.c-btn-paper .back{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:inline-grid;place-items:center;min-height:48px;padding:0 20px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1rem;letter-spacing:-.01em;transition:scale .35s var(--spring);position:absolute;right:16px;bottom:16px;color:#fff;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-btn-paper .back:active{scale:.96}.c-btn-paper .back[hidden]{display:none}
+.c-btn-paper .tab{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:absolute;inset:0;transform-origin:50% 0;filter:drop-shadow(0 1px .5px rgb(0 0 0/.34)) drop-shadow(0 7px 7px rgb(0 0 0/.2));transition:--btn-paper-c .5s var(--spring),transform .5s var(--spring),filter .3s}
+.c-btn-paper .sheet{position:absolute;inset:0;display:flex;flex-direction:column;padding:26px 20px 20px;border-radius:0 0 6px 6px;background:linear-gradient(rgb(255 255 255/.18),#0000 16% 80%,rgb(0 0 0/.05)),oklch(from var(--accent) .955 .035 92);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--btn-paper-c)),calc(100% - var(--btn-paper-c)) 100%,0 100%);-webkit-mask:radial-gradient(circle at 50% 0,#0000 3px,#000 3.6px) 0 0/12px 100%;mask:radial-gradient(circle at 50% 0,#0000 3px,#000 3.6px) 0 0/12px 100%}
+/* The corner folded over: the back of the paper, lit where it bends. */
+.c-btn-paper .fold{position:absolute;right:0;bottom:0;width:var(--btn-paper-c);height:var(--btn-paper-c);background:linear-gradient(135deg,oklch(from var(--accent) .8 .06 88) 6%,oklch(from var(--accent) .99 .02 92) 26%,oklch(from var(--accent) .9 .05 90) 50%,#0000 50.5%);border-radius:3px 0 0;filter:drop-shadow(-3px -3px 4px rgb(0 0 0/.24))}
+.c-btn-paper .sheet b{font:var(--display-weight) 2.125rem/1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-btn-paper .sheet span{margin-top:8px;font-weight:600}
+.c-btn-paper .num{margin:auto 0 0!important;font:var(--display-weight) 7rem/.84 var(--font-display);letter-spacing:-.06em;color:oklch(from var(--accent) .53 .2 30)}
+.c-btn-paper .do{padding-right:52px;margin-top:16px!important}
+.c-btn-paper .tab:active{--btn-paper-c:70px;transform:rotateX(-7deg)}
+.c-btn-paper.torn .tab{transform:translate(-13.5rem,1.5rem) rotate(-8deg);--btn-paper-c:0px;filter:drop-shadow(0 1px .5px rgb(0 0 0/.3)) drop-shadow(0 18px 18px rgb(0 0 0/.3));pointer-events:none}
+.c-btn-paper :is(.tab,.back):focus-visible{outline:3px solid var(--ink);outline-offset:5px}.c-btn-paper .back:focus-visible{outline-color:#fff;outline-offset:3px}
+@media (hover:hover){.c-btn-paper:not(.torn) .tab:hover{--btn-paper-c:58px;transform:rotateX(-4deg)}}
+@container (max-width:44rem){.c-btn-paper .say{width:auto;right:22px}.c-btn-paper h2{font-size:clamp(2.75rem,16cqi,5rem)}.c-btn-paper h2 br{display:none}.c-btn-paper p{margin-top:12px;max-width:none}.c-btn-paper .cut{right:50%;translate:50% 0;top:auto;bottom:1.5rem;height:14.5rem;width:min(19rem,82cqi)}.c-btn-paper .num{font-size:4.5rem}.c-btn-paper.torn .tab{transform:translate(-1.5rem,5.25rem) rotate(-6deg)}.c-btn-paper .back{bottom:auto;top:18px}}
+@media (forced-colors:active){.c-btn-paper .tab{border:2px dashed ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-paper *,.c-btn-paper ::before,.c-btn-paper ::after{transition:none!important;animation:none!important}}
+.c-btn-paper :is(.say,.say>*){min-width:0;overflow-wrap:anywhere}
+.c-btn-paper .say{position:relative;inset:auto;box-sizing:border-box;min-height:28rem;margin-left:clamp(22px,4.4cqi,48px);padding:clamp(24px,4cqi,44px) 0 clamp(22px,4cqi,44px)}
+@container (max-width:44rem){.c-btn-paper .say{margin:0 22px;padding-bottom:17rem}}
+</style>
+<section class="c-btn-paper" aria-labelledby="btn-paper-h">
+  <svg class="grain" aria-hidden="true"><filter id="btn-paper-g"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0" intercept="1"/><feFuncR type="linear" slope=".7" intercept=".5"/><feFuncG type="linear" slope=".7" intercept=".5"/><feFuncB type="linear" slope=".7" intercept=".5"/></feComponentTransfer></filter><rect width="100%" height="100%" filter="url(#btn-paper-g)"/></svg>
+  <div class="say"><h2 id="btn-paper-h">Night <br>swim</h2><p role="status"></p></div>
+  <div class="cut"><div class="gap"><img src="pictures/place-7.webp" alt=""><button class="back" type="button" hidden>Put it back</button></div>
+    <button class="tab" type="button"><span class="sheet"><b>One of us</b><span class="day"></span><span class="num">31</span><span class="do">Tear it off</span></span><i class="fold"></i></button></div>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-btn-paper')) {
+  s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
+  const $ = (q) => s.querySelector(q), tab = $('.tab'), back = $('.back'), say = $('p'), day = new Date(); day.setDate(day.getDate() + ((5 - day.getDay() + 7) % 7 || 7));
+  const date = day.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), START = `${date} at 21:30, in the old lido. Forty places, lamps on the water, soup at the rail.`; say.textContent = START; $('.day').textContent = `${date}, 21:30`;
+  const set = (torn, key) => {
+    if (torn === s.classList.contains('torn')) return; s.classList.toggle('torn', torn); back.hidden = !torn; tab.tabIndex = torn ? -1 : 0; if (torn) tab.setAttribute('aria-disabled', 'true'); else tab.removeAttribute('aria-disabled');
+    $('.do').textContent = torn ? 'Show it at the gate' : 'Tear it off'; say.textContent = torn ? `Number 31 is yours. Come to the side gate on ${date.split(' ')[0]}, a little before half past nine.` : START; (torn ? back : tab).focus({ preventScroll: true, focusVisible: key });
+    if (torn && !matchMedia('(prefers-reduced-motion:reduce)').matches) tab.animate([{ transform: 'rotateX(-7deg)', transformOrigin: '0 0' }, { transform: 'translate(-3px,7px) rotate(5deg)', transformOrigin: '0 0', offset: .3, easing: 'cubic-bezier(.3,0,.2,1)' }, {}], { duration: 500, easing: 'ease-in' });
+  };
+  tab.onclick = (e) => set(true, !e.detail); back.onclick = (e) => set(false, !e.detail);
+}
+</script>

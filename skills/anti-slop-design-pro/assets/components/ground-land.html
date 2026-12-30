@@ -1,0 +1,46 @@
+<!--
+id: ground-land
+title: Real country, in three lights
+use: a walk, a hut, a farm, a journey; anywhere the place itself is the reason to come
+not: behind a tool, or with a landscape that has nothing to do with you
+motion: the picture drifts a few pixels a second and never arrives; another light comes up in half a second. It can be stopped
+keys: the lights are radio buttons; the round button stops the drift
+picture: three wide ones with a calm sky, each with the colour its words need
+-->
+<style>
+.c-gland{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);--in:#fff;display:grid;grid-template-rows:auto 1fr auto;min-height:clamp(38rem,66cqi,46rem);padding:clamp(18px,3cqi,32px);color:var(--in);background:#b9c4c6}
+.c-gland[data-at=day]{--in:#10222b}
+.c-gland .view{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity .5s linear}.c-gland .view img{position:absolute;inset:-5%;width:110%;height:110%;object-fit:cover;animation:c-gland-go 80s ease-in-out infinite alternate;will-change:transform}
+.c-gland[data-at=day] .day,.c-gland[data-at=dusk] .dusk,.c-gland[data-at=fog] .mist{opacity:1}
+.c-gland .day img{object-position:50% 62%}.c-gland .dusk img{animation-delay:-14s;inset:-5% auto auto -4%;width:130%;height:118%;object-position:50% 100%}.c-gland .mist img{animation-delay:-30s}
+.c-gland .view::after{content:"";position:absolute;inset:0}.c-gland .day::after{background:linear-gradient(rgb(255 255 255/.5),rgb(255 255 255/.3) 40%,#0000 62%)}.c-gland .dusk::after{background:linear-gradient(104deg,rgb(34 14 58/.68),rgb(34 14 58/.56) 40%,#0000 66%)}.c-gland .mist::after{background:linear-gradient(rgb(4 26 34/.72),rgb(4 26 34/.72) 46%,#0000 80%)}
+/* Fog is not in the picture, it goes through it */
+.c-gland .bank{position:absolute;inset:44% -60% -10%;opacity:.8;filter:blur(26px);background:radial-gradient(26% 30% at 18% 62%,rgb(255 247 236/.8),#0000),radial-gradient(30% 24% at 46% 44%,rgb(255 247 236/.6),#0000),radial-gradient(24% 34% at 76% 66%,rgb(255 247 236/.75),#0000);animation:c-gland-by 46s linear infinite alternate}
+@keyframes c-gland-go{from{transform:translate(-2.2%,1.2%) scale(1.02)}to{transform:translate(2.2%,-1.2%) scale(1.07)}}@keyframes c-gland-by{from{transform:translateX(-16%)}to{transform:translateX(18%)}}
+.c-gland.still *,.c-gland.rest *{animation-play-state:paused!important}
+.c-gland .say{padding-top:clamp(24px,5cqi,56px)}.c-gland h2{margin:0;font:var(--display-weight) clamp(3rem,10.2cqi,7.4rem)/.94 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:11ch}
+.c-gland p{margin:18px 0 0;max-width:34ch;font-size:var(--text-3);font-weight:500;line-height:1.36;text-wrap:pretty;min-height:2.72em}
+.c-gland .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.c-gland .hand{display:flex;gap:10px;align-items:center}
+.c-gland fieldset{position:relative;display:flex;min-width:0;margin:0;padding:4px;border:0;border-radius:99px;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);background:linear-gradient(rgb(0 0 0/.45),rgb(0 0 0/.45)),var(--glass)}.c-gland legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.c-gland fieldset label{position:relative;flex:1;display:grid;place-items:center;min-height:44px;padding:0 clamp(12px,2cqi,20px);border-radius:99px;font-weight:600;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-gland fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}.c-gland fieldset label:has(:checked){background:rgb(255 255 255/.26);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.4),inset 0 1px 0 rgb(255 255 255/.6)}
+.c-gland .go{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:54px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring);background:linear-gradient(#fff,#ececee);color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 12px 26px -8px rgb(0 0 0/.55)}.c-gland .go:active{scale:.965}
+.c-gland .stop{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-gland .stop:active{scale:.93}.c-gland .stop svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.c-gland .stop .p,.c-gland.still .stop .s{display:none}.c-gland.still .stop .p{display:block;fill:currentColor}
+.c-gland :is(.go,.stop,label:has(:focus-visible)):focus-visible,.c-gland label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+@container (max-width:34rem){.c-gland .dusk::after{background:linear-gradient(rgb(34 14 58/.66),rgb(34 14 58/.6) 40%,#0000 66%)}.c-gland .row{gap:10px}.c-gland .hand,.c-gland fieldset{flex:1 1 100%}.c-gland .go{flex:1}.c-gland h2{font-size:14.500cqi}}
+@media (prefers-reduced-motion:reduce){.c-gland *{animation:none!important;transition:none!important}.c-gland .stop{display:none}}
+</style>
+<section class="c-gland" data-at="day" aria-label="Walks">
+  <div class="view day"><img src="pictures/place-6.webp" alt="A walker on the crest of a pale dune, footprints behind"></div><div class="view dusk"><img src="pictures/place-8.webp" alt="A white mountain under a violet evening sky, forest below"></div><div class="view mist"><img src="pictures/place-4.webp" alt="Fog lying between wooded hills"><i class="bank"></i></div>
+  <b>Slow Miles</b>
+  <div class="say"><h2>Nobody for nine miles</h2><p role="status"></p></div>
+  <div class="row"><fieldset><legend>Light</legend><label><input type="radio" name="ground-land" value="day" checked>Day</label><label><input type="radio" name="ground-land" value="dusk">Dusk</label><label><input type="radio" name="ground-land" value="fog">Fog</label></fieldset><div class="hand"><button type="button" class="go">Walk this one</button><button type="button" class="stop" aria-label="Stop the movement"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M8.500 6v12M15.500 6v12"/><path class="p" d="M8.500 5.500 18 12l-9.500 6.500z"/></svg></button></div></div>
+</section>
+<script type="module" async>
+const LINE = { day: 'The dunes, before eleven. After that the sand is too warm for bare feet.', dusk: 'The mountain, after supper. Bring a lamp for the way down.', fog: 'The valley, before anyone is up. It lifts at about nine.' };
+for (const s of document.querySelectorAll('.c-gland')) {
+  const p = s.querySelector('p'), show = () => { const v = s.querySelector(':checked').value; s.dataset.at = v; p.textContent = LINE[v]; };
+  s.querySelector('fieldset').addEventListener('change', show); show();
+  const stop = s.querySelector('.stop'); let seen = true; const live = () => s.classList.toggle('rest', !seen || document.hidden);
+  stop.onclick = () => { const still = s.classList.toggle('still'); stop.ariaLabel = still ? 'Let it move again' : 'Stop the movement'; };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; live(); }).observe(s); document.addEventListener('visibilitychange', live);
+}
+</script>

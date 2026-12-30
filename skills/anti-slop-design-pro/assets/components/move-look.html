@@ -1,0 +1,41 @@
+<!--
+id: move-look
+title: Look here, twice, then quiet
+use: one new thing in a tool people already know
+not: anything they have to notice at once, or two things at a time; then it is an advert
+motion: a ring leaves the button twice, 900ms each, and that is all. A small dot stays until the thing was used once; then that goes too
+keys: the tools are switches; the word "new" is part of the name while the dot is there
+picture: sea-2.webp, or the picture that is being worked on
+-->
+<style>
+.c-mlook{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);display:grid;align-content:space-between;min-height:clamp(37rem,66.6cqi,80rem);padding:clamp(18px,3cqi,32px);background:#7fb0b4;color:#06262a}
+.c-mlook .pic{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:filter .5s var(--ease-out);filter:brightness(var(--b,1)) saturate(var(--s,1)) contrast(var(--c,1))}
+.c-mlook .top{display:flex;flex-wrap:wrap;gap:14px;align-items:start;justify-content:space-between}.c-mlook h2{margin:0;font:var(--display-weight) clamp(3rem,10cqi,9.5rem)/.93 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:9ch;transition:color .3s}
+.c-mlook .haze,.c-mlook .dusk{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s var(--ease-out);pointer-events:none}.c-mlook .haze{background:linear-gradient(rgb(255 255 255/.36),rgb(236 246 246/.72) 46%,rgb(255 255 255/.14))}.c-mlook .dusk{background:linear-gradient(#251f49,#8a4a63 40%,#f0a070 52%,#6a4a5c 62%,#2b2036);mix-blend-mode:multiply}
+.c-mlook.is-haze .haze,.c-mlook.is-dusk .dusk{opacity:1}.c-mlook.is-light{--b:1.12}.c-mlook.is-colour{--s:1.7;--c:1.06}.c-mlook.is-dusk h2{color:#fff}
+.c-mlook .tools{position:relative;justify-self:center;display:flex;gap:4px;padding:6px;border-radius:calc(var(--r-m) + 6px);corner-shape:var(--corner);color:var(--ink);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+.c-mlook .tools button{all:unset;position:relative;box-sizing:border-box;display:grid;gap:5px;justify-items:center;align-content:center;width:clamp(4.7rem,12cqi,9rem);height:clamp(80px,9.4cqi,118px);border-radius:var(--r-m);corner-shape:var(--corner);font-weight:600;font-size:clamp(1rem,1.7cqi,1.3rem);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:background-color .2s,color .2s,scale .35s var(--spring)}.c-mlook .tools button:active{scale:.94}.c-mlook .tools button[aria-pressed=true]{background:var(--ink);color:var(--ground)}.c-mlook .tools button:focus-visible{outline:3px solid var(--ink);outline-offset:-1px}
+.c-mlook .tools svg{width:clamp(26px,3cqi,38px);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-mlook .ring{position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;box-shadow:0 0 0 2.5px var(--ink);opacity:0;pointer-events:none}.c-mlook .play .ring{animation:c-mlook-ring .9s cubic-bezier(.2,.6,.2,1) 2}.c-mlook .rest .ring{animation-play-state:paused}
+@keyframes c-mlook-ring{0%{opacity:0;transform:scale(.94)}22%{opacity:1}100%{opacity:0;transform:scale(1.26)}}
+.c-mlook .dot{position:absolute;right:calc(50% - 25px);top:11px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2.5px var(--surface);transition:scale .3s var(--ease-out),opacity .2s}.c-mlook .used .dot{scale:0;opacity:0}
+.c-mlook .again{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:54px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring);background:linear-gradient(#fff,#ececee);color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 12px 26px -8px rgb(0 0 0/.55)}.c-mlook .again:active{scale:.965}.c-mlook .again:focus-visible{outline:3px solid #06262a;outline-offset:3px}
+@container (max-width:34rem){.c-mlook .tools{justify-self:stretch}.c-mlook .tools button{width:auto;flex:1}}
+@media (prefers-reduced-motion:reduce){.c-mlook *{transition:none!important}.c-mlook .play .ring{animation:none;opacity:1}}
+</style>
+<section class="c-mlook" aria-label="Edit the picture"><img class="pic" src="pictures/sea-2.webp" alt="A wide pale beach with low surf and a few people far away"><i class="haze"></i><i class="dusk"></i>
+  <div class="top"><h2>Low tide at ten</h2><button type="button" class="again">Show it again</button></div>
+  <div class="tools" role="group" aria-label="Tools"><button type="button" aria-pressed="false" data-on="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.400M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>Light</button><button type="button" aria-pressed="false" data-on="colour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c3.5 4 5.5 6.7 5.5 9.700a5.5 5.5 0 0 1-11 0c0-3 2-5.7 5.5-9.700Z"/></svg>Colour</button><button type="button" aria-pressed="false" data-on="haze"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h11M7 12h13M4 16h9M17 16h3"/></svg>Haze</button><button type="button" aria-pressed="false" data-on="dusk" class="new" aria-label="Dusk, new"><i class="ring"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M6.5 14.500a5.5 5.5 0 0 1 11 0M12 4v2M4.5 8l1.5 1.200M19.5 8 18 9.2"/></svg>Dusk<i class="dot"></i></button></div>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-mlook')) {
+  const b = s.querySelector('.new'), ring = b.querySelector('.ring'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let t, told = false, seen = false;
+  /* In a product keep "used" with the person's settings: whoever has used it once is never shown it again */
+  const stop = () => { clearTimeout(t); b.classList.remove('play'); }, play = () => { stop(); told = true; void b.offsetWidth; b.classList.add('play'); if (calm.matches) t = setTimeout(stop, 1800); }, fresh = (on) => { b.classList.toggle('used', !on); b.setAttribute('aria-label', on ? 'Dusk, new' : 'Dusk'); };
+  ring.addEventListener('animationend', stop);
+  const rest = () => b.classList.toggle('rest', !seen || document.hidden); document.addEventListener('visibilitychange', rest);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; rest(); if (seen && !told) { clearTimeout(t); told = true; t = setTimeout(play, 700); } }, { threshold: 1 }).observe(b);
+  s.querySelector('.tools').addEventListener('click', (e) => { const k = e.target.closest('button'); if (!k) return; const on = k.getAttribute('aria-pressed') !== 'true'; k.setAttribute('aria-pressed', on); s.classList.toggle('is-' + k.dataset.on, on); if (k === b) { stop(); fresh(false); } });
+  s.querySelector('.again').onclick = () => { fresh(true); play(); };
+}
+</script>

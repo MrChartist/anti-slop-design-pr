@@ -1,0 +1,59 @@
+<!--
+id: head-collection
+title: Five photographs that lean on each other and make room for the hand
+use: a collection, an album, a set of walks or rooms: up to seven pictures that belong together
+not: a gallery of fifty, or pictures that only make sense whole
+motion: the one under the hand stands up and the others step aside on springs, as far as they are near; with the scroll all five gather into a small stack in the bar
+keys: Tab to the pictures, the arrows go along them, Enter goes to that road further down
+picture: place-17, place-27, green-1, place-18 and city-5: five roads, named after what can be seen in them
+-->
+<style>
+.c-head-collection{--k:#2c2a1c;container-type:inline-size;position:relative;isolation:isolate;height:45rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(80% 70% at 50% 0,#fbf6e2,#efe7c6 60%,#e6dab0);color:var(--k);font-family:var(--font-body)}
+.c-head-collection .run{--p:0;height:100%;overflow:hidden auto;scrollbar-width:none}.c-head-collection .run:focus-visible{outline:3px solid var(--k);outline-offset:-6px;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-head-collection .top{position:sticky;top:0;z-index:2;height:0}
+.c-head-collection .bar{position:absolute;inset:0 0 auto;height:124px;pointer-events:none}
+/* Panes that end one after another, each blurring what the last one blurred: the rows melt under the bar, no edge. */
+.c-head-collection .bar i{position:absolute;inset:0 0 calc(var(--i)*9px);-webkit-backdrop-filter:blur(calc(.7px + var(--i)*var(--i)*.22px));backdrop-filter:blur(calc(.7px + var(--i)*var(--i)*.22px));opacity:clamp(0,calc(var(--p)*4 - 3),1)}.c-head-collection .bar::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(239 231 198/.94) 30%,rgb(239 231 198/.7) 60%,rgb(239 231 198/0));opacity:clamp(0,calc(var(--p)*4 - 3),1)}
+.c-head-collection .card{all:unset;position:absolute;left:0;top:0;width:var(--w);height:var(--h);cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%;will-change:transform}
+.c-head-collection .card img{display:block;width:100%;height:100%;object-fit:cover;border-radius:min(var(--r-m),34px);corner-shape:var(--corner);box-shadow:0 0 0 1px rgb(255 255 255/.28) inset,0 2px 4px rgb(50 40 10/.3),0 30px 40px -20px rgb(50 40 10/.75)}
+.c-head-collection .card::after{content:"";position:absolute;inset:0;border-radius:min(var(--r-m),34px);corner-shape:var(--corner);box-shadow:inset 0 1.5px 1px -.5px rgb(255 255 255/.8),inset 0 0 0 .5px rgb(255 255 255/.4);pointer-events:none}
+.c-head-collection .card:focus-visible{outline:none}.c-head-collection .card:focus-visible::after{outline:4px solid var(--k);outline-offset:4px}
+.c-head-collection h2{position:absolute;left:0;top:0;margin:0;white-space:nowrap;transform-origin:0 0;font:var(--display-weight) clamp(4.4rem,17.4cqi,11rem)/.86 var(--font-display);letter-spacing:-.065em;font-stretch:var(--display-stretch);pointer-events:none}
+.c-head-collection .sub{position:absolute;left:0;right:0;top:0;margin:0;text-align:center;font-weight:600;font-size:1.25rem;opacity:calc(1 - var(--p)*4)}
+.c-head-collection ol{list-style:none;margin:0;padding:45.5rem clamp(20px,4.6cqi,52px) 4rem}
+.c-head-collection li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;align-items:center;padding:22px 0;border-top:1.5px solid rgb(44 42 28/.16)}
+.c-head-collection h3{margin:0 0 8px;font:var(--display-weight) clamp(1.7rem,4.2cqi,2.8rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-head-collection li p{margin:0;font-weight:500;font-size:1.0625rem;line-height:1.5;max-width:28ch}.c-head-collection li img{width:100%;height:15rem;object-fit:cover;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-head-collection li:focus:not(:focus-visible){outline:none}.c-head-collection li:focus-visible h3{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:3px}
+@container (max-width:40rem){.c-head-collection li{grid-template-columns:1fr;gap:14px}.c-head-collection li img{height:12rem;order:-1}.c-head-collection h2{font-size:21cqi}}
+</style>
+<div class="c-head-collection"><div class="run" tabindex="0" role="region" aria-label="Five roads">
+  <header class="top"><div class="bar"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i></div><div class="fan" role="group" aria-label="The five"></div><h2>Five roads</h2><p class="sub">None of them the quick one</p></header>
+  <ol></ol>
+</div><span role="status" style="position:absolute;opacity:0;pointer-events:none"></span></div>
+<script type="module">
+const ROADS = [
+  ['The one that bends', 'pictures/place-17.webp', 'A pale road winding through a brown mountain valley', 'It goes the way water would, and takes as long.'], ['The straight one', 'pictures/place-27.webp', 'An empty road with a yellow line, straight to far mountains', 'The mountains stay the same size for an hour.'], ['The quiet one', 'pictures/green-1.webp', 'A path of needles between tall pines in mist', 'Needles underfoot. You hear yourself stop.'], ['The white one', 'pictures/place-18.webp', 'A snowed-over road between frosted trees', 'Somebody went first, this morning. Follow them.'], ['The short one', 'pictures/city-5.webp', 'A cobbled lane between red brick houses', 'Forty doors long, and every stone a different height.'],
+];
+for (const s of document.querySelectorAll('.c-head-collection')) {
+  const $ = (q) => s.querySelector(q), run = $('.run'), fan = $('.fan'), h = $('h2'), ol = $('ol'), say = $('[role=status]'), sub = $('.sub'), calm = matchMedia('(prefers-reduced-motion:reduce)'), N = ROADS.length, word = sub.textContent;
+  fan.innerHTML = ROADS.map(([n, p, a]) => `<button class="card" type="button" aria-label="${n}"><img src="${p}" alt="" draggable="false"></button>`).join(''); ol.innerHTML = ROADS.map(([n, p, a, t]) => `<li tabindex="-1"><div><h3>${n}</h3><p>${t}</p></div><img src="${p}" alt="${a}" loading="lazy"></li>`).join('');
+  const cards = [...fan.children], items = [...ol.children], now = cards.map(() => ({ x: 0, y: 0, r: 0, k: 1, vx: 0, vy: 0, vr: 0, vk: 0 })); let hand = null, on = -1, P = 0, T = 44, raf = 0, last = 0, fresh = true, W = 0, w = 0, H = 0;
+  const ease = (a, b) => { const t = Math.min(1, Math.max(0, (P - a) / (b - a))); return t * t * (3 - 2 * t); };
+  /* Where each one wants to be: in the fan, or making room, or in the stack in the bar; between them the scroll decides. */
+  const want = (i) => {
+    const mid = (N - 1) / 2, step = Math.min((W - w - Math.max(40, W * .09)) / (N - 1), w * .8), a = i - mid; let x = W / 2 + a * step - w / 2, y = T + a * a * 7, r = a * 3.6, k = 1;
+    if (hand !== null) { const d = i - hand, push = Math.sign(d) * Math.exp(-((Math.abs(d) - .9) ** 2) / 1.3) * step * .38 * Math.min(1, Math.abs(d) * 2), up = Math.max(0, 1 - Math.abs(d) * 1.15); x += push; y -= up * 20; r *= 1 - up; k += up * .07; }
+    const q = ease(0, .62), ks = 56 / H; return { x: x + (30 + i * 5 - x) * q, y: y + (16 - y) * q, r: r * (1 - q) + a * 5 * q, k: k + (ks - k) * q };
+  };
+  const place = () => cards.forEach((c, i) => { const o = now[i]; c.style.transform = `translate(${(o.x - w * (1 - o.k) / 2).toFixed(2)}px,${(o.y - H * (1 - o.k)).toFixed(2)}px) rotate(${o.r.toFixed(2)}deg) scale(${o.k.toFixed(4)})`; });
+  const tick = (t) => { let dt = Math.min(.2, (t - last) / 1000), still = true; last = t; const [K, c] = P > .02 ? [1400, 74] : [190, 22], to = cards.map((_, i) => want(i)); for (; dt > 0; dt -= .004) now.forEach((o, i) => { for (const [a, b, m] of [['x', 'vx', 1], ['y', 'vy', 1], ['r', 'vr', 1], ['k', 'vk', 1]]) { o[b] += ((to[i][a] - o[a]) * K - o[b] * c) * .004; o[a] += o[b] * .004; } }); now.forEach((o, i) => { if (Math.abs(to[i].x - o.x) + Math.abs(to[i].y - o.y) + Math.abs(to[i].r - o.r) > .2 || Math.abs(o.vx) + Math.abs(o.vy) > 3) still = false; }); place(); raf = still || !s.isConnected ? 0 : requestAnimationFrame(tick); };
+  const wake = () => { if (calm.matches || fresh) { now.forEach((o, i) => Object.assign(o, want(i), { vx: 0, vy: 0, vr: 0, vk: 0 })); place(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const point = (i) => { if (i === on) return; on = i; sub.textContent = i < 0 ? word : ROADS[i][0]; cards.forEach((c, k) => { c.style.zIndex = i < 0 ? '' : N - Math.abs(k - i); }); };
+  const draw = () => { const p = Math.min(1, run.scrollTop / 420); P = p; run.style.setProperty('--p', p.toFixed(4)); if (p > .05) { hand = null; point(-1); } const q = ease(.3, 1), f = h.offsetHeight, k = 1 + (30 / f - 1) * q, x0 = (W - h.offsetWidth) / 2, y0 = T + H + 58; sub.style.top = `${y0 + f + 16}px`; h.style.transform = `translate(${(x0 + (112 - x0) * q).toFixed(1)}px,${(y0 + (30 - y0) * p).toFixed(1)}px) scale(${k.toFixed(4)})`; wake(); };
+  fan.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' && !e.buttons) return; if (run.scrollTop > 20) return; const c = document.elementFromPoint(e.clientX, e.clientY)?.closest('.c-head-collection .card'), i = cards.indexOf(c); if (i < 0) return; hand = i; point(i); wake(); }); fan.addEventListener('pointerleave', () => { hand = null; point(-1); wake(); });
+  cards.forEach((c, i) => { c.addEventListener('focus', () => { if (c.matches(':focus-visible') && run.scrollTop < 20) { hand = i; point(i); wake(); } }); c.addEventListener('blur', () => { hand = null; point(-1); wake(); }); c.onclick = () => { hand = null; if (run.scrollTop > 300) { run.scrollTo({ top: 0, behavior: calm.matches ? 'instant' : 'smooth' }); say.textContent = 'All five'; return; } items[i].focus({ preventScroll: true }); run.scrollTo({ top: items[i].offsetTop - 104, behavior: calm.matches ? 'instant' : 'smooth' }); say.textContent = ROADS[i][0]; }; });
+  fan.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], i = cards.indexOf(document.activeElement); if (d && i >= 0) { e.preventDefault(); cards[(i + d + N) % N].focus({ preventScroll: true }); } });
+  const fit = () => { W = s.clientWidth; w = Math.min(W * (W < 600 ? .56 : .5), 252); H = w * (W < 600 ? 1.62 : 1.45); T = Math.max(40, (s.clientHeight - H - h.offsetHeight - 118) / 2); run.style.setProperty('--w', `${w}px`); run.style.setProperty('--h', `${H}px`); fresh = true; draw(); fresh = false; };
+  run.addEventListener('scroll', draw, { passive: true }); new ResizeObserver(fit).observe(s); document.fonts?.ready.then(fit); fit();
+}
+</script>

@@ -1,0 +1,63 @@
+<!--
+id: nav-pull
+title: Pull down and the places appear
+use: a phone app of a few large places, held in one hand, where the bar at the foot is wanted for something else
+not: the only way in; keep the button that opens the same list
+motion: the page follows the finger down and uncovers one place after another; the last one uncovered is lit, letting go takes it to the top while the page springs back
+keys: Tab reaches the button, Enter pulls the page down, up and down go along the places, Escape lets it up
+picture: one a place, filling the page, dark at the foot
+-->
+<style>
+.c-nav-pull{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(200deg,oklch(from var(--accent) .5 .15 28),oklch(from var(--accent) .3 .1 18))}
+.c-nav-pull .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,25rem);height:44rem;margin:clamp(34px,5cqi,56px) 0;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .9 .06 60);color:oklch(from var(--accent) .24 .06 25);box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.16),0 50px 80px -34px rgb(0 0 0/.6)}
+.c-nav-pull svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@container (max-width:34rem){.c-nav-pull .phone{width:100%;margin:0;border-radius:0;box-shadow:none}.c-nav-pull .air{display:none}}
+.c-nav-pull .phone{overflow:hidden;touch-action:pan-x}
+.c-nav-pull ul{margin:0;padding:0;list-style:none}
+.c-nav-pull li{position:absolute;inset:0 0 auto;translate:0 calc(14px + var(--o)*76px);transition:translate .45s var(--spring)}
+.c-nav-pull nav a{display:flex;align-items:center;height:76px;padding:0 28px;color:inherit;text-decoration:none;font:var(--display-weight) 3.1rem/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);transform-origin:28px 50%;scale:.8;opacity:.62;transition:scale .4s var(--spring),opacity .2s;-webkit-tap-highlight-color:transparent}
+.c-nav-pull .lit a{scale:1;opacity:1}
+.c-nav-pull nav a:focus-visible{outline:3px solid;outline-offset:-6px;border-radius:var(--r-m)}
+.c-nav-pull .page{position:absolute;inset:100px 0 0;overflow:hidden;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:#000;color:#fff;translate:0 var(--y,0px);box-shadow:0 -1px 0 rgb(255 255 255/.4),0 -18px 40px -10px rgb(0 0 0/.36);cursor:grab;user-select:none;-webkit-user-select:none}.c-nav-pull .page:active{cursor:grabbing}
+.c-nav-pull .page img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;transition:opacity .4s var(--ease-out)}.c-nav-pull .page .off{opacity:0}
+.c-nav-pull .page::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.34),#0000 20%,#0000 40%,rgb(0 0 0/.74))}
+.c-nav-pull .page::before{content:"";position:absolute;z-index:1;left:50%;top:12px;width:44px;height:5px;margin-left:-22px;border-radius:5px;background:rgb(255 255 255/.8)}
+.c-nav-pull .say{position:absolute;z-index:1;inset:auto 28px 38px;transition:opacity .2s}.c-nav-pull .down .say{opacity:0}
+.c-nav-pull h2{margin:0 0 10px;max-width:11ch;font:var(--display-weight) 2.6rem/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-pull .say p{margin:0;max-width:30ch;font-weight:550}
+.c-nav-pull .key{position:absolute;z-index:2;right:22px;top:28px;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:oklch(from var(--accent) .24 .06 25);color:oklch(from var(--accent) .94 .05 60);cursor:pointer;transition:rotate .4s var(--spring)}.c-nav-pull .key[aria-expanded=true]{rotate:180deg}
+.c-nav-pull .key:focus-visible{outline:3px solid;outline-color:oklch(from var(--accent) .24 .06 25);outline-offset:3px}
+@media (forced-colors:active){.c-nav-pull .lit a{text-decoration:underline}.c-nav-pull .key{border:1px solid}}
+@media (prefers-reduced-motion:reduce){.c-nav-pull :is(li,nav a,.page img,.say,.key){transition:none}}
+.c-nav-pull .air{position:absolute;inset:-6%;z-index:-1;width:112%;height:112%;object-fit:cover;object-position:50% 50%;filter:blur(7px) brightness(.8)}
+@container (max-width:34rem){.c-nav-pull .air{display:none}}
+</style>
+<div class="c-nav-pull"><img class="air" src="pictures/city-2.webp" alt=""><div class="phone">
+  <nav id="nav-pull-list" aria-label="In town"><ul>
+    <li><a href="#/tonight">Tonight</a></li><li><a href="#/supper">Supper</a></li><li><a href="#/on-foot">On foot</a></li><li><a href="#/trains">Trains</a></li></ul></nav>
+  <button class="key" type="button" aria-label="All places" aria-expanded="false" aria-controls="nav-pull-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
+  <div class="page"><img src="pictures/city-2.webp" alt="" draggable="false"><div class="say" aria-live="polite"><h2></h2><p></p></div></div></div></div>
+<script type="module" async>
+const PAGES = [['Lights on along the water', 'The last boat across is at ten to one.', 'pictures/city-2.webp'], ['One plate, whatever came in', 'Two sittings, seven and nine. Ask for the bench.', 'pictures/food-4.webp'], ['The lane behind the church', 'Twelve minutes, cobbles all the way.', 'pictures/city-5.webp'], ['Platform two, on the right', 'Every eight minutes until midnight.', 'pictures/city-3.webp']], ROW = 76;
+for (const s of document.querySelectorAll('.c-nav-pull')) {
+  const $ = (q) => s.querySelector(q), phone = $('.phone'), page = $('.page'), key = $('.key'), links = [...s.querySelectorAll('nav a')]; let order = [0, 1, 2, 3], y = 0, v = 0, to = 0, raf = 0, last = 0, held = null, open = false, lit = 0;
+  const light = (n) => { if (n !== lit) navigator.vibrate?.(4); lit = n; links.forEach((a, i) => a.parentNode.classList.toggle('lit', order[lit] === i)); };
+  const draw = () => { page.style.setProperty('--y', `${y}px`); phone.classList.toggle('down', y > 30); };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; for (; dt > 0; dt -= .004) { v += ((to - y) * 240 - v * 25) * .004; y += v * .004; } if (Math.abs(to - y) < .3 && Math.abs(v) < 5) { y = to; v = raf = 0; } else raf = requestAnimationFrame(step); draw(); };
+  const run = (n) => { to = n; if (matchMedia('(prefers-reduced-motion:reduce)').matches) { y = n; v = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const drop = (b, back) => { open = b; key.ariaExpanded = String(b); links.forEach((a, i) => { a.tabIndex = b || i === order[0] ? 0 : -1; }); run(b ? ROW * 3 : 0); if (!b) { light(0); if (back) key.focus({ preventScroll: true }); } };
+  const go = (i, back) => {
+    if (i !== order[0]) { const im = new Image(), old = [...page.querySelectorAll('img')]; im.alt = ''; im.draggable = false; im.src = PAGES[i][2]; im.className = 'off'; old.at(-1).after(im); im.offsetWidth; im.className = ''; setTimeout(() => old.forEach((o) => o.remove()), 450); }
+    order = [i, ...[0, 1, 2, 3].filter((k) => k !== i)]; order.forEach((k, n) => links[k].parentNode.style.setProperty('--o', n)); links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    $('h2').textContent = PAGES[i][0]; $('.say p').textContent = PAGES[i][1]; lit = 0; drop(false, back);
+  };
+  page.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); cancelAnimationFrame(raf); raf = 0; v = 0; page.setPointerCapture(e.pointerId); held = { y: e.clientY - y, open, from: e.clientY }; });
+  page.addEventListener('pointermove', (e) => { if (!held) return; const max = ROW * 3, d = e.clientY - held.y; y = d < 0 ? 0 : d > max ? max + (d - max) * .25 : d; if (!open || Math.abs(e.clientY - held.from) > 8) light(Math.max(0, Math.min(3, Math.floor((y + 26) / ROW)))); draw(); });
+  const up = (e) => { if (!held) return; const h = held; held = null; if (e.type === 'pointercancel' || (h.open && Math.abs(e.clientY - h.from) < 8)) return drop(false); go(order[lit]); };
+  page.addEventListener('pointerup', up); page.addEventListener('pointercancel', up);
+  key.addEventListener('click', () => { drop(!open); if (open) links[order[1]].focus({ preventScroll: true }); });
+  links.forEach((a, i) => { a.addEventListener('click', (e) => { e.preventDefault(); open ? go(i, true) : drop(true); }); a.addEventListener('focus', () => { if (open) light(order.indexOf(i)); }); a.addEventListener('pointerenter', () => { if (open) light(order.indexOf(i)); }); });
+  phone.addEventListener('keydown', (e) => { if (!open) return; const n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (e.key === 'Escape') { e.preventDefault(); drop(false, true); } else if (n) { e.preventDefault(); links[order[(lit + n + 4) % 4]].focus({ preventScroll: true }); } });
+  go(0);
+}
+</script>

@@ -1,0 +1,58 @@
+<!--
+id: clock-water
+title: A jar that takes an hour to fill
+use: a kitchen, a spa, a break, a slow page: where a quarter of an hour is a feeling more than a number
+not: reading the exact minute; the time stands beside it for that
+motion: a drop a second, a ring on the water where it lands; the surface leans and settles; empty again at the hour
+keys: the rubber band is a slider, arrows one minute, Page Up and Down five
+picture: room-4.webp
+-->
+<style>
+.c-clock-water{--deep:oklch(from var(--accent) .5 .09 225);--band:oklch(from var(--accent) .63 .21 28);position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;height:36rem;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;font-family:var(--font-body)}
+.c-clock-water>img{position:absolute;inset:-14px;z-index:-2;width:calc(100% + 28px);height:calc(100% + 28px);object-fit:cover;object-position:50% 100%;filter:blur(5px)}
+.c-clock-water::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,oklch(from var(--deep) .2 .04 h/.76),oklch(from var(--deep) .2 .04 h/.3) 46%,oklch(from var(--deep) .2 .04 h/.2) 70%),radial-gradient(60% 70% at 78% 40%,#0000,oklch(from var(--deep) .18 .04 h/.4))}
+.c-clock-water .say{position:absolute;left:clamp(20px,5cqi,60px);top:50%;translate:0 -50%;width:min(22rem,40%)}
+.c-clock-water time{display:block;font:var(--display-weight) clamp(3.6rem,11.5cqi,7.6rem)/.9 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-clock-water p{margin:20px 0 0;min-height:4.1em;font-size:var(--text-3);font-weight:550;line-height:1.36;text-wrap:balance}
+.c-clock-water .jar{position:absolute;right:15%;bottom:5.5%;height:86%;aspect-ratio:240/500}
+.c-clock-water .jar::before{content:"";position:absolute;left:-10%;right:-34%;bottom:-3%;height:9%;border-radius:50%;background:linear-gradient(90deg,rgb(0 0 0/.55),rgb(0 0 0/.12));filter:blur(11px)}
+.c-clock-water canvas{position:absolute;inset:0;width:100%;height:100%}
+.c-clock-water .band{position:absolute;left:0;right:-2%;height:48px;margin-top:-24px;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}.c-clock-water .band:active{cursor:grabbing}
+.c-clock-water .band::before{content:"";position:absolute;left:1%;right:3%;top:17px;height:15px;border-radius:3px/7px;background:linear-gradient(90deg,rgb(0 0 0/.42),#0000 14%,rgb(255 255 255/.5) 27%,#0000 40%,#0000 74%,rgb(0 0 0/.36)),linear-gradient(rgb(255 255 255/.28),#0000 40%,rgb(0 0 0/.26)),var(--band);box-shadow:0 3px 5px rgb(0 0 0/.34)}
+.c-clock-water .band span{position:absolute;left:calc(100% + 4px);top:8px;padding:0 11px;border-radius:99px;background:var(--band);background:color-mix(in oklab,var(--band),#000 22%);font-size:var(--text-1);font-weight:650;line-height:32px;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 5px 12px -3px rgb(0 0 0/.5)}
+.c-clock-water .band:focus-visible{outline:3px solid #fff;outline-offset:-2px;border-radius:12px}
+@container (max-width:44rem){.c-clock-water{height:40rem}.c-clock-water::before{background:linear-gradient(oklch(from var(--deep) .2 .04 h/.72),oklch(from var(--deep) .2 .04 h/.5) 30%,oklch(from var(--deep) .2 .04 h/.2) 50%)}.c-clock-water .say{top:26px;translate:none;width:auto;right:20px}.c-clock-water p{margin-top:10px;font-size:var(--text-2);min-height:2.7em}.c-clock-water .jar{height:63%;right:auto;left:50%;translate:-56% 0;bottom:4%}}
+@media (forced-colors:active){.c-clock-water .band::before{background:Highlight}}
+</style>
+<section class="c-clock-water" aria-label="Water clock"><img src="pictures/room-4.webp" alt="A white kitchen with a sink under a bay window"><div class="say"><time role="timer"></time><p></p></div><div class="jar"><canvas aria-hidden="true"></canvas><div class="band" role="slider" tabindex="0" aria-label="Rubber band" aria-valuemin="1" aria-valuemax="59"><span></span></div></div></section>
+<script type="module" async>
+// In the jar: 0 minutes is at the bottom, 60 at the shoulder. Water in a round glass turns the room behind it left to right, so it does here.
+const two = (n) => String(n).padStart(2, '0'), calm = matchMedia('(prefers-reduced-motion:reduce)'), Y = (m) => 474 - m / 60 * 396;
+for (const r of document.querySelectorAll('.c-clock-water')) {
+  const jar = r.querySelector('.jar'), cv = r.querySelector('canvas'), g = cv.getContext('2d'), img = r.querySelector('img'), time = r.querySelector('time'), p = r.querySelector('p'), band = r.querySelector('.band'); let mark = Math.min(55, Math.ceil((new Date().getMinutes() + 5) / 15) * 15) || 15, K = 1, seen = false, C;
+  const ink = (v) => { p.style.color = v; const c = getComputedStyle(p).color; p.style.color = ''; return c; };
+  const shape = (o) => { g.beginPath(); g.moveTo(38 + o, 8); g.lineTo(38 + o, 40); g.bezierCurveTo(38 + o, 56, 10 + o, 60, 10 + o, 92); g.lineTo(10 + o, 462 - o); g.quadraticCurveTo(10 + o, 490 - o, 40, 490 - o); g.lineTo(200, 490 - o); g.quadraticCurveTo(230 - o, 490 - o, 230 - o, 462 - o); g.lineTo(230 - o, 92); g.bezierCurveTo(230 - o, 60, 202 - o, 56, 202 - o, 40); g.lineTo(202 - o, 8); g.closePath(); };
+  const draw = () => {
+    if (!C) return; const d = new Date(), t = Date.now() / 1000, f = calm.matches ? 1 : t % 1, m = d.getMinutes() + (calm.matches ? 0 : d.getSeconds() + t % 1) / 60, y = Y(m); g.setTransform(K, 0, 0, K, 0, 0); g.clearRect(0, 0, 240, 500);
+    g.save(); shape(6); g.clip(); g.fillStyle = 'rgb(255 255 255/.1)'; g.fillRect(0, 0, 240, 500);
+    // the drop lands .55 s into its second and leaves a ring that spreads and dies
+    const age = (f - .5 + 1) % 1, wave = (x) => calm.matches ? 0 : Math.sin(t * 1.7 + x / 34) * 1.2 + Math.sin(t * 2.6 - x / 21) * .7 + Math.sin(Math.abs(x - 120) / 7 - age * 16) * 3.2 * Math.exp(-age * 4.4 - Math.abs(x - 120) / 60), top = (k) => { g.moveTo(16, y + wave(16)); for (let x = 16; x <= 224; x += 4) g.lineTo(x, y + wave(x) * k + (1 - ((x - 120) / 104) ** 2) * 5 * (k < 0 ? -1 : 1)); };
+    g.save(); g.beginPath(); top(1); g.lineTo(240, 500); g.lineTo(0, 500); g.closePath(); g.clip(); if (img.complete && img.naturalWidth) { g.save(); g.translate(240, 0); g.scale(-1, 1); const iw = img.naturalWidth, ih = img.naturalHeight; g.drawImage(img, iw * .3, ih * .12, iw * .56, ih * .88, -20, 60, 280, 440); g.restore(); }
+    let q = g.createLinearGradient(0, y, 0, 490); q.addColorStop(0, C.top); q.addColorStop(1, C.low); g.fillStyle = q; g.fillRect(0, 0, 240, 500); q = g.createLinearGradient(16, 0, 224, 0); for (const [o, c] of [[0, 'rgb(0 0 0/.42)'], [.12, 'rgb(0 0 0/.04)'], [.3, 'rgb(255 255 255/.2)'], [.5, 'rgb(255 255 255/0)'], [.88, 'rgb(0 0 0/.06)'], [1, 'rgb(0 0 0/.46)']]) q.addColorStop(o, c); g.fillStyle = q; g.fillRect(0, 0, 240, 500); g.restore();
+    // the surface, seen a little from above
+    if (m > .05) { g.beginPath(); top(1); for (let x = 224; x >= 16; x -= 4) g.lineTo(x, y + wave(x) * .6 - (1 - ((x - 120) / 104) ** 2) * 6); g.closePath(); g.fillStyle = 'rgb(255 255 255/.5)'; g.fill(); g.strokeStyle = 'rgb(255 255 255/.8)'; g.lineWidth = 1; g.beginPath(); top(1); g.stroke(); }
+    if (!calm.matches && f < .5) { const e = -14 + (y + 14) * (f / .5) ** 2; g.fillStyle = '#fff'; g.beginPath(); g.ellipse(120, e, 2.6, 4.4, 0, 0, 7); g.fill(); g.fillStyle = C.low; g.beginPath(); g.ellipse(120, e + 1, 1.7, 2.6, 0, 0, 7); g.fill(); } g.restore();
+    // the glass
+    shape(0); let e = g.createLinearGradient(10, 0, 230, 0); for (const [o, a] of [[0, .85], [.035, .16], [.07, .05], [.93, .04], [.97, .2], [1, .7]]) e.addColorStop(o, `rgb(255 255 255/${a})`); g.fillStyle = e; g.fill(); g.strokeStyle = 'rgb(255 255 255/.72)'; g.lineWidth = 1.4; g.stroke(); shape(6); g.strokeStyle = 'rgb(0 0 0/.16)'; g.lineWidth = 1; g.stroke();
+    g.fillStyle = 'rgb(255 255 255/.5)'; g.beginPath(); g.roundRect(30, 92, 11, 300, 6); g.fill(); g.fillStyle = 'rgb(255 255 255/.24)'; g.beginPath(); g.roundRect(204, 110, 5, 330, 3); g.fill(); g.beginPath(); g.ellipse(120, 9, 82, 6, 0, 0, 7); g.fillStyle = 'rgb(255 255 255/.36)'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2.2; g.stroke(); g.fillStyle = 'rgb(255 255 255/.3)'; g.beginPath(); g.ellipse(120, 484, 96, 5, 0, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.shadowColor = 'rgb(0 0 0/.5)'; g.shadowBlur = 4 * K; g.font = `650 17px ${getComputedStyle(r).fontFamily}`; g.textBaseline = 'middle'; g.textAlign = 'right'; for (let i = 5; i < 60; i += 5) { const l = i % 15 ? 14 : 34; g.fillRect(194 - l, Y(i) - 1, l, 2); if (!(i % 15)) g.fillText(i, 152, Y(i)); } g.shadowColor = 'transparent';
+  };
+  const say = () => { const d = new Date(), t = `${two(d.getHours())}:${two(d.getMinutes())}`, h = two((d.getHours() + 1) % 24), left = mark - d.getMinutes(), at = `${two(d.getHours())}:${two(mark)}`; if (time.textContent !== t) time.textContent = time.dateTime = t; const w = left > 0 ? `The water reaches the band in ${left} ${left > 1 ? 'minutes' : 'minute'}, and the brim at ${h}:00.` : left ? `The water passed the band at ${at}. Full at ${h}:00.` : 'The water is at the band.'; if (p.textContent !== w) p.textContent = w; time.setAttribute('aria-label', `${t}. ${w}`); band.style.top = `${Y(mark) / 5}%`; band.firstChild.textContent = at; band.ariaValueNow = mark; band.ariaValueText = `${at}. ${w}`; };
+  const put = (m) => { mark = Math.max(1, Math.min(59, Math.round(m))); say(); };
+  band.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); band.focus({ preventScroll: true, focusVisible: false }); band.setPointerCapture(e.pointerId); const y = e.clientY, from = mark, k = 60 / (jar.clientHeight * 396 / 500), go = (q) => put(from - (q.clientY - y) * k), end = () => band.removeEventListener('pointermove', go); band.addEventListener('pointermove', go); band.addEventListener('pointerup', end, { once: true }); band.addEventListener('pointercancel', end, { once: true }); });
+  band.addEventListener('keydown', (e) => { const by = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5 }[e.key]; if (by) { e.preventDefault(); put(mark + by); } });
+  new ResizeObserver(() => { K = jar.clientHeight / 500 * Math.min(2, Math.max(1.5, devicePixelRatio || 1)); cv.width = 240 * K; cv.height = 500 * K; C = { top: ink('oklch(from var(--deep) .8 .07 210/.42)'), low: ink('oklch(from var(--deep) .42 .1 232/.66)') }; draw(); }).observe(jar); img.addEventListener('load', draw);
+  const loop = () => { draw(); if (seen && !calm.matches) requestAnimationFrame(loop); }; new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) loop(); }).observe(r);
+  say(); setInterval(() => { say(); if (calm.matches) draw(); }, 1000);
+}
+</script>

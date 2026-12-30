@@ -1,0 +1,68 @@
+<!--
+id: card-recipe
+title: A wooden box of index cards; the one you want stands up
+use: a small collection people come back to: recipes, contacts, exercises, phrases, up to about eight
+not: hundreds of items; they need a search field
+motion: cards rise and sink with the drag, one after the other, and the nearest settles with a spring; they stand up out of the box, never fade
+keys: Tab to a card's tab, arrows go through the box, Home and End to the first and last
+scene: a wooden box before blue kitchen tiles
+picture: one small photograph a card, any shape
+-->
+<style>
+.c-card-recipe{--ink:oklch(from var(--accent) .24 .03 262);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;width:100%;aspect-ratio:3/2;min-height:38rem;max-height:60rem;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:var(--ink);background:#120b06;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.c-card-recipe>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:brightness(1.25) saturate(1.1) blur(3px);scale:1.02}
+.c-card-recipe :is(.cards,.box){--hh:clamp(38rem,66.667cqi,60rem);--w:min(92cqi,clamp(34rem,74cqi,72rem))}
+.c-card-recipe .cards{position:absolute;inset:0;margin:0;padding:0;list-style:none;cursor:grab}.c-card-recipe .cards:active{cursor:grabbing}
+.c-card-recipe .cards>li{--up:0;position:absolute;left:calc(50% - var(--w)/2);width:var(--w);height:calc(var(--hh)*.66);top:0;z-index:calc(var(--i) + 2);transform:translateY(calc((var(--hh)*.7 + var(--i)*.62rem)*(1 - var(--up)) + 3.4rem*var(--up))) rotate(calc(var(--tilt)*(1 - var(--up)))) scale(calc(.965 + var(--i)*.007 + var(--up)*.035));transform-origin:50% 0;filter:drop-shadow(0 -1px 2px rgb(0 0 0/.14)) drop-shadow(0 18px 22px rgb(0 0 0/calc(.2 + var(--up)*.28)))}
+.c-card-recipe .cards>li.back{z-index:1}
+.c-card-recipe .tab{all:unset;box-sizing:border-box;position:absolute;left:calc(3% + var(--i)*15.7%);top:-2.3rem;width:15.3%;height:3.2rem;display:grid;place-items:start center;padding-top:.62rem;border-radius:18px 18px 0 0;font-weight:600;font-size:clamp(.8125rem,1.55cqi,1.1875rem);line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(oklch(from var(--accent) .97 .022 var(--h)),oklch(from var(--accent) .9 .045 var(--h)) 90%);box-shadow:inset 0 1.5px 1px -.5px #fff}
+.c-card-recipe .tab::before{content:"";position:absolute;inset:-.4rem -1px 0}
+.c-card-recipe .sheet{position:absolute;inset:0;border-radius:26px;overflow:hidden auto;scrollbar-width:none;padding:clamp(18px,3.4cqi,48px) clamp(18px,3.4cqi,48px) 0;background:linear-gradient(170deg,#fff,oklch(from var(--accent) .965 .014 80) 70%);box-shadow:inset 0 1.5px 1px -.5px #fff}
+.c-card-recipe .sheet>*{opacity:calc((var(--up) - .3)*3)}
+.c-card-recipe h3{margin:0 0 clamp(14px,2cqi,26px);font:var(--display-weight) clamp(1.9rem,5.2cqi,5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);max-width:52%;text-wrap:balance}
+.c-card-recipe .two{display:grid;gap:clamp(12px,1.8cqi,24px);width:47%;font-weight:500;font-size:clamp(1rem,1.7cqi,1.4rem);line-height:1.4}
+.c-card-recipe .two ul{margin:0;padding:0;list-style:none;font-weight:600}.c-card-recipe .two p{margin:0;text-wrap:pretty}
+.c-card-recipe .pic{position:absolute;right:12px;top:12px;bottom:0;width:44%}
+.c-card-recipe .pic img{display:block;width:100%;height:100%;object-fit:cover;border-radius:16px 16px 0 0}
+/* The front of the box is frosted glass: the cards stand behind it. */
+.c-card-recipe .box{position:absolute;z-index:20;left:calc(50% - var(--w)/2 - 1.4rem);width:calc(var(--w) + 2.8rem);bottom:-2px;height:calc(var(--hh)*.2);border-radius:34px 34px 0 0;overflow:hidden;color:#fff;background:linear-gradient(rgb(20 12 6/.62),rgb(20 12 6/.76));box-shadow:inset 0 1.5px 1px -.5px rgb(255 255 255/.8),inset 0 0 0 .5px rgb(255 255 255/.34),0 -16px 30px -10px rgb(0 0 0/.45);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:0 clamp(18px,3cqi,44px);pointer-events:none}
+.c-card-recipe .box>*{pointer-events:auto}
+.c-card-recipe .plate{text-align:center;text-wrap:balance;font:600 clamp(1.1875rem,2.5cqi,2rem)/1.2 var(--font-display);letter-spacing:-.025em;text-shadow:0 1px 14px rgb(0 0 0/.5)}
+.c-card-recipe .knob{all:unset;pointer-events:auto;box-sizing:border-box;display:grid;place-items:center;width:clamp(52px,5.8cqi,72px);aspect-ratio:1;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:#14181f;background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 14px 24px -10px rgb(0 0 0/.65);transition:scale .3s var(--spring)}
+.c-card-recipe .knob:active{scale:.92}.c-card-recipe .knob[aria-disabled=true] svg{opacity:.35}
+.c-card-recipe .knob svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-card-recipe .tab:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}.c-card-recipe .knob:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:44rem){.c-card-recipe .cards>li{height:24rem;transform:translateY(calc((25.6rem + var(--i)*.55rem)*(1 - var(--up)) + 3rem*var(--up))) rotate(calc(var(--tilt)*(1 - var(--up)))) scale(calc(.965 + var(--i)*.007 + var(--up)*.035))}.c-card-recipe .sheet{border-radius:22px}.c-card-recipe .two{width:auto;gap:10px}.c-card-recipe .two ul{min-height:7.4rem;padding-right:44%}.c-card-recipe .pic{width:40%;top:auto;bottom:auto;right:14px;top:4.1rem;height:7.4rem}.c-card-recipe .pic img{border-radius:16px}.c-card-recipe h3{white-space:nowrap;max-width:none}.c-card-recipe .tab{border-radius:13px 13px 0 0}.c-card-recipe .box{left:-2px;width:calc(100% + 4px);height:7.4rem;border-radius:28px 28px 0 0}}
+@media (prefers-reduced-motion:reduce){.c-card-recipe .knob{transition:none}}
+@media (max-width:22rem){.c-card-recipe{height:40rem}.c-card-recipe .cards>li{height:27rem;transform:translateY(calc((26.2rem + var(--i)*.62rem)*(1 - var(--up)) + 3rem*var(--up))) rotate(calc(var(--tilt)*(1 - var(--up)))) scale(calc(.965 + var(--i)*.007 + var(--up)*.035))}}
+</style>
+<section class="c-card-recipe" aria-label="Recipes in a box"><img src="pictures/food-5.webp" alt="">
+  <ul class="cards"></ul>
+  <div class="box">
+    <button class="knob" type="button" data-by="-1" aria-label="Card before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><div class="plate" role="status"></div><button class="knob" type="button" data-by="1" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-card-recipe')) {
+  const DATA = [
+    ['Coffee', 'Flat white', 4, 68, 'pictures/food-1.webp', 'A flat white in a white cup', ['18 g coffee, fine', '36 g out, 28 seconds', '120 ml milk'], 'Stop the milk at 60 degrees. Bang the jug once, then pour low and slow.'],
+    ['Bread', 'Rolls overnight', 25, 40, 'pictures/food-2.webp', 'Rolls and long loaves on a floured table', ['500 g strong flour', '340 g water', '10 g salt', '2 g dry yeast'], 'Stir, cover, sleep. Shape in the morning, and give them 25 minutes at 230.'],
+    ['Toast', 'Avocado, properly', 6, 128, 'pictures/food-3.webp', 'A cut avocado with its stone', ['1 ripe avocado', 'Half a lemon', '2 slices, burnt a bit', 'Flaky salt'], 'Mash it with a fork, not a machine. Lemon first, salt last, eat standing.'],
+    ['Soup', 'Tomato, slowly', 50, 22, 'pictures/food-6.webp', 'Tomato soup with bread in a white bowl', ['1 kg soft tomatoes', '2 onions', '1 dry crust', '60 ml olive oil'], 'Forty minutes on low before anything is blended. The crust goes in at the end.'],
+    ['Salad', 'Cold tomatoes', 10, 330, 'pictures/food-4.webp', 'A small tomato on a fork over a blue plate', ['400 g small tomatoes', '1 spoon vinegar', '3 spoons oil', 'Salt, ten minutes'], 'Salt them first and keep what runs out. That is the dressing.'],
+    ['Greens', 'Leeks in butter', 20, 150, 'pictures/work-4.webp', 'Crates of leeks and carrots at a market', ['4 leeks, washed twice', '50 g butter', '1 glass of water', 'Black pepper'], 'Lid on for fifteen, lid off for five. They are done when they slump.']];
+  const ul = s.querySelector('.cards'), plate = s.querySelector('.plate'), knobs = [...s.querySelectorAll('.knob')], calm = matchMedia('(prefers-reduced-motion:reduce)'), N = DATA.length;
+  ul.innerHTML = DATA.map(([tab, name, , h, pic, alt, list, how], i) => `<li style="--i:${i};--h:${h};--tilt:${[-.5, .4, -.2, .5, -.4, .3][i]}deg"><button class="tab" type="button">${tab}</button><div class="sheet"><h3>${name}</h3><div class="two"><ul>${list.map((x) => `<li-x>${x}</li-x>`).join('')}</ul><p>${how}</p></div><div class="pic"><img src="${pic}" alt="${alt}"></div></div></li>`.replaceAll('li-x', 'li class="in"')).join('');
+  const cards = [...ul.children], tabs = cards.map((c) => c.firstChild); let at = 3, x = 3, v = 0, grab, raf = 0, last;
+  const paint = () => cards.forEach((c, i) => { const d = Math.abs(x - i), up = Math.max(0, 1 - d * 1.25), k = up * up * (3 - 2 * up); c.style.setProperty('--up', k.toFixed(4)); c.classList.toggle('back', up > .02); if (up > .02) c.style.zIndex = d < .5 ? 1 : 0; else c.style.zIndex = ''; });
+  const run = (t) => { let dt = Math.min(.2, (t - (last ?? t - 16)) / 1000); last = t; for (; dt > 0; dt -= .004) { v += ((at - x) * 150 - v * 20) * .004; x += v * .004; } if (Math.abs(at - x) < .001 && Math.abs(v) < .01) { x = at; raf = 0; last = undefined; } else raf = requestAnimationFrame(run); paint(); };
+  const set = (i, focus) => { at = Math.max(0, Math.min(N - 1, i)); const [tab, name, min] = DATA[at]; plate.textContent = `${name}, ${min} minutes`; cards.forEach((c, k) => { c.lastChild.inert = k !== at; c.lastChild.ariaHidden = String(k !== at); tabs[k].ariaPressed = String(k === at); tabs[k].tabIndex = k === at ? 0 : -1; }); knobs[0].ariaDisabled = String(at === 0); knobs[1].ariaDisabled = String(at === N - 1); if (focus) tabs[at].focus({ preventScroll: true }); if (calm.matches) { x = at; paint(); } else raf ||= requestAnimationFrame(run); };
+  knobs.forEach((b) => { b.onclick = () => set(at + +b.dataset.by); });
+  tabs.forEach((b, i) => { b.onclick = () => { if (!grab?.moved) set(i); }; b.onkeydown = (e) => { const n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: N - 1 }[e.key]; if (n === undefined) return; e.preventDefault(); set(n, true); }; });
+  ul.addEventListener('pointerdown', (e) => { if (e.button) return; grab = { x: e.clientX, from: x, id: e.pointerId, v: 0, t: e.timeStamp }; });
+  ul.addEventListener('dragstart', (e) => e.preventDefault());
+  s.addEventListener('pointermove', (e) => { if (!grab || grab.up) return; const d = e.clientX - grab.x; if (!grab.moved) { if (Math.abs(d) < 7) return; grab.moved = true; ul.setPointerCapture(grab.id); cancelAnimationFrame(raf); raf = 0; last = undefined; } const n = Math.max(-.3, Math.min(N - .7, grab.from + d / (ul.clientWidth > 700 ? 96 : 54))); grab.v = (n - x) / Math.max(.008, (e.timeStamp - grab.t) / 1000); grab.t = e.timeStamp; x = n; paint(); });
+  const drop = () => { if (!grab || grab.up) return; grab.up = true; if (grab.moved) { v = Math.max(-14, Math.min(14, grab.v)); set(Math.round(x + v * .09)); } setTimeout(() => { grab = undefined; }); };
+  s.addEventListener('pointerup', drop); s.addEventListener('pointercancel', drop);
+  set(3); x = 3; paint();
+}
+</script>

@@ -1,0 +1,62 @@
+<!--
+id: dial
+title: A knob that turns, and says what the number means
+use: one number people set by feel: heat, volume, speed, brightness
+not: an exact number, such as money or a date; give a field. Two numbers; use two sliders
+motion: it turns with the finger and the marks light up behind it; it settles on whole steps; the steam and the warmth of the room follow
+keys: it is a slider: arrows one step, Page Up and Down five, Home and End the ends; a press on the ring goes straight there; the wheel turns it once it is chosen
+picture: what the number does something to, cut out
+-->
+<style>
+/* The room is pale whatever the page wears, cool at sixty degrees and warm at a hundred, so its ink is its own. */
+.c-dial{--at:.5;--i:oklch(from var(--accent) .23 .025 255);--room:color-mix(in oklab,oklch(from var(--accent) .925 .032 225),oklch(from var(--accent) .885 .075 58) calc(var(--at)*100%));container-type:inline-size;color:var(--i);font-family:var(--font-body)}
+.c-dial .all{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(20px,3cqi,40px);justify-items:center;padding:clamp(24px,5cqi,56px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(54% 60% at 30% 24%,color-mix(in oklab,var(--room),#fff 62%),#0000),linear-gradient(var(--room) 48%,color-mix(in oklab,var(--room),#000 10%) 80%,color-mix(in oklab,var(--room),#000 5%))}
+.c-dial .means{position:relative;z-index:1;justify-self:stretch}
+.c-dial .means label{font-weight:600}
+.c-dial .means h3{margin:10px 0 12px;font:var(--display-weight) clamp(2.2rem,6.4cqi,4rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-dial .means p{margin:0;max-width:30ch;min-height:3em;font-weight:500;font-size:clamp(1.0625rem,1.8cqi,1.2rem);line-height:1.45;text-wrap:pretty}
+.c-dial .pot{position:relative;width:min(17rem,64cqi)}
+.c-dial .pot img{display:block;width:100%;filter:drop-shadow(0 16px 12px rgb(0 0 0/.26))}
+.c-dial .steam{position:absolute;left:-3%;bottom:70%;width:46%;overflow:visible;fill:none;stroke:#fff;stroke-width:13;stroke-linecap:round;filter:blur(7px);opacity:calc(var(--at)*1.15 - .1);transform-origin:40% 100%;scale:1 calc(.45 + var(--at)*.75);transition:opacity .3s,scale .3s var(--ease-out)}
+@container (min-width:46rem){.c-dial .all{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:clamp(32px,7cqi,88px);min-height:34rem}.c-dial .ring{grid-area:1/2/3;align-self:center}.c-dial .means{min-height:14rem}.c-dial .pot{width:min(19rem,34cqi);align-self:end;justify-self:start}}
+.c-dial .ring{position:relative;width:min(24rem,76cqi,44cqi + 6rem);aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-dial .ring.held{cursor:grabbing}
+.c-dial .marks{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c-dial .marks line{stroke:color-mix(in oklab,var(--i) 34%,transparent);stroke-width:1;stroke-linecap:round;transition:stroke .13s}
+.c-dial .marks .on{stroke:oklch(from var(--accent) .56 .17 38);stroke-width:1.5}
+/* The knob: a cap with a turned edge and a shallow dish, lit from above. The dish is lit the other way round, which is what makes it a dish. */
+.c-dial .knob{position:absolute;inset:15%;border-radius:50%;background:linear-gradient(170deg,#fff,color-mix(in oklab,var(--room),#fff 58%) 80%);box-shadow:inset 0 1.5px 1px #fff,inset 0 -2px 3px rgb(0 0 0/.09),0 0 0 .5px rgb(0 0 0/.14),0 2px 3px rgb(0 0 0/.14),0 12px 18px -6px rgb(0 0 0/.22),0 38px 50px -20px rgb(0 0 0/.4);transition:box-shadow .2s}
+.c-dial .knob::before{content:"";position:absolute;inset:11%;border-radius:50%;background:linear-gradient(170deg,color-mix(in oklab,var(--room),#000 6%),color-mix(in oklab,var(--room),#fff 84%) 78%);box-shadow:inset 0 2px 5px rgb(0 0 0/.1),0 1px 0 #fff}
+.c-dial .held .knob{box-shadow:inset 0 1.5px 1px #fff,inset 0 -2px 3px rgb(0 0 0/.09),0 0 0 .5px rgb(0 0 0/.18),0 2px 3px rgb(0 0 0/.14),0 8px 14px -4px rgb(0 0 0/.26),0 26px 36px -16px rgb(0 0 0/.42)}
+.c-dial .hand{position:absolute;inset:0;rotate:calc(-135deg + var(--at)*270deg);transition:rotate .17s var(--ease-out)}
+.c-dial .held .hand{transition-duration:0s}
+.c-dial .hand::after{content:"";position:absolute;top:2.6%;left:calc(50% - 4px);width:8px;height:6.4%;border-radius:4px;background:oklch(from var(--accent) .56 .17 38);box-shadow:inset 0 1px 1.5px rgb(0 0 0/.34),0 1px 0 #fff}
+.c-dial .n{position:absolute;inset:0;display:grid;place-items:center;padding-left:.16em;font:var(--display-weight) clamp(3.2rem,8.6cqi,5.25rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;pointer-events:none}
+.c-dial input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.c-dial .ring:has(:focus-visible) .knob{outline:3px solid var(--i);outline-offset:4px}
+@media (forced-colors:active){.c-dial .marks line{stroke:GrayText}.c-dial .marks .on{stroke:Highlight}.c-dial .knob{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-dial *{transition:none!important}}
+</style>
+<div class="c-dial"><div class="all">
+  <div class="means"><label for="c-dial-heat">Water for the tea</label><h3>Green tea</h3><p>Two minutes. Hotter than this and it turns bitter.</p></div>
+  <div class="pot"><svg class="steam" viewBox="0 0 100 130" aria-hidden="true"><path d="M20 126C4 98 40 84 22 54S30 18 24 4M44 116c-12-22 18-36 6-62S56 20 60 8"/></svg><img src="pictures/thing-9.webp" alt="A white porcelain teapot with red scrolls"></div>
+  <div class="ring"><svg class="marks" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="knob"><div class="hand"></div><div class="n" aria-hidden="true">80°</div></div><input type="range" id="c-dial-heat" min="60" max="100" step="1" value="80"></div>
+</div></div>
+<script type="module" async>
+// What the number means, from this value up. A knob that only shows a number leaves the thinking to the person.
+const MEANS = [[60, 'The best shaded green', 'Ninety seconds, little water, and the same leaves twice more.'], [70, 'White tea', 'Four minutes. It is hard to spoil.'], [76, 'Green tea', 'Two minutes. Hotter than this and it turns bitter.'], [86, 'Oolong', 'Three minutes, and up to five more cups from the same leaves.'], [94, 'Black tea, or with milk', 'Just off the boil. Four minutes, five with milk.'], [99, 'Herbs and ginger', 'A full boil, and ten minutes with the lid on.']];
+for (const d of document.querySelectorAll('.c-dial')) {
+  const ring = d.querySelector('.ring'), input = d.querySelector('input'), n = d.querySelector('.n'), svg = d.querySelector('.marks'), h = d.querySelector('h3'), p = d.querySelector('.means p'), min = +input.min, max = +input.max, count = max - min + 1;
+  svg.innerHTML = Array.from({ length: count }, (_, i) => `<line x1="50" y1="${(min + i) % 10 ? 4.500 : 1}" x2="50" y2="9.500" transform="rotate(${-135 + 270 * i / (count - 1)} 50 50)"/>`).join(''); const lines = [...svg.children];
+  const paint = () => { const v = +input.value, m = MEANS.findLast((x) => v >= x[0]); d.style.setProperty('--at', (v - min) / (max - min)); n.textContent = `${v}°`; lines.forEach((l, i) => l.classList.toggle('on', i <= v - min)); h.textContent = m[1]; p.textContent = m[2]; input.ariaValueText = `${v} degrees, ${m[1]}`; };
+  input.addEventListener('input', paint); input.addEventListener('keydown', (e) => { const by = { PageUp: 5, PageDown: -5 }[e.key]; if (by) { e.preventDefault(); input.value = +input.value + by; paint(); } }); paint();
+  // The angle under the finger. In the gap at the bottom it stays at whichever end it came from.
+  const turn = (e, first) => { const r = ring.getBoundingClientRect(), a = Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) * 180 / Math.PI, was = +input.value; let to = Math.abs(a) > 135 ? (was - min < (max - min) / 2 ? 0 : 1) : (a + 135) / 270; if (first && Math.abs(a) > 135) to = a < 0 ? 0 : 1; if (!first && Math.abs(to - (was - min) / (max - min)) > 0.6) return; input.value = Math.round(min + to * (max - min)); paint(); };
+  let grab = 0, held = false;
+  ring.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); held = true; ring.setPointerCapture(e.pointerId); const r = ring.getBoundingClientRect(); grab = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) > r.width * 0.36; if (grab) turn(e, true); ring.classList.add('held'); input.focus({ focusVisible: false, preventScroll: true }); });
+  // The wheel turns it only once it has been chosen; otherwise the page scrolls, as anyone would expect.
+  let roll = 0; ring.addEventListener('wheel', (e) => { if (document.activeElement !== input) return; e.preventDefault(); roll -= e.deltaY || e.deltaX; const by = Math.trunc(roll / 24); if (by) { roll -= by * 24; input.value = +input.value + by; paint(); } }, { passive: false });
+  ring.addEventListener('pointermove', (e) => { if (held) turn(e); });
+  for (const t of ['pointerup', 'pointercancel']) ring.addEventListener(t, () => { if (!held) return; held = false; ring.classList.remove('held'); input.dispatchEvent(new Event('change', { bubbles: true })); });
+}
+</script>

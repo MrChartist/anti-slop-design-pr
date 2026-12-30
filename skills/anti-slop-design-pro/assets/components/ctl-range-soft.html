@@ -1,0 +1,51 @@
+<!--
+id: ctl-range-soft
+title: From here to there on a soft track, and the piece between moves whole
+use: two limits that belong together: how warm a room may get, what hours suit you, what you want to spend
+not: a single value, or limits that have to be typed to the cent
+motion: the cushion gives under the finger and stretches a little when pulled, then is itself again; numbers go with it
+keys: three places to stop at: from, to, and both together. Arrows half a degree, Page Up and Page Down two degrees
+-->
+<style>
+.c-ctl-range-soft{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-ctl-range-soft *{box-sizing:border-box}
+.c-ctl-range-soft :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-ctl-range-soft :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-ctl-range-soft :where(p){text-wrap:pretty}
+.c-ctl-range-soft button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-ctl-range-soft img{display:block;max-width:none}
+.c-ctl-range-soft :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-ctl-range-soft [hidden]{display:none!important}
+.c-ctl-range-soft .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ctl-range-soft{color:oklch(from var(--accent) .27 .03 290);background:radial-gradient(80% 120% at 12% 0,oklch(from var(--accent) .97 .025 230),#0000),radial-gradient(80% 120% at 100% 100%,oklch(from var(--accent) .93 .05 62),#0000),oklch(from var(--accent) .945 .012 300)}
+.c-ctl-range-soft .in{padding:clamp(28px,5.4cqi,62px) clamp(18px,4.4cqi,50px) clamp(24px,4.4cqi,48px);display:grid;gap:clamp(30px,5cqi,56px)}
+.c-ctl-range-soft h2{font-size:clamp(4rem,15.4cqi,10.6rem);line-height:.8;letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap}.c-ctl-range-soft h2 span{font-size:.34em;letter-spacing:-.03em;margin:0 .3em 0 .24em;vertical-align:.1em}
+.c-ctl-range-soft .tr{position:relative;height:clamp(104px,14cqi,136px);border-radius:99px;background:linear-gradient(oklch(from var(--accent) .885 .014 295),oklch(from var(--accent) .925 .012 300));box-shadow:inset 0 10px 18px -6px oklch(from var(--accent) .5 .05 290/.42),inset 0 2px 3px oklch(from var(--accent) .5 .05 290/.3),inset 0 -2px 2px #fff,0 1px 0 #fff}
+.c-ctl-range-soft .run{position:absolute;inset:10px}
+.c-ctl-range-soft .mid{position:absolute;top:0;bottom:0;border-radius:99px;cursor:grab;touch-action:none;background:var(--g) var(--gx) 0/var(--gw) 100% no-repeat;box-shadow:inset 0 3px 3px rgb(255 255 255/.6),inset 0 -12px 18px -6px oklch(from var(--accent) .4 .14 20/.34),inset 0 0 0 1px rgb(255 255 255/.24),0 12px 20px -8px oklch(from var(--accent) .4 .08 300/.62);--g:linear-gradient(90deg,oklch(from var(--accent) .62 .17 256),oklch(from var(--accent) .72 .13 225) 30%,oklch(from var(--accent) .82 .13 150) 46%,oklch(from var(--accent) .86 .16 92) 60%,oklch(from var(--accent) .74 .19 52) 78%,oklch(from var(--accent) .62 .22 30))}.c-ctl-range-soft .mid:active{cursor:grabbing}
+.c-ctl-range-soft .mid::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:22px;margin:-11px -15px;background:radial-gradient(circle,oklch(from var(--accent) .3 .06 290/.55) 2.2px,#0000 2.8px) 0 0/10px 11px}
+.c-ctl-range-soft .k{position:absolute;top:0;bottom:0;aspect-ratio:1;translate:-50% 0;border-radius:50%;display:grid;place-items:center;cursor:grab;touch-action:none;background:radial-gradient(circle at 50% 24%,#fff,oklch(from var(--accent) .93 .01 300));box-shadow:inset 0 2px 2px #fff,inset 0 -5px 9px oklch(from var(--accent) .5 .04 295/.24),0 2px 4px oklch(from var(--accent) .35 .05 295/.32),0 14px 22px -8px oklch(from var(--accent) .32 .06 295/.62);transition:scale .4s var(--spring)}.c-ctl-range-soft .k:active{scale:.94;cursor:grabbing}.c-ctl-range-soft .k b{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:inset 0 1px 2px rgb(0 0 0/.35)}
+.c-ctl-range-soft .tr :focus-visible{outline:3px solid oklch(from var(--accent) .3 .06 290);outline-offset:3px}
+.c-ctl-range-soft .sc{display:flex;justify-content:space-between;margin:14px 0 0;padding:0 clamp(28px,5cqi,50px);font-weight:600;font-variant-numeric:tabular-nums}.c-ctl-range-soft .sc i{font-style:normal}
+.c-ctl-range-soft .say{display:grid;grid-template-columns:1fr 1fr;gap:14px clamp(20px,4cqi,50px);font-size:clamp(1.1875rem,2.3cqi,1.5rem);line-height:1.3;font-weight:550}.c-ctl-range-soft .say p{text-wrap:balance;max-width:24rem}
+@container (max-width:39.99rem){.c-ctl-range-soft .say{grid-template-columns:1fr}.c-ctl-range-soft .tr{height:92px}}
+@media (forced-colors:active){.c-ctl-range-soft .mid{background:Highlight;forced-color-adjust:none}.c-ctl-range-soft .k{outline:2px solid ButtonText}}
+</style>
+<section class="c-ctl-range-soft" aria-labelledby="ctl-range-soft-h"><div class="in"><h2 id="ctl-range-soft-h" aria-label="How warm the room may be"></h2><div><div class="tr"><div class="run"><div class="mid" role="slider" tabindex="0" aria-label="Both together"></div><div class="k" role="slider" tabindex="0" aria-label="Not colder than"><b></b></div><div class="k" role="slider" tabindex="0" aria-label="Not warmer than"><b></b></div></div></div><div class="sc" aria-hidden="true"></div></div><div class="say"><p></p><p></p></div></div></section>
+<script type="module" async>
+const LOW = 12, HIGH = 28, STEP = .5, GAP = 1, deg = (v) => `${v % 1 ? v.toFixed(1) : v}°`;
+for (const s of document.querySelectorAll('.c-ctl-range-soft')) {
+  const $ = (q) => s.querySelector(q), h = $('h2'), run = $('.run'), mid = $('.mid'), K = [...s.querySelectorAll('.k')], sc = $('.sc'), P = [...s.querySelectorAll('.say p')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let v = [17, 21], x = [17, 21], u = [0, 0], raf = 0, last = 0;
+  const say = () => { h.innerHTML = `${deg(v[0])}<span>to</span>${deg(v[1])}`; const w = v[1] - v[0]; P[0].textContent = v[0] < 15 ? `The heating waits until it is ${deg(v[0])}. Fine for a hall, cold for a bed.` : v[0] > 20 ? `The heating keeps it at ${deg(v[0])} or more, day and night.` : `At ${deg(v[0])} the heating comes on.`; P[1].textContent = w < 2 ? `At ${deg(v[1])} the window opens. With so little between, both will be busy.` : `At ${deg(v[1])} the window opens. In between, nothing runs at all.`;
+    [[mid, LOW, HIGH - w, v[0], `${deg(v[0])} to ${deg(v[1])}`], [K[0], LOW, v[1] - GAP, v[0], deg(v[0])], [K[1], v[0] + GAP, HIGH, v[1], deg(v[1])]].forEach(([e, a, b, n, t]) => { e.ariaValueMin = a; e.ariaValueMax = b; e.ariaValueNow = n; e.ariaValueText = t.replaceAll('°', ' degrees'); }); };
+  /* The cushion reaches past both caps, so its ends are round where they are. However near the two values come, a piece as wide as a finger stays between them to hold it by. */
+  const put = () => { const W = run.clientWidth, H = run.clientHeight, at = (n) => H / 2 + (n - LOW) / (HIGH - LOW) * (W - H * 2.4), a = at(x[0]), b = at(x[1]) + H * 1.4; mid.style.left = `${a - H / 2}px`; mid.style.width = `${b - a + H}px`; mid.style.setProperty('--gw', `${W}px`); mid.style.setProperty('--gx', `${H / 2 - a}px`); const q = Math.min(.07, Math.abs(u[0] + u[1]) * .0016); mid.style.transform = q > .001 ? `scaleY(${1 - q})` : ''; K.forEach((k, i) => { k.style.left = `${[a, b][i]}px`; k.style.setProperty('--c', `color-mix(in oklab,oklch(from var(--accent) .66 .2 32) ${(x[i] - LOW) / (HIGH - LOW) * 100}%,oklch(from var(--accent) .62 .15 245))`); }); };
+  const go = () => { if (calm.matches) { x = [...v]; u = [0, 0]; put(); return; } if (raf) return; last = performance.now(); const f = (n) => { let dt = Math.min(.2, (n - last) / 1000); last = n; while (dt > 0) { const q = Math.min(.004, dt); for (const i of [0, 1]) { u[i] += ((v[i] - x[i]) * 420 - u[i] * 30) * q; x[i] += u[i] * q; } dt -= q; } if ([0, 1].every((i) => Math.abs(v[i] - x[i]) < .003 && Math.abs(u[i]) < .03)) { x = [...v]; u = [0, 0]; raf = 0; } else raf = requestAnimationFrame(f); put(); }; raf = requestAnimationFrame(f); };
+  const set = (k, n) => { n = Math.round(n / STEP) * STEP; if (k === 2) { const w = v[1] - v[0]; n = Math.max(LOW, Math.min(HIGH - w, n)); v = [n, n + w]; } else if (k) v[1] = Math.max(v[0] + GAP, Math.min(HIGH, n)); else v[0] = Math.max(LOW, Math.min(v[1] - GAP, n)); say(); go(); };
+  sc.innerHTML = `<i>${LOW}°</i><i>${HIGH}°</i>`;
+  [...K, mid].forEach((e, k) => { let g = null; e.addEventListener('pointerdown', (d) => { if (d.button) return; d.preventDefault(); d.stopPropagation(); e.focus({ preventScroll: true }); e.setPointerCapture(d.pointerId); g = { x: d.clientX, v: v[k === 1 ? 1 : 0] }; }); e.addEventListener('pointermove', (d) => { if (g) set(k, g.v + (d.clientX - g.x) / (run.clientWidth - run.clientHeight * 2.4) * (HIGH - LOW)); }); for (const n of ['pointerup', 'pointercancel']) e.addEventListener(n, () => { g = null; });
+    e.addEventListener('keydown', (d) => { const n = v[k === 1 ? 1 : 0], t = { ArrowRight: n + STEP, ArrowUp: n + STEP, ArrowLeft: n - STEP, ArrowDown: n - STEP, PageUp: n + 2, PageDown: n - 2, Home: LOW, End: HIGH }[d.key]; if (t === undefined) return; d.preventDefault(); set(k, t); }); });
+  /* A press on the empty track sends the nearer cap there. */
+  $('.tr').addEventListener('pointerdown', (d) => { if (d.button || d.target.closest('[role=slider]')) return; const b = run.getBoundingClientRect(), H = run.clientHeight, r = d.clientX > K[1].getBoundingClientRect().left ? 1 : 0; set(r, LOW + (d.clientX - b.left - H * (r ? 1.9 : .5)) / (b.width - H * 2.4) * (HIGH - LOW)); }); new ResizeObserver(put).observe(run); say(); put();
+}
+</script>

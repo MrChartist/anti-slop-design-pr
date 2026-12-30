@@ -1,0 +1,66 @@
+<!--
+id: ctl-rope-switch
+title: A drop of honey that has to let go of one side
+use: one choice between two, where the change is worth a second: sweet or plain, summer or winter, ours or yours
+not: a settings page with many switches; the honey would take the eye each time
+motion: the drop follows the hand 1:1 and stays joined to where it was by a neck that thins and breaks; the other side reaches out and takes it
+keys: Tab to the dish, Space sends the drop over; it is a switch to a screen reader
+scene: a white dish with two hollows; the honey is one drawn outline
+-->
+<style>
+.c-ctl-rope-switch{--v:0;--ink2:oklch(from var(--accent) .3 .07 55);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink2);font-family:var(--font-body);background:radial-gradient(80% 70% at 50% -10%,rgb(255 255 255/.7),#0000),color-mix(in oklab,oklch(from var(--accent) .85 .16 82) calc(var(--v)*100%),oklch(from var(--accent) .87 .05 175))}
+.c-ctl-rope-switch::before{content:"";display:block;height:25rem}
+.c-ctl-rope-switch .row{position:absolute;inset:0 clamp(18px,4cqi,44px);display:grid;grid-template-columns:1fr minmax(0,28rem) 1fr;align-items:center;gap:clamp(10px,2cqi,24px)}
+.c-ctl-rope-switch h2{margin:0;font:var(--display-weight) clamp(2.6rem,8.4cqi,7rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);transition:opacity .3s}
+.c-ctl-rope-switch h2:last-of-type{text-align:right}
+.c-ctl-rope-switch .no{opacity:.78}
+.c-ctl-rope-switch label{position:relative;display:block;aspect-ratio:480/210;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-rope-switch label:active{cursor:grabbing}
+.c-ctl-rope-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.c-ctl-rope-switch .dish{position:absolute;inset:0;border-radius:999px;background:linear-gradient(oklch(from var(--accent) .9 .012 80),#fff 60%);box-shadow:inset 0 3px 5px rgb(0 0 0/.14),inset 0 16px 26px -10px rgb(0 0 0/.16),0 0 0 9px #fff,0 0 0 10px rgb(0 0 0/.05),0 26px 34px -6px rgb(0 0 0/.24),0 8px 8px -2px rgb(0 0 0/.12)}
+.c-ctl-rope-switch .dish::before,.c-ctl-rope-switch .dish::after{content:"";position:absolute;top:50%;width:31%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 50% 85%,#fff,oklch(from var(--accent) .87 .015 80));box-shadow:inset 0 6px 12px rgb(0 0 0/.18),0 2px 1px #fff}
+.c-ctl-rope-switch .dish::before{left:23%}.c-ctl-rope-switch .dish::after{left:77%}
+.c-ctl-rope-switch :focus-visible~.dish{outline:3px solid var(--ink2);outline-offset:14px}
+.c-ctl-rope-switch label svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c-ctl-rope-switch p{position:absolute;left:0;right:0;bottom:clamp(20px,3.4cqi,34px);margin:0;padding:0 22px;text-align:center;font-weight:600;font-size:clamp(1.0625rem,2.4cqi,1.5rem)}
+@container (max-width:44rem){.c-ctl-rope-switch::before{content:"";display:block;height:25rem}
+.c-ctl-rope-switch .row{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:center;gap:30px 0;padding-bottom:26px}.c-ctl-rope-switch label{grid-area:2/1/3/3;justify-self:center;width:min(100%,26rem)}.c-ctl-rope-switch h2{font-size:clamp(2.6rem,13cqi,4rem)}}
+@media (forced-colors:active){.c-ctl-rope-switch .dish{border:2px solid ButtonText}.c-ctl-rope-switch .body{fill:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-ctl-rope-switch *{transition:none!important}}
+</style>
+<section class="c-ctl-rope-switch" aria-label="Tea, plain or with honey"><div class="row">
+  <h2>Plain</h2>
+  <label><input type="checkbox" role="switch" aria-label="Honey in the tea"><span class="dish"></span><svg viewBox="0 0 480 210" aria-hidden="true"><defs>
+    <linearGradient id="ctl-rope-switch-h" gradientUnits="userSpaceOnUse" x1="0" y1="38" x2="0" y2="172"><stop stop-color="oklch(from var(--accent) .74 .17 66)"/><stop offset=".5" stop-color="oklch(from var(--accent) .7 .18 62)"/><stop offset="1" stop-color="oklch(from var(--accent) .87 .17 86)"/></linearGradient>
+    <filter id="ctl-rope-switch-s" x="-30%" y="-30%" width="160%" height="190%"><feGaussianBlur stdDeviation="9"/></filter><filter id="ctl-rope-switch-i" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter><clipPath id="ctl-rope-switch-c"><path class="p"/></clipPath></defs>
+    <path class="p" transform="translate(0 17)" fill="oklch(from var(--accent) .6 .17 60)" fill-opacity=".6" filter="url(#ctl-rope-switch-s)"/><path class="p body" fill="url(#ctl-rope-switch-h)"/>
+    <g clip-path="url(#ctl-rope-switch-c)"><path class="p" fill="none" stroke="oklch(from var(--accent) .5 .15 48)" stroke-width="13" filter="url(#ctl-rope-switch-i)" stroke-opacity=".75"/><path class="p" transform="translate(0 -7)" fill="none" stroke="oklch(from var(--accent) .96 .12 96)" stroke-width="7" filter="url(#ctl-rope-switch-i)" stroke-opacity=".8"/></g>
+    <path class="g1" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-opacity=".9"/><circle class="g2" r="4.5" fill="#fff" fill-opacity=".85"/></svg></label>
+  <h2>Sweet</h2></div>
+  <p role="status">Tea, as it comes.</p>
+</section>
+<script type="module" async>
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), A = 110, B = 370, Y = 105, R = 61, BREAK = 178, DEW = 11, clip = (v, a, b) => Math.max(a, Math.min(b, v)), f = (n) => n.toFixed(1);
+// Where the skin between two drops on one line leaves each of them, and how far it bends: null when they are too far apart.
+const skin = (p, q, far) => { const d = q.x - p.x; if (d > far) return null; const k = 1 - d / far, on = d < p.r + q.r, u1 = on ? Math.acos((p.r ** 2 + d * d - q.r ** 2) / (2 * p.r * d)) : 0, u2 = on ? Math.acos((q.r ** 2 + d * d - p.r ** 2) / (2 * q.r * d)) : 0, m = Math.acos(clip((p.r - q.r) / d, -1, 1)), s = .22 + .4 * k, a = u1 + (m - u1) * s, b = Math.PI - u2 - (Math.PI - u2 - m) * s, P = [p.x + p.r * Math.cos(a), p.r * Math.sin(a)], Q = [q.x + q.r * Math.cos(b), q.r * Math.sin(b)], h = Math.hypot(Q[0] - P[0], Q[1] - P[1]) * .42, low = 1.3 + 5 * k;
+  return { P, Q, I: [P[0] + h * Math.sin(a), Math.max(low, P[1] - h * Math.cos(a))], J: [Q[0] - h * Math.sin(b), Math.max(low, Q[1] + h * Math.cos(b))] }; };
+// One outline round everything that touches: over the top to the right, and back underneath.
+const outline = (drops, far) => { let l = drops.filter((p, i) => !drops.some((q, j) => i !== j && (q.r > p.r || q.r === p.r && j < i) && Math.abs(p.x - q.x) + p.r <= q.r + .6)).sort((p, q) => p.x - q.x), out = '', top, low, one; const A1 = (r, x, y) => `A${f(r)} ${f(r)} 0 0 1 ${f(x)} ${f(y)}`;
+  l.forEach((p, i) => { if (!top) { one = p; top = `M${f(p.x - p.r)} ${Y}`; low = ''; } const n = l[i + 1], k = n && skin(p, n, far(p, n)); if (k) { const { P, Q, I, J } = k; top += `${A1(p.r, P[0], Y - P[1])}C${f(I[0])} ${f(Y - I[1])} ${f(J[0])} ${f(Y - J[1])} ${f(Q[0])} ${f(Y - Q[1])}`; low = `${A1(n.r, Q[0], Y + Q[1])}C${f(J[0])} ${f(Y + J[1])} ${f(I[0])} ${f(Y + I[1])} ${f(P[0])} ${f(Y + P[1])}` + low; } else { out += `${top}${A1(p.r, p.x + p.r, Y)}${low}${A1(one.r, one.x - one.r, Y)}z`; top = null; } }); return out; };
+for (const s of document.querySelectorAll('.c-ctl-rope-switch')) {
+  const $ = (q) => s.querySelector(q), dish = $('label'), key = $('input'), paths = s.querySelectorAll('.p'), [plain, sweet] = s.querySelectorAll('h2'), say = $('p');
+  let x = A, vx = 0, tail = A, vt = 0, stuck = true, to = A, held = null, mine = false, raf = 0, last = 0;
+  const draw = () => { const d = Math.abs(x - tail), k = Math.min(1, d / BREAK), rh = R * (1 - .2 * k), rt = R * (1 - .72 * k ** .8), o = outline([{ x: A, r: DEW }, { x: B, r: DEW }, { x: tail, r: rt }, { x, r: rh }], (p, q) => p.r === DEW || q.r === DEW ? p.r + q.r + 46 : BREAK * 1.06);
+    for (const p of paths) p.setAttribute('d', o); const g = rh * .7; $('.g1').setAttribute('d', `M${f(x - g * .86)} ${f(Y - g * .34)}Q${f(x - g * .6)} ${f(Y - g * .92)} ${f(x + g * .1)} ${f(Y - g * .98)}`); $('.g2').setAttribute('cx', x + g * .5); $('.g2').setAttribute('cy', Y - g * .82); s.style.setProperty('--v', clip((x - A) / (B - A), 0, 1).toFixed(3)); };
+  const move = (dt) => { for (; dt > 0; dt -= .004) { if (!held) { vx += (210 * (to - x) - 17 * vx) * .004; x += vx * .004; } if (stuck && Math.abs(x - tail) > BREAK) stuck = false; if (!stuck) { vt += (340 * (x - tail) - 24 * vt) * .004; tail += vt * .004; if (Math.abs(tail - x) < 1 && Math.abs(x - (x < 240 ? A : B)) < 20) { stuck = true; tail = x < 240 ? A : B; vt = 0; } } } };
+  const step = (t) => { move(Math.min(.2, (t - last) / 1000)); last = t; draw(); if (held || Math.abs(to - x) > .1 || Math.abs(vx) > .5 || Math.abs(tail - x) > .3) raf = requestAnimationFrame(step); else { raf = 0; rest(); } };
+  const rest = () => { x = tail = to; vx = vt = 0; stuck = true; draw(); }, go = () => { if (calm.matches && !held) return rest(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const tell = () => { const on = key.checked; to = on ? B : A; plain.classList.toggle('no', on); sweet.classList.toggle('no', !on); say.textContent = on ? 'Tea, with a spoon of honey in it.' : 'Tea, as it comes.'; go(); };
+  const set = (on) => { if (on !== key.checked) { key.checked = on; key.dispatchEvent(new Event('change', { bubbles: true })); } tell(); };
+  dish.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); mine = true; dish.setPointerCapture(e.pointerId); key.focus({ preventScroll: true, focusVisible: false }); held = { at: e.clientX, x, far: 0, t: e.timeStamp, k: 480 / dish.clientWidth }; });
+  dish.addEventListener('pointermove', (e) => { if (!held) return; const d = (e.clientX - held.at) * held.k, n = clip(held.x + d, A - 26, B + 26), dt = Math.max(4, e.timeStamp - held.t) / 1000; held.far = Math.max(held.far, Math.abs(d)); held.t = e.timeStamp; vx = (n - x) / dt * .7; x = n; go(); });
+  dish.addEventListener('pointerup', () => { if (!held) return; const tap = held.far < 5; held = null; set(tap ? !key.checked : x + clip(vx, -900, 900) * .12 > 240); }); dish.addEventListener('pointercancel', () => { held = null; go(); });
+  dish.addEventListener('click', (e) => { if (mine && e.target !== key) e.preventDefault(); mine = false; }); key.addEventListener('click', tell);
+  to = key.checked ? B : A; plain.classList.toggle('no', key.checked); sweet.classList.toggle('no', !key.checked); rest();
+}
+</script>

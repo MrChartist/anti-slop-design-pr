@@ -1,0 +1,77 @@
+<!--
+id: nav-tab-find
+title: Tabs that fold away for a search field
+use: a phone app where people browse and look things up about as often
+not: a place with twenty things in it; a list is quicker than typing
+motion: the tabs draw into one round button while the round search button stretches into a field, 450ms on a spring; what is found rises above the field as you type
+keys: Tab reaches the search button, Enter opens it; arrow up goes into what was found, Enter goes to the nearest one, Escape folds it back
+picture: one a place, filling the screen, calm at the top
+-->
+<style>
+.c-nav-tab-find{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(90% 80% at 50% 0,oklch(from var(--accent) .97 .02 200),oklch(from var(--accent) .88 .045 205))}
+.c-nav-tab-find .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,25rem);height:44rem;margin:clamp(34px,5cqi,56px) 0;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.16),0 50px 80px -34px rgb(0 0 0/.6)}
+.c-nav-tab-find svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@container (max-width:34rem){.c-nav-tab-find .phone{width:100%;margin:0;border-radius:0;box-shadow:none}.c-nav-tab-find .air{display:none}}
+.c-nav-tab-find .pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s var(--ease-out)}.c-nav-tab-find .pics .off{opacity:0}
+.c-nav-tab-find .pics::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.5),rgb(0 0 0/.18) 38%,#0000 56%)}
+.c-nav-tab-find .say{position:absolute;inset:34px 28px auto}
+.c-nav-tab-find h2{margin:0 0 10px;max-width:9ch;font:var(--display-weight) 3.4rem/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-nav-tab-find .say p{margin:0;font-weight:600}
+.c-nav-tab-find nav{position:absolute;inset:auto 16px 18px;height:66px;color:var(--ink)}
+.c-nav-tab-find .box{position:absolute;bottom:0;overflow:hidden;box-sizing:border-box;height:66px;border-radius:min(var(--radius-control),33px);background:color-mix(in oklab,var(--surface) 92%,transparent);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);transition:width .45s var(--spring)}
+.c-nav-tab-find .tabs{left:0;width:calc(100% - 76px)}.c-nav-tab-find .find{right:0;width:66px}
+.c-nav-tab-find .open .tabs{width:66px}.c-nav-tab-find .open .find{width:calc(100% - 76px)}
+.c-nav-tab-find .tabs ul{position:relative;display:flex;margin:0;padding:5px;list-style:none;height:56px}
+.c-nav-tab-find .tabs i{position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/3);translate:calc(var(--at,0)*100%) 0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:translate .42s var(--spring),opacity .2s}
+.c-nav-tab-find .tabs li{flex:1 1 0;min-width:0;transition:flex-grow .45s var(--spring),opacity .2s}
+.c-nav-tab-find nav a,.c-nav-tab-find .press{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.c-nav-tab-find .tabs a{display:grid;place-content:center;justify-items:center;height:56px;border-radius:min(var(--radius-control),99px);font-size:.8125rem;font-weight:600;line-height:1.35}
+.c-nav-tab-find .tabs a span{overflow:hidden;height:1.35em;transition:height .3s var(--ease-out),opacity .2s}
+.c-nav-tab-find .open .tabs i{opacity:0}.c-nav-tab-find .open .tabs li:not(.now){flex-grow:0;opacity:0;visibility:hidden}.c-nav-tab-find .open .tabs a span{height:0;opacity:0}
+.c-nav-tab-find .press{position:absolute;left:0;top:0;display:grid;place-items:center;width:66px;height:66px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}.c-nav-tab-find .press svg{width:26px;height:26px}
+.c-nav-tab-find input{position:absolute;inset:0 56px 0 60px;width:calc(100% - 116px);height:100%;padding:0;border:0;outline:0;background:none;color:inherit;font:550 1.125rem var(--font-body);opacity:0;visibility:hidden;transition:opacity .2s}.c-nav-tab-find input::placeholder{color:var(--muted);opacity:1}.c-nav-tab-find input::-webkit-search-cancel-button{display:none}
+.c-nav-tab-find .shut{position:absolute;right:9px;top:9px;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--well);color:inherit;cursor:pointer;opacity:0;visibility:hidden;scale:.6;transition:opacity .2s,scale .4s var(--spring)}.c-nav-tab-find .shut svg{width:20px;height:20px}
+.c-nav-tab-find .open :is(input,.shut){opacity:1;visibility:visible;scale:1}
+.c-nav-tab-find .open .press{pointer-events:none}
+.c-nav-tab-find .got{position:absolute;inset:auto 0 76px;margin:0;padding:7px;border-radius:var(--r-m);corner-shape:var(--corner);background:color-mix(in oklab,var(--surface) 94%,transparent);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);opacity:0;visibility:hidden;translate:0 24px;scale:.96;transform-origin:70% 100%;transition:translate .42s var(--spring),scale .42s var(--spring),opacity .2s,visibility 0s .2s}
+.c-nav-tab-find .open .got{opacity:1;visibility:visible;translate:0 0;scale:1;transition-delay:.06s,.06s,.06s,0s}
+.c-nav-tab-find .got ol{margin:0;padding:0;list-style:none}
+.c-nav-tab-find .got a{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:14px;padding:6px 14px 6px 6px;border-radius:var(--r-s);corner-shape:var(--corner);font-weight:600}
+.c-nav-tab-find .got img{width:64px;height:52px;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner)}
+.c-nav-tab-find .got small{color:var(--muted);font-size:.875rem;font-weight:550;font-variant-numeric:tabular-nums}
+.c-nav-tab-find .got mark{background:none;color:var(--accent-text,var(--accent));text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.c-nav-tab-find .got p{margin:0;padding:10px 12px;font-weight:550}.c-nav-tab-find .got p:empty{display:none}
+.c-nav-tab-find .got li:last-child a{background:color-mix(in oklab,var(--ink) 7%,transparent)}
+@media (hover:hover){.c-nav-tab-find .got a:hover{background:color-mix(in oklab,var(--ink) 9%,transparent)}}
+.c-nav-tab-find :is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:-3px}.c-nav-tab-find .find:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+@media (forced-colors:active){.c-nav-tab-find .box,.c-nav-tab-find .got{border:1px solid}.c-nav-tab-find .tabs i{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-nav-tab-find :is(.box,.box *,.got,.pics img){transition:none!important}}
+</style>
+<div class="c-nav-tab-find"><div class="phone"><div class="pics"></div><div class="say" aria-live="polite"><h2></h2><p></p></div>
+  <nav aria-label="Walks"><div class="box tabs"><i></i><ul>
+      <li><a href="#/coast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 16.5c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/></svg><span>Coast</span></a></li>
+      <li><a href="#/hills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 18.5 6-10 4 6.5 2-3 6 6.5z"/></svg><span>Hills</span></a></li>
+      <li><a href="#/woods"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 6.5 11H9l-4 6h14l-4-6h2.5zM12 17v3.5"/></svg><span>Woods</span></a></li></ul></div>
+    <div class="box find" role="search"><button class="press" type="button" aria-label="Find a walk" aria-expanded="false" aria-controls="nav-tab-find-got"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.500" r="6.500"/><path d="m15.5 15.5 5 5"/></svg></button><input type="search" aria-label="Find a walk" placeholder="Lake, dune, arch" autocomplete="off" enterkeyhint="go"><button class="shut" type="button" aria-label="Close the search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="got" id="nav-tab-find-got"><ol></ol><p role="status"></p></div></nav></div></div>
+<script type="module" async>
+// name, kilometres, picture; the first three are what the tabs open
+const WALKS = [['The arch', 7, 'pictures/place-12.webp'], ['White hill', 16, 'pictures/place-8.webp'], ['Tall pines', 4, 'pictures/green-1.webp'], ['Green cove', 3, 'pictures/place-24.webp'], ['Mirror lake', 5, 'pictures/place-7.webp'], ['Heart lake', 9, 'pictures/place-3.webp'], ['Canoe lake', 2, 'pictures/place-1.webp'], ['Long dune', 11, 'pictures/place-9.webp'], ['Footprint dune', 6, 'pictures/place-6.webp'], ['Behind the falls', 1, 'pictures/place-10.webp'], ['Autumn wood', 8, 'pictures/place-11.webp'], ['Red valley', 13, 'pictures/place-14.webp'], ['Snow road', 10, 'pictures/place-18.webp'], ['Quiet beach', 12, 'pictures/sea-2.webp']];
+for (const s of document.querySelectorAll('.c-nav-tab-find')) {
+  const $ = (q) => s.querySelector(q), nav = $('nav'), press = $('.press'), q = $('input'), pics = $('.pics'), links = [...s.querySelectorAll('.tabs a')];
+  const go = (i) => { const [n, km, p] = WALKS[i], im = new Image(), old = [...pics.children]; im.alt = ''; im.src = p; im.className = 'off'; pics.append(im); im.offsetWidth; im.className = ''; setTimeout(() => old.forEach((o) => o.remove()), 500); $('h2').textContent = n; $('.say p').textContent = `${km} km, there and back`; };
+  const tab = (i) => { links.forEach((a, k) => { a.parentNode.classList.toggle('now', k === i); k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }); nav.style.setProperty('--at', i); go(i); };
+  const list = () => { const w = q.value.trim().toLowerCase(), l = WALKS.map((x, i) => [...x, i]).filter((x) => x[0].toLowerCase().includes(w)).sort((a, b) => a[1] - b[1]), few = l.slice(0, 4).reverse();
+    $('ol').innerHTML = few.map(([n, km, p, i]) => { const k = n.toLowerCase().indexOf(w); return `<li><a href="#/walk" data-i="${i}"><img src="${p}" alt=""><span>${w ? `${n.slice(0, k)}<mark>${n.slice(k, k + w.length)}</mark>${n.slice(k + w.length)}` : n}</span><small>${km} km</small></a></li>`; }).join('');
+    const say = $('.got p'); say.textContent = !l.length ? `No walk called “${q.value.trim()}”. Try lake.` : l.length > 4 ? `${l.length} walks, the shortest at your thumb` : ''; };
+  const open = (v, back) => { nav.classList.toggle('open', v); press.ariaExpanded = String(v); press.tabIndex = v ? -1 : 0; if (v) { q.value = ''; list(); q.focus({ preventScroll: true }); } else if (back) press.focus({ preventScroll: true }); };
+  press.addEventListener('click', () => open(true)); $('.shut').addEventListener('click', () => open(false, true)); q.addEventListener('input', list);
+  links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); nav.classList.contains('open') ? open(false) : tab(i); }));
+  $('ol').addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); go(+a.dataset.i); open(false, true); } });
+  nav.addEventListener('keydown', (e) => { if (!nav.classList.contains('open')) return; if (e.key === 'Escape') { e.preventDefault(); return open(false, true); } const all = [...$('ol').querySelectorAll('a')], k = all.indexOf(document.activeElement);
+    if (e.key === 'Enter' && e.target === q) { e.preventDefault(); all.at(-1)?.click(); } else if (e.key === 'ArrowUp' && (k > 0 || e.target === q)) { e.preventDefault(); all.at(k > 0 ? k - 1 : -1)?.focus(); } else if (e.key === 'ArrowDown' && k > -1) { e.preventDefault(); (all[k + 1] || q).focus(); } });
+  nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) open(false); });
+  $('.phone').addEventListener('pointerdown', (e) => { if (!nav.contains(e.target)) open(false); });
+  tab(0);
+}
+</script>

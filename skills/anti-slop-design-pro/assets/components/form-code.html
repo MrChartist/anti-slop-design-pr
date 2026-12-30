@@ -1,0 +1,74 @@
+<!--
+id: form-code
+title: A six-figure code in one real field
+use: a code sent by text or email
+not: passwords or anything longer than eight; use one plain field
+motion: each figure drops into its well on a spring; a wrong code shakes once, 300ms
+picture: seats.webp, the dark house the code lets you into, the whole ground
+keys: type or paste the whole code; Backspace takes one off; arrows move as in any field
+-->
+<style>
+.c-form-code{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow-wrap:break-word;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--surface);font-family:var(--font-body);line-height:1.45}
+.c-form-code *{box-sizing:border-box;min-width:0}.c-form-code [hidden]{display:none!important}
+.c-form-code :is(button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-form-code svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-form-code button{font:inherit;font-weight:600;letter-spacing:-.01em;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-form-code .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-form-code h2{margin:0;font:var(--display-weight) var(--h)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-form-code{color:#fff;background:#0b0b0d;--ink:#fff;--muted:rgb(255 255 255/.88);--wrong:oklch(from var(--accent) .8 .14 25);--good:oklch(from var(--accent) .86 .16 150)}
+.c-form-code .art{position:absolute;inset:0;z-index:-1}.c-form-code .art img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:brightness(1.5) contrast(1.06)}.c-form-code .art::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 78% 0,oklch(from var(--accent) .66 .16 45/.5),#0000),linear-gradient(rgb(8 6 10/.66),rgb(8 6 10/.3) 45%,rgb(8 6 10/.62))}
+.c-form-code .ask{display:grid;align-content:space-between;justify-items:start;min-height:clamp(40rem,66.8cqi,64rem);padding:clamp(24px,4.6cqi,76px) clamp(16px,4.6cqi,76px)}
+.c-form-code h2{--h:clamp(3.2rem,10.4cqi,10rem);line-height:.92;letter-spacing:-.055em}
+.c-form-code .sub{margin:clamp(12px,1.5cqi,20px) 0 0;max-width:34ch;color:var(--muted);font-weight:500;font-size:clamp(1.0625rem,1.9cqi,1.6rem);text-wrap:balance}
+.c-form-code .box{position:relative;width:100%;margin-top:clamp(26px,3.4cqi,48px)}
+.c-form-code .wells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) clamp(4px,1.6cqi,26px) repeat(3,minmax(0,1fr));gap:clamp(5px,1cqi,16px)}
+.c-form-code .wells b{display:grid;place-items:center;height:clamp(92px,20cqi,320px);border-radius:clamp(16px,2.6cqi,40px);corner-shape:var(--corner);background:linear-gradient(rgb(255 255 255/.2),rgb(255 255 255/.08));box-shadow:inset 0 0 0 .5px rgb(255 255 255/.34),inset 0 1.5px 1px -.5px rgb(255 255 255/.66),0 24px 40px -22px #000;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);font:var(--display-weight) clamp(2.6rem,12.4cqi,12rem)/1 var(--font-display);font-variant-numeric:tabular-nums;transition:background-color .15s,box-shadow .15s}
+.c-form-code .wells b span{animation:c-form-code-in .4s var(--spring)}@keyframes c-form-code-in{from{translate:0 -10px;opacity:0}}
+.c-form-code input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:none;color:#0000;caret-color:#0000;font-size:16px;letter-spacing:2em;opacity:.01;cursor:text}
+.c-form-code .box:has(input:focus-visible) .wells b.at{outline:3px solid #fff;outline-offset:3px;background:rgb(255 255 255/.26)}
+.c-form-code .wells b.at:empty::after{content:"";width:2px;height:44%;border-radius:2px;background:var(--ink);animation:c-form-code-blink 1.1s steps(1) infinite}@keyframes c-form-code-blink{50%{opacity:0}}
+.c-form-code .wells b.sel{background:rgb(255 255 255/.3);box-shadow:inset 0 0 0 3px #fff}
+.c-form-code.right .wells b{background:var(--good);color:#06230f}
+.c-form-code.wrong .wells b{box-shadow:inset 0 0 0 3px var(--wrong)}.c-form-code.wrong .wells{animation:c-form-code-no .3s}@keyframes c-form-code-no{25%{translate:-7px 0}75%{translate:7px 0}}
+.c-form-code .says{min-height:1.5em;margin:14px 0 0;font-size:1.125rem;font-weight:600}.c-form-code.wrong .says{color:var(--wrong)}
+.c-form-code .low{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:10px;font-size:1.0625rem}
+.c-form-code .again{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 1.5em;border-radius:min(var(--radius-control),99px);transition:scale .35s var(--spring),background-color .18s,color .18s;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.9));font-variant-numeric:tabular-nums}.c-form-code .again:active{scale:.96}
+.c-form-code .again[aria-disabled=true]{color:#fff;background:rgb(255 255 255/.16);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.3)}
+.c-form-code .hint{margin:0;color:var(--muted);font-weight:500}
+@media (forced-colors:active){.c-form-code .wells b{border:1px solid ButtonText}.c-form-code .wells b.at{border:3px solid Highlight}.c-form-code .again{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-form-code *,.c-form-code ::before,.c-form-code ::after{transition:none!important;animation:none!important}}
+.c-form-code.right .box:has(input:focus-visible) .wells b.at{background:var(--good);outline:0}.c-form-code.right .box:has(input:focus-visible) .wells{outline:3px solid var(--ink);outline-offset:6px;border-radius:clamp(16px,2.6cqi,40px)}
+</style>
+<form class="c-form-code" data-code="482913" novalidate>
+  <div class="in">
+    <div class="art"><img src="pictures/seats.webp" alt="Rows of black seats in a dark theatre"></div>
+    <div class="ask">
+      <div><h2>Check your phone</h2><p class="sub">Six figures are on their way to the number ending 4210. They hold two seats for you.</p></div>
+      <div style="width:100%">
+      <div class="box">
+        <div class="wells" aria-hidden="true"><b></b><b></b><b></b><span></span><b></b><b></b><b></b></div>
+        <input type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" aria-label="Six-figure code">
+      </div>
+      <p class="says" role="status"></p>
+      <div class="low"><button type="button" class="again" aria-disabled="true">Send again in 30</button><p class="hint">A sample. The code is 482 913.</p></div></div>
+    </div>
+  </div>
+</form>
+<script type="module" async>
+// Check the code on your server; data-code is only here so the sample can be tried.
+for (const f of document.querySelectorAll('.c-form-code')) {
+  const i = f.querySelector('input'), wells = [...f.querySelectorAll('.wells b')], says = f.querySelector('.says'), again = f.querySelector('.again'); let left = 30, timer;
+  const draw = () => { const v = i.value, a = i.selectionStart ?? v.length, b = i.selectionEnd ?? a; wells.forEach((w, k) => { const c = v[k] || ''; if (w.textContent !== c) w.innerHTML = c ? `<span>${c}</span>` : ''; w.classList.toggle('at', a === b && k === Math.min(a, 5)); w.classList.toggle('sel', b > a && k >= a && k < b); }); };
+  const judge = () => { const full = i.value.length === 6, good = full && i.value === f.dataset.code; f.classList.toggle('right', good); f.classList.toggle('wrong', full && !good); i.setAttribute('aria-invalid', full && !good); says.textContent = !full ? '' : good ? 'That is it. Row F, seats 7 and 8 are yours.' : 'That code does not match. Check the last message.'; };
+  const tick = () => { again.textContent = left ? `Send again in ${left}` : 'Send again'; again.setAttribute('aria-disabled', !!left); if (left) timer = setTimeout(() => { left--; tick(); }, 1000); };
+  i.addEventListener('input', () => { const digits = i.value.replace(/\D/g, '').slice(0, 6); if (digits !== i.value) i.value = digits; judge(); draw(); });
+  // A pasted message is searched for its six figures, so "Your code is 482 913" pastes whole.
+  i.addEventListener('paste', (e) => { const t = e.clipboardData.getData('text'), m = t.match(/(?<!\d)\d(?:[ -]?\d){5}(?!\d)/); if (!m) return; e.preventDefault(); i.value = m[0].replace(/\D/g, ''); i.dispatchEvent(new Event('input', { bubbles: true })); });
+  for (const n of ['focus', 'keyup', 'click', 'select']) i.addEventListener(n, draw); document.addEventListener('selectionchange', () => { if (document.activeElement === i) draw(); });
+  // A tap on a well puts the caret there.
+  i.addEventListener('pointerup', (e) => { const x = e.clientX; const k = wells.findIndex((w) => x < w.getBoundingClientRect().right); const at = Math.min(k < 0 ? 5 : k, i.value.length); if (at < i.value.length) i.setSelectionRange(at, at + 1); else i.setSelectionRange(at, at); draw(); });
+  again.onclick = () => { if (left) return; i.value = ''; judge(); draw(); left = 30; tick(); says.textContent = 'A new code is on its way.'; i.focus(); };
+  f.onsubmit = (e) => { e.preventDefault(); judge(); };
+  draw(); tick();
+}
+</script>

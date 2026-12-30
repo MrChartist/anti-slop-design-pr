@@ -1,0 +1,65 @@
+<!--
+id: say-live
+title: One small thing that stays and grows
+use: something under way that people glance at: a delivery, a match, a timer, a ride
+not: news that is over, or more than one or two things at once
+motion: one shape grows from the pill to the card on a spring, 420ms, and what is in it fades across; the time runs for real
+keys: Enter or Space makes it bigger and then small again, Escape makes it small
+picture: your own; the pill floats on whatever is there
+-->
+<style>
+.c-say-live{container-type:inline-size;font-family:var(--font-body)}
+.c-say-live .scene{position:relative;isolation:isolate;overflow:clip;display:grid;grid-template-rows:1fr auto;justify-items:center;gap:20px;min-height:36rem;padding:clamp(14px,4cqi,36px) 10px 18px;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff}
+.c-say-live .scene>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-say-live .isle{--d:oklch(from var(--accent) .16 calc(c*.15) h);align-self:start;box-sizing:border-box;width:13.5rem;height:3.25rem;max-width:100%;overflow:clip;border-radius:2rem;background:var(--d);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.22),inset 0 1px 1px rgb(255 255 255/.25),0 2px 6px rgb(0 0 0/.3),0 24px 44px -18px rgb(0 0 0/.7);transition:width .42s var(--spring),height .42s var(--spring),border-radius .42s}
+.c-say-live [data-size=wide]{width:min(25rem,100%);height:5rem;border-radius:2.5rem}
+.c-say-live [data-size=open]{width:min(27rem,100%);border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-say-live button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-say-live .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:3.25rem;padding:0 16px 0 9px;background:none;text-align:left;transition:min-height .42s var(--spring)}
+.c-say-live [data-size=wide] .top{min-height:5rem;padding:0 24px 0 16px}.c-say-live [data-size=open] .top{min-height:5.5rem;padding:0 24px 0 18px}
+.c-say-live button:focus-visible{outline:3px solid #fff;outline-offset:-4px;border-radius:99px}
+.c-say-live .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);transition:scale .42s var(--spring)}.c-say-live [data-size=wide] .mark,.c-say-live [data-size=open] .mark{scale:1.4}
+.c-say-live svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-say-live .what{display:none;min-width:0;padding-left:8px;font-weight:600;line-height:1.3}.c-say-live .what small{display:block;font-weight:500;color:rgb(255 255 255/.7);font-size:.8125rem}
+.c-say-live :is([data-size=wide],[data-size=open]) .what{display:block;animation:c-say-live-in .35s var(--ease-out)}
+.c-say-live .time{grid-column:3;font:600 1.0625rem var(--font-display);font-variant-numeric:tabular-nums;white-space:nowrap;transition:font-size .42s var(--spring)}.c-say-live [data-size=wide] .time,.c-say-live [data-size=open] .time{font-size:1.75rem;letter-spacing:-.03em}
+.c-say-live .more{display:none;padding:2px 22px 22px}.c-say-live [data-size=open] .more{display:block;animation:c-say-live-in .4s .06s var(--ease-out) backwards}
+@keyframes c-say-live-in{from{opacity:0;translate:0 6px;filter:blur(4px)}}
+.c-say-live .track{position:relative;height:8px;margin:6px 0 12px;border-radius:9px;background:rgb(255 255 255/.16)}.c-say-live .track i{position:absolute;inset:0 auto 0 0;width:calc(var(--v,0)*100%);border-radius:9px;background:var(--accent);box-shadow:inset 0 1px 1px rgb(255 255 255/.4)}.c-say-live .track i::after{content:"";position:absolute;right:-9px;top:-5px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgb(0 0 0/.4)}
+.c-say-live .ends{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:.8125rem;font-weight:500;color:rgb(255 255 255/.7)}
+.c-say-live .act{width:100%;min-height:46px;margin-top:16px;border-radius:99px;background:rgb(255 255 255/.14);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.24);font-weight:600;transition:scale .35s var(--spring)}.c-say-live .act:active{scale:.97}.c-say-live .act[aria-pressed=true]{background:#fff;color:#000}
+.c-say-live fieldset{display:flex;gap:4px;margin:0;padding:4px;border:0;border-radius:99px;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-say-live legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-say-live label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 22px;border-radius:99px;font-weight:600;cursor:pointer}.c-say-live label:has(:checked){background:#fff;color:#000}.c-say-live input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}.c-say-live label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+@media (forced-colors:active){.c-say-live :is(.isle,fieldset,.act){border:1px solid CanvasText}.c-say-live label:has(:checked),.c-say-live .track i{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-say-live *{transition:none!important;animation:none!important}}
+</style>
+<section class="c-say-live" aria-label="Under way"><div class="scene">
+  <img src="pictures/place-21.webp" alt="Tiled roofs above green hills at sunset">
+  <div class="isle" data-size="wide">
+    <button type="button" class="top" aria-expanded="false"><span class="mark"></span><span class="what"></span><span class="time"></span></button>
+    <div class="more"><div class="track" aria-hidden="true"><i></i></div><p class="ends"><span></span><span></span></p><button type="button" class="act" aria-pressed="false"></button></div>
+  </div>
+  <fieldset><legend>Sample</legend><label><input type="radio" name="c-say-live" value="bike" checked>Delivery</label><label><input type="radio" name="c-say-live" value="match">Match</label></fieldset>
+</div></section>
+<script type="module" async>
+const ICON = { bike: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14a3.5 3.5 0 1 0 .1 0M18 14a3.5 3.5 0 1 0 .1 0M6 17.5 9 10h6l3 7.5M9 10l3.5 7.5H6M14 7h3"/></svg>', match: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .1 0M12 8l4 3-1.5 4.5h-5L8 11ZM12 8V3.5M16 11l4.5-1.5M14.5 15.5 17 19.500M9.500 15.500 7 19.500M8 11 3.500 9.500"/></svg>' };
+for (const r of document.querySelectorAll('.c-say-live')) {
+  const $ = (q) => r.querySelector(q), isle = $('.isle'), top = $('.top'), mark = $('.mark'), what = $('.what'), time = $('.time'), track = $('.track'), ends = r.querySelectorAll('.ends span'), act = $('.act');
+  // Your own feed goes here: when it started, how long it takes, and what to call it.
+  const began = Date.now(), pad = (n) => String(n).padStart(2, '0'); let kind = 'bike';
+  const SHOW = {
+    bike: (s) => { const left = Math.max(0, 13 * 60 - s), v = Math.min(1, (5 * 60 + s) / (18 * 60)); return { a: left ? 'Mina is on the way' : 'Mina is at the door', b: 'Bread and two soups', t: `${Math.floor(left / 60)}:${pad(left % 60)}`, v, from: 'Alder Street kitchen', to: 'Your door', act: ['Say the gate is open', 'She knows the gate is open'], name: `Delivery, ${Math.ceil(left / 60)} minutes left` }; },
+    match: (s) => { const t = 63 * 60 + s; return { a: 'Quay 2, Mill Lane 1', b: 'Second half', t: `${Math.floor(t / 60)}:${pad(t % 60)}`, v: Math.min(1, t / 5400), from: 'Kick-off', to: 'Full time', act: ['Tell me at full time', 'You will hear at full time'], name: `Match, Quay 2, Mill Lane 1, minute ${Math.floor(t / 60)}` }; },
+  };
+  const on = { bike: false, match: false };
+  const paint = () => { const d = SHOW[kind](Math.floor((Date.now() - began) / 1000)); if (mark.dataset.k !== kind) { mark.innerHTML = ICON[kind]; mark.dataset.k = kind; } what.innerHTML = `${d.a}<small>${d.b}</small>`; time.textContent = d.t; track.style.setProperty('--v', d.v.toFixed(4)); ends[0].textContent = d.from; ends[1].textContent = d.to; act.textContent = d.act[+on[kind]]; act.ariaPressed = String(on[kind]); top.ariaLabel = `${d.name}. ${top.ariaExpanded === 'true' ? 'Make small' : 'Show more'}`; };
+  const size = (s) => { isle.dataset.size = s; top.ariaExpanded = String(s === 'open'); isle.style.height = ''; if (s === 'open') isle.style.height = `${88 + $('.more').offsetHeight}px`; paint(); };
+  top.onclick = () => size({ small: 'wide', wide: 'open', open: 'small' }[isle.dataset.size]);
+  r.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isle.dataset.size !== 'small') { size('small'); top.focus(); } });
+  act.onclick = () => { on[kind] = !on[kind]; paint(); };
+  $('fieldset').onchange = (e) => { kind = e.target.value; size(isle.dataset.size); };
+  new ResizeObserver(() => { if (isle.dataset.size === 'open') size('open'); }).observe(r);
+  paint(); const tick = setInterval(() => r.isConnected ? paint() : clearInterval(tick), 1000);
+}
+</script>

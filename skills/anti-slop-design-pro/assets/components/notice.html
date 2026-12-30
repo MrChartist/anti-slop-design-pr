@@ -1,0 +1,98 @@
+<!--
+id: notice
+title: Messages as loud as they matter
+use: something a person must know while they are still on the page, put under the thing it is about
+not: an answer to a press that already shows; or a mistake in one field, which belongs at the field
+motion: a closed message fades in 100ms and what is below moves up to take its place; the refused payment turns into the paid one in the same box
+picture: fog between wooded hills on the way, the whole ground
+keys: Tab to the action, then to Close; after closing, focus goes to the next thing below; what cannot be closed says what will clear it
+-->
+<style>
+.c-note{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow-wrap:break-word;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--surface);font-family:var(--font-body);line-height:1.45}
+.c-note *{box-sizing:border-box;min-width:0}.c-note [hidden]{display:none!important}
+.c-note :is(button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-note svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-note button{font:inherit;font-weight:600;letter-spacing:-.01em;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-note .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-note h2{margin:0;font:var(--display-weight) var(--h)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-note{color:#fff;background:#000}
+.c-note .bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:40% 60%}
+.c-note::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgb(4 16 22/.62),rgb(4 16 22/.4)),linear-gradient(#0000 40%,rgb(4 16 22/.6))}
+.c-note .in{display:grid;gap:clamp(20px,3cqi,44px);align-content:start;padding:clamp(12px,2.2cqi,36px)}
+.c-note h3{margin:0;padding:clamp(60px,20cqi,130px) 8px 0;font:var(--display-weight) clamp(3rem,8.2cqi,7.4rem)/.96 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:-.05em;text-wrap:balance;text-shadow:0 2px 34px rgb(0 0 0/.36)}
+.c-note h3 span{display:block;margin-top:.7em;font-size:clamp(1.25rem,2cqi,1.9rem);line-height:1.2;letter-spacing:-.02em}
+.c-note .steps{display:grid;gap:clamp(18px,2.4cqi,34px)}
+.c-note .about-it{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;margin:0 10px 10px;font:var(--display-weight) clamp(1.5rem,2.3cqi,2.1rem)/1.2 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-shadow:0 1px 18px rgb(0 0 0/.5)}
+.c-note .about-it b{font-weight:inherit}.c-note .about-it span{font:500 1.0625rem var(--font-body);letter-spacing:0}
+.c-note .msg{--k:var(--ink);--g:var(--ground);display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:0 12px;align-items:start;padding:8px 8px 8px 16px;border-radius:var(--r-m);corner-shape:var(--corner);color:var(--ink);box-shadow:inset 0 1px .5px rgb(255 255 255/.6),0 24px 40px -22px #000;transition:background-color var(--t-small),color var(--t-small)}
+.c-note .msg svg{width:32px;height:32px;margin-top:8px;padding:5px;border-radius:50%;background:var(--plate);box-shadow:var(--soft-edge);fill:var(--k);stroke:none;--g:var(--plate)}
+.c-note .msg svg path{display:none}.c-note .msg svg .hit{fill:var(--g)}
+.c-note .info .i,.c-note .careful .c,.c-note .wrong .w,.c-note .done .d{display:block!important}
+.c-note .msg p{grid-area:1/2;margin:0;padding:12px 0;line-height:1.45;font-weight:500;font-size:1.0625rem;max-width:52ch;text-wrap:pretty;overflow-wrap:anywhere}
+.c-note .msg p:focus{outline:none}.c-note .msg:has(p:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.c-note .msg b{font-weight:700}
+.c-note .msg button{min-height:46px;border-radius:min(var(--radius-control),99px);overflow-wrap:anywhere;transition:scale .35s var(--spring),box-shadow .18s}
+.c-note .msg button:active{scale:.96}.c-note .msg button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.c-note .msg .do{grid-column:2/-1;justify-self:start;margin-bottom:10px;padding:0 1.3em;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-note .msg .do:active{box-shadow:var(--soft-down)}
+.c-note .shut{grid-area:1/3;width:46px;margin-top:1px}
+.c-note .shut::before{content:"";display:block;width:12px;height:12px;margin:auto;background:currentColor;clip-path:polygon(0 14%,14% 0,50% 36%,86% 0,100% 14%,64% 50%,100% 86%,86% 100%,50% 64%,14% 100%,0 86%,36% 50%)}
+@media (hover:hover){.c-note .shut:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.c-note .msg .do:hover{box-shadow:var(--soft-over)}}
+/* Four strengths, not four tints of one box: glass, a tint, a full colour. The tint keeps the state's hue and turns its lightness to suit the page. */
+.c-note .info,.c-note .wide{color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);background:linear-gradient(rgb(4 16 22/.44) 0 0),var(--glass)}
+.c-note .careful{--k:var(--careful);background:color-mix(in oklab,var(--careful) 18%,var(--ground));background:linear-gradient(rgb(255 255 255/.3),#0000 60%),oklch(from var(--careful) min(.93,1.85 - 1.9*l) .075 h)}
+.c-note .done{--k:var(--good);background:color-mix(in oklab,var(--good) 16%,var(--ground));background:oklch(from var(--good) min(.93,1.85 - 1.9*l) .07 h)}
+.c-note .wrong{--k:var(--wrong);background:linear-gradient(rgb(255 255 255/.14),#0000 60%),var(--wrong);color:var(--ground)}
+.c-note .wrong svg{background:var(--ground);--g:var(--ground);fill:var(--wrong)}
+.c-note .msg.wrong .do{background:var(--ground);color:var(--wrong);box-shadow:0 8px 16px -8px rgb(0 0 0/.5)}
+.c-note .msg.wrong .do:focus-visible{outline-color:var(--ground);outline-offset:3px}.c-note .do[aria-busy=true]{cursor:progress}
+.c-note .wide{padding:4px 8px 4px 22px;grid-template-columns:minmax(0,1fr) auto;border-radius:min(var(--r-m),32px)}
+.c-note .wide .shut{grid-column:2}.c-note .wide p{grid-area:1/1;max-width:none}
+.c-note .again{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin:0 10px;font-weight:500;text-shadow:0 1px 14px rgb(0 0 0/.6)}
+.c-note .again button{min-height:44px;text-decoration:underline;text-underline-offset:.25em}
+@container (min-width:46rem){.c-note .in{grid-template-columns:minmax(0,.84fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;min-height:clamp(41rem,66.7cqi,74rem)}.c-note .wide{grid-column:1/-1}.c-note .hero{align-self:end;grid-row:2/4}.c-note h3{padding:0 0 .2em 8px}.c-note .steps{align-self:end;grid-column:2}.c-note .again{grid-column:2}}
+@media (forced-colors:active){.c-note :is(.msg,.do){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-note *,.c-note ::before,.c-note ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-note" aria-label="Your journey"><img class="bg" src="pictures/place-4.webp" alt="Low fog lying between wooded hills"><div class="in">
+  <div class="msg wide" role="region" aria-label="Notice for everybody"><p><b>The ticket office is shut on 1 January.</b> You can book here, or by phone until 20:00.</p><button type="button" class="shut" aria-label="Close: ticket office"></button></div>
+  <div class="hero"><h3>Leeds to Whitby <span>Saturday 3 January</span></h3></div>
+  <div class="steps">
+  <div class="step"><p class="about-it"><b>Leave 09:12</b><span>Arrive 12:40</span></p>
+    <div class="msg careful"><p><b>A bus replaces the train after York.</b> It arrives 40 minutes later than usual. The 08:02 runs all the way.</p><button type="button" class="do">See the 08:02</button><button type="button" class="shut" aria-label="Close: replacement bus"></button></div></div>
+  <div class="step"><p class="about-it"><b>One bicycle</b><span>Free</span></p>
+    <div class="msg info"><p><b>Bicycles go in the last carriage.</b> Stand at the far end of platform 4.</p><button type="button" class="shut" aria-label="Close: bicycles"></button></div></div>
+  <div class="step"><p class="about-it"><b>Card ending 4417</b><span>£46.80</span></p>
+    <div class="msg wrong" data-pay><p tabindex="-1"><b>Your bank refused the card.</b> Nothing was taken, and your two seats are held until 18:40.</p><button type="button" class="do solid">Try again</button></div></div>
+  </div>
+  <p class="again">Sample messages. <button type="button">Bring them all back</button></p>
+  <span class="vh" role="status"></span>
+</div></section>
+<script type="module" async>
+// One set of marks; the kind of message picks which shows. Each has its own outline, so colour is never the only sign.
+const marks = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M12 1a11 11 0 1 0 .01 0Z"/><path class="i hit" d="M10.500 5.500h3v3h-3zM10.500 10.500h3v8h-3z"/><path class="c" d="M12 1L24 22H0Z"/><path class="c hit" d="M10.700 8.500h2.600l-.4 6.500h-1.800zM10.600 16.500h2.800v2.800h-2.800z"/><path class="w" d="M7.500 1h9L23 7.500v9L16.500 23h-9L1 16.500v-9Z"/><path class="w hit" d="M10.500 5.500h3l-.4 8h-2.200zM10.500 15.500h3v3h-3z"/><path class="d" d="M1 13L4 9.500 9.500 15 20 3.500 23 6.500 9.500 21Z"/></svg>';
+for (const root of document.querySelectorAll('.c-note')) {
+  root.querySelectorAll('.msg:not(.wide)').forEach((m) => m.insertAdjacentHTML('afterbegin', marks));
+  const start = [...root.querySelectorAll('.msg')].map((m) => [m, m.cloneNode(true)]), status = root.querySelector('[role=status]'), css = (k) => getComputedStyle(root).getPropertyValue(k).trim();
+  const close = async (m) => {
+    if (m.dataset.going) return; m.dataset.going = 1;
+    // Focus moves on first, so the keyboard is never left standing on something that has gone.
+    const stops = [...root.querySelectorAll('button')], next = stops.slice(stops.indexOf(m.querySelector('.shut')) + 1)[0], t = parseFloat(css('--t-panel'));
+    if (m.contains(document.activeElement)) next.focus({ preventScroll: true });
+    if (t) await m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 100, fill: 'forwards' }).finished;
+    const below = [...root.querySelectorAll('.wide,.hero,.step,.again')].filter((e) => m.compareDocumentPosition(e) & 4), from = below.map((e) => e.getBoundingClientRect().top);
+    m.hidden = true; m.style.display = 'none'; status.textContent = 'Message closed';
+    if (t) below.forEach((e, i) => { const d = from[i] - e.getBoundingClientRect().top; if (d) e.animate([{ translate: `0 ${d}px` }, { translate: '0 0' }], { duration: t, easing: css('--ease-out') }); });
+    root.dispatchEvent(new CustomEvent('close', { bubbles: true, detail: m.textContent.trim() }));
+  };
+  root.addEventListener('click', async (e) => {
+    const b = e.target.closest('button'), m = b?.closest('.msg'); if (!b) return;
+    if (b.classList.contains('shut')) return close(m);
+    if (b.closest('.again')) { root.querySelectorAll('.msg').forEach((x, i) => { x.replaceWith(start[i][1].cloneNode(true)); }); status.textContent = 'All messages are back'; return; }
+    if (m.dataset.pay === undefined || b.ariaBusy === 'true') return;
+    b.style.minWidth = `${b.offsetWidth}px`; b.ariaBusy = 'true'; b.textContent = 'Asking…'; await new Promise((ok) => setTimeout(ok, 900)); /* ask the bank here */
+    if (!m.isConnected) return;
+    const p = m.querySelector('p'), had = m.contains(document.activeElement); m.classList.replace('wrong', 'done'); p.innerHTML = '<b>Paid.</b> Both tickets are on your phone. Seats 14 and 15, coach C.'; b.remove(); if (had) p.focus({ preventScroll: true }); status.textContent = p.textContent;
+  });
+}
+</script>

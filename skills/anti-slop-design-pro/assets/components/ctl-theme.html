@@ -1,0 +1,69 @@
+<!--
+id: ctl-theme
+title: Light, dark or by itself, with a sun that sets
+use: the setting for how the page looks, in a settings screen or at the foot of a page
+not: in front of everything else; most people never change it, so start from what their device says
+motion: the sun goes down behind the mountain and the moon comes up, 900ms, once for each change; the page darkens with it
+keys: it is a set of radio buttons: Tab goes in, arrows choose
+picture: a thing with an edge the sun can go behind, cut out; the sky is drawn
+-->
+<style>
+/* The part shows both looks itself. In your own page the script only has to put the answer on the root, where your tokens read it. */
+.c-ctl-theme{--g:oklch(from var(--accent) .982 .005 250);--i:oklch(from var(--accent) .22 .02 255);--m:oklch(from var(--accent) .44 .02 255);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--g);color:var(--i);font-family:var(--font-body);box-shadow:var(--plate-edge);transition:background-color .7s var(--ease-out),color .5s}
+.c-ctl-theme[data-is=dark]{--g:oklch(from var(--accent) .205 .028 264);--i:oklch(from var(--accent) .965 .008 255);--m:oklch(from var(--accent) .79 .02 258)}
+.c-ctl-theme .sky{position:relative;isolation:isolate;overflow:hidden;height:clamp(19rem,46cqi,29rem);background:linear-gradient(oklch(from var(--accent) .7 .11 245),oklch(from var(--accent) .88 .055 230) 72%,oklch(from var(--accent) .95 .025 90))}
+.c-ctl-theme .sky::before,.c-ctl-theme .dusk{content:"";position:absolute;inset:0;z-index:-3;opacity:0;transition:opacity .8s var(--ease-out)}
+.c-ctl-theme .sky::before{background:radial-gradient(1px 1px at 12% 22%,#fff,#0000 1.5px),radial-gradient(1.5px 1.5px at 24% 12%,#fff,#0000 2px),radial-gradient(1px 1px at 37% 30%,#fff,#0000 1.5px),radial-gradient(1px 1px at 58% 9%,#fff,#0000 1.5px),radial-gradient(1.5px 1.5px at 81% 34%,#fff,#0000 2px),radial-gradient(1px 1px at 90% 14%,#fff,#0000 1.5px),radial-gradient(1px 1px at 8% 48%,#fff,#0000 1.5px),radial-gradient(1px 1px at 68% 26%,#fff,#0000 1.5px),linear-gradient(oklch(from var(--accent) .17 .045 268),oklch(from var(--accent) .34 .075 262) 90%)}
+.c-ctl-theme[data-is=dark] .sky::before{opacity:1}
+.c-ctl-theme .dusk{background:linear-gradient(oklch(from var(--accent) .46 .1 285),oklch(from var(--accent) .7 .15 35) 56%,oklch(from var(--accent) .85 .13 72))}
+.c-ctl-theme .orb{position:absolute;z-index:-2;border-radius:50%;width:clamp(4.500rem,11cqi,7rem);aspect-ratio:1}
+.c-ctl-theme .sun{left:24%;top:14%;background:radial-gradient(circle at 50% 40%,#fff,oklch(from var(--accent) .95 .09 95) 60%,oklch(from var(--accent) .88 .14 85));box-shadow:0 0 60px 18px rgb(255 255 255/.5);transition:left .9s linear,top .9s cubic-bezier(.45,0,.8,.7)}
+.c-ctl-theme[data-is=dark] .sun{left:44%;top:64%}
+.c-ctl-theme .moon{right:18%;top:104%;background:radial-gradient(circle at 34% 40%,rgb(0 0 0/.12) 0 9%,#0000 10%),radial-gradient(circle at 62% 62%,rgb(0 0 0/.1) 0 13%,#0000 14%),radial-gradient(circle at 60% 26%,rgb(0 0 0/.08) 0 7%,#0000 8%),radial-gradient(circle at 36% 30%,#fff,rgb(255 255 255/.82));scale:.72;transition:right .9s linear,top .9s cubic-bezier(.2,.5,.3,1)}
+.c-ctl-theme[data-is=dark] .moon{right:14%;top:12%}
+.c-ctl-theme .sky img{position:absolute;left:50%;bottom:-2%;width:max(112%,46rem);translate:-50% 0;clip-path:inset(0 1% 0 1%);filter:brightness(1.04);transition:filter .8s var(--ease-out)}
+.c-ctl-theme[data-is=dark] .sky img{filter:brightness(.26) saturate(.55)}
+.c-ctl-theme .page{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:20px 40px;align-items:center;padding:clamp(24px,4.4cqi,48px)}
+@container (min-width:46rem){.c-ctl-theme .page{grid-template-columns:minmax(0,1fr) auto}}
+.c-ctl-theme h2{margin:0;font:var(--display-weight) clamp(1.9rem,4.8cqi,3.1rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ctl-theme p{text-wrap:balance;margin:10px 0 0;color:var(--m);font-weight:500;transition:color .5s}
+.c-ctl-theme .pick{--r:min(var(--radius-control),99px);position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:24rem;max-width:100%;margin:0;padding:5px;border:0;min-width:0;border-radius:var(--r);background:color-mix(in oklab,var(--g),var(--i) 9%);box-shadow:inset 0 1px 2px rgb(0 0 0/.2),inset 0 5px 12px -4px rgb(0 0 0/.2);touch-action:pan-y;cursor:pointer;transition:background-color .7s}
+.c-ctl-theme legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-ctl-theme .pick>i{position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/3);border-radius:calc(var(--r) - 5px);translate:calc(var(--at,0)*100%) 0;background:linear-gradient(rgb(255 255 255/.16),#0000),oklch(from var(--g) calc(l + .1) c h);box-shadow:inset 0 1px 1px rgb(255 255 255/.3),0 0 0 .5px rgb(0 0 0/.16),0 3px 8px -1px rgb(0 0 0/.24);transition:translate .42s var(--spring),background-color .7s}
+.c-ctl-theme label{position:relative;display:grid;grid-auto-flow:column;place-content:center;align-items:center;gap:8px;min-height:52px;font-weight:600;letter-spacing:-.01em;color:var(--m);cursor:inherit;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:color .3s}
+.c-ctl-theme label:has(:checked){color:var(--i)}
+.c-ctl-theme label input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
+.c-ctl-theme label svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-ctl-theme .pick:has(:focus-visible){outline:3px solid var(--i);outline-offset:4px}
+@media (forced-colors:active){.c-ctl-theme .pick{border:1px solid ButtonText}.c-ctl-theme .pick>i{background:Highlight}.c-ctl-theme label:has(:checked){color:HighlightText;forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-ctl-theme,.c-ctl-theme *,.c-ctl-theme .sky::before{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-ctl-theme{overflow-wrap:break-word}.c-ctl-theme :where(*){min-width:0}.c-ctl-theme :is(button,a,td,th,label,li){overflow-wrap:anywhere}
+</style>
+<section class="c-ctl-theme" data-is="light" aria-labelledby="ctl-theme-h">
+  <div class="sky" aria-hidden="true"><span class="dusk"></span><span class="orb sun"></span><span class="orb moon"></span><img src="pictures/peak-front.webp" alt=""></div>
+  <div class="page"><div><h2 id="ctl-theme-h">Bright now</h2><p role="status"></p></div>
+    <fieldset class="pick"><legend>How the page looks</legend><i></i>
+      <label><input type="radio" name="ctl-theme" value="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg>Light</label>
+      <label><input type="radio" name="ctl-theme" value="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10Z"/></svg>Dark</label>
+      <label><input type="radio" name="ctl-theme" value="auto" checked><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>Auto</label></fieldset></div>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-ctl-theme')) {
+  const pick = s.querySelector('.pick'), all = [...pick.querySelectorAll('input')], h = s.querySelector('h2'), say = s.querySelector('p'), dusk = s.querySelector('.dusk'), night = matchMedia('(prefers-color-scheme:dark)'), calm = matchMedia('(prefers-reduced-motion:reduce)'), KEY = 'look'; let want = 'auto';
+  const show = (first) => { const i = all.findIndex((x) => x.value === want), is = want === 'auto' ? (night.matches ? 'dark' : 'light') : want, was = s.dataset.is; all[i].checked = true; pick.style.setProperty('--at', i); s.dataset.is = is; h.textContent = is === 'dark' ? 'Dark now' : 'Bright now';
+    say.textContent = want === 'auto' ? `As your device asks. It is ${is} at the moment.` : `Always ${is}, on this device.`;
+    // The evening lies between the two and is gone again by the time they have changed over.
+    if (!first && was !== is && !calm.matches) dusk.animate({ opacity: [0, 1, 0], offset: [0, .5, 1] }, { duration: 950, easing: 'ease-in-out' });
+    // In your page: document.documentElement.dataset.theme = is, and let your tokens read [data-theme=dark].
+    if (!first) s.dispatchEvent(new CustomEvent('theme', { bubbles: true, detail: { want, is } })); };
+  try { const k = localStorage.getItem(KEY); if (all.some((x) => x.value === k)) want = k; } catch { /* storage can be off; it only forgets */ }
+  const choose = (v) => { if (v === want) { show(true); return; } want = v; try { localStorage.setItem(KEY, v); } catch { /* it only forgets */ } show(); };
+  pick.addEventListener('change', (e) => choose(e.target.value)); night.addEventListener('change', () => want === 'auto' && show());
+  let from = null; const at = (e) => { const r = pick.getBoundingClientRect(); return Math.max(0, Math.min(2, (e.clientX - r.left - 5) / (r.width - 10) * 3 - .5)); }, thumb = pick.querySelector('i');
+  pick.addEventListener('pointerdown', (e) => { if (!e.button) from = { x: e.clientX, on: false }; });
+  pick.addEventListener('pointermove', (e) => { if (!from || (!from.on && Math.abs(e.clientX - from.x) < 6)) return; if (!from.on) { from.on = true; pick.setPointerCapture(e.pointerId); thumb.style.transitionDuration = '0s'; } pick.style.setProperty('--at', at(e)); });
+  const drop = (e) => { if (from?.on) { thumb.style.transitionDuration = ''; const v = e.type === 'pointerup' ? all[Math.round(at(e))].value : want; pick.addEventListener('click', (c) => c.preventDefault(), { once: true, capture: true }); setTimeout(() => choose(v)); } from = null; };
+  pick.addEventListener('pointerup', drop); pick.addEventListener('pointercancel', drop); show(true);
+}
+</script>

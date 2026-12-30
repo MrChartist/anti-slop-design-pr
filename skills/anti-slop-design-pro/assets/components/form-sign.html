@@ -1,0 +1,94 @@
+<!--
+id: form-sign
+title: Sign with a finger, a pen or the keyboard
+use: taking consent or a receipt where a drawn name is expected
+not: anything the law requires a qualified electronic signature for
+motion: the ink follows the hand 1:1 and thins as it goes faster; nothing is animated
+keys: choose Type it instead and write your name; Ctrl or Cmd Z takes the last stroke back
+-->
+<style>
+.c-form-sign{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
+.c-form-sign *{box-sizing:border-box}
+.c-form-sign [hidden]{display:none!important}
+.c-form-sign :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-form-sign svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-form-sign button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-form-sign .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-form-sign .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-form-sign h2{margin:0;font:var(--display-weight) clamp(1.6rem,6.4cqi,2.15rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-form-sign .sub{margin:6px 0 0;color:var(--muted);font-weight:500;text-wrap:pretty}
+.c-form-sign .l{display:block;margin:0 0 8px;font-weight:600}
+.c-form-sign .well{display:flex;align-items:center;gap:10px;min-width:0;min-height:56px;padding:0 16px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);transition:box-shadow var(--t-small),background-color var(--t-small)}
+.c-form-sign .well:has(input:focus-visible,textarea:focus-visible,select:focus-visible){outline:3px solid var(--ink);outline-offset:2px;background:var(--plate)}
+.c-form-sign .well :is(input,textarea,select){flex:1;min-width:0;width:100%;min-height:52px;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:500;font-size:max(16px,1.0625rem);outline:0!important}
+.c-form-sign .well ::placeholder{color:var(--muted);opacity:1;font-weight:400}
+.c-form-sign .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 1.6em;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-form-sign .go:active{scale:.97;box-shadow:var(--dim-down);transition-duration:var(--t-press)}
+.c-form-sign .soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 1.1em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-form-sign .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
+@media (hover:hover){.c-form-sign .soft:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-form-sign .card{width:min(100%,32rem)}
+.c-form-sign .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+/* With room beside it, the violin stands there full height; without, it is a small picture in the card. */
+.c-form-sign .top img{width:84px;height:84px;padding:6px;object-fit:contain;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
+.c-form-sign .pad{position:relative;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);overflow:hidden}
+.c-form-sign canvas{display:block;width:100%;height:13rem;touch-action:none;cursor:crosshair;color:var(--ink)}
+.c-form-sign .line{position:absolute;left:24px;right:24px;bottom:48px;border-bottom:2px solid var(--line);pointer-events:none}
+.c-form-sign .line::before{content:"";position:absolute;left:0;bottom:10px;width:14px;height:14px;background:linear-gradient(45deg,#0000 45%,var(--muted) 45% 55%,#0000 55%),linear-gradient(-45deg,#0000 45%,var(--muted) 45% 55%,#0000 55%)}
+.c-form-sign .ghost{position:absolute;left:0;right:0;bottom:16px;margin:0;text-align:center;color:var(--muted);font-weight:500;pointer-events:none}
+.c-form-sign .typed{display:grid;gap:12px}
+.c-form-sign .typed output{display:flex;align-items:flex-end;justify-content:center;min-height:7rem;padding:12px;border-bottom:2px solid var(--line);font:italic 500 clamp(1.9rem,9cqi,2.9rem)/1.1 var(--font-display);text-align:center;overflow-wrap:anywhere}
+.c-form-sign .tools{display:flex;flex-wrap:wrap;gap:10px}
+.c-form-sign .mode{margin-left:auto}
+.c-form-sign .soft:disabled{color:var(--muted);box-shadow:var(--well-edge);background:var(--well);cursor:default}
+.c-form-sign .says{margin:-8px 0 -6px;min-height:1.45em;font-weight:600}
+.c-form-sign .go[aria-disabled=true]{background:var(--well);color:var(--muted);box-shadow:var(--well-edge)}
+@container (min-width:52rem){.c-form-sign .card{justify-self:end;margin-inline:clamp(0px,7cqi,80px)}.c-form-sign .top{display:block}.c-form-sign .top img{position:absolute;right:calc(100% + clamp(30px,6cqi,70px));top:50%;translate:0 -50%;width:auto;height:min(108%,37rem);padding:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 26px 22px rgb(0 0 0/.3)) drop-shadow(0 3px 3px rgb(0 0 0/.22));rotate:7deg}}
+@media (prefers-reduced-motion:reduce){.c-form-sign *,.c-form-sign *::before,.c-form-sign *::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-form-sign :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
+@media (forced-colors:active){.c-form-sign .pad{border:1px solid ButtonText}}
+.c-form-sign{background:radial-gradient(60% 70% at 24% 8%,rgb(255 255 255/.7),#0000),linear-gradient(120deg,oklch(from var(--accent) .86 .045 66),oklch(from var(--accent) .7 .075 52))}.c-form-sign h2{font-size:clamp(1.9rem,6.4cqi,3rem);letter-spacing:-.05em}.c-form-sign .sub{font-size:1.0625rem}
+@container (min-width:52rem){.c-form-sign::before{content:"";grid-area:1/1;height:calc(clamp(41rem,66.7cqi,74rem) - 7rem)}.c-form-sign .card{grid-area:1/1;align-self:center;width:min(100%,34rem);margin-inline:clamp(0px,2.6cqi,60px)}.c-form-sign .top img{height:min(118%,42rem);right:calc(100% + clamp(40px,7.6cqi,120px))}}
+.c-form-sign .top>div{min-width:0}.c-form-sign h2,.c-form-sign .sub,.c-form-sign button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+</style>
+<form class="c-form-sign" novalidate>
+  <div class="card">
+    <div class="top"><img src="pictures/thing-1.webp" alt="A violin with a dark varnish"><div><h2>Violin on loan</h2><p class="sub">Until the end of term. Sign to say it left the shop in one piece.</p></div></div>
+    <div class="draw"><div class="pad"><canvas role="img" aria-label="Signature pad, empty"></canvas><span class="line"></span><p class="ghost">Sign here</p></div></div>
+    <div class="typed" hidden><label class="l" for="form-sign-t">Your full name</label><div class="well"><input id="form-sign-t" autocomplete="name"></div><output for="form-sign-t" aria-hidden="true"></output></div>
+    <div class="tools"><button type="button" class="soft undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4.500 11.500 9 16M5 11.500h9a5 5 0 0 1 0 10h-1"/></svg>Undo</button><button type="button" class="soft wipe" disabled>Clear</button><button type="button" class="soft mode" aria-pressed="false">Type it instead</button></div>
+    <p class="says" role="status"></p>
+    <button class="go" aria-disabled="true">Sign for it</button>
+  </div>
+</form>
+<script type="module" async>
+for (const f of document.querySelectorAll('.c-form-sign')) {
+  const $ = (s) => f.querySelector(s), cv = $('canvas'), g = cv.getContext('2d'), undo = $('.undo'), wipe = $('.wipe'), mode = $('.mode'), go = $('.go'), says = $('.says'), name = $('#form-sign-t'), out = $('output'), ghost = $('.ghost'); let strokes = [], live = null;
+  // Points are [x, y, width], with x as a share of the pad so a turned phone keeps the name.
+  const paint = () => {
+    const W = cv.clientWidth, H = cv.clientHeight, k = devicePixelRatio || 1; if (!W) return; if (cv.width !== Math.round(W * k)) { cv.width = Math.round(W * k); cv.height = Math.round(H * k); }
+    g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H); g.strokeStyle = g.fillStyle = getComputedStyle(cv).color; g.lineCap = g.lineJoin = 'round';
+    for (const s of strokes) {
+      const p = s.map(([x, y, w]) => [x * W, y, w]);
+      if (p.length < 3) { g.beginPath(); g.arc(p[0][0], p[0][1], p[0][2] / 2 + .3, 0, 7); g.fill(); continue; }
+      let from = p[0]; for (let i = 1; i < p.length - 1; i++) { const to = [(p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2]; g.lineWidth = p[i][2]; g.beginPath(); g.moveTo(from[0], from[1]); g.quadraticCurveTo(p[i][0], p[i][1], ...to); g.stroke(); from = to; }
+      g.lineWidth = p.at(-1)[2]; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(p.at(-1)[0], p.at(-1)[1]); g.stroke();
+    }
+  };
+  const typing = () => mode.ariaPressed === 'true';
+  const state = () => { const has = typing() ? name.value.trim().length > 1 : strokes.length > 0; undo.disabled = wipe.disabled = typing() || !strokes.length; ghost.hidden = !!strokes.length; go.setAttribute('aria-disabled', !has); go.textContent = 'Sign for it'; cv.setAttribute('aria-label', strokes.length ? `Signature pad, ${strokes.length} stroke${strokes.length > 1 ? 's' : ''}` : 'Signature pad, empty'); f.dataset.strokes = strokes.length; };
+  let last;
+  const point = (e) => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let w = 3.4; if (last) { const v = Math.hypot(x - last.x, y - last.y) / Math.max(1, e.timeStamp - last.t), aim = e.pointerType === 'pen' && e.pressure ? 1 + e.pressure * 4.500 : Math.max(1.3, 4.600 - v * 2.200); w = last.w * .65 + aim * .35; } last = { x, y, t: e.timeStamp, w }; return [x / r.width, y, w]; };
+  cv.addEventListener('pointerdown', (e) => { if (e.button || live !== null) return; cv.setPointerCapture(e.pointerId); live = e.pointerId; last = null; strokes.push([point(e)]); says.textContent = ''; state(); paint(); });
+  cv.addEventListener('pointermove', (e) => { if (e.pointerId !== live) return; for (const c of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) strokes.at(-1).push(point(c)); paint(); });
+  for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, (e) => { if (e.pointerId === live) live = null; });
+  const back = () => { strokes.pop(); paint(); state(); says.textContent = strokes.length ? 'Last stroke taken back' : 'The pad is empty'; };
+  undo.onclick = () => { back(); if (undo.disabled) mode.focus(); };
+  wipe.onclick = () => { strokes = []; paint(); state(); says.textContent = 'The pad is empty'; mode.focus(); };
+  f.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'z' && (e.ctrlKey || e.metaKey) && !typing() && strokes.length) { e.preventDefault(); back(); } });
+  mode.onclick = () => { const on = !typing(); mode.setAttribute('aria-pressed', on); mode.textContent = on ? 'Draw it instead' : 'Type it instead'; $('.draw').hidden = on; $('.typed').hidden = !on; says.textContent = ''; state(); if (on) name.focus(); else paint(); };
+  name.addEventListener('input', () => { out.textContent = name.value; state(); });
+  f.addEventListener('submit', (e) => { e.preventDefault(); if (go.ariaDisabled === 'true') { says.textContent = typing() ? 'Type your name first.' : 'Sign first, or type your name instead.'; return (typing() ? name : mode).focus(); } f.dispatchEvent(new CustomEvent('signed', { bubbles: true, detail: typing() ? { name: name.value.trim() } : { image: cv.toDataURL() } })); go.textContent = 'Signed'; says.textContent = 'Signed. The loan starts today.'; });
+  new ResizeObserver(paint).observe(cv); state();
+}
+</script>

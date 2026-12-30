@@ -1,0 +1,81 @@
+<!--
+id: ctl-island
+title: A small black pill at the top that grows for what is going on
+use: things that run on while people do something else: a timer, music, a call
+not: messages that need reading, or more than two things at once
+motion: the pill opens on a spring for what has just begun, shows it for four seconds and draws in again; a second thing becomes a bead beside it
+keys: Tab to the pill, Enter opens or shuts it; its buttons follow
+picture: soft and light, so that the black pill is the darkest thing on it
+-->
+<style>
+.c-ctl-island{--t:oklch(from var(--accent) .27 .07 12);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .8 .07 45);color:var(--t);font-family:var(--font-body)}
+.c-ctl-island .in{position:relative;height:36rem}
+.c-ctl-island .in>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;filter:brightness(1.16) saturate(.9)}
+.c-ctl-island .pill{position:absolute;z-index:2;left:50%;top:20px;translate:calc(-50% - var(--n,0px));width:var(--w,136px);height:var(--h,46px);overflow:hidden;border-radius:min(calc(var(--h,46px)/2),54px);background:#000;color:#fff;box-shadow:0 0 0 .5px rgb(255 255 255/.12),0 18px 40px -14px rgb(0 0 0/.6);transition:width .5s var(--spring),height .5s var(--spring),translate .5s var(--spring),border-radius .4s}
+.c-ctl-island .view{position:absolute;left:50%;top:0;translate:-50% 0;opacity:0;visibility:hidden;filter:blur(8px);scale:.9;transition:opacity .16s,filter .24s,scale .4s var(--ease-out),visibility .2s}.c-ctl-island .view.on{opacity:1;visibility:visible;filter:none;scale:1;transition-delay:.1s,.1s,.1s,0s}
+.c-ctl-island button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.c-ctl-island .bar{position:absolute;inset:0;z-index:0}.c-ctl-island .bar[hidden]{display:none}.c-ctl-island .bar:focus-visible{outline:3px solid #fff;outline-offset:-5px;border-radius:inherit}
+.c-ctl-island .small{display:flex;align-items:center;justify-content:space-between;width:214px;height:46px;padding:0 16px 0 9px;pointer-events:none;font-weight:600;font-size:1.0625rem;font-variant-numeric:tabular-nums}
+.c-ctl-island .big{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;width:min(31rem,100cqi - 24px);padding:24px 26px;pointer-events:none}.c-ctl-island .big button{pointer-events:auto}
+.c-ctl-island .big b{display:block;font:var(--display-weight) 1.5rem/1.15 var(--font-display);letter-spacing:-.03em}.c-ctl-island .big small{font-weight:500;font-size:1.0625rem;color:rgb(255 255 255/.82)}
+.c-ctl-island .big .clock{font:var(--display-weight) 4.5rem/1 var(--font-display);letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:oklch(from var(--accent) .82 .15 68)}
+.c-ctl-island .act{display:flex;gap:10px}.c-ctl-island .act button{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:rgb(255 255 255/.17)}.c-ctl-island .act button:active{background:rgb(255 255 255/.34)}.c-ctl-island .act .no{background:oklch(from var(--accent) .58 .2 25)}.c-ctl-island .act .yes{background:oklch(from var(--accent) .62 .16 148)}.c-ctl-island .act button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c-ctl-island svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.c-ctl-island svg.f{fill:currentColor;stroke:none}
+.c-ctl-island .ring{width:28px;rotate:-90deg}.c-ctl-island .ring circle{stroke:oklch(from var(--accent) .82 .15 68);stroke-width:3.4}.c-ctl-island .ring circle:first-child{opacity:.28}
+.c-ctl-island .cover{width:64px;height:64px;border-radius:18px;object-fit:cover}.c-ctl-island .small .cover{width:30px;height:30px;border-radius:50%}
+.c-ctl-island .bars{display:flex;align-items:center;gap:3px;height:22px}.c-ctl-island .bars i{width:3.500px;height:100%;border-radius:2px;background:oklch(from var(--accent) .8 .13 20);transform:scaleY(var(--y,.18))}
+.c-ctl-island .in-call{color:oklch(from var(--accent) .82 .17 150)}
+/* The second thing: a bead that comes out of the side of the pill. */
+.c-ctl-island .bead{position:absolute;z-index:1;left:50%;top:20px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#000;color:#fff;translate:var(--b,-50%);opacity:0;visibility:hidden;scale:.6;transition:translate .5s var(--spring),scale .5s var(--spring),opacity .2s,visibility .3s}.c-ctl-island .bead.on{opacity:1;visibility:visible;scale:1}.c-ctl-island .bead:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+.c-ctl-island h2{position:absolute;inset:auto 0 clamp(126px,16cqi,146px);margin:0;text-align:center;font:var(--display-weight) clamp(4.2rem,17cqi,11rem)/.9 var(--font-display);letter-spacing:-.06em;font-stretch:var(--display-stretch);white-space:nowrap}
+.c-ctl-island .start{position:absolute;inset:auto 0 clamp(16px,3.4cqi,34px);display:flex;justify-content:center;gap:clamp(8px,1.4cqi,14px);padding:0 14px}
+.c-ctl-island .start button{display:flex;align-items:center;gap:11px;height:68px;padding:0 clamp(16px,3cqi,30px) 0 clamp(13px,2.6cqi,26px);border-radius:min(var(--radius-control),34px);font-weight:600;font-size:clamp(1rem,2cqi,1.125rem);white-space:nowrap;background:linear-gradient(#fff,oklch(from var(--accent) .95 .02 45));box-shadow:inset 0 1px 1px #fff,0 0 0 .5px rgb(0 0 0/.08),0 1px 2px rgb(0 0 0/.14),0 16px 24px -12px oklch(from var(--accent) .4 .1 20/.6);transition:scale .3s var(--spring)}
+.c-ctl-island .start button:active{scale:.96}.c-ctl-island .start [aria-pressed=true]{background:oklch(from var(--accent) .88 .045 42);box-shadow:inset 0 3px 7px oklch(from var(--accent) .4 .1 20/.4),0 1px 0 rgb(255 255 255/.6)}.c-ctl-island .start button:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+.c-ctl-island .ear{position:absolute;opacity:0;pointer-events:none}
+@container (max-width:36rem){.c-ctl-island h2{font-size:21cqi}.c-ctl-island .big{padding:18px 20px;gap:12px}.c-ctl-island .big .clock{font-size:3.1rem}.c-ctl-island .act button{width:52px;height:52px}.c-ctl-island .big small{font-size:1rem}.c-ctl-island .start{gap:7px}.c-ctl-island .start button{flex:1;justify-content:center;padding:0 6px;gap:8px}}
+@media (forced-colors:active){.c-ctl-island .pill,.c-ctl-island .bead,.c-ctl-island button{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-ctl-island *{transition:none!important}}
+</style>
+<section class="c-ctl-island" aria-label="What is going on"><div class="in">
+  <img src="pictures/sky-2.webp" alt="Soft peach and grey clouds">
+  <div class="pill" role="group" aria-label="Going on"><button type="button" class="bar" aria-label="Open" hidden></button>
+    <div class="view small" data-v="eggs"><svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10.500"/><circle class="left" cx="14" cy="14" r="10.500" pathLength="1" stroke-dasharray="1"/></svg><span class="clock2">6:00</span></div>
+    <div class="view big" data-v="eggs"><span class="clock">6:00</span><small>Eggs, soft</small><span class="act"><button type="button" class="hold" aria-label="Pause the timer"><svg class="f" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="5" width="4" height="14" rx="1.500"/><rect x="13.500" y="5" width="4" height="14" rx="1.500"/></svg></button><button type="button" data-end="eggs" aria-label="End the timer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button></span></div>
+    <div class="view small" data-v="music"><img class="cover" src="pictures/sea-4.webp" alt=""><span class="bars"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="view big" data-v="music"><img class="cover" src="pictures/sea-4.webp" alt=""><span><b>Slow water</b><small>Four notes, by this page</small></span><span class="act"><button type="button" data-end="music" aria-label="Stop the music"><svg class="f" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="6.500" width="11" height="11" rx="2.500"/></svg></button></span></div>
+    <div class="view small in-call" data-v="call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16 16 0 0 1 4 5.700 2 2 0 0 1 6 3.500Z"/></svg><span class="talk">Ringing</span></div>
+    <div class="view big" data-v="call"><span style="grid-column:1/3"><b>Home</b><small class="talk2">is calling. A sample call</small></span><span class="act"><button type="button" class="no" data-end="call" aria-label="End the call"><svg viewBox="0 0 24 24" aria-hidden="true" style="rotate:135deg"><path d="M6 3.500h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16 16 0 0 1 4 5.700 2 2 0 0 1 6 3.500Z"/></svg></button><button type="button" class="yes" aria-label="Answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16 16 0 0 1 4 5.700 2 2 0 0 1 6 3.500Z"/></svg></button></span></div>
+  </div>
+  <button type="button" class="bead" aria-label="The other thing"></button>
+  <h2>All quiet</h2>
+  <div class="start" role="group" aria-label="Start something"><button type="button" data-go="eggs" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 2M9.500 3h5"/></svg>Eggs</button><button type="button" data-go="music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.500"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></svg>Music</button><button type="button" data-go="call" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16 16 0 0 1 4 5.700 2 2 0 0 1 6 3.500Z"/></svg>A call</button></div>
+  <span class="ear" role="status"></span>
+</div></section>
+<script type="module" async>
+const WORD = { eggs: 'Breakfast', music: 'Listening', call: 'Home' }, SAY = { eggs: 'Timer started, six minutes', music: 'Music is playing', call: 'Home is calling, a sample' }, GONE = { eggs: 'Timer ended', music: 'Music stopped', call: 'Call ended' };
+for (const s of document.querySelectorAll('.c-ctl-island')) {
+  const $ = (q) => s.querySelector(q), $$ = (q) => [...s.querySelectorAll(q)], pill = $('.pill'), bar = $('.bar'), bead = $('.bead'), ear = $('.ear'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  let on = [], open = false, fold, clock, raf = 0, left = 360, end = 0, paused = false, since = 0, ac, out, look, data; const mm = (n) => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, 0)}`;
+  // on[0] has the pill, on[1] the bead.
+  const show = () => {
+    const now = on[0]; for (const v of $$('.view')) { const is = v.dataset.v === now && v.classList.contains('big') === open; v.classList.toggle('on', is); v.inert = !is; if (is) { pill.style.setProperty('--w', v.offsetWidth + 'px'); pill.style.setProperty('--h', v.offsetHeight + 'px'); } }
+    if (!now) { pill.style.removeProperty('--w'); pill.style.removeProperty('--h'); } bar.hidden = !now; bar.ariaLabel = open ? 'Make it small' : 'Open'; bar.ariaExpanded = String(open);
+    const two = on[1] && !open; pill.style.setProperty('--n', two ? '28px' : '0px'); bead.classList.toggle('on', !!two); bead.inert = !two; bead.style.setProperty('--b', two ? '88px' : '-50%'); if (on[1]) { bead.innerHTML = $(`.start [data-go=${on[1]}] svg`).outerHTML; bead.ariaLabel = `Show ${WORD[on[1]]}`; }
+    $('h2').textContent = now ? WORD[now] : 'All quiet'; for (const b of $$('.start button')) b.ariaPressed = String(on.includes(b.dataset.go));
+  };
+  const later = () => { clearTimeout(fold); fold = setTimeout(() => { if (pill.contains(document.activeElement) || (on[0] === 'call' && !since)) return later(); open = false; show(); }, 4000); };
+  const spread = () => { open = true; show(); later(); };
+  const tick = () => { if (on.includes('eggs')) { if (!paused) left = Math.max(0, (end - Date.now()) / 1000); $('.clock').textContent = $('.clock2').textContent = mm(Math.ceil(left)); $('.left').style.strokeDashoffset = 1 - left / 360; if (!left) { ear.textContent = 'The eggs are done'; $('.big small').textContent = 'Eggs are done'; } } if (since) $('.talk').textContent = mm((Date.now() - since) / 1000), $('.talk2').textContent = `${mm((Date.now() - since) / 1000)}, a sample call`; if (!on.length) { clearInterval(clock); clock = 0; } };
+  // Four soft notes, one every half second, made here.
+  const play = () => { try { ac ||= new AudioContext(); ac.resume(); out = ac.createGain(); out.gain.value = .16; look = ac.createAnalyser(); look.fftSize = 64; data = new Uint8Array(32); out.connect(look); look.connect(ac.destination); let n = 0; const note = () => { if (!on.includes('music')) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = [261.6, 392, 329.6, 493.9][n++ % 4] * (n % 16 > 8 ? .75 : 1); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .05); g.gain.exponentialRampToValueAtTime(.001, t + 1.7); o.connect(g).connect(out); o.start(t); o.stop(t + 1.8); setTimeout(note, 520); }; note(); } catch { /* no sound here; the bars still move */ } const step = (t) => { if (!on.includes('music')) { raf = 0; return; } look?.getByteFrequencyData(data); $$('.bars i').forEach((b, i) => { const v = data ? data[i + 1] / 255 : .5 + .4 * Math.sin(t / 200 + i); b.style.setProperty('--y', (.18 + .82 * v).toFixed(2)); }); raf = requestAnimationFrame(step); }; if (!calm.matches && !raf) raf = requestAnimationFrame(step); };
+  const stop = (k) => { on = on.filter((x) => x !== k); if (k === 'music') out && (out.gain.value = 0); if (k === 'call') since = 0; ear.textContent = GONE[k]; open = false; clearTimeout(fold); const had = pill.contains(document.activeElement); show(); if (had) $(`.start [data-go=${k}]`).focus({ preventScroll: true }); };
+  const go = (k) => { if (on.includes(k)) return stop(k); on = [k, ...on].slice(0, 2); if (k === 'eggs') { left = 360; end = Date.now() + 36e4; paused = false; $('.hold').ariaLabel = 'Pause the timer'; } if (k === 'music') play(); if (k === 'call') { since = 0; $('.talk').textContent = 'Ringing'; $('.talk2').textContent = 'is calling. A sample call'; $('.yes').hidden = false; $('.yes').style.display = ''; } if (!clock) clock = setInterval(tick, 250); tick(); ear.textContent = SAY[k]; spread(); };
+  for (const b of $$('[data-go]')) b.onclick = () => go(b.dataset.go); for (const b of $$('[data-end]')) b.onclick = () => stop(b.dataset.end);
+  $('.hold').onclick = () => { paused = !paused; if (!paused) end = Date.now() + left * 1000; $('.hold').ariaLabel = paused ? 'Go on with the timer' : 'Pause the timer'; $('.big small').textContent = paused ? 'Eggs, held' : 'Eggs, soft'; later(); };
+  $('.yes').onclick = () => { since = Date.now(); $('.yes').style.display = 'none'; ear.textContent = 'Answered'; tick(); show(); $('.no').focus({ preventScroll: true }); later(); };
+  bar.onclick = () => { if (open) { open = false; clearTimeout(fold); show(); } else spread(); }; bead.onclick = () => { on.reverse(); spread(); }; s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { open = false; show(); bar.focus({ preventScroll: true }); } });
+  // It opens with something going on: eggs, already on for a while. It draws in once something has been touched.
+  on = ['eggs']; open = true; left = 252; end = Date.now() + 252e3; clock = setInterval(tick, 250); tick(); s.addEventListener('pointerdown', later, { once: true }); s.addEventListener('keydown', later, { once: true });
+  show(); new ResizeObserver(show).observe(s);
+}
+</script>

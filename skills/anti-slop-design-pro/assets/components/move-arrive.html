@@ -1,0 +1,44 @@
+<!--
+id: move-arrive
+title: Things come in once, in the order they are read
+use: the second and third screen of a page people scroll through: a menu, a programme, a few pictures with words
+not: the first screen, which is simply there; text people came to read; or everything on the page
+motion: 14 pixels and a fade, 320ms, 45ms after each other, left to right and down. Once. What was already in view when the page opened does not move
+keys: "Once more" plays it again; nothing is hidden from anyone, and without script everything stands in its place
+picture: food-2, food-5, food-3
+-->
+<style>
+.c-marrive{container-type:inline-size;position:relative;font-family:var(--font-body);color:var(--ink)}
+.c-marrive .page{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,2.2cqi,24px)}
+.c-marrive header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:clamp(6px,1.4cqi,14px)}
+.c-marrive h2{margin:0;font:var(--display-weight) clamp(2.9rem,7.6cqi,7rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;min-width:0;overflow-wrap:anywhere}
+.c-marrive .again{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:54px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring);min-height:48px;padding:0 22px;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}.c-marrive .again:active{scale:.965;box-shadow:var(--soft-down)}.c-marrive .again:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-marrive figure{position:relative;margin:0;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#1a120d}.c-marrive figure img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}.c-marrive .two img{object-position:50% 62%}.c-marrive .three img{object-position:50% 70%}
+.c-marrive .one{grid-column:span 7;grid-row:span 2;min-height:clamp(25rem,44cqi,58rem)}.c-marrive .two,.c-marrive .three{grid-column:span 5;min-height:12rem}
+.c-marrive figure::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 46%,rgb(20 10 4/.6) 76%,rgb(20 10 4/.8))}
+.c-marrive figcaption{position:absolute;inset:auto 0 0;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:16px;padding:clamp(16px,2.4cqi,26px);color:#fff;font-weight:500;font-size:1.125rem;line-height:1.35}.c-marrive figcaption b{display:block;font:var(--display-weight) clamp(1.75rem,3.4cqi,3.2rem)/1.1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-marrive figcaption span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-marrive .day{grid-column:span 4;display:grid;gap:4px;align-content:start;padding-top:8px;font-size:1.0625rem}.c-marrive .day b{font-weight:600;font-size:1.375rem;letter-spacing:-.015em}.c-marrive .day span{color:var(--muted);font-weight:500}
+@container (max-width:44rem){.c-marrive :is(.one,.two,.three){grid-column:1/-1;grid-row:auto;min-height:15rem}.c-marrive .day{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.c-marrive .again{display:none}.c-marrive *{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-marrive{overflow-wrap:break-word}
+</style>
+<section class="c-marrive" aria-label="Bakery, this week"><div class="page">
+  <header><h2 data-in>Out of the oven today</h2><button type="button" class="again">Once more</button></header>
+  <figure class="one" data-in><img src="pictures/food-2.webp" alt="Long loaves and rolls on a floured board, one in a paper bag"><figcaption><span><b>The long one</b>Two flours, one night of waiting</span><span>06:40</span></figcaption></figure>
+  <figure class="two" data-in><img src="pictures/food-5.webp" alt="Pastries under a lit glass dome on a counter at night"><figcaption><span><b>At the counter</b>Cakes, while the light is on</span><span>from 07:00</span></figcaption></figure>
+  <figure class="three" data-in><img src="pictures/food-3.webp" alt="Half an avocado and a whole one on sacking"><figcaption><span><b>On toast</b>Salt, lemon, that is all</span><span>until 11:00</span></figcaption></figure>
+  <p class="day" data-in style="margin:0"><b>Thursday</b><span>Rye, dark and sour</span></p><p class="day" data-in style="margin:0"><b>Friday</b><span>Plaited, with egg and honey</span></p><p class="day" data-in style="margin:0"><b>Saturday</b><span>Everything, and a queue</span></p>
+</div></section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-marrive')) {
+  const calm = matchMedia('(prefers-reduced-motion:reduce)'), all = [...s.querySelectorAll('[data-in]')], run = new Map();
+  /* Held at its first frame until it is seen. Nothing is written into the styles, so if this never runs, nothing is ever missing */
+  const wait = (e) => { run.get(e)?.cancel(); const a = e.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }); a.pause(); run.set(e, a); };
+  /* Those that come into view together go in reading order, whatever order the browser names them in */
+  const go = (list) => list.map((e) => [e, e.getBoundingClientRect()]).sort(([, a], [, b]) => (Math.abs(a.top - b.top) > 40 ? a.top - b.top : a.left - b.left)).forEach(([e], i) => { const a = run.get(e); if (!a) return; a.effect.updateTiming({ delay: i * 45 }); a.play(); a.finished.then(() => run.delete(e), () => {}); });
+  const eye = new IntersectionObserver((l) => { const now = l.filter((e) => e.isIntersecting && run.has(e.target)).map((e) => e.target); for (const e of now) eye.unobserve(e); go(now); }, { rootMargin: '0px 0px -8% 0px' });
+  if (!calm.matches) for (const e of all) if (e.getBoundingClientRect().top > innerHeight) { wait(e); eye.observe(e); }
+  s.querySelector('.again').onclick = () => { const here = all.filter((e) => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }); here.forEach(wait); requestAnimationFrame(() => go(here)); };
+}
+</script>

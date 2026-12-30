@@ -1,0 +1,50 @@
+<!--
+id: btn-picture
+title: A strip of picture in the middle of a line, that opens like a letterbox
+use: an invitation to one place or story, set in large words on a quiet page
+not: when the words of the button must be found at a glance in a list of others
+motion: the slot widens over a picture that itself stands still, 380ms on a spring; pressed, it opens to the whole view and the words step aside
+keys: Tab opens the slot, Enter opens the whole view, Enter or Escape closes it
+picture: wide, with its best part along the middle
+-->
+<style>
+.c-btn-picture{--slot:132px;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:28rem;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--plate);box-shadow:var(--plate-edge);font-family:var(--font-body)}
+.c-btn-picture:has(button:focus-visible){--slot:166px}
+@media (hover:hover){.c-btn-picture:has(button:hover){--slot:166px}}
+.c-btn-picture:has(button:active),.c-btn-picture.held{--slot:166px}
+.c-btn-picture .big{position:absolute;inset:auto 0;margin:0;padding:0 16px;text-align:center;font:var(--display-weight) clamp(3rem,11.4cqi,7rem)/1 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);transition:transform .38s var(--spring),opacity .25s;pointer-events:none}
+.c-btn-picture .up{bottom:50%;transform:translateY(calc(var(--slot)*-.5 - 14px))}
+.c-btn-picture .dn{top:50%;transform:translateY(calc(var(--slot)*.5 + 8px))}
+/* The button is the whole picture; only the slot of it can be seen and pressed. */
+.c-btn-picture button{all:unset;position:absolute;inset:0;cursor:pointer;color:#fff;clip-path:inset(calc(50% - var(--slot)*.5) clamp(16px,6cqi,64px) round min(var(--radius-control),20px));transition:clip-path .38s var(--spring);-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.c-btn-picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;scale:1.02}
+.c-btn-picture button::after{content:"";position:absolute;inset:calc(50% - var(--slot)*.5) clamp(16px,6cqi,64px);border-radius:min(var(--radius-control),20px);box-shadow:inset 0 2px 8px rgb(0 0 0/.34),inset 0 0 0 .5px rgb(0 0 0/.3);background:linear-gradient(90deg,rgb(0 0 0/.62),rgb(0 0 0/.3) 40%,#0000 75%);transition:inset .38s var(--spring)}
+.c-btn-picture button:focus-visible::after{box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px rgb(0 0 0/.7)}
+.c-btn-picture .t{position:absolute;z-index:1;left:calc(clamp(16px,6cqi,64px) + 26px);top:50%;translate:0 -50%;font-weight:600;font-size:clamp(1.125rem,2.4cqi,1.375rem);letter-spacing:-.02em;transition:opacity .2s}
+.c-btn-picture .in{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 28px;padding:90px clamp(22px,4cqi,40px) clamp(22px,4cqi,36px);color:#fff;background:linear-gradient(#0000,rgb(0 0 0/.72));opacity:0;translate:0 14px;transition:opacity .25s,translate .38s var(--spring);pointer-events:none}
+.c-btn-picture .in b{font:var(--display-weight) clamp(1.75rem,4.6cqi,3rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-btn-picture .in span{font-weight:500;max-width:32ch}
+.c-btn-picture .x{position:absolute;z-index:1;right:clamp(16px,3cqi,28px);top:clamp(16px,3cqi,28px);display:grid;place-items:center;width:56px;height:56px;border-radius:min(var(--radius-control),50%);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);opacity:0;scale:.5;transition:opacity .2s,scale .38s var(--spring)}
+.c-btn-picture .x svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.c-btn-picture.open button{clip-path:inset(0 0 round 0px)}
+.c-btn-picture.open button::after{inset:0;border-radius:0;background:#0000}
+.c-btn-picture.open .t{opacity:0}.c-btn-picture.open .x{opacity:1;scale:1}.c-btn-picture.open .in{opacity:1;translate:0 0}
+.c-btn-picture.open .up{transform:translateY(-16rem);opacity:0}.c-btn-picture.open .dn{transform:translateY(16rem);opacity:0}
+@container (max-width:34rem){.c-btn-picture .big{font-size:18.5cqi}}
+@media (forced-colors:active){.c-btn-picture button::after{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-picture *,.c-btn-picture *::after{transition:none!important}}
+</style>
+<section class="c-btn-picture" aria-labelledby="btn-picture-h">
+  <button type="button" aria-expanded="false" aria-describedby="btn-picture-d"><img src="pictures/place-14.webp" alt=""><span class="t">See the red floor</span><span class="x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span></button>
+  <h2 class="big up" id="btn-picture-h">Nine days</h2><p class="big dn">on foot</p>
+  <div class="in" id="btn-picture-d" hidden><b>Camp four, on the red floor</b><span>Water at the north wall. The sand holds its heat until about nine.</span></div>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-btn-picture')) {
+  const b = s.querySelector('button'), t = s.querySelector('.t'), more = s.querySelector('.in'); more.hidden = false; more.ariaHidden = 'true';
+  const set = (on) => { s.classList.toggle('open', on); b.ariaExpanded = String(on); more.ariaHidden = String(!on); if (on) b.setAttribute('aria-label', 'Back to the words'); else b.removeAttribute('aria-label'); };
+  b.onclick = () => set(!s.classList.contains('open')); b.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  // A finger opens the slot while it is down, and may think again by sliding off.
+  b.addEventListener('pointerdown', () => s.classList.add('held')); for (const e of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(e, () => s.classList.remove('held'));
+}
+</script>

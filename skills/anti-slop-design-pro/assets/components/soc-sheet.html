@@ -1,0 +1,87 @@
+<!--
+id: soc-sheet
+title: A share sheet that shows what the other person will get
+use: sending something to one person, where a word of your own goes with it
+not: a copy of a link and nothing more; that is one button
+motion: the sheet comes up from the foot, 420ms on a spring, and follows the finger when it is pulled down; the preview changes as you type
+keys: Escape shuts it, Tab goes through the words, the kind and the button; focus goes back to where it was
+picture: of the page itself, the one that will be shown under the link
+-->
+<style>
+.c-soc-sheet{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-soc-sheet .page{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;gap:20px;min-height:min(38rem,80vh);padding:clamp(20px,4.4cqi,48px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-soc-sheet .page>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:70% 50%}.c-soc-sheet .page::after{content:"";position:absolute;inset:30% 0 0;z-index:-1;background:linear-gradient(#0000,rgb(0 0 0/.62))}
+.c-soc-sheet h2{margin:0;max-width:12ch;font:var(--display-weight) clamp(2.4rem,7.6cqi,5rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 40px rgb(0 0 0/.4)}
+.c-soc-sheet button,.c-soc-sheet .go{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;transition:scale .35s var(--spring),box-shadow .18s}
+.c-soc-sheet :is(button,.go):active{scale:.96}
+.c-soc-sheet .page button{justify-self:start;min-height:58px;padding:0 28px;font-size:1.0625rem;background:linear-gradient(#fff,rgb(255 255 255/.92));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5)}
+.c-soc-sheet dialog{box-sizing:border-box;width:min(58rem,calc(100% - 32px));max-width:none;max-height:min(46rem,calc(100dvh - 32px));margin:auto;padding:0;border:0;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);overflow:auto;overscroll-behavior:contain;transform:translateY(var(--pull,0px))}
+.c-soc-sheet dialog::backdrop{background:rgb(0 0 0/.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.c-soc-sheet dialog[open]{animation:c-soc-sheet-up .46s var(--spring)}.c-soc-sheet dialog[open]::backdrop{animation:c-soc-sheet-dim .3s}
+@keyframes c-soc-sheet-up{from{translate:0 40%;opacity:0}}@keyframes c-soc-sheet-dim{from{opacity:0}}
+.c-soc-sheet .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:32rem}
+.c-soc-sheet .ask{display:grid;align-content:start;gap:18px;padding:clamp(22px,3vw,34px)}
+.c-soc-sheet h3{margin:0;font:var(--display-weight) clamp(1.7rem,3vw,2.25rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-soc-sheet .kind{all:unset;position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}
+.c-soc-sheet .kind::before{content:"";position:absolute;inset:5px auto 5px 5px;width:calc(50% - 5px);border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);translate:calc(var(--n,0)*100%) 0;transition:translate .42s var(--spring)}
+.c-soc-sheet .kind label{position:relative;display:grid;place-items:center;min-height:46px;font-weight:600;cursor:pointer}.c-soc-sheet .kind input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.c-soc-sheet .kind:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.c-soc-sheet .own{display:grid;gap:8px;font-weight:600}
+.c-soc-sheet textarea{box-sizing:border-box;width:100%;min-height:8.5rem;padding:16px 18px;border:0;resize:none;border-radius:min(var(--r-m),24px);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:500 1.0625rem/1.45 var(--font-body);field-sizing:content;max-height:14rem}
+.c-soc-sheet .acts{display:flex;flex-wrap:wrap;gap:10px}
+.c-soc-sheet .acts .go{flex:1;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}.c-soc-sheet .acts .go:active{box-shadow:var(--dim-down)}.c-soc-sheet .acts .copy{background:var(--soft);box-shadow:var(--soft-edge)}.c-soc-sheet .acts .copy:active{box-shadow:var(--soft-down)}
+.c-soc-sheet [role=status]{margin:0;min-height:1.5em;font-weight:500;font-size:var(--text-1)}
+/* The other side: their screen, not yours. */
+.c-soc-sheet .got{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto 1fr;align-items:end;gap:14px;padding:clamp(22px,3vw,34px);background:var(--well)}
+.c-soc-sheet .got>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;object-position:20% 40%;filter:blur(26px) saturate(1.3) brightness(.52);scale:1.3}
+.c-soc-sheet .got>p{margin:0;font-weight:600;color:#fff}
+.c-soc-sheet .mess{justify-self:start;display:grid;gap:4px;max-width:21rem}
+.c-soc-sheet .bub,.c-soc-sheet .card,.c-soc-sheet .post{background:#fff;color:#000;box-shadow:0 12px 30px -14px rgb(0 0 0/.6)}
+.c-soc-sheet .bub{justify-self:start;padding:12px 18px;border-radius:22px 22px 22px 8px;font-weight:500;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap}
+.c-soc-sheet .bub:empty{display:none}
+.c-soc-sheet .card{overflow:hidden;border-radius:8px 22px 22px 22px}.c-soc-sheet .card img{display:block;width:100%;aspect-ratio:1.9;object-fit:cover;object-position:70% 50%}
+.c-soc-sheet .card span{display:block;padding:12px 18px 14px;font-weight:600;line-height:1.3}.c-soc-sheet .card small{display:block;font-size:var(--text-1);font-weight:500;color:rgb(0 0 0/.66)}
+.c-soc-sheet .post{display:grid;gap:14px;padding:22px 24px;border-radius:14px;line-height:1.5;font-weight:500}
+.c-soc-sheet .post dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;padding-bottom:14px;border-bottom:1px solid rgb(0 0 0/.14)}.c-soc-sheet .post dt{color:rgb(0 0 0/.62)}.c-soc-sheet .post dd{margin:0;font-weight:600}.c-soc-sheet .post p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;min-height:8em}
+.c-soc-sheet .grip{display:none}
+.c-soc-sheet [hidden]{display:none}
+.c-soc-sheet :focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-soc-sheet .page :focus-visible{outline-color:#fff;box-shadow:0 0 0 9px rgb(0 0 0/.5)}
+@media (hover:hover){.c-soc-sheet .acts .copy:hover{box-shadow:var(--soft-over)}}
+@media (max-width:44rem){.c-soc-sheet dialog{width:100%;margin:auto 0 0;border-radius:var(--r-l) var(--r-l) 0 0;max-height:calc(100dvh - 28px)}.c-soc-sheet .two{grid-template-columns:minmax(0,1fr);min-height:0}.c-soc-sheet .got{order:-1;padding-top:52px;min-height:19rem}.c-soc-sheet .ask{gap:14px;padding:20px 20px max(20px,env(safe-area-inset-bottom,0px))}.c-soc-sheet h3{display:none}.c-soc-sheet textarea{min-height:5rem}
+  .c-soc-sheet .grip{position:absolute;z-index:2;inset:0 0 auto;display:grid;justify-items:center;height:44px;padding-top:12px;box-sizing:border-box;touch-action:none;cursor:grab}.c-soc-sheet .grip::before{content:"";width:44px;height:5px;border-radius:9px;background:rgb(255 255 255/.85)}}
+@media (forced-colors:active){.c-soc-sheet :is(button,.go,.bub,.card,.post){border:1px solid ButtonText}.c-soc-sheet .kind::before{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-soc-sheet dialog[open],.c-soc-sheet dialog[open]::backdrop{animation:none}.c-soc-sheet :is(button,.go,.kind::before){transition:none}}
+</style>
+<section class="c-soc-sheet" aria-labelledby="soc-sheet-h">
+  <div class="page"><img src="pictures/sea-3.webp" alt="A wooden jetty running out into a still lake at dusk"><h2 id="soc-sheet-h">Forty steps, then cold water</h2><button type="button" aria-haspopup="dialog">Send it to someone</button></div>
+  <dialog aria-labelledby="soc-sheet-t"><div class="grip"></div><div class="two">
+    <div class="ask"><h3 id="soc-sheet-t">Send the jetty</h3>
+      <fieldset class="kind" aria-label="How it goes"><label><input type="radio" name="soc-sheet-k" value="message" checked>Message</label><label><input type="radio" name="soc-sheet-k" value="letter">Letter</label></fieldset>
+      <label class="own">Your words<textarea maxlength="400">Found our jetty. Saturday, before breakfast?</textarea></label>
+      <div class="acts"><a class="go"></a><button class="copy" type="button">Copy it</button></div><p role="status"></p></div>
+    <div class="got" aria-label="What they will get" role="group"><img src="pictures/sea-3.webp" alt=""><p>On their side</p>
+      <div class="mess"><div class="bub"></div><div class="card"><img src="pictures/sea-3.webp" alt=""><span>Forty steps, then cold water<small>example.com</small></span></div></div>
+      <div class="post" hidden><dl><dt>Subject</dt><dd></dd></dl><p></p></div></div>
+  </div></dialog>
+</section>
+<script type="module" async>
+// The page being sent. Its title and picture must be the ones in the head of that page, because the other side draws its card from those.
+const PAGE = { title: 'Forty steps, then cold water', url: 'https://example.com/jetty' };
+for (const s of document.querySelectorAll('.c-soc-sheet')) {
+  const $ = (q) => s.querySelector(q), dlg = $('dialog'), words = $('textarea'), go = $('.go'), say = $('[role=status]'), kind = () => $('.kind :checked').value;
+  // One function makes the words, for the preview, for the button and for the clipboard: so they cannot differ.
+  const made = () => { const own = words.value.trim(); return kind() === 'letter' ? `${own}${own ? '\n\n' : ''}${PAGE.title}\n${PAGE.url}` : `${own}${own ? '\n' : ''}${PAGE.url}`; };
+  const draw = () => { const l = kind() === 'letter', t = made(); $('.kind').style.setProperty('--n', +l); $('.mess').hidden = l; $('.post').hidden = !l; $('.bub').textContent = words.value.trim(); $('.post dd').textContent = PAGE.title; $('.post p').textContent = t; go.textContent = l ? 'Open in your mail' : 'Open in messages'; go.href = l ? `mailto:?subject=${encodeURIComponent(PAGE.title)}&body=${encodeURIComponent(t)}` : `sms:?&body=${encodeURIComponent(t)}`; say.textContent = l ? 'You choose who it goes to over there.' : 'The card is made from the link when it arrives.'; };
+  s.addEventListener('input', draw); s.addEventListener('change', draw); draw();
+  $('.page button').addEventListener('click', () => { dlg.style.removeProperty('--pull'); dlg.showModal(); words.focus({ preventScroll: true }); words.setSelectionRange(words.value.length, words.value.length); });
+  $('.copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(made()); say.textContent = 'Copied, exactly as you see it.'; } catch { say.textContent = 'This browser did not allow copying.'; } });
+  go.addEventListener('click', () => s.dispatchEvent(new CustomEvent('shared', { bubbles: true, detail: { kind: kind(), text: made() } })));
+  dlg.addEventListener('pointerdown', (e) => { if (e.target === dlg) dlg.close(); });
+  const grip = $('.grip'); let from = null, v = 0, last;
+  grip.addEventListener('pointerdown', (e) => { e.preventDefault(); grip.setPointerCapture(e.pointerId); from = e.clientY; last = [e.clientY, e.timeStamp]; v = 0; });
+  grip.addEventListener('pointermove', (e) => { if (from === null) return; v = (e.clientY - last[0]) / Math.max(1, e.timeStamp - last[1]); last = [e.clientY, e.timeStamp]; const d = e.clientY - from; dlg.style.setProperty('--pull', `${d > 0 ? d : d / 6}px`); });
+  const end = () => { if (from === null) return; const d = last[0] - from; from = null; const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, at = dlg.style.getPropertyValue('--pull'), out = d > 130 || v > .5; dlg.style.removeProperty('--pull');
+    if (calm) return out && dlg.close(); const a = dlg.animate([{ transform: `translateY(${at || '0px'})` }, { transform: out ? 'translateY(100%)' : 'none' }], { duration: out ? 240 : 400, easing: out ? 'ease-out' : 'cubic-bezier(.2,1.2,.4,1)' }); if (out) a.finished.then(() => dlg.close()).catch(() => {}); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+</script>

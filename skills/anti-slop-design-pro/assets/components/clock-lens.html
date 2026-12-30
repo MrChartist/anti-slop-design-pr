@@ -1,0 +1,50 @@
+<!--
+id: clock-lens
+title: A thick lens that goes across the time once a minute
+use: a page about looking closely: an optician, a printer, a workshop for watches or cameras
+not: where the seconds must be read as a number
+motion: the lens glides from left to right in sixty seconds and swings back at the full minute; taken by hand it stays where you leave it for five seconds, then goes home
+keys: the lens is a slider, arrows a step to either side, Home and End to the edges, Escape sends it back to the second
+picture: sky-2.webp; anything soft and full of colour will bend well in the glass
+-->
+<style>
+.c-clock-lens{--d:clamp(13rem,29cqi,19rem);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:36rem;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .6 .13 35);color:#fff;font-family:var(--font-body)}
+.c-clock-lens .view{position:absolute;inset:0;overflow:hidden}
+.c-clock-lens .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.45) brightness(.84)}
+.c-clock-lens .t{position:absolute;inset:0 0 12%;display:flex;align-items:center;justify-content:center;font:500 38cqi/.8 var(--font-display);letter-spacing:-.065em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}.c-clock-lens .t span{display:block}.c-clock-lens .t .dot{margin:-.08em .015em 0}
+/* The small print: sixty lines, one a second, and a sentence only the glass can read. */
+.c-clock-lens .fine{position:absolute;left:15%;right:15%;top:calc(44% + 14cqi + 26px)}
+.c-clock-lens .fine i{display:block;height:13px;background:repeating-linear-gradient(90deg,#fff 0 1.5px,#0000 1.5px calc((100% - 1.5px)/60)),#0000;-webkit-mask:linear-gradient(#0000 38%,#000 38%),repeating-linear-gradient(90deg,#000 0 2px,#0000 2px calc((100% - 1.5px)/12));mask:linear-gradient(#0000 38%,#000 38%),repeating-linear-gradient(90deg,#000 0 2px,#0000 2px calc((100% - 1.5px)/12))}
+.c-clock-lens .fine b{display:block;position:relative;height:1.2em;margin-top:9px;font:600 max(14px,1.3cqi)/1.2 var(--font-body);letter-spacing:.01em;white-space:nowrap}.c-clock-lens .fine span{position:absolute;left:0;translate:-50%}.c-clock-lens .fine span:nth-child(2){left:33.33%}.c-clock-lens .fine span:nth-child(3){left:66.67%}.c-clock-lens .fine span:nth-child(4){left:100%}
+.c-clock-lens .lens{position:absolute;left:0;top:0;width:var(--d);height:var(--d);margin:calc(var(--d)/-2);border-radius:50%;cursor:grab;touch-action:none;outline:0;-webkit-tap-highlight-color:transparent;will-change:transform;filter:drop-shadow(0 26px 26px rgb(0 0 0/.34)) drop-shadow(0 5px 5px rgb(0 0 0/.24))}.c-clock-lens .lens:active{cursor:grabbing}
+.c-clock-lens .glass{position:absolute;inset:0;overflow:hidden;border-radius:50%;background:oklch(from var(--accent) .5 .09 35)}.c-clock-lens .glass+.glass{inset:7%}
+.c-clock-lens .glass .view{inset:auto;left:0;top:0;transform-origin:0 0}
+/* The edge of a thick glass turns the world round; the middle only makes it larger. */
+.c-clock-lens .lens::before{content:"";position:absolute;inset:0;z-index:2;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(255 255 255/.55),inset 0 4px 5px -1px rgb(255 255 255/.95),inset 0 -4px 6px -1px rgb(255 255 255/.7),inset 0 0 18px 7px rgb(255 255 255/.22),inset 0 -26px 40px -14px rgb(0 0 0/.34)}
+.c-clock-lens .lens::after{content:"";position:absolute;inset:7%;z-index:2;border-radius:50%;background:radial-gradient(75% 42% at 40% 8%,rgb(255 255 255/.5),#0000 70%),radial-gradient(60% 30% at 62% 98%,rgb(255 255 255/.32),#0000 70%);box-shadow:inset 0 2px 3px rgb(255 255 255/.7),inset 0 0 26px rgb(0 0 0/.16),0 0 10px 1px rgb(0 0 0/.3)}
+.c-clock-lens .lens:focus-visible::before{outline:3px solid #fff;outline-offset:5px}
+@container (max-width:38rem){.c-clock-lens .t{inset:0;flex-direction:column;justify-content:space-between;padding:5cqi 0 6cqi;font-size:63cqi;line-height:.74}.c-clock-lens .t .dot{display:none}.c-clock-lens .lens{--d:12.5rem}.c-clock-lens .fine{top:46.6%;left:27%;right:21%}.c-clock-lens .fine b{font-size:12px}.c-clock-lens .fine span:nth-child(2){left:100%}.c-clock-lens .fine span:nth-child(n+3){display:none}}
+@media (forced-colors:active){.c-clock-lens .lens{border:3px solid}}
+</style>
+<section class="c-clock-lens" aria-label="Clock"><div class="view main"><img src="pictures/sky-2.webp" alt=""><div class="t" role="timer"><span></span><span class="dot">:</span><span></span></div><div class="fine" aria-hidden="true"><i></i><b></b></div></div>
+  <div class="lens" role="slider" tabindex="0" aria-label="The lens" aria-valuemin="0" aria-valuemax="60"><div class="glass"></div><div class="glass"></div></div></section>
+<script type="module" async>
+const two = (n) => String(n).padStart(2, '0'), ONE = 864e5, BIG = 1.62, RIM = .8;
+for (const s of document.querySelectorAll('.c-clock-lens')) {
+  const main = s.querySelector('.main'), lens = s.querySelector('.lens'), glass = [...s.querySelectorAll('.glass')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let W = 0, H = 0, x = null, v = 0, y = 0, held = null, left = 0, seen = false, raf = 0, last = 0, told = '';
+  for (const g of glass) { const c = main.cloneNode(true); c.classList.remove('main'); c.ariaHidden = 'true'; c.querySelector('[role]').removeAttribute('role'); g.append(c); }
+  const views = [...s.querySelectorAll('.glass .view')], times = [...s.querySelectorAll('.t')], fine = [...s.querySelectorAll('.fine b')];
+  const text = () => { const d = new Date(), t = `${two(d.getHours())}:${two(d.getMinutes())}`; if (t === told) return; told = t; const day = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 1)) / ONE) + 1, all = new Date(d.getFullYear(), 1, 29).getMonth() === 1 ? 366 : 365; for (const e of times) { e.children[0].textContent = t.slice(0, 2); e.children[2].textContent = t.slice(3); } times[0].setAttribute('aria-label', t);
+    const words = [new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'long' }).format(d), `day ${day} of ${all}`, `${1440 - d.getHours() * 60 - d.getMinutes()} minutes left today`, `${all - day} days left this year`]; for (const f of fine) f.innerHTML = words.map((w) => `<span>${w}</span>`).join(''); lens.dataset.says = words.join(', '); };
+  const edge = () => (W < 608 ? .27 : .15) * W, far = () => (W < 608 ? .21 : .15) * W, home = () => { const d = new Date(), q = d.getSeconds() + d.getMilliseconds() / 1000; if (calm.matches) return edge(); /* at rest the glass reads the whole date */ return edge() + q / 60 * (W - edge() - far()); };
+  const draw = () => { lens.style.transform = `translate3d(${x.toFixed(2)}px,${y}px,0)`; const D = lens.offsetWidth; views.forEach((e, i) => { const k = i ? BIG : RIM, inset = i ? D * .07 : 0, c = D / 2 - inset; e.style.transform = `translate3d(${(c - x * k).toFixed(2)}px,${(c - y * k).toFixed(2)}px,0) scale(${k})`; }); };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; text(); const own = held || performance.now() < left; const to = held ? held.to : own ? x : home(); if (!own || held) for (; dt > 0; dt -= .004) { const [k, c] = held ? [900, 58] : [60, 13]; v += ((to - x) * k - v * c) * .004; x += v * .004; } else v = 0; draw(); say(); raf = seen && s.isConnected && !(calm.matches && !held) ? requestAnimationFrame(tick) : 0; };
+  let was = -1; const say = () => { const n = Math.round((x - edge()) / (W - edge() - far()) * 60); if (n === was) return; was = n; lens.ariaValueNow = Math.max(0, Math.min(60, n)); lens.ariaValueText = `${held || performance.now() < left ? 'Held at' : 'At'} second ${Math.max(0, n)}. The small print says: ${lens.dataset.says}`; };
+  const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } }, clamp = (n) => Math.max(edge() * .6, Math.min(W - edge() * .6, n));
+  lens.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); lens.focus({ preventScroll: true, focusVisible: false }); lens.setPointerCapture(e.pointerId); held = { by: x - e.clientX, to: x }; wake(); }); lens.addEventListener('pointermove', (e) => { if (held) { held.to = clamp(e.clientX + held.by); if (calm.matches) { x = held.to; draw(); say(); } } });
+  for (const n of ['pointerup', 'pointercancel']) lens.addEventListener(n, () => { if (!held) return; x = held.to; held = null; left = performance.now() + 5000; if (calm.matches) setTimeout(() => { x = home(); draw(); }, 5000); });
+  lens.addEventListener('keydown', (e) => { const step = (W - edge() - far()) / 30, to = { ArrowRight: x + step, ArrowUp: x + step, ArrowLeft: x - step, ArrowDown: x - step, Home: 0, End: W }[e.key]; if (e.key === 'Escape') { left = 0; if (calm.matches) { x = home(); draw(); } } else if (to !== undefined) { e.preventDefault(); x = clamp(to); v = 0; left = performance.now() + 5000; draw(); say(); } });
+  const fit = () => { W = s.clientWidth; H = s.clientHeight; const f = s.querySelector('.main .fine').offsetTop; y = W < 608 ? f + 12 : Math.min(f + 4, H - lens.offsetHeight / 2 - 8); for (const e of views) { e.style.width = `${W}px`; e.style.height = `${H}px`; } if (x === null || !raf) x = home(); draw(); }; text(); new ResizeObserver(fit).observe(s); fit();
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(s); setInterval(text, 1000);
+}
+</script>

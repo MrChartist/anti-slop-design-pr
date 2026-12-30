@@ -1,0 +1,63 @@
+<!--
+id: ask-glass-window
+title: One flower behind ribbed glass, and a hand that wipes it clear
+use: something worth going to see: an open garden, a new room, a show that starts today
+not: when people must read the picture to decide; then do not put glass before it
+motion: the ribs flatten round the pointer on a spring and close again slowly behind it; pressed, the clear spot of the button runs out to the edges in 900ms
+keys: Tab to the button and the flower clears; Enter takes the glass away, Enter again puts it back
+picture: your own, with one thing in it in a strong colour on something soft
+-->
+<style>
+.c-ask-glass-window{--ax:50%;--ay:70%;--ar:90px;--px:50%;--py:50%;--pr:0px;container-type:inline-size;position:relative;isolation:isolate;overflow:clip;width:100%;aspect-ratio:3/2;min-height:40rem;max-height:60rem;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .45 .06 145);color:#fff;font-family:var(--font-body);touch-action:pan-y}
+.c-ask-glass-window>:is(img,canvas){position:absolute;left:0;top:0;width:100%;height:100%;z-index:-2;object-fit:cover;user-select:none;-webkit-user-select:none;pointer-events:none}
+.c-ask-glass-window>canvas{-webkit-mask:radial-gradient(ellipse calc(var(--ar)*1.5) var(--ar) at var(--ax) var(--ay),#0000 62%,#000),radial-gradient(circle var(--pr) at var(--px) var(--py),#0000 45%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(ellipse calc(var(--ar)*1.5) var(--ar) at var(--ax) var(--ay),#0000 62%,#000),radial-gradient(circle var(--pr) at var(--px) var(--py),#0000 45%,#000);mask-composite:intersect}
+.c-ask-glass-window::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(75% 90% at 0 100%,rgb(0 0 0/.5),#0000 75%),linear-gradient(rgb(255 255 255/.12),#0000 20%)}
+.c-ask-glass-window h2{position:absolute;left:clamp(22px,4.4cqi,48px);bottom:clamp(22px,4cqi,42px);max-width:min(6.4em,46cqi);margin:0;font:var(--display-weight) clamp(3rem,8.4cqi,5.6rem)/.96 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);text-shadow:0 2px 40px rgb(0 0 0/.35)}
+.c-ask-glass-window h2 span{display:block;transition:opacity .4s .1s,translate .6s .1s var(--ease-out)}
+.c-ask-glass-window .go{position:absolute;left:var(--ax);top:var(--ay);translate:-50% -50%;min-height:60px;padding:0 32px;border:0;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,rgb(255 255 255/.9));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 20px 40px -10px rgb(0 0 0/.55);font:600 1.125rem/1 var(--font-body);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,translate .5s var(--ease-out)}
+.c-ask-glass-window .go:active{scale:.95;box-shadow:inset 0 3px 7px rgb(0 0 0/.24)}.c-ask-glass-window .go:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.c-ask-glass-window .way{position:absolute;right:clamp(22px,4.4cqi,48px);bottom:clamp(26px,4.4cqi,50px);width:15.5rem;margin:0;font-weight:500;font-size:1.125rem;line-height:1.45;text-wrap:balance;text-shadow:0 1px 14px rgb(0 0 0/.6);opacity:0;visibility:hidden;translate:0 14px;transition:opacity .3s,translate .5s var(--ease-out),visibility .3s}
+.c-ask-glass-window.clear .way{opacity:1;visibility:visible;translate:0 0;transition-delay:.35s,.35s,0s}
+@container (min-width:40.01rem){.c-ask-glass-window.clear .way{max-width:calc(100% - var(--ax) - clamp(22px,4.4cqi,48px));bottom:auto;top:calc(var(--ay) + 26px);right:auto;left:calc(var(--ax) - 5rem)}.c-ask-glass-window.clear .go{translate:-50% -90%}}
+.c-ask-glass-window.clear::after{background:radial-gradient(75% 90% at 0 100%,rgb(0 0 0/.5),#0000 75%),radial-gradient(50% 60% at 100% 100%,rgb(0 0 0/.5),#0000 80%)}
+@starting-style{.c-ask-glass-window h2 span{opacity:0;translate:0 24px}}
+@container (max-width:40rem){.c-ask-glass-window h2{bottom:auto;top:30px;font-size:clamp(3rem,15.5cqi,4.4rem);max-width:none}.c-ask-glass-window::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgb(0 0 0/.42),#0000 46%,#0000 66%,rgb(0 0 0/.5))}.c-ask-glass-window .way{left:24px;right:24px;width:auto;text-align:center;bottom:26px}}
+@media (prefers-reduced-motion:reduce){.c-ask-glass-window :is(h2 span,.go,.way){transition:none}}
+</style>
+<section class="c-ask-glass-window" aria-labelledby="ask-glass-window-h">
+  <img src="pictures/green-4.webp" alt="A single pink coneflower on a tall stem, with soft green behind it">
+  <canvas aria-hidden="true"></canvas>
+  <h2 id="ask-glass-window-h"><span>Something opened this morning</span></h2>
+  <button class="go" type="button">Come and see it</button>
+  <p class="way" role="status"></p>
+</section>
+<script type="module" async>
+// Where the flower is in the picture, and where it should stand on the card.
+const SPOT = [.546, .47];
+for (const s of document.querySelectorAll('.c-ask-glass-window')) {
+  const $ = (q) => s.querySelector(q), img = $('img'), cv = $('canvas'), c = cv.getContext('2d'), go = $('.go'), h = $('h2'), way = $('.way'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  let W = 0, H = 0, dpr = 1, rib = 24, ox = 0, oy = 0, k = 1, open = false, over = false, raf = 0, last = 0;
+  /* Each value runs after its goal: the pointer, how wide the clear spot round it is, and how wide the one round the button. */
+  const v = { x: [0, 0, 0], y: [0, 0, 0], r: [0, 0, 0], a: [90, 0, 90] }, shade = document.createElement('canvas'); shade.width = 64; shade.height = 1;
+  { const q = shade.getContext('2d'), g = q.createLinearGradient(0, 0, 64, 0); for (const [at, col] of [[0, 'rgb(0 0 0/.34)'], [.1, 'rgb(0 0 0/.05)'], [.24, 'rgb(255 255 255/.34)'], [.36, 'rgb(255 255 255/.05)'], [.72, 'rgb(0 0 0/0)'], [.93, 'rgb(0 0 0/.13)'], [1, 'rgb(255 255 255/.4)']]) g.addColorStop(at, col); q.fillStyle = g; q.fillRect(0, 0, 64, 1); }
+  const draw = () => {
+    for (const [n, a] of [['px', 'x'], ['py', 'y'], ['pr', 'r'], ['ar', 'a']]) s.style.setProperty(`--${n}`, `${v[a][0].toFixed(1)}px`);
+    if (!img.naturalWidth || !W) return; c.setTransform(dpr, 0, 0, dpr, 0, 0); const n = Math.ceil(W / rib);
+    /* A rib shows a wider piece of the world than itself. Near the hand it flattens until it shows only what is behind it. */
+    for (let i = 0; i < n; i++) { const mid = (i + .5) * rib, near = v.r[0] < 4 ? 1 : Math.min(1, Math.max(0, (Math.abs(mid - v.x[0]) / v.r[0] - .25) / .95)), f = 1 + 3.1 * near * near * (3 - 2 * near), sw = rib * f; let a = (mid - sw / 2 - ox) / k; a = Math.max(0, Math.min(img.naturalWidth - sw / k, a)); c.drawImage(img, a, -oy / k, sw / k, H / k, i * rib, 0, rib + .5, H); c.globalAlpha = .25 + .75 * near; c.drawImage(shade, i * rib, 0, rib, H); c.globalAlpha = 1; }
+  };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; for (; dt > 0; dt -= .004) for (const [n, q] of Object.entries(v)) { const [st, da] = n === 'r' ? (q[2] > q[0] ? [70, 15] : [9, 6.5]) : n === 'a' ? [34, 11.5] : [150, 21]; q[1] += ((q[2] - q[0]) * st - q[1] * da) * .004; q[0] += q[1] * .004; } let still = true; for (const q of Object.values(v)) if (Math.abs(q[2] - q[0]) > .3 || Math.abs(q[1]) > 2) still = false; else q[0] = q[2]; draw(); raf = still || !s.isConnected ? 0 : requestAnimationFrame(tick); };
+  const wake = () => { if (calm.matches) { for (const q of Object.values(v)) { q[0] = q[2]; q[1] = 0; } draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const aim = () => { const key = go.matches(':focus-visible'); v.a[2] = open ? Math.hypot(W, H) * 1.7 : key ? Math.min(H * .42, 260) : go.offsetHeight * 1.55; v.r[2] = over && !open ? Math.min(W, H) * .36 : 0; wake(); };
+  const fit = () => {
+    W = s.clientWidth; H = s.clientHeight; dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; rib = W / Math.round(W / (W < 560 ? 19 : 25)); const iw = img.naturalWidth || 960, ih = img.naturalHeight || 641; const small = W < 640, want = W * (small ? .5 : .63); k = Math.max(W / iw, H / ih) * (small ? 1 : 1.2);
+    ox = Math.min(0, Math.max(W - iw * k, want - SPOT[0] * iw * k)); oy = (H - ih * k) * (small ? .5 : .35); Object.assign(img.style, { left: `${ox}px`, top: `${oy}px`, width: `${iw * k}px`, height: `${ih * k}px` }); const fx = ox + SPOT[0] * iw * k; s.style.setProperty('--ax', `${Math.max(go.offsetWidth / 2 + 16, Math.min(W - go.offsetWidth / 2 - 16, fx))}px`); s.style.setProperty('--ay', `${H * (small ? .74 : .78)}px`); if (!v.x[0]) { v.x[0] = v.x[2] = fx; v.y[0] = v.y[2] = H / 2; } aim(); draw();
+  };
+  const at = (e) => { const b = s.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; v.x[2] = x; v.y[2] = y; if (!over && v.r[0] < 20) { v.x[0] = x; v.y[0] = y; } over = true; aim(); };
+  s.addEventListener('pointermove', at); s.addEventListener('pointerdown', at); for (const n of ['pointerleave', 'pointercancel']) s.addEventListener(n, () => { over = false; aim(); }); s.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') { over = false; aim(); } });
+  go.addEventListener('focus', aim); go.addEventListener('blur', aim);
+  const say = (t) => { const n = document.createElement('span'); n.textContent = t; h.replaceChildren(n); };
+  go.addEventListener('click', () => { open = !open; s.classList.toggle('clear', open); say(open ? 'Come round by the gate' : 'Something opened this morning'); go.textContent = open ? 'Put the glass back' : 'Come and see it'; way.textContent = open ? 'Mill Lane, the green door. Open until six, nothing to pay, dogs on a lead.' : ''; fit(); });
+  img.complete ? fit() : img.addEventListener('load', fit); new ResizeObserver(fit).observe(s);
+}
+</script>

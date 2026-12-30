@@ -1,0 +1,65 @@
+<!--
+id: foot-ticket
+title: A till receipt that prints the footer
+use: a bakery, a shop, a café, a market: anywhere the last thing you are handed is a slip of paper
+not: money that was really paid; a page that lists prices should not joke with a receipt
+motion: the slip feeds out line by line when it comes into view, 1.4s, once; the stub tears off and drops when the address has been sent
+keys: links in reading order, then the field; Enter tears it off
+picture: food-5.webp, the counter with the lights low
+-->
+<style>
+.c-foot-ticket{--pap:#fbf7ee;--pen:#2a2622;container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:#fff;background:#0f0b0a;font-family:var(--font-body)}
+.c-foot-ticket>.pic{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 60%}.c-foot-ticket::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(8 5 4/.66),rgb(8 5 4/.1) 44%,rgb(8 5 4/.2) 70%,rgb(8 5 4/.8)),linear-gradient(90deg,rgb(8 5 4/.5),#0000 60%)}
+.c-foot-ticket .in{display:grid;min-height:clamp(41rem,66.7cqi,50rem);grid-template-columns:23rem minmax(0,1fr);gap:0 clamp(32px,7cqi,84px);padding:0 clamp(20px,5cqi,56px)}
+/* The mouth of the machine, and what comes out of it */
+.c-foot-ticket .slot{position:relative;z-index:2;height:52px;margin:0 -16px;border-radius:0 0 20px 20px;background:linear-gradient(#050404,#2a2624 62%,#3b3532);box-shadow:inset 0 -1px 0 rgb(255 255 255/.24),0 14px 26px -8px #000}.c-foot-ticket .slot::after{content:"";position:absolute;inset:auto 12px 9px;height:7px;border-radius:9px;background:#000;box-shadow:0 1px 0 rgb(255 255 255/.2)}
+.c-foot-ticket .feed{position:relative;margin:-13px -14px 0;padding:0 14px 40px;overflow:hidden}
+.c-foot-ticket .slip{color:var(--pen);filter:drop-shadow(0 16px 18px rgb(0 0 0/.5));font-variant-numeric:tabular-nums}
+.c-foot-ticket :is(.bill,.stub){padding:0 22px;background:linear-gradient(90deg,rgb(60 40 20/.16),#0000 9% 88%,rgb(60 40 20/.14)),linear-gradient(rgb(0 0 0/.3),#0000 26px),var(--pap)}
+.c-foot-ticket .bill{padding-top:30px;padding-bottom:14px}.c-foot-ticket.print .slip{animation:c-foot-ticket-feed 1.4s steps(17) both}@keyframes c-foot-ticket-feed{from{translate:0 -100%}}
+.c-foot-ticket .slip h3{margin:0;font:var(--display-weight) 1.75rem/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-foot-ticket .when{display:flex;justify-content:space-between;margin:6px 0 10px;padding-bottom:12px;border-bottom:1.5px dashed rgb(42 38 34/.4);font-weight:500}
+.c-foot-ticket ul{list-style:none;margin:0;padding:0}.c-foot-ticket li a{display:flex;align-items:baseline;gap:8px;min-height:44px;padding-top:10px;box-sizing:border-box;color:inherit;font-weight:600;text-decoration:none}.c-foot-ticket li i{flex:1}.c-foot-ticket li span{font-weight:500;color:#5c544c}
+@media (hover:hover){.c-foot-ticket li a:hover b{text-decoration:underline;text-underline-offset:.3em}}.c-foot-ticket li b{font-weight:inherit}
+.c-foot-ticket .sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:10px 0 14px;padding-top:12px;border-top:1.5px dashed rgb(42 38 34/.4);font-weight:600;font-size:1.1875rem}
+.c-foot-ticket .code{display:block;width:100%;height:46px;fill:var(--pen)}
+.c-foot-ticket .stub{position:relative;padding-top:18px;padding-bottom:30px;-webkit-mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 7px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 0 100%/14px 7px repeat-x;mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 7px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 0 100%/14px 7px repeat-x}
+.c-foot-ticket .stub::before{content:"";position:absolute;inset:0 8px auto;border-top:2.5px dotted rgb(42 38 34/.55)}
+.c-foot-ticket label{grid-column:1/-1;font-weight:600}.c-foot-ticket form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.c-foot-ticket input{box-sizing:border-box;min-width:0;height:48px;padding:0 14px;border:0;border-radius:min(var(--radius-control),14px);background:rgb(70 48 24/.12);box-shadow:inset 0 1px 3px rgb(60 40 20/.36);color:inherit;font:550 1.0625rem var(--font-body)}.c-foot-ticket input::placeholder{color:#6d635a}
+.c-foot-ticket form button{all:unset;box-sizing:border-box;height:48px;padding:0 20px;display:grid;place-items:center;border-radius:min(var(--radius-control),99px);background:linear-gradient(#4a423b,#201b17);color:#fff;box-shadow:inset 0 1px 1px rgb(255 255 255/.36),0 8px 14px -8px #000;font-weight:600;white-space:nowrap;cursor:pointer;transition:scale .35s var(--spring)}.c-foot-ticket form button:active{scale:.95}
+.c-foot-ticket .err{grid-column:1/-1;margin:0;font-weight:550;color:#8f1d12}.c-foot-ticket .err:empty{display:none}
+.c-foot-ticket .torn .stub{animation:c-foot-ticket-tear .9s cubic-bezier(.5,0,.9,.6) forwards;transform-origin:0 0}@keyframes c-foot-ticket-tear{22%{rotate:3.5deg;translate:0 3px}34%{rotate:4deg;translate:2px 8px}to{rotate:15deg;translate:50px 30rem}}
+.c-foot-ticket .talk{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(40px,7cqi,84px) 0 26px}
+.c-foot-ticket h2{margin:0;font:var(--display-weight) clamp(2.5rem,7.8cqi,6rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-foot-ticket .talk p{margin:0;font-weight:550;line-height:1.5}.c-foot-ticket .talk .say{margin-top:18px;min-height:3em;max-width:30ch;font-size:1.125rem;text-wrap:balance}.c-foot-ticket .low{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}.c-foot-ticket .low a{display:grid;align-items:center;min-height:44px;color:inherit;text-underline-offset:.3em}
+.c-foot-ticket :is(a,button,input):focus-visible{outline:3px solid currentColor;outline-offset:2px;border-radius:10px}
+@container (max-width:50rem){.c-foot-ticket .in{grid-template-columns:minmax(0,1fr);justify-items:center;padding:0 16px}.c-foot-ticket .machine{order:2;width:min(100%,23rem)}.c-foot-ticket .slot{border-radius:20px 20px 20px 20px;margin:0 -8px}.c-foot-ticket .talk{display:contents}.c-foot-ticket .top{justify-self:start;padding:34px 6px 22px}.c-foot-ticket .low{order:3;justify-self:start;padding:0 6px 14px}.c-foot-ticket .talk .say{min-height:1.5em;margin-top:12px}.c-foot-ticket .feed{padding-bottom:26px}}
+@media (prefers-reduced-motion:reduce){.c-foot-ticket .slip{animation:none!important}.c-foot-ticket .torn .stub{animation:none;visibility:hidden}.c-foot-ticket form button{transition:none}}
+</style>
+<footer class="c-foot-ticket" data-open="7:30" data-shut="17:00" data-days="2 3 4 5 6" aria-label="Foot of the page">
+  <img class="pic" src="pictures/food-5.webp" alt="A café counter after dark, pastries under a glass cover">
+  <div class="in">
+    <div class="machine"><div class="slot" aria-hidden="true"></div><div class="feed"><div class="slip">
+      <div class="bill"><h3>Early Bread</h3><p class="when"><time></time><span></span></p>
+        <ul><li><a href="#/loaves"><b>Loaves</b><i></i><span>from 7:30</span></a></li><li><a href="#/cakes"><b>Cakes to order</b><i></i><span>two days</span></a></li><li><a href="#/the-way-here"><b>The way here</b><i></i><span>tram 4</span></a></li><li><a href="#/work-here"><b>Work here</b><i></i><span>early</span></a></li><li><a href="#/privacy"><b>What we keep</b><i></i><span>very little</span></a></li></ul>
+        <p class="sum"><span></span><span></span></p><svg class="code" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+      <div class="stub"><form novalidate><label for="foot-ticket-to">Send me the address</label><input id="foot-ticket-to" type="email" autocomplete="email" placeholder="your email"><button type="submit">Tear off</button><p class="err" role="alert"></p></form></div>
+    </div></div></div>
+    <div class="talk"><div class="top"><h2>Keep this, you will need it</h2><p class="say" role="status">All of it on one slip. The address can come by email.</p></div><div class="low"><p>9 Mill Row © <span class="y"></span></p><a href="tel:01632960152">01632 960 152</a></div></div>
+  </div>
+</footer>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-foot-ticket')) {
+  const $ = (q) => s.querySelector(q), say = $('.say'), form = $('form'), input = $('input'), now = new Date(), two = (n) => String(n).padStart(2, '0'), min = (t) => { const [h, m] = t.split(':'); return h * 60 + +m; };
+  $('time').textContent = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(now); $('time').dateTime = now.toISOString(); $('.when span').textContent = `${two(now.getHours())}:${two(now.getMinutes())}`; $('.y').textContent = now.getFullYear();
+  /* The total is the time you have: until we shut, or until we open. */
+  const { open, shut, days } = s.dataset, t = now.getHours() * 60 + now.getMinutes(), on = (d) => days.includes(d % 7), day = now.getDay(), is = on(day) && t >= min(open) && t < min(shut); let n = on(day) && t < min(open) ? 0 : 1; while (!on(day + n)) n++;
+  const left = is ? min(shut) - t : n * 1440 + min(open) - t, d = Math.floor(left / 1440), h = Math.floor(left % 1440 / 60); $('.sum').children[0].textContent = is ? 'Still open' : 'Open again in'; $('.sum').children[1].textContent = d ? `${d} d ${h} h` : `${h} h ${two(left % 60)}`;
+  /* Real bars (Code 39): the day and the minute this was printed. */
+  const BARS = ['000110100', '100100001', '001100001', '101100000', '000110001', '100110000', '001110000', '000100101', '100100100', '001100100'], STAR = '010010100', stamp = `${two(now.getDate())}${two(now.getMonth() + 1)}${two(now.getHours())}${two(now.getMinutes())}`; let x = 0, bars = '';
+  for (const c of [STAR, ...[...stamp].map((v) => BARS[v]), STAR]) { [...c].forEach((v, i) => { const w = v === '1' ? 3 : 1; if (i % 2 === 0) bars += `<rect x="${x}" width="${w}" height="10"/>`; x += w; }); x++; } $('.code').setAttribute('viewBox', `0 0 ${x - 1} 10`); $('.code').innerHTML = bars;
+  new IntersectionObserver((l, o) => { if (l.some((e) => e.isIntersecting)) { s.classList.add('print'); o.disconnect(); } }, { threshold: .25 }).observe(s);
+  form.onsubmit = (e) => { e.preventDefault(); const ok = /^\S+@\S+\.\S+$/.test(input.value.trim()); $('.err').textContent = ok ? '' : 'That needs an @ and a dot, like ada@mail.example'; input.setAttribute('aria-invalid', String(!ok)); if (!ok) return input.focus(); $('.slip').classList.add('torn'); $('.stub').inert = true; say.textContent = `Torn off. The address goes to ${input.value.trim()}.`; };
+  s.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a) say.textContent = `Opening: ${a.querySelector('b').textContent}`; });
+}
+</script>

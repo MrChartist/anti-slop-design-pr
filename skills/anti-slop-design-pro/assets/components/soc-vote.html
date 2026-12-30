@@ -1,0 +1,64 @@
+<!--
+id: soc-vote
+title: A vote that says how many people it is
+use: a small choice among people who know each other: a dish, a day, a colour for the door
+not: anything where the losers must live with it; talk first. And never percentages of eleven people without saying eleven
+motion: colour rises in each picture to its share of the votes, 500ms; a changed vote moves two of them by one
+keys: arrows go through the choices, the button gives the vote and takes it back
+picture: one for each choice, upright, all of one kind
+-->
+<style>
+.c-soc-vote{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-soc-vote header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(18px,3cqi,30px)}
+.c-soc-vote h2{margin:0;max-width:12ch;font:var(--display-weight) clamp(2.4rem,7cqi,4.75rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-soc-vote p{margin:0;font-weight:500;line-height:1.45}.c-soc-vote header p{max-width:28ch;color:var(--muted)}
+.c-soc-vote fieldset{all:unset;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4cqi,16px)}
+.c-soc-vote label{position:relative;isolation:isolate;overflow:hidden;display:block;aspect-ratio:.84;border-radius:min(var(--r-l),44px);corner-shape:var(--corner);background:#000;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring)}
+.c-soc-vote label:active{scale:.98}
+.c-soc-vote img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.04}
+.c-soc-vote .grey{filter:grayscale(1) brightness(.5) contrast(.9);opacity:0;transition:opacity .3s}
+.c-soc-vote.told .grey{opacity:1}.c-soc-vote.told .col{clip-path:inset(calc(100% - var(--v)*100%) 0 0)}.c-soc-vote .col{clip-path:inset(0);transition:clip-path .5s var(--ease-out)}
+.c-soc-vote .line{position:absolute;z-index:1;left:0;right:0;bottom:calc(var(--v)*100%);height:2px;background:#fff;opacity:0;transition:opacity .3s,bottom .5s var(--ease-out)}.c-soc-vote.told .line{opacity:1}
+.c-soc-vote label::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.3),#0000 34%,#0000 54%,rgb(0 0 0/.74))}
+.c-soc-vote input{position:absolute;z-index:3;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-soc-vote .name{position:absolute;z-index:2;left:clamp(14px,2.2cqi,24px);bottom:clamp(14px,2cqi,22px);right:12px;font:var(--display-weight) clamp(1.35rem,3.4cqi,2.25rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-soc-vote .n{display:block;font:500 clamp(.9375rem,1.7cqi,1.125rem)/1.4 var(--font-body);letter-spacing:0;font-variant-numeric:tabular-nums;height:0;opacity:0;transition:height .4s var(--ease-out),opacity .3s}.c-soc-vote.told .n{height:1.4em;opacity:1}
+.c-soc-vote .dot{position:absolute;z-index:2;right:clamp(12px,1.8cqi,20px);top:clamp(12px,1.8cqi,20px);display:grid;place-items:center;width:46px;height:46px;border-radius:min(var(--radius-control),50%);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-soc-vote .dot svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .3s var(--ease-out),opacity .1s}
+.c-soc-vote label:has(:checked) .dot{background:linear-gradient(#fff,rgb(255 255 255/.92));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5);-webkit-backdrop-filter:none;backdrop-filter:none}.c-soc-vote label:has(:checked) .dot svg{stroke-dashoffset:0;opacity:1}
+.c-soc-vote label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+.c-soc-vote .foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:clamp(16px,2.4cqi,26px)}
+.c-soc-vote button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);transition:scale .35s var(--spring),box-shadow .18s}.c-soc-vote button:active{scale:.96;box-shadow:var(--dim-down)}
+.c-soc-vote button[aria-disabled=true]{background:var(--well);box-shadow:var(--well-edge);color:var(--muted);cursor:default;scale:none}
+.c-soc-vote .peek{background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink)}.c-soc-vote .peek:active{box-shadow:var(--soft-down)}.c-soc-vote [hidden]{display:none}
+.c-soc-vote button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-soc-vote [role=status]{flex:1 1 17rem;min-height:3em;align-content:center;text-wrap:pretty}
+@media (hover:hover){.c-soc-vote .peek:hover{box-shadow:var(--soft-over)}}
+@container (max-width:34rem){.c-soc-vote fieldset{grid-template-columns:minmax(0,1fr)}.c-soc-vote label{aspect-ratio:auto;height:9.5rem}.c-soc-vote img{object-position:50% var(--y,50%)}
+  .c-soc-vote.told .col{clip-path:inset(0 calc(100% - var(--v)*100%) 0 0)}.c-soc-vote .line{left:calc(var(--v)*100%);right:auto;top:0;bottom:0;width:2px;height:auto;transition:opacity .3s,left .5s var(--ease-out)}.c-soc-vote button{flex:1}}
+@media (forced-colors:active){.c-soc-vote label:has(:checked){outline:3px solid Highlight}.c-soc-vote button{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-soc-vote :is(label,.col,.grey,.line,.n,.dot svg,button){transition:none}}
+</style>
+<section class="c-soc-vote" aria-labelledby="soc-vote-h">
+  <header><h2 id="soc-vote-h">Which jam in August?</h2><p>One pot for every member. The tree with the most votes gets picked first.</p></header>
+  <fieldset aria-labelledby="soc-vote-h"></fieldset>
+  <div class="foot"><button class="give" type="button" aria-disabled="true">Give my vote</button><button class="peek" type="button">Only look</button><p role="status"></p></div>
+</section>
+<script type="module" async>
+// name, picture, what it shows, where to look on a phone, votes of the others
+const JAM = [['Peach', 'pictures/plate-4.webp', 'Three peaches with blossom and leaves', '46%', 14], ['Plum', 'pictures/plate-7.webp', 'Plums on the branch, blue and yellow', '32%', 9], ['Cherry', 'pictures/plate-13.webp', 'Black and red cherries on two branches', '70%', 15]], MEMBERS = 112, ENDS = 2;
+for (const [n, s] of [...document.querySelectorAll('.c-soc-vote')].entries()) {
+  const $ = (q) => s.querySelector(q), give = $('.give'), peek = $('.peek'), say = $('[role=status]'); let mine = -1, told = false;
+  $('fieldset').innerHTML = JAM.map(([name, src, alt, y], i) => `<label style="--y:${y}"><img class="grey" src="${src}" alt=""><img class="col" src="${src}" alt="${alt}"><i class="line"></i><input type="radio" name="soc-vote-${n}" value="${i}" aria-label="${name}"><span class="name" aria-hidden="true">${name}<span class="n"></span></span><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.500l4.500 4.500L19 7.500"/></svg></span></label>`).join('');
+  const box = [...s.querySelectorAll('label')], picked = () => box.findIndex((b) => b.querySelector('input').checked);
+  const show = () => {
+    const v = JAM.map((j, i) => j[4] + (mine === i)), all = v.reduce((a, b) => a + b), top = Math.max(...v), lead = JAM.filter((_, i) => v[i] === top).map((j) => j[0].toLowerCase()), gap = top - Math.max(0, ...v.filter((x) => x !== top)), out = MEMBERS - all; s.classList.toggle('told', told);
+    box.forEach((b, i) => { b.style.setProperty('--v', (v[i] / all).toFixed(4)); b.querySelector('.n').textContent = `${v[i]} of ${all} votes`; b.querySelector('input').ariaLabel = told ? `${JAM[i][0]}, ${v[i]} of ${all} votes` : JAM[i][0]; });
+    // What a few votes can and cannot say, in words.
+    say.textContent = !told ? `${all} of ${MEMBERS} members have voted. It closes in ${ENDS} days.` : `${all} of ${MEMBERS} have voted. ${lead.length > 1 ? `${lead.join(' and ').replace(/^./, (c) => c.toUpperCase())} are level` : `${lead[0].replace(/^./, (c) => c.toUpperCase())} leads by ${gap}`}, and ${out} votes are still out, so nothing is settled.`;
+    const p = picked(); give.textContent = mine < 0 ? 'Give my vote' : p === mine ? 'Take it back' : 'Change my vote'; give.ariaDisabled = String(p < 0); peek.hidden = mine >= 0; peek.textContent = told ? 'Hide the count' : 'Only look';
+  };
+  s.addEventListener('change', show); peek.addEventListener('click', () => { told = !told; show(); });
+  give.addEventListener('click', () => { const p = picked(); if (p < 0) { say.textContent = 'Choose one of the three first.'; return; } if (p === mine) { mine = -1; box[p].querySelector('input').checked = false; told = false; } else { mine = p; told = true; } show(); s.dispatchEvent(new CustomEvent('vote', { bubbles: true, detail: mine < 0 ? null : JAM[mine][0] })); });
+  show();
+}
+</script>

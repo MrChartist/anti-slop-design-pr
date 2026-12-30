@@ -1,0 +1,82 @@
+<!--
+id: soc-pull-quote
+title: Lift words out of a text into a card
+use: articles and stories people quote from; the words stay theirs to choose
+not: short notes, or words that may not leave the page
+motion: the chosen words fly out of the paragraph one after another and settle into the card, 620ms; the card changes shape in 480ms and the words are set again
+keys: Tab to “Next sentence” and press it to choose one, then Tab to “Put it on the card”; or choose with Shift and arrows
+picture: from the story, behind the words
+-->
+<style>
+.c-soc-pull-quote{container-type:inline-size;font-family:var(--font-body)}
+.c-soc-pull-quote .in{position:relative;overflow:hidden;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);color:oklch(from var(--accent) .25 .03 62);background:oklch(from var(--accent) .965 .018 84);box-shadow:var(--plate-edge)}
+.c-soc-pull-quote .text{position:relative;display:grid;align-content:center;gap:clamp(16px,2.2cqi,26px);padding:clamp(24px,5cqi,58px) clamp(20px,4.6cqi,54px)}
+.c-soc-pull-quote h2{margin:0;font:var(--display-weight) clamp(2.25rem,5.4cqi,3.75rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-soc-pull-quote .tw{position:relative}
+.c-soc-pull-quote .t{position:relative;z-index:1;margin:0;font-size:clamp(1.1875rem,2.1cqi,1.4375rem);line-height:1.55;letter-spacing:-.008em;text-wrap:pretty;-webkit-touch-callout:none}
+.c-soc-pull-quote .t::selection{background:oklch(from var(--accent) .86 .14 84);color:#000}
+.c-soc-pull-quote .gone{position:absolute;z-index:0;border-radius:7px;background:oklch(from var(--accent) .9 .085 84);pointer-events:none}
+.c-soc-pull-quote button{all:unset;box-sizing:border-box;cursor:pointer;font-weight:600;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.c-soc-pull-quote .chip{position:absolute;z-index:4;left:0;top:0;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 20px 0 16px;border-radius:min(var(--radius-control),99px);white-space:nowrap;background:linear-gradient(rgb(255 255 255/.18),#0000 55%),oklch(from var(--accent) .27 .035 60);color:#fff;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 2px 4px rgb(0 0 0/.2),0 20px 34px -14px rgb(0 0 0/.6);transform-origin:50% 120%;transition:scale .36s var(--spring),opacity .14s,visibility 0s}
+.c-soc-pull-quote .chip.off{scale:.6;opacity:0;visibility:hidden;transition:scale .16s,opacity .12s,visibility 0s .16s}.c-soc-pull-quote .chip:active{scale:.95}
+.c-soc-pull-quote svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-soc-pull-quote .next{justify-self:start;min-height:44px;display:grid;place-items:center;text-decoration:underline;text-decoration-thickness:1.500px;text-underline-offset:5px}
+.c-soc-pull-quote .side{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:16px;padding:clamp(16px,3cqi,34px);background:radial-gradient(110% 60% at 50% 0,oklch(from var(--accent) .84 .1 76),#0000),oklch(from var(--accent) .73 .125 66)}
+.c-soc-pull-quote .room{display:grid;place-items:center;min-height:clamp(20rem,37cqi,30rem)}
+.c-soc-pull-quote .card{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;gap:.7em;box-sizing:border-box;padding:8%;border-radius:clamp(20px,3cqi,30px);corner-shape:var(--corner);color:#fff;background:#000;box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 3px 6px rgb(0 0 0/.2),0 44px 60px -30px rgb(0 0 0/.7)}
+.c-soc-pull-quote.ready .card{transition:width .48s var(--spring),height .48s var(--spring)}.c-soc-pull-quote .card:not([style*=width]){visibility:hidden}
+.c-soc-pull-quote .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.c-soc-pull-quote .card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.36),rgb(0 0 0/.52) 40%,rgb(0 0 0/.76))}
+.c-soc-pull-quote blockquote{margin:0;font:var(--display-weight) 2rem/1.08 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-soc-pull-quote .card small{font-weight:600;font-size:.9375rem;line-height:1.3}
+.c-soc-pull-quote .act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.c-soc-pull-quote fieldset{display:flex;margin:0;padding:4px;border:0;border-radius:min(var(--radius-control),99px);background:oklch(from var(--accent) .62 .115 62);box-shadow:var(--well-edge)}
+.c-soc-pull-quote legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-soc-pull-quote label{position:relative;display:grid;place-items:center;width:clamp(44px,5cqi,54px);height:46px;border-radius:min(var(--radius-control),99px);cursor:pointer;transition:background-color .2s}
+.c-soc-pull-quote label:has(:checked){background:linear-gradient(168deg,#fff,oklch(from var(--accent) .94 .03 84));box-shadow:var(--soft-edge)}
+.c-soc-pull-quote label input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.c-soc-pull-quote label i{border:2px solid currentColor;border-radius:4px;width:var(--w);height:var(--h)}
+.c-soc-pull-quote .save{min-height:54px;display:grid;place-items:center;padding:0 20px;border-radius:min(var(--radius-control),99px);background:linear-gradient(rgb(255 255 255/.18),#0000 55%),oklch(from var(--accent) .27 .035 60);color:#fff;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 14px 24px -12px rgb(0 0 0/.7);transition:scale .35s var(--spring)}.c-soc-pull-quote .save:active{scale:.95}
+.c-soc-pull-quote [role=status]{flex-basis:100%;margin:0;font-weight:500;min-height:1.5em;color:oklch(from var(--accent) .22 .04 60)}
+.c-soc-pull-quote .fly{position:absolute;left:0;top:0;z-index:6;transform-origin:0 0;white-space:pre;pointer-events:none}
+.c-soc-pull-quote :is(button,label:has(:focus-visible)):is(:focus-visible,:has(:focus-visible)){outline:3px solid oklch(from var(--accent) .27 .06 60);outline-offset:3px}
+@container (min-width:40rem){.c-soc-pull-quote .in{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);min-height:45rem}}
+@container (max-width:34rem){.c-soc-pull-quote .save{flex:1 1 auto}}
+@media (forced-colors:active){.c-soc-pull-quote :is(.chip,.save,label){border:1px solid ButtonText}.c-soc-pull-quote label:has(:checked){background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-soc-pull-quote *{transition:none!important}}
+</style>
+<section class="c-soc-pull-quote" aria-labelledby="soc-pull-quote-h"><div class="in">
+  <div class="text"><h2 id="soc-pull-quote-h">The field before rain</h2>
+    <div class="tw"><p class="t">Nobody cuts on a Sunday, my grandfather said, and then he cut on a Sunday. The wheat had stood gold for four days and the wind had turned. You do not own a field. You are let in by the weather, and you leave when it says so. We worked until the first drops, and nobody spoke, and it was the best afternoon I had that year.</p></div>
+    <button class="next" type="button">Next sentence</button>
+    <button class="chip off" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5m0 0L8 9m4-4 4 4M5 19h14"/></svg>Put it on the card</button></div>
+  <div class="side"><div class="room"><figure class="card" style="margin:0"><img src="pictures/place-25.webp" alt="Ripe wheat against a low sun"><blockquote></blockquote><small>From “The field before rain”</small></figure></div>
+    <div class="act"><fieldset><legend>Shape of the card</legend><label style="--w:24px;--h:14px"><input type="radio" name="soc-pull-quote" value="1.6" aria-label="Wide"><i></i></label><label style="--w:18px;--h:18px"><input type="radio" name="soc-pull-quote" value="1" aria-label="Square"><i></i></label><label style="--w:14px;--h:22px"><input type="radio" name="soc-pull-quote" value=".68" aria-label="Tall" checked><i></i></label></fieldset><button class="save" type="button">Save the picture</button><p role="status">Choose any words in the text.</p></div></div>
+</div></section>
+<script type="module">
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-soc-pull-quote')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
+  const $ = (q) => s.querySelector(q), inn = $('.in'), text = $('.text'), t = $('.t'), node = t.firstChild, chip = $('.chip'), card = $('.card'), room = $('.room'), q = $('blockquote'), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)'), all = node.data; let from = 0, to = 0, pick = null, wasAt = -1, busy = false;
+  const span = (a, b) => { const r = document.createRange(); r.setStart(node, a); r.setEnd(node, b); return r; };
+  const ratio = () => +$('input:checked').value;
+  /* The words are set as large as the card will hold. */
+  const fit = () => { const W = room.clientWidth, H = room.clientHeight, a = ratio(), w = Math.min(W, H * a), h = w / a, say2 = $('.card small').offsetHeight; card.style.width = `${w}px`; card.style.height = `${h}px`; q.style.width = `${w * .84}px`; let lo = 12, hi = Math.min(64, w * .17); for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; q.style.fontSize = `${m}px`; if (q.offsetHeight < h - w * .16 - say2 - m && q.scrollWidth <= w * .845) lo = m; else hi = m; } q.style.fontSize = `${lo}px`; };
+  const marks = () => { const tw = $('.tw'); tw.querySelectorAll('.gone').forEach((e) => e.remove()); const R = tw.getBoundingClientRect(), rows = []; for (const r of span(from, to).getClientRects()) { const l = rows.find((o) => Math.abs(o.top - r.top) < 6); if (l) { l.right = Math.max(l.right, r.right); l.left = Math.min(l.left, r.left); } else rows.push({ top: r.top, left: r.left, right: r.right, h: r.height }); } for (const r of rows) { const e = document.createElement('i'); e.className = 'gone'; e.style.cssText = `left:${r.left - R.left - 4}px;top:${r.top - R.top - 1}px;width:${r.right - r.left + 8}px;height:${r.h + 2}px`; tw.append(e); } };
+  const words = (a, b) => [...all.slice(a, b).matchAll(/\S+/g)].map((m) => [a + m.index, a + m.index + m[0].length]);
+  const set = (a, b) => { from = a; to = b; q.innerHTML = words(a, b).map(([x, y]) => `<span>${all.slice(x, y).replace(/&/g, '&amp;')}</span>`).reduce((t, e, i, l) => t + (i ? (i === l.length - 1 && i > 2 ? '&nbsp;' : ' ') : '') + e, ''); };
+  const lift = async () => {
+    if (!pick || busy) return; const [a, b] = pick, n = words(a, b); if (n.length > 34) { say.textContent = `${n.length} words are too many to read at a glance. Up to 34.`; return; } busy = true; const R = inn.getBoundingClientRect(), was = n.map(([x, y]) => span(x, y).getBoundingClientRect()), fs = parseFloat(getComputedStyle(t).fontSize), key = document.activeElement === chip; getSelection().removeAllRanges(); chip.classList.add('off'); pick = null; set(a, b); fit(); marks(); if (key) $('.save').focus({ preventScroll: true });
+    if (!calm.matches && text.getBoundingClientRect().bottom > 0) { const size = parseFloat(q.style.fontSize), cs = getComputedStyle(q); await Promise.all([...q.children].map((e, i) => { const r = e.getBoundingClientRect(), o = was[i], f = document.createElement('span'), z = fs / size; f.className = 'fly'; f.textContent = e.textContent; f.style.cssText = `font:${cs.font};letter-spacing:${cs.letterSpacing};color:#fff`; inn.append(f); e.style.opacity = 0; const x = r.left - R.left, y = r.top - R.top, ox = o.left - R.left, oy = o.top - R.top;
+      return f.animate([{ transform: `translate(${ox}px,${oy}px) scale(${z})`, color: getComputedStyle(t).color }, { transform: `translate(${(ox + x) / 2}px,${Math.min(oy, y) - 24 + Math.abs(oy - y) * .3}px) scale(${(z + 1) / 2})`, offset: .45 }, { transform: `translate(${x}px,${y}px)`, color: '#fff' }], { duration: 620, delay: i * 16, fill: 'both', easing: 'cubic-bezier(.4,.1,.2,1)' }).finished.then(() => { f.remove(); e.style.opacity = ''; }); })); }
+    busy = false; say.textContent = `${n.length} word${n.length === 1 ? '' : 's'} on the card.`;
+  };
+  const look = () => { const g = getSelection(); let r; if (!g.rangeCount || g.isCollapsed || !t.contains(g.anchorNode) || !t.contains(g.focusNode)) { if (!chip.matches(':focus')) { chip.classList.add('off'); pick = null; } return; } r = g.getRangeAt(0); let a = r.startContainer === node ? r.startOffset : 0, b = r.endContainer === node ? r.endOffset : all.length; while (a > 0 && /\S/.test(all[a - 1]) && /\S/.test(all[a])) a--; while (b < all.length && /\S/.test(all[b]) && /\S/.test(all[b - 1])) b++; while (/\s/.test(all[a]) && a < b) a++; while (b > a && /\s/.test(all[b - 1])) b--; if (b <= a) return; pick = [a, b];
+    const l = [...span(a, b).getClientRects()], R = text.getBoundingClientRect(), f = l[0], z = l.at(-1), w = chip.offsetWidth, low = matchMedia('(pointer:coarse)').matches, y = low ? z.bottom - R.top + 12 : f.top - R.top - 60, x = low ? (z.left + z.right) / 2 : (f.left + f.right) / 2; chip.style.translate = `${Math.max(10, Math.min(R.width - w - 10, x - R.left - w / 2))}px ${Math.max(6, y)}px`; chip.classList.remove('off'); };
+  document.addEventListener('selectionchange', look); chip.onpointerdown = (e) => e.preventDefault(); chip.onclick = lift;
+  const parts = [...all.matchAll(/[^.]+\./g)].map((m) => [m.index + (/^\s/.test(m[0]) ? 1 : 0), m.index + m[0].length]); $('.next').onclick = () => { wasAt = (wasAt + 1) % parts.length; const g = getSelection(); g.removeAllRanges(); g.addRange(span(...parts[wasAt])); look(); say.textContent = `Chosen: ${all.slice(...parts[wasAt])}`; };
+  s.querySelectorAll('[type=radio]').forEach((r) => { r.onchange = () => { fit(); say.textContent = `${r.ariaLabel} card.`; }; });
+  /* The picture that is saved is drawn again at full size, from the same words. */
+  $('.save').onclick = async () => { const a = ratio(), W = a >= 1 ? 1600 : 1080, H = Math.round(W / a), c = document.createElement('canvas'), k = W / card.offsetWidth, cs = getComputedStyle(q), i = $('.card img'); c.width = W; c.height = H; const x = c.getContext('2d'), z = Math.max(W / i.naturalWidth, H / i.naturalHeight); try { x.drawImage(i, (W - i.naturalWidth * z) / 2, (H - i.naturalHeight * z) / 2, i.naturalWidth * z, i.naturalHeight * z); const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgb(0 0 0/.36)'); g.addColorStop(.4, 'rgb(0 0 0/.52)'); g.addColorStop(1, 'rgb(0 0 0/.76)'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.fillStyle = '#fff'; x.textBaseline = 'middle'; const C = card.getBoundingClientRect(); x.font = `${cs.fontWeight} ${parseFloat(cs.fontSize) * k}px ${cs.fontFamily}`; if ('letterSpacing' in x) x.letterSpacing = `${(parseFloat(cs.letterSpacing) || 0) * k}px`; for (const e of q.children) { const r = e.getBoundingClientRect(); x.fillText(e.textContent, (r.left - C.left) * k, (r.top + r.height / 2 - C.top) * k); } const m = $('.card small'), r = m.getBoundingClientRect(), ms = getComputedStyle(m); if ('letterSpacing' in x) x.letterSpacing = '0px'; x.font = `${ms.fontWeight} ${parseFloat(ms.fontSize) * k}px ${ms.fontFamily}`; x.fillText(m.textContent, (r.left - C.left) * k, (r.top + r.height / 2 - C.top) * k);
+    const b = await new Promise((ok, no) => c.toBlob((v) => v ? ok(v) : no(), 'image/png')), l = document.createElement('a'); l.href = URL.createObjectURL(b); l.download = 'the-field-before-rain.png'; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 4000); say.textContent = `Saved, ${W} by ${H} pixels.`; } catch { say.textContent = 'This picture may not be copied from here.'; } };
+  const start = parts[2]; set(start[0], parts[3][1]); const again = () => { fit(); marks(); look(); }; let w = 0; new ResizeObserver(() => { if (inn.clientWidth !== w) { w = inn.clientWidth; again(); } }).observe(inn); document.fonts?.ready.then(() => { again(); requestAnimationFrame(() => s.classList.add('ready')); });
+})();
+</script>

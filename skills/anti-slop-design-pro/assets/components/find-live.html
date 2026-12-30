@@ -1,0 +1,80 @@
+<!--
+id: find-live
+title: A search that answers as you type
+use: a site or an app with a few kinds of thing to jump to
+not: thousands of results to browse; send those to a results page
+motion: the answers change at once; only the chosen line moves its fill, so nothing flickers while typing
+picture: place-26.webp, northern lights over a lake, behind the glass
+keys: arrows move through every answer across the groups, Enter opens, Escape clears
+-->
+<style>
+.c-find-live{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
+.c-find-live *{box-sizing:border-box}
+.c-find-live [hidden]{display:none!important}
+.c-find-live :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-find-live svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-find-live button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-find-live .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-find-live .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-find-live .l{display:block;margin:0 0 8px;font-weight:600}
+.c-find-live .well{display:flex;align-items:center;gap:10px;min-width:0;min-height:56px;padding:0 16px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);transition:box-shadow var(--t-small),background-color var(--t-small)}
+.c-find-live .well:has(input:focus-visible,textarea:focus-visible,select:focus-visible){outline:3px solid var(--ink);outline-offset:2px;background:var(--plate)}
+.c-find-live .well :is(input,textarea,select){flex:1;min-width:0;width:100%;min-height:52px;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:500;font-size:max(16px,1.0625rem);outline:0!important}
+.c-find-live .well ::placeholder{color:var(--muted);opacity:1;font-weight:400}
+.c-find-live .card{width:min(100%,32rem);padding:8px;gap:8px;align-content:start;min-height:31rem}
+.c-find-live{isolation:isolate;overflow:hidden;background:#000}
+.c-find-live>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-find-live .card{--ink:var(--glass-ink);--muted:color-mix(in oklab,var(--glass-ink) 94%,#0000);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-find-live .well{min-height:62px;border-radius:var(--r-m);background:rgb(0 0 0/.24);box-shadow:inset 0 1px 3px rgb(0 0 0/.35),inset 0 0 0 .5px rgb(255 255 255/.14)}
+.c-find-live .well:has(input:focus-visible){background:rgb(0 0 0/.34);outline-color:#fff}
+.c-find-live .well .x{display:grid;place-items:center;width:44px;height:44px;margin-right:-8px;border-radius:50%;flex:none}
+.c-find-live .list{display:grid;gap:6px}
+.c-find-live .group>p{margin:8px 14px 4px;color:var(--muted);font-weight:600;font-size:var(--text-1)}
+.c-find-live [role=option]{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:64px;padding:6px 14px 6px 6px;border-radius:var(--r-s);corner-shape:var(--corner);cursor:pointer;font-weight:600;line-height:1.3}
+.c-find-live [role=option] :is(img,i){display:grid;place-items:center;width:52px;height:52px;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner);background:rgb(0 0 0/.24)}
+.c-find-live [role=option] i svg{width:22px;height:22px}
+.c-find-live [role=option] small{display:block;font-weight:500;color:var(--muted)}
+.c-find-live [role=option] kbd{font:inherit;font-size:var(--text-1);color:var(--muted);visibility:hidden}
+.c-find-live [aria-selected=true]{background:rgb(255 255 255/.2);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),inset 0 0 0 .5px rgb(255 255 255/.18),0 8px 18px -10px rgb(0 0 0/.5)}
+.c-find-live [aria-selected=true] kbd{visibility:visible}
+.c-find-live mark{background:rgb(255 255 255/.26);color:inherit;border-radius:4px}
+.c-find-live .none{margin:0;padding:20px 14px;font-weight:600}
+.c-find-live .opened{margin:auto 0 0;padding:10px 14px;font-weight:600}
+.c-find-live .opened:empty{display:none}
+@media (prefers-reduced-motion:reduce){.c-find-live *,.c-find-live *::before,.c-find-live *::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-find-live :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
+@media (forced-colors:active){.c-find-live [aria-selected=true]{background:Highlight;color:HighlightText}.c-find-live mark{background:Mark;color:MarkText}}
+</style>
+<section class="c-find-live" aria-label="Search the harbour"><img class="bg" src="pictures/place-26.webp" alt="">
+  <div class="card">
+    <div class="well"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/></svg><input type="text" role="combobox" aria-label="Search boats, places and help" aria-expanded="true" aria-controls="find-live-l" aria-autocomplete="list" autocomplete="off" placeholder="Boats, places, help"><button type="button" class="x" aria-label="Clear" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+    <div class="list" id="find-live-l" role="listbox" aria-label="Answers"></div>
+    <p class="none" hidden></p><p class="opened"></p><span class="vh" role="status"></span>
+  </div>
+</section>
+<script type="module" async>
+// [group, name, second line, picture]. Help lines have no picture.
+const ALL = [['Places', 'Jetty hut', 'Kayaks and two beds', 'pictures/place-1.webp'], ['Places', 'The boathouse', 'Sleeps eleven, has a stove', 'pictures/place-5.webp'], ['Places', 'Round lake', 'A walk from the car park', 'pictures/place-3.webp'], ['Places', 'Matheson landing', 'Morning boats leave here', 'pictures/place-19.webp'], ['Things to hire', 'Red kayak', 'By the hour', 'pictures/place-1.webp'], ['Things to hire', 'Red teapot', 'For the porch table', 'pictures/thing-9.webp'], ['Things to hire', 'Armchair for the porch', 'By the week', 'pictures/thing-7.webp'], ['Help', 'Late arrival', 'The key is in a tin by the step'], ['Help', 'Change your booking', 'Free up to two days before'], ['Help', 'Lost property', 'Ask at the boathouse']];
+for (const r of document.querySelectorAll('.c-find-live')) {
+  const i = r.querySelector('input'), list = r.querySelector('[role=listbox]'), none = r.querySelector('.none'), opened = r.querySelector('.opened'), live = r.querySelector('[role=status]'), x = r.querySelector('.x'); let shown = [], at = 0;
+  const mark = (el, t, words) => { const low = t.toLowerCase(), on = new Array(t.length).fill(0); for (const w of words) for (let k = low.indexOf(w); k > -1; k = low.indexOf(w, k + 1)) on.fill(1, k, k + w.length); for (let k = 0; k < t.length;) { let n = k; while (n < t.length && on[n] === on[k]) n++; const s = t.slice(k, n); el.append(on[k] ? Object.assign(document.createElement('mark'), { textContent: s }) : s); k = n; } };
+  const choose = (n, scroll) => { at = n; [...list.querySelectorAll('[role=option]')].forEach((o, k) => o.setAttribute('aria-selected', k === at)); if (shown.length) { i.setAttribute('aria-activedescendant', `find-live-o${at}`); if (scroll) r.querySelector(`#find-live-o${at}`).scrollIntoView({ block: 'nearest' }); } else i.removeAttribute('aria-activedescendant'); };
+  const draw = () => {
+    const words = i.value.toLowerCase().split(/\s+/).filter(Boolean), found = ALL.filter((a) => words.every((w) => `${a[1]} ${a[2]}`.toLowerCase().includes(w))); x.hidden = !i.value; opened.textContent = '';
+    // With nothing typed, a few from each group; typing shows what matches, two to a group.
+    const groups = [...new Set(found.map((a) => a[0]))].map((g) => [g, found.filter((a) => a[0] === g).slice(0, words.length ? 3 : g === 'Places' ? 2 : 1)]); shown = groups.flatMap((g) => g[1]); list.textContent = ''; let n = 0;
+    for (const [g, l] of groups) { const box = document.createElement('div'); box.className = 'group'; box.role = 'group'; box.setAttribute('aria-label', g); box.innerHTML = `<p aria-hidden="true">${g}</p>`;
+      for (const a of l) { const o = document.createElement('div'); o.id = `find-live-o${n}`; o.role = 'option'; o.dataset.i = n++; o.innerHTML = `${a[3] ? `<img src="${a[3]}" alt="">` : '<i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .900-1 1.700M12 16.500v.1"/></svg></i>'}<span></span><kbd aria-hidden="true">Enter</kbd>`; const s = o.querySelector('span'), small = document.createElement('small'); mark(s, a[1], words); mark(small, a[2], words); s.append(small); box.append(o); }
+      list.append(box); }
+    none.hidden = !!shown.length; none.textContent = shown.length ? '' : `Nothing called “${i.value.trim()}”. Try boat, key or lake.`; live.textContent = words.length ? `${shown.length} answer${shown.length === 1 ? '' : 's'}` : ''; choose(0);
+  };
+  const go = () => { const a = shown[at]; if (!a) return; opened.textContent = `Opening ${a[1]}`; live.textContent = opened.textContent; r.dispatchEvent(new CustomEvent('open', { bubbles: true, detail: { name: a[1], group: a[0] } })); };
+  i.addEventListener('input', draw);
+  i.addEventListener('keydown', (e) => { if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && shown.length) { e.preventDefault(); choose((at + (e.key === 'ArrowDown' ? 1 : -1) + shown.length) % shown.length, true); } else if (e.key === 'Enter') { e.preventDefault(); go(); } else if (e.key === 'Escape') { e.preventDefault(); i.value = ''; draw(); } });
+  list.addEventListener('pointerdown', (e) => e.preventDefault());
+  list.addEventListener('pointermove', (e) => { const o = e.target.closest('[role=option]'); if (o && +o.dataset.i !== at) choose(+o.dataset.i); });
+  list.onclick = (e) => { const o = e.target.closest('[role=option]'); if (o) { choose(+o.dataset.i); go(); } };
+  x.onclick = () => { i.value = ''; draw(); i.focus(); };
+  draw();
+}
+</script>

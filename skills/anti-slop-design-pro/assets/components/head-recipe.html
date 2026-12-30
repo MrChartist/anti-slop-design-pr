@@ -1,0 +1,58 @@
+<!--
+id: head-recipe
+title: Recipe with a dish that turns
+use: one dish seen from above, its amounts, and the number of people at the table
+not: a photograph from the side, or a dish that is not round
+motion: driven by the scroll: the board turns in its own place in the photograph, a third of a round in all; an amount that changes comes up in 220ms
+keys: Tab to minus and plus, Enter changes the number; the arrows scroll the page
+picture: your own, from straight above, a round thing whole in the frame
+-->
+<style>
+.c-head-recipe{--dark:oklch(from var(--accent) .15 .035 305);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:45rem;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--dark);color:#fff;font-family:var(--font-body)}
+/* The board alone is laid over itself and turned. --cx and --cy say where it is in the photograph. */
+.c-head-recipe .table{--cx:61.05%;--cy:50.1%;position:absolute;right:calc(-6% - max(0px,61rem - 100cqi));top:-3%;height:106%;aspect-ratio:4/3;-webkit-mask:linear-gradient(90deg,#0000,#000 26%);mask:linear-gradient(90deg,#0000,#000 26%)}
+.c-head-recipe .table img{position:absolute;inset:0;width:100%;height:100%}
+.c-head-recipe .disc{position:absolute;inset:0;transform-origin:var(--cx) var(--cy);rotate:calc(var(--t,0)*1deg);clip-path:circle(40.3% at var(--cx) var(--cy))}
+.c-head-recipe .run{--pad:clamp(20px,5cqi,60px);position:relative;height:100%;overflow:auto;scrollbar-width:none}
+.c-head-recipe .run:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-head-recipe .text{box-sizing:border-box;width:min(100%,29rem);padding:calc(var(--pad)*.4) 0 3rem var(--pad)}
+.c-head-recipe a{display:flex;width:max-content;align-items:center;gap:6px;height:44px;margin-left:-14px;padding:0 14px 0 8px;border-radius:12px;color:#fff;font-weight:600;text-decoration:none}
+.c-head-recipe svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-head-recipe h2{margin:clamp(12px,2.4cqi,28px) 0 0;font:var(--display-weight) clamp(3.1rem,9.4cqi,6.4rem)/.92 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-head-recipe .line{margin:18px 0 0;max-width:22rem;font-weight:500;font-size:1.1875rem;line-height:1.45;color:rgb(255 255 255/.86);text-wrap:balance}
+.c-head-recipe .for{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;width:min(100%,17rem);margin-top:18px;padding:6px;box-sizing:border-box;border-radius:min(var(--radius-control),99px);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-head-recipe .for output{text-align:center;font-weight:600;font-size:1.0625rem}
+.c-head-recipe button{all:unset;display:grid;place-items:center;width:52px;height:48px;border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.16);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .38s var(--spring),opacity .2s}
+.c-head-recipe button:active{scale:.92}.c-head-recipe button[aria-disabled=true]{opacity:.4;cursor:default}.c-head-recipe :is(button,a):focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c-head-recipe dl{margin:14px 0 0}.c-head-recipe dl div{display:grid;grid-template-columns:9.4rem 1fr;gap:16px;align-items:baseline;padding:4px 0}
+.c-head-recipe dt{order:1;font-weight:500;font-size:1.125rem}.c-head-recipe dd{margin:0;font:var(--display-weight) 1.625rem/1.1 var(--font-display);letter-spacing:-.03em;white-space:nowrap}
+.c-head-recipe ol{margin:26px 0 0;padding:0 0 0 1.4rem;display:grid;gap:14px;font-weight:500;font-size:1.0625rem;line-height:1.55;color:rgb(255 255 255/.86)}
+@container (max-width:46rem){.c-head-recipe dl div{grid-template-columns:7.4rem 1fr}.c-head-recipe .table{right:auto;left:50%;top:-1.5rem;height:25rem;translate:-61% 0;--m:linear-gradient(#000 74%,#0000),linear-gradient(90deg,#0000,#000 14% 88%,#0000);-webkit-mask:var(--m);mask:var(--m);-webkit-mask-composite:source-in;mask-composite:intersect}
+.c-head-recipe .text{width:100%;padding:12px var(--pad) 3rem}.c-head-recipe .text>*{position:relative}.c-head-recipe h2{margin-top:15.4rem;font-size:clamp(3.1rem,15.6cqi,5rem)}.c-head-recipe .for{width:100%}
+.c-head-recipe .text::before{content:"";position:absolute;left:0;right:0;top:14rem;bottom:0;background:linear-gradient(#0000,var(--dark) 9rem)}.c-head-recipe .text{position:relative}}
+@media (prefers-reduced-motion:reduce){.c-head-recipe button{transition:none}.c-head-recipe .disc{rotate:none}}
+/* A quiet side for the words: the board comes out of the dark beside them, not under them. */
+@container (min-width:46.01rem){.c-head-recipe .run{background:linear-gradient(90deg,var(--dark) 17rem,color-mix(in oklab,var(--dark) 80%,#0000) 26rem,#0000 34rem)}}
+</style>
+<section class="c-head-recipe" aria-label="The last tomatoes">
+  <div class="table"><img src="pictures/food-4.webp" alt="A blue patterned plate on a round wooden board, seen from above, with one yellow tomato on a fork"><img class="disc" src="pictures/food-4.webp" alt=""></div>
+  <div class="run" tabindex="0" role="region" aria-label="The recipe"><div class="text">
+    <header><a href="#head-recipe-all" id="head-recipe-all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>September</a><h2>The last tomatoes</h2><p class="line">Forty minutes in a slow oven, then straight onto toast. Someone always fights for the yellow one.</p>
+      <div class="for" role="group" aria-label="How many people"><button type="button" aria-label="One fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output></output><button type="button" aria-label="One more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></header>
+    <dl></dl>
+    <ol><li>Oven to 150°. Tomatoes in one layer, cut side up, garlic in its skin between them.</li><li>Oil, thyme and salt over everything. Forty minutes, and do not open the door.</li><li>Toast the bread hard. Rub it with the garlic, which is now soft, and tip the tomatoes on with all their juice.</li></ol>
+  </div></div>
+</section>
+<script type="module" async>
+// For one person: how much, one of it, several of it, what, and the smallest step worth measuring
+const NEEDS = [[200, 'g', 'g', 'small tomatoes, mixed', 10], [1.5, 'spoon', 'spoons', 'olive oil', .5], [1, 'clove', 'cloves', 'garlic, unpeeled', .5], [2, 'sprig', 'sprigs', 'thyme', 1], [.25, 'spoon', 'spoons', 'coarse salt', .25], [2, 'slice', 'slices', 'sourdough, thick', 1]];
+const PART = { .25: '¼', .5: '½', .75: '¾' }, PEOPLE = ['', 'One person', 'Two people', 'Three people', 'Four people', 'Five people', 'Six people', 'Seven people', 'Eight people'];
+const write = (n, one, many, step) => { n = Math.round(n / step) * step; const w = Math.floor(n), f = PART[n - w] || ''; return n >= 1000 && one === 'g' ? `${n / 1000} kg` : `${w || !f ? w : ''}${f} ${n > 1 ? many : one}`; };
+for (const s of document.querySelectorAll('.c-head-recipe')) {
+  const $ = (q) => s.querySelector(q), run = $('.run'), [less, more] = s.querySelectorAll('.for button'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let n = 2;
+  $('dl').innerHTML = NEEDS.map((x) => `<div><dt>${x[3]}</dt><dd></dd></div>`).join(''); const cells = [...s.querySelectorAll('dd')];
+  const draw = (d) => { $('output').textContent = PEOPLE[n]; less.setAttribute('aria-disabled', n === 1); more.setAttribute('aria-disabled', n === 8); NEEDS.forEach(([a, one, many, , step], i) => { const t = write(a * n, one, many, step); if (cells[i].textContent === t) return; cells[i].textContent = t; if (d && !calm.matches) cells[i].animate([{ opacity: 0, translate: `0 ${d * 10}px` }, { opacity: 1, translate: '0 0' }], { duration: 220, easing: 'ease-out' }); }); };
+  const by = (d) => { const to = Math.min(8, Math.max(1, n + d)); if (to !== n) { n = to; draw(d); } }; less.onclick = () => by(-1); more.onclick = () => by(1);
+  run.addEventListener('scroll', () => s.style.setProperty('--t', Math.max(0, run.scrollTop) * .22), { passive: true }); $('a').onclick = (e) => e.preventDefault(); draw(0);
+}
+</script>

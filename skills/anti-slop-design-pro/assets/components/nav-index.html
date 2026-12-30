@@ -1,0 +1,47 @@
+<!--
+id: nav-index
+title: The whole house on one screen
+use: a museum, a studio, an architect, a magazine: people who like to wander, and pictures worth it
+not: anywhere people come to do one thing quickly
+motion: the picture behind changes over 300ms as you pass each name; the index itself comes in 180ms and leaves in 120ms
+keys: Enter opens it, arrows go up and down the names, Escape shuts it and goes back to the button
+picture: your own, one for each room; they are what the menu is made of
+-->
+<style>
+.c-house{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge);overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));padding:clamp(14px,2.2cqi,24px);background:#000;color:#fff}
+.c-house>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.c-house::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.4),#0000 26%,#0000 45%,rgb(0 0 0/.76))}
+.c-house header,.c-house-all .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}.c-house header{padding-left:clamp(8px,1.8cqi,20px)}.c-house .name,.c-house-all .bar b{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:1.5rem;line-height:1;color:inherit;text-decoration:none}
+.c-house .open,.c-house-all .shut{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 24px 0 20px;border:0;border-radius:min(var(--radius-control),99px);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);color:var(--glass-ink);font:600 1.0625rem/1 var(--font-body);letter-spacing:-.01em;cursor:pointer;transition:scale .35s var(--spring)}.c-house .open:active,.c-house-all .shut:active{scale:.95}
+.c-house .open svg,.c-house-all .shut svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.c-house .under{grid-row:3;margin:0;padding:0 clamp(8px,1.8cqi,20px) clamp(4px,1.2cqi,14px);max-width:14ch;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:clamp(2.6rem,8.6cqi,6rem);line-height:.96;text-wrap:balance}
+.c-house-all{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;overflow:hidden auto;scrollbar-width:none;overscroll-behavior:contain;opacity:0;transition:opacity .12s linear,display .12s allow-discrete,overlay .12s allow-discrete}
+.c-house-all[open]{opacity:1;transition-duration:.18s}@starting-style{.c-house-all[open]{opacity:0}}.c-house-all::backdrop{background:#000}
+/* The picture you are on is a breath larger than it was, so the change is felt and not only seen. */
+.c-house-all .back{position:fixed;inset:0;overflow:clip}.c-house-all .back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.05;transition:opacity .3s linear,scale .9s var(--ease-out)}.c-house-all .back img.on{opacity:1;scale:1}
+/* One veil from the left, so white words hold on any picture. */
+.c-house-all .back::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(0 0 0/.8),rgb(0 0 0/.42) 60%,rgb(0 0 0/.2))}
+.c-house-all .in{position:relative;display:grid;grid-template-rows:auto 1fr auto;min-height:100%;padding:clamp(12px,2vw,28px) clamp(20px,4vw,56px) clamp(16px,2.6vw,32px)}
+.c-house-all ol{list-style:none;align-self:center;margin:0;padding:20px 0}.c-house-all nav{display:grid}
+.c-house-all li a{display:grid;width:fit-content;grid-template-columns:minmax(0,auto) auto;align-items:baseline;gap:0 22px;padding:.05em 0;color:inherit;text-decoration:none;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:clamp(2.3rem,min(7.6vw,11.5vh),7rem);line-height:1.08;transition:opacity .15s,translate .35s var(--spring)}
+.c-house-all li small{font:500 1.0625rem/1.3 var(--font-body);letter-spacing:-.005em;font-stretch:normal}.c-house-all :is(li a,.shut,.foot a):focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:12px}.c-house-all .shut:focus-visible{border-radius:min(var(--radius-control),99px)}
+.c-house-all [aria-current] small::before{content:"You are here. "}
+@media (hover:hover){.c-house-all ol:has(a:hover) a:not(:hover,:focus-visible){opacity:.6}.c-house-all li a:hover{translate:12px 0}}
+.c-house-all .foot{display:flex;flex-wrap:wrap;gap:0 28px}.c-house-all .foot a{display:flex;align-items:center;min-height:44px;color:inherit;font-weight:500;text-underline-offset:.28em;text-decoration-thickness:1px}
+.c-house .open:focus-visible,.c-house .name:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:40rem){.c-house-all li a{grid-template-columns:1fr;padding-bottom:.24em}}
+@media (prefers-reduced-motion:reduce){.c-house-all,.c-house .open,.c-house-all :is(.back img,li a,.shut){transition:none}.c-house-all .back img{scale:1}.c-house-all li a:hover{translate:none}}
+</style>
+<div class="c-house"><img src="pictures/syndics.webp" alt="A painting of men in black hats around a table with a red carpet"><header><a class="name" href="#/">Hall of Things</a><button type="button" class="open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16M4 15.5h10"/></svg>All rooms</button></header><p class="under">They look up when you come in</p>
+  <dialog class="c-house-all" aria-label="All rooms"><div class="back" aria-hidden="true"><img src="pictures/painting.webp" alt="" loading="lazy"><img src="pictures/helmet.webp" alt="" loading="lazy"><img src="pictures/syndics.webp" alt="" loading="lazy"><img src="pictures/poppy-close.webp" alt="" loading="lazy"><img src="pictures/peak.webp" alt="" loading="lazy"></div>
+    <div class="in"><div class="bar"><b>Hall of Things</b><button type="button" class="shut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>Shut</button></div>
+      <nav aria-label="Rooms"><ol><li><a href="#/landscape">Big skies <small>Room 1, ground floor</small></a></li><li><a href="#/armour">Steel <small>Room 4, down the stairs</small></a></li><li><a href="#/faces">People at tables <small>Room 7, please do not touch the carpet</small></a></li><li><a href="#/plants">Things that grow <small>Rooms 9 and 10</small></a></li><li><a href="#/roof">The roof <small>When it is dry</small></a></li></ol></nav>
+      <div class="foot"><a href="#/hours">Open until 18:00</a><a href="#/way">Getting here</a><a href="#/step-free">Without stairs</a></div></div></dialog></div>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-house')) {
+  const d = r.querySelector('dialog'), pics = [...d.querySelectorAll('.back img')], links = [...d.querySelectorAll('ol a')], show = (i) => pics.forEach((p, k) => p.classList.toggle('on', k === i)); let here = 0;
+  r.querySelector('.open').onclick = () => { show(here); d.showModal(); links[here].focus(); pics.forEach((p) => p.decode().catch(() => {})); }; d.querySelector('.shut').onclick = () => d.close();
+  links.forEach((a, i) => { a.addEventListener('pointermove', (e) => { if (e.movementX || e.movementY) show(i); }); a.addEventListener('focus', () => show(i)); a.onclick = () => { here = i; links.forEach((x) => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'page'); d.close(); }; });
+  links[0].setAttribute('aria-current', 'page');
+  d.addEventListener('keydown', (e) => { const n = { ArrowDown: 1, ArrowUp: -1 }[e.key], i = links.indexOf(document.activeElement); if (n) { e.preventDefault(); links[(Math.max(i, n < 0 ? 0 : -1) + n + links.length) % links.length].focus(); } });
+}
+</script>

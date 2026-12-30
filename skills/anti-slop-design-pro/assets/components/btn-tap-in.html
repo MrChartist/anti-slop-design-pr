@@ -1,0 +1,49 @@
+<!--
+id: btn-tap-in
+title: Hold it near: rings of light close in and it is paid
+use: a till, a gate, a door: something that happens by holding still for a moment
+not: a payment far from the till; a plain button with the sum on it is clearer
+motion: the rings wait far out and breathe; held, they close in one after another for as long as the hand stays, 1.4 seconds in all; let go, they drift back out
+keys: hold Enter or Space
+-->
+<style>
+.c-btn-tap-in{--p:0;--c:oklch(from var(--accent) .86 .12 205);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(60rem 30rem at 50% 108%,oklch(from var(--accent) .33 .075 225),#0000 70%),oklch(from var(--accent) .13 .03 240);color:#fff;font-family:var(--font-body)}
+.c-btn-tap-in .in{position:relative;height:37rem;text-align:center}
+.c-btn-tap-in .due{position:absolute;inset:clamp(24px,4cqi,40px) 0 auto;margin:0;font-weight:600;font-size:clamp(1.125rem,2.2cqi,1.375rem);line-height:1.4;text-shadow:0 0 5px oklch(from var(--accent) .13 .03 240),0 0 5px oklch(from var(--accent) .13 .03 240),0 0 16px oklch(from var(--accent) .13 .03 240)}.c-btn-tap-in .due b{display:block;margin-bottom:4px;font:var(--display-weight) clamp(4.5rem,12cqi,7rem)/.95 var(--font-display);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.c-btn-tap-in .field{position:absolute;left:50%;top:64%;width:0;height:0}
+/* A ring is a thin tube of light: bright core, soft spill to both sides, brighter towards the top where the phone is. */
+.c-btn-tap-in .field i{--r:calc(var(--far)*1px + (68 - var(--far))*var(--q)*1px);position:absolute;left:0;top:0;width:calc(var(--r)*2);height:calc(var(--r)*2);translate:-50% -50%;border-radius:50%;opacity:calc(var(--dim) + (1 - var(--dim))*var(--q));border:2px solid color-mix(in oklab,var(--c),#fff calc(var(--q)*70%));box-shadow:0 0 calc(14px + var(--q)*20px) var(--c),inset 0 0 calc(14px + var(--q)*20px) var(--c);-webkit-mask:linear-gradient(#000,rgb(0 0 0/.28) 90%);mask:linear-gradient(#000,rgb(0 0 0/.28) 90%)}
+.c-btn-tap-in button{all:unset;position:absolute;left:0;top:0;width:128px;height:128px;translate:-50% -50%;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:radial-gradient(circle at 50% 0,rgb(255 255 255/.34),#0000 62%),oklch(from var(--accent) .3 .05 232);box-shadow:inset 0 1.5px 1px rgb(255 255 255/.6),inset 0 -3px 6px rgb(0 0 0/.5),0 24px 40px -10px rgb(0 0 0/.8);transition:scale .35s var(--spring),background .3s;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.c-btn-tap-in .held button{scale:.93}.c-btn-tap-in button:focus-visible{outline:3px solid #fff;outline-offset:7px}
+.c-btn-tap-in button::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 12%,#fff,oklch(from var(--accent) .93 .05 205));opacity:0;scale:.5;transition:opacity .2s,scale .5s var(--spring)}.c-btn-tap-in .paid button::before{opacity:1;scale:1}
+.c-btn-tap-in svg{position:relative;grid-area:1/1;width:54px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s}
+.c-btn-tap-in .tick{width:66px;stroke:oklch(from var(--accent) .25 .06 232);stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s .12s var(--ease-out)}.c-btn-tap-in .paid .tick{stroke-dashoffset:0}.c-btn-tap-in .paid .near{opacity:0}.c-btn-tap-in .in:not(.paid) .tick{opacity:0}
+.c-btn-tap-in .say{position:absolute;inset:auto 20px clamp(20px,3cqi,30px);margin:0;font-weight:600;font-size:clamp(1.125rem,2.2cqi,1.375rem);line-height:1.4;text-shadow:0 0 14px oklch(from var(--accent) .13 .03 240),0 0 6px oklch(from var(--accent) .13 .03 240)}
+@container (max-width:36rem){.c-btn-tap-in .due span{display:block}}
+@media (forced-colors:active){.c-btn-tap-in button{border:3px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-tap-in :is(button,button::before,svg){transition:none}}
+</style>
+<section class="c-btn-tap-in" aria-label="A sample payment"><div class="in">
+  <p class="due"><b>€3.40</b>One flat white. <span>A sample, no money moves.</span></p>
+  <div class="field"><button type="button" aria-label="Hold to pay €3.40, a sample"><svg class="near" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.500c1.800 2 1.800 5 0 7M11 6c3.300 3.500 3.300 8.500 0 12M15 3.500c4.800 5 4.800 12 0 17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m6 12.500 4.200 4.200L18.500 8"/></svg></button></div>
+  <p class="say" role="status">Hold until the rings close.</p>
+</div></section>
+<script type="module" async>
+const FAR = [118, 168, 224, 286, 354], HOLD = 1.4;
+for (const s of document.querySelectorAll('.c-btn-tap-in')) {
+  const box = s.querySelector('.in'), field = s.querySelector('.field'), b = s.querySelector('button'), say = s.querySelector('.say'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let p = 0, held = false, paid = false, raf = 0, last = 0, t0 = performance.now(), seen = true, flash = 0;
+  const rings = FAR.map((f, i) => { const e = document.createElement('i'); e.style.setProperty('--dim', [.62, .42, .27, .16, .08][i]); field.prepend(e); return e; });
+  const ease = (x) => x * x * (3 - 2 * x);
+  // The outer rings set off first and all arrive together at the rim of the button; paid, they run out again as one wave.
+  const draw = (t) => rings.forEach((e, i) => { const q = ease(Math.max(0, Math.min(1, p * 1.5 - (4 - i) * .125 * (p < 1 ? 1 : 0)))), out = flash ? Math.min(1, (t - flash) / 700) : 0, breath = calm.matches ? 0 : Math.sin((t - t0) / 900 - i * .8) * 5 * (1 - q); e.style.setProperty('--far', FAR[i] + breath); e.style.setProperty('--q', flash ? (1 - ease(out)) : q); });
+  const step = (t) => { const dt = Math.min(.2, (t - last) / 1000); last = t; if (!paid) { p = Math.max(0, Math.min(1, p + (held ? dt / HOLD : -dt * 1.6))); if (p === 1) done(t); } draw(t); raf = seen && (!calm.matches || held || p > 0 && !paid || flash && t - flash < 800) ? requestAnimationFrame(step) : 0; };
+  const go = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const done = (t) => { paid = true; flash = t; held = false; box.classList.remove('held'); box.classList.add('paid'); navigator.vibrate?.([12, 60, 18]); say.textContent = `Paid, €3.40, at ${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}. A sample. Press for the next one.`; b.ariaLabel = 'Paid. Start again'; fresh = false; };
+  let fresh = true; // the press that paid must be let go before the next one counts
+  const down = () => { if (paid) { if (!fresh) return; paid = false; p = 0; flash = 0; box.classList.remove('paid'); say.textContent = 'Hold until the rings close.'; b.ariaLabel = 'Hold to pay €3.40, a sample'; fresh = false; go(); return; } held = true; box.classList.add('held'); say.textContent = 'Stay there.'; go(); };
+  const up = () => { fresh = true; if (held && !paid) say.textContent = p > .15 ? 'Too soon. Nothing is paid. Hold a little longer.' : 'Hold until the rings close.'; held = false; box.classList.remove('held'); go(); };
+  b.addEventListener('pointerdown', (e) => { if (e.button) return; b.setPointerCapture(e.pointerId); down(); }); for (const t of ['pointerup', 'pointercancel', 'blur']) b.addEventListener(t, up); b.addEventListener('contextmenu', (e) => e.preventDefault());
+  b.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); down(); } }); b.addEventListener('keyup', (e) => (e.key === 'Enter' || e.key === ' ') && up());
+  draw(t0); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }).observe(s);
+}
+</script>

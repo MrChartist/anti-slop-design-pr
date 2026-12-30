@@ -1,0 +1,63 @@
+<!--
+id: ctl-range-two
+title: Two flags over a valley of cabins, and the lights between them
+use: a range over things people look for: price, size, age, distance; with the true count of what is left
+not: fewer than about twenty things; show them all
+motion: the flags follow the hand 1:1; the windows between them light one by one as a flag goes by
+keys: two sliders: arrows ten euros, Page keys fifty, Home and End to the edges; they cannot cross
+picture: a real valley at nightfall, dark woods below and a quiet sky above, with a window for every cabin; the dear ones are to the right
+-->
+<style>
+.c-ctl-range-two{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;font-family:var(--font-body)}
+.c-ctl-range-two .in{position:relative;isolation:isolate;height:max(33rem,64cqi);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:oklch(from var(--accent) .2 .055 268)}
+/* The same valley twice: gone dark, and in the last light between the flags */
+.c-ctl-range-two .hill{position:absolute;inset:0;z-index:-1}
+.c-ctl-range-two .hill img{display:block;width:100%;height:100%;object-fit:cover;object-position:46% 60%;filter:brightness(.42) saturate(.9)}
+.c-ctl-range-two .near{clip-path:inset(0 var(--r) 0 var(--l))}.c-ctl-range-two .near img{filter:brightness(.86) saturate(1.12)}
+.c-ctl-range-two .in::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(24 10 50/.5),#0000 46%,rgb(6 8 30/.44))}
+.c-ctl-range-two svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.c-ctl-range-two .hut .w{fill:oklch(from var(--accent) .66 .05 268);transition:fill .3s}.c-ctl-range-two .hut .g{fill:url(#ctl-range-two-g);opacity:0;transition:opacity .3s}
+.c-ctl-range-two .hut.on .w{fill:oklch(from var(--accent) .95 .1 88);transition-duration:.08s}.c-ctl-range-two .hut.on .g{opacity:1;transition-duration:.08s}
+.c-ctl-range-two .flag{position:absolute;top:0;left:0;width:0;height:100%;pointer-events:none}
+.c-ctl-range-two .flag::before{content:"";position:absolute;left:-1.5px;width:3px;top:calc(var(--t) + 26px);bottom:0;background:linear-gradient(#fff,rgb(255 255 255/.4))}
+.c-ctl-range-two .flag b{position:absolute;top:var(--t);display:grid;place-items:center;min-width:5.2rem;height:52px;padding:0 16px;border-radius:min(var(--radius-control),99px);translate:-50% 0;font-weight:600;font-size:1.25rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#111;background:linear-gradient(#fff,#eeedf0);box-shadow:inset 0 -1px 2px rgb(0 0 0/.1),0 14px 28px -8px rgb(0 0 0/.6);cursor:grab;pointer-events:auto;touch-action:none}
+.c-ctl-range-two .flag b::after{content:"";position:absolute;inset:-8px -6px}
+.c-ctl-range-two .flag b:active{cursor:grabbing}
+.c-ctl-range-two .flag input{position:absolute;left:-20px;top:var(--t);width:40px;height:44px;margin:0;opacity:0;pointer-events:none}
+.c-ctl-range-two .flag:has(:focus-visible) b{outline:3px solid #fff;outline-offset:3px}
+.c-ctl-range-two .say{position:absolute;left:0;right:0;top:clamp(26px,3.6cqi,64px);padding:0 20px;text-align:center;pointer-events:none}
+.c-ctl-range-two h2{margin:0;font:var(--display-weight) clamp(3rem,9cqi,9rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-ctl-range-two p{margin:12px 0 0;font-weight:500;font-size:clamp(1.0625rem,1.7cqi,1.625rem);line-height:1.4;text-wrap:balance}
+@container (max-width:40rem){.c-ctl-range-two .flag b{min-width:4.4rem;height:48px;padding:0 12px;font-size:1.125rem}}
+@media (forced-colors:active){.c-ctl-range-two .flag b{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-ctl-range-two *{transition:none!important}}
+</style>
+<section class="c-ctl-range-two" aria-labelledby="ctl-range-two-h"><div class="in">
+  <div class="hill"><img src="pictures/place-8.webp" alt="A white mountain above a wooded valley at nightfall"></div><div class="hill near"><img src="pictures/place-8.webp" alt=""></div>
+  <svg aria-hidden="true"><defs><radialGradient id="ctl-range-two-g"><stop style="stop-color:oklch(from var(--accent) .86 .14 74/.8)"/><stop offset=".3" style="stop-color:oklch(from var(--accent) .78 .15 62/.3)"/><stop offset="1" style="stop-color:oklch(from var(--accent) .78 .15 62/0)"/></radialGradient></defs><g class="huts"></g></svg>
+  <div class="say"><h2 id="ctl-range-two-h"></h2><p role="status"></p></div>
+  <div class="flag lo"><input type="range" name="from" min="40" max="400" step="10" value="140" aria-label="From"><b></b></div>
+  <div class="flag hi"><input type="range" name="to" min="40" max="400" step="10" value="290" aria-label="Up to"><b></b></div>
+</div></section>
+<script type="module" async>
+// One number for each cabin, what a night costs. Put your own here; the lights and the count are made from it.
+const PRICES = [48, 56, 84, 96, 112, 124, 132, 146, 158, 164, 168, 176, 184, 188, 192, 198, 204, 206, 209, 212, 216, 219, 224, 227, 232, 238, 244, 248, 256, 262, 274, 286, 292, 306, 318, 334, 352, 384];
+const clip = (v, a, b) => Math.max(a, Math.min(b, v)), MIN = 40, MAX = 400, GAP = 20;
+for (const s of document.querySelectorAll('.c-ctl-range-two')) {
+  const $ = (q) => s.querySelector(q), box = $('.in'), [lo, hi] = s.querySelectorAll('.flag'), kl = lo.querySelector('input'), kh = hi.querySelector('input'), near = $('.near'), g = $('.huts'); let v = [+kl.value, +kh.value], W = 1, H = 1, pad = 60, held = null;
+  g.innerHTML = PRICES.map(() => '<g class="hut"><circle class="g" r="26"/><rect class="w" x="-4" y="-5" width="8" height="10" rx="1.6"/></g>').join(''); const huts = [...g.children], X = (p) => pad + (p - MIN) / (MAX - MIN) * (W - pad * 2), P = (x) => MIN + (x - pad) / (W - pad * 2) * (MAX - MIN);
+  const show = () => { const n = PRICES.map((p, i) => { const on = p >= v[0] && p <= v[1]; huts[i].classList.toggle('on', on); return on; }).filter(Boolean).length; [lo, hi].forEach((f, i) => { f.style.transform = `translateX(${X(v[i]).toFixed(1)}px)`; f.querySelector('b').textContent = `€${Math.round(v[i] / 10) * 10}`; f.style.zIndex = 1 + (held?.i === i); }); near.style.setProperty('--l', `${X(v[0]).toFixed(1)}px`); near.style.setProperty('--r', `${(W - X(v[1])).toFixed(1)}px`); $('h2').textContent = n ? `${n} ${n === 1 ? 'cabin' : 'cabins'}` : 'No cabin'; $('p').textContent = `with a light on tonight, of ${PRICES.length} in the valley`; };
+  const keys = () => { kl.value = v[0]; kh.value = v[1]; kl.setAttribute('aria-valuetext', `${kl.value} euros a night`); kh.setAttribute('aria-valuetext', `${kh.value} euros a night`); };
+  const set = (i, p, done) => { p = clip(p, i ? v[0] + GAP : MIN, i ? MAX : v[1] - GAP); if (done) p = Math.round(p / 10) * 10; v[i] = p; show(); if (done) { keys(); (i ? kh : kl).dispatchEvent(new Event('range', { bubbles: true })); } };
+  const draw = () => { if (!box.clientWidth) return; W = box.clientWidth; H = box.clientHeight; pad = W < 600 ? 44 : Math.max(70, W * .08); const k = clip(W / 1000, .8, 2.2);
+    // each window stands somewhere in the woods; the lower it stands, the nearer and the larger it is
+    PRICES.forEach((p, i) => { const r = i * .618034 % 1; huts[i].setAttribute('transform', `translate(${X(p).toFixed(1)} ${(H * (.62 + r * .32)).toFixed(1)}) scale(${(k * (.62 + r * .85)).toFixed(2)})`); });
+    box.style.setProperty('--t', `${($('.say').offsetTop + $('.say').offsetHeight + (W < 600 ? 22 : 18)).toFixed(0)}px`); show(); };
+  [lo, hi].forEach((f, i) => { const b = f.querySelector('b'), k = f.querySelector('input'); b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); b.setPointerCapture(e.pointerId); k.focus({ preventScroll: true, focusVisible: false }); held = { i, off: e.clientX - X(v[i]) }; });
+    b.addEventListener('pointermove', (e) => { if (held?.i === i) set(i, P(e.clientX - held.off)); }); for (const n of ['pointerup', 'pointercancel']) b.addEventListener(n, () => { if (held?.i === i) { held = null; set(i, v[i], true); } });
+    k.addEventListener('input', () => set(i, +k.value, true)); k.addEventListener('keydown', (e) => { const by = { PageUp: 50, PageDown: -50 }[e.key]; if (by) { e.preventDefault(); set(i, v[i] + by, true); } }); });
+  // A press on the valley itself fetches the nearer flag.
+  box.addEventListener('click', (e) => { if (e.target.closest('b')) return; const r = box.getBoundingClientRect(); if (e.clientY - r.top < H * .4) return; const p = P(e.clientX - r.left); set(+(Math.abs(p - v[1]) < Math.abs(p - v[0])), p, true); });
+  const ro = new ResizeObserver(draw); ro.observe(box); ro.observe($('.say')); draw(); keys();
+}
+</script>

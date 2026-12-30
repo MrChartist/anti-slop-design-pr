@@ -1,0 +1,110 @@
+<!--
+id: cal-week
+title: A week you rearrange by hand
+use: a studio, a tutor, a clinic room, a shared van: a week of bookings that move
+not: a month at a glance, or a public timetable nobody is allowed to change
+motion: a booking lifts and follows the hand, snapping to the quarter hour; its lower edge stretches it; the line for now creeps once a minute
+keys: each booking takes focus; arrows move it a quarter of an hour or a day, Shift with up and down shortens and lengthens it; every move is announced
+picture: work-2.webp
+-->
+<style>
+.c-cal-week{--h:3.25rem;container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-cal-week .all{overflow:hidden;padding:0 clamp(8px,2cqi,24px) clamp(10px,2cqi,22px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-cal-week header{position:relative;isolation:isolate;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;min-height:11rem;margin:0 calc(-1*clamp(8px,2cqi,24px)) 18px;padding:24px clamp(16px,3cqi,32px) 22px;color:#fff;background:#1d130b}
+.c-cal-week header>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 34%}.c-cal-week header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(0 0 0/.66),rgb(0 0 0/.2))}
+.c-cal-week h2{margin:0;font:var(--display-weight) clamp(1.6rem,3.6cqi,2.3rem)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-cal-week header p{margin:6px 0 0;font-weight:550;font-size:1rem;text-wrap:balance}
+.c-cal-week .go{display:flex;gap:8px}.c-cal-week button{min-width:44px;height:44px;padding:0 14px;display:grid;place-items:center;border:0;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:var(--glass-ink);font:inherit;font-weight:600;cursor:pointer;transition:scale .35s var(--spring)}.c-cal-week button:active{scale:.94}.c-cal-week button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-cal-week button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-cal-week .top,.c-cal-week .body{display:grid;grid-template-columns:3rem repeat(var(--n,7),minmax(0,1fr))}
+.c-cal-week .top{padding-bottom:12px;text-align:center;font-size:var(--text-1);font-weight:600;color:var(--muted)}.c-cal-week .top b{display:grid;place-items:center;width:2.375rem;height:2.375rem;margin:2px auto 0;border-radius:50%;font-size:1.25rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.c-cal-week .top [aria-current=date] b{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
+.c-cal-week .body{position:relative;height:calc(var(--h)*12 + 16px);padding-top:8px}
+.c-cal-week .hours span{display:block;height:var(--h);translate:0 -.7em;font-size:.8125rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.c-cal-week .col{position:relative;height:calc(var(--h)*12);background:repeating-linear-gradient(color-mix(in oklab,var(--ink) 7%,#0000) 0 1px,#0000 1px var(--h))}
+.c-cal-week .col.today{background-color:color-mix(in oklab,var(--accent) 6%,#0000);border-radius:14px}
+.c-cal-week .ev{position:absolute;z-index:1;box-sizing:border-box;left:calc(var(--l)*100% + 2px);width:calc(var(--w)*100% - 4px);top:calc(var(--s)*var(--h)/60 + 1px);height:calc(var(--d)*var(--h)/60 - 2px);overflow:hidden;padding:6px 6px 6px 12px;border-radius:14px;corner-shape:var(--corner);background:linear-gradient(color-mix(in oklab,var(--k) 14%,var(--surface)),color-mix(in oklab,var(--k) 26%,var(--surface)));box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 0 0 .5px color-mix(in oklab,var(--k) 40%,#0000),0 6px 12px -8px rgb(0 0 0/.35);font-size:.9375rem;line-height:1.25;font-weight:600;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:box-shadow .2s,scale .35s var(--spring)}
+.c-cal-week .ev::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:3px;border-radius:9px;background:var(--k)}
+.c-cal-week .ev b{display:block;font-weight:600;overflow-wrap:anywhere;hyphens:auto}.c-cal-week .ev.lean small span,.c-cal-week .ev.bare small{display:none!important}.c-cal-week .ev small{display:block;margin-top:1px;font-size:.8125rem;font-weight:500;opacity:.8;font-variant-numeric:tabular-nums}.c-cal-week .ev.brief small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.c-cal-week .ev.short{padding-block:2px}.c-cal-week .ev.short small{display:none}
+.c-cal-week .ev i{position:absolute;inset:auto 0 0;height:min(18px,45%);cursor:ns-resize}.c-cal-week .ev i::after{content:"";position:absolute;left:50%;bottom:4px;width:26px;height:4px;translate:-50% 0;border-radius:9px;background:color-mix(in oklab,var(--k) 70%,var(--ink));opacity:.45}
+@media (pointer:coarse){.c-cal-week .ev i{height:min(26px,45%)}}
+.c-cal-week .ev.held{z-index:5;cursor:grabbing;scale:1.04;box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 0 0 1.5px var(--k),0 18px 30px -10px rgb(0 0 0/.45)}
+.c-cal-week .ev:focus-visible{outline:3px solid var(--ink);outline-offset:1px;z-index:4}
+/* The line of the present goes behind the bookings, so that it never strikes out a word; its dot stays in front. */
+.c-cal-week .line{position:absolute;left:0;right:0;top:calc(var(--now)*var(--h)/60);height:2px;margin-top:-1px;background:var(--wrong);pointer-events:none}.c-cal-week .line::before{content:"";position:absolute;z-index:3;left:-7px;top:-6px;width:14px;height:14px;border-radius:50%;background:var(--wrong);box-shadow:0 0 0 3px var(--surface),0 3px 6px rgb(0 0 0/.25)}
+.c-cal-week .gone{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (min-width:46rem){.c-cal-week .body{--h:2.4rem}.c-cal-week header{min-height:8.6rem}.c-cal-week .ev.brief small{display:none}.c-cal-week .ev.brief{padding-top:8px}@container (max-width:62rem){.c-cal-week .ev.brief{padding-block:2px;font-size:.875rem;line-height:1.12}}.c-cal-week .ev.brief i::after{opacity:0}.c-cal-week .ev.brief:is(:hover,:focus) i::after{opacity:.45}}@container (min-width:84rem){.c-cal-week .body{--h:3.4rem}.c-cal-week header{min-height:12rem}}
+@container (max-width:34rem){.c-cal-week .ev b{font-size:.875rem;letter-spacing:-.015em}.c-cal-week .ev small span,.c-cal-week .ev.brief small{display:none}.c-cal-week .top,.c-cal-week .body{grid-template-columns:2.6rem repeat(var(--n,3),minmax(0,1fr))}}
+@container (min-width:34.01rem) and (max-width:46rem){.c-cal-week .ev{padding-left:9px;padding-right:2px;border-radius:10px;font-size:.8125rem;line-height:1.3}}
+@media (forced-colors:active){.c-cal-week .ev{border:1px solid CanvasText}.c-cal-week .line{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-cal-week .ev,.c-cal-week button{transition:none}}
+.c-cal-week .ev small{opacity:1;color:color-mix(in oklab,var(--ink) 92%,#0000)}
+
+</style>
+<div class="c-cal-week"><div class="all">
+  <header><img src="pictures/work-2.webp" alt="A woodworking shop lit by bench lamps"><div><h2></h2><p>Drag a booking to move it, or its lower edge to lengthen it.</p></div><div class="go"><button type="button" data-by="-1" aria-label="Earlier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6 8.500 12l6 6"/></svg></button><button type="button" data-by="0">Today</button><button type="button" data-by="1" aria-label="Later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div></header>
+  <div class="top"></div><div class="body"></div><span class="gone" role="status"></span>
+</div></div>
+<script type="module" async>
+// A shared workshop's week, sample bookings: [day from Monday, start in hours, minutes long, what, who, colour]
+const PLAN = [[0, 9, 120, 'Turning', 'Beginners', 1], [0, 17.5, 90, 'Sharpening', 'Open bench', 2], [1, 10, 90, 'Spoon carving', 'Over sixties', 3], [1, 17.5, 120, 'Joinery', 'Full', 1], [2, 8.5, 60, 'Timber delivery', 'Yard gate', 4], [2, 13, 120, 'School visit', 'Year five', 5], [3, 11, 180, 'Open workshop', 'Members', 2], [3, 18.5, 90, 'Sharpening', 'Full', 2], [4, 9.5, 90, 'Turning', 'Two places', 1], [4, 14, 60, 'Saw service', 'No cutting', 4], [5, 10, 180, 'Family morning', 'Bird boxes', 5], [6, 12, 120, 'Repair café', 'Bring it in', 3]];
+const FIRST = 8, SPAN = 12 * 60, two = (n) => String(n).padStart(2, '0'), add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12);
+const clock = (m) => `${two(Math.floor((m + FIRST * 60) / 60))}:${two((m + FIRST * 60) % 60)}`, long = (m) => [m >= 60 ? `${Math.floor(m / 60)} h` : '', m % 60 ? `${m % 60} min` : ''].filter(Boolean).join(' ');
+for (const r of document.querySelectorAll('.c-cal-week')) {
+  const lang = document.documentElement.lang || undefined, fmt = (d, o) => d.toLocaleDateString(lang, o), top = r.querySelector('.top'), body = r.querySelector('.body'), said = r.querySelector('.gone'), all = r.querySelector('.all');
+  const n = new Date(), today = new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12), monday = add(today, -((today.getDay() + 6) % 7)), weeks = new Map();
+  const week = (w) => { if (!weeks.has(w)) weeks.set(w, PLAN.map(([day, h, len, what, who, c], id) => ({ id: `${w}.${id}`, day, s: (h - FIRST) * 60, d: len, what, who, c }))); return weeks.get(w); };
+  // `page` counts days from this Monday to the first one shown: seven on a wide screen, three on a narrow one.
+  let count = 7, page = 0, moved = 0;
+  const home = () => (count === 7 ? 0 : Math.max(0, Math.min(4, (today.getDay() + 6) % 7 - 1)));
+  const dayAt = (i) => add(monday, page + i), ofDay = (i) => { const k = page + i; return [Math.floor(k / 7), ((k % 7) + 7) % 7]; };
+  const says = (e, when) => `${e.what}, ${fmt(when, { weekday: 'long', day: 'numeric', month: 'long' })}, ${clock(e.s)} to ${clock(e.s + e.d)}, ${long(e.d)}`;
+  // Bookings that share a time share the width.
+  const lanes = (i) => {
+    const [w, day] = ofDay(i), list = week(w).filter((e) => e.day === day).sort((a, b) => a.s - b.s); let group = [], until = -1;
+    const done = () => { const ends = []; for (const e of group) { let k = ends.findIndex((t) => t <= e.s); if (k < 0) k = ends.length; ends[k] = e.s + e.d; e.lane = k; } for (const e of group) e.of = ends.length; group = []; };
+    for (const e of list) { if (e.s >= until) done(); group.push(e); until = Math.max(until, e.s + e.d); } done(); return list;
+  };
+  const style = (el, e) => { el.style.cssText = `--s:${e.s};--d:${e.d};--l:${e.lane / e.of};--w:${1 / e.of};--k:var(--color-${e.c},var(--accent))`; el.classList.toggle('short', e.d < 60); el.classList.toggle('brief', e.d <= 60); el.querySelector('small').innerHTML = `${clock(e.s)} <span>${e.who}</span>`; };
+  const now = () => { r.querySelector('.line')?.remove(); const d = new Date(), i = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12) - dayAt(0)) / 86400000), m = d.getHours() * 60 + d.getMinutes() - FIRST * 60; if (i >= 0 && i < count && m >= 0 && m <= SPAN) { const l = document.createElement('div'); l.className = 'line'; l.style.setProperty('--now', m); body.children[i + 1].append(l); } };
+  // What does not fit whole is left out: first who comes, then the hour (it can be read off the side)
+  const tidy = () => { const all = [...body.querySelectorAll('.ev')], over = (e) => e.scrollHeight > e.clientHeight + 1; for (const e of all) e.classList.remove('lean', 'bare'); for (const c of ['lean', 'bare']) for (const e of all.filter(over)) e.classList.add(c); };
+  const draw = () => {
+    const a = dayAt(0), z = dayAt(count - 1); r.style.setProperty('--n', count);
+    r.querySelector('h2').textContent = a.getMonth() === z.getMonth() ? `${a.getDate()} to ${z.getDate()} ${fmt(z, { month: 'long' })}` : `${a.getDate()} ${fmt(a, { month: 'short' })} to ${z.getDate()} ${fmt(z, { month: 'short' })}`;
+    top.innerHTML = '<span></span>' + Array.from({ length: count }, (_, i) => { const d = dayAt(i); return `<span${+d === +today ? ' aria-current="date"' : ''}>${fmt(d, { weekday: 'short' })}<b>${d.getDate()}</b></span>`; }).join('');
+    body.innerHTML = `<div class="hours" aria-hidden="true">${Array.from({ length: 12 }, (_, h) => `<span>${two(h + FIRST)}:00</span>`).join('')}</div>${Array.from({ length: count }, (_, i) => `<div class="col${+dayAt(i) === +today ? ' today' : ''}"></div>`).join('')}`;
+    for (let i = 0; i < count; i++) for (const e of lanes(i)) { const el = document.createElement('div'); el.className = 'ev'; el.tabIndex = 0; el.role = 'button'; el.dataset.id = e.id; el.innerHTML = `<b>${e.what}</b><small></small><i aria-hidden="true"></i>`; el.ariaLabel = says(e, dayAt(i)); el.ariaRoleDescription = 'booking you can move'; style(el, e); body.children[i + 1].append(el); }
+    now(); tidy();
+  };
+  const find = (id) => week(Math.floor(+id.split('.')[0])).find((e) => e.id === id), owner = (id) => +id.split('.')[0];
+  // Moving into another week takes the booking to that week's list.
+  const place = (e, i) => { const [w, day] = ofDay(i), from = week(owner(e.id)); if (week(w) !== from) { from.splice(from.indexOf(e), 1); week(w).push(e); e.id = `${w}.m${moved++}`; } e.day = day; };
+  const tell = (e) => { said.textContent = says(e, dayAt(e.day - page + owner(e.id) * 7)); r.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { what: e.what, date: dayAt(e.day - page + owner(e.id) * 7), from: clock(e.s), to: clock(e.s + e.d) } })); };
+  const settle = (e, focus) => { draw(); if (focus) body.querySelector(`[data-id="${e.id}"]`)?.focus({ preventScroll: true }); tell(e); };
+  body.addEventListener('pointerdown', (ev) => {
+    const el = ev.target.closest('.ev'); if (!el || ev.button) return; ev.preventDefault(); el.focus({ preventScroll: true, focusVisible: false }); el.setPointerCapture(ev.pointerId);
+    const e = find(el.dataset.id), sizing = ev.target.tagName === 'I', was = { s: e.s, d: e.d, x: ev.clientX, y: ev.clientY, i: e.day - page + owner(e.id) * 7 }, px = r.querySelector('.col').offsetHeight / 720; let i = was.i, moved = false;
+    const go = (m) => {
+      const dy = Math.round((m.clientY - was.y) / px / 15) * 15; if (Math.hypot(m.clientX - was.x, m.clientY - was.y) > 4) moved = true; if (!moved) return; el.classList.add('held');
+      if (sizing) e.d = Math.max(30, Math.min(SPAN - e.s, was.d + dy));
+      else { e.s = Math.max(0, Math.min(SPAN - e.d, was.s + dy)); const cols = [...body.children].slice(1), k = cols.findIndex((c) => m.clientX < c.getBoundingClientRect().right); i = k < 0 ? count - 1 : k; if (el.parentNode !== cols[i]) cols[i].append(el); }
+      e.lane = 0; e.of = 1; style(el, e);
+    };
+    const off = (u) => { el.removeEventListener('pointermove', go); el.removeEventListener('pointerup', off); el.removeEventListener('pointercancel', off); if (u.type === 'pointercancel') { e.s = was.s; e.d = was.d; return draw(); } if (!moved) return; place(e, i); settle(e, true); };
+    el.addEventListener('pointermove', go); el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off);
+  });
+  body.addEventListener('keydown', (ev) => {
+    const el = ev.target.closest('.ev'), step = { ArrowUp: [0, -15], ArrowDown: [0, 15], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[ev.key]; if (!el || !step) return; ev.preventDefault();
+    const e = find(el.dataset.id), [dx, dy] = step;
+    if (ev.shiftKey) e.d = Math.max(30, Math.min(SPAN - e.s, e.d + (dy || dx * 15)));
+    else if (dy) e.s = Math.max(0, Math.min(SPAN - e.d, e.s + dy));
+    else { let i = e.day - page + owner(e.id) * 7 + dx; if (i < 0 || i >= count) { page += dx * (count === 7 ? 7 : 1); i -= dx * (count === 7 ? 7 : 1); } place(e, i); }
+    settle(e, true);
+  });
+  r.querySelector('.go').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const by = +b.dataset.by; page = by ? page + by * count : home(); draw(); said.textContent = r.querySelector('h2').textContent; });
+  const fit = () => { const em = parseFloat(getComputedStyle(document.documentElement).fontSize), k = all.clientWidth < em * (em > 20 ? 46 : 34) ? 3 : 7; if (k === count && body.children.length) return tidy(); count = k; page = home(); draw(); };
+  fit(); new ResizeObserver(fit).observe(all);
+  const tick = () => { now(); setTimeout(tick, 60000 - Date.now() % 60000 + 20); }; tick();
+}
+</script>

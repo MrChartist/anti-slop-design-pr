@@ -1,0 +1,60 @@
+<!--
+id: ground-wheat
+title: A real field of wheat with the wind in it, and sky for the words
+use: bread, beer, a farm, a harvest, land; a warm page with one thing to say
+not: a page that is mostly text; the field is big and wants room
+motion: wind goes over the photograph in long waves, about six seconds from one side to the other; a hand leans the ears away and they stand up again behind it. It stops with the round button, out of view, and when motion is not wanted
+keys: the field is decoration; the round button stops the wind
+picture: wheat-1.webp, its horizon a little over half way down. The words are measured and the horizon is put under them, so the clearing is always large enough
+-->
+<style>
+.c-ground-wheat{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.42;--ink:oklch(from var(--accent) .24 .05 262);--ring:var(--ink);color:var(--ink);background:oklch(from var(--accent) .78 .06 262)}.c-ground-wheat *{box-sizing:border-box}.c-ground-wheat [hidden]{display:none!important}
+.c-ground-wheat .in{position:relative;isolation:isolate;min-height:clamp(43rem,66.7cqi,62rem);display:flex;flex-direction:column;align-items:flex-start;padding:clamp(28px,5cqi,84px) clamp(22px,5cqi,84px)}
+.c-ground-wheat h2{margin:0 0 0 -.045em;font:var(--display-weight) clamp(3rem,8.4cqi,8.6rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-ground-wheat p{margin:clamp(14px,1.8cqi,26px) 0 0;max-width:36ch;font-size:clamp(1.125rem,1.7cqi,1.6rem);line-height:1.4;font-weight:500;text-wrap:pretty}
+.c-ground-wheat .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ground-wheat :focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.c-ground-wheat img,.c-ground-wheat canvas{position:absolute;z-index:-1;left:0;top:0;translate:var(--l,0) var(--t,0);width:var(--s,max(100%,44rem));height:auto;max-width:none;pointer-events:none}.c-ground-wheat img{aspect-ratio:1}
+.c-ground-wheat canvas{translate:0 var(--c,0);width:100%;height:calc(100% - var(--c,0px))}
+.c-ground-wheat button{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:54px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring)}.c-ground-wheat button:active{scale:.96}
+.c-ground-wheat .go{margin-top:clamp(18px,2.2cqi,32px);padding:6px 28px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;text-align:center;color:#fff;background:linear-gradient(rgb(255 255 255/.2),#0000 48%,rgb(0 0 0/.1)),var(--ink);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 1px 2px rgb(0 0 0/.3),0 14px 22px -12px rgb(0 0 0/.6)}
+.c-ground-wheat .stop{--ring:#fff;position:absolute;right:clamp(16px,2.6cqi,40px);bottom:clamp(16px,2.6cqi,40px);width:54px;border-radius:50%;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-ground-wheat .stop svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.c-ground-wheat .stop .p,.c-ground-wheat.still .stop .s{display:none}.c-ground-wheat.still .stop .p{display:block;fill:currentColor}
+@media (prefers-reduced-motion:reduce){.c-ground-wheat *{transition:none!important;animation:none!important}.c-ground-wheat .stop{display:none}}
+</style>
+<section class="c-ground-wheat" aria-label="Flour from one field"><div class="in">
+  <img src="pictures/wheat-1.webp" width="1920" height="1920" alt="A field of ripe wheat under a low sun"><canvas aria-hidden="true"></canvas>
+  <h2>Bread that has a field</h2><p>Four hectares behind the mill, one kind of wheat. We grind it the week you ask.</p><button type="button" class="go" aria-pressed="false">Grind me a sack</button>
+  <button type="button" class="stop" aria-label="Stop the movement"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M8.500 6v12M15.500 6v12"/><path class="p" d="M8.500 5.500 18 12l-9.500 6.500z"/></svg></button><span class="vh" role="status"></span>
+</div></section>
+<script type="module" async>
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), HOR = .523; // where the field begins in the picture
+const program = (gl, v, f) => { const P = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, '#version 300 es\nprecision highp float;' + src); gl.compileShader(h); gl.attachShader(P, h); } gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(P)); const at = {}; return { P, u: (n) => at[n] ??= gl.getUniformLocation(P, n) }; };
+const FULL = 'void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}';
+// Moves only while it is in view, wanted and not stopped
+const run = (s, frame) => { let seen = false, still = false, raf = 0, last = 0; const tick = (n) => { const dt = Math.min(.1, (n - last) / 1000); last = n; raf = requestAnimationFrame(tick); frame(dt); }, live = () => { const on = seen && !still && !document.hidden && !calm.matches; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } else if (!on) { cancelAnimationFrame(raf); raf = 0; } }; new IntersectionObserver(([e]) => { seen = e.isIntersecting; live(); }).observe(s); document.addEventListener('visibilitychange', live); calm.addEventListener('change', live); const b = s.querySelector('.stop'); b.onclick = () => { still = s.classList.toggle('still'); b.ariaLabel = still ? 'Let it move again' : 'Stop the movement'; live(); }; return () => raf > 0; };
+/* The photograph, leaned: far ears move a hair, near ones a hand's breadth, and each gust carries its own light. */
+const FRAG = `uniform sampler2D p;uniform vec4 b;uniform vec2 r;uniform vec3 h;uniform float t;out vec4 o;
+float k(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
+float no(vec2 q){vec2 i=floor(q),f=fract(q);f*=f*(3.-2.*f);return mix(mix(k(i),k(i+vec2(1,0)),f.x),mix(k(i+vec2(0,1)),k(i+1.),f.x),f.y);}
+void main(){vec2 c=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y),u=(c-b.xy)/b.zw;float d=clamp((u.y-${HOR})/(1.-${HOR}),0.,1.),z=1./(d+.09);
+vec2 g=vec2((u.x-.5)*z,z);float w=sin(g.x*1.5+g.y*.55-t*1.35+no(g*.9+t*.1)*3.4)*.5+.5;w*=.35+.9*no(g*.5-t*.12+9.);
+float s=no(vec2(u.x*46.,u.y*9.+t*.35))-.5,q=no(vec2(u.x*17.-t*.5,u.y*5.))-.5,a=pow(d,1.15);
+vec2 m=vec2(-(w-.3)*.021-s*.0065*(.4+w)-q*.01*w,(w-.3)*.0045)*a;
+vec2 e=(c-h.xy)/(b.z*.12);float n=exp(-dot(e,e))*h.z;m-=vec2(e.x*.03,.012)*n*a*1.6;
+vec3 v=texture(p,u+m).rgb;v*=1.+(w-.42)*.2*smoothstep(0.,.25,d);float f=smoothstep(0.,.03,d);o=vec4(v*f,f);}`;
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-ground-wheat')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
+  const box = s.querySelector('.in'), img = s.querySelector('img'), cv = s.querySelector('canvas'), go = s.querySelector('.go'); let gl, u, on = () => false, T = 3, hand = [0, 0, 0], held = 0, S = 0, L = 0, top = 0, cut = 0, less = 1;
+  go.onclick = () => { const y = go.ariaPressed !== 'true'; go.ariaPressed = String(y); go.textContent = y ? 'Your sack is on the list' : 'Grind me a sack'; s.querySelector('[role=status]').textContent = y ? 'One sack is on the list. Press again to take it off.' : 'Taken off the list.'; };
+  const draw = () => { if (!gl) return; const k = cv.width / box.clientWidth; gl.uniform4f(u('b'), L * k, (top - cut) * k, S * k, S * k); gl.uniform2f(u('r'), cv.width, cv.height); gl.uniform3f(u('h'), hand[0] * k, (hand[1] - cut) * k, hand[2]); gl.uniform1f(u('t'), T); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  // The horizon goes under the last of the words, and the field fills what is left.
+  const size = () => { const W = box.clientWidth, H = box.clientHeight, y = Math.max(go.offsetTop + go.offsetHeight + W * .03 + 14, H * .4); S = Math.max(W, (H - y) / (1 - HOR), y / HOR); top = y - S * HOR; L = Math.max(W - S, Math.min(0, W * .4 - S * .4)); cut = Math.floor(y - 4); for (const [n, v] of [['--s', S], ['--l', L], ['--t', top], ['--c', cut]]) box.style.setProperty(n, `${v}px`); if (!gl) return; const k = Math.min(devicePixelRatio || 1, 2) * less; cv.width = Math.round(W * k); cv.height = Math.round((H - cut) * k); gl.viewport(0, 0, cv.width, cv.height); draw(); };
+  new ResizeObserver(size).observe(box); size(); document.fonts?.ready.then(size); await img.decode().catch(() => 0);
+  gl = cv.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'low-power' }); if (!gl || !img.naturalWidth) { gl = null; cv.remove(); s.querySelector('.stop').remove(); return; }
+  cv.addEventListener('webglcontextlost', () => { cv.hidden = true; });
+  const q = program(gl, FULL, FRAG); u = q.u; gl.useProgram(q.P); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); } catch { gl = null; cv.remove(); s.querySelector('.stop').remove(); return; } /* opened from the disk: the photograph stays, and stands still */ for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT], [gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
+  // On a machine without a graphics chip: the same picture from fewer points
+  let slow = [0, 0]; const ease = (dt) => { slow[0] += dt; if (++slow[1] < 12) return; if (slow[0] / 12 > .045 && less > .5) { less *= .7; size(); } slow = [0, 0]; };
+  size(); on = run(s, (dt) => { ease(dt); T += dt; hand[2] += (held - hand[2]) * (1 - Math.exp(-dt * (held ? 9 : 1.8))); draw(); });
+  s.addEventListener('pointermove', (e) => { const b = box.getBoundingClientRect(); hand[0] = e.clientX - b.x; hand[1] = e.clientY - b.y; held = 1; if (!on()) { hand[2] = 1; draw(); } }); for (const n of ['pointerleave', 'pointercancel', 'pointerup']) s.addEventListener(n, () => { held = 0; if (!on()) { hand[2] = 0; draw(); } });
+})();
+</script>

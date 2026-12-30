@@ -1,0 +1,83 @@
+<!--
+id: nav-thumb
+title: The bar under the thumb
+use: a phone app or phone site with three to five places people switch between
+not: one task from start to end, or a wide screen; use a top bar or a side menu there
+motion: one soft block slides to the place that was picked, on a spring; the icon turns into an arrow when there is a top to go back to
+keys: Tab reaches each place, Enter opens it, Enter again on the current one goes to its top
+picture: your own, one at the head of each place
+-->
+<style>
+.c-thumb{container-type:inline-size;position:relative;isolation:isolate;display:grid;place-items:center;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink)}
+.c-thumb .air{position:absolute;inset:-12%;z-index:-1;width:124%;height:124%;object-fit:cover;filter:blur(7px) brightness(.76) saturate(1.15)}
+.c-thumb .phone{position:relative;isolation:isolate;width:min(100%,24.5rem);height:46rem;margin:clamp(34px,5cqi,58px) 0;overflow:hidden;border-radius:4.1rem;corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px oklch(.1 0 0),0 0 0 9px oklch(.17 .004 260),0 0 0 10px oklch(.34 .006 260),0 0 0 12.5px oklch(.62 .012 75),0 0 0 13.5px oklch(.86 .012 80),0 0 0 14px oklch(.4 .01 70),0 60px 90px -30px rgb(0 0 0/.75),0 18px 36px -8px rgb(0 0 0/.45)}
+@container (max-width:34rem){.c-thumb .phone{width:100%;margin:0;border-radius:var(--r-l);box-shadow:none}.c-thumb .air{display:none}}
+.c-thumb .place{-webkit-mask:linear-gradient(#000 calc(100% - 5.5rem),#0000 calc(100% - 1rem));mask:linear-gradient(#000 calc(100% - 5.5rem),#0000 calc(100% - 1rem));height:100%;overflow:hidden auto;scrollbar-width:none;overscroll-behavior:contain;outline:none}.c-thumb .place[hidden]{display:none}.c-thumb .place::after{content:"";display:block;height:6.5rem}
+.c-thumb nav{--bot:calc(10px + var(--c-thumb-safe,env(safe-area-inset-bottom,0px)));--b:var(--soft);--i:var(--ink);position:absolute;inset:auto 0 0;z-index:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:5px 15px calc(5px + var(--bot))}
+/* The bar floats: the frost keeps clear of the edge and of the line at the bottom of the phone. */
+.c-thumb nav::after{content:"";position:absolute;inset:0 10px var(--bot);z-index:-2;border-radius:min(var(--radius-control),35px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}
+.c-thumb nav::before{content:"";position:absolute;inset:5px auto calc(5px + var(--bot)) 15px;z-index:-1;width:calc((100% - 30px) / var(--of));border-radius:min(var(--radius-control),30px);background:var(--b);box-shadow:var(--soft-edge);translate:calc(var(--at) * 100%) 0;transition:translate var(--t-spring) var(--spring)}
+.c-thumb nav a{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:60px;padding:6px 1px;border-radius:min(var(--radius-control),30px);color:color-mix(in oklab,var(--ink) 80%,transparent);font-size:.8125rem;font-weight:600;letter-spacing:-.005em;line-height:1.2;text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-thumb nav [aria-current]{color:var(--i)}
+.c-thumb .ico{position:relative;display:block;width:26px;height:26px;overflow:hidden;transition:scale .3s var(--spring)}.c-thumb nav a:active .ico{scale:.84}
+.c-thumb svg{position:absolute;inset:0;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:translate .3s var(--spring)}
+.c-thumb [aria-current] .f{fill:currentColor}.c-thumb [aria-current] .o{stroke:var(--surface)}
+.c-thumb svg.top{translate:0 110%;stroke-width:2.2}.c-thumb .far svg{translate:0 -110%}.c-thumb .far svg.top{translate:0 0}
+.c-thumb .hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-thumb .n{position:absolute;top:5px;left:calc(50% + 7px);min-width:20px;padding:0 5px;border-radius:min(var(--radius-control),10px);background:var(--shine);color:var(--shine-ink);font-size:12px;line-height:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.c-thumb :focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+@media (hover:hover){.c-thumb nav a:hover{color:var(--ink)}}
+.c-thumb header{position:relative;display:grid;align-content:end;height:21rem;padding:24px;color:#fff;overflow:clip}.c-thumb header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c-thumb header:not(.bare)::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.14),rgb(0 0 0/.5) 50%,rgb(0 0 0/.76))}.c-thumb header.bare{height:auto;padding-top:4.5rem;color:inherit}
+.c-thumb header>:not(img){position:relative;z-index:1;margin:0}.c-thumb h2{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:2.75rem;line-height:.97;text-wrap:balance}.c-thumb header p{margin-top:10px;font-weight:500;text-wrap:pretty}
+.c-thumb .place ul{list-style:none;margin:0;padding:10px 24px 0}
+.c-thumb .place li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:0 18px;padding:15px 0}
+.c-thumb .place li b{min-width:4.2ch;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}.c-thumb .place li span{color:var(--muted);font-weight:500}.c-thumb .place li span:only-child{grid-column:1/-1;color:inherit;font-weight:600}
+.c-thumb .place>p{margin:0;padding:22px 24px;font-size:1.0625rem;line-height:1.6;text-wrap:pretty}
+/* Five other ways to mark the place, on the same bar: data-mark="pill|tag|arch|line|word". */
+.c-thumb[data-mark=pill] nav::before{box-shadow:none;background:color-mix(in oklab,var(--ink) 13%,transparent);border-radius:0;clip-path:inset(4px calc(50% - 29px) 24px round min(var(--radius-control),16px))}
+.c-thumb[data-mark=pill] nav a{gap:6px;align-content:start;padding-top:8px}
+.c-thumb[data-mark=tag] nav::before{box-shadow:none;background:var(--ink);border-radius:0;clip-path:inset(35px 2px 3px round min(var(--radius-control),12px))}
+.c-thumb[data-mark=tag] nav a{gap:7px;align-content:start;padding-top:6px}.c-thumb[data-mark=tag] nav [aria-current] .w{color:var(--surface)}
+.c-thumb[data-mark=arch] nav::before{top:-11px;bottom:var(--bot);border-radius:min(max(var(--radius-control),14px),34px) min(max(var(--radius-control),14px),34px) 12px 12px}
+.c-thumb[data-mark=arch] .ico{transition:translate var(--t-spring) var(--spring)}.c-thumb[data-mark=arch] [aria-current] .ico{translate:0 -6px}
+.c-thumb[data-mark=line] nav::before{top:0;box-shadow:none;background:var(--ink);border-radius:0;clip-path:inset(0 calc(50% - 15px) calc(100% - 4px) round 0 0 4px 4px)}
+.c-thumb[data-mark=word] nav{display:flex}.c-thumb[data-mark=word] nav::before{display:none}
+.c-thumb[data-mark=word] nav a{flex:1 1 0;grid-auto-flow:column;gap:0;justify-content:center;align-items:center;transition:flex-grow var(--t-spring) var(--spring)}
+.c-thumb[data-mark=word] nav a>.w{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;font-size:1rem;transition:max-width var(--t-spring) var(--spring),opacity var(--t-small)}
+.c-thumb[data-mark=word] nav [aria-current]{flex-grow:2.3;isolation:isolate}.c-thumb[data-mark=word] nav [aria-current]::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:var(--b);box-shadow:var(--soft-edge)}
+.c-thumb[data-mark=word] nav [aria-current]>.w{max-width:7em;opacity:1;padding-left:.5em}
+@media (forced-colors:active){.c-thumb nav [aria-current]{outline:2px solid Highlight;outline-offset:-2px}}
+@media (prefers-reduced-motion:reduce){.c-thumb nav::before,.c-thumb nav *{transition:none!important}}
+</style>
+<div class="c-thumb"><img class="air" src="pictures/place-19.webp" alt=""><div class="phone">
+  <section class="place p1" id="c-thumb-1" tabindex="-1" aria-labelledby="c-thumb-h1"><header><img src="pictures/place-19.webp" alt="A rocky shore under a violet sky, mountains across the water"><h2 id="c-thumb-h1">The 10:40 is on time</h2><p>Norrow Island, from the second step. Room for about sixty.</p></header>
+    <ul><li><b>11:20</b><span>Norrow Island</span></li><li><b>12:00</b><span>Norrow Island, by the lighthouse</span></li><li><b>12:40</b><span>Norrow Island</span></li><li><b>13:20</b><span>Saint Ebb only</span></li><li><b>14:00</b><span>Norrow Island, bicycles free</span></li><li><b>14:40</b><span>Norrow Island</span></li><li><b>15:20</b><span>Saint Ebb and Norrow</span></li><li><b>16:00</b><span>Norrow Island</span></li><li><b>16:40</b><span>Norrow Island</span></li><li><b>17:20</b><span>Saint Ebb only</span></li><li><b>18:00</b><span>Norrow Island, the last one back is 18:50</span></li></ul></section>
+  <section class="place p2" id="c-thumb-2" tabindex="-1" aria-labelledby="c-thumb-h2" hidden><header><img src="pictures/place-1.webp" alt="A red canoe on a wooden jetty"><h2 id="c-thumb-h2">One return, half used</h2><p>Out this morning at 9:20. Come back on any boat today.</p></header><ul><li><b>4</b><span>trips left on your ten-trip card</span></li><li><b>£7.40</b><span>a return for one grown-up</span></li></ul></section>
+  <section class="place p3" id="c-thumb-3" tabindex="-1" aria-labelledby="c-thumb-h3" hidden><header><img src="pictures/place-5.webp" alt="A boathouse on a green lake"><h2 id="c-thumb-h3">Second step, by the crane</h2><p>Four minutes on foot from the bus station.</p></header><p>Walk past the ice house and keep the water on your left. The first step is for fishing boats.</p></section>
+  <section class="place p4" id="c-thumb-4" tabindex="-1" aria-labelledby="c-thumb-h4" hidden><header><img src="pictures/place-8.webp" alt="A mountain under a heavy violet sky"><h2 id="c-thumb-h4">Wind after four</h2><p>The 16:40 and the 17:20 may not sail. We decide at three.</p></header><p>If your boat is stopped, the ticket works tomorrow, or the office gives the money back.</p></section>
+  <section class="place p5" id="c-thumb-5" tabindex="-1" aria-labelledby="c-thumb-h5" hidden><header class="bare"><h2 id="c-thumb-h5">Meera Pillai</h2><p>Messages go to the number ending 118.</p></header><ul><li><span>Change your number</span></li><li><span>Receipts</span></li><li><span>Sign out</span></li></ul></section>
+  <nav aria-label="Places">
+    <a class="p1" href="#c-thumb-1" aria-current="page"><span class="ico"><svg viewBox="0 0 26 26" aria-hidden="true"><path class="f" d="M4 15h18l-2.5 6h-13zM7.5 15V9.5h9L19 15"/><path d="M12 9.5V5M3 24c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></svg></span><span class="w">Boats</span></a>
+    <a class="p2" href="#c-thumb-2"><span class="ico"><svg viewBox="0 0 26 26" aria-hidden="true"><path class="f" d="M3 7h20v4a2.2 2.2 0 0 0 0 4.5V19H3v-3.5A2.2 2.2 0 0 0 3 11z"/><path class="o" d="M16 10v1.5M16 14v1.5"/></svg></span><span class="w">Tickets</span></a>
+    <a class="p3" href="#c-thumb-3"><span class="ico"><svg viewBox="0 0 26 26" aria-hidden="true"><path class="f" d="M13 23.5c4.5-5 7-8.5 7-12a7 7 0 0 0-14 0c0 3.5 2.5 7 7 12z"/><circle class="o" cx="13" cy="11.5" r="2.2"/></svg></span><span class="w">Map</span></a>
+    <a class="p4" href="#c-thumb-4"><span class="ico"><svg viewBox="0 0 26 26" aria-hidden="true"><path class="f" d="M4 10.5v5h4l9 5V5.5l-9 5z"/><path d="M8.5 16v5.5h3M21 10a4 4 0 0 1 0 6"/></svg></span><span class="w">Notices</span><span class="n">1<span class="hid"> new</span></span></a>
+    <a class="p5" href="#c-thumb-5"><span class="ico"><svg viewBox="0 0 26 26" aria-hidden="true"><circle class="f" cx="13" cy="8.5" r="4.5"/><path class="f" d="M4 23c0-5 4-7.5 9-7.5s9 2.5 9 7.5z"/></svg></span><span class="w">Me</span></a>
+  </nav>
+</div></div>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-thumb')) {
+  const nav = s.querySelector('nav'), links = [...nav.querySelectorAll('a')], page = (a) => s.querySelector(a.hash), kept = new Map(), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const a of links) { a.querySelector('.ico').insertAdjacentHTML('beforeend', '<svg class="top" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 4h16M13 22V9M7 14.5 13 8.5l6 6"/></svg>'); a.insertAdjacentHTML('beforeend', '<span class="hid"></span>'); }
+  const now = () => links.find((a) => a.ariaCurrent === 'page');
+  const far = () => { for (const a of links) { const on = a === now() && page(a).scrollTop > 120; if (a.classList.contains('far') === on) continue; a.classList.toggle('far', on); a.lastElementChild.textContent = on ? ', back to the top' : ''; } };
+  const paint = () => { const a = now(); nav.style.setProperty('--of', links.length); nav.style.setProperty('--at', links.indexOf(a)); nav.classList.remove(...['p1', 'p2', 'p3', 'p4', 'p5']); nav.classList.add(a.className.match(/p\d/)[0]); far(); };
+  nav.addEventListener('click', (e) => {
+    const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const old = now();
+    if (a === old) return page(a).scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+    // Every place is found again exactly where it was left.
+    kept.set(old, page(old).scrollTop); page(old).hidden = true; page(a).hidden = false; page(a).scrollTop = kept.get(a) || 0;
+    old.removeAttribute('aria-current'); a.setAttribute('aria-current', 'page'); a.querySelector('.n')?.remove(); paint();
+  });
+  s.addEventListener('scroll', far, { passive: true, capture: true }); paint();
+}
+</script>

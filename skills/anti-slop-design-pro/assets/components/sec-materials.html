@@ -1,0 +1,51 @@
+<!--
+id: sec-materials
+title: What it is made of: press a part and it comes out of the photograph
+use: a thing with few, honest materials: a chair, a bag, a knife, a coat
+not: a thing with thirty of them; or claims nobody has checked
+motion: the part lifts towards you on a spring while the rest goes soft behind it, 500ms, and settles back the same way
+keys: the materials are buttons, arrows go up and down the list, Enter lifts one, Escape puts it back
+picture: room-2.webp. The outline of each part is drawn by hand in the script, in pixels of the picture; the facts are samples, put in your own
+-->
+<style>
+.c-sec-materials{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-sec-materials *{box-sizing:border-box}
+.c-sec-materials :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-sec-materials :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-sec-materials :where(p){text-wrap:pretty}
+.c-sec-materials button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-sec-materials img{display:block;max-width:none}
+.c-sec-materials :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-sec-materials [hidden]{display:none!important}
+.c-sec-materials .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-sec-materials{color:oklch(from var(--accent) .25 .02 60);background:oklch(from var(--accent) .96 .005 90)}
+.c-sec-materials .stage{position:absolute;top:0;left:0;transform-origin:0 0}
+.c-sec-materials .stage>img,.c-sec-materials .stage svg{position:absolute;inset:0;width:100%;height:100%}
+.c-sec-materials .stage>img{transition:filter .5s}.c-sec-materials.up .stage>img{filter:blur(8px) brightness(1.02) saturate(.7) opacity(.62)}
+.c-sec-materials .stage svg{overflow:visible;pointer-events:none;opacity:0;transform-origin:var(--o);transition:transform .55s var(--spring),opacity .16s .3s,filter .5s}
+.c-sec-materials .stage svg.on{opacity:1;transform:translate(-1.4%,-1%) scale(1.075);filter:drop-shadow(0 30px 26px rgb(0 0 0/.34)) drop-shadow(0 4px 5px rgb(0 0 0/.2));transition:transform .55s var(--spring),opacity .06s,filter .5s}
+.c-sec-materials .stage path{pointer-events:all;cursor:pointer}
+.c-sec-materials .hit{opacity:0!important}
+.c-sec-materials .w{position:relative;margin-left:clamp(20px,4.4cqi,50px);min-height:clamp(43rem,66.7cqi,50rem);width:min(23rem,44%);display:flex;flex-direction:column;padding-top:clamp(24px,4.4cqi,46px)}
+.c-sec-materials h2{font-size:1.25rem;margin-bottom:14px}
+.c-sec-materials .o{display:block;width:100%;min-height:52px;text-align:left;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:-.045em;font-size:clamp(2.9rem,8cqi,5.6rem);line-height:1.04;transition:opacity .3s,translate .45s var(--spring)}.c-sec-materials.up .o{opacity:.4}.c-sec-materials .on .o{opacity:1!important}
+.c-sec-materials .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--ease-out)}.c-sec-materials .on .a{grid-template-rows:1fr}.c-sec-materials .a>div{overflow:hidden}.c-sec-materials .a p{max-width:21rem;font-weight:550}.c-sec-materials .a p+p{margin-top:8px}.c-sec-materials .a p:last-child{padding-bottom:16px}
+@media (hover:hover){.c-sec-materials .o:hover{opacity:1!important;translate:6px 0}}
+@container (max-width:39.99rem){.c-sec-materials .stage{overflow:clip}.c-sec-materials .w{min-height:0;margin:0;width:auto;display:block;padding:424px 20px 14px}.c-sec-materials .o{font-size:2.9rem}.c-sec-materials .a p{max-width:none}}
+@media (prefers-reduced-motion:reduce){.c-sec-materials *,.c-sec-materials ::before,.c-sec-materials ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-sec-materials" aria-labelledby="sec-materials-h"><div class="stage"><img src="pictures/room-2.webp" alt="A low chair with bent wooden arms, a pale cover and a cushion printed with leaves, by a white curtain"></div><div class="w"><h2 id="sec-materials-h">Three things, and nothing else</h2><div class="l"></div></div></section>
+<script type="module" async>
+/* name, what it is and where from, how to care for it, outline, the point it grows from */
+const PART = [['Wood', 'Thin layers, glued and bent while warm. It gives a little when you sit down.', 'Dust it. Once a year, a drop of oil on a cloth.', 'M543 654L543 500L551 460L574 443L623 433L960 401L980 401L980 433L654 463L613 472L599 490L595 531L595 654ZM150 654L161 531L172 439L182 411L199 398L245 392L523 369L528 390L245 417L227 425L219 449L199 572L194 654Z', '62% 70%'], ['Print', 'Heavy cotton with leaves in one black ink, so there is nothing to fade against.', 'Off with the zip, wash at 40, iron it damp from the back.', 'M625 255L664 227L715 227L756 237L817 241L934 234L939 249L909 317L870 406L623 429L572 439L549 462L541 511L541 565L511 572L476 557L472 541L500 449L551 357ZM603 490L618 474L654 466L829 449L791 511L725 574L601 574L598 531Z', '76% 62%'], ['Cover', 'Plain cotton canvas, sewn double where the wood would rub.', 'It comes off in two pieces. Hang it on the line, never in the dryer.', 'M150 546L169 523L220 531L337 527L429 519L480 525L474 543L511 573L541 566L541 641L449 639L352 619L271 594L204 582L153 564ZM659 0L980 0L980 186L899 200L786 210L669 207L638 192L641 123Z', '60% 40%']];
+let own = 0; for (const s of document.querySelectorAll('.c-sec-materials')) {
+  const stage = s.querySelector('.stage'), l = s.querySelector('.l'), V = 'viewBox="0 0 960 640" aria-hidden="true"', n = ++own; let at = -1;
+  l.innerHTML = PART.map(([t, a, b], i) => `<div class="i"><button class="o" type="button" aria-expanded="false" aria-controls="sec-materials-${n}-${i}">${t}</button><div class="a" id="sec-materials-${n}-${i}"><div><p>${a}</p><p>${b}</p></div></div></div>`).join('');
+  stage.insertAdjacentHTML('beforeend', PART.map(([, , , d, o], i) => `<svg ${V} style="--o:${o}"><clipPath id="sec-materials-c${n}-${i}"><path d="${d}"/></clipPath><image href="pictures/room-2.webp" width="960" height="640" clip-path="url(#sec-materials-c${n}-${i})"/></svg>`).join('') + `<svg class="hit" ${V}>${PART.map((p) => `<path d="${p[3]}"/>`).join('')}</svg>`);
+  const I = [...l.children], G = [...stage.querySelectorAll('svg:not(.hit)')], pick = (i) => { at = i === at ? -1 : i; s.classList.toggle('up', at >= 0); I.forEach((e, k) => { const y = k === at; e.classList.toggle('on', y); e.firstChild.ariaExpanded = String(y); e.lastChild.inert = !y; G[k].classList.toggle('on', y); }); };
+  I.forEach((e, i) => { e.lastChild.inert = true; e.firstChild.onclick = () => pick(i); }); [...stage.querySelectorAll('.hit path')].forEach((e, i) => { e.onclick = () => pick(i); });
+  s.addEventListener('keydown', (e) => { const k = I.findIndex((x) => x.contains(document.activeElement)), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d && k >= 0) { e.preventDefault(); I[(k + d + I.length) % I.length].firstChild.focus(); } else if (e.key === 'Escape' && at >= 0) pick(at); });
+  /* Wide, the chair stands on the right and the curtain is the page; slim, it stands on top. */
+  const lay = () => { const W = s.clientWidth, H = s.clientHeight, slim = W < 640, k = slim ? Math.max(W * 1.24 / 960, 400 / 640) : Math.max(W / 960, H / 640), x = slim ? W - 960 * k + W * .03 : W - 960 * k, y = slim ? 0 : H - 640 * k; stage.style.cssText = `width:${960 * k}px;height:${640 * k}px;left:${x}px;top:${y}px`; }; new ResizeObserver(lay).observe(s); lay();
+}
+</script>

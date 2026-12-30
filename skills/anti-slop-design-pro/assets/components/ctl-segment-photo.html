@@ -1,0 +1,52 @@
+<!--
+id: ctl-segment-photo
+title: A choice of looks whose slider is a lens: it shows the look before you take it
+use: two to four looks for one picture: a photograph, a room in other colours, a map by day and night
+not: choices that cannot be seen, such as sizes or prices
+motion: the lens glides on a spring; let go, and the new look opens from it over the whole picture in 700ms. Without motion both are there at once
+keys: arrows move the lens and take the look; it is one group of choices for a screen reader
+picture: place-10.webp, a waterfall at sunset. The looks are filters over that one file
+-->
+<style>
+.c-ctl-segment-photo{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-ctl-segment-photo *{box-sizing:border-box}
+.c-ctl-segment-photo :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-ctl-segment-photo :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-ctl-segment-photo :where(p){text-wrap:pretty}
+.c-ctl-segment-photo button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-ctl-segment-photo img{display:block;max-width:none}
+.c-ctl-segment-photo :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-ctl-segment-photo [hidden]{display:none!important}
+.c-ctl-segment-photo .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ctl-segment-photo{color:#fff;background:oklch(from var(--accent) .3 .05 150)}
+.c-ctl-segment-photo .in{position:relative;height:45rem;overflow:hidden}
+.c-ctl-segment-photo .p{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.c-ctl-segment-photo .l1{filter:sepia(.35) saturate(1.7) hue-rotate(-24deg) brightness(.84) contrast(1.08)}.c-ctl-segment-photo .l2{filter:grayscale(1) contrast(1.22) brightness(1.02)}
+.c-ctl-segment-photo h2{position:absolute;left:clamp(20px,4.4cqi,50px);top:clamp(22px,4cqi,44px);font-size:clamp(3.4rem,11cqi,7.8rem);line-height:.86;text-shadow:0 2px 30px oklch(from var(--accent) .25 .06 300/.55)}
+.c-ctl-segment-photo .bar{position:absolute;left:50%;bottom:clamp(16px,3.4cqi,38px);translate:-50% 0;width:min(46rem,100% - 2*clamp(12px,3.4cqi,38px));height:112px;border:0;border-radius:56px;display:grid;grid-template-columns:repeat(3,1fr);touch-action:pan-y;color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+.c-ctl-segment-photo .bar label{position:relative;display:grid;place-items:center;font-size:1.1875rem;font-weight:650;cursor:pointer;text-shadow:0 1px 8px rgb(0 0 0/.5)}.c-ctl-segment-photo .bar input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-ctl-segment-photo .lens{position:absolute;z-index:1;left:0;top:-14px;bottom:-14px;width:calc(100%/3);border-radius:70px;overflow:hidden;cursor:grab;touch-action:none;pointer-events:none;box-shadow:0 0 0 2.5px #fff,0 26px 40px -14px rgb(0 0 0/.7),0 3px 8px rgb(0 0 0/.35)}
+.c-ctl-segment-photo .lens div{position:absolute;inset:0;overflow:hidden}.c-ctl-segment-photo .lens .p{inset:auto;left:0;top:0;max-width:none;transform-origin:0 0}.c-ctl-segment-photo .lens::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 3px 4px rgb(255 255 255/.85),inset 0 -3px 6px rgb(255 255 255/.4),inset 0 0 26px rgb(255 255 255/.34);background:linear-gradient(rgb(255 255 255/.3),#0000 24%)}
+.c-ctl-segment-photo .bar:has(:focus-visible) .lens{outline:3px solid #fff;outline-offset:6px}
+.c-ctl-segment-photo .t{position:absolute;z-index:2;inset:-14px 0;pointer-events:none;display:grid;grid-template-columns:repeat(3,1fr);place-items:center;font-size:1.1875rem;font-weight:650;text-shadow:0 1px 3px rgb(0 0 0/.7),0 0 14px rgb(0 0 0/.6)}
+@container (max-width:39.99rem){.c-ctl-segment-photo .bar{height:88px}.c-ctl-segment-photo .bar label,.c-ctl-segment-photo .t{font-size:1.0625rem}}
+@media (forced-colors:active){.c-ctl-segment-photo .lens{outline:3px solid Highlight}}
+.c-ctl-segment-photo h2{isolation:isolate}.c-ctl-segment-photo h2::before{content:"";position:absolute;z-index:-1;inset:-60px auto auto -60px;width:130cqi;height:calc(100% + 13rem);background:linear-gradient(rgb(30 8 50/.62),rgb(30 8 50/.42) 46%,#0000);pointer-events:none}
+</style>
+<section class="c-ctl-segment-photo" aria-labelledby="ctl-segment-photo-h"><div class="in"><div class="stack"></div><h2 id="ctl-segment-photo-h" aria-live="polite"></h2><fieldset class="bar"><legend class="sr">How the photograph looks</legend></fieldset></div></section>
+<script type="module" async>
+/* on the control, and the big word */
+const LOOK = [['As it was', 'As it was'], ['Evening', 'An hour later'], ['Silver', 'No colour at all']], SRC = 'pictures/place-10.webp', ZOOM = 1.35;
+let own = 0; for (const s of document.querySelectorAll('.c-ctl-segment-photo')) {
+  const $ = (q) => s.querySelector(q), inn = $('.in'), stack = $('.stack'), bar = $('.bar'), h = $('h2'), calm = matchMedia('(prefers-reduced-motion:reduce)'), name = `ctl-segment-photo-${++own}`, n = LOOK.length; let at = 0, x = 0, v = 0, aim = 0, raf = 0, last = 0, g = null, shown = 0;
+  stack.innerHTML = LOOK.map((_, i) => `<img class="p l${i}" src="${SRC}" alt="${i ? '' : 'A tall waterfall over a green cliff, with a pink evening sky'}">`).join(''); bar.insertAdjacentHTML('beforeend', `${LOOK.map(([t], i) => `<label><input type="radio" name="${name}" value="${i}" aria-label="${t}"${i ? '' : ' checked'}></label>`).join('')}<span class="lens">${LOOK.map((_, i) => `<div><img class="p l${i}" src="${SRC}" alt=""></div>`).join('')}</span><span class="t" aria-hidden="true">${LOOK.map(([t]) => `<span>${t}</span>`).join('')}</span>`);
+  const P = [...stack.children], lens = $('.lens'), D = [...lens.querySelectorAll('div')], I = D.map((d) => d.firstChild), R = [...bar.querySelectorAll('input')];
+  /* Through the lens is the same photograph, larger, and cut where one choice ends and the next begins. */
+  const draw = () => { const w = lens.offsetWidth, H = lens.offsetHeight, X = x * w; lens.style.transform = `translateX(${X}px)`; const cx = bar.offsetLeft - bar.offsetWidth / 2 + X + w / 2, cy = bar.offsetTop - 14 + H / 2, W = inn.clientWidth, T = inn.clientHeight; D.forEach((d, i) => { const a = Math.max(0, (i - x) * w), b = Math.max(0, (x - i) * w); d.style.clipPath = Math.abs(i - x) >= 1 ? 'inset(0 0 0 100%)' : `inset(0 ${b.toFixed(1)}px 0 ${a.toFixed(1)}px)`; I[i].style.cssText = `width:${W}px;height:${T}px;transform:translate(${w / 2 - cx * ZOOM}px,${H / 2 - cy * ZOOM}px) scale(${ZOOM})`; }); return [cx, cy]; };
+  const go = () => { if (calm.matches) { x = aim; v = 0; draw(); return; } if (raf) return; last = performance.now(); const f = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; while (dt > 0) { const q = Math.min(.004, dt); v += ((aim - x) * 260 - v * 25) * q; x += v * q; dt -= q; } if (Math.abs(aim - x) < .001 && Math.abs(v) < .01) { x = aim; v = 0; raf = 0; } else raf = requestAnimationFrame(f); draw(); }; raf = requestAnimationFrame(f); };
+  const take = (i) => { at = aim = i; R[i].checked = true; h.textContent = LOOK[i][1]; go(); if (i === shown) return; const old = shown, e = P[i]; shown = i; P.forEach((p, k) => { p.style.zIndex = k === i ? 2 : k === old ? 1 : 0; p.getAnimations().forEach((a) => a.cancel()); }); if (calm.matches) return; const w = lens.offsetWidth, cx = bar.offsetLeft - bar.offsetWidth / 2 + (i + .5) * w, cy = bar.offsetTop + bar.offsetHeight / 2, r = Math.hypot(Math.max(cx, inn.clientWidth - cx), cy) + 4; e.animate({ clipPath: [`circle(60px at ${cx}px ${cy}px)`, `circle(${r}px at ${cx}px ${cy}px)`] }, { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)' }); };
+  bar.addEventListener('change', (e) => take(+e.target.value));
+  bar.addEventListener('pointerdown', (e) => { delete inn.dataset.drag; if (e.button) return; const b = bar.getBoundingClientRect(), k = (e.clientX - b.left) / b.width * n; if (k < x || k > x + 1) return; g = { x: e.clientX, p: x, id: e.pointerId, on: false }; }); addEventListener('pointermove', (e) => { if (!g || e.pointerId !== g.id) return; const d = (e.clientX - g.x) / lens.offsetWidth; if (!g.on && Math.abs(e.clientX - g.x) < 5) return; g.on = true; cancelAnimationFrame(raf); raf = 0; const y = Math.max(0, Math.min(n - 1, g.p + d)), t = performance.now(); v = (y - x) / Math.max(.008, (t - (g.t || t - 16)) / 1000) * .4; g.t = t; x = y; draw(); }); const end = () => { if (!g) return; const on = g.on; g = null; if (!on) return; inn.dataset.drag = 1; take(Math.max(0, Math.min(n - 1, Math.round(x + v * .06)))); R[at].focus({ preventScroll: true }); setTimeout(() => { delete inn.dataset.drag; }); }; addEventListener('pointerup', end); addEventListener('pointercancel', end); bar.addEventListener('click', (e) => { if (inn.dataset.drag && e.detail) { e.preventDefault(); e.stopPropagation(); } }, true);
+  P.forEach((p, k) => { p.style.zIndex = k ? 0 : 1; }); stack.style.cssText = 'position:absolute;inset:0;isolation:isolate'; h.textContent = LOOK[0][1]; new ResizeObserver(draw).observe(inn); draw();
+}
+</script>

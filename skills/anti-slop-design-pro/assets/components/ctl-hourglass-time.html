@@ -1,0 +1,71 @@
+<!--
+id: ctl-hourglass-time
+title: A kitchen timer you wind with your hand
+use: some minutes from now: cooking, a break, parking, a turn in a game
+not: a time of day, or a wait of hours
+motion: the dial turns with the hand 1:1 and starts to run when let go; at nought it shakes, because it has no sound
+keys: a slider: arrows one minute, Page keys five, Home stops it
+scene: green tiles, an oak shelf, a red tin case; all drawn. It goes by the clock of the device, so it is right after a pause too
+-->
+<style>
+.c-ctl-hourglass-time{--tile:oklch(from var(--accent) .5 .078 168);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;font-family:var(--font-body);background:var(--tile)}
+.c-ctl-hourglass-time .in{position:relative;height:28rem;overflow:hidden}
+.c-ctl-hourglass-time .tiles{position:absolute;inset:0 0 3.6rem;background:linear-gradient(105deg,rgb(0 0 0/.2),#0000 46%,rgb(0 0 0/.24)),repeating-linear-gradient(90deg,#0000 0 87px,rgb(0 0 0/.34) 87px 89px,rgb(255 255 255/.3) 89px 90px),repeating-linear-gradient(#0000 0 87px,rgb(0 0 0/.34) 87px 89px,rgb(255 255 255/.36) 89px 90px),linear-gradient(168deg,rgb(255 255 255/.24),#0000 34%,rgb(0 0 0/.12)) 0 0/90px 90px,var(--tile)}
+.c-ctl-hourglass-time .shelf{position:absolute;inset:auto 0 0;height:3.6rem;background:linear-gradient(rgb(255 255 255/.5),#0000 4%,#0000 38%,rgb(0 0 0/.36) 42%,rgb(0 0 0/.14)),repeating-linear-gradient(90.6deg,rgb(0 0 0/.05) 0 2px,#0000 2px 9px,rgb(255 255 255/.05) 11px 14px,#0000 15px 23px),oklch(from var(--accent) .66 .09 62)}
+.c-ctl-hourglass-time .say{position:absolute;left:clamp(22px,4cqi,44px);top:clamp(20px,3.4cqi,36px);text-shadow:0 2px 10px rgb(0 0 0/.36)}
+.c-ctl-hourglass-time h2{margin:0;font:var(--display-weight) clamp(4.2rem,14cqi,9.5rem)/.86 var(--font-display);letter-spacing:-.055em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-ctl-hourglass-time p{margin:clamp(12px,2cqi,22px) 0 0;font-weight:600;font-size:clamp(1.0625rem,2.1cqi,1.375rem);line-height:1.3;letter-spacing:-.015em}
+.c-ctl-hourglass-time .timer{position:absolute;right:clamp(28px,8cqi,96px);bottom:1.7rem;width:21rem;aspect-ratio:1/1.08}
+.c-ctl-hourglass-time .timer::before{content:"";position:absolute;left:-6%;right:-10%;bottom:-3%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.62),#0000)}
+.c-ctl-hourglass-time .foot{position:absolute;bottom:0;width:20%;height:14%;background:linear-gradient(90deg,oklch(from var(--accent) .28 .11 26),oklch(from var(--accent) .55 .2 28) 40%,oklch(from var(--accent) .26 .1 26));border-radius:4px 4px 10px 10px}
+.c-ctl-hourglass-time .foot.l{left:16%;rotate:14deg}.c-ctl-hourglass-time .foot.r{right:16%;rotate:-14deg}
+.c-ctl-hourglass-time .case{position:absolute;inset:0 0 auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,oklch(from var(--accent) .3 .11 26) 69%,#0000 70.5%),radial-gradient(60% 30% at 42% 5%,rgb(255 255 255/.85),#0000),linear-gradient(oklch(from var(--accent) .68 .2 30),oklch(from var(--accent) .53 .205 28) 50%,oklch(from var(--accent) .34 .14 26));box-shadow:inset 0 2px 2px rgb(255 255 255/.6),inset 0 -8px 14px rgb(0 0 0/.36),16px 22px 34px rgb(0 0 0/.36)}
+.c-ctl-hourglass-time .dial{position:absolute;inset:0;width:100%;height:auto;aspect-ratio:1;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-hourglass-time .dial:active{cursor:grabbing}
+.c-ctl-hourglass-time .dial:has(:focus-visible){outline:3px solid #fff;outline-offset:6px}
+.c-ctl-hourglass-time .dial input{position:absolute;inset:25%;width:50%;height:50%;margin:0;opacity:0;pointer-events:none}
+.c-ctl-hourglass-time svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c-ctl-hourglass-time text{font:600 15px var(--font-body);text-anchor:middle;fill:oklch(from var(--accent) .25 .02 60)}
+.c-ctl-hourglass-time .mark{position:absolute;left:50%;top:1.6%;width:14px;height:24px;margin-left:-7px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%)}
+/* What a bell would do to the air. */
+.c-ctl-hourglass-time .air{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:0}
+.c-ctl-hourglass-time .rings .timer{animation:c-ctl-hourglass-time-shake .09s linear infinite alternate}
+.c-ctl-hourglass-time .rings .air{animation:c-ctl-hourglass-time-air .5s ease-out infinite}.c-ctl-hourglass-time .rings .air.b{animation-delay:.12s}
+@keyframes c-ctl-hourglass-time-shake{from{rotate:-2.6deg;translate:-3px 0}to{rotate:2.6deg;translate:3px -3px}}
+@keyframes c-ctl-hourglass-time-air{from{opacity:.95}to{opacity:0}}
+@container (max-width:46rem){.c-ctl-hourglass-time .in{height:34rem}.c-ctl-hourglass-time .timer{width:18.5rem;right:50%;margin-right:-9.25rem}}
+@media (forced-colors:active){.c-ctl-hourglass-time .case{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-ctl-hourglass-time *{animation:none!important}.c-ctl-hourglass-time .rings .air{opacity:.9}}
+</style>
+<section class="c-ctl-hourglass-time" data-minutes="8" aria-label="Kitchen timer"><div class="in">
+  <div class="tiles"></div><div class="shelf"></div>
+  <div class="say"><h2 role="timer" aria-live="off"></h2><p role="status"></p></div>
+  <div class="timer"><span class="foot l"></span><span class="foot r"></span><span class="case"></span>
+    <div class="dial"><input type="range" min="0" max="60" step="1" value="8" aria-label="Minutes"><svg viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="ctl-hourglass-time-f" cx=".5" cy=".2" r=".9"><stop stop-color="#fff"/><stop offset=".6" stop-color="oklch(from var(--accent) .945 .022 88)"/><stop offset="1" stop-color="oklch(from var(--accent) .8 .04 80)"/></radialGradient><linearGradient id="ctl-hourglass-time-k" x2="0" y2="1"><stop stop-color="oklch(from var(--accent) .7 .2 31)"/><stop offset="1" stop-color="oklch(from var(--accent) .42 .17 27)"/></linearGradient><filter id="ctl-hourglass-time-s" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+      <circle cx="150" cy="150" r="101" fill="url(#ctl-hourglass-time-f)"/><circle cx="150" cy="150" r="100.5" fill="none" stroke="#000" stroke-opacity=".34"/><g class="turn"></g>
+      <circle cx="150" cy="162" r="50" fill="#000" fill-opacity=".45" filter="url(#ctl-hourglass-time-s)"/><circle cx="150" cy="150" r="49" fill="url(#ctl-hourglass-time-k)"/><circle cx="150" cy="150" r="48" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="1.5"/>
+      <g class="turn2"><rect x="135" y="98" width="30" height="104" rx="15" fill="#000" fill-opacity=".3" transform="translate(0 4)"/><rect x="135" y="97" width="30" height="104" rx="15" fill="oklch(from var(--accent) .6 .2 29)"/><rect x="137" y="99" width="11" height="100" rx="5.5" fill="#fff" fill-opacity=".26"/><rect x="148" y="103" width="4" height="22" rx="2" fill="#fff"/></g>
+      <path class="air" d="M-8 92a166 166 0 0 0-6 104M308 92a166 166 0 0 1 6 104"/><path class="air b" d="M-32 76a196 196 0 0 0-8 134M332 76a196 196 0 0 1 8 134"/></svg><span class="mark"></span></div></div>
+</div></section>
+<script type="module" async>
+// What takes about so long. The last one that is not longer than the time is named.
+const FOR = [[1, 'Just a minute'], [3, 'Tea'], [6, 'Eggs, soft'], [8, 'Eggs, not quite hard'], [10, 'Eggs, hard'], [11, 'Spaghetti'], [18, 'Rice'], [25, 'Potatoes'], [40, 'A cake'], [55, 'Bread']];
+const clip = (v, a, b) => Math.max(a, Math.min(b, v));
+for (const s of document.querySelectorAll('.c-ctl-hourglass-time')) {
+  const $ = (q) => s.querySelector(q), dial = $('.dial'), key = $('input'), big = $('h2'), say = $('p'), box = $('.in'), turn = $('.turn'), bar = $('.turn2');
+  // The numbers go round against the clock, so that winding with the clock brings the higher ones to the mark.
+  turn.innerHTML = Array.from({ length: 60 }, (_, i) => { const a = -i * 6; return `<path transform="rotate(${a} 150 150)" d="M150 52v${i % 5 ? 7 : 12}" stroke="#000" stroke-opacity="${i % 5 ? .5 : .85}" stroke-width="${i % 5 ? 1.2 : 2.4}"/>${i % 5 ? '' : `<text transform="rotate(${a} 150 150)" x="150" y="81">${i}</text>`}`; }).join('');
+  let left = 0, end = 0, tick = 0, held = null, stop = 0;
+  const show = () => { const m = left / 60000, t = Math.ceil(left / 1000 - .001), a = `rotate(${(m * 6).toFixed(2)} 150 150)`; turn.setAttribute('transform', a); bar.setAttribute('transform', a); big.textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; key.value = Math.ceil(m - .001); key.setAttribute('aria-valuetext', `${Math.floor(t / 60)} minutes ${t % 60} seconds left`); };
+  const what = () => FOR.findLast(([m]) => m <= left / 60000 + .01)?.[1] ?? 'Hardly anything', quiet = () => { box.classList.remove('rings'); clearTimeout(stop); };
+  const run = () => { left = Math.max(0, end - Date.now()); show(); if (left) return; clearInterval(tick); tick = 0; box.classList.add('rings'); say.textContent = `${s.dataset.what || 'Time'}: ready now.`; s.dispatchEvent(new Event('ready', { bubbles: true })); stop = setTimeout(quiet, 9000); };
+  const start = () => { clearInterval(tick); tick = 0; if (left < 1) { left = 0; show(); say.textContent = 'Not running. Turn it to the right.'; return; } end = Date.now() + left; s.dataset.what = what(); say.textContent = `${s.dataset.what}. Running.`; tick = setInterval(run, 200); };
+  const wind = (m) => { quiet(); clearInterval(tick); tick = 0; left = clip(m, 0, 60) * 60000; show(); };
+  const angle = (e) => { const r = dial.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 57.296; };
+  dial.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); dial.setPointerCapture(e.pointerId); key.focus({ preventScroll: true, focusVisible: false }); quiet(); held = { a: angle(e), m: left / 60000, moved: false }; });
+  dial.addEventListener('pointermove', (e) => { if (!held) return; const a = angle(e); let d = a - held.a; d -= Math.round(d / 360) * 360; held.a = a; if (!d) return; held.moved = true; held.m = clip(held.m + d / 6, -1, 61); wind(held.m); say.textContent = left ? `${what()}?` : 'Off'; });
+  for (const n of ['pointerup', 'pointercancel']) dial.addEventListener(n, () => { if (!held) return; const h = held; held = null; if (h.moved) { left = Math.round(left / 60000) * 60000; show(); start(); } });
+  const typed = (m) => { wind(m); start(); }; key.addEventListener('input', () => typed(+key.value)); key.addEventListener('keydown', (e) => { const now = Math.ceil(left / 60000 - .001), to = { ArrowUp: now + 1, ArrowRight: now + 1, ArrowDown: now - 1, ArrowLeft: now - 1, PageUp: now + 5, PageDown: now - 5, Home: 0, End: 60 }[e.key]; if (to !== undefined) { e.preventDefault(); typed(to); } });
+  left = (s.dataset.minutes || 0) * 60000; show(); start();
+}
+</script>

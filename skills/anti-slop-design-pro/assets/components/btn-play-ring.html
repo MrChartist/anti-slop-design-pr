@@ -1,0 +1,70 @@
+<!--
+id: btn-play-ring
+title: A play button whose rim is the song, to be turned like a dial
+use: one track, one episode or one spoken page, with its cover
+not: long lists, or films, which need a wide bar to find a scene in
+motion: the record comes out of its sleeve and turns while it plays; the knob on the rim follows the finger round
+keys: Enter or Space plays and stops; on the rim the arrows go two seconds, Page keys ten, Home and End to the ends
+picture: square enough to be a cover, strong in the middle
+-->
+<style>
+.c-btn-play-ring{--at:0;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:28rem;padding:clamp(20px,4%,44px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000;font-family:var(--font-body)}
+.c-btn-play-ring>img{position:absolute;inset:-20%;z-index:-2;width:140%;height:140%;object-fit:cover;filter:blur(60px) saturate(1.2) brightness(.42)}
+.c-btn-play-ring .set{display:grid;grid-template-columns:minmax(0,21rem) minmax(0,1fr);gap:0 clamp(24px,18cqi,190px);align-items:center}
+.c-btn-play-ring .sleeve{position:relative;width:100%;aspect-ratio:1}
+.c-btn-play-ring .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 50%;border-radius:8px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.1),2px 0 3px rgb(0 0 0/.5),0 30px 50px -16px rgb(0 0 0/.8)}
+.c-btn-play-ring .disc{position:absolute;inset:2.5%;border-radius:50%;translate:14% 0;transition:translate .5s var(--spring);background:radial-gradient(closest-side,#000 5%,oklch(from var(--accent) .5 .19 24) 5.5% 33%,#0000 33.5%),conic-gradient(from 20deg,#0000,rgb(255 255 255/.24) 6%,#0000 14% 46%,rgb(255 255 255/.2) 54%,#0000 64%),repeating-radial-gradient(closest-side,oklch(from var(--accent) .2 .01 20) 0 1.1%,oklch(from var(--accent) .13 .01 20) 1.6% 2%);box-shadow:0 20px 40px -10px rgb(0 0 0/.8)}
+.c-btn-play-ring .on .disc{translate:46% 0}
+.c-btn-play-ring .knob-area{position:absolute;inset:50% auto auto 50%;width:13.5rem;height:13.5rem;translate:-50% -50%;border-radius:50%;touch-action:none;cursor:grab;outline:0;-webkit-tap-highlight-color:transparent}
+.c-btn-play-ring .knob-area.held{cursor:grabbing}
+.c-btn-play-ring .rim{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;rotate:-90deg;stroke-width:9;filter:drop-shadow(0 1px 5px rgb(0 0 0/.5))}
+.c-btn-play-ring .rim circle{stroke:rgb(255 255 255/.32)}
+.c-btn-play-ring .rim .gone{stroke:#fff;stroke-linecap:round;stroke-dasharray:calc(var(--at)*1px) 2px}
+.c-btn-play-ring .knob{position:absolute;inset:0;rotate:calc(var(--at)*360deg);pointer-events:none}
+.c-btn-play-ring .knob::before{content:"";position:absolute;left:50%;top:-2.5px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:linear-gradient(#fff,rgb(255 255 255/.9)),#fff;box-shadow:0 1px 2px rgb(0 0 0/.4),0 5px 12px rgb(0 0 0/.45);transition:scale .3s var(--spring)}
+.c-btn-play-ring .held .knob::before{scale:1.25}
+.c-btn-play-ring .go{all:unset;position:absolute;left:50%;top:50%;width:8.75rem;height:8.75rem;translate:-50% -50%;display:grid;place-items:center;border-radius:50%;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring)}
+.c-btn-play-ring .go:active{scale:.93}
+.c-btn-play-ring .go svg{width:58px;height:58px;fill:#fff}
+.c-btn-play-ring .go path{transition:opacity .2s,scale .35s var(--spring);transform-origin:12px 12px}
+.c-btn-play-ring .go .two,.c-btn-play-ring .on .go .one{opacity:0;scale:.5}.c-btn-play-ring .on .go .two{opacity:1;scale:1}
+.c-btn-play-ring .say{position:relative}
+.c-btn-play-ring h2{margin:0;font:var(--display-weight) clamp(2.25rem,6cqi,4rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-btn-play-ring p{margin:14px 0 0;font-weight:500;color:rgb(255 255 255/.84);max-width:26ch;text-wrap:balance}
+.c-btn-play-ring .time{font:var(--display-weight) 1.75rem/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#fff}
+.c-btn-play-ring :is(.go,.knob-area):focus-visible{outline:3px solid #fff;outline-offset:8px}
+.c-btn-play-ring .knob-area:focus-visible{outline-offset:10px}
+@keyframes c-btn-play-ring-turn{to{rotate:360deg}}
+.c-btn-play-ring .disc{animation:c-btn-play-ring-turn 1.8s linear infinite paused}.c-btn-play-ring .on .disc{animation-play-state:running}
+@media (hover:hover){.c-btn-play-ring .go:hover:not(:active){scale:1.04}}
+@container (max-width:44rem){.c-btn-play-ring .set{grid-template-columns:minmax(0,17.5rem) minmax(0,1fr);gap:32px}}
+@container (max-width:34rem){.c-btn-play-ring .set{grid-template-columns:minmax(0,1fr);gap:22px}.c-btn-play-ring .sleeve{width:min(17.5rem,78cqi)}.c-btn-play-ring p{margin-top:8px}.c-btn-play-ring .knob-area{width:12.5rem;height:12.5rem}.c-btn-play-ring .go{width:8rem;height:8rem}}
+@media (forced-colors:active){.c-btn-play-ring .rim .gone{stroke:Highlight}.c-btn-play-ring .go{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-play-ring *,.c-btn-play-ring *::before{transition:none!important;animation:none!important}}
+</style>
+<section class="c-btn-play-ring" aria-labelledby="btn-play-ring-h"><img src="pictures/poppy-close.webp" alt="">
+  <div class="set"><div class="sleeve"><i class="disc"></i><img class="cover" src="pictures/poppy-close.webp" alt="Record cover: a red poppy, wide open, so close that it fills the square">
+    <div class="knob-area" role="slider" tabindex="0" aria-label="Where in the song" aria-valuemin="0" aria-valuemax="40"><svg class="rim" viewBox="0 0 216 216" aria-hidden="true"><circle cx="108" cy="108" r="96"/><circle class="gone" cx="108" cy="108" r="96" pathLength="1"/></svg><i class="knob"></i></div>
+    <button class="go" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="one" d="M8 5.6c0-1 1-1.5 1.8-1l9.3 6.3c.8.5.8 1.6 0 2.2l-9.3 6.3c-.8.5-1.8 0-1.8-1Z"/><path class="two" d="M7.5 5h2.5a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7.5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm6.5 0h2.5a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H14a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg></button></div>
+  <div class="say"><h2 id="btn-play-ring-h">Open in the heat</h2><p>Side one. A sample of forty seconds, played by this page itself.</p><p class="time"></p></div></div>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-btn-play-ring')) {
+  const $ = (q) => s.querySelector(q), go = $('.go'), ring = $('.knob-area'), sleeve = $('.sleeve'), time = $('.time'), LONG = 40, BEAT = .4, TUNE = [0, 7, 12, 16, 14, 7, 11, 12, 5, 12, 17, 19, 16, 12, 9, 7]; let at = 0, on = false, last = 0, note = -1, air, raf = 0, held = null;
+  const clock = (n) => `0:${String(Math.floor(n)).padStart(2, '0')}`;
+  const show = () => { s.style.setProperty('--at', (at / LONG).toFixed(5)); time.textContent = `${clock(at)} of ${clock(LONG)}`; ring.setAttribute('aria-valuenow', Math.round(at)); ring.setAttribute('aria-valuetext', `${Math.floor(at)} seconds of ${LONG}`); };
+  // Put your own <audio> here: read and set its currentTime instead of `at`.
+  const pluck = (n) => { const f = 146.83 * 2 ** ((TUNE[n % 16] + (n % 32 > 23 ? -2 : 0)) / 12), t = air.currentTime; for (const [k, v] of [[1, .2], [2, .06], [3, .02]]) { const o = air.createOscillator(), g = air.createGain(); o.frequency.value = f * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + 1.8 / k); o.connect(g).connect(air.destination); o.start(t); o.stop(t + 2); } };
+  const set = (to) => { on = to; sleeve.classList.toggle('on', on); go.setAttribute('aria-label', on ? 'Stop' : 'Play'); cancelAnimationFrame(raf); if (on) { if (at >= LONG) at = 0; try { air ??= new AudioContext(); air.resume(); } catch { /* it turns without a sound */ } note = -1; last = performance.now(); raf = requestAnimationFrame(tick); } else air?.suspend(); show(); };
+  const tick = (t) => { if (!on || !s.isConnected) return; const dt = Math.max(0, (t - last) / 1000); last = t; if (held === null) { at = Math.min(LONG, at + dt); const n = Math.floor(at / BEAT); if (n !== note) { note = n; if (air?.state === 'running' && at < LONG) pluck(n); } if (at >= LONG) return set(false); show(); } raf = requestAnimationFrame(tick); };
+  const seek = (v) => { at = Math.max(0, Math.min(LONG, v)); note = Math.floor(at / BEAT); show(); };
+  go.onclick = () => set(!on);
+  // Round the rim: it moves by the angle you turn, so it never jumps past the top.
+  const angle = (e) => { const r = ring.getBoundingClientRect(); return Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) / (2 * Math.PI); };
+  ring.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); ring.focus({ preventScroll: true, focusVisible: false }); ring.setPointerCapture(e.pointerId); held = angle(e); ring.classList.add('held'); seek(((held + 1) % 1) * LONG); });
+  ring.addEventListener('pointermove', (e) => { if (held === null) return; const a = angle(e); let d = a - held; if (d > .5) d -= 1; if (d < -.5) d += 1; held = a; seek(at + d * LONG); });
+  const drop = () => { held = null; ring.classList.remove('held'); }; ring.addEventListener('pointerup', drop); ring.addEventListener('pointercancel', drop);
+  ring.addEventListener('keydown', (e) => { const by = { ArrowRight: 2, ArrowUp: 2, ArrowLeft: -2, ArrowDown: -2, PageUp: 10, PageDown: -10, Home: -LONG, End: LONG }[e.key]; if (by) { e.preventDefault(); seek(at + by); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); go.click(); } });
+  show();
+}
+</script>

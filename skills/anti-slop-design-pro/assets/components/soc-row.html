@@ -1,0 +1,53 @@
+<!--
+id: soc-row
+title: Where else to find someone, and what is new there
+use: a person or a small house with three to six places of their own: pictures, tunes, letters, a log
+not: a line of company signs in the foot of a page, with nothing said about what is behind them
+motion: the place under the hand opens to twice its width, 420ms, and shows the newest thing in it
+keys: Tab goes from place to place and each one opens as it is reached; Enter goes there
+picture: the newest thing from each place
+-->
+<style>
+.c-soc-row{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-soc-row header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 40px;margin-bottom:clamp(20px,3cqi,32px)}
+.c-soc-row h2{margin:0;max-width:11ch;font:var(--display-weight) clamp(2.4rem,7cqi,4.75rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-soc-row header p{margin:0;max-width:27ch;font-weight:500;line-height:1.45;color:var(--muted)}
+.c-soc-row ul{display:flex;gap:clamp(6px,1cqi,12px);height:clamp(24rem,42cqi,30rem);margin:0;padding:0;list-style:none}
+.c-soc-row li{flex:1 1 0;min-width:0;transition:flex-grow .42s var(--ease-out)}
+.c-soc-row a{position:relative;isolation:isolate;overflow:hidden;display:block;height:100%;border-radius:min(var(--r-l),44px);corner-shape:var(--corner);color:#fff;background:#000;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.c-soc-row img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--o,50%) 50%;transition:scale .7s var(--ease-out)}
+.c-soc-row a::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(rgb(0 0 0/.22),#0000 30%,#0000 42%,rgb(0 0 0/.78) 80%)}
+.c-soc-row svg{position:absolute;left:18px;top:18px;box-sizing:border-box;width:48px;height:48px;padding:12px;border-radius:min(var(--radius-control),50%);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-soc-row .t{position:absolute;left:22px;bottom:20px;width:min(19rem,calc(100cqi - 60px));display:grid;gap:3px;line-height:1.3}
+.c-soc-row b{font:var(--display-weight) clamp(1.25rem,2.2cqi,1.6rem)/1.1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-soc-row .t span{font-weight:500}.c-soc-row .new{overflow:hidden;max-height:0;opacity:0;transition:max-height .42s var(--ease-out),opacity .3s}
+.c-soc-row time{font-weight:500;font-size:.9375rem;white-space:nowrap}
+.c-soc-row .open{flex-grow:2.6}.c-soc-row .open .new{max-height:4.2em;opacity:1}
+.c-soc-row a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-soc-row a:active{filter:brightness(.88)}
+@media (hover:hover){.c-soc-row a:hover img{scale:1.04}}
+/* Under the thumb there is no hovering: every place is a row and says everything at once. */
+@container (max-width:44rem){.c-soc-row ul{display:grid;height:auto;gap:10px}.c-soc-row a{height:7.250rem;border-radius:min(var(--r-m),40px)}.c-soc-row a::after{background:linear-gradient(90deg,rgb(0 0 0/.8) 36%,rgb(0 0 0/.48))}.c-soc-row svg{top:50%;translate:0 -50%}.c-soc-row .t{left:84px;right:18px;width:auto;top:0;bottom:0;align-content:center}.c-soc-row .new{max-height:none;opacity:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.c-soc-row img{object-position:50% var(--y,50%)}}
+@media (prefers-reduced-motion:reduce){.c-soc-row :is(li,img,.new){transition:none}.c-soc-row a:hover img{scale:none}}
+</style>
+<section class="c-soc-row" aria-labelledby="soc-row-h">
+  <header><h2 id="soc-row-h">Ines Vaal, elsewhere</h2><p>Five places, all mine, and what I last put in each of them.</p></header>
+  <ul>
+    <li class="open"><a href="#/pictures"><img src="pictures/made-2.webp" alt="" style="--y:46%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500A2.500 2.500 0 0 1 6.500 6h1.700l1.300-2h5l1.300 2h1.700A2.500 2.500 0 0 1 20 8.500v8a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 16.500z"/><circle cx="12" cy="12.500" r="3.300"/></svg><span class="t"><b>Pictures</b><span class="new">The attic camera still works</span><time></time></span></a></li>
+    <li><a href="#/tunes"><img src="pictures/green-1.webp" alt="" style="--o:60%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500V5.500l10-2v12"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></svg><span class="t"><b>Tunes</b><span class="new">A slow one for walking home</span><time></time></span></a></li>
+    <li><a href="#/drawings"><img src="pictures/plate-9.webp" alt="" style="--y:58%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-4.500L16.500 4a2 2 0 0 1 3 0l.500.500a2 2 0 0 1 0 3L8.500 19z"/><path d="m14 6.500 3.500 3.500"/></svg><span class="t"><b>Old prints</b><span class="new">The blue passion-flower</span><time></time></span></a></li>
+    <li><a href="#/letters"><img src="pictures/made-6.webp" alt="" style="--y:64%"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.500 8 6 8-6"/></svg><span class="t"><b>Letters</b><span class="new">On writing before anyone is up</span><time></time></span></a></li>
+    <li><a href="#/log"><img src="pictures/room-6.webp" alt="" style="--o:46%;--y:34%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.500 7.500-5 4.500 5 4.500M15.500 7.500l5 4.500-5 4.500M13.500 5l-3 14"/></svg><span class="t"><b>Work log</b><span class="new">How this row of places is made</span><time></time></span></a></li>
+  </ul>
+</section>
+<script type="module" async>
+// When the newest thing in each place was put there. Give your own dates; these are so many days before today.
+const AGO = [1, 6, 19, 3, 118], DAY = 864e5;
+for (const s of document.querySelectorAll('.c-soc-row')) {
+  const li = [...s.querySelectorAll('li')], lang = document.documentElement.lang || undefined, rel = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+  li.forEach((l, i) => { const d = new Date(Date.now() - AGO[i] * DAY), n = AGO[i], t = l.querySelector('time'); t.dateTime = d.toISOString().slice(0, 10);
+    // A place nobody has touched for three months says so.
+    const w = n < 14 ? rel.format(-n, 'day') : n < 60 ? rel.format(-Math.round(n / 7), 'week') : `quiet since ${d.toLocaleDateString(lang, { month: 'short' })}`; t.textContent = w[0].toUpperCase() + w.slice(1); });
+  const open = (l) => { if (l) for (const x of li) x.classList.toggle('open', x === l); };
+  s.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') open(e.target.closest('li')); }); s.addEventListener('focusin', (e) => open(e.target.closest('li')));
+}
+</script>

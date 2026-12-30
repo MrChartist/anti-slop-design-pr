@@ -1,0 +1,61 @@
+<!--
+id: ground-water
+title: Still water that answers when it is touched
+use: a lake, a bath, a boat, a drink, rest; a picture with real water in it
+not: on a picture without water, or as a toy behind something people must read
+motion: a ring runs out from where it is touched and is gone after four seconds; left alone, one drop falls every few seconds. It can be stopped
+keys: "Drop a stone" does the same as a finger; the round button stops the water
+picture: sea-3.webp. The picture itself is bent where the browser may read it; on a page opened from disk only the light on the rings is drawn, and it still reads as water
+-->
+<style>
+.c-gwater{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);display:grid;align-content:space-between;gap:40px;min-height:clamp(38rem,66cqi,46rem);padding:clamp(18px,3cqi,32px);color:#0c1a26;background:#aebbc4;cursor:default;touch-action:pan-y}
+.c-gwater>img{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:62% 100%}
+.c-gwater::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(rgb(255 255 255/.34),#0000 40%)}
+.c-gwater canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.c-gwater h2{margin:0;font:var(--display-weight) clamp(3rem,10cqi,7.4rem)/.94 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:10ch}.c-gwater p{margin:16px 0 0;max-width:60ch;text-wrap:balance;font-size:var(--text-3);font-weight:500;line-height:1.36}
+.c-gwater .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.c-gwater .go,.c-gwater .drop{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:54px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring);background:linear-gradient(#fff,#ececee);color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 12px 26px -8px rgb(0 0 0/.55)}.c-gwater .drop{color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-gwater .stop{margin-left:auto}.c-gwater .row :active{scale:.965}
+.c-gwater .stop{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-gwater .stop:active{scale:.93}.c-gwater .stop svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.c-gwater .stop .p,.c-gwater.still .stop .s{display:none}.c-gwater.still .stop .p{display:block;fill:currentColor}
+.c-gwater button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:34rem){.c-gwater .go,.c-gwater .drop{flex:1;padding:0 12px}.c-gwater .go{flex:1 1 100%}.c-gwater h2{font-size:14cqi}}
+.c-gwater.plain :is(.stop,.drop){display:none}
+@media (prefers-reduced-motion:reduce){.c-gwater .stop,.c-gwater .drop{display:none}.c-gwater *{transition:none!important}}
+</style>
+<section class="c-gwater" aria-label="The lake house">
+  <img src="pictures/sea-3.webp" alt="A wooden jetty running out into a still lake before sunrise"><canvas aria-hidden="true"></canvas>
+  <div><h2>Say nothing for an hour</h2><p>The jetty is yours until the first boat. Tea is on the step.</p></div>
+  <div class="row"><button type="button" class="go">Keep an early hour</button><button type="button" class="drop">Drop a stone</button><button type="button" class="stop" aria-label="Stop the movement"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M8.500 6v12M15.500 6v12"/><path class="p" d="M8.500 5.500 18 12l-9.500 6.500z"/></svg></button></div>
+</section>
+<script type="module" async>
+/* The lake lies flat: every point of the picture under the shore is turned into a place on that plane, the rings are round there, and so they are ovals here. */
+const FRAG = `#version 300 es
+precision highp float;uniform vec2 r;uniform vec4 m;uniform float t,has;uniform vec4 d[8];uniform sampler2D i;out vec4 o;
+vec2 P(vec2 v){float y=max(.012,(v.y-.575)*.667);return vec2((v.x-.5)*.1/y,.1/y);}
+float ring(vec2 p,vec4 q){float a=t-q.z;if(a<0.||a>4.6)return 0.;float s=distance(p,q.xy),f=a*.17,w=.05+a*.022;return q.w*sin((s-f)*92./(1.+a*.35))*exp(-pow((s-f+w*.6)/w,2.))*exp(-a*.85)*smoothstep(0.,.12,a);}
+float H(vec2 p){float h=.05*sin(p.x*31.+p.y*52.+t*1.1)+.04*sin(p.x*-47.+p.y*38.-t*.8);for(int k=0;k<8;k++)h+=ring(p,d[k]);return h;}
+void main(){vec2 v=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/r*m.xy+m.zw;float shore=smoothstep(.603,.625,v.y);
+/* not through the planks */
+float l=mix(.515,.735,(v.y-.6)/.4),b=mix(.61,.945,(v.x-.555)/.445),jetty=smoothstep(l-.004,l+.006,v.x)*smoothstep(b-.004,b+.01,v.y);shore*=1.-jetty;if(shore<=0.){o=vec4(0);return;}
+vec2 p=P(v);float e=.0035*max(1.,p.y*1.6),h=H(p);vec2 g=vec2(H(p+vec2(e,0))-h,H(p+vec2(0,e))-h)/e;float far=clamp(.62/p.y,0.,1.);g*=far;
+vec2 f=clamp(g*vec2(.0016,-.0036)*(.4+far),-.05,.05);float s=clamp(g.y*.011+g.x*.004,-.5,.6);
+if(has>.5){vec3 c=texture(i,vec2(v.x+f.x,max(.6,v.y+f.y))).rgb;c+=s*.36+pow(max(0.,s),3.)*1.2;o=vec4(c*shore,shore);}
+else{float a=min(.6,abs(s)*.95)*shore;o=vec4(vec3(s>0.?1.:0.)*a,a);}}`;
+for (const s of document.querySelectorAll('.c-gwater')) {
+  const cv = s.querySelector('canvas'), img = s.querySelector('img');
+  const gl = cv.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'low-power' }); if (!gl) { cv.remove(); s.classList.add('plain'); continue; }
+  const P = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;gl_Position=vec4(p,0,1);}'], [gl.FRAGMENT_SHADER, FRAG]]) { const h = gl.createShader(t); gl.shaderSource(h, src); gl.compileShader(h); gl.attachShader(P, h); } gl.linkProgram(P); gl.useProgram(P); const U = (n) => gl.getUniformLocation(P, n);
+  const u = Object.fromEntries(['r', 'm', 't', 'has', 'd'].map((n) => [n, U(n)])), D = new Float32Array(32).fill(-99); let n = 0, map = [1, 1, 0, 0], own = 1.2, was = 0;
+  const draw = () => { if (T > own) { const x = .1 + Math.abs(Math.sin(T * 12.9)) * .38; drop(x, .74 + Math.abs(Math.sin(T * 7.3)) * .14, .55); own = T + 4.2; } gl.uniform1f(u.t, T); gl.uniform4fv(u.d, D); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  /* x and y are places in the picture, not on the screen */
+  const drop = (x, y, k) => { if (y < .61) return; const z = Math.max(.012, (y - .575) * .667); D.set([(x - .5) * .1 / z, .1 / z, T, k], n++ % 8 * 4); };
+  const at = (e, k) => { const b = s.getBoundingClientRect(); drop((e.clientX - b.left) / b.width * map[0] + map[2], (e.clientY - b.top) / b.height * map[1] + map[3], k); };
+  const calm = matchMedia('(prefers-reduced-motion:reduce)'); let T = 0, seen = false, still = false, raf = 0, last = 0;
+  const tick = (n) => { const dt = Math.min(50, n - last) / 1000; last = n; T += dt; draw(dt); raf = requestAnimationFrame(tick); }, live = () => { const on = seen && !still && !calm.matches && !document.hidden; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } else if (!on) { cancelAnimationFrame(raf); raf = 0; } };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; live(); }).observe(s); document.addEventListener('visibilitychange', live); calm.addEventListener('change', live);
+  const size = () => { const W = s.clientWidth, H = s.clientHeight, k = Math.min(2, devicePixelRatio) * Math.min(1, 1100 / W), w = img.naturalWidth || 960, h = img.naturalHeight || 640, c = Math.max(W / w, H / h); cv.width = W * k; cv.height = H * k; gl.viewport(0, 0, cv.width, cv.height); map = [W / w / c, H / h / c, (1 - W / w / c) * .62, 1 - H / h / c]; gl.uniform2f(u.r, cv.width, cv.height); gl.uniform4fv(u.m, map); draw(); };
+  img.decode().then(() => { gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.uniform1f(u.has, 1); } catch { gl.uniform1f(u.has, 0); } size(); new ResizeObserver(size).observe(s); }, () => {});
+  s.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) { at(e, 1.5); own = T + 5; } });
+  s.addEventListener('pointermove', (e) => { if (e.timeStamp - was > 130 && !e.target.closest('button')) { was = e.timeStamp; at(e, .4); own = T + 5; } });
+  s.querySelector('.drop').onclick = () => { drop(map[2] + map[0] * .28, .8, 1.7); own = T + 5; };
+  const stop = s.querySelector('.stop'); stop.onclick = () => { still = s.classList.toggle('still'); stop.ariaLabel = still ? 'Let it move again' : 'Stop the movement'; live(); };
+}
+</script>

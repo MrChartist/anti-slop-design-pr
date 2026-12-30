@@ -1,0 +1,63 @@
+<!--
+id: media-frame
+title: A picture on the wall that is another one at another hour
+use: a picture of the day, an artwork page or a lobby screen, where one good picture at a time is enough
+not: showing a whole collection
+motion: the light and the shadow move with the clock; every four hours another print takes the place of the last, 480ms; after six the lamp comes on
+keys: Tab to the hour, arrows move it by ten minutes, Page Up and Down by two hours; Now goes back to the true time
+scene: a plastered wall by daylight and by lamp
+picture: six upright prints of one shape, from bright to dark; facts under them come from their own credits
+-->
+<style>
+.c-media-frame{--sun:0;--side:0;--lamp:0;--l:calc(.36 + .46*var(--sun));--ink:oklch(from var(--accent) .22 .035 165);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:var(--ink);background:oklch(from var(--accent) .8 .045 165)}
+.c-media-frame[data-dark]{--ink:#fff}
+.c-media-frame .in{position:relative;height:34rem;overflow:hidden;border-radius:inherit;corner-shape:inherit;transition:color .4s;background:radial-gradient(27rem 24rem at var(--fx) 9rem,oklch(from var(--accent) .9 .1 70/calc(var(--lamp)*.75)),oklch(from var(--accent) .7 .1 55/calc(var(--lamp)*.3)) 45%,#0000 75%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .8 -.3'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"),linear-gradient(100deg,oklch(from var(--accent) calc(var(--l) + .05) .042 150),oklch(from var(--accent) calc(var(--l) - .07) .05 170));--fx:69%}
+.c-media-frame .pane{position:absolute;inset:-6rem auto -6rem;width:30rem;left:calc(30% + var(--side)*34%);opacity:calc(var(--sun)*.95);transform:skewX(calc(var(--side)*-26deg - 8deg));background:linear-gradient(90deg,#0000 47%,oklch(from var(--accent) calc(var(--l) - .01) .046 162) 47% 53%,#0000 53%),repeating-linear-gradient(#0000 0 12rem,oklch(from var(--accent) calc(var(--l) - .01) .046 162) 12rem 12.900rem),linear-gradient(90deg,#0000,oklch(from var(--accent) .98 .05 95/.5) 3% 97%,#0000);-webkit-mask:linear-gradient(#000,#000 70%,#0000);mask:linear-gradient(#000,#000 70%,#0000)}
+.c-media-frame .art{position:absolute;left:calc(var(--fx) - 10.900rem);top:3.6rem;width:21.800rem;height:27.600rem;padding:.95rem;background:linear-gradient(135deg,oklch(from var(--accent) .56 .06 62),oklch(from var(--accent) .3 .045 50));border-radius:2px;box-shadow:inset 0 1.500px 0 rgb(255 255 255/.45),inset 1px 0 0 rgb(255 255 255/.18),inset 0 -1px 0 #000,0 1px 1px rgb(0 0 0/.4),calc(var(--side)*-26px) calc(14px + var(--lamp)*22px) calc(22px + var(--lamp)*14px) -4px rgb(0 0 0/calc(.3 + var(--lamp)*.3)),calc(var(--side)*-60px) calc(26px + var(--lamp)*44px) 60px rgb(0 0 0/.26)}
+.c-media-frame .art::before{content:"";position:absolute;inset:0;background:linear-gradient(45deg,#0000 calc(50% - .5px),rgb(0 0 0/.5) 50%,#0000 calc(50% + .5px)) 0 100%/.95rem .95rem no-repeat,linear-gradient(-45deg,#0000 calc(50% - .5px),rgb(0 0 0/.5) 50%,#0000 calc(50% + .5px)) 0 0/.95rem .95rem no-repeat,linear-gradient(45deg,#0000 calc(50% - .5px),rgb(0 0 0/.5) 50%,#0000 calc(50% + .5px)) 100% 0/.95rem .95rem no-repeat,linear-gradient(-45deg,#0000 calc(50% - .5px),rgb(0 0 0/.5) 50%,#0000 calc(50% + .5px)) 100% 100%/.95rem .95rem no-repeat}
+.c-media-frame .mat{position:relative;height:100%;padding:2.300rem 2.500rem 3rem;background:linear-gradient(rgb(255 255 255/calc(var(--lamp)*.25)),#0000 50%,rgb(0 0 0/calc(var(--lamp)*.42))),oklch(from var(--accent) calc(.7 + .27*var(--sun) + .17*var(--lamp)) calc(.02 + .035*var(--lamp)) 85);box-shadow:inset 0 6px 9px -2px rgb(0 0 0/.42),inset calc(var(--side)*-7px) 0 8px -3px rgb(0 0 0/.34),inset 0 0 1px #000}
+.c-media-frame .hole{position:relative;height:100%;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgb(0 0 0/.24)}
+.c-media-frame .hole img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .48s;filter:brightness(calc(.66 + .34*var(--sun) + .22*var(--lamp))) sepia(calc(var(--lamp)*.22))}.c-media-frame .hole .on{opacity:1}
+.c-media-frame .hole::after{content:"";position:absolute;inset:0;box-shadow:inset 0 3px 5px rgb(0 0 0/.5);background:linear-gradient(112deg,#0000 38%,rgb(255 255 255/calc(var(--sun)*.16)) 38.500% 52%,#0000 52.500%)}
+.c-media-frame .lamp{position:absolute;left:calc(var(--fx) - 6rem);top:1.700rem;width:12rem;height:1.300rem;border-radius:99px 99px 8px 8px;background:linear-gradient(90deg,rgb(0 0 0/.35),#0000 12% 88%,rgb(0 0 0/.4)),linear-gradient(oklch(from var(--accent) .9 .1 92),oklch(from var(--accent) .64 .11 80) 45%,oklch(from var(--accent) .42 .09 70));box-shadow:0 4px 5px rgb(0 0 0/.4)}
+.c-media-frame .lamp::before{content:"";position:absolute;left:calc(50% - 4px);top:.6rem;width:8px;height:2.400rem;z-index:-1;border-radius:4px;background:linear-gradient(90deg,oklch(from var(--accent) .8 .11 90),oklch(from var(--accent) .4 .08 70))}
+.c-media-frame .lamp::after{content:"";position:absolute;inset:calc(100% - 2px) 6% auto;height:5px;border-radius:9px;background:oklch(from var(--accent) .98 .06 95);opacity:var(--lamp);box-shadow:0 0 18px 5px oklch(from var(--accent) .92 .12 80/.8)}
+.c-media-frame .words{position:absolute;left:clamp(20px,4.2cqi,46px);top:2.3rem;bottom:2.300rem;width:min(23rem,41cqi);display:flex;flex-direction:column;isolation:isolate}
+/* A soft shade on the wall under the words while they are white. */
+.c-media-frame .words::before{content:"";position:absolute;inset:-2rem -3rem;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgb(0 0 0/.3) 45%,#0000);opacity:0;transition:opacity .4s}.c-media-frame[data-dark] .words::before{opacity:1}
+.c-media-frame .hour{font:var(--display-weight) clamp(4rem,10.500cqi,7.2rem)/.86 var(--font-display);letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin-left:-.04em}
+.c-media-frame h2{margin:1.500rem 0 0;max-width:15ch;font:var(--display-weight) clamp(1.35rem,2.5cqi,1.75rem)/1.12 var(--font-display);letter-spacing:-.022em;text-wrap:balance}
+.c-media-frame p{margin:.55rem 0 0;font-weight:560;line-height:1.45}
+.c-media-frame .set{margin-top:auto;display:flex;align-items:center;gap:14px}
+.c-media-frame input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;margin:0;background:none;cursor:pointer;--r:linear-gradient(rgb(0 0 0/.42),rgb(0 0 0/.2)) 0 50%/100% 8px no-repeat}
+.c-media-frame input::-webkit-slider-runnable-track{height:9px;border-radius:9px;background:linear-gradient(90deg,oklch(from var(--accent) .25 .05 280) 12%,oklch(from var(--accent) .86 .12 85) 36% 66%,oklch(from var(--accent) .5 .14 40) 80%,oklch(from var(--accent) .25 .05 280) 94%);box-shadow:inset 0 1px 3px rgb(0 0 0/.5),0 1px 0 rgb(255 255 255/.3)}
+.c-media-frame input::-moz-range-track{height:9px;border-radius:9px;background:linear-gradient(90deg,oklch(from var(--accent) .25 .05 280) 12%,oklch(from var(--accent) .86 .12 85) 36% 66%,oklch(from var(--accent) .5 .14 40) 80%,oklch(from var(--accent) .25 .05 280) 94%)}
+.c-media-frame input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10.500px;border-radius:50%;border:0;background:radial-gradient(circle at 36% 28%,oklch(from var(--accent) .97 .06 95),oklch(from var(--accent) .7 .12 82) 55%,oklch(from var(--accent) .5 .1 72));box-shadow:0 1px 2px rgb(0 0 0/.5),0 6px 10px -2px rgb(0 0 0/.5)}
+.c-media-frame input::-moz-range-thumb{width:30px;height:30px;border-radius:50%;border:0;background:oklch(from var(--accent) .78 .12 85);box-shadow:0 3px 8px rgb(0 0 0/.5)}
+.c-media-frame button{all:unset;box-sizing:border-box;min-width:64px;min-height:44px;display:grid;place-items:center;border-radius:min(var(--radius-control),99px);font-weight:620;cursor:pointer;background:rgb(255 255 255/.22);box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 1px 2px rgb(0 0 0/.2);transition:scale .3s var(--spring),opacity .2s}
+.c-media-frame button:active{scale:.95}.c-media-frame button:disabled{opacity:.62;cursor:default}
+.c-media-frame :is(input,button):focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:99px}
+@container (max-width:48rem){.c-media-frame .in{height:46rem;--fx:50%}.c-media-frame .art{width:17.500rem;height:21.800rem;left:calc(50% - 8.750rem);top:3.200rem}.c-media-frame .mat{padding:1.700rem 1.900rem 2.300rem}.c-media-frame .lamp{top:1.300rem}.c-media-frame .words{left:22px;right:22px;width:auto;top:27.200rem;bottom:1.300rem}.c-media-frame .hour{font-size:4.500rem}.c-media-frame h2{margin-top:.9rem;max-width:none;font-size:1.2rem}.c-media-frame p{margin-top:.2rem}.c-media-frame .pane{width:20rem}}
+@media (prefers-reduced-motion:reduce){.c-media-frame *{transition:none!important}}
+</style>
+<section class="c-media-frame" aria-labelledby="media-frame-h"><div class="in">
+  <div class="pane"></div><div class="lamp"></div>
+  <div class="art"><div class="mat"><div class="hole">
+    <img src="pictures/plate-1.webp" alt="A dark purple arum opening among leaves, storm behind it"><img src="pictures/plate-9.webp" alt="Blue passion-flowers on dark leaves"><img src="pictures/plate-14.webp" alt="Pink tufted flowers and two hummingbirds before pale mountains"><img src="pictures/plate-12.webp" alt="A head of lilac rhododendron flowers"><img src="pictures/plate-2.webp" alt="Orange lilies on cream paper"><img src="pictures/plate-7.webp" alt="Plums on dark branches"></div></div></div>
+  <div class="words"><div class="hour" aria-hidden="true"></div><h2 id="media-frame-h"></h2><p class="who"></p><p class="next" role="status"></p>
+    <div class="set"><input type="range" min="0" max="1439" step="1" aria-label="The hour on the wall"><button type="button">Now</button></div></div>
+</div></section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-media-frame')) {
+  // From midnight, four hours each
+  const PRINTS = [['The Dragon Arum', 'Robert John Thornton, 1799 to 1807'], ['The Blue Passion-flower', 'Robert John Thornton, 1799 to 1807'], ['Large Flowering Sensitive Plant', 'Joseph Constantine Stadler, 1799'], ['The Pontic Rhododendron', 'Robert John Thornton, 1799 to 1807'], ['Bulb-Bearing Orange-Lily', 'Thomas Curtis, 1807'], ['Plums, from Pomona Britannica', 'George Brookshaw, 1806']];
+  const $ = (q) => s.querySelector(q), r = $('input'), now = $('button'), pics = [...s.querySelectorAll('.hole img')], pad = (n) => String(n).padStart(2, '0'), clock = (m) => `${pad(m / 60 | 0)}:${pad(m % 60)}`, ease = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }; let own = true, was = -1;
+  const draw = (m) => { const h = m / 60, sun = ease((h - 5.5) / 2.5) * ease((20 - h) / 2.5), lamp = Math.max(ease((h - 17.6) / .8), 1 - ease((h - 6) / .8)), i = m / 240 | 0;
+    s.style.setProperty('--sun', sun.toFixed(3)); s.style.setProperty('--lamp', lamp.toFixed(3)); s.style.setProperty('--side', ((h - 13) / 7 * Math.min(1, sun * 2)).toFixed(3)); s.toggleAttribute('data-dark', sun < .45);
+    $('.hour').textContent = clock(m); r.value = m; r.setAttribute('aria-valuetext', `${clock(m)}, ${PRINTS[i][0]}, ${lamp > .5 ? 'by lamp light' : 'by daylight'}`); now.disabled = own;
+    if (i !== was) { was = i; pics.forEach((p, k) => p.classList.toggle('on', k === i)); $('h2').textContent = PRINTS[i][0]; $('.who').textContent = PRINTS[i][1]; $('.next').textContent = `On the wall until ${clock((i + 1) * 240 % 1440)}`; } };
+  const real = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }, tick = () => { if (own) draw(real()); };
+  r.oninput = () => { own = false; draw(+r.value); }; r.onkeydown = (e) => { const d = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10, PageUp: 120, PageDown: -120 }[e.key]; if (d) { e.preventDefault(); own = false; draw(Math.max(0, Math.min(1439, +r.value + d))); } };
+  now.onclick = () => { own = true; tick(); r.focus({ preventScroll: true }); }; tick(); setInterval(tick, 5000);
+}
+</script>

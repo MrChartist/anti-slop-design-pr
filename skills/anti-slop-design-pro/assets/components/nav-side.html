@@ -1,0 +1,146 @@
+<!--
+id: nav-side
+title: A side menu you can size to your work
+use: an app people have open all day, with six to twenty places
+not: a website, or an app with fewer than five places
+motion: the page slides over the menu by exactly the width that changed; dragging follows the hand with no motion added
+keys: Tab walks the places; on the edge, Left and Right resize, Home makes it icons, End makes it widest, Enter switches; Escape hides a name
+picture: any calm one behind the menu; it only gives the frost something to hold
+-->
+<style>
+.c-side{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge);overflow:hidden;display:flex;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));background:var(--ground)}
+.c-side>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.c-side nav{position:relative;flex:none;display:flex;flex-direction:column;width:var(--w,64px);min-width:0}
+/* The frost goes on behind the page, so its round corners have frost behind them too. */
+.c-side nav::before{content:"";position:absolute;inset:0 -22rem 0 0;z-index:-1;background:linear-gradient(color-mix(in oklab,var(--surface) 34%,transparent),color-mix(in oklab,var(--surface) 34%,transparent)),var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+.c-side .scroll{flex:1;min-height:0;overflow:hidden auto;scrollbar-width:none;padding:14px 8px}
+.c-side ul{list-style:none;margin:0;padding:0}
+.c-side h3{margin:0;padding:18px 14px 5px;font:600 .875rem/1.3 var(--font-body);color:color-mix(in oklab,var(--ink) 94%,transparent)}
+.c-side nav :is(a,button){position:relative;display:flex;align-items:center;gap:13px;width:100%;min-height:44px;padding:6px 14px;border:0;border-radius:min(var(--radius-control),22px);background:none;color:inherit;font:600 1rem/1.25 var(--font-body);letter-spacing:-.01em;text-align:left;text-decoration:none;cursor:pointer}
+.c-side svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.c-side .t{flex:1 1 3.5em;min-width:0;overflow-wrap:anywhere}
+.c-side .n{font-size:.9375rem;color:color-mix(in oklab,var(--ink) 94%,transparent);font-variant-numeric:tabular-nums;max-width:100%}.c-side:not(.icons) nav a{flex-wrap:wrap}
+.c-side .n.late{padding:2px 9px;border-radius:min(var(--radius-control),12px);background:var(--shine);color:var(--shine-ink);font-weight:600}
+.c-side nav [aria-current]{background:var(--soft);box-shadow:var(--soft-edge)}
+.c-side [aria-current] svg{fill:color-mix(in oklab,currentColor 16%,transparent)}
+.c-side .size{flex:none;margin:0 8px;padding:8px 0;border-top:1px solid color-mix(in oklab,var(--ink) 12%,transparent)}
+.c-side .size path:last-child{transition:rotate var(--t-small) var(--ease-out);transform-origin:12.25px 10px}
+.c-side nav :focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+@media (hover:hover){.c-side nav :is(a,button):not([aria-current]):hover{background:color-mix(in oklab,currentColor 8%,transparent)}}
+/* Icons only: the names stay for screen readers and come out beside the icon on hover and focus. */
+.c-side.icons :is(.t,.n span){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-side.icons h3{height:1px;margin:9px 14px;padding:0;overflow:hidden;background:color-mix(in oklab,var(--ink) 16%,transparent);color:transparent}
+.c-side.icons li:first-child h3{visibility:hidden}
+.c-side.icons nav :is(a,button){justify-content:center;padding-inline:0}
+.c-side.icons .n{position:absolute;top:1px;right:-3px;min-width:20px;padding:0 5px;border-radius:min(var(--radius-control),10px);background:var(--surface);color:var(--ink);font-size:12px;line-height:20px;font-weight:700;text-align:center}
+.c-side.icons .n.late{background:var(--shine);color:var(--shine-ink)}
+.c-side.icons .size path:last-child{rotate:180deg}
+.c-side .edge{position:relative;z-index:2;flex:none;width:12px;margin:0 -6px;cursor:col-resize;touch-action:none}
+.c-side .edge::after{content:"";position:absolute;inset:calc(50% - 22px) auto auto 3px;width:4px;height:44px;border-radius:4px;background:color-mix(in oklab,var(--ink) 30%,transparent);transition:height .3s var(--spring),background-color .15s}
+.c-side .edge:focus-visible{outline:none}
+.c-side .edge:is(:focus-visible,.held)::after{height:76px;inset-block-start:calc(50% - 38px);background:var(--ink)}
+@media (hover:hover){.c-side .edge:not(.held):hover::after{background:color-mix(in oklab,var(--ink) 60%,transparent)}}
+/* The shadow is more of the same page, off to the right: it is what shows while the page slides over. */
+.c-side .main{position:relative;z-index:1;flex:1;min-width:0;padding:clamp(24px,4cqi,44px) clamp(20px,4cqi,44px);overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l) 0 0 var(--r-l);corner-shape:var(--corner);background:var(--surface);box-shadow:19rem 0 0 var(--surface),var(--plate-edge);outline:none}
+.c-side .main h2{margin:0;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:clamp(2.1rem,6.4cqi,4.25rem);line-height:.98;overflow-wrap:anywhere;text-wrap:balance}
+.c-side .about{margin:14px 0 0;max-width:46ch;font-size:1.0625rem;color:var(--muted);font-weight:500;text-wrap:pretty}
+.c-side .who{margin-top:clamp(20px,3.4cqi,34px)}
+.c-side .who li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:13px 0}
+.c-side .who b{font-size:1.125rem;font-weight:600;letter-spacing:-.01em}.c-side .who small{grid-row:2;font-size:.9375rem;font-weight:500;color:var(--muted)}.c-side .who span{font-weight:600;font-variant-numeric:tabular-nums}
+/* How long each has waited, against the one who has waited longest. */
+.c-side .who i{grid-column:1/-1;position:relative;height:18px;margin-top:9px;border-radius:9px;background:var(--well);box-shadow:inset 0 1px 3px rgb(0 0 0/.14)}
+.c-side .who i::after{content:"";position:absolute;inset:0 auto 0 0;width:max(18px,calc(var(--m)*4%));border-radius:inherit;background:linear-gradient(rgb(255 255 255/.34),#0000 55%),linear-gradient(90deg,oklch(from var(--accent) calc(l + .2) c h),var(--accent));box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 3px 7px -2px oklch(from var(--accent) l c h/.5)}
+@media (forced-colors:active){.c-side .who i::after{background:Highlight;forced-color-adjust:none}}
+.c-side [hidden]{display:none}
+.c-side .tip{position:fixed;inset:auto;margin:0;max-width:16rem;padding:9px 15px;border:0;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);font-size:.9375rem;font-weight:600;letter-spacing:-.01em;opacity:0;translate:-4px 0;transition:opacity var(--t-press) var(--ease-out),translate var(--t-press) var(--ease-out)}
+.c-side .tip:popover-open{opacity:1;translate:0 0}
+@starting-style{.c-side .tip:popover-open{opacity:0;translate:-4px 0}}
+@container (max-width:40rem){
+.c-side nav{position:absolute;z-index:3;inset:0 auto 0 0;max-width:85cqi}.c-side nav::before{inset:0;border-radius:inherit}.c-side.icons nav{z-index:0}.c-side.icons nav::before{right:-4rem}
+.c-side:not(.icons) nav{border-radius:0 var(--r-l) var(--r-l) 0;box-shadow:var(--frost-edge)}
+.c-side .edge{display:none}
+.c-side .main{margin-left:64px}
+}
+@media (forced-colors:active){.c-side nav [aria-current]{outline:2px solid Highlight;outline-offset:-2px}}
+@media (prefers-reduced-motion:reduce){.c-side :is(.tip,.size path:last-child),.c-side .edge::after{transition:none}}
+</style>
+<div class="c-side icons">
+  <img src="pictures/place-4.webp" alt="">
+  <nav aria-label="Clinic">
+    <!-- A count is there only when somebody has to do something about it. Zero shows nothing. -->
+    <ul class="scroll">
+      <li><h3 id="c-side-1">Today</h3><ul aria-labelledby="c-side-1">
+        <li><a href="#/waiting" aria-current="page" data-about="Biscuit has been here longest. Mr Osei can see the next one at 10:50."><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/></svg><span class="t">Waiting room</span><span class="n">4<span> waiting</span></span></a></li>
+        <li><a href="#/bookings" data-about="Eleven bookings today. The next gap is at 2:20."><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="1.5"/><path d="M2.5 8.5h15M6.5 2v3.5M13.5 2v3.5"/></svg><span class="t">Bookings</span></a></li>
+        <li><a href="#/calls" data-about="Two owners were promised a call before ten."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.5 1.5C8.5 17.5 2.5 11.5 2.5 4A1.5 1.5 0 0 1 4 2.5z"/></svg><span class="t">People to ring</span><span class="n late">2<span> late</span></span></a></li>
+      </ul></li>
+      <li><h3 id="c-side-2">Animals</h3><ul aria-labelledby="c-side-2">
+        <li><a href="#/records" data-about="Find an animal by its name, its owner or its chip."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 9.5c-2.5 0-4.5 2.3-4.5 4.5 0 1.7 1.2 2.5 2.5 2.5.8 0 1.3-.4 2-.4s1.2.4 2 .4c1.3 0 2.5-.8 2.5-2.5 0-2.2-2-4.5-4.5-4.5z"/><ellipse cx="7.3" cy="5" rx="1.5" ry="2"/><ellipse cx="12.7" cy="5" rx="1.5" ry="2"/><ellipse cx="3.6" cy="9" rx="1.3" ry="1.8"/><ellipse cx="16.4" cy="9" rx="1.3" ry="1.8"/></svg><span class="t">Records</span></a></li>
+        <li><a href="#/overnight" data-about="Three are staying tonight. All were checked at nine."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.5A7.2 7.2 0 0 1 7.5 3.5a7.2 7.2 0 1 0 9 9z"/></svg><span class="t">Staying overnight</span></a></li>
+        <li><a href="#/results" data-about="Three results came back since yesterday. Nobody has read them yet."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 2.5h5M8.5 2.5v5L3.5 15.5a1.3 1.3 0 0 0 1.1 2h10.8a1.3 1.3 0 0 0 1.1-2l-5-8v-5M6 12.5h8"/></svg><span class="t">Test results</span><span class="n">3<span> to read</span></span></a></li>
+      </ul></li>
+      <li><h3 id="c-side-3">Cupboard</h3><ul aria-labelledby="c-side-3">
+        <li><a href="#/medicines" data-about="Everything on the shelf is in date until March."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 2.5h9v3h-9zM6.5 5.5 5 8v8a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 15 16V8l-1.5-2.5M10 9.5v4M8 11.5h4"/></svg><span class="t">Medicines</span></a></li>
+        <li><a href="#/orders" data-about="The next delivery is on Friday morning."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 6 10 2.5 17.5 6v8L10 17.5 2.5 14zM2.5 6 10 9.5 17.5 6M10 9.5v8"/></svg><span class="t">Orders</span></a></li>
+      </ul></li>
+    </ul>
+    <div class="size"><button type="button" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 3.5h15v13h-15zM7.5 3.5v13"/><path d="m13.5 7.5-2.5 2.5 2.5 2.5"/></svg><span class="t">Show icons only</span></button></div>
+  </nav>
+  <div class="edge" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Width of the menu" aria-valuemin="64" aria-valuemax="360" aria-valuenow="64"></div>
+  <div class="main" tabindex="-1">
+    <h2>Waiting room</h2>
+    <p class="about">Biscuit has been here longest. Mr Osei can see the next one at 10:50.</p>
+    <ul class="who"><li><b>Biscuit</b><small>beagle, sore paw</small><span>25 min</span><i style="--m:25"></i></li><li><b>Tilly</b><small>tabby, second injection</small><span>18 min</span><i style="--m:18"></i></li><li><b>Mungo</b><small>lop rabbit, not eating</small><span>10 min</span><i style="--m:10"></i></li><li><b>Captain</b><small>grey parrot, claws</small><span>1 min</span><i style="--m:1"></i></li></ul>
+  </div>
+  <div class="tip" popover="manual" aria-hidden="true"></div>
+</div>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-side')) {
+  const nav = s.querySelector('nav'), edge = s.querySelector('.edge'), main = s.querySelector('.main'), tip = s.querySelector('.tip'), size = s.querySelector('.size button'), MIN = 200, MAX = 360, ICONS = 64;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), css = getComputedStyle(s), small = () => s.clientWidth <= 40 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+  let w = ICONS, wide = 272;
+  const set = (to) => {
+    w = to < MIN - 50 ? ICONS : Math.max(MIN, Math.min(MAX, Math.round(to))); if (w > ICONS) wide = w;
+    const icons = w === ICONS; s.style.setProperty('--w', `${w}px`); s.classList.toggle('icons', icons); hide();
+    size.setAttribute('aria-expanded', !icons); size.querySelector('.t').textContent = icons ? 'Show names' : 'Show icons only';
+    edge.setAttribute('aria-valuenow', w); edge.setAttribute('aria-valuetext', icons ? 'Icons only' : `${w} pixels`);
+  };
+  // Lay out once, then play the difference, so turning back half way starts from where things are.
+  const glide = (to) => {
+    const box = small() ? nav : main, side = small() ? 'right' : 'left', from = box.getBoundingClientRect()[side]; for (const a of box.getAnimations()) a.cancel(); set(to);
+    const d = from - box.getBoundingClientRect()[side], o = { duration: parseFloat(css.getPropertyValue('--t-panel')) * (d > 0 ? .7 : 1), easing: css.getPropertyValue('--ease-out').trim() }; if (!d || calm.matches) return;
+    if (!small()) main.animate([{ translate: `${d}px 0` }, { translate: '0 0' }], o); else if (d < 0) nav.animate([{ clipPath: `inset(0 ${-d}px 0 0)` }, { clipPath: 'inset(0)' }], o);
+  };
+  const turn = () => glide(w === ICONS ? wide : ICONS);
+  size.addEventListener('click', turn); edge.addEventListener('dblclick', turn);
+  edge.addEventListener('keydown', (e) => {
+    const to = { ArrowRight: w === ICONS ? MIN : w + 16, ArrowLeft: w === MIN ? ICONS : Math.max(w - 16, w === ICONS ? ICONS : MIN), Home: ICONS, End: MAX }[e.key];
+    if (to !== undefined) { e.preventDefault(); set(to); } else if (e.key === 'Enter') turn();
+  });
+  edge.addEventListener('pointerdown', (e) => {
+    if (e.button) return; const x = e.clientX, was = w; edge.setPointerCapture(e.pointerId); edge.classList.add('held');
+    const move = (m) => { if (Math.abs(m.clientX - x) > 2) set(was + m.clientX - x); }, end = () => { edge.classList.remove('held'); edge.removeEventListener('pointermove', move); };
+    edge.addEventListener('pointermove', move); edge.addEventListener('lostpointercapture', end, { once: true });
+  });
+  // Start with names when there is room for them, and let go of them when the room goes.
+  let had; new ResizeObserver(() => { const r = !small(); if (r !== had) { had = r; set(r ? wide : ICONS); } }).observe(s);
+
+  // Names beside the icons: a short wait for the first, none for the next ones.
+  let t, seen = -1e9;
+  const show = (el) => { const n = el.querySelector('.n'), r = el.getBoundingClientRect(); tip.textContent = el.querySelector('.t').textContent + (n ? `, ${n.textContent}` : ''); if (!tip.matches(':popover-open')) tip.showPopover(); tip.style.left = `${r.right + 10}px`; tip.style.top = `${r.top + (r.height - tip.offsetHeight) / 2}px`; };
+  function hide() { clearTimeout(t); if (tip.matches(':popover-open')) { tip.hidePopover(); seen = performance.now(); } }
+  const over = (el) => { clearTimeout(t); if (w === ICONS && el) t = setTimeout(show, performance.now() - seen < 300 || tip.matches(':popover-open') ? 0 : 250, el); };
+  nav.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') over(e.target.closest('a,button')); });
+  for (const x of [nav, tip]) x.addEventListener('pointerleave', () => { clearTimeout(t); t = setTimeout(hide, 120); }); tip.addEventListener('pointerenter', () => clearTimeout(t));
+  nav.addEventListener('focusin', (e) => { if (w === ICONS && e.target.matches(':focus-visible')) show(e.target); }); nav.addEventListener('focusout', hide);
+  addEventListener('scroll', hide, { passive: true, capture: true });
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (small() && w > ICONS) { glide(ICONS); size.focus(); } hide(); } });
+  main.addEventListener('pointerdown', () => { if (small() && w > ICONS) glide(ICONS); });
+
+  // Demo only: real links load real pages.
+  nav.addEventListener('click', (e) => {
+    const a = e.target.closest('a'); if (!a) return; e.preventDefault(); nav.querySelector('[aria-current]').removeAttribute('aria-current'); a.setAttribute('aria-current', 'page');
+    main.querySelector('h2').textContent = a.querySelector('.t').textContent; main.querySelector('.about').textContent = a.dataset.about; main.querySelector('.who').hidden = !a.hash.endsWith('waiting'); if (small() && w > ICONS) glide(ICONS);
+  });
+}
+</script>

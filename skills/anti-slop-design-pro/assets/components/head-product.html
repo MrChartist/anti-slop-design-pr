@@ -1,0 +1,70 @@
+<!--
+id: head-product
+title: Product on its own colour
+use: one thing that comes in a few colours, cut out of its background
+not: things that differ in shape, or a photograph you cannot cut out
+motion: the new colour spreads from the dot you pressed over the whole header, 520ms, and the glass changes with it
+keys: Tab to the colours, arrows change them, Tab to the button
+picture: your own, cut out, see-through round the thing
+-->
+<style>
+/* Every colour here is one hue at a few depths: --h is the glass that is chosen. */
+.c-head-product{--h:2;--c:1;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);--in:oklch(from var(--accent) .25 calc(.1*var(--c)) var(--h));color:var(--in);background:var(--surface);font-family:var(--font-body)}
+.c-head-product .top{--pad:clamp(18px,4.6cqi,52px);position:relative;height:36.5rem;overflow:hidden}
+.c-head-product .wash{position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 80% at 68% 14%,oklch(from var(--accent) .93 calc(.06*var(--c)) var(--h)),#0000),linear-gradient(oklch(from var(--accent) .81 calc(.115*var(--c)) var(--h)),oklch(from var(--accent) .72 calc(.14*var(--c)) var(--h)))}
+.c-head-product .bar{display:flex;justify-content:space-between;padding:12px calc(var(--pad) - 14px);font-weight:600}
+.c-head-product :is(a,.main){all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 8px;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-head-product .bag{padding:0 14px;display:flex;align-items:center}
+.c-head-product svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-head-product h2{position:absolute;left:var(--pad);top:4.6rem;margin:0;font:var(--display-weight) clamp(3.4rem,14cqi,9.4rem)/.86 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-head-product .thing{position:absolute;left:68%;bottom:3.2rem;height:27.6rem;translate:-50% 0}
+.c-head-product .thing::before{content:"";position:absolute;left:-14%;right:-34%;bottom:-3%;height:15%;background:radial-gradient(closest-side,oklch(from var(--accent) .32 calc(.13*var(--c)) var(--h)/.72),#0000);translate:7% 0}
+.c-head-product .thing img{position:relative;display:block;height:100%;width:auto;filter:var(--f,none)}
+.c-head-product .buy{position:absolute;left:var(--pad);bottom:var(--pad);display:grid;gap:16px;justify-items:start}
+.c-head-product .price{margin:0;font:var(--display-weight) 2.25rem/1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-head-product .price small{display:block;margin-top:8px;font:500 1.125rem/1.4 var(--font-body);letter-spacing:0}
+.c-head-product .main{justify-content:center;height:56px;min-width:13.5rem;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;color:#fff;background:linear-gradient(rgb(255 255 255/.2),#0000 50%),var(--in);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),inset 0 -2px 4px rgb(0 0 0/.3),0 16px 26px -14px var(--in);transition:scale .38s var(--spring)}
+.c-head-product .main:active{scale:.965}
+.c-head-product :is(a,.main):focus-visible,.c-head-product label:has(:focus-visible){outline:3px solid var(--in);outline-offset:3px}
+.c-head-product fieldset{position:absolute;right:calc(var(--pad) - 6px);bottom:var(--pad);display:grid;margin:0;padding:6px;border:0;min-width:0;border-radius:99px;background:rgb(255 255 255/.26);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.5),inset 0 1.5px 1px -.5px rgb(255 255 255/.9),0 14px 30px -14px var(--in)}
+.c-head-product fieldset label{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-head-product fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.c-head-product fieldset i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 36% 26%,rgb(255 255 255/.85),#0000 46%),oklch(from var(--accent) .6 calc(.2*var(--k)) var(--g));box-shadow:0 1px 3px rgb(0 0 0/.3);transition:scale .4s var(--spring)}
+.c-head-product :checked+i{scale:1.36}
+.c-head-product .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-head-product .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:8px clamp(20px,5cqi,56px);padding:30px clamp(18px,4.6cqi,52px) 34px;color:var(--ink);font-size:1.0625rem;line-height:1.45}
+.c-head-product .more p{margin:0;font-weight:500;color:var(--muted);text-wrap:balance}.c-head-product .more b{color:var(--ink);font-weight:600}
+@container (max-width:44rem){.c-head-product h2{font-size:clamp(3.4rem,17cqi,6rem)}.c-head-product .top{height:41rem}.c-head-product .thing{left:64%;height:21.5rem;bottom:11.2rem}.c-head-product fieldset{bottom:11.6rem;right:auto;left:calc(var(--pad) - 6px)}.c-head-product .buy{right:var(--pad);justify-items:stretch}.c-head-product .price{display:flex;justify-content:space-between;align-items:end}.c-head-product .price small{margin:0;text-align:right}}
+@media (prefers-reduced-motion:reduce){.c-head-product :is(.main,fieldset i){transition:none}}
+@media (forced-colors:active){.c-head-product fieldset i{forced-color-adjust:none}}
+</style>
+<section class="c-head-product" aria-label="Quilted vase">
+  <header class="top">
+    <div class="wash"></div>
+    <div class="bar"><a href="#head-product-all" id="head-product-all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>Glass</a><span class="bag" role="status">Bag, empty</span></div>
+    <h2>Quilted<br>vase</h2>
+    <div class="thing"><img src="pictures/vase.webp" alt="A tall vase of cased glass, deep at the neck and pale at the belly, with a pattern of quilted diamonds"></div>
+    <div class="buy"><p class="price" aria-live="polite"></p><button class="main" type="button">Put it in the bag</button></div>
+    <fieldset><legend class="sr">Colour of the glass</legend></fieldset>
+  </header>
+  <div class="more"><p><b>31 cm tall, 17 cm across.</b> Holds six tulips, or one branch of something.</p><p><b>Two layers of glass,</b> blown into a mould and dipped in acid, which is why it does not shine.</p></div>
+</section>
+<script type="module" async>
+// name, hue of the page, how strong, what turns the glass that way, price, a word about it
+const KINDS = [['Rose', 2, 1, 'none', 84, 'In the cupboard'], ['Lagoon', 222, .86, 'hue-rotate(218deg) saturate(.95)', 84, 'In the cupboard'], ['Fern', 152, .84, 'hue-rotate(142deg) saturate(.8)', 84, 'Three left'], ['Honey', 72, .96, 'hue-rotate(58deg) saturate(1.5) brightness(1.16)', 96, 'Blown to order, two weeks']];
+let set = 0;
+for (const s of document.querySelectorAll('.c-head-product')) {
+  const $ = (q) => s.querySelector(q), name = `head-product-${set++}`, field = $('fieldset'), price = $('.price'), img = $('.thing img'), main = $('.main'), top = $('.top'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 0, bag = 0, look = 'none';
+  field.insertAdjacentHTML('beforeend', KINDS.map(([n, h, c], i) => `<label title="${n}"><input type="radio" name="${name}" ${i ? '' : 'checked'}><i style="--g:${h};--k:${c}"></i><span class="sr">${n}</span></label>`).join(''));
+  const words = () => { const k = KINDS[at]; price.innerHTML = `<span>€${k[4]}</span><small>${k[0]}. ${k[5]}</small>`; };
+  const go = (i, dot) => {
+    if (i === at) return; at = i; const [, h, c, f] = KINDS[i], old = $('.wash'), next = old.cloneNode(), a = dot.getBoundingClientRect(), b = top.getBoundingClientRect(), from = `${a.left + a.width / 2 - b.left}px ${a.top + a.height / 2 - b.top}px`;
+    old.style.cssText = `--h:${getComputedStyle(s).getPropertyValue('--h')};--c:${getComputedStyle(s).getPropertyValue('--c')}`; next.style.cssText = ''; s.style.setProperty('--h', h); s.style.setProperty('--c', c); s.style.setProperty('--f', f); old.after(next); words();
+    const was = img.cloneNode(); const end = () => { old.remove(); was.remove(); }; if (calm.matches) return end();
+    was.alt = ''; was.style.cssText = `position:absolute;inset:0;filter:${look}`; img.after(was); look = f;
+    was.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease' }); next.animate([{ clipPath: `circle(0 at ${from})` }, { clipPath: `circle(${Math.hypot(b.width, b.height)}px at ${from})` }], { duration: 520, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.then(end, end);
+  };
+  field.querySelectorAll('input').forEach((r, i) => { r.onchange = () => go(i, r.parentNode); });
+  main.onclick = () => { bag++; $('.bag').textContent = `Bag, ${bag}`; main.textContent = bag > 1 ? `${bag} in the bag` : 'One more'; };
+  $('a').onclick = (e) => e.preventDefault(); words();
+}
+</script>

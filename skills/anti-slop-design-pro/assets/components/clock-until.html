@@ -1,0 +1,45 @@
+<!--
+id: clock-until
+title: Days until it opens
+use: a real date people look forward to or must meet: doors, a deadline, a due day
+not: an offer that “ends tonight” every night; four boxes of days, hours, minutes, seconds for something in March
+motion: one square is crossed out a day; on the last day the squares are hours, in the last hour minutes. Nothing ticks
+keys: nothing to press; the sentence carries it, the squares are hidden from a screen reader
+picture: food-5.webp
+-->
+<style>
+.c-until{container-type:inline-size;font-family:var(--font-body)}
+.c-until .wall{--mark:oklch(from var(--accent) .84 .14 75);position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(20px,4cqi,48px);align-content:space-between;min-height:36rem;padding:clamp(20px,4.4cqi,52px) clamp(12px,3.6cqi,44px) clamp(12px,3.6cqi,44px);color:#fff;background:#1a0f0a;border-radius:var(--r-l);corner-shape:var(--corner)}
+@container (min-width:48rem){.c-until .wall{grid-template-columns:minmax(0,.86fr) minmax(0,1fr);align-items:end}}
+.c-until img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.c-until .wall::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(0 0 0/.45),#0000 62%),linear-gradient(rgb(0 0 0/.66),rgb(0 0 0/.18) 46%,rgb(0 0 0/.55))}
+.c-until .head{align-self:start;padding:0 8px}
+.c-until h3{margin:0;font:var(--display-weight) clamp(1.7rem,4.4cqi,2.7rem)/1.06 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-until h3 b{display:block;margin-bottom:.06em;font-weight:inherit;font-size:min(22rem,42cqi,max(13rem,24cqi));line-height:.86;letter-spacing:-.04em;font-variant-numeric:tabular-nums lining-nums}
+.c-until p{margin:14px 0 0;font-weight:550;font-size:max(1.0625rem,1.7cqi)}
+.c-until ol{list-style:none;margin:0;padding:clamp(8px,1.8cqi,18px);display:grid;grid-template-columns:repeat(var(--c,7),minmax(0,1fr));gap:clamp(2px,.6cqi,6px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-until ol:empty{display:none}
+.c-until li{display:grid;place-items:center;aspect-ratio:1;font-size:clamp(.9375rem,1.75cqi,1.75rem);font-weight:600;font-variant-numeric:tabular-nums;border-radius:99px;background:rgb(255 255 255/.12);box-shadow:inset 0 1px 0 rgb(255 255 255/.14)}
+/* A day gone is struck through and sinks back into the glass. */
+.c-until .gone{background:linear-gradient(to top right,#0000 calc(50% - .8px),rgb(255 255 255/.5) 50%,#0000 calc(50% + .8px)) center/62% 62% no-repeat;box-shadow:none;color:rgb(255 255 255/.55)}
+.c-until .now{background:#fff;color:#141414;box-shadow:0 8px 16px -6px rgb(0 0 0/.7)}
+.c-until .aim{background:linear-gradient(oklch(from var(--mark) .9 .1 h),var(--mark));color:oklch(from var(--mark) .2 .03 h);box-shadow:inset 0 1px 0 rgb(255 255 255/.7),0 0 0 2px rgb(0 0 0/.2),0 10px 22px -6px var(--mark)}
+@media (prefers-reduced-transparency:reduce){.c-until ol{background:rgb(0 0 0/.85)}}
+@media (forced-colors:active){.c-until .now,.c-until .aim{forced-color-adjust:none;border:2px solid}}
+</style>
+<div class="c-until" data-what="the doors open" data-after="The doors are open." data-on="Doors at"><div class="wall"><img src="pictures/food-5.webp" alt="A café counter with pastries under glass"><div class="head"><h3></h3><p></p></div><ol aria-hidden="true"></ol></div></div>
+<script type="module" async>
+for (const r of document.querySelectorAll('.c-until')) {
+  // Give data-to a real moment, 2027-03-14T19:00. Without one this sample looks seventeen days ahead.
+  const sample = new Date(); sample.setDate(sample.getDate() + 17); sample.setHours(19, 0, 0, 0); const to = r.dataset.to ? new Date(r.dataset.to) : sample, h3 = r.querySelector('h3'), p = r.querySelector('p'), ol = r.querySelector('ol'), lang = document.documentElement.lang || undefined, midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const cells = (list, c) => { ol.style.setProperty('--c', c); ol.innerHTML = list.map(([t, k]) => `<li class="${k}">${t}</li>`).join(''); };
+  const draw = () => {
+    const now = new Date(), days = Math.round((midnight(to) - midnight(now)) / 86400000), left = to - now, says = (n, unit) => { h3.innerHTML = `<b>${n}</b>${unit}${n === 1 ? '' : 's'} until ${r.dataset.what}`; };
+    p.textContent = `${r.dataset.on} ${to.toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' })}, ${to.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' })}`;
+    if (left <= 0) { h3.textContent = r.dataset.after; ol.innerHTML = ''; return; }
+    if (days > 0) { says(days, 'day'); const first = midnight(now); first.setDate(first.getDate() - (first.getDay() + 6) % 7); const n = Math.min(42, Math.round((midnight(to) - first) / 86400000) + 1); cells(Array.from({ length: n }, (_, i) => { const d = new Date(first); d.setDate(d.getDate() + i); const x = Math.round((d - midnight(now)) / 86400000); return [d.getDate(), x < 0 ? 'gone' : x === 0 ? 'now' : x === days ? 'aim' : '']; }), 7); }
+    else if (left > 3600000) { const h = Math.ceil(left / 3600000); says(h, 'hour'); cells(Array.from({ length: to.getHours() + 1 }, (_, i) => [i, i < now.getHours() ? 'gone' : i === now.getHours() ? 'now' : i === to.getHours() ? 'aim' : '']), 6); }
+    else { const m = Math.ceil(left / 60000); says(m, 'minute'); cells(Array.from({ length: 60 }, (_, i) => [60 - i, 60 - i > m ? 'gone' : 60 - i === m ? 'now' : '']), 10); }
+    setTimeout(draw, Math.min(60000 - Date.now() % 60000, left));
+  };
+  draw();
+}
+</script>

@@ -1,0 +1,60 @@
+<!--
+id: nav-side-rail-soft
+title: A soft rail at the side that swells towards your hand to give you the name, with a light in it where you are
+use: an app or a members’ site used every day, where people know the signs but not always
+not: a first visit; there the names should stand there from the start
+motion: the edge of the rail follows the pointer or the thumb as one soft swelling, one to one; the light travels to the chosen place in 500ms
+keys: Tab enters at the place you are, arrows go up and down and the rail swells there, Enter goes
+picture: one a place, laid in the page
+-->
+<style>
+.c-nav-side-rail-soft{container-type:inline-size;font-family:var(--font-body)}
+.c-nav-side-rail-soft .k{--f:oklch(from var(--accent) .87 .045 300);--e:oklch(from var(--accent) .27 .07 295);--lamp:oklch(from var(--accent) .86 .15 78);position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:40rem;aspect-ratio:3/2;max-height:max(40rem,min(100svh,64rem));border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(oklch(from var(--f) calc(l + .05) c h),var(--f));color:var(--e)}
+.c-nav-side-rail-soft .wash{position:absolute;z-index:0;left:40px;top:0;width:520px;height:520px;margin:-260px 0 0 -120px;border-radius:50%;translate:0 calc(var(--at,0)*1px);background:radial-gradient(closest-side,oklch(from var(--lamp) l c h/.62),oklch(from var(--lamp) l c h/.2) 46%,#0000);transition:translate .5s var(--ease-move);pointer-events:none}
+.c-nav-side-rail-soft nav{position:absolute;z-index:3;inset:0 auto 0 0;width:92px;touch-action:none}
+.c-nav-side-rail-soft nav>svg{position:absolute;inset:0;width:340px;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(1px 0 1px oklch(from var(--e) l c h/.12)) drop-shadow(12px 6px 18px oklch(from var(--e) l c h/.3))}
+.c-nav-side-rail-soft .body{fill:url(#nav-side-rail-soft-b)}.c-nav-side-rail-soft .edge{fill:none;stroke:#fff;stroke-width:2}
+.c-nav-side-rail-soft .spot{position:absolute;left:46px;top:0;width:76px;height:76px;margin:-38px;border-radius:50%;translate:0 calc(var(--at,0)*1px);background:radial-gradient(closest-side,oklch(from var(--lamp) calc(l + .06) c h),oklch(from var(--lamp) l c h/.72) 52%,#0000);transition:translate .5s var(--ease-move);pointer-events:none}
+.c-nav-side-rail-soft ul{position:absolute;inset:0;list-style:none;margin:0;padding:26px 0;display:grid;grid-template-rows:repeat(5,1fr);box-sizing:border-box}
+.c-nav-side-rail-soft a{position:relative;display:flex;align-items:center;height:100%;padding-left:32px;color:inherit;text-decoration:none;outline:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+.c-nav-side-rail-soft a svg{flex:none;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 50%;scale:calc(1 + var(--n,0)*.14)}
+.c-nav-side-rail-soft a span{position:absolute;left:78px;white-space:nowrap;font-weight:600;font-size:1.1875rem;letter-spacing:-.015em;opacity:clamp(0,calc(var(--n,0)*2.4 - 1.3),1);translate:calc((var(--n,0) - 1)*34px) 0;pointer-events:none}
+.c-nav-side-rail-soft a:focus-visible svg{outline:3px solid var(--e);outline-offset:9px;border-radius:12px}
+.c-nav-side-rail-soft .pg{position:absolute;z-index:1;inset:clamp(18px,2.4cqi,28px) clamp(18px,2.4cqi,28px) clamp(18px,2.4cqi,28px) clamp(118px,calc(118px + (100cqi - 760px)*.2),190px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,3cqi,36px)}
+.c-nav-side-rail-soft .tx{align-self:end;padding:0 0 clamp(8px,2cqi,22px) clamp(6px,2cqi,22px)}
+.c-nav-side-rail-soft h2{margin:0;font:var(--display-weight) clamp(3rem,6.6cqi,5.2rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-nav-side-rail-soft .tx p{margin:18px 0 0;max-width:28ch;font-weight:500;font-size:1.0625rem;line-height:1.45;text-wrap:pretty}
+.c-nav-side-rail-soft .pic{position:relative;overflow:hidden;border-radius:calc(var(--r-l)*.72);corner-shape:var(--corner);box-shadow:0 30px 50px -30px oklch(from var(--e) l c h/.8)}.c-nav-side-rail-soft .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.05;transition:opacity .35s,scale .8s var(--ease-out)}.c-nav-side-rail-soft .pic .on{opacity:1;scale:1}
+.c-nav-side-rail-soft .in{animation:c-nav-side-rail-soft-in .45s var(--ease-out)}@keyframes c-nav-side-rail-soft-in{from{opacity:0;translate:0 16px}}
+@container (max-width:39.99rem){.c-nav-side-rail-soft nav{width:72px}.c-nav-side-rail-soft a{padding-left:22px}.c-nav-side-rail-soft .spot{left:36px}.c-nav-side-rail-soft a span{left:66px}.c-nav-side-rail-soft .pg{inset:12px 12px 24px 88px;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:22px}.c-nav-side-rail-soft .pic{order:-1}.c-nav-side-rail-soft .tx{padding:0;min-height:15.5rem;align-self:start}.c-nav-side-rail-soft h2{font-size:clamp(2.6rem,12.6cqi,3.3rem)}.c-nav-side-rail-soft .tx p{margin-top:12px}}
+@media (forced-colors:active){.c-nav-side-rail-soft [aria-current] svg{outline:3px solid Highlight;outline-offset:8px}.c-nav-side-rail-soft .edge{stroke:CanvasText}}
+@media (prefers-reduced-motion:reduce){.c-nav-side-rail-soft *{transition:none!important;animation:none!important}}
+</style>
+<div class="c-nav-side-rail-soft"><div class="k"><div class="wash"></div>
+  <nav aria-label="Ninth Floor"><svg aria-hidden="true"><defs><linearGradient id="nav-side-rail-soft-b"><stop stop-color="#fff" stop-opacity=".62"/><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><path class="body"/><path class="edge"/></svg><i class="spot"></i><ul>
+    <li><a href="#/today" aria-label="Today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500 12 5l8 6.500V20h-5.500v-5h-5v5H4z"/></svg><span>Today</span></a></li>
+    <li><a href="#/desks" aria-label="Desks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10v9m14-9v9M13 10v4h6M8 10V6h5"/></svg><span>Desks</span></a></li>
+    <li><a href="#/quiet" aria-label="Quiet corner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M4 12a2 2 0 0 1 4 0v2h8v-2a2 2 0 0 1 4 0v5H4zM6 17v2m12-2v2"/></svg><span>Quiet corner</span></a></li>
+    <li><a href="#/bar" aria-label="Bread and coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.500a2.500 2.500 0 0 1 0 5H17M9 3v2.500M13 3v2.500"/></svg><span>Bread, coffee</span></a></li>
+    <li><a href="#/way" aria-label="The way here"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4-4.500 6-7.500 6-10.500a6 6 0 0 0-12 0C6 13.500 8 16.500 12 21Z"/><circle cx="12" cy="10.500" r="2"/></svg><span>The way here</span></a></li></ul></nav>
+  <div class="pg"><div class="tx" role="status"><h2></h2><p></p></div><div class="pic"><img src="pictures/room-6.webp" alt="A desk at corner windows, the city in evening sun"><img src="pictures/work-3.webp" alt="A pale wooden desk from above with a laptop, a tablet and a lens"><img src="pictures/room-2.webp" alt="A low chair with a cushion by a white curtain"><img src="pictures/food-5.webp" alt="Pastries under a glass cover on a dark counter"><img src="pictures/city-3.webp" alt="An elevated station platform between tall buildings"></div></div>
+</div></div>
+<script type="module" async>
+const PG = [['Two desks by the window', 'The sun is off the screens after four. Somebody left a charger on number six.'], ['Take any clear one', 'Leave it as clear as you found it. The lockers by the door take your own padlock.'], ['No calls in here', 'Three low chairs, a curtain and a rule. The door shuts by itself.'], ['Rolls until eleven', 'Take one, put the coin in the tin. Coffee is free and usually fresh.'], ['Off at Mill Street', 'Up the stairs, over the road, then the lift to nine. The bell is the brass one.']];
+for (const s of document.querySelectorAll('.c-nav-side-rail-soft')) {
+  const $ = (q) => s.querySelector(q), k = $('.k'), nav = $('nav'), A = [...nav.querySelectorAll('a')], I = [...s.querySelectorAll('.pic img')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let H = 640, w = 92, here = 0, y = 320, a = 0, ty = 320, ta = 0, vy = 0, va = 0, id = 0, last = 0, thumb = false, went = false;
+  const mid = (i) => A[i].parentElement.offsetTop + A[i].offsetHeight / 2;
+  const draw = () => { const S = Math.min(70, H / 9), B = s.offsetWidth < 640 ? 132 : 146; let d = `M0 0H${w}`; for (let t = 0; t <= H; t += 8) d += `L${(w + B * a * Math.exp(-((t - y) ** 2) / (2 * S * S))).toFixed(1)} ${t}`; nav.querySelector('.body').setAttribute('d', `${d}V${H}H0Z`); nav.querySelector('.edge').setAttribute('d', d.replace('H' + w, `M${w} 0`)); A.forEach((e, i) => e.style.setProperty('--n', (Math.max(0, a) * Math.exp(-((mid(i) - y) ** 2) / (2 * (S * .72) ** 2))).toFixed(3))); };
+  const step = (n) => { let d = Math.min(.2, (n - last) / 1000); last = n; for (; d > 0; d -= .004) { vy += ((ty - y) * 420 - vy * 38) * .004; y += vy * .004; va += ((ta - a) * 230 - va * 23) * .004; a += va * .004; } if (Math.abs(ty - y) < .2 && Math.abs(ta - a) < .002 && Math.abs(va) < .02 && Math.abs(vy) < 2) { y = ty; a = ta; vy = va = 0; id = 0; } else id = requestAnimationFrame(step); draw(); };
+  const swell = (Y, on = 1) => { if (Y !== null) { ty = Y; if (a < .05) { y = Y; vy = 0; } } ta = on; if (calm.matches) { y = ty; a = ta; draw(); } else if (!id) { last = performance.now(); id = requestAnimationFrame(step); } };
+  // The swelling is drawn to the names: near one it leans to its middle.
+  const near = (Y) => A.reduce((b, _, i) => Math.abs(mid(i) - Y) < Math.abs(mid(b) - Y) ? i : b, 0), lean = (Y) => Y + (mid(near(Y)) - Y) * .6;
+  const go = (i, first) => { here = i; k.style.setProperty('--at', mid(i)); A.forEach((e, j) => { j === i ? e.setAttribute('aria-current', 'page') : e.removeAttribute('aria-current'); e.tabIndex = j === i ? 0 : -1; }); I.forEach((e, j) => { e.classList.toggle('on', j === i); e.ariaHidden = String(j !== i); }); $('h2').textContent = PG[i][0]; $('.tx p').textContent = PG[i][1]; if (!first) { const t = $('.tx'); t.classList.remove('in'); void t.offsetWidth; t.classList.add('in'); } };
+  const loc = (e) => e.clientY - nav.getBoundingClientRect().top;
+  nav.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !e.buttons || thumb) swell(lean(loc(e))); }); nav.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') swell(null, 0); });
+  nav.addEventListener('pointerdown', (e) => { went = false; if (e.pointerType === 'mouse') return; thumb = true; nav.setPointerCapture(e.pointerId); swell(lean(loc(e))); });
+  nav.addEventListener('pointerup', (e) => { if (!thumb) return; thumb = false; went = true; go(near(loc(e))); setTimeout(() => { if (!thumb) swell(null, 0); }, 420); }); nav.addEventListener('pointercancel', () => { thumb = false; swell(null, 0); });
+  A.forEach((e, i) => { e.draggable = false; e.onclick = (ev) => { ev.preventDefault(); if (went) { went = false; return; } go(i); }; e.onfocus = () => { if (e.matches(':focus-visible')) swell(mid(i)); }; e.onblur = () => swell(null, 0); e.oncontextmenu = (ev) => { if (thumb) ev.preventDefault(); }; });
+  nav.addEventListener('keydown', (e) => { const i = A.indexOf(document.activeElement), j = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: 4 }[e.key]; if (j === undefined) return; e.preventDefault(); A[(j + 5) % 5].focus(); });
+  new ResizeObserver(() => { H = nav.offsetHeight; w = nav.offsetWidth; k.style.setProperty('--at', mid(here)); draw(); }).observe(nav); go(0, true);
+}
+</script>

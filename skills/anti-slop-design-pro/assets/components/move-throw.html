@@ -1,0 +1,41 @@
+<!--
+id: move-throw
+title: Throw it into a corner
+use: a small window that must stay in sight and must not be in the way: a call, a film, the camera at the door
+not: a list or a card people have to read on; those stay where they are
+motion: it keeps the speed of the hand, measured over the last 80ms, and flies to the corner it would have reached; past the edge it pulls back like rubber. Catch it on its way and it is yours again
+keys: arrows send it to the next corner; the little mark puts it away at the side and brings it back
+picture: green-3.webp in the window, food-6.webp behind
+-->
+<style>
+.c-mthrow{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);height:clamp(37rem,66.6cqi,56rem);background:#17100b;color:#fff}
+.c-mthrow>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:100% 40%}.c-mthrow::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(18 11 6/.84),rgb(18 11 6/.66) 32%,rgb(18 11 6/0) 62%)}
+.c-mthrow .page{position:absolute;inset:0;display:grid;align-content:center;padding:clamp(20px,4.4cqi,52px)}.c-mthrow h2{margin:0;font:var(--display-weight) clamp(3rem,9.4cqi,7rem)/.93 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:7ch}.c-mthrow .page p{margin:20px 0 0;max-width:27ch;font-size:var(--text-3);font-weight:500;line-height:1.42}
+.c-mthrow .win{all:unset;position:absolute;left:0;top:0;width:clamp(9.6rem,27cqi,24rem);aspect-ratio:4/3;border-radius:var(--r-m);corner-shape:var(--corner);overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;will-change:transform;background:#5b3a30;box-shadow:0 0 0 1px rgb(255 255 255/.34),0 26px 44px -12px rgb(0 0 0/.85)}.c-mthrow .win:active{cursor:grabbing}.c-mthrow .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:20% 60%;pointer-events:none}
+.c-mthrow .win::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;background:linear-gradient(#0000 50%,rgb(0 0 0/.72));box-shadow:inset 0 1px 0 rgb(255 255 255/.5)}.c-mthrow .win span{position:absolute;left:16px;bottom:12px;z-index:1;font-weight:600;font-size:1.0625rem}
+.c-mthrow .win:focus-visible{box-shadow:0 0 0 3px #17100b,0 0 0 6px #fff}
+.c-mthrow .tuck{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:54px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring);position:absolute;left:0;top:0;width:48px;min-height:48px;padding:0;border-radius:50%;will-change:transform;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-mthrow .tuck svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:rotate .35s var(--ease-out)}.c-mthrow .tuck:active{scale:.9}.c-mthrow .tuck:focus-visible{outline:3px solid #fff;outline-offset:2px}.c-mthrow .say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container (max-width:40rem){.c-mthrow>img{object-position:78% 40%}.c-mthrow::before{background:linear-gradient(rgb(18 11 6/.2),rgb(18 11 6/.74) 40%,rgb(18 11 6/.5))}.c-mthrow .win{width:47cqi}}
+@media (prefers-reduced-motion:reduce){.c-mthrow .tuck,.c-mthrow .tuck svg{transition:none}}
+</style>
+<section class="c-mthrow" aria-label="Recipe, with the door in view"><img src="pictures/food-6.webp" alt="A white bowl of orange soup with fried bread, and more bread beside it">
+  <div class="page"><h2>Now let it simmer</h2><p>Twenty minutes, lid half off. It is ready when the spoon stands by itself for a moment.</p></div>
+  <button type="button" class="win"><img src="pictures/green-3.webp" alt=""><span>Front gate</span></button><button type="button" class="tuck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><p class="say" role="status"></p>
+</section>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-mthrow')) {
+  const win = s.querySelector('.win'), tuck = s.querySelector('.tuck'), icon = tuck.querySelector('svg'), say = s.querySelector('.say'), calm = matchMedia('(prefers-reduced-motion:reduce)'), M = 18; let W = 1, H = 1, w = 1, h = 1, x, y, vx = 0, vy = 0, cx = 1, cy = 1, away = false, hold = null, raf = 0, last = 0;
+  const place = () => ({ x: cx ? (away ? W + 8 : W - w - M) : (away ? -w - 8 : M), y: cy ? H - h - M : M }), put = () => { win.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`; /* The mark hangs on the inner upper corner, and never leaves the frame */ const bx = Math.max(M, Math.min(W - 48 - M, cx ? x - 58 : x + w + 10)); tuck.style.transform = `translate(${bx.toFixed(2)}px,${(cy ? y + h - 48 : y).toFixed(2)}px)`; };
+  const words = () => { const at = `${cy ? 'bottom' : 'top'} ${cx ? 'right' : 'left'}`; win.setAttribute('aria-label', `Front gate camera, ${at}. Arrow keys move it`); win.inert = away; tuck.setAttribute('aria-label', away ? 'Bring the camera back' : 'Put the camera away'); icon.style.rotate = `${(cx ? 0 : 180) + (away ? 180 : 0)}deg`; return at; };
+  const step = (now) => { const dt = Math.min(.1, (now - last) / 1000), p = place(); last = now; if (hold) { raf = 0; return; } for (let t = dt; t > 0; t -= .004) { vx += ((p.x - x) * 150 - vx * 21) * .004; vy += ((p.y - y) * 150 - vy * 21) * .004; x += vx * .004; y += vy * .004; } const busy = Math.hypot(p.x - x, p.y - y) > .2 || Math.hypot(vx, vy) > 4; if (!busy) { x = p.x; y = p.y; vx = vy = 0; } put(); raf = busy ? requestAnimationFrame(step) : 0; };
+  const go = () => { words(); if (calm.matches || x === undefined) { ({ x, y } = place()); vx = vy = 0; put(); return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const rub = (v, lo, hi) => { const over = v < lo ? v - lo : v > hi ? v - hi : 0; return over ? (v < lo ? lo : hi) + Math.sign(over) * 60 * (1 - 1 / (Math.abs(over) / 110 + 1)) : v; };
+  win.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); win.focus({ preventScroll: true }); win.setPointerCapture(e.pointerId); hold = { dx: x - e.clientX, dy: y - e.clientY, list: [[e.timeStamp, e.clientX, e.clientY]] }; vx = vy = 0; });
+  win.addEventListener('pointermove', (e) => { if (!hold) return; hold.list.push([e.timeStamp, e.clientX, e.clientY]); while (hold.list.length > 2 && e.timeStamp - hold.list[0][0] > 80) hold.list.shift(); x = rub(e.clientX + hold.dx, M, W - w - M); y = rub(e.clientY + hold.dy, M, H - h - M); put(); });
+  const free = (e) => { if (!hold) return; const l = hold.list.filter((p) => e.timeStamp - p[0] <= 80), a = l[0], b = l.at(-1), dt = a ? Math.max(8, e.timeStamp - a[0]) / 1000 : 1; hold = null; if (l.length > 1) { const max = (v) => Math.max(-4200, Math.min(4200, v)); vx = max((b[1] - a[1]) / dt); vy = max((b[2] - a[2]) / dt); }
+    /* How far it would slide by itself decides the corner, not where it was let go */
+    cx = x + w / 2 + vx * .16 > W / 2 ? 1 : 0; cy = y + h / 2 + vy * .16 > H / 2 ? 1 : 0; go(); say.textContent = `Camera ${words()}`; }; win.addEventListener('pointerup', free); win.addEventListener('pointercancel', free);
+  win.addEventListener('keydown', (e) => { const k = { ArrowLeft: () => { cx = 0; }, ArrowRight: () => { cx = 1; }, ArrowUp: () => { cy = 0; }, ArrowDown: () => { cy = 1; } }[e.key]; if (!k) return; e.preventDefault(); k(); go(); say.textContent = `Camera ${words()}`; }); tuck.onclick = () => { away = !away; go(); say.textContent = away ? 'Camera put away' : 'Camera is back'; };
+  new ResizeObserver(() => { W = s.clientWidth; H = s.clientHeight; w = win.offsetWidth; h = win.offsetHeight; if (!hold) { x = undefined; go(); } }).observe(s);
+}
+</script>

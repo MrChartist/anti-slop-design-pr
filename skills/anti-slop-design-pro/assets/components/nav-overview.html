@@ -1,0 +1,70 @@
+<!--
+id: nav-overview
+title: Pull back and see every page at once
+use: a small site of five to nine pages that people wander about in: a shop, a studio, a festival, a portfolio
+not: long lists of pages, or a site people come to for one quick thing
+motion: the camera pulls back, travels and drops on one spring, about 700ms, and can be turned round on the way; dragging moves the whole site with the hand
+keys: Tab goes to the bar; pulled back, the arrows go from page to page, Enter drops in, Escape goes back to where you were
+picture: your own, one for each page, and a calm sky behind them
+-->
+<style>
+.c-nav-overview{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:41rem;aspect-ratio:3/2;max-height:max(41rem,min(100svh,64rem));overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .62 .09 30);color:#fff;font-family:var(--font-body);user-select:none;-webkit-user-select:none}
+.c-nav-overview .far{position:absolute;inset:-6%;z-index:-1;width:112%;height:112%;object-fit:cover;filter:saturate(1.15) brightness(.94)}
+.c-nav-overview .world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.c-nav-overview .leaf{position:absolute;overflow:hidden;border-radius:var(--rad,0);background:var(--f,#000);box-shadow:0 60px 120px -20px rgb(0 0 0/.55),0 0 0 2px rgb(255 255 255/.12)}
+.c-nav-overview .leaf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c-nav-overview .leaf.dim::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0000 34%,rgb(0 0 0/.72))}
+.c-nav-overview .leaf>div{position:absolute;z-index:2;inset:auto clamp(20px,4cqi,44px) 118px;display:grid;gap:12px}.c-nav-overview :is(h2,.leaf p){margin:0}
+.c-nav-overview h2{max-width:11ch;font:var(--display-weight) clamp(3rem,8.4cqi,6.6rem)/.93 var(--font-display);letter-spacing:-.055em;font-stretch:var(--display-stretch);text-wrap:balance}.c-nav-overview .leaf p{max-width:26rem;font-weight:500;font-size:1.125rem;line-height:1.45}
+.c-nav-overview .leaf.half img{left:auto;width:58%}.c-nav-overview .half h2{font-size:clamp(2.6rem,6.4cqi,4.4rem);max-width:33cqi}.c-nav-overview .leaf.high>div{inset:clamp(24px,5cqi,54px) clamp(20px,4cqi,44px) auto}.c-nav-overview .leaf.high>div{top:clamp(20px,2.4cqi,26px)}.c-nav-overview .leaf.high img{transform:scale(1.07);transform-origin:50% 0}.c-nav-overview .leaf.ink{color:oklch(from var(--ink) .2 .02 h)}
+.c-nav-overview .into{position:absolute;z-index:3;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-nav-overview .into:focus-visible{outline:calc(4px/var(--z)) solid #fff;outline-offset:calc(5px/var(--z))}.c-nav-overview:not(.back) .into{display:none}
+.c-nav-overview .tag{position:absolute;z-index:2;translate:-50% 0;padding:0 4px;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 1px 10px rgb(0 0 0/.45);opacity:0;pointer-events:none}
+.c-nav-overview.back{cursor:grab;touch-action:pan-y}.c-nav-overview.back.held{cursor:grabbing}
+.c-nav-overview nav{position:absolute;z-index:4;inset:auto 0 22px;margin:auto;display:flex;align-items:center;gap:4px;width:max-content;height:72px;padding:0 10px;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+.c-nav-overview nav button{display:flex;align-items:center;justify-content:center;gap:10px;min-width:52px;height:52px;border:0;padding:0 14px;border-radius:99px;background:none;color:#fff;font:600 1.0625rem/1 var(--font-body);letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-nav-overview nav button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c-nav-overview .all{background:rgb(255 255 255/.95)!important;color:#000!important;padding:0 22px!important;width:10.4rem;box-shadow:inset 0 1px 0 #fff,0 8px 18px -8px rgb(0 0 0/.6)}.c-nav-overview nav svg{width:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.c-nav-overview .all svg{fill:currentColor;stroke:none}
+.c-nav-overview .at{min-width:6.4rem;text-align:center;font:var(--display-weight) 1.25rem/1 var(--font-display);letter-spacing:-.03em}
+@media (hover:hover){.c-nav-overview nav button:hover{background:rgb(255 255 255/.16)}}
+@container (max-width:36rem){.c-nav-overview .half h2{max-width:none}.c-nav-overview .leaf.half img{width:100%;height:56%;top:auto;bottom:0}.c-nav-overview .leaf.half>div{inset:28px 20px auto}.c-nav-overview .leaf>div{bottom:112px}.c-nav-overview .all{width:auto;padding:0 18px!important}.c-nav-overview .at{min-width:4.6rem;font-size:1.125rem}.c-nav-overview nav button{padding:0 8px}}
+@media (forced-colors:active){.c-nav-overview .leaf{border:2px solid CanvasText}}
+@media (prefers-reduced-motion:reduce){.c-nav-overview .world{will-change:auto}}
+</style>
+<div class="c-nav-overview">
+  <img class="far" src="pictures/sky-2.webp" alt=""><div class="world"></div>
+  <nav aria-label="Main"><button class="all" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="2"/><rect x="13" y="4" width="8" height="7" rx="2"/><rect x="3" y="13" width="8" height="7" rx="2"/><rect x="13" y="13" width="8" height="7" rx="2"/></svg><span>All pages</span></button><button class="step" type="button" aria-label="Page before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="at" role="status"></span><button class="step" type="button" aria-label="Page after"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></nav>
+</div>
+<script type="module" async>
+const LEAVES = [
+  ['Bicycles', 'high ink', 'pictures/made-8.webp', 'A black bicycle against a white wall', 'Steel, and one good saddle', '', ''],
+  ['Repairs', 'dim', 'pictures/work-1.webp', 'Two hands measuring a piece of wood with calipers', 'In by ten, out by five', 'Brakes €18, a wheel made true €25. We ring if it is more.', ''],
+  ['Bags', 'half', 'pictures/made-7.webp', 'A brown leather satchel on a block of granite', 'It holds a laptop and a loaf', '', 'oklch(from var(--accent) .36 .055 45)'],
+  ['Rides', 'dim', 'pictures/place-27.webp', 'A straight road running into far mountains', 'Sunday, eighty kilometres', 'Leaves at eight. Nobody is left behind, but nobody waits for coffee.', ''],
+  ['Coffee', 'half', 'pictures/food-1.webp', 'A flat white on a wooden counter', 'While you wait for the wheel', '', 'oklch(from var(--accent) .42 .09 150)'],
+  ['Find us', 'dim', 'pictures/city-5.webp', 'A cobbled lane between brick houses', 'The lane, second yard', 'Tuesday to Saturday, eight until six. Ring twice.', ''],
+];
+for (const s of document.querySelectorAll('.c-nav-overview')) {
+  const $ = (q) => s.querySelector(q), world = $('.world'), all = $('.all'), steps = [...s.querySelectorAll('.step')], calm = matchMedia('(prefers-reduced-motion:reduce)'), N = LEAVES.length, cols = 3;
+  let W = 1, H = 1, gx = 0, gy = 0, at = 0, out = false, raf = 0, last = 0, held = null, moved = false; const cam = [0, 0, 1], vel = [0, 0, 0], pan = [0, 0];
+  world.innerHTML = LEAVES.map(([n, k, p, alt, h, t, f]) => `<div class="leaf ${k}" style="--f:${f || '#000'}"><img src="${p}" alt="${alt}" draggable="false"><div><h2>${h}</h2>${t && `<p>${t}</p>`}</div><button class="into" type="button" aria-label="${n}"></button></div>`).join(''); const leaves = [...world.children], tags = LEAVES.map(([n]) => { const t = document.createElement('span'); t.className = 'tag'; t.textContent = n; t.ariaHidden = 'true'; world.after(t); return t; });
+  const spot = (i) => [(i % cols) * (W + gx) + W / 2, Math.floor(i / cols) * (H + gy) + H / 2], small = () => { const rows = Math.ceil(N / cols), w = cols * W + (cols - 1) * gx, h = rows * H + (rows - 1) * gy; return Math.min((W - 48) / w, (H - 176) / h); };
+  /* The camera looks at a point of the site from a height: x, y and how near. Near is a power, so far and close feel alike. */
+  const aim = () => { if (!out) return [...spot(at), 0]; const a = spot(0), b = spot(N - 1), z = small(); return [(a[0] + b[0]) / 2 + pan[0], (a[1] + b[1]) / 2 + 48 / z + pan[1], Math.log(z)]; };
+  const draw = () => { const z = Math.exp(cam[2]), x = W / 2 - cam[0] * z, y = H / 2 - cam[1] * z, near = Math.max(0, Math.min(1, cam[2] / Math.log(small()))); world.style.transform = `translate(${x}px,${y}px) scale(${z})`; s.style.setProperty('--z', z); s.style.setProperty('--rad', `${Math.min(24, near * 190) / z}px`); tags.forEach((t, i) => { const [a, b] = spot(i); t.style.left = `${x + a * z}px`; t.style.top = `${y + (b + H / 2) * z + 9}px`; t.style.opacity = Math.max(0, near * 3 - 2); }); $('.far').style.transform = `translate(${(spot(1)[0] - cam[0]) * .012}px,${(H - cam[1]) * .012}px)`; };
+  const tick = (now) => {
+    let dt = Math.min(.2, (now - last) / 1000); last = now; const to = aim(), k = held ? 700 : 78, c = held ? 50 : 16.5; let still = true;
+    /* Travelling far it rises first: the longer the way, the higher. */
+    const far = Math.hypot((to[0] - cam[0]) / W, (to[1] - cam[1]) / H); if (!out) to[2] = -Math.min(1.1, far * .75);
+    for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); for (let i = 0; i < 3; i++) { vel[i] += ((to[i] - cam[i]) * k - vel[i] * c) * h; cam[i] += vel[i] * h; } }
+    const e = [.3 / Math.exp(cam[2]), .3 / Math.exp(cam[2]), .0006]; for (let i = 0; i < 3; i++) if (Math.abs(to[i] - cam[i]) > e[i] || Math.abs(vel[i]) > e[i] * 12) still = false; if (still) { aim().forEach((v, i) => { cam[i] = v; vel[i] = 0; }); } draw(); raf = still || !s.isConnected ? 0 : requestAnimationFrame(tick);
+  };
+  const wake = () => { if (calm.matches) { aim().forEach((v, i) => { cam[i] = v; vel[i] = 0; }); draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const go = (i, back) => { at = (i + N) % N; out = back; pan[0] = pan[1] = 0; s.classList.toggle('back', out); all.setAttribute('aria-expanded', out); all.lastElementChild.textContent = out ? 'Go back' : 'All pages'; steps.forEach((b) => { b.style.visibility = out ? 'hidden' : ''; }); $('.at').textContent = out ? `${N} pages` : LEAVES[at][0]; leaves.forEach((l, n) => { l.inert = !out && n !== at; const b = l.lastElementChild; n === at ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); }); wake(); };
+  all.onclick = (e) => { go(at, !out); if (out && !e.detail) leaves[at].lastElementChild.focus({ preventScroll: true }); }; steps.forEach((b, i) => { b.onclick = () => go(at + (i ? 1 : -1), false); });
+  leaves.forEach((l, i) => { const b = l.lastElementChild; b.onclick = (e) => { if (moved && e.detail) return; go(i, false); if (!e.detail) all.focus({ preventScroll: true }); }; b.onkeydown = (e) => { const n = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + cols, ArrowUp: i - cols }[e.key]; if (n === undefined) return; e.preventDefault(); leaves[n]?.lastElementChild.focus({ preventScroll: true }); }; });
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && out) { go(at, false); all.focus({ preventScroll: true }); } });
+  s.addEventListener('pointerdown', (e) => { moved = false; if (!out || e.button || e.target.closest('nav')) return; held = { x: e.clientX, y: e.clientY, p: [...pan], id: e.pointerId }; });
+  s.addEventListener('pointermove', (e) => { if (!held) return; const dx = e.clientX - held.x, dy = e.clientY - held.y; if (!moved && Math.hypot(dx, dy) > 6) { moved = true; s.setPointerCapture(held.id); s.classList.add('held'); } if (!moved) return; const z = small(); pan[0] = held.p[0] - dx / z; pan[1] = held.p[1] - dy / z; wake(); });
+  for (const n of ['pointerup', 'pointercancel']) s.addEventListener(n, () => { if (!held) return; held = null; s.classList.remove('held'); if (!moved) return; const z = small(), m = [W * .3 / z, H * .2 / z]; for (const i of [0, 1]) pan[i] = Math.max(-m[i], Math.min(m[i], pan[i] + vel[i] * .08)); wake(); });
+  const fit = () => { W = s.clientWidth; H = s.clientHeight; gx = W * .11; gy = 150 * W / (W - 48); leaves.forEach((l, i) => { const [x, y] = spot(i); Object.assign(l.style, { width: `${W}px`, height: `${H}px`, left: `${x - W / 2}px`, top: `${y - H / 2}px` }); }); if (!raf) { aim().forEach((v, i) => { cam[i] = v; }); draw(); } };
+  new ResizeObserver(fit).observe(s); fit(); go(0, false);
+}
+</script>

@@ -1,0 +1,54 @@
+<!--
+id: way-read
+title: How much is left, and then the way back up
+use: something that takes two to twenty minutes to read
+not: a page people scan, or one so short the ring is full before they start
+motion: the line and the ring fill with the scroll, nothing added; at the end the minutes give way to an arrow in 300ms
+keys: Tab to the ring says how long is left; Enter goes back to the top and puts you there
+picture: your own, wide, at the head
+-->
+<style>
+.c-way-read{container-type:inline-size;position:relative;isolation:isolate;width:100%;min-height:38rem;aspect-ratio:3/2;max-height:max(38rem,min(100svh,64rem));overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-way-read .page{height:100%;overflow:hidden auto;scrollbar-width:none}.c-way-read .page:focus-visible{outline:3px solid var(--accent);outline-offset:-4px;border-radius:inherit}
+.c-way-read .top{position:relative;display:grid;align-content:end;height:24rem;padding:clamp(22px,4cqi,48px);color:#fff;overflow:clip}.c-way-read .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}.c-way-read .top::after{content:"";position:absolute;inset:22% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.46) 42%,rgb(0 0 0/.68))}
+.c-way-read h2{position:relative;z-index:1;margin:0;max-width:12ch;font:var(--display-weight) clamp(2.5rem,8cqi,5.25rem)/.97 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;outline:none}
+.c-way-read .text{max-width:39rem;margin:0 auto;padding:clamp(26px,5cqi,56px) clamp(22px,4cqi,24px) 7rem}.c-way-read .text p{margin:0 0 1.15em;font-size:1.125rem;line-height:1.65;text-wrap:pretty}.c-way-read .text p:first-child{font-size:1.375rem;line-height:1.45;letter-spacing:-.012em}
+.c-way-read .line{position:absolute;z-index:1;inset:0 0 auto;height:5px;background:color-mix(in oklab,var(--ink) 14%,transparent);opacity:clamp(0,var(--p,0)*40,1)}.c-way-read .line::before{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:0 0;scale:var(--p,0) 1}
+.c-way-read .ring{position:absolute;z-index:1;right:clamp(16px,2.6cqi,26px);bottom:clamp(16px,2.6cqi,26px);display:grid;place-items:center;width:76px;height:76px;padding:0;border:0;border-radius:min(var(--radius-control),50%);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);color:inherit;font:600 1.375rem/1 var(--font-body);letter-spacing:-.03em;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring)}.c-way-read .ring:active{scale:.94}
+.c-way-read .ring>*{grid-area:1/1;transition:opacity .2s,translate .3s var(--spring),scale .3s var(--spring)}
+.c-way-read .ring svg{width:64px;height:64px;fill:none;stroke-linecap:round}.c-way-read .ring .o{rotate:-90deg}.c-way-read .o circle{stroke-width:4;stroke:color-mix(in oklab,var(--ink) 12%,transparent)}.c-way-read .o circle+circle{stroke:var(--accent);stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--p,0));opacity:clamp(0,var(--p,0)*60,1)}
+.c-way-read .ring span{display:grid;justify-items:center;gap:2px}.c-way-read .ring small{font-size:.75rem;font-weight:600;letter-spacing:0;color:var(--muted)}
+.c-way-read .ring .up{width:28px;height:28px;stroke:currentColor;stroke-width:2;stroke-linejoin:round;opacity:0;translate:0 14px;scale:.6}
+.c-way-read .end .up{opacity:1;translate:0;scale:1}.c-way-read .end span{opacity:0;translate:0 -12px;scale:.7}
+@media (hover:hover){.c-way-read .ring:hover .up{opacity:1;translate:0;scale:1}.c-way-read .ring:hover span{opacity:0;translate:0 -12px;scale:.7}}
+.c-way-read .ring:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (forced-colors:active){.c-way-read .line::before{background:Highlight}.c-way-read .o circle+circle{stroke:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-way-read :is(.ring,.ring>*){transition:none}}
+</style>
+<div class="c-way-read">
+  <div class="line" aria-hidden="true"></div>
+  <article class="page" tabindex="0" aria-label="How to walk on sand">
+    <div class="top"><img src="pictures/place-2.webp" alt="Two people crossing pale dunes under a slope in deep shadow"><h2 tabindex="-1">How to walk on sand</h2></div>
+    <div class="text"><p>Everyone gets it wrong for the first hour, and nobody tells you, because it is too good to watch.</p>
+      <p>You see a dune and you walk at it. That is how a path works: the short way is the straight way. On sand the straight way slides back two steps for every three, and after ten minutes you are sitting down, and the person who lives here is on the other side already, having gone round.</p>
+      <p>So the first rule is to look for the edge. The wind has been working on this for longer than you have. It packs one side hard and drops the rest loosely on the other. From below the two look the same. From the crest you can see it at once: a line, thin as a pencil, with a smooth slope to the left and a soft one to the right. Walk on the line. It feels like walking along a wall, and it is the only firm ground there is.</p>
+      <p>The second rule is about feet. On a road you push off with your toes. Here, toes dig. Put the whole foot down flat, as you would on ice, and lift it straight up again. Take short steps. You will look like somebody carrying a full bowl, and you will still be walking at noon.</p>
+      <p>The third is to go early. At six in the morning the sand is cold and a little damp, and it holds. By eleven it has dried and every step goes in to the ankle. The light is better at six as well, which is a coincidence, but a kind one.</p>
+      <p>Take your shoes off only on the shaded side. People come here with a picture in their heads of bare feet, and the picture was taken at dawn. At one in the afternoon the surface will burn you through a sock.</p>
+      <p>Going down is the reward. There is no rule for it. Lean back, let your heels go in as far as they like, and take steps twice as long as your legs. The whole slope moves with you and makes a low sound, something like a plane that is a long way off. Nobody has fully explained the sound. You do not have to either.</p>
+      <p>Carry twice the water you think, and drink it before you want it. Turn round now and then: your own footprints are the only signpost here, and by the evening the wind will have taken them in.</p>
+      <p>And when you are tired, stop on the line, at the very top, with one foot on each side. It is quiet in a way that takes a minute to notice. Then you will see somebody far below, walking straight at the dune.</p></div>
+  </article>
+  <button class="ring" type="button"><svg class="o" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="29" pathLength="1"/></svg><span aria-hidden="true"><b></b><small>min</small></span><svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+</div>
+<script type="module" async>
+for (const s of document.querySelectorAll('.c-way-read')) {
+  const page = s.querySelector('.page'), ring = s.querySelector('.ring'), n = ring.querySelector('b'), text = s.querySelector('.text'), all = text.textContent.trim().split(/\s+/).length / 210; let was;
+  const see = () => {
+    const p = Math.max(0, Math.min(1, page.scrollTop / Math.max(1, page.scrollHeight - page.clientHeight))), end = p > .995, left = Math.max(1, Math.ceil(all * (1 - p))); s.style.setProperty('--p', p.toFixed(4)); ring.classList.toggle('end', end);
+    const now = end ? 'Read to the end. Back to the top' : `About ${left} ${left === 1 ? 'minute' : 'minutes'} left. Back to the top`; if (now !== was) { was = now; n.textContent = left; ring.ariaLabel = now; }
+  };
+  page.addEventListener('scroll', see, { passive: true }); new ResizeObserver(see).observe(page); see();
+  ring.onclick = (e) => { page.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); if (!e.detail) s.querySelector('h2').focus({ preventScroll: true }); };
+}
+</script>
