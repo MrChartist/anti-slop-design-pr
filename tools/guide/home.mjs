@@ -11,6 +11,14 @@ room();
 /* the switch in the first sentence turns the lights of the whole page off, and gives back the look that was on */
 $('#lamp').onclick = lights; onWear(() => { $('#lamp').ariaChecked = String(night()); });
 
+/* the film: nothing of it is fetched before somebody wants it */
+{ const film = $('#movie'), reel = $('#reel'); if (film) {
+  const cuts = $$('[data-cut]'), at = () => { const t = film.currentTime + .2; let now; for (const c of cuts) if (+c.dataset.cut <= t) now = c; for (const c of cuts) c === now && reel.classList.contains('on') ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current'); };
+  const play = (t) => { if (!reel.classList.contains('on')) { reel.classList.add('on'); film.controls = true; film.focus({ preventScroll: true }); } if (t !== undefined) film.currentTime = t; film.play().catch(() => {}); };
+  $('#reel-go').onclick = () => play(); for (const c of cuts) c.onclick = () => { play(+c.dataset.cut); reel.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+  film.ontimeupdate = at; film.onended = () => { reel.classList.remove('on'); film.controls = false; film.load(); at(); };
+} }
+
 /* the wall */
 const wallBox = $('#wall'), order = LIB.order, wall = mountWall({ canvas: $('canvas', wallBox), label: $('.lens-name', wallBox), sheet: packed ? `${GUIDE}wall.webp` : `${GUIDE}wall.avif`, across: LIB.across, size: LIB.size, items: order.map((id) => items[at.get(id)] ?? { id, t: id, k: '', g: 0, c: [128, 128, 128] }), pic, open: (id) => { stage.among(); stage.go(id); } }), onWall = new Map(order.map((id, i) => [id, i]));
 for (const b of $$('[data-sort]')) b.onclick = () => { for (const x of $$('[data-sort]')) x.ariaPressed = String(x === b); field.value = ''; field.ariaExpanded = 'false'; $('#sorted').textContent = b.dataset.sort; wall.sort(b.dataset.sort); };

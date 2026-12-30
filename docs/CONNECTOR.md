@@ -35,7 +35,9 @@ claude mcp add --transport http anti-slop https://onpurpose.mrchartist.com/mcp
 
 ## In the MCP registry
 
-Publishing a release makes two files beside it: `anti-slop-design-pro.mcpb`, which Claude Desktop opens, and `server.json`, the entry for the [registry](https://github.com/modelcontextprotocol/registry). Only the owner of the GitHub account can hand the entry in. Download `server.json`, then in its folder:
+Publishing a release makes two files beside it: `anti-slop-design-pro.mcpb`, which Claude Desktop opens, and `server.json`, the entry for the [registry](https://github.com/modelcontextprotocol/registry). It names the hosted connector too. Only the owner of the repository can hand the entry in: after the release, Actions, “registry”, Run workflow. No key and no password; the registry knows the repository by GitHub’s own word.
+
+Or by hand, with `server.json` downloaded, in its folder:
 
 ```bash
 mcp-publisher login github

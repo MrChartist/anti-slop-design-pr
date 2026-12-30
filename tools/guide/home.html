@@ -7,6 +7,12 @@
   <button type="button" class="ico hold" id="hold" aria-pressed="false" aria-label="Hold the room still"><i></i></button>
 </section>
 
+<!--FILM[--><section class="band" id="film">
+  <header class="mid"><h2>See it in two minutes</h2><p>What it does, what it knows, and how it did against the others. Best with sound.</p></header>
+  <div class="room reel" id="reel"><video id="movie" src="docs/film/on-purpose.mp4" poster="docs/film/poster.webp" width="1920" height="1080" preload="none" playsinline aria-label="The launch film of On Purpose, two minutes, music and no speech"></video><button type="button" class="reel-go" id="reel-go"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.500 5.200v13.600L19.300 12z"/></svg></i>Play the film<span>2:05</span></button></div>
+  <ol class="cuts" id="cuts" aria-label="Go to a place in the film"><li><button type="button" data-cut="0">Everybody gets the same page<span>0:00</span></button></li><li><button type="button" data-cut="19.3">It asks first<span>0:19</span></button></li><li><button type="button" data-cut="30">Eighteen looks<span>0:30</span></button></li><li><button type="button" data-cut="37.2"><!--COUNT--> parts<span>0:37</span></button></li><li><button type="button" data-cut="66">It checks<span>1:06</span></button></li><li><button type="button" data-cut="80.4">iPhone apps<span>1:20</span></button></li><li><button type="button" data-cut="90">The blind test<span>1:30</span></button></li></ol>
+</section><!--]FILM-->
+
 <section class="band wallband" id="all">
   <header><h2>All <!--COUNT-->, on one wall.</h2><p>Sorted by <span id="sorted">colour</span>. Press one to use it, or say what you need.</p>
     <div class="dock"><form role="search" id="ask-wall"><label for="q" class="hush">Say what you need</label><!--FIND--><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="A clock, a price list, a login" enterkeyhint="go" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list"></form>

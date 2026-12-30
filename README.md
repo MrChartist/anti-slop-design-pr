@@ -7,7 +7,7 @@
 **Your AI can build a page in a minute. So can everyone’s, and they all look alike.**<br>
 On Purpose gives it a direction, 929 working parts, and a check that uses the site like a person.
 
-**[See it live: onpurpose.mrchartist.com](https://onpurpose.mrchartist.com/)**
+**[See it live: onpurpose.mrchartist.com](https://onpurpose.mrchartist.com/)** · **[Watch the film](https://onpurpose.mrchartist.com/#film)**
 
 [Start](#start-in-three-steps) · [How it works](#from-one-sentence-to-a-finished-site) · [The parts](#929-parts-that-already-work) · [Does it work?](#does-it-work) · [Every command](#every-command) · [Questions](#questions-people-ask)
 
@@ -26,6 +26,14 @@ On Purpose is a free design kit for AI coding assistants. It works in Claude Cod
 <tr><td><b>It checks</b></td><td>Opens the finished site on desktop and phone, presses, types, tabs, and shows you a picture of each fault</td></tr>
 <tr><td><b>It fits where you work</b></td><td>As a skill, an MCP server, a connector, a plugin, a command, or a folder inside your project</td></tr>
 </table>
+
+<div align="center">
+
+<a href="https://onpurpose.mrchartist.com/#film"><img src="docs/img/film-play.webp" width="860" alt="Play the launch film, two minutes and five seconds: the numbers 02 05 stand behind a mountain that is mirrored in a lake"></a>
+
+<sub>The whole kit in two minutes, with sound. It opens on the website.</sub>
+
+</div>
 
 <details>
 <summary><b>Everything on this page</b></summary>

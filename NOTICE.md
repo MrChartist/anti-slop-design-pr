@@ -45,6 +45,10 @@ The pictures in `skills/anti-slop-design-pro/assets/pictures` are CC0 or in the 
 
 The On Purpose mark (`docs/img/brand/mark*.svg`, `icon*`, `favicon*`) and the Mr. Chartist mark (`docs/img/brand/mrchartist*.svg`) are not covered by the MIT licence. Show them to point at this project or its maker. Do not use them for a product of your own or to suggest that either stands behind it.
 
+## The film
+
+The launch film (`docs/film`) shows this project’s own parts and pages. In its comparison it shows pages that agents made with three other kits, and names them; those kits belong to their makers. The music was written for it. Its instruments are recordings from [Versilian Studios Chamber Orchestra 2, Community Edition](https://github.com/sgossner/VSCO-2-CE) and [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums), both CC0 1.0, beside sounds made by calculation. Neither the film nor the instruments are in what you install.
+
 ## Signs in the foot of the website
 
 The small signs that lead to Mr. Chartist's own pages on other sites use path data from [Simple Icons](https://simpleicons.org) (CC0 1.0), LinkedIn's drawn for this site. The signs are trade marks of their owners, who have no part in this project. They stand in the website only and are not in the kit.

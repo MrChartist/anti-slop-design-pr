@@ -1,0 +1,28 @@
+# Puts this version into the public MCP registry, the list that clients read. Only when somebody presses Run, and only after the release.
+name: registry
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  enter:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PUBLISHER: https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1/mcp-publisher_linux_amd64.tar.gz
+      PUBLISHER_SUM: a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc
+    steps:
+      - name: The entry that the newest release made
+        run: gh release download --repo "$GITHUB_REPOSITORY" --pattern server.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: The registry's own tool, checked before it runs
+        run: |
+          curl --fail --location --silent --show-error --output publisher.tar.gz "$PUBLISHER"
+          echo "$PUBLISHER_SUM  publisher.tar.gz" | sha256sum --check
+          tar xzf publisher.tar.gz mcp-publisher
+      - run: ./mcp-publisher validate
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish

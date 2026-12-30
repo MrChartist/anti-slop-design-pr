@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 
 const ROOT = new URL('../', import.meta.url), TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.avif': 'image/avif', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json' };
-const OURS = /^(?:(?:index|learn|404)\.html|robots\.txt|sitemap\.xml|llms\.txt|site\.webmanifest|parts\/[a-z-]+\.html|docs\/guide\.html|docs\/guide\/(?:[a-z]+\/)?[\w-]+\.(?:js|css|avif)|docs\/img\/(?:[\w-]+\/)?[\w-]+\.(?:webp|png|svg|jpg)|skills\/anti-slop-design-pro\/assets\/pictures\/[\w-]+\.(?:webp|mp4))$/;
+const OURS = /^(?:(?:index|learn|404)\.html|robots\.txt|sitemap\.xml|llms\.txt|site\.webmanifest|parts\/[a-z-]+\.html|docs\/guide\.html|docs\/guide\/(?:[a-z]+\/)?[\w-]+\.(?:js|css|avif)|docs\/film\/[\w-]+\.(?:mp4|webp)|docs\/img\/(?:[\w-]+\/)?[\w-]+\.(?:webp|png|svg|jpg)|skills\/anti-slop-design-pro\/assets\/pictures\/[\w-]+\.(?:webp|mp4))$/;
 const packed = new Map(), ways = { br: (b) => brotliCompressSync(b, { params: { [constants.BROTLI_PARAM_QUALITY]: 9 } }), gzip: gzipSync };
 const there = (name) => OURS.test(name) && existsSync(new URL(name, ROOT));
 // The mark tells the page that a connector runs beside it, so it can offer the address.

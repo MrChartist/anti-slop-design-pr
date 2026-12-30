@@ -2,7 +2,11 @@
 
 Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop-design-pr/releases): the last one grows when something is mended, the middle one when something is added, the first one only if something you use would break. Commands, the plugin and the repository kept their old names throughout, so nothing you installed breaks.
 
-## 1.1.0, 29 December 2026
+## 1.1.0, 30 December 2026
+
+**A film.** The whole kit in two minutes, with its own music: [onpurpose.mrchartist.com/#film](https://onpurpose.mrchartist.com/#film). Seven buttons under it lead to the place you want. Nothing of it is loaded before you press play.
+
+**Ready for the public MCP list.** The entry now names the hosted connector as well as the install for Claude Desktop, and one button in Actions hands it in ([docs/CONNECTOR.md](docs/CONNECTOR.md#in-the-mcp-registry)).
 
 **Buyers and sellers in their own two colours.** Say trader, stocks or crypto, and the kit deals `--up` and `--down`: one strong pair for order keys, order book, candles and results, checked for contrast and for people who do not see red and green, turned round for China, Japan, Korea and Taiwan. Nothing else on such a page may wear them. `look` says when the two sides cannot be told apart, or when a change is said by colour only. A trading screen is now a kind of page of its own, the 21st. A crypto dashboard made with it came first with all three blind judges, on our sixth try ([docs/COMPARE.md](docs/COMPARE.md)).
 
