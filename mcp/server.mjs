@@ -11,6 +11,7 @@ import { direct, tokensFile, MODES, MATERIALS } from '../skills/anti-slop-design
 import { directText } from '../skills/anti-slop-design-pro/scripts/lib/text.mjs';
 import { SCHEMES } from '../skills/anti-slop-design-pro/scripts/lib/scheme.mjs';
 import { trade, tradesOf, tradeText, tradesList } from '../skills/anti-slop-design-pro/scripts/lib/world.mjs';
+import { MANNERS, mannerOf, mannerText } from '../skills/anti-slop-design-pro/scripts/lib/manner.mjs';
 import { USES, use, useText, usesList } from '../skills/anti-slop-design-pro/scripts/lib/uses.mjs';
 import { MAKES, make, makesList, makeText as buttonText } from '../skills/anti-slop-design-pro/scripts/lib/makes.mjs';
 import { sheet } from '../skills/anti-slop-design-pro/scripts/lib/sheet.mjs';
@@ -63,6 +64,7 @@ const Brief = {
   material: z.array(z.enum(MATERIALS)).min(1).default(['words']).describe('What really exists, most important first. Do not list photographs you do not have'),
   tags: z.array(z.string().max(40)).max(12).optional().describe('Extra leanings, such as loud, civic, craft, night, bilingual'),
   house: z.enum(HOUSES.map((h) => h.id)).optional().describe('Work in this company’s design system, when the person asks for its look: its colours, type, corners and motion. Set pins.hue for their own colour inside it'),
+  manner: z.enum(MANNERS.map((m) => m.id)).optional().describe('How a website of this type is shown. Leave out: the type decides. ' + MANNERS.map((m) => `${m.id}: ${m.for}`).join('. ')),
   round: z.number().int().min(0).max(999).default(0).describe('Raise by one for a fresh deal on the same brief'),
   count: z.number().int().min(1).max(5).default(3),
   pins: z.object({
@@ -93,7 +95,7 @@ export function createServer({ local = false, project } = {}) {
     annotations: readOnly,
   }, async ({ css, used, answers, ...b }) => {
     const told = answers ? tidy(parseAnswers(answers)).brief : project?.brief() ?? null;
-    const r = direct({ ...b, wants: wantsOf(told, (hex) => lch(hex).h), house: b.house ?? project?.design(), likes: project?.worn() }, used ?? project?.readLog() ?? []);
+    const r = direct({ ...b, manner: b.manner ?? told?.manner, trade: told?.trade, kind: told?.kind, wants: wantsOf(told, (hex) => lch(hex).h), house: b.house ?? project?.design(), likes: project?.worn() }, used ?? project?.readLog() ?? []);
     if (css) { const d = r.directions[css - 1]; if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`); return say(tokensFile(d)); }
     return text((told ? `${briefText(told)}\n\n` : 'Nobody has asked yet what kind of website this is and which looks they love: antislop_ask.\n\n') + (project ? project.researchBrief() : '') + directText(r));
   });
@@ -101,7 +103,7 @@ export function createServer({ local = false, project } = {}) {
   server.registerTool('antislop_use', {
     title: 'What a kind of page needs', description: `For ${USES.map((u) => u.name.toLowerCase()).join(', ')}: the visitor’s questions, what the first screen owes them, three good ways to do it, what goes wrong with evidence, states people forget, and whose work to study. Use before designing any of these.`,
     inputSchema: z.object({ kind: z.string().max(200).optional().describe('An id such as booking, or a sentence about the page. Leave out for the list') }), annotations: readOnly,
-  }, async ({ kind }) => text(kind ? useText(use(kind)) : usesList()));
+  }, async ({ kind }) => text(kind ? `${useText(use(kind))}\n\nThe manner for it: ${mannerText(mannerOf(kind))}` : usesList()));
   server.registerTool('antislop_sites', {
     title: 'Who to study in a trade', description: 'The leading sites of 330 trades across the world, with India and other regions, from charting (TradingView), brokers (Groww, Robinhood), quick commerce (Instamart, Blinkit) and phones (Apple, Samsung) to hospitals, farms and city halls: what to look at in each, what everybody in the trade does, what only the best do. Use before researching or designing anything for a business, and to offer the person sites they might like.',
     inputSchema: z.object({ trade: z.string().max(200).optional().describe('In any words: “charting platform”, “sell old phones”, or a sentence about the project. Leave out for the whole list'), country: z.string().length(2).optional().describe('Two letters, such as IN: that country’s sites come first') }), annotations: readOnly,

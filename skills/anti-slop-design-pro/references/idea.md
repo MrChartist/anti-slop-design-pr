@@ -1,5 +1,7 @@
 # Finding and testing the idea
 
+**Not for a service people depend on.** Government, bank, hospital, travel, weather, a shop with everything: read `service.md` instead. There a surprising picture costs trust.
+
 **First, the picture everyone draws.** Write down in one line what any good maker would put on this page first, and its obvious opposite. Both are taken. Six pages were made for one dog groomer: five showed dogs in a row from small to giant with a price under each, two of them ours. The sixth hung four towels on a rail, longer for a bigger dog, the dog woven in, the price on the cloth. All three blind judges put it on top or second. Everybody's first idea is good; that is why everybody has it. It goes into the outline as `everyone:`, and `antislop plan` says so when yours is the same.
 
 **Go into the subject's world.** Eight physical things from it: its paper, tools, uniforms, signs, light, surfaces, machines, handwriting, the thing on the counter. Not moods, things, from at least three different families (cloth, print, light, food, machines, places, habits): eight kinds of paper are one idea. At most one is a tool the people work with, for a trading desk drawn as a trading instrument is a costume. A rental agreement has stamp paper with engraved rosettes, a highlighter, a revenue stamp. A pool has tiles, lane ropes, light broken by water.

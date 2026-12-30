@@ -4,6 +4,10 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/on-purpos
 
 ## 1.1.0, 30 December 2026
 
+**The type of website decides how it looks.** One look for every site is slop too. The kit now sorts what you ask for into one of ten manners, from classic to futuristic: a law firm gets margins and fine letters, a shop gets full shelves, a trading desk an exact instrument, a studio a show ([manner.md](skills/anti-slop-design-pro/references/manner.md)). All 330 trades are sorted, it says why it chose, and your own wish comes first: `antislop manner "a law firm in Pune"`.
+
+**Professional and easy first, where people depend on it.** Government, banks, hospitals, travel, weather and shops with everything have a chapter of their own now ([service.md](skills/anti-slop-design-pro/references/service.md)). For these the kit no longer looks for a surprising picture: at least half of the first screen can be used, nothing today’s site can do gets lost, a date is a date field, and the beauty comes from light, a real photograph, clear icons and finish. The questions, the directions, the outline, every builder’s brief and the last reader’s sheet say so by themselves. We learnt it from our own page for a road transport service, which was original and wrong.
+
 **A film.** The whole kit in two minutes, with its own music: [onpurpose.mrchartist.com/#film](https://onpurpose.mrchartist.com/#film). Seven buttons under it lead to the place you want. Nothing of it is loaded before you press play.
 
 **The repository has the project’s name.** It is [MrChartist/on-purpose](https://github.com/MrChartist/on-purpose) now. Links and commands with the old name still lead here.

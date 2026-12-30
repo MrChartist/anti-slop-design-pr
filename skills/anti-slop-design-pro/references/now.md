@@ -1,6 +1,8 @@
 # New, not the older format
 
-Unless the person, the brand or an existing product says otherwise, what you make looks like it ships **next** year. The older format is not ugly, it is finished: everyone has seen it. A page can pass every check here and still be that.
+**For the manners that go far:** futuristic, a show, and the one new thing in a tool (`manner.md`). A court, a wedding, a bakery or a bank wants something else. There, only the part “Clean” below holds.
+
+Where it fits, what you make looks like it ships **next** year. The older format is not ugly, it is finished: everyone has seen it. A page can pass every check here and still be that.
 
 ## The older format, so you notice it in your own work
 
@@ -17,7 +19,7 @@ Test: cover the words. If the shapes left over are rectangles with a line round 
 3. **Things open where they are.** The button grows into the form, the row into the page, and goes back into itself. One shape changing, sprung, 300 to 500 ms, interruptible. A new box in the middle of the screen is the older way.
 4. **Depth has a meaning.** Near is chosen or urgent, far is context, blur is “not now”. Say in one line what near means on your page. If you cannot, stay flat.
 5. **Light has a source, and the source is the content.** Its colour comes from the picture or the figures and changes with them. Never a glow behind nothing.
-6. **Hands, not fields.** Pull the price, stretch the day, turn the object. It resists, snaps, answers beside the finger. The typed way stays there too.
+6. **Hands, not fields,** where about is good enough: pull the price, stretch the day, turn the object. It resists, snaps, answers beside the finger. The typed way stays there too. What people know exactly (a birthday, the day a licence runs out) is a field.
 7. **One huge fact.** Then two or three medium ones. Everything else is one gesture away, not smaller.
 8. **It lives when nobody touches it,** slowly: the figure rolls, the light moves on. Still, at once, when less motion is asked for.
 
@@ -27,7 +29,7 @@ Three of these done superbly make a page new. All eight done halfway make a demo
 
 ## Clean, the way a product page is clean
 
-The standing taste of this kit, for any subject, light or dark, one colour or six. Think of a new device photographed for its launch and seen on a 4K screen. Clean is not empty and not white: **everything left on the screen is finished.**
+The standing finish of this kit, in every manner, light or dark, one colour or six. (A full shop and a service have many things to a view: then each of them is this clean.) Think of a new device photographed for its launch and seen on a 4K screen. Clean is not empty and not white: **everything left on the screen is finished.**
 
 - **One subject to a view,** large, whole, with air round it. If two things ask to be looked at first, one moves to the next view.
 - **It looks made.** Real material, one light from one side, a true edge, a soft shadow where it touches what it stands on. No outline round things to say where they end.

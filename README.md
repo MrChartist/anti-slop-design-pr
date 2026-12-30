@@ -47,17 +47,18 @@ On Purpose is a free design kit for AI coding assistants. It works in Claude Cod
 7. [A check that does not take its word for it](#a-check-that-does-not-take-its-word-for-it)
 8. [iPhone apps](#iphone-apps)
 9. [Who to study, in 330 trades](#who-to-study-in-330-trades)
-10. [Four ways to look generated](#four-ways-to-look-generated)
-11. [Does it work?](#does-it-work)
-12. [Every way to install it](#every-way-to-install-it)
-13. [Run the guide on your computer](#run-the-guide-on-your-computer)
-14. [Every command](#every-command)
-15. [The MCP server](#the-mcp-server)
-16. [Update it, or remove it](#update-it-or-remove-it)
-17. [If something does not work](#if-something-does-not-work)
-18. [Questions people ask](#questions-people-ask)
-19. [What is in this repository](#what-is-in-this-repository)
-20. [Help it get better](#help-it-get-better)
+10. [The type of website decides the look](#the-type-of-website-decides-the-look)
+11. [Four ways to look generated](#four-ways-to-look-generated)
+12. [Does it work?](#does-it-work)
+13. [Every way to install it](#every-way-to-install-it)
+14. [Run the guide on your computer](#run-the-guide-on-your-computer)
+15. [Every command](#every-command)
+16. [The MCP server](#the-mcp-server)
+17. [Update it, or remove it](#update-it-or-remove-it)
+18. [If something does not work](#if-something-does-not-work)
+19. [Questions people ask](#questions-people-ask)
+20. [What is in this repository](#what-is-in-this-repository)
+21. [Help it get better](#help-it-get-better)
 
 </details>
 
@@ -111,7 +112,7 @@ There are eleven steps, and each has a gate: `on-purpose flow` says where you ar
 |---|---|---|
 | 1 | Ask | What kind of site, who comes, which looks you love and which you hate, how much it may move |
 | 2 | Collect | Small helpers read real sites and facts side by side. Each line keeps its source |
-| 3 | Decide | What the visitor must be able to do, and what the first screen owes them |
+| 3 | Decide | Which manner suits this type of website, what the visitor must be able to do, and what the first screen owes them |
 | 4 | Idea | One thing only this subject could show, with its type, colours and one signature move |
 | 5 | Outline | Every section gets a name, like `home/prices`, and a question it answers |
 | 6 | Parts | Each section takes a part from the library, changes one, or gets a new one with a reason |
@@ -245,6 +246,27 @@ Worth reaching for: Tartine ties each location to its own menu and ordering.
 
 `--in IN` puts one country’s sites first. [All 330 trades](docs/SITES.md), in every section of the UN’s list of industries.
 
+## The type of website decides the look
+
+A court, a sweet shop, a studio and a trading desk must not look like sisters. So before any idea the kit works out what type of website you want and picks one of ten manners, from classic to futuristic. It says why, and your own wish comes first.
+
+```bash
+on-purpose manner "a law firm in Pune"
+```
+
+| Manner | For | What it is |
+|---|---|---|
+| **Clear and dependable** | Government, banks, hospitals, travel, power, weather | Light, calm, official without being stiff. Search and the main tasks first. Familiar order, superb finish. |
+| **Calm and professional** | Clinics, insurance, wealth, accountants, consultants, companies that sell to companies | Composed, precise, warm enough to call. Real people and real places, clear offers, proof that can be checked. |
+| **Exact instrument** | Dashboards, trading desks, admin, developer tools, anything open all day | Dense but calm. The data is the picture. Everything the job needs is at rest on the screen and answers at once. |
+| **Futuristic** | AI, software launches, phones, electric cars, chips, robots, space | A step ahead. The product fills the room, controls float as glass, light and depth mean something. |
+| **Full, bright shop** | Shops with many things, groceries, marketplaces, classifieds | The goods are the design: many, well lit, all photographed alike, each with its price. Search and shelves people know. Fast. |
+| **Warm and real** | Cafes, bakeries, small hotels, farms, makers, salons, family businesses | You can smell it. Their own photographs in their own light, few words in their own voice, hours and price without looking for them. |
+| **Classic** | Law, heritage, fine watches and jewellery, weddings, universities, museums, religion, wine | The older manner, done superbly: symmetry, fine letters, margins, one ornament with a reason. It looks as if it had always been there. |
+| **Good to read** | News, magazines, blogs, recipes, encyclopedias, documentation | Built round the line of text. Clear rank between stories, captions written for their pictures, ways on at the end. |
+| **Playful** | Children, casual games, toys, snacks, language learning, parties | Big, round, quick to laugh. Strong colours with a job each, characters drawn by one hand, every press gets an answer. |
+| **A show** | Studios, artists, film, music, fashion, festivals, sport, big games | The work takes the whole stage and the interface steps back. This is where a surprising idea belongs. |
+
 ## Four ways to look generated
 
 “Was this chosen, or did it just happen?” is the question behind every page here.
@@ -252,7 +274,7 @@ Worth reaching for: Tartine ties each location to its own menu and ordering.
 - **The default.** Indigo gradient, Inter, three icon cards. What comes out when nobody decides.
 - **The costume.** Cream paper, a tasteful serif, one terracotta italic word, 01 02 03. What comes out when told not to look like AI.
 - **The poster.** Flat blocks of bright colour, one very wide heavy sans. What comes out when told to be bold.
-- **The older format.** Boxes on a page, thin rules, chart-paper colours. What comes out when a careful model plays safe.
+- **The box page.** Boxes on a page, thin rules, chart-paper colours. What comes out when a careful model plays safe.
 
 Most advice pushes you from one into the next. On Purpose starts somewhere else: with who the page is for, what they come to do, and what you like. Nothing is banned either. If you want the indigo gradient, say why, and it stays.
 
@@ -417,6 +439,7 @@ Your assistant runs these by itself. By hand they work in any folder, and `on-pu
 | Command | What you get |
 |---|---|
 | `ask --out ask.html` | The questions as a page, with every look to click on |
+| `manner "a law firm"` | Which of ten manners, from classic to futuristic, suits this type of website, and why |
 | `sites "farm shop"` | Who to study in your trade |
 | `research` | Who uses this, for what, and what good ones do, each with its source |
 | `use booking` | What a kind of page owes its visitor, three good ways, what goes wrong. 21 kinds |

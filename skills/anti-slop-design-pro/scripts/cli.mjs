@@ -17,7 +17,8 @@ import { directText, lintText, lookText, stressText } from './lib/text.mjs';
 import { match, matchText } from './lib/match.mjs';
 import { toDesign, designHere } from './lib/designmd.mjs';
 import { keep, kept, keepText, keptText } from './lib/keep.mjs';
-import { USES, use, useOf, useText, usesList } from './lib/uses.mjs';
+import { MANNERS, mannerOf, mannerText, mannersList } from './lib/manner.mjs';
+import { USES, use, useOf, useText, usesList, isService, SERVICE_NOTE } from './lib/uses.mjs';
 import { MAKES, make, makesList, makeText as buttonText } from './lib/makes.mjs';
 import { sheet } from './lib/sheet.mjs';
 import { HEROES, hero, heroText, heroesList, makeText } from './lib/heroes.mjs';
@@ -161,9 +162,9 @@ async function tryParts(how, names) {
 const commands = {
   async direct() {
     const b = readBrief(), said = rest.join(' '), subject = said || subjectOf(b), hueOf = (hex) => lch(hex).h;
-    const r = direct({ subject, mode: o.mode ?? modeOf(b), material: o.material ? csv(o.material) : materialOf(b), wants: wantsOf(b, hueOf), tags: csv(o.tags), round: o.round && Number(o.round), count: o.count && Number(o.count), pins: pins(), house: o.house ?? designHere(), likes: worn(readLikes()) }, readLog(), readCalibration());
+    const r = direct({ subject, mode: o.mode ?? modeOf(b), material: o.material ? csv(o.material) : materialOf(b), wants: wantsOf(b, hueOf), manner: o.manner ?? b?.manner, trade: said ? undefined : b?.trade, kind: said ? undefined : b?.kind, tags: csv(o.tags), round: o.round && Number(o.round), count: o.count && Number(o.count), pins: pins(), house: o.house ?? designHere(), likes: worn(readLikes()) }, readLog(), readCalibration());
     if (o.css) { const d = r.directions[Number(o.css) - 1]; if (!d) throw new Error(`There is no direction ${o.css}.`); return print(tokensFile(d)); }
-    print(o.json ? r : (b ? `${briefText(b)}\n\n` : 'Nobody has asked yet what kind of website this is and which looks they love: antislop ask\n\n') + (b?.love?.length ? '' : 'No look was chosen, so: the newer way of showing it, not a page with boxes on it (references/now.md).\n\n') + researchBrief(readResearch()) + knownText(r.mode) + studyText(subject) + directText(r));
+    print(o.json ? r : (b ? `${briefText(b)}\n\n` : 'Nobody has asked yet what kind of website this is and which looks they love: antislop ask\n\n') + (b?.love?.length ? '' : 'No look was chosen, so the type of website decides.\n\n') + researchBrief(readResearch()) + knownText(r.mode) + studyText(subject) + directText(r));
     if (o.board) { mkdirSync(dirname(resolve(o.board)), { recursive: true }); writeFileSync(o.board, boardHtml(r, o.content ? JSON.parse(readFileSync(o.content, 'utf8')) : {})); console.error(`\nBoard: ${resolve(o.board)}`);
       if (o.shot) { const { findPlaywright } = await import('./lib/look.mjs'), b = await (await findPlaywright()).chromium.launch(); try { const p = await b.newPage({ viewport: { width: 1500, height: 1000 } }); await p.goto(pathToFileURL(resolve(o.board)).href, { waitUntil: 'networkidle' }); await p.waitForSelector('html[data-fitted]', { timeout: 6000 }).catch(() => {}); await p.screenshot({ path: o.shot, fullPage: true }); console.error(`Picture: ${resolve(o.shot)}`); } finally { await b.close(); } } }
   },
@@ -252,6 +253,7 @@ const commands = {
     if (!rest.length) return print(o.json ? world() : tradesList()); const q = rest.join(' '), first = trade(q), more = tradesOf(q, 4).filter((t) => t.id !== first.id), land = o.in?.toUpperCase();
     print(o.json ? { ...first, sites: inOrder(first, land), near: more.map((t) => t.id) } : `${tradeText(first, { land })}${more.length ? `\n\nClose to it: ${more.map((t) => `${t.name} (${t.id})`).join(', ')}` : ''}`);
   },
+  manner() { const b = readBrief(), q = rest.join(' ') || subjectOf(b); const m = q && (MANNERS.find((x) => x.id === q) || mannerOf(q, rest.length ? {} : { said: b?.manner, trade: b?.trade, kind: b?.kind })); print(o.json ? m || MANNERS : m ? mannerText(m) : mannersList()); },
   use() { print(rest[0] ? (o.json ? use(rest.join(' ')) : useText(use(rest.join(' ')))) : o.json ? USES : usesList()); },
   hero() { const n = rest[0]; print(o.json ? (n && n !== 'new' ? hero(n) : HEROES) : !n ? heroesList() : n === 'new' ? makeText() : heroText(hero(n))); },
   buttons() { const n = rest[0]; print(n === 'sheet' ? sheet() : o.json ? (n ? make(n) : MAKES) : n ? buttonText(make(n)) : makesList()); },
@@ -271,7 +273,7 @@ const commands = {
     const e = await addLike(rest.join(' '), { parts: o.for, why: o.why }); print(o.json ? e : `${likeText([e])}${e.notes.length ? `\n\n${e.notes.join('\n')}` : ''}`);
   },
   async ask() {
-    if (rest[0] === 'save') { const { brief, notes } = saveBrief(parseAnswers(rest.slice(1).join(' '))), left = missing(brief); return print(o.json ? { brief, notes, missing: left.map((q) => q.key) } : [briefText(brief), ...notes, left.length ? `Still to ask: ${left.map((q) => q.ask).join(' ')}` : 'Kept. Next: antislop research, then antislop direct.'].join('\n\n')); }
+    if (rest[0] === 'save') { const { brief, notes } = saveBrief(parseAnswers(rest.slice(1).join(' '))), left = missing(brief); return print(o.json ? { brief, notes, missing: left.map((q) => q.key) } : [briefText(brief), ...notes, ...(isService(subjectOf(brief) || '') ? [SERVICE_NOTE] : []), left.length ? `Still to ask: ${left.map((q) => q.ask).join(' ')}` : 'Kept. Next: antislop research, then antislop direct.'].join('\n\n')); }
     if (o.out) { const { askPage } = await import('./lib/askpage.mjs'); mkdirSync(dirname(resolve(o.out)), { recursive: true }); writeFileSync(o.out, askPage(readBrief())); return print(`Wrote ${resolve(o.out)}. Show it to them. They click, press "Copy my answers" and paste the text back; keep it with: antislop ask save "<that text>"`); }
     print(o.json ? { brief: readBrief(), missing: missing(readBrief()).map((q) => q.key) } : askQuestions(readBrief(), rest.join(' ')));
   },
@@ -279,14 +281,14 @@ const commands = {
     const asked = rest.join(' '), kind = rest.length ? useOf(asked) || (tradesOf(asked, 1)[0] ? null : use(asked)) : null;
     const made = startResearch(readFileSync(new URL('../assets/research.md', import.meta.url), 'utf8')), r = readResearch();
     const brief = readBrief(), said = rest.join(' '), line = brief?.trade ? trade(brief.trade) : tradesOf(said || subjectOf(brief) || '', 1)[0];
-    print(o.json ? r : (kind ? `${useText(kind)}\n\n` : '') + (line ? `${tradeText(line, { short: true })}\nMore: antislop sites ${line.id}\n\n` : '') + (made ? `Started ${RESEARCH}. Fill it in.\n\n${researchText(null).split('\n\n').slice(1).join('\n\n')}` : researchText(r)) + (readLikes().length ? '' : `\n\n${askText(kind)}`));
+    print(o.json ? r : (isService(said || subjectOf(brief) || '') ? `${SERVICE_NOTE}\n\n` : '') + (kind ? `${useText(kind)}\n\n` : '') + (line ? `${tradeText(line, { short: true })}\nMore: antislop sites ${line.id}\n\n` : '') + (made ? `Started ${RESEARCH}. Fill it in.\n\n${researchText(null).split('\n\n').slice(1).join('\n\n')}` : researchText(r)) + (readLikes().length ? '' : `\n\n${askText(kind)}`));
   },
   details: () => detail(),
   async peek() { const { peek, peekText } = await import('./lib/peek.mjs'), [page, ...views] = rest; if (!page) throw new Error('Which page?'); const r = await peek(page, views, { out: o.out }); print(o.json ? r : peekText(r)); },
   flow() { const s = readFlow(); print(o.json ? s : flowText(s)); },
   plan() {
     const [what, ...more] = rest, name = more.join(' '), p = readPlan(), b = readBrief();
-    if (what === 'new') { const subject = name || subjectOf(b); if (!subject) throw new Error('Of what? antislop plan new "a bakery that takes orders" --pages home,order'); const made = startPlan(subject, csv(o.pages).length ? csv(o.pages) : ['home'], useOf(subject), process.cwd(), readResearch()); return print(`${made ? 'Started the outline. Fill in every “says” from the research, delete what the page does not need.' : 'There is an outline already.'}\n\n${planText(readPlan(), readResearch())}`); }
+    if (what === 'new') { const subject = name || subjectOf(b); if (!subject) throw new Error('Of what? antislop plan new "a bakery that takes orders" --pages home,order'); const made = startPlan(subject, csv(o.pages).length ? csv(o.pages) : ['home'], useOf(subject), process.cwd(), readResearch(), name ? {} : { said: b?.manner, trade: b?.trade, kind: b?.kind }); return print(`${made ? 'Started the outline. Fill in every “says” from the research, delete what the page does not need.' : 'There is an outline already.'}\n\n${planText(readPlan(), readResearch())}`); }
     if (what === 'give') return print(giveText(p, name, { subject: p?.subject || subjectOf(b), brief: b ? briefText(b) : '' }));
     if (what === 'ok') { if (!name) throw new Error('Which section? plan ok home/prices'); markPart(name); return print(planText(readPlan())); }
     if (what === 'parts') { if (!p) throw new Error(planText(null)); return print(partsText(p)); }

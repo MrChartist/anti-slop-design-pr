@@ -9,6 +9,7 @@ import { hueName, lch } from './color.mjs';
 import { SCHEMES, colours, colourTokens, states, triple } from './scheme.mjs';
 import { isMarket, redUp, marketTokens } from './market.mjs';
 import { useOf } from './uses.mjs';
+import { mannerOf } from './manner.mjs';
 import { house, houseIn, asDirection, recolour, pairsOf, spring } from './houses.mjs';
 
 export const MODES = {
@@ -110,7 +111,9 @@ export function direct(b, log = [], habits = null) {
   const material = b.material?.length ? b.material : COMPOSITIONS.find((c) => c.id === (b.pins?.composition))?.needs || ['words'];
   const badMat = material.filter((m) => !MATERIALS.includes(m));
   if (badMat.length) throw new Error(`Unknown material "${badMat.join(', ')}". Use: ${MATERIALS.join(', ')}. List only what really exists.`);
-  const pins = b.pins || {}, w = b.wants || {};
+  const pins = b.pins || {}, m = mannerOf(subject, { said: b.manner, trade: b.trade, kind: b.kind });
+  // The type of website narrows the hand; a look they love by name narrows it instead.
+  const said = b.wants || {}, w = said.love?.length ? said : { ...said, ...Object.fromEntries(Object.entries(m.want).filter(([k]) => k !== 'tags' && !said[k]?.length)), tags: [...(said.tags || []), ...(m.want.tags || [])] };
   // A house the person asked for, by option or in their own words, settles the look. The idea and the layout are still dealt.
   const asked = b.house || pins.house || (pins.voice || pins.ground ? null : houseIn(subject));
   let home = asked ? (typeof asked === 'object' ? asked : house(asked)) : null; const theirs = home && lch(home.light.accent).h;
@@ -147,6 +150,7 @@ export function direct(b, log = [], habits = null) {
     && !(tags.has('india') && (NO_RUPEE.has(v.display.family) || NO_RUPEE.has(v.body.family)))
     && !(mode === 'read' && ['display-heavy', 'pixel', 'variable-width'].includes(v.class)));
   // Comic and pixel faces need a reason in the subject; surprise is welcome, a bagel on a law firm is not.
+  const inManner = (l) => { const c = said.love?.length ? [] : m.want.classes || [], k = l.filter((v) => c.includes(v.class) && !recent.some((e) => e.voice === v.id)); return k.length > 2 ? k : l; };
   const fits = (v) => !['display-heavy', 'rounded', 'pixel'].includes(v.class) || v.tags.some((t) => tags.has(t));
   const grounds = GROUNDS.filter((g) => (g.modes ? g.modes.includes(mode) : mode !== 'operate' || ['white-ink', 'grey-card', 'pale'].includes(g.id)));
   const comps = COMPOSITIONS.filter((c) => c.modes.includes(mode) && c.needs.some((n) => material.includes(n)));
@@ -163,7 +167,7 @@ export function direct(b, log = [], habits = null) {
   const out = [];
   for (let i = 0; i < count; i++) {
     roll(`voice${i}`);
-    const voice = pins.voice ? pinned(VOICES, pins.voice, 'voice') : pick(voices.filter(fits), 'voice', taken.voice, (v) => (w.classes?.includes(v.class) ? 3 : 0) + (taken.cls.has(v.class) ? -4 : 0) + (rutFaces.has(v.display.family) || rutFaces.has(v.body.family) ? -8 : 0));
+    const voice = pins.voice ? pinned(VOICES, pins.voice, 'voice') : pick(inManner(voices.filter(fits)), 'voice', taken.voice, (v) => (w.classes?.includes(v.class) ? 3 : 0) + (taken.cls.has(v.class) ? -4 : 0) + (rutFaces.has(v.display.family) || rutFaces.has(v.body.family) ? -8 : 0));
     roll(`ground${i}`);
     const ground = pins.ground ? pinned(GROUNDS, pins.ground, 'ground') : pick(hand, 'ground', taken.ground, (g) => (taken.surface.has(g.surface) ? -3 : 0));
     roll(`composition${i}`);
@@ -187,7 +191,7 @@ export function direct(b, log = [], habits = null) {
         + Math.min(...[...hues, ...recent.slice(0, 3).map((e) => e.hue).filter((x) => x !== undefined)].map((x) => hueDist(x, h)), 90)
         + (h > 55 && h < 125 && ['deep', 'white-ink'].includes(ground.id) ? -120 : 0) // dark yellow is mud
         // A pale or mid ground in the yellow-to-clay band is the cream reflex whatever we call it.
-        + (h > 40 && h < 112 && ['pale', 'mid', 'two-ground'].includes(ground.id) ? -120 : 0);
+        + (h > 40 && h < 122 && ['pale', 'mid', 'two-ground'].includes(ground.id) ? -120 : 0);
       hue = cand.map((h) => [val(h) + rand() * 25, h]).sort((p, q) => q[0] - p[0])[0][1];
     }
     roll(`accent${i}`);
@@ -231,7 +235,7 @@ export function direct(b, log = [], habits = null) {
   }
   if (market) for (const d of out) d.market = market;
   return {
-    subject, mode, material, ...(market && { market }), round, tags: [...tags], use: useOf(subject), lent: Object.fromEntries(Object.entries(lent).map(([p, v]) => [p, v.id])),
+    subject, mode, material, manner: m, ...(market && { market }), round, tags: [...tags], use: useOf(subject), lent: Object.fromEntries(Object.entries(lent).map(([p, v]) => [p, v.id])),
     ...(home && { house: { id: home.id, name: home.name, how: b.house || pins.house ? 'asked for' : 'named in the brief', recoloured: theirs !== lch(home.light.accent).h, known: home.known, lazy: home.lazy, better: home.better, moves: home.moves, never: home.never, ours: home.ours, from: home.from } }),
     rut: home ? [`the lazy ${home.name.split(',')[0]}: ${home.lazy}`] : ruts.length ? ruts.map((r) => r.say) : ['no category reflex on file: name the page this subject always gets, and its predictable opposite, before choosing'],
     directions: out,

@@ -426,7 +426,7 @@ function use(id) {
   if (hit) return hit;
   throw new Error(`No use called "${id}". Known: ${USES.map((u) => u.id).join(", ")}.`);
 }
-var N, B, U, USES, SURE, useText, usesList;
+var N, B, U, USES, SERVICE, isService, SERVICE_NOTE, SURE, useText, usesList;
 var init_uses = __esm({
   "skills/anti-slop-design-pro/scripts/lib/uses.mjs"() {
     init_market();
@@ -687,6 +687,14 @@ var init_uses = __esm({
         sure: "guidance"
       })
     ];
+    SERVICE = /\b(govern\w*|gov|ministry|municipal\w*|council|public service|passports?|visas?|licen[cs]e(?:s| renewal)|driving licen[cs]e|vehicle registration|tax(?:es)? (?:office|portal|return)|benefits? (?:office|claim)|courts?|police|(?:net|online|retail|mobile)[- ]?banking|(?:a|the|my|our|national|savings|retail|high[- ]street) bank|bank(?:'s|’s)? (?:web ?site|home ?page|app)|insur(?:ance|er)|hospitals?|health (?:service|portal)|pharmacy chain|rail(?:way|ways|road)?s?|airlines?|airports?|public transport|road transport|bus company|electricity|power company|water (?:board|company)|utility|post office|postal|courier|parcel (?:service|tracking)|weather (?:service|office|site|web ?site)|national weather|amazon|flipkart|marketplace|department store|(?:shop|store|site) (?:that|which) sells everything|sells everything|classifieds?|craigslist)\b|\.gov\b/i;
+    isService = (text2) => SERVICE.test(text2) && !/\b(game|poster|exhibition|museum of|short film|art piece|tennis courts?|power bank|food bank)\b/i.test(text2);
+    SERVICE_NOTE = `People depend on this one, so professional and easy is the idea (references/service.md, before anything else):
+  - at least half of the first screen is something they can use: one large search, the six to eight things most people come for with the fact they ask next, what is already running, help
+  - nothing they can do today gets lost: write down every entry of today's menus first, group them by what people want, two presses to each
+  - no object as a joke or a costume, no slider for a date or an exact amount, no strong yellow or red as a ground
+  - light, one real photograph of the real place in good light, their own colour, one family of icons, soft surfaces, one grid
+  - what is new makes the job itself shorter, and looks like part of the service`;
     SURE = { tested: "Tested: studies with numbers.", guidance: "Guidance: mostly expert advice, little of it measured. Check it with a real user.", thin: "Thin: little proper research exists. Your own look at real examples counts for more." };
     useText = (u) => [`${u.name}`, `  they ask       ${u.asks.join("  ")}`, `  first screen   ${u.first}`, `  can wait       ${u.later}`, "", "  three good ways, all different", ...u.ways.map((w2, i) => `    ${i + 1}. ${w2}`), `  what the best do   ${u.best}`, `  the look to leave  ${u.leave}`, "", "  what goes wrong", ...u.trips.map(([t2, l]) => `    - ${t2} (${l})`), `  states people forget   ${u.states.join("; ")}`, `  study          ${u.study.join(", ")}`, "", `  ${SURE[u.sure]}`].join("\n");
     usesList = () => `${USES.map((u) => `${u.id.padEnd(10)} ${u.name}`).join("\n")}
@@ -796,6 +804,200 @@ ${trades().length} trades, ${new Set(trades().flatMap((t2) => t2.sites.map((s) =
   }
 });
 
+// skills/anti-slop-design-pro/scripts/lib/manner.mjs
+function mannerOf(text2, { trade: trade2, kind, said } = {}) {
+  if (said) return { ...manner(said), why: "they chose it", other: null };
+  const t2 = String(text2 || ""), u = useOf(t2), line2 = trade2 || tradesOf(t2, 1)[0]?.id, name2 = trade2 ? tradesOf(trade2, 1)[0]?.name : line2 && tradesOf(t2, 1)[0].name;
+  const by = [], add = (id, why) => {
+    if (id && !by.some((x) => x.id === id)) by.push({ id, why });
+  };
+  for (const [id, re2] of SAID2) if (re2.test(t2)) add(id, `they say \u201C${re2.exec(t2)[0].toLowerCase()}\u201D`);
+  const page = kind || u?.id;
+  if (/\b(?:landing page|launch(?:es|ing)?)\b/i.test(t2) && OF.get(line2) === "tool") add("launch", "it is the page that introduces it");
+  if (["market", "dashboard", "table", "settings", "docs"].includes(page)) add(KINDS[page], "of what people do on this page");
+  if (page === "local" && /\b(?:repair|mend|restor)/i.test(t2)) add("warm", "it is a workshop people go to");
+  if (page === "local" && !["service", "trust", "classic", "play"].includes(OF.get(line2))) add("warm", "it is a place people go to");
+  if (OF.get(line2) === "shop") add("shop", `the trade is ${name2.toLowerCase()}`);
+  if (isService(t2)) add("service", "people depend on it");
+  if (line2) add(OF.get(line2), `the trade is ${name2.toLowerCase()}`);
+  if (page) add(KINDS[page], "of the kind of page");
+  add("trust", "nothing else is known yet: ask");
+  const [first, second] = by;
+  return { ...manner(first.id), why: first.why, ...by.length === 1 && first.why.startsWith("nothing") && { want: {} }, other: second && second.why !== "nothing else is known yet: ask" ? second.id : null };
+}
+var MANNERS, TRADES, OF, KINDS, SAID2, manner, HOW, mannerText, mannerLine;
+var init_manner = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/manner.mjs"() {
+    init_world();
+    init_uses();
+    MANNERS = [
+      {
+        id: "service",
+        name: "Clear and dependable",
+        new: 0,
+        for: "government, banks, hospitals, travel, power, weather",
+        is: "Light, calm, official without being stiff. Search and the main tasks first. Familiar order, superb finish.",
+        first: "search, the six to eight main tasks with the fact people ask next, what is already running",
+        pictures: "one quiet photograph of the real place, behind or beside",
+        type: "one plain family with every language they need",
+        move: "only in answer to a press",
+        leave: "A clever object, a dark ground, a slogan where the tasks should be.",
+        study: "GOV.UK, Service NSW, Apple Support, Revolut help",
+        want: { grounds: ["white-ink", "pale", "daylight"], shapes: ["soft", "smooth", "eased"], makes: ["flat", "moulded", "key"], schemes: ["one", "pair", "neighbours"], motions: ["still", "answers-only"], classes: ["grotesk", "humanist", "grotesk-variable"], tags: ["civic", "plain"] }
+      },
+      {
+        id: "trust",
+        name: "Calm and professional",
+        new: 1,
+        for: "clinics, insurance, wealth, accountants, consultants, companies that sell to companies",
+        is: "Composed, precise, warm enough to call. Real people and real places, clear offers, proof that can be checked.",
+        first: "what they do for whom, how it starts, one real photograph, one action",
+        pictures: "their own rooms, people and work, in daylight",
+        type: "a precise sans, or a quiet serif for the headings only",
+        move: "short and damped",
+        leave: "Handshakes, round figures nobody can check, three equal icon cards.",
+        study: "One Medical, Wise, McKinsey, Stripe Atlas",
+        want: { grounds: ["white-ink", "pale", "daylight", "grey-card"], shapes: ["soft", "smooth", "eased"], makes: ["flat", "moulded", "glass"], schemes: ["one", "pair", "neighbours"], motions: ["answers-only", "one-entrance"], classes: ["grotesk", "humanist", "grotesk-variable", "serif-text"], tags: ["plain", "health"] }
+      },
+      {
+        id: "tool",
+        name: "Exact instrument",
+        new: 2,
+        for: "dashboards, trading desks, admin, developer tools, anything open all day",
+        is: "Dense but calm. The data is the picture. Everything the job needs is at rest on the screen and answers at once.",
+        first: "the thing they work on, large, with its controls where the trade has them",
+        pictures: "none: real data, drawn well",
+        type: "a sans with figures of one width",
+        move: "only what the data moves",
+        leave: "Four equal number tiles, a greeting, glow behind nothing.",
+        study: "TradingView, Linear, Figma, Bloomberg",
+        want: { grounds: ["grey-card", "console", "daylight", "white-ink", "pale"], shapes: ["tool", "eased", "smooth"], makes: ["flat", "key", "glass"], motions: ["still", "answers-only"], classes: ["grotesk", "technical", "grotesk-variable"], tags: ["tool", "data"] }
+      },
+      {
+        id: "launch",
+        name: "Futuristic",
+        new: 3,
+        for: "AI, software launches, phones, electric cars, chips, robots, space",
+        is: "A step ahead. The product fills the room, controls float as glass, light and depth mean something.",
+        first: "the product itself doing its one thing, live",
+        pictures: "the product, large, in one light, sharp at 4K",
+        type: "one exact sans, two weights, sizes far apart",
+        move: "one long move that explains, then still",
+        leave: "Black with neon edges, a glowing ball, a grid floor, a purple gradient.",
+        study: "Apple product pages, Nothing, Rivian, Arc",
+        want: { grounds: ["deep", "mid", "daylight", "pale", "black-stage"], shapes: ["smooth", "soft", "pill-and-plate"], makes: ["glass", "moulded", "lit"], classes: ["grotesk", "grotesk-variable", "technical", "grotesk-wide"], tags: ["product", "photo"] }
+      },
+      {
+        id: "shop",
+        name: "Full, bright shop",
+        new: 1,
+        for: "shops with many things, groceries, marketplaces, classifieds",
+        is: "The goods are the design: many, well lit, all photographed alike, each with its price. Search and shelves people know. Fast.",
+        first: "search, the shelves, real things with real prices, delivery to where I am",
+        pictures: "every product cut out clean on the same soft ground",
+        type: "a friendly plain sans; the price is the loudest thing on a card",
+        move: "into the basket, and back",
+        leave: "A carousel of banners. Or one art object where a hundred things should be.",
+        study: "Apple Store, IKEA, Muji, Blinkit",
+        want: { grounds: ["white-ink", "pale", "daylight", "grey-card"], shapes: ["soft", "smooth", "pill-and-plate"], makes: ["moulded", "key", "flat"], motions: ["answers-only"], tags: ["product", "home"] }
+      },
+      {
+        id: "warm",
+        name: "Warm and real",
+        new: 1,
+        for: "cafes, bakeries, small hotels, farms, makers, salons, family businesses",
+        is: "You can smell it. Their own photographs in their own light, few words in their own voice, hours and price without looking for them.",
+        first: "the real thing or place, close, with open hours, where, and book or order",
+        pictures: "large, theirs, a little imperfect",
+        type: "something with a hand in it for the name, plain for the rest",
+        move: "little",
+        leave: "A stock photograph under a dark layer. Cream paper with a thin serif.",
+        study: "Tartine, Ace Hotel, Hiut Denim",
+        want: { grounds: ["mid", "pale", "two-ground", "daylight", "white-ink"], shapes: ["soft", "eased", "thick"], makes: ["key", "flat", "moulded", "block"], motions: ["answers-only", "one-entrance"], tags: ["food", "craft", "warm", "home"] }
+      },
+      {
+        id: "classic",
+        name: "Classic",
+        new: 0,
+        for: "law, heritage, fine watches and jewellery, weddings, universities, museums, religion, wine",
+        is: "The older manner, done superbly: symmetry, fine letters, margins, one ornament with a reason. It looks as if it had always been there.",
+        first: "the name, one great picture or none, one sentence",
+        pictures: "few, formal, uncropped",
+        type: "a real text serif with small capitals and old figures, set with care",
+        move: "hardly any: a slow fade is enough",
+        leave: "Glass, bounce, pills, big rounded cards. Fake gold.",
+        study: "Herm\xE8s, Aesop, The Morgan, Patek Philippe",
+        want: { grounds: ["white-ink", "mid", "pale", "deep"], shapes: ["square", "eased"], makes: ["flat", "metal"], schemes: ["one", "pair"], motions: ["still", "answers-only"], classes: ["serif-text", "humanist"], tags: ["read", "culture"] }
+      },
+      {
+        id: "read",
+        name: "Good to read",
+        new: 1,
+        for: "news, magazines, blogs, recipes, encyclopedias, documentation",
+        is: "Built round the line of text. Clear rank between stories, captions written for their pictures, ways on at the end.",
+        first: "the lead story or the answer, then the next three by weight",
+        pictures: "reporting, with a caption and a name",
+        type: "a text face made for the screen, 18px and up, 60 to 75 characters",
+        move: "none while reading",
+        leave: "A wall of equal cards, pop-ups, a bar that follows the finger.",
+        study: "The Guardian, Rest of World, Stripe Docs, NYT Cooking",
+        want: { grounds: ["white-ink", "pale", "mid", "daylight"], shapes: ["square", "eased"], makes: ["flat"], schemes: ["one", "pair", "neighbours"], motions: ["still", "answers-only"], classes: ["serif-text", "serif-heavy", "humanist", "slab", "grotesk"], tags: ["publishing", "read", "news"] }
+      },
+      {
+        id: "play",
+        name: "Playful",
+        new: 2,
+        for: "children, casual games, toys, snacks, language learning, parties",
+        is: "Big, round, quick to laugh. Strong colours with a job each, characters drawn by one hand, every press gets an answer.",
+        first: "something to do at once",
+        pictures: "one illustrator, one world; or the product flying about",
+        type: "round or heavy, large, few words",
+        move: "bouncy, on touch",
+        leave: "Grey text, long sentences, confetti on everything.",
+        study: "Duolingo, Lego, Toca Boca, Haribo",
+        want: { grounds: ["field", "two-ground", "pale", "mid"], shapes: ["thick", "pill-and-plate", "soft"], makes: ["block", "key", "moulded"], schemes: ["chord", "full", "neighbours"], motions: ["one-entrance", "answers-only"], classes: ["rounded", "display-heavy", "variable-width", "slab"], tags: ["play", "kids", "food"] }
+      },
+      {
+        id: "stage",
+        name: "A show",
+        new: 3,
+        for: "studios, artists, film, music, fashion, festivals, sport, big games",
+        is: "The work takes the whole stage and the interface steps back. This is where a surprising idea belongs.",
+        first: "the work, full, moving if it moves",
+        pictures: "everything, edge to edge",
+        type: "with a character of its own, very large or very small",
+        move: "staged, once, and it can be skipped",
+        leave: "A name in huge grey letters on black. A cursor that lags.",
+        study: "A24, Nike, Teenage Engineering, a small studio you admire",
+        want: { grounds: ["black-stage", "field", "deep", "two-ground", "white-ink"], tags: ["film", "music", "event", "bold", "photo"] }
+      }
+    ];
+    TRADES = {
+      service: "bank neobank money-transfer pensions stock-exchange insurance insurance-compare hospital doctor-booking telemedicine diagnostics online-pharmacy flights airline airport trains buses public-transport visa maps ride-hailing courier weather emergency government-services city tax-office courts elections embassy open-data standards electric-utility water-utility telecom broadband oil-gas recycling blood-donation charity broker microfinance jobs event-tickets travel-booking matrimony property-portal scholarships exam-prep",
+      trust: "business-payments lending wealth budgeting accounting-software crowdfunding venture investor-relations conglomerate buy-now-pay-later card-rewards dentist mental-health medical-devices pharma biotech elder-care womens-health vet skin-clinic estate-agent property-developer construction home-services plumber cleaning moving home-security coworking student-housing property-management childcare funeral recruitment consulting accountant legal-tech pr-agency translation research-lab market-research trade-fair franchise speaker freight shipping-line machinery power-tools components 3d-printing steel mining chemicals packaging paper textiles glass-ceramics cement elevators hvac doors-windows equipment-rental agritech farm-machinery seeds solar wind nuclear climate satellite-internet environment-ngo world-body trade-union wholesale car-rental car-service car-parts trucks used-cars tutoring driving-school school hr-software healthcare-software restaurant-software defence dairy fishing forestry printing online-courses",
+      tool: "charting crypto-exchange crypto-wallet classroom-software developer-tools cloud-hosting databases analytics crm project-management notes design-tools video-editing email-marketing help-desk erp seo-tools domains status-page data-warehouse shop-platform password-manager calendar-booking cloud-storage e-signature messaging live-scores fantasy-sports",
+      launch: "ai-assistant ai-media ai-coding cybersecurity vpn no-code site-builder browser operating-system open-source video-meetings phones computers audio cameras appliances electronics-shop one-product smart-home fitness-app car-maker electric-car motorcycles ev-charging bikes-scooters-share aerospace space space-agency drones robotics semiconductors batteries",
+      shop: "marketplace quick-commerce grocery fashion furniture diy pet-shop sports-gear outdoor-gear department-store beauty eyewear books toys resale-fashion refurbished classifieds stationery supplements print-on-demand coupons price-compare subscription-box rent-things mattresses kitchens paint household-goods personal-care luggage food-delivery meal-kits stock-photos sneakers instruments lighting bicycles",
+      warm: "handmade flowers coffee chocolate restaurant cafe bakery table-booking recipes catering brewery small-hotel holiday-homes tours camping gym meditation spa diet-app salon-booking architect interior-design gardening event-planning tattoo repair-shop community farm flowers-growers pet-adoption hotel-chain tourism-board cruise dating",
+      classic: "luxury jewellery watches auctions art-market wine fine-dining weddings religion museum gallery library publisher heritage university law-firm yachts journals astrology",
+      read: "finance-news news magazine newsletter encyclopedia api-docs radio podcasts",
+      play: "snack-brand drinks-brand fast-food theme-park mobile-games comics kids zoo language-learning learn-coding",
+      stage: "music-streaming video-streaming video-sharing live-streaming social-network photo-sharing film-studio cinema game-studio esports sports-league sports-club theatre musician festival tv-channel music-school portfolio design-studio ad-agency photographer freelance"
+    };
+    OF = new Map(Object.entries(TRADES).flatMap(([m, l]) => l.split(" ").map((t2) => [t2, m])));
+    KINDS = { market: "tool", dashboard: "tool", table: "tool", settings: "tool", agent: "tool", docs: "read", article: "read", portfolio: "stage", video: "stage", event: "stage", service: "service", product: "shop", listing: "shop", checkout: "shop", local: "warm", landing: "launch", mobile: "tool" };
+    SAID2 = [["classic", /\b(classic(?:al)?|traditional|old[- ]?(?:style|fashioned|er)|vintage|timeless|heritage|formal|royal|wedding|law ?firm|solicitors?|barristers?)\b/i], ["launch", /\b(futuristic|start-?up|next[- ]gen\w*|sci-?fi|cutting[- ]edge|a step ahead)\b/i], ["play", /\b(playful|for (?:kids|children|toddlers)|fun and|kindergarten|party game)\b/i], ["stage", /\b(cinematic|immersive|art piece|film festival|live (?:music|jazz)|concerts?|gigs?|night ?club|jazz)\b/i], ["trust", /\b(corporate|b2b|professional services)\b/i]];
+    manner = (id) => {
+      const m = MANNERS.find((x) => x.id === String(id).toLowerCase().trim());
+      if (!m) throw new Error(`No manner called "${id}". There are: ${MANNERS.map((x) => x.id).join(", ")}.`);
+      return m;
+    };
+    HOW = ["stay with what people know; all the new goes into the finish and into making the job shorter", "a familiar page, and one thing in it that is new", "known controls, and one new way of showing what matters", "go far: this visitor came to be shown something"];
+    mannerText = (m) => [`${m.name} (${m.id})${m.why ? `, because ${m.why}` : ""}`, `  ${m.is}`, `  first screen  ${m.first}`, `  pictures      ${m.pictures}`, `  letters       ${m.type}`, `  movement      ${m.move}`, `  how new       ${HOW[m.new]}`, `  leave out     ${m.leave}`, `  look at       ${m.study}`, m.other && `  or else       ${manner(m.other).name.toLowerCase()} (antislop manner ${m.other})`].filter(Boolean).join("\n");
+    mannerLine = (m) => `Manner: ${m.name}. ${m.is} First screen: ${m.first}. New: ${HOW[m.new]}. Leave out: ${m.leave}`;
+  }
+});
+
 // skills/anti-slop-design-pro/scripts/lib/ask.mjs
 import { existsSync as existsSync2, mkdirSync, readFileSync as readFileSync2, writeFileSync } from "node:fs";
 import { dirname as dirname2, join as join2 } from "node:path";
@@ -848,6 +1050,14 @@ function tidy(raw) {
     }
     b.love = ids2;
   }
+  if (b.manner) {
+    const q2 = b.manner.toLowerCase(), m = MANNERS.find((x) => x.id === q2 || x.name.toLowerCase() === q2) || MANNERS.find((x) => q2.includes(x.id) || q2.includes(x.name.toLowerCase())) || (/futur|modern|next/.test(q2) ? { id: "launch" } : /old|tradition|timeless|formal/.test(q2) ? { id: "classic" } : /fun|kids/.test(q2) ? { id: "play" } : /profession|serious|business/.test(q2) ? { id: "trust" } : null);
+    if (m) b.manner = m.id;
+    else {
+      notes2.push(`"${b.manner}" is not a manner this kit has. There are: ${MANNERS.map((x) => x.id).join(", ")}.`);
+      delete b.manner;
+    }
+  }
   if (b.motion) {
     const m = near2(MOVES_LIKED, b.motion) || (/no|none|little/.test(b.motion) ? "still" : /much|lot|great|scroll/.test(b.motion) ? "show" : null);
     if (m) b.motion = m;
@@ -892,6 +1102,7 @@ function briefText(b) {
     b.what && `  what      ${b.what}`,
     kind && `  kind      ${kind}`,
     (b.trade || b.tradeSaid) && `  trade     ${b.tradeSaid || b.trade}${b.trade ? `. Its measure: ${tradesOf(b.trade, 1)[0]?.sites.slice(0, 4).map((s) => s.n).join(", ")} (antislop sites ${b.trade})` : ""}`,
+    b.manner && `  manner    ${low(MANNERS.find((m) => m.id === b.manner).name)}: ${MANNERS.find((m) => m.id === b.manner).is}`,
     b.who && `  who       ${b.who}`,
     ...l.flatMap((x) => [`  they love ${x.name.toLowerCase()}. ${x.do}`, `            not this: ${x.lazy}`]),
     b.love?.includes("surprise") && "  they love to be surprised: take the direction furthest from the usual",
@@ -918,17 +1129,18 @@ ${q2.from().map(([, n], j) => `     ${String.fromCharCode(97 + j)}) ${n}`).join(
 
 ${list2}
 
-${guess(about2)}Leave out what the project or their message already answers, and say what you took from it. Easier for them: \`antislop ask --out ask.html\` draws every look as a picture to click, and gives one line to send back.
+${suits(about2 || [b?.what, b?.kindSaid].filter(Boolean).join(". "), b)}${guess(about2)}Leave out what the project or their message already answers, and say what you took from it. Easier for them: \`antislop ask --out ask.html\` draws every look as a picture to click, and gives one line to send back.
 Then keep the answers. Codes: ${QUESTIONS.filter((q2) => q2.from && q2.key !== "kind").map((q2) => `${q2.key} ${q2.from().map(([k2]) => k2).join("|")}`).join("; ")}.
   antislop ask save "what: \u2026; kind: ${USES[0].id}; who: \u2026; love: glass, soft; motion: small; theme: light; colours: \u2026; hate: \u2026; pages: home, \u2026; have: photos, data"
 A site they like also goes into: antislop like <site> --for <what they like in it>
 Nobody there to ask? Answer from what you know, mark it (assumed), and say at the end what you assumed.`;
 }
-var BRIEF, LOOKS, MOVES_LIKED, THEMES, HAVE, HUES, QUESTIONS, KEYS, LISTS, ALIAS, lookIds, near2, readBrief, missing, hueIn, subjectOf, low, guess;
+var BRIEF, LOOKS, MOVES_LIKED, THEMES, HAVE, HUES, QUESTIONS, KEYS, LISTS, ALIAS, lookIds, near2, readBrief, missing, hueIn, subjectOf, low, guess, suits;
 var init_ask = __esm({
   "skills/anti-slop-design-pro/scripts/lib/ask.mjs"() {
     init_uses();
     init_world();
+    init_manner();
     BRIEF = ".antislop/brief.json";
     LOOKS = [
       { id: "next", name: "New, a step ahead", say: "like something that comes out next year", re: /futur|\bnew|next|modern|current|latest|innovat|ahead|creativ|advanced/, want: { makes: ["glass", "moulded", "lit"], grounds: ["deep", "mid", "daylight", "pale"], shapes: ["smooth", "soft", "pill-and-plate"], tags: ["product", "photo", "data"] }, do: "The content fills the whole screen, controls float over it, things open where they are, and one thing can be pulled by hand (references/now.md).", lazy: "Black, neon edges, a glowing ball and a grid floor. Or the usual boxes with a blur on them." },
@@ -951,6 +1163,7 @@ var init_ask = __esm({
       { key: "what", need: true, ask: "What is it called, and what does it do, in one sentence?" },
       { key: "kind", need: true, ask: "What kind of website is it?", from: () => USES.filter((u) => !["listing", "checkout", "signup", "table", "settings", "done", "pricing"].includes(u.id)).map((u) => [u.id, u.name]).concat([["other", "Something else"]]) },
       { key: "trade", ask: "What trade is it in? Then we can look at the best of that trade together.", eg: "charting platform, quick commerce, farm shop" },
+      { key: "manner", ask: "Which manner suits a website of this type?", from: () => MANNERS.map((m) => [m.id, `${m.name}: ${m.for}`]) },
       { key: "who", need: true, ask: "Who comes to it, and what is the one thing they come to do?" },
       { key: "love", need: true, ask: "Which looks do you love? Up to three.", from: () => LOOKS.map((l) => [l.id, `${l.name}: ${l.say}`]).concat([["surprise", "Surprise me"]]) },
       { key: "like", ask: "One to three sites or apps you like, and what you like in each: colours, letters, shapes, movement, layout or feel?", eg: "Apple for movement, YouTube for layout" },
@@ -963,7 +1176,7 @@ var init_ask = __esm({
     ];
     KEYS = QUESTIONS.map((q2) => q2.key);
     LISTS = ["love", "have", "pages", "colours", "hate", "like"];
-    ALIAS = { industry: "trade", business: "trade", site: "kind", type: "kind", name: "what", about: "what", for: "who", users: "who", looks: "love", look: "love", style: "love", sites: "like", likes: "like", references: "like", movement: "motion", color: "colours", colors: "colours", colour: "colours", never: "hate", avoid: "hate", page: "pages", material: "have", mode: "theme" };
+    ALIAS = { feel: "manner", feeling: "manner", character: "manner", industry: "trade", business: "trade", site: "kind", type: "kind", name: "what", about: "what", for: "who", users: "who", looks: "love", look: "love", style: "love", sites: "like", likes: "like", references: "like", movement: "motion", color: "colours", colors: "colours", colour: "colours", never: "hate", avoid: "hate", page: "pages", material: "have", mode: "theme" };
     lookIds = (l) => [...new Set(l.flatMap((w2) => {
       const q2 = w2.toLowerCase().trim();
       if (/surprise|anything|you choose|no idea/.test(q2)) return ["surprise"];
@@ -1002,6 +1215,13 @@ Offer as sites they might like: ${t2.sites.slice(0, 6).map((s) => s.n).join(", "
 ${u.study.length ? `Offer for question 5: ${u.study.join(", ")}.
 ` : ""}
 ` : "";
+    };
+    suits = (about2, b) => {
+      if (!about2 || b?.manner) return "";
+      const m = mannerOf(about2, { trade: b?.trade, kind: b?.kind });
+      return `For this type of website the kit would choose: ${low(m.name)}, because ${m.why}${m.other ? `. Or: ${low(MANNERS.find((x) => x.id === m.other).name)}` : ""}. Say so when you ask, and let them choose another.
+
+`;
     };
   }
 });
@@ -28387,6 +28607,7 @@ init_color();
 init_scheme();
 init_market();
 init_uses();
+init_manner();
 init_houses();
 var MODES = {
   persuade: "The visitor decides and acts: landing, marketing, pricing, a local business.",
@@ -28473,9 +28694,10 @@ function direct(b, log = [], habits = null) {
   const market = isMarket(subject) ? { land: redUp(subject) } : null;
   if (!MODES[mode]) throw new Error(`Unknown mode "${mode}". Use one of: ${Object.keys(MODES).join(", ")}.`);
   const material = b.material?.length ? b.material : COMPOSITIONS.find((c) => c.id === b.pins?.composition)?.needs || ["words"];
-  const badMat = material.filter((m) => !MATERIALS.includes(m));
+  const badMat = material.filter((m2) => !MATERIALS.includes(m2));
   if (badMat.length) throw new Error(`Unknown material "${badMat.join(", ")}". Use: ${MATERIALS.join(", ")}. List only what really exists.`);
-  const pins2 = b.pins || {}, w2 = b.wants || {};
+  const pins2 = b.pins || {}, m = mannerOf(subject, { said: b.manner, trade: b.trade, kind: b.kind });
+  const said = b.wants || {}, w2 = said.love?.length ? said : { ...said, ...Object.fromEntries(Object.entries(m.want).filter(([k2]) => k2 !== "tags" && !said[k2]?.length)), tags: [...said.tags || [], ...m.want.tags || []] };
   const asked = b.house || pins2.house || (pins2.voice || pins2.ground ? null : houseIn(subject));
   let home = asked ? typeof asked === "object" ? asked : house(asked) : null;
   const theirs = home && lch(home.light.accent).h;
@@ -28507,10 +28729,14 @@ function direct(b, log = [], habits = null) {
     return hit;
   };
   const voices = VOICES.filter((v) => (!v.set.needs || (v.set.needs === "code" ? tags2.has("code") : tags2.has("hardware") || tags2.has("transport"))) && !(mode === "operate" && ["display-heavy", "serif-contrast", "condensed", "variable-width", "pixel", "serif-heavy", "grotesk-wide"].includes(v.class)) && !(mode === "operate" && LOOSE_FIGURES.has(v.body.family)) && !(tags2.has("india") && (NO_RUPEE.has(v.display.family) || NO_RUPEE.has(v.body.family))) && !(mode === "read" && ["display-heavy", "pixel", "variable-width"].includes(v.class)));
+  const inManner = (l) => {
+    const c = said.love?.length ? [] : m.want.classes || [], k2 = l.filter((v) => c.includes(v.class) && !recent.some((e) => e.voice === v.id));
+    return k2.length > 2 ? k2 : l;
+  };
   const fits = (v) => !["display-heavy", "rounded", "pixel"].includes(v.class) || v.tags.some((t2) => tags2.has(t2));
   const grounds = GROUNDS.filter((g) => g.modes ? g.modes.includes(mode) : mode !== "operate" || ["white-ink", "grey-card", "pale"].includes(g.id));
   const comps = COMPOSITIONS.filter((c) => c.modes.includes(mode) && c.needs.some((n) => material.includes(n)));
-  const moves = MOVES.filter((m) => m.modes.includes(mode) && m.needs.some((n) => material.includes(n)));
+  const moves = MOVES.filter((m2) => m2.modes.includes(mode) && m2.needs.some((n) => material.includes(n)));
   if (!comps.length) throw new Error(`No composition works in ${mode} with only ${material.join(", ")}.`);
   const loved = (list2, ids2) => {
     const l = ids2?.length ? list2.filter((x) => ids2.includes(x.id)) : [];
@@ -28523,15 +28749,15 @@ function direct(b, log = [], habits = null) {
   const out = [];
   for (let i = 0; i < count2; i++) {
     roll(`voice${i}`);
-    const voice = pins2.voice ? pinned(VOICES, pins2.voice, "voice") : pick2(voices.filter(fits), "voice", taken2.voice, (v) => (w2.classes?.includes(v.class) ? 3 : 0) + (taken2.cls.has(v.class) ? -4 : 0) + (rutFaces.has(v.display.family) || rutFaces.has(v.body.family) ? -8 : 0));
+    const voice = pins2.voice ? pinned(VOICES, pins2.voice, "voice") : pick2(inManner(voices.filter(fits)), "voice", taken2.voice, (v) => (w2.classes?.includes(v.class) ? 3 : 0) + (taken2.cls.has(v.class) ? -4 : 0) + (rutFaces.has(v.display.family) || rutFaces.has(v.body.family) ? -8 : 0));
     roll(`ground${i}`);
     const ground = pins2.ground ? pinned(GROUNDS, pins2.ground, "ground") : pick2(hand, "ground", taken2.ground, (g) => taken2.surface.has(g.surface) ? -3 : 0);
     roll(`composition${i}`);
     const comp = pins2.composition ? pinned(COMPOSITIONS, pins2.composition, "composition") : pick2(comps, "composition", taken2.comp, (c) => c.needs[0] === material[0] ? 0.15 : 0);
     roll(`move${i}`);
-    const move = pins2.move ? pinned(MOVES, pins2.move, "move") : pick2(moves, "move", taken2.move, (m) => m.axis && !/wdth|slnt/.test(voice.display.axes) ? -9 : 0);
+    const move = pins2.move ? pinned(MOVES, pins2.move, "move") : pick2(moves, "move", taken2.move, (m2) => m2.axis && !/wdth|slnt/.test(voice.display.axes) ? -9 : 0);
     roll(`finish${i}`);
-    const motion = pick2(loved(MOTION.filter((m) => m.modes.includes(mode)), w2.motions), "motion", taken2.motion, (m) => m.id === "scrubbed" && move.id !== "same-object" && move.id !== "type-acts" ? -9 : 0);
+    const motion = pick2(loved(MOTION.filter((m2) => m2.modes.includes(mode)), w2.motions), "motion", taken2.motion, (m2) => m2.id === "scrubbed" && move.id !== "same-object" && move.id !== "type-acts" ? -9 : 0);
     const shape = pins2.shape ? pinned(SHAPES, pins2.shape, "shape") : pick2(loved(SHAPES, w2.shapes), "shape", taken2.shape, (s) => mode === "operate" && ["tool", "eased"].includes(s.id) ? 2 : 0);
     roll(`hue${i}`);
     let hue = pins2.hue;
@@ -28539,7 +28765,7 @@ function direct(b, log = [], habits = null) {
     if (hue === void 0 && own3 !== void 0 && i % 2 === 0) hue = own3;
     if (hue === void 0) {
       const cand = Array.from({ length: 40 }, () => Math.floor(rand() * 360));
-      const val = (h) => (inRut(h, ruts) ? -200 : 0) + (hueName(h) === rutHue ? -120 : 0) + (h >= 268 && h <= 322 ? -150 : 0) + (w2.not?.some((x) => hueDist(x, h) < 28) ? -260 : 0) + (market && inRut(h, [SIDES]) ? -400 : 0) + Math.min(...[...hues, ...recent.slice(0, 3).map((e) => e.hue).filter((x) => x !== void 0)].map((x) => hueDist(x, h)), 90) + (h > 55 && h < 125 && ["deep", "white-ink"].includes(ground.id) ? -120 : 0) + (h > 40 && h < 112 && ["pale", "mid", "two-ground"].includes(ground.id) ? -120 : 0);
+      const val = (h) => (inRut(h, ruts) ? -200 : 0) + (hueName(h) === rutHue ? -120 : 0) + (h >= 268 && h <= 322 ? -150 : 0) + (w2.not?.some((x) => hueDist(x, h) < 28) ? -260 : 0) + (market && inRut(h, [SIDES]) ? -400 : 0) + Math.min(...[...hues, ...recent.slice(0, 3).map((e) => e.hue).filter((x) => x !== void 0)].map((x) => hueDist(x, h)), 90) + (h > 55 && h < 125 && ["deep", "white-ink"].includes(ground.id) ? -120 : 0) + (h > 40 && h < 122 && ["pale", "mid", "two-ground"].includes(ground.id) ? -120 : 0);
       hue = cand.map((h) => [val(h) + rand() * 25, h]).sort((p, q2) => q2[0] - p[0])[0][1];
     }
     roll(`accent${i}`);
@@ -28562,7 +28788,7 @@ function direct(b, log = [], habits = null) {
     roll(`scheme${i}`);
     const scheme = pins2.colours ? pinned(SCHEMES, String({ 1: "one", 2: "pair", 3: "chord", 5: "full" }[pins2.colours] ?? pins2.colours), "colours") : pick2(loved(SCHEMES, w2.schemes), "colours", taken2.scheme);
     roll(`make${i}`);
-    const made = pins2.make ? pinned(MAKES, pins2.make, "make") : pick2(w2.makes?.length ? loved(MAKES, w2.makes) : MAKES.filter((m) => m.deal), "make", taken2.make, (m) => m.id === "lit" ? lch(tokens.ground).l < 0.5 ? 1.5 : -9 : 0);
+    const made = pins2.make ? pinned(MAKES, pins2.make, "make") : pick2(w2.makes?.length ? loved(MAKES, w2.makes) : MAKES.filter((m2) => m2.deal), "make", taken2.make, (m2) => m2.id === "lit" ? lch(tokens.ground).l < 0.5 ? 1.5 : -9 : 0);
     taken2.make.add(made.id);
     taken2.scheme.add(scheme.id);
     const set = colours(scheme, hue, accent, tokens, rand);
@@ -28604,8 +28830,8 @@ function direct(b, log = [], habits = null) {
     d.shape = lived.shape;
     d.text = lived.text;
     if (!pins2.make) {
-      const m = MAKES.find((x) => x.id === (HOUSE_MAKE[home.id] || "flat"));
-      d.make = { id: m.id, name: m.name, says: m.says };
+      const m2 = MAKES.find((x) => x.id === (HOUSE_MAKE[home.id] || "flat"));
+      d.make = { id: m2.id, name: m2.name, says: m2.says };
     }
     if (home.dark && pins2.theme === "dark") {
       d.ground = { ...lived.ground, tokens: home.dark, dark: void 0, pairs: pairsOf(home.dark) };
@@ -28617,6 +28843,7 @@ function direct(b, log = [], habits = null) {
     subject,
     mode,
     material,
+    manner: m,
     ...market && { market },
     round,
     tags: [...tags2],
@@ -28760,11 +28987,11 @@ var component = (id) => {
   if (!c) throw new Error(`No part called "${id}". ${near3(id)}`);
   return c;
 };
-var SAID2 = [[/\bnav(?:igation|bar)?s?\b|\bmenu bar|\btop bar|\bsite menu/, "nav"], [/\bhero\b|first screen|landing/, "hero"], [/\bfooters?\b/, "foot"], [/\bheaders?\b/, "head"], [/\bbuttons?\b|\bcta\b/, "btn"], [/\bforms?\b|sign.?up|check.?out|address|password|\bfields?\b/, "form"], [/\blog.?in\b|sign.?in\b|\bsettings?\b|\baccount\b|\bprofile/, "acc"], [/\bcharts?\b|\bgraphs?\b|\bplots?\b|\bdata\b|\bstatistics/, "dat"], [/\bdashboards?\b|\boverview\b|\banalytics|\bwidgets?\b/, "dash"], [/\bfilters?\b/, "filter"], [/\bsearch/, "find"], [/\bclocks?\b|\btimers?\b|\bcountdown/, "clock"], [/\bcalendars?\b/, "cal"], [/\bchat|\bassistant|\bmessag/, "chat"], [/\bteam\b|\bpeople\b|\bstaff\b/, "ppl"], [/\bvideo|\bplayer\b|\bmusic|\baudio|\bpodcast|\bgallery/, "media"], [/\bdrop.?downs?\b|\bselect\b/, "drop"], [/\bbackgrounds?\b/, "ground"], [/\bcards?\b/, "card"], [/\bshop|\bbasket|\bcart\b|\bproduct|\bdelivery|\btracking/, "shop"], [/\bempty\b|no results?/, "empty"], [/\bsliders?\b|\bswitch(?:es)?\b|\btoggles?\b|\bstepper/, "ctl"], [/\bdialogs?\b|\bmodals?\b|\bpop.?ups?\b/, "ask"], [/\bnotif|\btoasts?\b|\balerts?\b/, "say"], [/\bshare\b|\bsocial\b/, "soc"], [/\btabs?\b/, "nav"], [/\bfeatures?\b/, "feature"], [/\bloading|\bskeleton|\bprogress/, "wait"], [/\bsection|\bfaq\b|\bquestions\b|\bpricing\b|\bprices?\b|\btimeline/, "sec"]];
+var SAID3 = [[/\bnav(?:igation|bar)?s?\b|\bmenu bar|\btop bar|\bsite menu/, "nav"], [/\bhero\b|first screen|landing/, "hero"], [/\bfooters?\b/, "foot"], [/\bheaders?\b/, "head"], [/\bbuttons?\b|\bcta\b/, "btn"], [/\bforms?\b|sign.?up|check.?out|address|password|\bfields?\b/, "form"], [/\blog.?in\b|sign.?in\b|\bsettings?\b|\baccount\b|\bprofile/, "acc"], [/\bcharts?\b|\bgraphs?\b|\bplots?\b|\bdata\b|\bstatistics/, "dat"], [/\bdashboards?\b|\boverview\b|\banalytics|\bwidgets?\b/, "dash"], [/\bfilters?\b/, "filter"], [/\bsearch/, "find"], [/\bclocks?\b|\btimers?\b|\bcountdown/, "clock"], [/\bcalendars?\b/, "cal"], [/\bchat|\bassistant|\bmessag/, "chat"], [/\bteam\b|\bpeople\b|\bstaff\b/, "ppl"], [/\bvideo|\bplayer\b|\bmusic|\baudio|\bpodcast|\bgallery/, "media"], [/\bdrop.?downs?\b|\bselect\b/, "drop"], [/\bbackgrounds?\b/, "ground"], [/\bcards?\b/, "card"], [/\bshop|\bbasket|\bcart\b|\bproduct|\bdelivery|\btracking/, "shop"], [/\bempty\b|no results?/, "empty"], [/\bsliders?\b|\bswitch(?:es)?\b|\btoggles?\b|\bstepper/, "ctl"], [/\bdialogs?\b|\bmodals?\b|\bpop.?ups?\b/, "ask"], [/\bnotif|\btoasts?\b|\balerts?\b/, "say"], [/\bshare\b|\bsocial\b/, "soc"], [/\btabs?\b/, "nav"], [/\bfeatures?\b/, "feature"], [/\bloading|\bskeleton|\bprogress/, "wait"], [/\bsection|\bfaq\b|\bquestions\b|\bpricing\b|\bprices?\b|\btimeline/, "sec"]];
 var LIKE = [["timetable", "schedule departure train bus programme times leave"], ["schedule", "timetable programme week plan"], ["login", "sign code password back account"], ["signin", "sign code password account"], ["signup", "join account email"], ["stock", "price shares market"], ["share", "price market"], ["crypto", "price market money"], ["trading", "price market money"], ["review", "say customers stars praise"], ["testimonial", "quote said voices"], ["pricing", "price plans pay"], ["price", "cost plans"], ["plan", "price compare"], ["video", "film play chapters"], ["music", "song play listen"], ["opening", "open hours today shut"], ["booking", "pick day hour reserve seats"], ["book", "pick day hour reserve"], ["reserve", "pick day hour seats"], ["table", "seats evening"], ["map", "place walk route near"], ["location", "map place walk"], ["faq", "questions answers"], ["question", "answer"], ["checkout", "pay card address basket"], ["cart", "basket bag"], ["payment", "pay card"], ["tracking", "parcel way delivery"], ["delivery", "parcel way day"], ["weather", "sun rain hours"], ["upload", "drop picture file"], ["photo", "picture"], ["image", "picture"], ["gallery", "pictures wall"], ["team", "people who work"], ["staff", "people who work"], ["newsletter", "email letter"], ["subscribe", "email letter"], ["contact", "write call reach"], ["notification", "notice bell"], ["health", "body sleep steps"], ["fitness", "body run steps"], ["energy", "house battery kwh"], ["menu", "dishes courses"], ["recipe", "steps cook"], ["donate", "give money"], ["calculator", "slide costs save"]];
 function find(words3, most = 8) {
   const said = String(words3).toLowerCase(), root = (w2) => w2.replace(/(?:ies)$/, "y").replace(/(?<=[a-z]{3})s$/, ""), split2 = (s) => s.split(/[^a-z0-9€]+/).filter((w2) => w2.length > 2 && !/^(?:the|and|for|with|that|this|from|some|part|section)$/.test(w2)).map(root);
-  const ask2 = split2(said.replace(/\blog in\b/g, "login").replace(/\bbook(?:ing)?\b(?= (?:a|an|in|the|time|day)\b)/, "book")), kinds = new Set(SAID2.filter(([re2]) => re2.test(said)).map(([, k2]) => k2)), also = [...new Set(LIKE.filter(([w2]) => ask2.includes(root(w2))).flatMap(([, l]) => split2(l)))].filter((w2) => !ask2.includes(w2));
+  const ask2 = split2(said.replace(/\blog in\b/g, "login").replace(/\bbook(?:ing)?\b(?= (?:a|an|in|the|time|day)\b)/, "book")), kinds = new Set(SAID3.filter(([re2]) => re2.test(said)).map(([, k2]) => k2)), also = [...new Set(LIKE.filter(([w2]) => ask2.includes(root(w2))).flatMap(([, l]) => split2(l)))].filter((w2) => !ask2.includes(w2));
   const all3 = components(), fit2 = (text2, w2) => new RegExp(`\\b${w2}s?\\b`, "i").test(text2) ? 1 : new RegExp(`\\b${w2}`, "i").test(text2) ? 0.4 : 0, worth = Object.fromEntries([...ask2, ...also].map((w2) => [w2, Math.log((all3.length + 1) / (1 + all3.filter((c) => fit2(`${c.id} ${c.title} ${c.use}`, w2)).length))]));
   const mark = (c, l) => l.reduce((n, w2) => n + worth[w2] * (3 * fit2(c.id.replaceAll("-", " "), w2) + 3 * fit2(c.title, w2) + 2 * fit2(c.use, w2) - fit2(c.not, w2)), 0);
   const score = (c) => {
@@ -28989,9 +29216,11 @@ var makeText2 = () => [`A first screen nobody else has`, "", ...MAKE.map(([a, b]
 
 // skills/anti-slop-design-pro/scripts/lib/text.mjs
 init_market();
+init_uses();
+init_manner();
 function directText(r) {
   const h = r.house, house2 = h ? [`House: ${h.name} (${h.how}${h.recoloured ? ", in your colour" : ""})`, `  known for: ${h.known}`, `  motion: ${h.moves}`, "  do instead of copying:", ...h.better.map((x) => `    - ${x}`), `  never take: ${h.never}`, ""] : [];
-  const out = [`Mode: ${r.mode}. ${MODES[r.mode]}`, "", ...r.use ? [`This is a ${r.use.name.toLowerCase()} (antislop use ${r.use.id}). The first screen owes them: ${r.use.first}.`, `Any of these must fit inside that. The look to leave: ${r.use.leave}`, ...r.mode !== "operate" && heroesFor(r.use.id).length ? [`First screens that suit it: ${heroesFor(r.use.id).map((x) => `${x.name.toLowerCase()} (${x.id})`).join("; ")}. antislop hero <id>; a real picture: antislop pictures "\u2026"`] : [], ""] : [], ...Object.keys(r.lent || {}).length ? [`From your references: ${Object.entries(r.lent).map(([p, id]) => `${p} from ${id}`).join(", ")}. Take the idea, never the page.`, ""] : [], ...r.market ? [...marketText(r.market.land), ""] : [], ...house2, "The page this subject always gets (do not build it, and do not build its mirror image):", ...r.rut.map((x) => `  - ${x}`)];
+  const out = [`Mode: ${r.mode}. ${MODES[r.mode]}`, "", ...r.manner ? [`The type of website decides the manner: ${mannerText(r.manner)}`, ""] : [], ...isService(r.subject || "") ? [SERVICE_NOTE, "From the directions below take type and colours only. The way the page is arranged stays the one people know.", ""] : [], ...r.use ? [`This is a ${r.use.name.toLowerCase()} (antislop use ${r.use.id}). The first screen owes them: ${r.use.first}.`, `Any of these must fit inside that. The look to leave: ${r.use.leave}`, ...r.mode !== "operate" && heroesFor(r.use.id).length ? [`First screens that suit it: ${heroesFor(r.use.id).map((x) => `${x.name.toLowerCase()} (${x.id})`).join("; ")}. antislop hero <id>; a real picture: antislop pictures "\u2026"`] : [], ""] : [], ...Object.keys(r.lent || {}).length ? [`From your references: ${Object.entries(r.lent).map(([p, id]) => `${p} from ${id}`).join(", ")}. Take the idea, never the page.`, ""] : [], ...r.market ? [...marketText(r.market.land), ""] : [], ...house2, "The page this subject always gets (do not build it, and do not build its mirror image):", ...r.rut.map((x) => `  - ${x}`)];
   for (const d of r.directions) out.push(
     "",
     h ? `${d.n}. ${d.composition.name}` : `${d.n}. ${d.voice.display} on ${d.ground.name}, ${d.composition.name}`,
@@ -29038,6 +29267,7 @@ var stressText = (r) => r.map((c) => `${c.broken.length ? "BROKEN" : "holds "}  
 // mcp/server.mjs
 init_scheme();
 init_world();
+init_manner();
 init_uses();
 
 // skills/anti-slop-design-pro/scripts/lib/sheet.mjs
@@ -30199,6 +30429,7 @@ var Brief = {
   material: array(_enum(MATERIALS)).min(1).default(["words"]).describe("What really exists, most important first. Do not list photographs you do not have"),
   tags: array(string2().max(40)).max(12).optional().describe("Extra leanings, such as loud, civic, craft, night, bilingual"),
   house: _enum(HOUSES.map((h) => h.id)).optional().describe("Work in this company\u2019s design system, when the person asks for its look: its colours, type, corners and motion. Set pins.hue for their own colour inside it"),
+  manner: _enum(MANNERS.map((m) => m.id)).optional().describe("How a website of this type is shown. Leave out: the type decides. " + MANNERS.map((m) => `${m.id}: ${m.for}`).join(". ")),
   round: number2().int().min(0).max(999).default(0).describe("Raise by one for a fresh deal on the same brief"),
   count: number2().int().min(1).max(5).default(3),
   pins: object({
@@ -30246,7 +30477,7 @@ function createServer({ local = false, project: project2 } = {}) {
     annotations: readOnly
   }, async ({ css, used, answers, ...b }) => {
     const told = answers ? tidy(parseAnswers(answers)).brief : project2?.brief() ?? null;
-    const r = direct({ ...b, wants: wantsOf(told, (hex2) => lch(hex2).h), house: b.house ?? project2?.design(), likes: project2?.worn() }, used ?? project2?.readLog() ?? []);
+    const r = direct({ ...b, manner: b.manner ?? told?.manner, trade: told?.trade, kind: told?.kind, wants: wantsOf(told, (hex2) => lch(hex2).h), house: b.house ?? project2?.design(), likes: project2?.worn() }, used ?? project2?.readLog() ?? []);
     if (css) {
       const d = r.directions[css - 1];
       if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`);
@@ -30261,7 +30492,9 @@ function createServer({ local = false, project: project2 } = {}) {
     description: `For ${USES.map((u) => u.name.toLowerCase()).join(", ")}: the visitor\u2019s questions, what the first screen owes them, three good ways to do it, what goes wrong with evidence, states people forget, and whose work to study. Use before designing any of these.`,
     inputSchema: object({ kind: string2().max(200).optional().describe("An id such as booking, or a sentence about the page. Leave out for the list") }),
     annotations: readOnly
-  }, async ({ kind }) => text2(kind ? useText(use(kind)) : usesList()));
+  }, async ({ kind }) => text2(kind ? `${useText(use(kind))}
+
+The manner for it: ${mannerText(mannerOf(kind))}` : usesList()));
   server.registerTool("antislop_sites", {
     title: "Who to study in a trade",
     description: "The leading sites of 330 trades across the world, with India and other regions, from charting (TradingView), brokers (Groww, Robinhood), quick commerce (Instamart, Blinkit) and phones (Apple, Samsung) to hospitals, farms and city halls: what to look at in each, what everybody in the trade does, what only the best do. Use before researching or designing anything for a business, and to offer the person sites they might like.",
@@ -31333,6 +31566,8 @@ function detailFaults(cwd = process.cwd()) {
 }
 
 // skills/anti-slop-design-pro/scripts/lib/plan.mjs
+init_uses();
+init_manner();
 var OUTLINE = ".antislop/outline.md";
 var KEYS3 = ["says", "does", "answers", "kept", "looks", "shows", "part", "states", "file", "state"];
 var at4 = (cwd) => join9(cwd, OUTLINE);
@@ -31346,7 +31581,7 @@ function readPlan(cwd = process.cwd()) {
     const top = /^#\s+(?:Outline:\s*)?(.+)$/.exec(l), head = /^##\s+(\S+)\s*(.*)$/.exec(l), line2 = /^([a-z]+):\s*(.*)$/i.exec(l);
     if (top) p.subject = top[1].trim();
     else if (head) p.parts.push(now = { name: head[1].toLowerCase(), title: head[2].trim() });
-    else if (line2 && !now && ["idea", "tokens", "must", "everyone"].includes(line2[1].toLowerCase())) p[line2[1].toLowerCase()] = line2[2].trim();
+    else if (line2 && !now && ["manner", "idea", "tokens", "must", "everyone"].includes(line2[1].toLowerCase())) p[line2[1].toLowerCase()] = line2[2].trim();
     else if (line2 && now && KEYS3.includes(line2[1].toLowerCase())) now[line2[1].toLowerCase()] = line2[2].trim();
     else if (l.trim() && !now) p.notes += `${l.trim()}
 `;
@@ -31371,9 +31606,11 @@ function coverage(p, r) {
   const list2 = (k2, mark) => (r?.sections?.[k2] || []).map((l, i) => ({ id: `${mark}${i + 1}`, text: plainOf(l) })), said = p.parts.map((s) => [s.name, new Set((s.answers || "").toUpperCase().match(/[QM]\d+/g) || [])]);
   return [...list2("Questions, in order", "Q"), ...list2("Must do", "M")].map((c) => ({ ...c, where: said.filter(([, has]) => has.has(c.id)).map(([n]) => n) }));
 }
+var ofPlan = (p) => mannerOf(p.subject, { said: MANNERS.some((m) => m.id === p.manner) ? p.manner : void 0 });
 function planFaults(p, r = null) {
   const out = [], seen2 = /* @__PURE__ */ new Set(), files = /* @__PURE__ */ new Set(), ids2 = new Set(components().map((c) => c.id));
   if (!p.idea) out.push("There is no idea yet: one line under the title, \u201Cidea: \u2026\u201D.");
+  if (p.manner && !MANNERS.some((m) => m.id === p.manner)) out.push(`There is no manner \u201C${p.manner}\u201D: ${MANNERS.map((m) => m.id).join(", ")}.`);
   if (p.everyone === "") out.push("\u201Ceveryone:\u201D is empty: which picture would every other maker of this page draw first? Write it down, so that ours is another one.");
   else if (p.everyone && p.idea && sameIdea(p.idea, p.everyone)) out.push(`The idea is the picture everyone draws (${sameIdea(p.idea, p.everyone)}). Of five makers who got one brief, four drew that; the one who did not came first. Take another thing out of this world.`);
   const bare3 = p.everyone === void 0 || !p.idea ? [] : p.parts.filter((s) => !s.shows && !s.name.startsWith("all/"));
@@ -31394,7 +31631,7 @@ function planFaults(p, r = null) {
   }
   return out;
 }
-function startPlan(subject, pages, kind, cwd = process.cwd(), r = null) {
+function startPlan(subject, pages, kind, cwd = process.cwd(), r = null, told = {}) {
   if (existsSync16(at4(cwd))) return false;
   const asked = r ? coverage({ parts: [] }, r).filter((c) => c.id[0] === "Q") : [], able = r?.sections?.["Must do"]?.map(plainOf).join("; ") || "";
   const slug3 = (t3) => t3.toLowerCase().replace(/[^a-z0-9 ]/g, "").split(" ").filter((w2) => w2.length > 2 && !/^(?:what|does|this|that|the|and|for|you|how|are|did|with|much|many|can|has|have|when|where|which|who|into)$/.test(w2)).slice(0, 2).join("-") || "more";
@@ -31415,12 +31652,13 @@ states:
   const body = asked.length ? pages.flatMap((page, i) => i ? [one(`${page}/first`, "What this page is for", "")] : [one(`${page}/first`, "The first screen", "", "", asked.slice(0, 3).map((c) => c.id).join(", ")), ...asked.slice(3).map((c) => one(`${page}/${named(c.text)}`, c.text, "", "", c.id))]) : pages.flatMap((page, i) => i ? [one(`${page}/first`, "What this page is for", "")] : [one(`${page}/first`, "The first screen", kind ? kind.first : ""), ...(kind?.asks.slice(1) ?? []).map((q2) => one(`${page}/${slug3(q2)}`, q2, ""))]);
   const t2 = `# Outline: ${subject}
 
-everyone:
-idea:
+manner: ${mannerOf(subject, told).id}
+${isService(subject) ? "" : "everyone:\n"}idea:
 must: ${able}
 tokens: .antislop/tokens.css
 
-<!-- everyone: the picture every other maker of this page would draw first (for a dog groomer: dogs in a row, small to giant). It is taken. idea: another one, out of this world, that can carry the whole page. -->
+${isService(subject) ? `<!-- ${SERVICE_NOTE}
+idea: the one thing that makes the job shorter than today. must: everything today\u2019s site can do, group by group. -->` : `<!-- everyone: the picture every other maker of this page would draw first (for a dog groomer: dogs in a row, small to giant). It is taken. idea: another one, out of this world, that can carry the whole page. -->`}
 <!-- must: the five or six things everybody who uses such a thing has to be able to do, separated by \u201C;\u201D. Each needs a section that does it. -->
 
 <!-- Here, as plain lines and not inside a comment: what every builder must know. What each colour means, the sums and names already shared, the example data used everywhere, what the client has not supplied. Every brief repeats it. -->
@@ -31494,7 +31732,7 @@ Words and pictures agree. What is for sale looks like the thing itself, its clot
 The main picture needs no key: more than three entries, change the form. The new idea sits on what people came for, not in a panel beside it.
 Where a choice has an answer (price, time, whether it fits), the largest words are that answer and rewrite themselves with it.
 One thing asks for attention, in a colour nothing else has. What compares comes at one press. A list to choose from stands best first, with the reason.
-Clean as a product at its launch: one subject to a view, real material in one light, a quiet even ground, few large words, sharp at 4K. No page of boxes: no border, panel or thin rule only to hold or separate. What opens, opens where it is. Professional: every shape made of data can be read off exactly, still until something changes.
+Finished as a product at its launch: real material in one light, everything on its line, sharp at 4K, no border or panel only to hold or separate. How new and how full it is, the manner below says. Professional: every shape made of data can be read off exactly, still until something changes.
 At 1440 by 900 nothing is cut through the middle at the lower edge. What stays while people scroll stays only beside its own subject.`;
 var RESEARCH = {
   users: ["Users", "who comes, and what they say themselves", "## Users, ## Uses, ## Must do, ## Questions, in order, ## In their words", "The brief is known: never copy it out, bring what it does not say. Search reviews, forums, questions and complaints about places of this kind and size, and open them. In their words: eight short lines as people wrote them, each with its link; praise and anger both. From those: who comes, the most frequent task first, what makes them give up, and every question from arriving to acting, in order, one a line. Must do: the five or six things every product of this kind lets people do, or it is not that kind of product (a trading desk: open a trade)."],
@@ -31569,7 +31807,7 @@ Answer in five lines: mended, left and why, what you doubt.`;
 Write .antislop/checked.md, worst first, at most 25 lines: section name, what happens, what should. False alarms in one line at the end.
 The sections: ${p.parts.map((s) => s.name).join(", ")}.
 Answer with the three worst, in one line each.`;
-  if (a === "read") return `Words for a reader who has never seen this page: references/critique.md, \u201CIf a second reader is available\u201D. Give them the address, the brief and nothing of your reasoning. Their answer goes into .antislop/read.md. A strong model, once. A second reader only if a mark is 7 or lower and you have mended what caused it.`;
+  if (a === "read") return `Words for a reader who has never seen this page: references/critique.md, \u201CIf a second reader is available\u201D.${isService(p.subject) ? " Add references/service.md, \u201CBefore you hand it over\u201D: they answer each of its lines, and mark \u201Cprofessional\u201D and \u201Ceasy\u201D first." : ""} Ask one thing more, before the marks: what type of website is this, and does it look like the finest of that type or like something else? (Meant: ${ofPlan(p).name.toLowerCase()}.) Give them the address, the brief and nothing of your reasoning. Their answer goes into .antislop/read.md. A strong model, once. A second reader only if a mark is 7 or lower and you have mended what caused it.`;
   const first = pagesOf(p)[0] === a, whole = p.parts.filter((s) => s.name.startsWith(`${a}/`) || first && s.name.startsWith("all/")), mine = b ? p.parts.filter((s) => s.name === `${a}/${b}`) : whole.filter((s) => !s.built).length ? whole.filter((s) => !s.built) : whole;
   if (!mine.length) throw new Error(`Nothing in the outline is called \u201C${what}\u201D. There are: ${p.parts.map((s) => s.name).join(", ")}.`);
   const all3 = components(), tokens = p.tokens && existsSync16(join9(cwd, p.tokens)) ? [...new Set([...readFileSync15(join9(cwd, p.tokens), "utf8").matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]))] : [];
@@ -31587,6 +31825,8 @@ ${p.notes.trim()}`,
     near5.length ? `Beside it, not yours, so do not repeat or change them: ${near5.map((s) => `${s.name} (${s.title || s.says})`).join("; ")}.` : "",
     tokens.length ? `Tokens in ${p.tokens}: ${tokens.slice(0, 70).join(" ")}` : `No tokens yet${p.tokens ? ` in ${p.tokens}` : ""}: antislop direct \u2026 --css 1 > ${p.tokens || ".antislop/tokens.css"} comes first.`,
     FLOOR,
+    mannerLine(ofPlan(p)),
+    isService(p.subject) && SERVICE_NOTE,
     mine.some((s) => /\.html$/.test(s.file)) ? "An .html section file holds <style>, then the markup in one <section>, then <script> if it needs one. No <html> or <head>: antislop plan join puts the page together." : "",
     `Write only ${mine.length > 1 ? "these files" : "this file"}. Run antislop lint on ${mine.length > 1 ? "them" : "it"}, look at it once (antislop peek <file> desktop phone: one small picture), mend, stop.`,
     "Answer in five lines or fewer: what you built, what was missing, what you doubt. No code."
@@ -34815,7 +35055,7 @@ init_uses();
 init_color();
 var LOCAL2 = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)(?:[:/]|$)/;
 var SIZES2 = { desktop: { viewport: { width: 1440, height: 900 } }, phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } };
-var KINDS = { nav: "Navigation bars", menu: "Menus and drop-downs", button: "Buttons", link: "Links", tabs: "Tabs", fold: "Folding parts", dialog: "Dialogs and sheets", form: "Forms", field: "Fields", choice: "Ticks, radios and switches", slider: "Sliders", scroller: "Side-scrolling rows", table: "Tables", picture: "Pictures", media: "Video and sound", frame: "Embedded pages", footer: "Footers" };
+var KINDS2 = { nav: "Navigation bars", menu: "Menus and drop-downs", button: "Buttons", link: "Links", tabs: "Tabs", fold: "Folding parts", dialog: "Dialogs and sheets", form: "Forms", field: "Fields", choice: "Ticks, radios and switches", slider: "Sliders", scroller: "Side-scrolling rows", table: "Tables", picture: "Pictures", media: "Video and sound", frame: "Embedded pages", footer: "Footers" };
 function parts2() {
   const clean2 = (t2) => String(t2 || "").replace(/\s+/g, " ").trim().slice(0, 60), shown = (e) => e.checkVisibility?.({ visibilityProperty: true, opacityProperty: true }) !== false && e.getBoundingClientRect().width > 0;
   const text2 = (e) => {
@@ -35489,7 +35729,7 @@ var OWES = {
   dashboard: [["when the figures were last updated", (s) => /updated|as of|live|ago|\d{1,2}:\d\d/i.test(s.words)]],
   video: [["something to play", (s) => s.kinds.media || s.kinds.frame || act(/play/i)(s)]]
 };
-var SAID3 = { "script-crash": /script fails/, "sideways-scroll": /scrolls sideways/, "focus-removed": /keyboard is on it/, "missing-alt": /no description$/, "unlabelled-field": /no label|only label/, "unnamed-button": /nothing says what it does/, "fake-control": /only a mouse/, "page-basics": /no title|which language|viewport/ };
+var SAID4 = { "script-crash": /script fails/, "sideways-scroll": /scrolls sideways/, "focus-removed": /keyboard is on it/, "missing-alt": /no description$/, "unlabelled-field": /no label|only label/, "unnamed-button": /nothing says what it does/, "fake-control": /only a mouse/, "page-basics": /no title|which language|viewport/ };
 var name = (url2) => url2.startsWith("file:") ? decodeURIComponent(url2.split("/").pop()) : new URL(url2).pathname || "/";
 var plain2 = (u) => u.split("#")[0].replace(/\/index\.html?$/, "/").replace(/(\w)\/$/, "$1");
 function start2(target) {
@@ -35681,7 +35921,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
     }
     const heard = (re2) => all3.some((w2) => re2.test(w2.what));
     for (const [r2, when2] of [[s.eyes, ""], [s.night, " in the dark version"]]) if (r2) for (const f3 of r2.findings.filter((q2) => !q2.waived && RULE[q2.id].family === "floor" && !(when2 && s.eyes.findings.some((z) => z.id === q2.id)))) {
-      if (SAID3[f3.id] && heard(SAID3[f3.id])) continue;
+      if (SAID4[f3.id] && heard(SAID4[f3.id])) continue;
       const twin2 = all3.find((w2) => w2.rule === f3.id && w2.when === when2);
       if (twin2) {
         if (f3.view && f3.view !== "source" && !twin2.sizes.includes(f3.view)) twin2.sizes.push(f3.view);
@@ -35772,7 +36012,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
   count2.dialog = Math.max(count2.dialog || 0, t2.dialog ? Math.ceil(t2.dialog / 2) : 0);
   t2.link = checked;
   g.link = checked - new Set(wrongLinks.map(([, w2]) => w2.part + w2.what)).size;
-  const every = [...whole, ...sites.flatMap((s) => s.wrong.map((w2) => ({ ...w2, on: s.name })))], by = (l) => every.filter((w2) => w2.level === l).length, r = { target, when: (/* @__PURE__ */ new Date()).toISOString(), took: Math.round((Date.now() - began) / 1e3), brief, kind: kind?.name || null, asked, owes, whole, pages: sites.map((s) => ({ id: s.id, name: s.name, url: s.url, title: s.sizes[0]?.page.title || "", dark: Boolean(s.dark), drift: s.v?.drift, over: s.v?.over || [], tells: (s.eyes?.findings || []).filter((f3) => !f3.waived && RULE[f3.id].family !== "floor").map((f3) => `${RULE[f3.id].tell.replace(/\.$/, "")}${f3.sample ? ` (${String(f3.sample).slice(0, 60)})` : ""}`), wrong: s.wrong.map(({ same: same2, key, rule, when: when2, ...w2 }) => w2), skipped: s.sizes.reduce((n, z) => n + z.skipped, 0) })), parts: Object.keys(KINDS).filter((k2) => count2[k2]).map((k2) => ({ kind: k2, name: KINDS[k2], found: count2[k2], tried: t2[k2] || 0, ok: g[k2] || 0 })), none: Object.keys(KINDS).filter((k2) => !count2[k2]), left, same: [...same], pressed: live.every((s) => s.sizes[0].pressed), must: by(1), should: by(2), could: by(3) };
+  const every = [...whole, ...sites.flatMap((s) => s.wrong.map((w2) => ({ ...w2, on: s.name })))], by = (l) => every.filter((w2) => w2.level === l).length, r = { target, when: (/* @__PURE__ */ new Date()).toISOString(), took: Math.round((Date.now() - began) / 1e3), brief, kind: kind?.name || null, asked, owes, whole, pages: sites.map((s) => ({ id: s.id, name: s.name, url: s.url, title: s.sizes[0]?.page.title || "", dark: Boolean(s.dark), drift: s.v?.drift, over: s.v?.over || [], tells: (s.eyes?.findings || []).filter((f3) => !f3.waived && RULE[f3.id].family !== "floor").map((f3) => `${RULE[f3.id].tell.replace(/\.$/, "")}${f3.sample ? ` (${String(f3.sample).slice(0, 60)})` : ""}`), wrong: s.wrong.map(({ same: same2, key, rule, when: when2, ...w2 }) => w2), skipped: s.sizes.reduce((n, z) => n + z.skipped, 0) })), parts: Object.keys(KINDS2).filter((k2) => count2[k2]).map((k2) => ({ kind: k2, name: KINDS2[k2], found: count2[k2], tried: t2[k2] || 0, ok: g[k2] || 0 })), none: Object.keys(KINDS2).filter((k2) => !count2[k2]), left, same: [...same], pressed: live.every((s) => s.sizes[0].pressed), must: by(1), should: by(2), could: by(3) };
   writeFileSync9(join11(resolve10(out), "checkup.json"), JSON.stringify(r, null, 2));
   const { checkupPage: checkupPage2 } = await Promise.resolve().then(() => (init_checkuppage(), checkuppage_exports));
   writeFileSync9(join11(resolve10(out), "index.html"), checkupPage2(r, LOOKS));
@@ -36194,7 +36434,7 @@ Hand them this address. They press \u201CPoint at a part\u201D, click something 
       if (!p) {
         const s = subject || subjectOf(b);
         if (!s) throw new Error("Of what? Give a subject.");
-        startPlan(s, pages?.length ? pages : ["home"], useOf(s), process.cwd(), r);
+        startPlan(s, pages?.length ? pages : ["home"], useOf(s), process.cwd(), r, { said: b?.manner, trade: b?.trade, kind: b?.kind });
       }
       return say2(planText(readPlan(), r));
     }

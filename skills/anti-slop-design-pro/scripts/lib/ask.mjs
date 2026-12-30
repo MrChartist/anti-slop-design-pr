@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { USES, useOf } from './uses.mjs';
 import { tradesOf } from './world.mjs';
+import { MANNERS, mannerOf } from './manner.mjs';
 
 export const BRIEF = '.antislop/brief.json';
 
@@ -32,6 +33,7 @@ export const QUESTIONS = [
   { key: 'what', need: true, ask: 'What is it called, and what does it do, in one sentence?' },
   { key: 'kind', need: true, ask: 'What kind of website is it?', from: () => USES.filter((u) => !['listing', 'checkout', 'signup', 'table', 'settings', 'done', 'pricing'].includes(u.id)).map((u) => [u.id, u.name]).concat([['other', 'Something else']]) },
   { key: 'trade', ask: 'What trade is it in? Then we can look at the best of that trade together.', eg: 'charting platform, quick commerce, farm shop' },
+  { key: 'manner', ask: 'Which manner suits a website of this type?', from: () => MANNERS.map((m) => [m.id, `${m.name}: ${m.for}`]) },
   { key: 'who', need: true, ask: 'Who comes to it, and what is the one thing they come to do?' },
   { key: 'love', need: true, ask: 'Which looks do you love? Up to three.', from: () => LOOKS.map((l) => [l.id, `${l.name}: ${l.say}`]).concat([['surprise', 'Surprise me']]) },
   { key: 'like', ask: 'One to three sites or apps you like, and what you like in each: colours, letters, shapes, movement, layout or feel?', eg: 'Apple for movement, YouTube for layout' },
@@ -43,7 +45,7 @@ export const QUESTIONS = [
   { key: 'have', ask: 'What do you already have?', from: () => Object.entries(HAVE) },
 ];
 const KEYS = QUESTIONS.map((q) => q.key), LISTS = ['love', 'have', 'pages', 'colours', 'hate', 'like'];
-const ALIAS = { industry: 'trade', business: 'trade', site: 'kind', type: 'kind', name: 'what', about: 'what', for: 'who', users: 'who', looks: 'love', look: 'love', style: 'love', sites: 'like', likes: 'like', references: 'like', movement: 'motion', color: 'colours', colors: 'colours', colour: 'colours', never: 'hate', avoid: 'hate', page: 'pages', material: 'have', mode: 'theme' };
+const ALIAS = { feel: 'manner', feeling: 'manner', character: 'manner', industry: 'trade', business: 'trade', site: 'kind', type: 'kind', name: 'what', about: 'what', for: 'who', users: 'who', looks: 'love', look: 'love', style: 'love', sites: 'like', likes: 'like', references: 'like', movement: 'motion', color: 'colours', colors: 'colours', colour: 'colours', never: 'hate', avoid: 'hate', page: 'pages', material: 'have', mode: 'theme' };
 
 /** "glass; soft" → ids. Their own word for a look is understood when it is near one. */
 const lookIds = (l) => [...new Set(l.flatMap((w) => { const q = w.toLowerCase().trim(); if (/surprise|anything|you choose|no idea/.test(q)) return ['surprise']; const hit = LOOKS.find((x) => x.id === q || x.name.toLowerCase() === q) || LOOKS.find((x) => x.re.test(q)); return hit ? [hit.id] : []; }))].slice(0, 3);
@@ -66,6 +68,7 @@ export function tidy(raw) {
   if (b.kind) { const u = USES.find((x) => x.id === b.kind.toLowerCase()) || useOf(b.kind) || USES.find((x) => x.name.toLowerCase().includes(b.kind.toLowerCase())); if (u) { if (u.id !== b.kind) b.kindSaid = b.kind; b.kind = u.id; } else { notes.push(`"${b.kind}" is not a kind this kit has notes on. It is kept as they said it.`); b.kindSaid = b.kind; b.kind = 'other'; } }
   if (b.trade) { const t = tradesOf(b.trade, 1)[0]; if (t) { if (t.id !== b.trade) b.tradeSaid = b.trade; b.trade = t.id; } else { notes.push(`"${b.trade}" is not a trade in the list of sites. It is kept as they said it.`); b.tradeSaid = b.trade; delete b.trade; } }
   if (b.love) { const ids = lookIds(b.love), lost = b.love.filter((w) => !lookIds([w]).length); if (lost.length) { notes.push(`Not a look this kit knows: ${lost.join(', ')}. Kept in their words; ask what they mean by it, or for one site that has it.`); b.loveSaid = lost; } b.love = ids; }
+  if (b.manner) { const q = b.manner.toLowerCase(), m = MANNERS.find((x) => x.id === q || x.name.toLowerCase() === q) || MANNERS.find((x) => q.includes(x.id) || q.includes(x.name.toLowerCase())) || (/futur|modern|next/.test(q) ? { id: 'launch' } : /old|tradition|timeless|formal/.test(q) ? { id: 'classic' } : /fun|kids/.test(q) ? { id: 'play' } : /profession|serious|business/.test(q) ? { id: 'trust' } : null); if (m) b.manner = m.id; else { notes.push(`"${b.manner}" is not a manner this kit has. There are: ${MANNERS.map((x) => x.id).join(', ')}.`); delete b.manner; } }
   if (b.motion) { const m = near(MOVES_LIKED, b.motion) || (/no|none|little/.test(b.motion) ? 'still' : /much|lot|great|scroll/.test(b.motion) ? 'show' : null); if (m) b.motion = m; else { notes.push(`How much it moves was not clear from "${b.motion}".`); delete b.motion; } }
   if (b.theme) { const t = near(THEMES, b.theme); if (t) b.theme = t; else { notes.push(`Light, dark or both? "${b.theme}" does not say.`); delete b.theme; } }
   if (b.have) b.have = [...new Set(b.have.map((w) => near(HAVE, w) || (/photo|picture|image/i.test(w) ? 'photos' : /price|time|number|menu/i.test(w) ? 'data' : /text|cop|word/i.test(w) ? 'words' : /screen|app/i.test(w) ? 'product' : w)))];
@@ -96,18 +99,19 @@ const low = (s) => s[0].toLowerCase() + s.slice(1);
 /** A few lines above every deal. */
 export function briefText(b) {
   if (!b) return ''; const l = (b.love || []).map((id) => LOOKS.find((x) => x.id === id)).filter(Boolean), kind = USES.find((u) => u.id === b.kind)?.name || b.kindSaid;
-  return [`They told you (${BRIEF}); it wins over anything dealt below:`, b.what && `  what      ${b.what}`, kind && `  kind      ${kind}`, (b.trade || b.tradeSaid) && `  trade     ${b.tradeSaid || b.trade}${b.trade ? `. Its measure: ${tradesOf(b.trade, 1)[0]?.sites.slice(0, 4).map((s) => s.n).join(', ')} (antislop sites ${b.trade})` : ''}`, b.who && `  who       ${b.who}`,
+  return [`They told you (${BRIEF}); it wins over anything dealt below:`, b.what && `  what      ${b.what}`, kind && `  kind      ${kind}`, (b.trade || b.tradeSaid) && `  trade     ${b.tradeSaid || b.trade}${b.trade ? `. Its measure: ${tradesOf(b.trade, 1)[0]?.sites.slice(0, 4).map((s) => s.n).join(', ')} (antislop sites ${b.trade})` : ''}`, b.manner && `  manner    ${low(MANNERS.find((m) => m.id === b.manner).name)}: ${MANNERS.find((m) => m.id === b.manner).is}`, b.who && `  who       ${b.who}`,
     ...l.flatMap((x) => [`  they love ${x.name.toLowerCase()}. ${x.do}`, `            not this: ${x.lazy}`]), b.love?.includes('surprise') && '  they love to be surprised: take the direction furthest from the usual', b.loveSaid && `            and in their words: ${b.loveSaid.join(', ')}`,
     b.like && `  they like ${b.like.join('; ')}`, b.motion && `  movement  ${low(MOVES_LIKED[b.motion][0])}`, b.theme && `  theme     ${low(THEMES[b.theme])}`, b.colours && `  colours   ${b.colours.join(', ')}`, b.hate && `  never     ${b.hate.join(', ')}`, b.pages && `  pages     ${b.pages.join(', ')}`, b.have && `  they have ${b.have.map((h) => HAVE[h] || h).join(', ')}`].filter(Boolean).join('\n');
 }
 
 const guess = (about) => { const u = about && useOf(about), t = about && tradesOf(about, 1)[0]; if (t) return `${u ? `It sounds like a ${u.name.toLowerCase()}, ` : 'It sounds like it is '}in this trade: ${t.name.toLowerCase()}. Say so and let them correct you.\nOffer as sites they might like: ${t.sites.slice(0, 6).map((s) => s.n).join(', ')}. What to look at in each: antislop sites ${t.id}\n\n`; return u ? `It sounds like this is a ${u.name.toLowerCase()}. Say so in question 2 and let them correct you.\n${u.study.length ? `Offer for question 5: ${u.study.join(', ')}.\n` : ''}\n` : ''; };
+const suits = (about, b) => { if (!about || b?.manner) return ''; const m = mannerOf(about, { trade: b?.trade, kind: b?.kind }); return `For this type of website the kit would choose: ${low(m.name)}, because ${m.why}${m.other ? `. Or: ${low(MANNERS.find((x) => x.id === m.other).name)}` : ''}. Say so when you ask, and let them choose another.\n\n`; };
 /** What to send them. One message, plain words, choices with letters. */
 export function askQuestions(b, about = '') {
   const left = QUESTIONS.filter((q) => !(b?.[q.key]?.length)), first = missing(b);
   if (!left.length) return `${briefText(b)}\n\nEverything is answered. Design from this, and do not ask again. To change one: antislop ask save "motion: still"`;
   const list = left.map((q, i) => `${i + 1}. ${q.ask}${q.eg ? ` (For example: ${q.eg}.)` : ''}${q.from ? `\n${q.from().map(([, n], j) => `     ${String.fromCharCode(97 + j)}) ${n}`).join('\n')}` : ''}`).join('\n');
-  return `${b ? `${briefText(b)}\n\n` : ''}${first.length ? `Ask before designing. Send this in one message, in their language, and wait:` : 'The needed answers are here. These are still open; ask them only if the work depends on it:'}\n\n${list}\n\n${guess(about)}Leave out what the project or their message already answers, and say what you took from it. Easier for them: \`antislop ask --out ask.html\` draws every look as a picture to click, and gives one line to send back.
+  return `${b ? `${briefText(b)}\n\n` : ''}${first.length ? `Ask before designing. Send this in one message, in their language, and wait:` : 'The needed answers are here. These are still open; ask them only if the work depends on it:'}\n\n${list}\n\n${suits(about || [b?.what, b?.kindSaid].filter(Boolean).join('. '), b)}${guess(about)}Leave out what the project or their message already answers, and say what you took from it. Easier for them: \`antislop ask --out ask.html\` draws every look as a picture to click, and gives one line to send back.
 Then keep the answers. Codes: ${QUESTIONS.filter((q) => q.from && q.key !== 'kind').map((q) => `${q.key} ${q.from().map(([k]) => k).join('|')}`).join('; ')}.
   antislop ask save "what: …; kind: ${USES[0].id}; who: …; love: glass, soft; motion: small; theme: light; colours: …; hate: …; pages: home, …; have: photos, data"
 A site they like also goes into: antislop like <site> --for <what they like in it>

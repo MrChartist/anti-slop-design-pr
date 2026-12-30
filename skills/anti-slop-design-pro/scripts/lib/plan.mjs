@@ -4,6 +4,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { components, find } from './components.mjs';
 import { readDetails } from './details.mjs';
+import { isService, SERVICE_NOTE } from './uses.mjs';
+import { MANNERS, mannerLine, mannerOf } from './manner.mjs';
 
 export const OUTLINE = '.antislop/outline.md';
 const KEYS = ['says', 'does', 'answers', 'kept', 'looks', 'shows', 'part', 'states', 'file', 'state'];
@@ -18,7 +20,7 @@ export function readPlan(cwd = process.cwd()) {
     const top = /^#\s+(?:Outline:\s*)?(.+)$/.exec(l), head = /^##\s+(\S+)\s*(.*)$/.exec(l), line = /^([a-z]+):\s*(.*)$/i.exec(l);
     if (top) p.subject = top[1].trim();
     else if (head) p.parts.push(now = { name: head[1].toLowerCase(), title: head[2].trim() });
-    else if (line && !now && ['idea', 'tokens', 'must', 'everyone'].includes(line[1].toLowerCase())) p[line[1].toLowerCase()] = line[2].trim();
+    else if (line && !now && ['manner', 'idea', 'tokens', 'must', 'everyone'].includes(line[1].toLowerCase())) p[line[1].toLowerCase()] = line[2].trim();
     else if (line && now && KEYS.includes(line[1].toLowerCase())) now[line[1].toLowerCase()] = line[2].trim();
     else if (l.trim() && !now) p.notes += `${l.trim()}\n`; // what the chief wants every builder to know
     else if (l.trim() && now) now.more = `${now.more || ''}${l.trim()}\n`;
@@ -39,10 +41,12 @@ export function coverage(p, r) {
   return [...list('Questions, in order', 'Q'), ...list('Must do', 'M')].map((c) => ({ ...c, where: said.filter(([, has]) => has.has(c.id)).map(([n]) => n) }));
 }
 
+const ofPlan = (p) => mannerOf(p.subject, { said: MANNERS.some((m) => m.id === p.manner) ? p.manner : undefined });
 /** What is wrong with the outline itself, before anybody builds from it. With the research, also what people ask and nobody answers. */
 export function planFaults(p, r = null) {
   const out = [], seen = new Set(), files = new Set(), ids = new Set(components().map((c) => c.id));
   if (!p.idea) out.push('There is no idea yet: one line under the title, “idea: …”.');
+  if (p.manner && !MANNERS.some((m) => m.id === p.manner)) out.push(`There is no manner “${p.manner}”: ${MANNERS.map((m) => m.id).join(', ')}.`);
   if (p.everyone === '') out.push('“everyone:” is empty: which picture would every other maker of this page draw first? Write it down, so that ours is another one.');
   else if (p.everyone && p.idea && sameIdea(p.idea, p.everyone)) out.push(`The idea is the picture everyone draws (${sameIdea(p.idea, p.everyone)}). Of five makers who got one brief, four drew that; the one who did not came first. Take another thing out of this world.`);
   const bare = p.everyone === undefined || !p.idea ? [] : p.parts.filter((s) => !s.shows && !s.name.startsWith('all/'));
@@ -63,7 +67,7 @@ export function planFaults(p, r = null) {
 }
 
 /** A first outline: the questions this kind of page has to answer, in their order, each as a named section. */
-export function startPlan(subject, pages, kind, cwd = process.cwd(), r = null) {
+export function startPlan(subject, pages, kind, cwd = process.cwd(), r = null, told = {}) {
   if (existsSync(at(cwd))) return false;
   const asked = r ? coverage({ parts: [] }, r).filter((c) => c.id[0] === 'Q') : [], able = r?.sections?.['Must do']?.map(plainOf).join('; ') || '';
   const slug = (t) => t.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' ').filter((w) => w.length > 2 && !/^(?:what|does|this|that|the|and|for|you|how|are|did|with|much|many|can|has|have|when|where|which|who|into)$/.test(w)).slice(0, 2).join('-') || 'more';
@@ -72,12 +76,13 @@ export function startPlan(subject, pages, kind, cwd = process.cwd(), r = null) {
   const body = asked.length ? pages.flatMap((page, i) => i ? [one(`${page}/first`, 'What this page is for', '')] : [one(`${page}/first`, 'The first screen', '', '', asked.slice(0, 3).map((c) => c.id).join(', ')), ...asked.slice(3).map((c) => one(`${page}/${named(c.text)}`, c.text, '', '', c.id))]) : pages.flatMap((page, i) => i ? [one(`${page}/first`, 'What this page is for', '')] : [one(`${page}/first`, 'The first screen', kind ? kind.first : ''), ...(kind?.asks.slice(1) ?? []).map((q) => one(`${page}/${slug(q)}`, q, ''))]);
   const t = `# Outline: ${subject}
 
-everyone:
-idea:
+manner: ${mannerOf(subject, told).id}
+${isService(subject) ? '' : 'everyone:\n'}idea:
 must: ${able}
 tokens: .antislop/tokens.css
 
-<!-- everyone: the picture every other maker of this page would draw first (for a dog groomer: dogs in a row, small to giant). It is taken. idea: another one, out of this world, that can carry the whole page. -->
+${isService(subject) ? `<!-- ${SERVICE_NOTE}
+idea: the one thing that makes the job shorter than today. must: everything today’s site can do, group by group. -->` : `<!-- everyone: the picture every other maker of this page would draw first (for a dog groomer: dogs in a row, small to giant). It is taken. idea: another one, out of this world, that can carry the whole page. -->`}
 <!-- must: the five or six things everybody who uses such a thing has to be able to do, separated by “;”. Each needs a section that does it. -->
 
 <!-- Here, as plain lines and not inside a comment: what every builder must know. What each colour means, the sums and names already shared, the example data used everywhere, what the client has not supplied. Every brief repeats it. -->
@@ -132,7 +137,7 @@ Words and pictures agree. What is for sale looks like the thing itself, its clot
 The main picture needs no key: more than three entries, change the form. The new idea sits on what people came for, not in a panel beside it.
 Where a choice has an answer (price, time, whether it fits), the largest words are that answer and rewrite themselves with it.
 One thing asks for attention, in a colour nothing else has. What compares comes at one press. A list to choose from stands best first, with the reason.
-Clean as a product at its launch: one subject to a view, real material in one light, a quiet even ground, few large words, sharp at 4K. No page of boxes: no border, panel or thin rule only to hold or separate. What opens, opens where it is. Professional: every shape made of data can be read off exactly, still until something changes.
+Finished as a product at its launch: real material in one light, everything on its line, sharp at 4K, no border or panel only to hold or separate. How new and how full it is, the manner below says. Professional: every shape made of data can be read off exactly, still until something changes.
 At 1440 by 900 nothing is cut through the middle at the lower edge. What stays while people scroll stays only beside its own subject.`;
 
 const RESEARCH = {
@@ -162,7 +167,7 @@ export function giveText(p, what, { subject = p?.subject, brief = '', cwd = proc
     return `You mend what others have marked. The idea, the order, the facts and the look stand: do not touch them. ${p.subject}.\n${open.length ? `\nMarked (place: left, top, width, height on the page at ${'1440 or 390'} wide):\n${open.map((m) => `  ${String(m.n).padStart(3)}  ${m.view} ${m.box.join(',')}  ${m.kind === 'eyes' ? m.say : `“${m.about}” ${m.say}`}`).join('\n')}\n` : ''}${read ? '\nAlso what the reader wrote in .antislop/read.md, the heaviest first.\n' : ''}\nThe sections: ${files}.\nFind the lines that do it (grep), do not read the whole page. Mend at the cause: a token, a grid, a shared rule; one rule may close five marks. Change those lines only, never write a file out again.\nThen look once: antislop peek <page> desktop phone, and the marked places close up on the same sheet (desktop:left,top,width,height). When it is right: antislop details done <numbers>. A mark you think is wrong: details leave <number> --why.\nAnswer in five lines: mended, left and why, what you doubt.`;
   }
   if (a === 'check') return `You use the site, you do not change it. ${p.subject}.\n\n1. Run: antislop checkup <folder or address> --out .antislop/checkup\n2. Go through what it lists. Open the picture of each. Is it really wrong for a visitor? Some alarms are false.\n3. Then use each page once yourself, as somebody who came for this: ${p.parts.filter((s) => s.does).map((s) => s.does).slice(0, 5).join('; ') || 'the main thing of each page'}.${p.must ? ` And each of these, from beginning to end: ${p.must}.` : ''} At phone size too.\n\nWrite .antislop/checked.md, worst first, at most 25 lines: section name, what happens, what should. False alarms in one line at the end.\nThe sections: ${p.parts.map((s) => s.name).join(', ')}.\nAnswer with the three worst, in one line each.`;
-  if (a === 'read') return `Words for a reader who has never seen this page: references/critique.md, “If a second reader is available”. Give them the address, the brief and nothing of your reasoning. Their answer goes into .antislop/read.md. A strong model, once. A second reader only if a mark is 7 or lower and you have mended what caused it.`;
+  if (a === 'read') return `Words for a reader who has never seen this page: references/critique.md, “If a second reader is available”.${isService(p.subject) ? ' Add references/service.md, “Before you hand it over”: they answer each of its lines, and mark “professional” and “easy” first.' : ''} Ask one thing more, before the marks: what type of website is this, and does it look like the finest of that type or like something else? (Meant: ${ofPlan(p).name.toLowerCase()}.) Give them the address, the brief and nothing of your reasoning. Their answer goes into .antislop/read.md. A strong model, once. A second reader only if a mark is 7 or lower and you have mended what caused it.`;
   const first = pagesOf(p)[0] === a, whole = p.parts.filter((s) => s.name.startsWith(`${a}/`) || (first && s.name.startsWith('all/'))), mine = b ? p.parts.filter((s) => s.name === `${a}/${b}`) : whole.filter((s) => !s.built).length ? whole.filter((s) => !s.built) : whole; // a page: what is still open of it, and with the first page what stands on all of them
   if (!mine.length) throw new Error(`Nothing in the outline is called “${what}”. There are: ${p.parts.map((s) => s.name).join(', ')}.`);
   const all = components(), tokens = p.tokens && existsSync(join(cwd, p.tokens)) ? [...new Set([...readFileSync(join(cwd, p.tokens), 'utf8').matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]))] : [];
@@ -170,7 +175,7 @@ export function giveText(p, what, { subject = p?.subject, brief = '', cwd = proc
   const near = p.parts.filter((s) => !mine.includes(s) && (s.name.startsWith('all/') || s.name.startsWith(`${a}/`)));
   return [`You build ${mine.length > 1 ? `these ${mine.length} sections, one after the other` : 'this one section'} of: ${p.subject}.`, p.idea && `The idea of the whole: ${p.idea}`, p.notes && `\nFrom the chief:\n${p.notes.trim()}`, '', mine.map(slice).join('\n\n'), '',
     near.length ? `Beside it, not yours, so do not repeat or change them: ${near.map((s) => `${s.name} (${s.title || s.says})`).join('; ')}.` : '',
-    tokens.length ? `Tokens in ${p.tokens}: ${tokens.slice(0, 70).join(' ')}` : `No tokens yet${p.tokens ? ` in ${p.tokens}` : ''}: antislop direct … --css 1 > ${p.tokens || '.antislop/tokens.css'} comes first.`, FLOOR,
+    tokens.length ? `Tokens in ${p.tokens}: ${tokens.slice(0, 70).join(' ')}` : `No tokens yet${p.tokens ? ` in ${p.tokens}` : ''}: antislop direct … --css 1 > ${p.tokens || '.antislop/tokens.css'} comes first.`, FLOOR, mannerLine(ofPlan(p)), isService(p.subject) && SERVICE_NOTE,
     mine.some((s) => /\.html$/.test(s.file)) ? 'An .html section file holds <style>, then the markup in one <section>, then <script> if it needs one. No <html> or <head>: antislop plan join puts the page together.' : '',
     `Write only ${mine.length > 1 ? 'these files' : 'this file'}. Run antislop lint on ${mine.length > 1 ? 'them' : 'it'}, look at it once (antislop peek <file> desktop phone: one small picture), mend, stop.`, 'Answer in five lines or fewer: what you built, what was missing, what you doubt. No code.'].filter((l) => l !== false && l != null).join('\n').replace(/\n{3,}/g, '\n\n');
 }

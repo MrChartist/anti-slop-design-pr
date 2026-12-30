@@ -49,7 +49,7 @@ const project = {
   async flow({ do: what = 'where', name, subject, pages }) {
     const p = readPlan(), r = readResearch(), b = readBrief(), say = (t) => t.replaceAll('antislop flow', 'antislop_flow').replace(/antislop plan give ([\w/<>-]+)/g, 'antislop_flow with do: give, name: $1').replaceAll('antislop plan parts', 'antislop_flow with do: parts');
     if (what === 'where') return say(flowText(readFlow()));
-    if (what === 'plan') { if (!p) { const s = subject || subjectOf(b); if (!s) throw new Error('Of what? Give a subject.'); startPlan(s, pages?.length ? pages : ['home'], useOf(s), process.cwd(), r); } return say(planText(readPlan(), r)); }
+    if (what === 'plan') { if (!p) { const s = subject || subjectOf(b); if (!s) throw new Error('Of what? Give a subject.'); startPlan(s, pages?.length ? pages : ['home'], useOf(s), process.cwd(), r, { said: b?.manner, trade: b?.trade, kind: b?.kind }); } return say(planText(readPlan(), r)); }
     if (what === 'give') return giveText(p, name, { subject: p?.subject || subjectOf(b), brief: b ? briefText(b) : '' }); // for a worker with a shell: its commands stay as they are
     if (what === 'try' || what === 'keep') { if (!name) throw new Error('Which file?'); const k = what === 'keep' ? await keepPart(name) : await fit(existsSync(name) ? readPart(readFileSync(name, 'utf8'), name) : component(name)); return `${fitText(k)}${what === 'keep' ? `\n  ${k.kept ? `kept: ${k.kept}` : 'not kept'}` : ''}`; }
     if (!p) throw new Error('There is no outline yet: do: plan with a subject.');

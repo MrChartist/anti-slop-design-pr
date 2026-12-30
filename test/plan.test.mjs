@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { find, kindsText } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
 import { giveText, joinPages, markPart, planFaults, planText, readPlan, startPlan } from '../skills/anti-slop-design-pro/scripts/lib/plan.mjs';
 import { readResearch } from '../skills/anti-slop-design-pro/scripts/lib/research.mjs';
-import { useOf } from '../skills/anti-slop-design-pro/scripts/lib/uses.mjs';
+import { isService, useOf } from '../skills/anti-slop-design-pro/scripts/lib/uses.mjs';
 
 const CLI = fileURLToPath(new URL('../skills/anti-slop-design-pro/scripts/cli.mjs', import.meta.url)), folder = () => mkdtempSync(join(tmpdir(), 'antislop-plan-'));
 const put = (d, f, t) => { mkdirSync(join(d, f, '..'), { recursive: true }); writeFileSync(join(d, f), t); };
@@ -81,4 +81,12 @@ test('nobody has to read a list of a thousand parts', () => {
 test('the guide that every session carries stays small', () => {
   const at = new URL('../skills/anti-slop-design-pro/', import.meta.url), t = readFileSync(new URL('SKILL.md', at), 'utf8'); assert.ok(t.length < 15000, String(t.length));
   for (const [, f] of t.matchAll(/`(references\/[\w-]+\.md)`/g)) assert.ok(existsSync(new URL(f, at)), f);
+});
+
+test('a service people depend on is told: professional and easy first', () => {
+  for (const s of ["the website of India's road transport service, parivahan.gov.in", 'the weather service of the country, for everybody', 'amazon.in, the shop that sells everything', 'home page of a bank', 'a hospital in Pune: appointments and reports', 'the railway: trains and tickets', 'local classifieds, like craigslist']) assert.ok(isService(s), s);
+  for (const s of ['a bakery that takes orders', 'a dashboard for crypto traders', 'a dog groomer in Leeds', 'a poster about a railway', 'a food bank in Leeds', 'a landing page for a notes app', 'a tea shop']) assert.ok(!isService(s), s);
+  const d = folder(); startPlan("the website of India's road transport service", ['home'], null, d); const p = readPlan(d); assert.equal(p.everyone, undefined);
+  assert.match(readFileSync(join(d, '.antislop/outline.md'), 'utf8'), /professional and easy is the idea/); assert.match(giveText(p, 'home', { cwd: d }), /no slider for a date/); assert.match(giveText(p, 'read', { cwd: d }), /service\.md/);
+  const e = folder(); startPlan('a bakery that takes orders', ['home'], null, e); assert.doesNotMatch(giveText(readPlan(e), 'home', { cwd: e }), /People depend/);
 });

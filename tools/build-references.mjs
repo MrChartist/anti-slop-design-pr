@@ -1,5 +1,6 @@
 import { buttonsDoc } from '../skills/anti-slop-design-pro/scripts/lib/makes.mjs';
 import { heroesDoc } from '../skills/anti-slop-design-pro/scripts/lib/heroes.mjs';
+import { mannersDoc } from '../skills/anti-slop-design-pro/scripts/lib/manner.mjs';
 import { usesDoc } from '../skills/anti-slop-design-pro/scripts/lib/uses.mjs';
 // Writes the two generated references from the engine, so the prose can never disagree with the code.
 // `--check` fails when they are out of date.
@@ -102,7 +103,7 @@ ${h.better.map((x) => `- **Better:** ${x}`).join('\n')}
 | dark | ${list(h.dark)} |
 `).join('\n')}`;
 let stale = 0;
-for (const [name, text] of [['tells.md', tells], ['hand.md', hand], ['houses.md', houses], ['uses.md', usesDoc()], ['heroes.md', heroesDoc()], ['buttons.md', buttonsDoc()],
+for (const [name, text] of [['tells.md', tells], ['hand.md', hand], ['houses.md', houses], ['uses.md', usesDoc()], ['manner.md', mannersDoc()], ['heroes.md', heroesDoc()], ['buttons.md', buttonsDoc()],
   ...workers('${CLAUDE_PLUGIN_ROOT}/skills/anti-slop-design-pro').map(([n, t]) => [`../../../agents/${n}.md`, t])]) { // the plugin's own four workers
   const p = new URL(name, dir); let was = ''; try { was = readFileSync(p, 'utf8'); } catch { /* first build */ }
   if (was === text) continue;

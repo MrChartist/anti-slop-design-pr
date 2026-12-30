@@ -46,7 +46,7 @@ A sub-agent, another model or a person. Give them the screenshots, the address a
 > 5. What would make a visitor hesitate, and does the page answer it?
 > 6. Compare the phone with the computer: which fact, price, label or button is missing or lost its name?
 > 7. At most 400 words for all of it. Marks from 1 to 10. Use the whole scale: 5 is ordinary, 7 is good, 9 you would show other people. For each, the one thing that keeps it from being higher.
->    *clear*: a stranger knows in five seconds what it is, whether it is for them, and what to do. *own*: it could only be this subject. *made*: alignment, type, spacing, pictures, nothing stranded, both sizes. *works*: controls answer, forms help, a keyboard gets everywhere. *brief*: does what was asked, invents nothing. *live*: would you put it live for a paying client today?
+>    *clear*: a stranger knows in five seconds what it is, whether it is for them, and what to do. *own*: it could only be this subject (for a service people depend on, `service.md`, *professional* instead: the head of that office would put it live on Monday). *made*: alignment, type, spacing, pictures, nothing stranded, both sizes. *works*: controls answer, forms help, a keyboard gets everywhere. *brief*: does what was asked, invents nothing. *live*: would you put it live for a paying client today?
 
 When that is written, and not before, give them the head of the outline and its `shows` lines:
 
