@@ -24,5 +24,6 @@ test('the check names what the new page lost: by name, by address, and not what 
   writeFileSync(join(dir, 'index.html'), '<a href="https://roads.example/transfer">Sell my car</a><p>Renewal</p><a href="https://pay.example.org/fine">Fines</a>'); writeFileSync(join(dir, 'data.js'), 'const x = { n: "Road tax" };');
   assert.deepEqual(lost(text, [dir]).lost.map((w) => w.name), ['No Objection Certificate', 'Contact us']);
   const said = text.replace(/(- Contact us <[^>]+>)/, '$1  dropped: the number stands on every page'), r = lost(said, [dir]); assert.deepEqual(r.lost.map((w) => w.name), ['No Objection Certificate']);
+  writeFileSync(join(dir, 'app.js'), "const at = 'https://roads.example/' + 'objection-form'"); assert.equal(lost('- Objection <https://roads.example/content/objection-form>', [dir]).lost.length, 0);
   assert.match(lostText(r), /1 of the 6/); assert.throws(() => lost(text, [join(dir, 'no')]), /No file or folder/);
 });

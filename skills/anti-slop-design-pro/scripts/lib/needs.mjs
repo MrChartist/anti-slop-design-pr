@@ -80,10 +80,12 @@ const files = (p) => (statSync(p).isDirectory() ? readdirSync(p).filter((n) => !
 export function lost(needs, paths) {
   const all = paths.flatMap((p) => { if (!existsSync(p)) throw new Error(`No file or folder “${p}”.`); return files(p); }).filter((f) => !f.endsWith('needs.md')).map((f) => readFileSync(f, 'utf8')).join('\n');
   const words = ` ${key(all.replace(/&amp;/g, '&').replace(/<[^>]{0,400}>/g, ' '))} `, links = all.replace(/&amp;/g, '&'), seen = new Set(), out = []; let n = 0;
+  // pages often keep their addresses in pieces: https://site + '/content/' + 'renewal'; a last piece that is long enough speaks for itself
+  const tail = (p) => { const t = p.split('/').pop(); return t.length > 7 && !/^(?:index|home|welcome|login|default|download)\b/i.test(t) && new RegExp(`['"\`/]${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}['"\`#?]`).test(links); };
   for (const l of needs.split('\n')) {
     const m = /^- (.+?)(?: <([^>\s]+)>)?(\s+dropped:.*)?$/.exec(l); if (!m || seen.has(key(m[1]))) continue; seen.add(key(m[1])); n++; if (m[3]) continue;
     const path = (m[2] || '').replace(/^https?:\/\/(?:www\.)?/, '').replace(/[/#?]+$/, '');
-    if (words.includes(` ${key(m[1])} `) || (path.includes('/') && links.includes(path))) continue; out.push({ name: m[1], to: m[2] || '' });
+    if (words.includes(` ${key(m[1])} `) || (path.includes('/') && (links.includes(path) || tail(path)))) continue; out.push({ name: m[1], to: m[2] || '' });
   }
   return { of: n, lost: out };
 }
