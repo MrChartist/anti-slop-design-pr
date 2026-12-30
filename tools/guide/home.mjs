@@ -87,10 +87,18 @@ along($('#way'), 'way'); along($('#phones'), 'apps', true);
 /* ---- take it */
 const wayIn = (b) => { for (const x of $$('[data-way-in]')) x.ariaPressed = String(x === b); for (const p of $$('[data-in]')) p.hidden = p.dataset.in !== b.dataset.wayIn; };
 for (const b of $$('[data-way-in]')) b.onclick = () => wayIn(b);
-/* Offered only where it runs: mcp/site.mjs marks the page, and the address is the one the page stands at. */
-if (document.documentElement.matches('[data-served]')) {
-  const at = `${location.origin}/mcp`, b = $('[data-way-in=connector]'), [paste, type] = $$('[data-in=connector] [data-take]');
-  b.hidden = false; $('#ways').textContent = 'five'; for (const [e, words] of [[paste, at], [type, `claude mcp add --transport http anti-slop ${at}`]]) { e.dataset.take = words; $('code', e).textContent = words; }
-  const asked = () => { if (location.hash === '#connector') { wayIn(b); $('#get').scrollIntoView(); } }; addEventListener('hashchange', asked); asked();
+/* The connector: its address, then the line each app wants. Beside a running connector (mcp/site.mjs marks the page) the address is the page's own. */
+{
+  const at = document.documentElement.matches('[data-served]') ? `${location.origin}/mcp` : 'https://onpurpose.mrchartist.com/mcp', first = $('#mcp-at'), take = $('#app-take'), apps = $$('[data-app]');
+  if (first.dataset.take !== at) { first.dataset.take = at; $('code', first).textContent = at; }
+  const LINES = {
+    code: [`claude mcp add --transport http on-purpose ${at}`, 'In a terminal, in your project. Then /mcp in Claude Code shows it connected.'],
+    cursor: [JSON.stringify({ mcpServers: { 'on-purpose': { url: at } } }), 'Save it as .cursor/mcp.json in your project. If you have that file, add only the “on-purpose” part.'],
+    vscode: [JSON.stringify({ servers: { 'on-purpose': { type: 'http', url: at } } }), 'Save it as .vscode/mcp.json in your project. If you have that file, add only the “on-purpose” part.'],
+    own: ['claude mcp add on-purpose -- npx -y github:MrChartist/on-purpose#kit mcp', 'Runs on your own computer, with Node.js 22 or newer. It can also open your pages and check them.'],
+  };
+  const app = (b) => { for (const x of apps) x.ariaPressed = String(x === b); const [line, says] = LINES[b.dataset.app]; take.dataset.take = line; $('code', take).textContent = line; $('#app-says').textContent = says; };
+  for (const b of apps) b.onclick = () => app(b); app(apps[0]);
+  const asked = () => { if (/^#(?:connector|mcp)$/.test(location.hash)) { wayIn($('[data-way-in=mcp]')); $('#get').scrollIntoView(); } }; addEventListener('hashchange', asked); asked();
 }
 }

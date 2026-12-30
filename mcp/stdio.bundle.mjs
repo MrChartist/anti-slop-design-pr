@@ -761,12 +761,17 @@ ${l}${near(t2)}
 Open at least three, one of them from outside the first two. Then: antislop like "${t2.sites[0].n}" --for layout
 Take how it works, never the name, logo, words or pictures. What they all share is expected; what they all look like is what to leave.`;
 }
-var HERE, FILE, kept, world, trades, SAYS, NEAR, plain, stem, words, STOP, index, indexed, rare, weight, parts, partOf, lands, where, inOrder, near, tradesList;
+var HERE, FILE, kept, NONE2, disk, world, trades, SAYS, NEAR, plain, stem, words, STOP, index, indexed, rare, weight, parts, partOf, lands, where, inOrder, near, tradesList;
 var init_world = __esm({
   "skills/anti-slop-design-pro/scripts/lib/world.mjs"() {
     HERE = dirname(fileURLToPath(import.meta.url));
     FILE = [join(HERE, "../../assets/world.json"), join(HERE, "../skills/anti-slop-design-pro/assets/world.json")].find(existsSync);
-    world = () => kept ??= JSON.parse(readFileSync(FILE, "utf8"));
+    NONE2 = { groups: [] };
+    disk = () => {
+      const t2 = readFileSync(FILE, "utf8");
+      return t2 ? JSON.parse(t2) : null;
+    };
+    world = () => (kept ??= disk()) ?? NONE2;
     trades = () => world().groups.flatMap((g) => g.trades.map((t2) => ({ ...t2, group: g.name })));
     SAYS = [[/\b(?:buy(?:ing)? (?:and|or|&) sell(?:ing)?|buy sell|second ?hand goods|olx)\b/, ["marketplace", "classifieds"]], [/\b(?:shopping|online shop|online store|e ?commerce|ecom)\b/, ["marketplace", "grocery"]], [/\b(?:trading|traders?|stock market)\b/, ["charting", "broker"]], [/\btak(?:e|es|ing) orders\b/, ["shop-platform"]]];
     NEAR = [["charting", "broker", "crypto-exchange"], ["marketplace", "classifieds", "quick-commerce"], ["quick-commerce", "grocery", "food-delivery"], ["phones", "computers", "refurbished"], ["bank", "neobank", "payments"]];
@@ -36555,7 +36560,7 @@ ${JSON.stringify({ light: h.light, dark: h.dark, text: h.text, motion: h.motion 
 };
 var start3 = () => {
   serveStdio(() => createServer({ local: true, project }));
-  console.error("On Purpose: MCP server on stdio");
+  console.error(process.stdin.isTTY ? "On Purpose is running and waits for an app to speak to it. Nothing is wrong: this command is for your editor, not for a terminal.\nIn Claude Code: claude mcp add on-purpose -- npx -y github:MrChartist/on-purpose#kit mcp\nIn other apps: https://onpurpose.mrchartist.com/#mcp\nCtrl+C stops it here." : "On Purpose: MCP server on stdio");
 };
 if (process.argv[1] && realpathSync2(process.argv[1]) === fileURLToPath5(import.meta.url)) start3();
 export {

@@ -30,7 +30,7 @@ Put it behind https. `/` is the guide, `/mcp` the connector, and `/health` answe
 - **Claude Code**:
 
 ```bash
-claude mcp add --transport http anti-slop https://onpurpose.mrchartist.com/mcp
+claude mcp add --transport http on-purpose https://onpurpose.mrchartist.com/mcp
 ```
 
 ## In the MCP registry

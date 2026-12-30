@@ -364,7 +364,7 @@ https://onpurpose.mrchartist.com/mcp
 In Claude Code:
 
 ```bash
-claude mcp add --transport http anti-slop https://onpurpose.mrchartist.com/mcp
+claude mcp add --transport http on-purpose https://onpurpose.mrchartist.com/mcp
 ```
 
 It reads no files and stores nothing: [docs/CONNECTOR.md](docs/CONNECTOR.md). To run one of your own, use [Hostinger or any host that runs Node.js](docs/HOSTING.md), [Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMrChartist%2Fon-purpose) as it is, or the `Dockerfile` anywhere.

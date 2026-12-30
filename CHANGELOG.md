@@ -14,6 +14,8 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/on-purpos
 
 **A search guesses at a slip, never at a meaning.** Six things to type before a page is shown, from the mistakes of our own pages: a question to a shop is not a product.
 
+**The website answers again, and the MCP tab says what to paste where.** Since the ten manners came in, a script of the website asked for a file that is not there in a browser and stopped: the Look button, the looks and the connector's address were gone. Mended, with a test that opens the finished site and presses what can be pressed. The MCP tab now gives the address and the exact lines for Claude Code, Cursor and VS Code, and the connector also answers apps that run in a browser.
+
 **A film.** The whole kit in two minutes, with its own music: [onpurpose.mrchartist.com/#film](https://onpurpose.mrchartist.com/#film). Seven buttons under it lead to the place you want. Nothing of it is loaded before you press play.
 
 **The repository has the project’s name.** It is [MrChartist/on-purpose](https://github.com/MrChartist/on-purpose) now. Links and commands with the old name still lead here.

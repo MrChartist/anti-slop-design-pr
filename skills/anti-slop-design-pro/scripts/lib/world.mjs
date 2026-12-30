@@ -5,9 +5,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), FILE = [join(HERE, '../../assets/world.json'), join(HERE, '../skills/anti-slop-design-pro/assets/world.json')].find(existsSync);
-let kept; export const world = () => (kept ??= JSON.parse(readFileSync(FILE, 'utf8')));
-/** In a page there is no disk: hand the list over instead. */
-export const bring = (data) => { kept = data; };
+let kept; const NONE = { groups: [] }, disk = () => { const t = readFileSync(FILE, 'utf8'); return t ? JSON.parse(t) : null; };
+/** In a page there is no disk: until the list is handed over there are no trades, and nothing that asks for one may stop. */
+export const world = () => (kept ??= disk()) ?? NONE;
+export const bring = (data) => { kept = data; index = rare = parts = undefined; };
 export const trades = () => world().groups.flatMap((g) => g.trades.map((t) => ({ ...t, group: g.name })));
 
 // What people say for a trade when they name what one does there.
