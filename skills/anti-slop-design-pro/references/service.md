@@ -19,6 +19,7 @@ Everything here at rest, at both sizes, before anybody scrolls:
 
 - **Whose it is and what it is for,** in one line a stranger understands.
 - **One search, large,** that takes everyday words, both languages, spelling mistakes, and answers while they type with the task itself, not with pages.
+- **A search may guess at a slip, never at a meaning.** On our own pages the first version opened a wrong answer with a straight face: a town in Tennessee for letters without sense, a saree for “where is my order”. Before you show it, type: nonsense; a thing you do not have; a slip of the finger; a question (“where is my order”, “refund”, “cancel”); a number people hold in their hand (order, vehicle, bill); the other language. Each gets the right thing, or a plain “nothing by that name” with a way on.
 - **The services themselves, by name, in clear groups:** the most used of each group, one press each, in the words of their papers with the everyday word beside it. “Check” (where is my application, what does this number say) apart from “apply”. On a phone a list, thumb-high.
 - **What every service needs, asked once:** the state, the city, the language. Kept, and never asked again.
 - **What is already running:** track an application, my order, my booking. Half of all visits are the second visit.

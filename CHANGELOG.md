@@ -12,6 +12,8 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/on-purpos
 
 **And it stays them.** Our next try had every service in sight and was no longer recognisable. So `needs` also writes down who they are (name, colours, marks, languages, how many pictures) and their page from top to foot, and `needs check` asks “Is it still them?”: a missing name, none of their colours, a section that is gone, 49 pictures that became two.
 
+**A search guesses at a slip, never at a meaning.** Six things to type before a page is shown, from the mistakes of our own pages: a question to a shop is not a product.
+
 **A film.** The whole kit in two minutes, with its own music: [onpurpose.mrchartist.com/#film](https://onpurpose.mrchartist.com/#film). Seven buttons under it lead to the place you want. Nothing of it is loaded before you press play.
 
 **The repository has the project’s name.** It is [MrChartist/on-purpose](https://github.com/MrChartist/on-purpose) now. Links and commands with the old name still lead here.
